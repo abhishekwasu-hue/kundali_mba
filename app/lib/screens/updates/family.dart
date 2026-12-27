@@ -225,7 +225,7 @@ class InviteScreen extends ConsumerStatefulWidget {
 }
 
 class _InviteState extends ConsumerState<InviteScreen> with Busy {
-  bool _agreed = false, _done = false;
+  bool _agreed = false, _done = false, _withdrawn = false;
 
   @override
   Widget build(BuildContext context) {
@@ -237,8 +237,15 @@ class _InviteState extends ConsumerState<InviteScreen> with Busy {
       child: PageBody(
         maxWidth: 700,
         children: [
-          if (_done)
-            Notice(icon: Icons.check_circle_outline, message: l.upd_inviteDone)
+          if (_withdrawn)
+            Notice(icon: Icons.check_circle_outline, message: l.upd_inviteWithdrawn)
+          else if (_done)
+            Column(
+              children: [
+                Notice(icon: Icons.check_circle_outline, message: l.upd_inviteDone),
+                Text(l.upd_inviteKeep, textAlign: TextAlign.center),
+              ],
+            )
           else
             Loader<Map<String, dynamic>>(
               id: lang,
@@ -272,6 +279,21 @@ class _InviteState extends ConsumerState<InviteScreen> with Busy {
                   ],
                 ),
               ),
+            ),
+          if (!_withdrawn)
+            TextButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      final sent = await run(
+                        () => ref.read(apiProvider).write(
+                          '/updates/invites/${Uri.encodeComponent(widget.token)}',
+                          const {'consent': false},
+                        ),
+                      );
+                      if (sent && mounted) setState(() => _withdrawn = true);
+                    },
+              child: Text(l.upd_inviteWithdraw),
             ),
         ],
       ),

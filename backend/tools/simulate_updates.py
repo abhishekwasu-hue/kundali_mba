@@ -21,7 +21,7 @@ from backend.updates.compose import templates  # noqa: E402
 from backend.updates.messages import INTERPRETIVE, Writer, validate  # noqa: E402
 from backend.updates.planner import month_end, plan_month  # noqa: E402
 from engine import BirthInput, compute_chart  # noqa: E402
-from tools.interchangeability import measure, stripped  # noqa: E402
+from tools.interchangeability import SENTENCE, clauses, config, measure, stripped  # noqa: E402
 
 PACK = ROOT / "docs" / "review" / "subscription_templates"
 START = date(2027, 1, 1)
@@ -67,7 +67,7 @@ def simulate(job: tuple[int, dict]) -> dict:
                 message = writer.message(slot, found, f"sim{number:03d}{month:%m}{k}")
                 out["problems"] += [f"{name} {message.send_on} {x}: {p}" for p in validate(message)]
                 out["sentences"].setdefault(x, []).extend(
-                    (b.part, b.text) for b in message.blocks if b.part in INTERPRETIVE
+                    (b.part, s) for b in message.blocks if b.part in INTERPRETIVE for s in SENTENCE.split(b.text) if s
                 )
                 if x == lang:
                     out["messages"].append(message)
@@ -117,6 +117,20 @@ def template_pack(lang: str) -> str:
     return "\n".join(out)
 
 
+def specificity(results: list[dict]) -> dict[str, tuple[float, float, float]]:
+    """{language: (raw, stripped, clause by clause)} scores of the profiles' sentences."""
+    out, share = {}, config()["max_share"]
+    for lang in contract.LANGS:
+        rows = [r["sentences"].get(lang, []) for r in results]
+
+        def key(s, lang=lang):
+            return stripped(s, lang)
+
+        out[lang] = (measure(rows, share)["score"], measure(rows, share, key)["score"],
+                     measure([clauses(r) for r in rows], share, key)["score"])  # fmt: skip
+    return out
+
+
 def report(results: list[dict]) -> str:
     cap = contract.config()["messages"]["max_per_month"]
     counts = [c for r in results for c in r["counts"]]
@@ -137,16 +151,14 @@ def report(results: list[dict]) -> str:
         f"Messages checked in three languages: {3 * sum(counts)}; problems: {len(problems)}.",
         *(f"- {p}" for p in problems[:20]), "",
         "## Specificity (interchangeability of interpretive sentences)", "",
-        "Share of a profile's sentences that more than 20% of the profiles also get, after names, dates, planets and "
-        "houses are removed (the PROMPT 12 measure). The focus, fallback and house sentences are skeleton text and "
-        "count here.", "",
-        "| language | raw % | stripped % |", "|---|---|---|",
+        "The validator of change orders 12 and 15 (tools/interchangeability.py): the share of a profile's sentences "
+        "that more than 20% of the profiles also get, after names, dates, planets and houses are removed. The limit "
+        f"is {config()['max_stripped']}% (config/depth.yaml). The last column counts each part of a sentence joined "
+        'with ";" on its own: it shows the fixed wording that joining hides, and is not limited (B383).', "",
+        "| language | raw % | stripped % | clause by clause % |", "|---|---|---|---|",
     ]  # fmt: skip
-    for lang in contract.LANGS:
-        rows = [r["sentences"].get(lang, []) for r in results]
-        raw = measure(rows, 0.2)["score"]
-        bare = measure(rows, 0.2, lambda s, lang=lang: stripped(s, lang))["score"]
-        lines.append(f"| {lang} | {raw} | {bare} |")
+    for lang, (raw, bare, parts) in specificity(results).items():
+        lines.append(f"| {lang} | {raw} | {bare} | {parts} |")
     return "\n".join(lines) + "\n"
 
 
@@ -168,7 +180,8 @@ def main() -> int:
     (args.out / "simulation.md").write_text(text, encoding="utf-8")
     print(text)
     over = any(c > contract.config()["messages"]["max_per_month"] for r in results for c in r["counts"])
-    return 1 if over or any(r["problems"] for r in results) else 0
+    alike = any(bare > config()["max_stripped"] for _, bare, _ in specificity(results).values())
+    return 1 if over or alike or any(r["problems"] for r in results) else 0
 
 
 if __name__ == "__main__":

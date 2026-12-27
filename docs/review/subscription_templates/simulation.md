@@ -23,10 +23,10 @@ Messages checked in three languages: 3531; problems: 0.
 
 ## Specificity (interchangeability of interpretive sentences)
 
-Share of a profile's sentences that more than 20% of the profiles also get, after names, dates, planets and houses are removed (the PROMPT 12 measure). The focus, fallback and house sentences are skeleton text and count here.
+The validator of change orders 12 and 15 (tools/interchangeability.py): the share of a profile's sentences that more than 20% of the profiles also get, after names, dates, planets and houses are removed. The limit is 15% (config/depth.yaml). The last column counts each part of a sentence joined with ";" on its own: it shows the fixed wording that joining hides, and is not limited (B383).
 
-| language | raw % | stripped % |
-|---|---|---|
-| mr | 60.57 | 69.67 |
-| hi | 59.16 | 68.08 |
-| en | 60.3 | 69.33 |
+| language | raw % | stripped % | clause by clause % |
+|---|---|---|---|
+| mr | 0.0 | 8.96 | 85.25 |
+| hi | 0.0 | 8.16 | 84.5 |
+| en | 0.0 | 8.07 | 85.51 |

@@ -2458,6 +2458,58 @@
  "questionAnswered": "The answer to your question is ready.",
  "memberInvite": "You are invited to join a family plan.",
  "dataDeletionNotice": "Your data will be deleted after 48 hours.",
+ "upd_in_preDebit": "{amount} will be taken for the {plan} plan on {date}.",
+ "@upd_in_preDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_renewal": "The yearly {plan} plan ends on {date}.",
+ "@upd_in_renewal": {
+  "placeholders": {
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_receipt": "The receipt for {amount} is ready (invoice {number}).",
+ "@upd_in_receipt": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_inviteWithdraw": "Withdraw my consent",
+ "upd_inviteWithdrawn": "Your consent is withdrawn. No more messages will be made for this chart.",
+ "upd_inviteKeep": "To withdraw your consent at any time, open this same link again.",
+ "whatsappQualityLow": "WhatsApp quality is low; marketing messages are paused.",
+ "sampleUsed": "This account has already used its free month.",
+ "skipInStore": "This plan was bought in the Play Store or App Store; change it there.",
+ "nothingToSkip": "There is no coming renewal to skip.",
+ "skipRefused": "The payment service did not accept the skip. You can cancel the plan instead.",
+ "noPlan": "A running plan is needed for this.",
+ "questionQuota": "The written questions of this plan year are used up.",
+ "noFamilyPlan": "The family plan is needed for this.",
+ "ownProfile": "This is your own chart.",
+ "ageMismatch": "The age choice does not match the birth date of the chart.",
+ "parentNeeded": "For a member under 18, give the parent's name and relation.",
+ "familyFull": "The family plan covers at most 4 people.",
+ "inviteExpired": "This invitation link has expired. Ask for a new one.",
  "con_email_updates": "Guidance by email",
  "con_email_updates_help": "Email me about the dasha and transit changes in my chart.",
  "con_whatsapp_updates": "Guidance on WhatsApp",

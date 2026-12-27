@@ -569,8 +569,6 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 - B880. The dashboard's "net revenue per channel" needs the fee each channel takes, which the code cannot know.
   Default: collected minus done refunds, less an estimate (gateway 2%, Play 15%, Apple 30% until the Small Business
   Program is enrolled; `FEE_BPS` in `backend/updates/admin.py`). GST is not deducted. Store invoices are the truth.
-- B881. The app cannot see a pending "delete my data" request after a reload: the agreed API has no read of it.
-  Default: the app shows `delete_after` if `GET /updates/subscription` carries it.
 
 ## Change order 16: composition (B820-B839)
 
@@ -578,7 +576,17 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 |---|---|---|---|
 | B820 | Do the monthly digest and the birthday message count toward the cap of messages a month? | Yes. The birthday is kept first, then the digest, then events by importance; with a cap of 1 a quiet month is the digest only. | Owner. |
 | B821 | Messages closer than 7 days apart merge. Does that reach across a month end? | No: a message late in a month and the digest of the 1st may be closer. | Owner. |
-| B822 | What may the short form (WhatsApp, push) say about meaning? | Only the change, a fixed topic vocabulary without health or partnership, and one general action; library texts stay on the app page and in email. | Owner. |
+| B822 | What may the short form (WhatsApp, push) say about meaning? | Only the change, a fixed topic vocabulary without health or partnership, the matter of one house of the chart, and one general action; library texts stay on the app page and in email. | Owner. |
 | B823 | Which classical basis do the transit guidance sentences cite? | Phaladeepika ch. 26 v. 2-8 (gochara from the Moon); house themes BPHS ch. 11. | Astrologer. |
-| B824 | Many interpretive sentences are shared between profiles (about 68-70% after names, dates and houses are removed; see docs/review/subscription_templates/simulation.md): transit results depend on the house only. | Accepted for the first release; no limit is enforced in CI. | Owner. |
+| B824 | How are the messages kept specific to the chart (PROMPT 15 validator, limit 15%)? | Every interpretive sentence is tied, in the same sentence, to a house the planet rules or occupies at birth, in words without health or partnership. Part by part the fixed wording still repeats (last column of simulation.md, not limited, as B383). | Owner and astrologer: read the samples for tone. |
 | B825 | Owner task: approve every template in three languages (admin panel; texts in docs/review/subscription_templates/). Nothing is sent until then. | Held messages older than 14 days are dropped. | Owner, with a Marathi and a Hindi reader. |
+
+## Change order 16: integration
+
+| id | Question | Provisional default | Who |
+|---|---|---|---|
+| B890 | A change that falls in the month's digest or in the birthday message: does it reach WhatsApp, which gets neither? | Yes: the WhatsApp template of the most important change in it is sent. A digest or birthday message with no change goes by email and in the app only. | Owner. |
+| B891 | The birthday annual chart and the `seva` plan. | Birthday events are composed only for plans that grant `birthday` (seva plus, family). | Owner. |
+| B892 | Private blocks (health, partnership; also any event of the 1st or 6th house) are left out of the email body but are in the birthday PDF. The order limits only WhatsApp, push and the subject. | Kept as it is. | Owner and lawyer. |
+| B893 | The `muhurta` grant of seva plus: muhurta search is free today. | The grant is recorded; nothing is gated by it. | Owner. |
+| B894 | WhatsApp template wording exists once per event kind and language (`config/whatsapp_templates.yaml`); the owner approves those texts as `wa:<name>` beside the message templates. | As built. Both approvals are needed for a WhatsApp send. | Owner. |

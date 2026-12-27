@@ -91,13 +91,13 @@ def person(uid="u1", *, channels=("app", "email", "whatsapp"), phone=PHONE, addr
     return uid
 
 
-def message(uid="u1", mid="m1", *, private=False, pdf=False) -> str:
+def message(uid="u1", mid="m1", *, private=False, pdf=False, template="update_ad_change") -> str:
     blocks = [{"part": "meaning", "text": "A steady period for study.", "source": "BPHS 1"}]
     if private:
         blocks.append({"part": "note", "text": "SECRET-HEALTH", "private": True})
     data = contract.Message(
         kind="ad_change", lang="en", send_on=AT.date(), events=[], templates=["t1"], title="A new sub-period",
-        short="A new sub-period begins.", blocks=blocks, whatsapp_template="update_ad_change", pdf=pdf,
+        short="A new sub-period begins.", blocks=blocks, whatsapp_template=template, pdf=pdf,
         whatsapp_vars={"name": "Asha", "dates": "2027", "lord": "Jupiter", "meaning": "Study\nwell."},
         link_path=f"/updates/{mid}",
     )  # fmt: skip
@@ -185,7 +185,7 @@ def test_a_message_goes_once_on_each_chosen_channel(client):
     assert "SECRET" not in sent["subject"] + sent["text"] + sent["html"] and "BPHS 1" in sent["text"]
     [posted] = whatsapp.FAKE.posted
     values = [p["text"] for p in posted["template"]["components"][0]["parameters"]]
-    assert values == ["Asha", "2027", "Jupiter", "Study well.", "https://example.com/updates/m1"]
+    assert values == ["Asha", "2027", "Jupiter", "Study well.", "https://example.com/#/updates/m1"]
     assert "SECRET" not in json.dumps(posted)
 
 
@@ -315,10 +315,7 @@ def test_a_suppressed_address_gets_the_app_copy_only(client):
 
 def test_the_digest_and_the_birthday_do_not_go_by_whatsapp(client):
     person()
-    message()
-    with db.session() as s:
-        s.get(UpdateMessage, "m1").kind = "monthly_digest"
-        s.commit()
+    message(template="")  # no change inside it: nothing for WhatsApp
     assert queue() == ["app", "email"]
 
 

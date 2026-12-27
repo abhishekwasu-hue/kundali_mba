@@ -41,6 +41,7 @@ from backend.app.security import (
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
 from backend.app.vastu import privacy as vastu_privacy
+from backend.updates.contract import ProviderError
 from backend.updates.models import ProfileMember, UpdateMessage, UpdateState, WrittenQuestion
 from engine import compute_chart
 from engine.ephemeris import EphemerisRangeError
@@ -66,7 +67,10 @@ def phone_request(request: Request, db: DB, body: PhoneRequest):
         raise HTTPException(503, "somethingWrong") from error
     if not limiter.allow("sms-day", get_settings().sms_daily_cap, 86400):
         raise HTTPException(429, "rateLimited")
-    sender.send(body.phone, otp.issue(db, digest))
+    try:
+        sender.send(body.phone, otp.issue(db, digest))
+    except ProviderError as error:  # the provider refused; no number or code is in it
+        raise HTTPException(503, "somethingWrong") from error
     return {"sent": True}
 
 

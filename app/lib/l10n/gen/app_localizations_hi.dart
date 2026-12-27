@@ -5159,6 +5159,69 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dataDeletionNotice => 'आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।';
 
   @override
+  String upd_in_preDebit(String amount, String plan, String date) {
+    return '$date को $plan प्लान के लिए $amount लिए जाएँगे।';
+  }
+
+  @override
+  String upd_in_renewal(String plan, String date) {
+    return '$plan वार्षिक सदस्यता $date को पूरी होती है।';
+  }
+
+  @override
+  String upd_in_receipt(String amount, String number) {
+    return '$amount की रसीद तैयार है (क्रमांक $number)।';
+  }
+
+  @override
+  String get upd_inviteWithdraw => 'मेरी सहमति वापस लें';
+
+  @override
+  String get upd_inviteWithdrawn => 'आपकी सहमति वापस ले ली गई है। इस कुंडली के लिए अब संदेश नहीं बनेंगे।';
+
+  @override
+  String get upd_inviteKeep => 'सहमति कभी भी वापस लेने के लिए यही लिंक दोबारा खोलें।';
+
+  @override
+  String get whatsappQualityLow => 'WhatsApp गुणवत्ता कम हो गई है; विपणन संदेश रोक दिए गए हैं।';
+
+  @override
+  String get sampleUsed => 'मुफ़्त महीना इस खाते में पहले ही इस्तेमाल हो चुका है।';
+
+  @override
+  String get skipInStore => 'यह सदस्यता Play Store या App Store से है; बदलाव वहीं से करें।';
+
+  @override
+  String get nothingToSkip => 'छोड़ने के लिए कोई अगला नवीनीकरण नहीं है।';
+
+  @override
+  String get skipRefused => 'भुगतान सेवा ने यह नवीनीकरण छोड़ने नहीं दिया। ज़रूरत हो तो सदस्यता रद्द करें।';
+
+  @override
+  String get noPlan => 'इसके लिए चालू प्लान चाहिए।';
+
+  @override
+  String get questionQuota => 'इस वर्ष के लिखित प्रश्न पूरे हो गए हैं।';
+
+  @override
+  String get noFamilyPlan => 'इसके लिए फ़ैमिली प्लान चाहिए।';
+
+  @override
+  String get ownProfile => 'यह आपकी अपनी कुंडली है।';
+
+  @override
+  String get ageMismatch => 'उम्र का चुनाव कुंडली की जन्म तारीख से मेल नहीं खाता।';
+
+  @override
+  String get parentNeeded => '१८ वर्ष से कम के सदस्य के लिए अभिभावक का नाम और रिश्ता दें।';
+
+  @override
+  String get familyFull => 'फ़ैमिली प्लान में अधिकतम ४ लोग हो सकते हैं।';
+
+  @override
+  String get inviteExpired => 'यह निमंत्रण लिंक पुराना हो गया है। नया लिंक माँगें।';
+
+  @override
   String get con_email_updates => 'ईमेल पर मार्गदर्शन';
 
   @override

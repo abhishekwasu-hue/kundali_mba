@@ -224,7 +224,7 @@ def _astrologer(db: DB, me) -> Astrologer:
 @router.get("/astrologer/updates/questions")
 def review_queue(db: DB, me: Reviewer):
     rows = db.scalars(select(WrittenQuestion).where(
-        WrittenQuestion.astrologer_id == _astrologer(db, me).id, WrittenQuestion.status == subscription.QUEUED,
+        WrittenQuestion.astrologer_id == _astrologer(db, me).id, WrittenQuestion.status == "queued_review",
         WrittenQuestion.data_enc.is_not(None)).order_by(WrittenQuestion.created_at).limit(50))  # fmt: skip
     return {"items": [subscription.question_view(r) for r in rows]}
 

@@ -67,6 +67,12 @@ def message(code: str, params: dict, lang: str, offset_minutes: int = 330) -> st
     if at := params.get("at"):
         local = _local(at, offset_minutes)
         values["when"] = f"{i18n.fmt_date(local.date(), lang)}, {i18n.num(local.strftime('%H:%M'), lang)}"
+    if (paise := params.get("amount_paise")) is not None:
+        values["amount"] = f"₹{i18n.num(f'{paise / 100:.2f}'.removesuffix('.00'), lang)}"
+    if plan := params.get("plan"):
+        values["plan"] = table.get(plan, plan)
+    if number := params.get("invoice_number"):
+        values["number"] = number
     return re.sub(r"\{(\w+)\}", lambda m: values.get(m[1], "-"), text)
 
 

@@ -40,7 +40,7 @@ birthday.title: {mr: "तुमच्या नव्या ज्योति�
 birthday.change: {mr: "{date} रोजी सूर्य जन्माच्या अंशावर परत येतो आणि तुमचे नवे ज्योतिषीय वर्ष {end} पर्यंत चालते.", hi: "{date} को सूर्य जन्म के अंश पर लौटता है और आपका नया ज्योतिषीय वर्ष {end} तक चलता है।", en: "On {date} the Sun returns to its birth place, and your new astrological year runs until {end}."}
 birthday.outline_heading: {mr: "महिनावार रूपरेषा", hi: "महीनेवार रूपरेखा", en: "Month by month outline"}
 birthday.outline: {mr: "{month}: या महिन्यात {planet} या ग्रहाची मुद्दा दशा चालते, म्हणून {gift} यांकडे लक्ष द्या.", hi: "{month}: इस महीने {planet} की मुद्दा दशा चलती है, इसलिए {gift} पर ध्यान दें।", en: "{month}: the Mudda period of {planet} runs, so give your attention to {gift}."}
-birthday.outline_more: {mr: "या महिन्यातील मुख्य बदल: {changes}", hi: "इस महीने के मुख्य बदलाव: {changes}", en: "The main change of this month: {changes}"}
+birthday.outline_more: {mr: "या महिन्यातील मुख्य बदल {date} रोजी आहे आणि तो {area} या बाबतींशी जोडलेला आहे.", hi: "इस महीने का मुख्य बदलाव {date} को है और वह {area} से जुड़े मामलों से संबंधित है।", en: "The main change of this month falls on {date} and touches {area}."}
 birthday.no_time: {mr: "जन्मवेळ निश्चित नसल्याने वर्ष लग्न, मुंथा, वर्षेश आणि मुद्दा दशा तात्पुरते समजावेत.", hi: "जन्म समय निश्चित न होने से वर्ष लग्न, मुंथा, वर्षेश और मुद्दा दशा को अस्थायी मानें।", en: "As the birth time is not certain, treat the annual lagna, muntha, year lord and Mudda dasha as provisional."}
 
 monthly_digest.title: {mr: "{month} महिन्याचा तुमचा आढावा", hi: "{month} महीने का आपका सार", en: "Your summary for {month}"}
@@ -66,4 +66,23 @@ shared.and: {mr: "आणि", hi: "और", en: "and"}
 shared.more: {mr: "या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.", hi: "इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।", en: "The full page also explains the further changes, {n} in number."}
 shared.moon_note: {mr: "जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.", hi: "जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।", en: "As the birth time or lagna is not certain, houses here are counted from your Moon sign."}
 shared.link: {mr: "पूर्ण माहिती येथे वाचा: {link}", hi: "पूरी जानकारी यहाँ पढ़ें: {link}", en: "Read the full page here: {link}"}
-shared.whatsapp: {mr: "नमस्कार {name}, तुमच्या {lord} संबंधी बदलाची तारीख: {dates}. {meaning} पूर्ण माहिती येथे: {link}\nसंदेश थांबवण्यासाठी \"थांबवा\" असे लिहा.", hi: "नमस्ते {name}, आपके {lord} से जुड़े बदलाव की तारीख: {dates}। {meaning} पूरी जानकारी यहाँ: {link}\nसंदेश बंद करने के लिए \"रोको\" लिखें।", en: "Hello {name}, the date of your {lord} change: {dates}. {meaning} Full details: {link}\nReply \"STOP\" to stop these messages."}
+
+# Every interpretive sentence is tied to the chart: the matters of the houses the planet rules or occupies at birth
+# (BPHS ch. 11; from the Moon sign when the lagna is not sure). Wording without health or partnership words.
+shared.area_1: {mr: "स्वतःचा आत्मविश्वास आणि दिनक्रम", hi: "आत्मविश्वास और दिनचर्या", en: "self-confidence and your own routine"}
+shared.area_2: {mr: "बचत आणि घरातील बोलणे", hi: "बचत और घर की बातचीत", en: "savings and the way you speak at home"}
+shared.area_3: {mr: "धाडस, प्रयत्न आणि संवाद", hi: "साहस, प्रयास और संवाद", en: "courage, effort and communication"}
+shared.area_4: {mr: "घर, जमीन आणि मनाची शांती", hi: "घर, ज़मीन और मन की शांति", en: "home, land and peace of mind"}
+shared.area_5: {mr: "अभ्यास आणि नव्या कल्पना", hi: "पढ़ाई और नई सोच", en: "study and new ideas"}
+shared.area_6: {mr: "रोजचे काम, सेवा आणि देणी", hi: "रोज़ का काम, सेवा और देनदारी", en: "daily work, service and dues"}
+shared.area_7: {mr: "व्यापार आणि करार", hi: "व्यापार और समझौते", en: "trade and agreements"}
+shared.area_8: {mr: "संशोधन आणि सामाईक पैसा", hi: "शोध और साझा धन", en: "research and shared money"}
+shared.area_9: {mr: "श्रद्धा, गुरुजन आणि दूरचे प्रवास", hi: "आस्था, गुरुजन और लंबी यात्रा", en: "faith, teachers and long journeys"}
+shared.area_10: {mr: "करिअर आणि समाजातील प्रतिष्ठा", hi: "करियर और समाज में प्रतिष्ठा", en: "career and public standing"}
+shared.area_11: {mr: "उत्पन्न आणि मित्रपरिवार", hi: "आमदनी और मित्र-मंडली", en: "income and friendships"}
+shared.area_12: {mr: "खर्च, विश्रांती आणि एकांत", hi: "खर्च, आराम और एकांत", en: "spending, rest and quiet time"}
+shared.tie_meaning_1: {mr: "{sentence}; तुमच्या जन्मकुंडलीत {planet} याचा संबंध {area} या बाबतींशी जोडतो.", hi: "{sentence}; आपकी जन्मकुंडली में {planet} इसे {area} से जुड़े मामलों से जोड़ता है।", en: "{sentence}; in your birth chart {planet} links this with {area}."}
+shared.tie_meaning_2: {mr: "{sentence}; {planet} या ग्रहामार्फत याचा परिणाम {area} या बाबतींपर्यंत पोहोचतो.", hi: "{sentence}; {planet} के माध्यम से इसका असर {area} से जुड़े मामलों तक पहुँचता है।", en: "{sentence}; through {planet} this also reaches {area}."}
+shared.tie_action_1: {mr: "{sentence}; याची सुरुवात {area} या बाबतींपासून करा.", hi: "{sentence}; इसकी शुरुआत {area} से जुड़े मामलों से करें।", en: "{sentence}; begin with {area}."}
+shared.tie_action_2: {mr: "{sentence}; हे करताना {area} या गोष्टी आधी लक्षात घ्या.", hi: "{sentence}; ऐसा करते समय {area} से जुड़ी बातें पहले ध्यान में रखें।", en: "{sentence}; keep {area} first in mind as you do this."}
+shared.tie_action_3: {mr: "{sentence}; तुमच्या कुंडलीत {planet} ज्या {area} या बाबी पाहतो, त्यांना याचा पहिला उपयोग होतो.", hi: "{sentence}; आपकी कुंडली में {planet} से जुड़े {area} के मामलों को इसका पहला लाभ मिलता है।", en: "{sentence}; this helps {area} first, the matter {planet} speaks for in your chart."}

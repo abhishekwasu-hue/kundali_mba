@@ -5170,6 +5170,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataDeletionNotice => 'Your data will be deleted after 48 hours.';
 
   @override
+  String upd_in_preDebit(String amount, String plan, String date) {
+    return '$amount will be taken for the $plan plan on $date.';
+  }
+
+  @override
+  String upd_in_renewal(String plan, String date) {
+    return 'The yearly $plan plan ends on $date.';
+  }
+
+  @override
+  String upd_in_receipt(String amount, String number) {
+    return 'The receipt for $amount is ready (invoice $number).';
+  }
+
+  @override
+  String get upd_inviteWithdraw => 'Withdraw my consent';
+
+  @override
+  String get upd_inviteWithdrawn => 'Your consent is withdrawn. No more messages will be made for this chart.';
+
+  @override
+  String get upd_inviteKeep => 'To withdraw your consent at any time, open this same link again.';
+
+  @override
+  String get whatsappQualityLow => 'WhatsApp quality is low; marketing messages are paused.';
+
+  @override
+  String get sampleUsed => 'This account has already used its free month.';
+
+  @override
+  String get skipInStore => 'This plan was bought in the Play Store or App Store; change it there.';
+
+  @override
+  String get nothingToSkip => 'There is no coming renewal to skip.';
+
+  @override
+  String get skipRefused => 'The payment service did not accept the skip. You can cancel the plan instead.';
+
+  @override
+  String get noPlan => 'A running plan is needed for this.';
+
+  @override
+  String get questionQuota => 'The written questions of this plan year are used up.';
+
+  @override
+  String get noFamilyPlan => 'The family plan is needed for this.';
+
+  @override
+  String get ownProfile => 'This is your own chart.';
+
+  @override
+  String get ageMismatch => 'The age choice does not match the birth date of the chart.';
+
+  @override
+  String get parentNeeded => 'For a member under 18, give the parent\'s name and relation.';
+
+  @override
+  String get familyFull => 'The family plan covers at most 4 people.';
+
+  @override
+  String get inviteExpired => 'This invitation link has expired. Ask for a new one.';
+
+  @override
   String get con_email_updates => 'Guidance by email';
 
   @override

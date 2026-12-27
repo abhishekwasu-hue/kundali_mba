@@ -9894,6 +9894,120 @@ abstract class AppLocalizations {
   /// **'Your data will be deleted after 48 hours.'**
   String get dataDeletionNotice;
 
+  /// No description provided for @upd_in_preDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} will be taken for the {plan} plan on {date}.'**
+  String upd_in_preDebit(String amount, String plan, String date);
+
+  /// No description provided for @upd_in_renewal.
+  ///
+  /// In en, this message translates to:
+  /// **'The yearly {plan} plan ends on {date}.'**
+  String upd_in_renewal(String plan, String date);
+
+  /// No description provided for @upd_in_receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt for {amount} is ready (invoice {number}).'**
+  String upd_in_receipt(String amount, String number);
+
+  /// No description provided for @upd_inviteWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw my consent'**
+  String get upd_inviteWithdraw;
+
+  /// No description provided for @upd_inviteWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your consent is withdrawn. No more messages will be made for this chart.'**
+  String get upd_inviteWithdrawn;
+
+  /// No description provided for @upd_inviteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'To withdraw your consent at any time, open this same link again.'**
+  String get upd_inviteKeep;
+
+  /// No description provided for @whatsappQualityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp quality is low; marketing messages are paused.'**
+  String get whatsappQualityLow;
+
+  /// No description provided for @sampleUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has already used its free month.'**
+  String get sampleUsed;
+
+  /// No description provided for @skipInStore.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan was bought in the Play Store or App Store; change it there.'**
+  String get skipInStore;
+
+  /// No description provided for @nothingToSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no coming renewal to skip.'**
+  String get nothingToSkip;
+
+  /// No description provided for @skipRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment service did not accept the skip. You can cancel the plan instead.'**
+  String get skipRefused;
+
+  /// No description provided for @noPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'A running plan is needed for this.'**
+  String get noPlan;
+
+  /// No description provided for @questionQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'The written questions of this plan year are used up.'**
+  String get questionQuota;
+
+  /// No description provided for @noFamilyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'The family plan is needed for this.'**
+  String get noFamilyPlan;
+
+  /// No description provided for @ownProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own chart.'**
+  String get ownProfile;
+
+  /// No description provided for @ageMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The age choice does not match the birth date of the chart.'**
+  String get ageMismatch;
+
+  /// No description provided for @parentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'For a member under 18, give the parent\'s name and relation.'**
+  String get parentNeeded;
+
+  /// No description provided for @familyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The family plan covers at most 4 people.'**
+  String get familyFull;
+
+  /// No description provided for @inviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation link has expired. Ask for a new one.'**
+  String get inviteExpired;
+
   /// No description provided for @con_email_updates.
   ///
   /// In en, this message translates to:

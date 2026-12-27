@@ -124,7 +124,7 @@ class Server {
       case 'GET /updates/family':
         return _json({'items': []});
       case 'PUT /updates/family/p1':
-        return _json({'status': 'invited', 'invite_url': 'https://example.test/invite/abc'});
+        return _json({'status': 'invited', 'invite_url': 'https://example.test/#/updates/invite/abc'});
       case 'GET /updates/questions':
         return _json({
           'quota': 6,
@@ -289,12 +289,12 @@ void main() {
       'parent_name': 'Parent One',
       'parent_relation': 'mother',
     });
-    expect(find.text('https://example.test/invite/abc'), findsOneWidget);
+    expect(find.text('https://example.test/#/updates/invite/abc'), findsOneWidget);
   });
 
   testWidgets('the invitation starts unticked and sends the notice version', (tester) async {
     final server = Server();
-    await start(tester, server, '/invite/abc');
+    await start(tester, server, '/updates/invite/abc');
     expect(find.text('What we keep'), findsOneWidget);
     expect(tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value, isFalse);
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'I agree')).onPressed, isNull);
@@ -302,6 +302,14 @@ void main() {
     await tap(tester, find.widgetWithText(FilledButton, 'I agree'));
     expect(server.bodies['POST /updates/invites/abc'], {'consent': true, 'version': '1'});
     expect(find.text('Thank you. Your consent is recorded.'), findsOneWidget);
+  });
+
+  testWidgets('the invited member can withdraw from the same link', (tester) async {
+    final server = Server();
+    await start(tester, server, '/updates/invite/abc');
+    await tap(tester, find.widgetWithText(TextButton, 'Withdraw my consent'));
+    expect(server.bodies['POST /updates/invites/abc'], {'consent': false});
+    expect(find.textContaining('Your consent is withdrawn.'), findsOneWidget);
   });
 
   testWidgets('a question sent again after a lost reply carries the same key', (tester) async {

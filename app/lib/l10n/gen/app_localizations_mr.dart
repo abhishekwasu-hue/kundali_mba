@@ -5159,6 +5159,69 @@ class AppLocalizationsMr extends AppLocalizations {
   String get dataDeletionNotice => 'तुमची माहिती ४८ तासांनंतर हटवली जाईल.';
 
   @override
+  String upd_in_preDebit(String amount, String plan, String date) {
+    return '$date रोजी $plan योजनेसाठी $amount घेतले जातील.';
+  }
+
+  @override
+  String upd_in_renewal(String plan, String date) {
+    return '$plan वार्षिक सदस्यता $date रोजी पूर्ण होते.';
+  }
+
+  @override
+  String upd_in_receipt(String amount, String number) {
+    return '$amount ची पावती तयार आहे (क्रमांक $number).';
+  }
+
+  @override
+  String get upd_inviteWithdraw => 'माझी संमती मागे घ्या';
+
+  @override
+  String get upd_inviteWithdrawn => 'तुमची संमती मागे घेतली आहे. या कुंडलीसाठी आता संदेश तयार होणार नाहीत.';
+
+  @override
+  String get upd_inviteKeep => 'संमती कधीही मागे घेण्यासाठी हाच दुवा पुन्हा उघडा.';
+
+  @override
+  String get whatsappQualityLow => 'WhatsApp गुणवत्ता कमी झाली आहे; विपणन संदेश थांबवले आहेत.';
+
+  @override
+  String get sampleUsed => 'मोफत महिना या खात्याने आधीच वापरला आहे.';
+
+  @override
+  String get skipInStore => 'ही सदस्यता Play Store किंवा App Store मधून आहे; तेथूनच बदल करा.';
+
+  @override
+  String get nothingToSkip => 'वगळण्यासारखे पुढील नूतनीकरण नाही.';
+
+  @override
+  String get skipRefused => 'पेमेंट सेवेने हे नूतनीकरण वगळू दिले नाही. गरज असल्यास सदस्यता रद्द करा.';
+
+  @override
+  String get noPlan => 'यासाठी चालू योजना हवी.';
+
+  @override
+  String get questionQuota => 'या वर्षीचे लेखी प्रश्न संपले आहेत.';
+
+  @override
+  String get noFamilyPlan => 'यासाठी कुटुंब योजना हवी.';
+
+  @override
+  String get ownProfile => 'ही तुमची स्वतःची कुंडली आहे.';
+
+  @override
+  String get ageMismatch => 'वयाची निवड कुंडलीतील जन्मतारखेशी जुळत नाही.';
+
+  @override
+  String get parentNeeded => '१८ वर्षांखालील सदस्यासाठी पालकाचे नाव आणि नाते द्या.';
+
+  @override
+  String get familyFull => 'कुटुंब योजनेत जास्तीत जास्त ४ व्यक्ती असू शकतात.';
+
+  @override
+  String get inviteExpired => 'हा आमंत्रण दुवा कालबाह्य झाला आहे. नवीन दुवा मागा.';
+
+  @override
   String get con_email_updates => 'ईमेलवर मार्गदर्शन';
 
   @override

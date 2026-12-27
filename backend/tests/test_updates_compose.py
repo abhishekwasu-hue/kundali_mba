@@ -9,7 +9,7 @@ from backend.app import config, db
 from backend.app.money.models import Entitlement
 from backend.app.security import decrypt, encrypt
 from backend.tools import simulate_updates as sim
-from backend.updates import compose, contract, events, messages
+from backend.updates import compose, contract, events, messages, whatsapp
 from backend.updates.models import UpdateMessage, UpdateState, UpdateTemplate
 from backend.updates.planner import Slot, month_end, plan_month
 from engine import BirthInput, compute_chart
@@ -87,10 +87,11 @@ def test_every_kind_in_three_languages_passes_the_checks(day):
             assert all(b.source for b in m.blocks if b.part in messages.INTERPRETIVE)
             assert all("{" not in t for t in (m.short, m.title, *(b.text for b in m.blocks)))
             assert m.templates and set(m.templates) <= {t["id"] for t in compose.templates()}
-            if slot.kind == "monthly_digest":
+            told = next((e for e in slot.events if e.kind != "birthday"), None)
+            if told is None:  # a digest or a birthday with no change in it goes by email and in the app
                 assert not m.whatsapp_template and not m.whatsapp_vars
-            else:
-                assert m.whatsapp_template == f"update_{slot.kind}"
+            else:  # a change merged into a digest or a birthday message still reaches WhatsApp
+                assert m.whatsapp_template == f"update_{told.kind}"
                 assert set(m.whatsapp_vars) == {"name", "dates", "lord", "meaning", "link"}
                 assert all(m.whatsapp_vars.values())
             assert m.pdf == (slot.kind == "birthday")
@@ -131,10 +132,15 @@ def test_validator_reports_what_is_wrong():
 
 def test_templates_and_their_review_pack():
     rows = compose.templates()
-    assert {(t["id"], t["lang"]) for t in rows} == {
+    composed = [t for t in rows if not t["id"].startswith("wa:")]
+    assert {(t["id"], t["lang"]) for t in composed} == {
         (f"update_{k}", x) for k in contract.MESSAGE_KINDS for x in contract.LANGS}  # fmt: skip
+    # the WhatsApp templates of the config file are reviewed on the same screen
+    assert [t for t in rows if t["id"].startswith("wa:")] == whatsapp.review_rows()
     for t in rows:
-        assert t["hash"] == contract.text_hash(t["body"]) and messages.disclaimer(t["lang"]) in t["body"]
+        assert t["hash"] == contract.text_hash(t["body"])
+    for t in composed:
+        assert messages.disclaimer(t["lang"]) in t["body"]
     for lang in contract.LANGS:  # regenerate with backend/tools/simulate_updates.py
         assert (sim.PACK / f"templates_{lang}.md").read_text(encoding="utf-8") == sim.template_pack(lang)
 
@@ -209,9 +215,9 @@ def test_messages_are_held_until_the_owner_approves(world):
     assert rows and {r.profile_id for r in rows} == {"p1"} and {r.status for r in rows} == {"held"} and not sent
     message = contract.Message.model_validate(decrypt(rows[0].data_enc))
     assert message.dedup_key == rows[0].dedup_key and message.link_path == f"/updates/{rows[0].id}"
-    assert f"https://app.example/updates/{rows[0].id}" in message.short
+    assert f"https://app.example/#/updates/{rows[0].id}" in message.short
     pending = session.scalars(select(UpdateTemplate)).all()
-    assert len(pending) == 27 and {t.status for t in pending} == {"review_pending"}
+    assert len(pending) == len(compose.templates()) and {t.status for t in pending} == {"review_pending"}
     for name in message.templates:
         assert contract.review_template(session, name, "en", "approved", "staff1")
     session.commit()

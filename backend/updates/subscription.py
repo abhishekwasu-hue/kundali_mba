@@ -54,7 +54,6 @@ ADULT = 18
 RETRY = timedelta(hours=1)
 RECEIPT_WINDOW = timedelta(days=7)
 MAX_PARAM_KEY = 47  # "<32 hex>:<key>" must fit WrittenQuestion.idempotency_key (80)
-QUEUED = "in_review"  # stored for "queued_review" (13 characters): WrittenQuestion.status holds 12
 
 
 def _t(key: str, lang: str) -> str:
@@ -178,6 +177,7 @@ def view(db: Session, user: User) -> dict:
         "next_debit": next_debit,
         "sample": {"available": sample is None and sub is None, "ends_at": _iso(sample.ends_at) if sample else None},
         "questions": {"quota": quota_of(db, user.id), "used": used_questions(db, user.id)},
+        "delete_after": _iso(asked.delete_after) if (asked := db.get(DeletionRequest, user.id)) else None,
     }  # fmt: skip
 
 
@@ -575,11 +575,7 @@ def set_member(db: Session, user: User, profile_id: str, *, permission: bool, is
 
 
 def invite_url(token: str) -> str:
-    from backend.app.config import get_settings
-
-    s = get_settings()
-    base = (s.app_url or s.public_base_url).rstrip("/")
-    return f"{base}/updates/invite/{token}"
+    return contract.app_link(f"/updates/invite/{token}")
 
 
 def _drop_member_data(db: Session, row: ProfileMember) -> None:
@@ -672,13 +668,9 @@ def _reply(data: dict, status: str, lang: str) -> str:
     return f"{data['answer']}\n\n{_t(label, lang)}\n{i18n.t('disclaimer', lang)}"
 
 
-def _state(row: WrittenQuestion) -> str:
-    return "queued_review" if row.status == QUEUED else row.status
-
-
 def question_view(row: WrittenQuestion) -> dict:
     data = decrypt(row.data_enc) if row.data_enc else {}
-    return {"id": row.id, "question": data.get("question"), "answer": data.get("answer"), "status": _state(row),
+    return {"id": row.id, "question": data.get("question"), "answer": data.get("answer"), "status": row.status,
             "answered_by": row.answered_by, "created_at": _iso(row.created_at)}  # fmt: skip
 
 
@@ -705,7 +697,7 @@ def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | N
         if not earlier.data_enc:  # erased since
             return "noProfile", _t("q_noProfile", lang), earlier
         data = decrypt(earlier.data_enc)
-        return _state(earlier), _reply(data, _state(earlier), data["lang"]), earlier
+        return earlier.status, _reply(data, earlier.status, data["lang"]), earlier
     outcome = None
     quota = quota_of(db, user_id)
     if not quota:
@@ -731,13 +723,13 @@ def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | N
     row = WrittenQuestion(
         id=new_id(), user_id=user_id, profile_id=chosen, plan_year_start=plan_year_start(db, user_id, _ist(now())),
         idempotency_key=stored_key, source_channel=channel, astrologer_id=reviewer,
-        status=QUEUED if reviewer else "answered", answered_by="engine", answered_at=now(),
+        status="queued_review" if reviewer else "answered", answered_by="engine", answered_at=now(),
         data_enc=encrypt({"question": text, "answer": answer, "lang": lang}))  # fmt: skip
     db.add(row)
     if channel == "app":  # on WhatsApp the reply is the answer itself
         contract.service_notice(db, user_id, "questionAnswered", {"question_id": row.id})
     db.commit()
-    return _state(row), _reply({"answer": answer}, _state(row), lang), row
+    return row.status, _reply({"answer": answer}, row.status, lang), row
 
 
 def ask_question(db: Session, user_id: str, text: str, *, profile_id: str | None = None, key: str,

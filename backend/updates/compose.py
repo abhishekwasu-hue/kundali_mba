@@ -19,7 +19,7 @@ from backend.app.flags import enabled
 from backend.app.money.models import Entitlement
 from backend.app.schemas import BirthData
 from backend.app.security import decrypt, encrypt
-from backend.updates import contract
+from backend.updates import contract, whatsapp
 from backend.updates.contract import LANGS, MESSAGE_KINDS, Message
 from backend.updates.messages import Writer, disclaimer, validate
 from backend.updates.models import UpdateMessage, UpdateState, UpdateTemplate
@@ -41,25 +41,21 @@ def _templates() -> tuple[dict, ...]:
     for kind in MESSAGE_KINDS:
         for lang in LANGS:
             keys = [k for k in table if k.startswith((f"{kind}.", "shared."))]
-            if kind == "monthly_digest":
-                keys.remove("shared.whatsapp")  # no WhatsApp form (S2.5)
             body = "\n".join(f"{k}: {table[k][lang]}" for k in keys) + f"\ndisclaimer: {disclaimer(lang)}"
-            row = {"id": f"update_{kind}", "lang": lang, "body": body, "hash": contract.text_hash(body)}
-            row["whatsapp"] = "" if kind == "monthly_digest" else table["shared.whatsapp"][lang]
-            out.append(row)
+            out.append({"id": f"update_{kind}", "lang": lang, "body": body, "hash": contract.text_hash(body)})
     return tuple(out)
 
 
 def templates() -> list[dict]:
-    """[{"id", "lang", "body", "hash", "whatsapp"}] of every message template. `whatsapp` is the body of the WhatsApp
-    template of the same name, with the placeholders {name} {dates} {lord} {meaning} {link}."""
-    return [dict(t) for t in _templates()]
+    """[{"id", "lang", "body", "hash"}] of every text the owner approves: one message template per kind and language,
+    and the WhatsApp templates of config/whatsapp_templates.yaml (ids "wa:<name>")."""
+    return [dict(t) for t in _templates()] + whatsapp.review_rows()
 
 
 def register(db: Session) -> None:
     """New and changed texts wait for review."""
     known = {(r.template_id, r.lang): r.body_hash for r in db.scalars(select(UpdateTemplate))}
-    changed = [t for t in _templates() if known.get((t["id"], t["lang"])) != t["hash"]]
+    changed = [t for t in templates() if known.get((t["id"], t["lang"])) != t["hash"]]
     if not changed:
         return
     for t in changed:
@@ -162,6 +158,8 @@ def _plan(db: Session, profile_id: str, user_id: str, data_enc: str, today: date
     horizon = contract.config()["messages"]["horizon_days"]
     events = alerts.upcoming(chart, start, horizon, detailed=True, topics=tuple(prefs.topics),
                              mercury=prefs.mercury_station)  # fmt: skip
+    if "birthday" not in contract.grants(db, user_id, at):  # the annual chart is part of the higher plans
+        events = [e for e in events if e.kind != "birthday"]
     writer = Writer(chart, prefs.lang, str(profile.get("name", "")), seed=profile_id)
     month = (UpdateMessage.profile_id == profile_id, UpdateMessage.send_on >= today.replace(day=1),
              UpdateMessage.send_on <= month_end(today))  # fmt: skip

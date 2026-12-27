@@ -45,6 +45,9 @@ from backend.updates import routes as updates_routes
 from backend.updates import routes_delivery as updates_delivery
 
 MAX_BODY = 32_000
+# signed provider notices (bounces, delivery reports, inbound messages) come in batches larger than our own bodies
+PROVIDER_PATHS = ("/api/v1/webhooks/ses", "/api/v1/webhooks/whatsapp")
+MAX_PROVIDER_BODY = 512_000
 END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
 # the two routes that take a file (a floor-plan image, a kundli), from a sender with a genuine token
 UPLOAD_PATH = re.compile(r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image|/api/v1/uploads")
@@ -171,6 +174,8 @@ def create_app() -> FastAPI:
         token = request.headers.get("authorization", "").removeprefix("Bearer ").strip()
         if request.method == "POST" and UPLOAD_PATH.fullmatch(path) and read_token(token) is not None:
             limit, wait = vastu_routes.MAX_IMAGE, wait * UPLOAD_TIMEOUTS  # the kundli upload allows the same
+        if request.method == "POST" and path in PROVIDER_PATHS:
+            limit = MAX_PROVIDER_BODY
         length = request.headers.get("content-length", "0")
         if not length.isdigit() or int(length) > limit:
             return JSONResponse({"detail": "request too large"}, 413)

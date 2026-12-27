@@ -2458,6 +2458,58 @@
  "questionAnswered": "तुमच्या प्रश्नाचे उत्तर तयार आहे.",
  "memberInvite": "तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे.",
  "dataDeletionNotice": "तुमची माहिती ४८ तासांनंतर हटवली जाईल.",
+ "upd_in_preDebit": "{date} रोजी {plan} योजनेसाठी {amount} घेतले जातील.",
+ "@upd_in_preDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_renewal": "{plan} वार्षिक सदस्यता {date} रोजी पूर्ण होते.",
+ "@upd_in_renewal": {
+  "placeholders": {
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_receipt": "{amount} ची पावती तयार आहे (क्रमांक {number}).",
+ "@upd_in_receipt": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_inviteWithdraw": "माझी संमती मागे घ्या",
+ "upd_inviteWithdrawn": "तुमची संमती मागे घेतली आहे. या कुंडलीसाठी आता संदेश तयार होणार नाहीत.",
+ "upd_inviteKeep": "संमती कधीही मागे घेण्यासाठी हाच दुवा पुन्हा उघडा.",
+ "whatsappQualityLow": "WhatsApp गुणवत्ता कमी झाली आहे; विपणन संदेश थांबवले आहेत.",
+ "sampleUsed": "मोफत महिना या खात्याने आधीच वापरला आहे.",
+ "skipInStore": "ही सदस्यता Play Store किंवा App Store मधून आहे; तेथूनच बदल करा.",
+ "nothingToSkip": "वगळण्यासारखे पुढील नूतनीकरण नाही.",
+ "skipRefused": "पेमेंट सेवेने हे नूतनीकरण वगळू दिले नाही. गरज असल्यास सदस्यता रद्द करा.",
+ "noPlan": "यासाठी चालू योजना हवी.",
+ "questionQuota": "या वर्षीचे लेखी प्रश्न संपले आहेत.",
+ "noFamilyPlan": "यासाठी कुटुंब योजना हवी.",
+ "ownProfile": "ही तुमची स्वतःची कुंडली आहे.",
+ "ageMismatch": "वयाची निवड कुंडलीतील जन्मतारखेशी जुळत नाही.",
+ "parentNeeded": "१८ वर्षांखालील सदस्यासाठी पालकाचे नाव आणि नाते द्या.",
+ "familyFull": "कुटुंब योजनेत जास्तीत जास्त ४ व्यक्ती असू शकतात.",
+ "inviteExpired": "हा आमंत्रण दुवा कालबाह्य झाला आहे. नवीन दुवा मागा.",
  "con_email_updates": "ईमेलवर मार्गदर्शन",
  "con_email_updates_help": "तुमच्या कुंडलीतील दशा आणि गोचर बदलांचे संदेश ईमेलने पाठवणे.",
  "con_whatsapp_updates": "WhatsApp वर मार्गदर्शन",

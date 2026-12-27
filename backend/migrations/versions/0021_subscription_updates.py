@@ -140,7 +140,7 @@ def upgrade() -> None:
         sa.Column("idempotency_key", sa.String(length=80), nullable=False),
         sa.Column("source_channel", sa.String(length=8), nullable=False),
         sa.Column("data_enc", sa.Text(), nullable=True),
-        sa.Column("status", sa.String(length=12), nullable=False),
+        sa.Column("status", sa.String(length=16), nullable=False),
         sa.Column("answered_by", sa.String(length=12), nullable=False),
         sa.Column("astrologer_id", sa.String(length=32), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=False),

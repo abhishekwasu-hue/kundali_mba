@@ -226,7 +226,7 @@ class WrittenQuestion(Base):
     idempotency_key: Mapped[str] = mapped_column(String(80), unique=True)  # per user: "<user_id>:<key>"
     source_channel: Mapped[str] = mapped_column(String(8), default="app", info=PERSONAL)  # app|whatsapp
     data_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # {question, answer, lang}
-    status: Mapped[str] = mapped_column(String(12), default="answered", info=PERSONAL)  # contract.QUESTION_STATES
+    status: Mapped[str] = mapped_column(String(16), default="answered", info=PERSONAL)  # contract.QUESTION_STATES
     answered_by: Mapped[str] = mapped_column(String(12), default="engine", info=PERSONAL)  # engine|astrologer
     astrologer_id: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[datetime] = _made()

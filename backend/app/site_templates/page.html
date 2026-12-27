@@ -41,6 +41,7 @@
 {% for s in document.sections %}<h2>{{ s.heading }}</h2><p>{{ s.text }}</p>{% endfor %}
 {% endif %}
 {% if app_url %}<p><a class="button" href="{{ app_url }}">{{ t('web_openApp') }}</a></p>{% endif %}
+{% if app_url and plans %}<p><a href="{{ app_url.rstrip('/') }}/#/plans">{{ t('plans') }}</a></p>{% endif %}
 </main>
 <footer>
 <p>{% for p, key in legal %}<a href="/{{ lang }}/legal/{{ p }}">{{ t(key) }}</a> {% endfor %}</p>

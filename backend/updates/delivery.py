@@ -12,7 +12,6 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app import notify as notices
-from backend.app.config import get_settings
 from backend.app.db import Consent, Device, NotificationSettings, User, UserRole, now
 from backend.app.deps import admin_hashes
 from backend.app.security import decrypt, encrypt, keyed_hash
@@ -33,7 +32,7 @@ OUT = ("sent", "delivered", "read")
 ORDER = {"queued": 0, "sent": 1, "delivered": 2, "read": 3}
 MAX_AGE = timedelta(days=7)  # a row held back longer than this is no longer news
 BLOCKED_META = ("rejected", "disabled", "paused", "low")
-NO_WHATSAPP = ("monthly_digest", "birthday")  # S2.5, S2.6: these go by email and in the app
+NOTICE_PAGE = {"paymentReceipt": "/invoices", "questionAnswered": "/updates/questions"}
 CAPPED = "131049"  # Meta's per-user marketing limit, or a user unlikely to read
 
 
@@ -56,16 +55,6 @@ def contact_of(db: Session, user_id: str, phone: str) -> WhatsAppContact:
     elif row.user_id != user_id:  # the number moved to another account
         row.user_id, row.stopped_at, row.last_inbound_at, row.marketing_retry_after = user_id, None, None, None
     return row
-
-
-def _link(path: str) -> str:
-    s = get_settings()
-    return (s.app_url or s.public_base_url).rstrip("/") + path
-
-
-def _template_of(message: Message) -> str:
-    named = message.whatsapp_template
-    return named if named in whatsapp.templates() else f"update_{message.kind}"
 
 
 def _wa_approved(db: Session, name: str, lang: str) -> bool:
@@ -109,7 +98,8 @@ def enqueue(db: Session, message_id: str, at: datetime | None = None) -> list[st
     if stored is None or stored.profile_id not in contract.eligible_profiles(db, stored.user_id, at):
         return []
     channels = contract.allowed_channels(db, stored.user_id, at)
-    if stored.kind in NO_WHATSAPP:
+    if "whatsapp" in channels and not decrypt(stored.data_enc).get("whatsapp_template"):
+        # a digest or a birthday message with no change in it (S2.5, S2.6)
         channels = [c for c in channels if c != "whatsapp"]
     for channel in channels:
         _queue(db, stored, channel, at)
@@ -298,7 +288,7 @@ def _bodies(message: Message, user_id: str, lang: str) -> tuple[str, str]:
         more = contract.text("delivery", "moreInApp", lang)
         plain.append(more)
         html.append(f"<p>{escape(more)}</p>")
-    link, read = _link(message.link_path), contract.text("delivery", "readInApp", lang)
+    link, read = contract.app_link(message.link_path), contract.text("delivery", "readInApp", lang)
     stop = contract.text("delivery", "unsubscribeLink", lang)
     url = email_providers.unsubscribe_url(user_id, "updates")
     plain.append(f"{read}: {link}\n\n{stop}: {url}")
@@ -376,13 +366,15 @@ def _whatsapp(db: Session, row: UpdateSend, user: User, stored: UpdateMessage, m
         row.status, row.error = "fallback", CAPPED
         _fall_back(db, row, at)
         return db.commit()
-    name = _template_of(message)
+    name = message.whatsapp_template
+    if name not in whatsapp.templates():
+        return _skip(db, row, "noTemplate")
     if not _wa_approved(db, name, stored.lang):
         return _defer(db, row, at + timedelta(hours=6))
     if wait := _wa_wait(db, row, contact, at):
         return _defer(db, row, wait)
     values = dict(message.whatsapp_vars)
-    values["link"] = _link(message.link_path or f"/updates/{stored.id}")
+    values["link"] = contract.app_link(message.link_path or f"/updates/{stored.id}")
     variables = [values.get(v, "").strip() for v in whatsapp.templates()[name]["variables"]]
     row.code = whatsapp.review_id(name)
     _deliver(db, row, phone, name, variables, at)
@@ -420,7 +412,8 @@ def _notice(db: Session, row: UpdateSend, user: User, at: datetime) -> None:
         return _defer(db, row, at + timedelta(hours=6))
     if wait := _wa_wait(db, row, contact, at):
         return _defer(db, row, wait)
-    _deliver(db, row, phone, name, [_link("/")], at)
+    path = decrypt(row.params_enc)["path"] if row.params_enc else NOTICE_PAGE.get(row.code, "/updates")
+    _deliver(db, row, phone, name, [contract.app_link(path)], at)
 
 
 def service_notice(db: Session, user_id: str, code: str, params: dict, category: str) -> None:
@@ -433,8 +426,10 @@ def service_notice(db: Session, user_id: str, code: str, params: dict, category:
         return
     at, settings = now(), db.get(NotificationSettings, user_id)
     after = notices.quiet_end(settings, at) if category != "account" and notices.quiet(settings, at) else at
+    invite = str(params.get("invite_url", "")).partition("#")[2]
     db.add(UpdateSend(user_id=user_id, channel="whatsapp", category="utility", code=code, lang=user.lang or "mr",
-                      send_after=after, created_at=at))  # fmt: skip
+                      params_enc=encrypt({"path": invite}) if invite else None, send_after=after,
+                      created_at=at))  # fmt: skip
 
 
 # -- what the providers report ---------------------------------------------------------------------------------------

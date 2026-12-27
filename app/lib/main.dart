@@ -178,7 +178,7 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
       pageBuilder: (c, s) => _page(c, s, UpdateMessageScreen(id: s.pathParameters['id']!)),
     ),
     GoRoute(
-      path: '/invite/:token',
+      path: '/updates/invite/:token',
       pageBuilder: (c, s) => _page(c, s, InviteScreen(token: s.pathParameters['token']!)),
     ),
     GoRoute(path: '/invoices', pageBuilder: (c, s) => _page(c, s, const InvoicesScreen())),

@@ -134,6 +134,12 @@ class Message(BaseModel):
         return hashlib.sha256(f"{self.kind}\n{joined}\n{self.send_on}".encode()).hexdigest()
 
 
+def app_link(path: str) -> str:
+    """The full address of a page of the web app, which keeps its routes after "#"."""
+    s = get_settings()
+    return (s.app_url or s.public_base_url).rstrip("/") + "/#" + path
+
+
 def send_key(message_id: str, channel: str) -> str:
     """`update_sends.dedup_key` of one message on one channel: it is queued once, fallback included."""
     return f"{message_id}:{channel}"
