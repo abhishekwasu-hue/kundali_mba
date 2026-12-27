@@ -1,7 +1,7 @@
 title: {mr: आजचे गोचर, hi: आज का गोचर, en: Transits now}
 intro:
   - {mr: 'नऊ ग्रह आज कोठे आहेत: लग्न आणि चंद्रापासूनचे स्थान, बिंदू आणि वेध.', hi: 'नौ ग्रह आज कहाँ हैं: लग्न और चंद्र से स्थान, बिंदु और वेध।', en: 'Where the nine planets stand today: house from lagna and Moon, bindus and vedha.'}
-  - {mr: पुढील १२ महिन्यांतील राशी बदलही दिले आहेत. चंद्र दर दोन-अडीच दिवसांनी बदलतो म्हणून तो वगळला आहे., hi: अगले १२ महीनों के राशि परिवर्तन भी दिए हैं। चंद्र हर सवा दो दिन में बदलता है, इसलिए छोड़ा गया है।, en: The sign changes of the next 12 months follow. The Moon moves on every two days or so and is left out.}
+  - {mr: पुढील १२ महिन्यांतील राशी बदलही दिले आहेत. चंद्र दर दोन-अडीच दिवसांनी बदलतो म्हणून तो वगळला आहे., hi: 'अगले १२ महीनों के राशि परिवर्तन भी दिए हैं। चंद्र हर सवा दो दिन में बदलता है, इसलिए छोड़ा गया है।', en: The sign changes of the next 12 months follow. The Moon moves on every two days or so and is left out.}
 head:
   planet: {mr: ग्रह, hi: ग्रह, en: Planet}
   place: {mr: राशी आणि अंश, hi: राशि और अंश, en: Sign and degree}

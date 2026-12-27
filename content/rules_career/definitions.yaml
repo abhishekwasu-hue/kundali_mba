@@ -28,7 +28,7 @@ fields:
   water_marine:        {mr: जलाशी निगडित काम, hi: जल से जुड़ा काम, en: Water and marine products, source: {chapter: '33', verses: '2-8'}}
   animals:             {mr: पशुसंबंधित काम, hi: पशु से जुड़ा काम, en: Animals, source: {chapter: '33', verses: '2-8'}}
   agriculture:         {mr: शेती, hi: खेती, en: Farming, source: {chapter: '33', verses: '46'}}
-  fire_metal:          {mr: अग्नी, धातू व रसायन, hi: अग्नि, धातु व रसायन, en: 'Fire, metals and chemistry', source: {chapter: '33', verses: '13-18'}}
+  fire_metal:          {mr: 'अग्नी, धातू व रसायन', hi: 'अग्नि, धातु व रसायन', en: 'Fire, metals and chemistry', source: {chapter: '33', verses: '13-18'}}
   military:            {mr: लष्कर व संरक्षण, hi: सेना व सुरक्षा, en: Armed and protective services, source: {chapter: '33', verses: '13-18'}}
   machinery:           {mr: यंत्रनिर्मिती, hi: यंत्र निर्माण, en: Machinery making, source: {chapter: '33', verses: '13-18'}}
   medicine:            {mr: विषचिकित्सा व वैद्यक, hi: विष-चिकित्सा व वैद्यक, en: Treatment of poisons and medicine, source: {chapter: '33', verses: '13-18'}}
