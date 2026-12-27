@@ -22,3 +22,33 @@ foreign_rahu_dispositor: {mr: "राहूच्या राशीचा स�
 foreign_link_9_12: {mr: "नवम आणि व्यय स्वामींचा संबंध", hi: "नवम और व्यय स्वामी का संबंध", en: "Link of the ninth and twelfth rulers"}
 foreign_dasha_sequence: {mr: "येणाऱ्या महादशा", hi: "आने वाली महादशा", en: "Coming major periods"}
 no_questions: {mr: "तुम्ही या पत्रिकेसाठी प्रश्न दिलेले नाहीत; पुढील मागणीत पाचपर्यंत प्रश्न लिहू शकता.", hi: "आपने इस पत्रिका के लिए प्रश्न नहीं दिए; अगली बार पाँच तक प्रश्न लिख सकते हैं।", en: "You gave no questions for this report; you can write up to five with your next order."}
+detail_practice: {mr: "तुमचा सराव आराखडा", hi: "आपकी अभ्यास योजना", en: "Your practice plan"}
+practice_intro: {mr: "वरच्या प्रकरणातील लक्ष देण्याचे मुद्दे आणि त्यासाठीची पहिली कृती येथे एकत्र दिली आहे.", hi: "ऊपर के अध्याय में ध्यान देने की बातें और हर एक का पहला अभ्यास यहाँ एक साथ दिया गया है।", en: "The points to tend from the chapter above and the first practice for each are gathered here."}
+col_point: {mr: "मुद्दा", hi: "बात", en: "Point"}
+col_practice: {mr: "पहिली कृती", hi: "पहला अभ्यास", en: "First practice"}
+col_change: {mr: "काय सुधारते", hi: "क्या सुधरता है", en: "What it improves"}
+col_conditions: {mr: "बृहत् पाराशर होराशास्त्रातील अटी", hi: "बृहत् पाराशर होराशास्त्र की शर्तें", en: "Conditions of Brihat Parashara Hora Shastra"}
+phala_met: {mr: "शुभ {good}, काळजीचे {care} ({source})", hi: "शुभ {good}, सावधानी के {care} ({source})", en: "supporting {good}, caution {care} ({source})"}
+detail_phala_other: {mr: "आधीच्या आणि पुढच्या काळातील अंतर्दशा", hi: "पहले और बाद के समय की अंतर्दशाएँ", en: "Earlier and later antardashas"}
+detail_places: {mr: "विवाह, अपत्य आणि घरासाठी पाहिलेली स्थाने", hi: "विवाह, संतान और घर के लिए देखे गए स्थान", en: "Places read for marriage, children and home"}
+detail_family_charts: {mr: "नवमांश आणि सप्तमांश कुंडली", hi: "नवांश और सप्तमांश कुंडली", en: "Ninth and seventh divisional charts"}
+col_place: {mr: "स्थान", hi: "स्थान", en: "Place"}
+col_lord: {mr: "स्वामी", hi: "स्वामी", en: "Ruler"}
+col_inside: {mr: "येथे असलेले ग्रह", hi: "यहाँ बैठे ग्रह", en: "Planets here"}
+col_seeing: {mr: "दृष्टी देणारे ग्रह", hi: "दृष्टि देने वाले ग्रह", en: "Planets aspecting"}
+place_seventh: {mr: "सातवा भाव (विवाह)", hi: "सातवाँ भाव (विवाह)", en: "Seventh house (marriage)"}
+place_upapada: {mr: "उपपद", hi: "उपपद", en: "Upapada"}
+place_second_from_ul: {mr: "उपपदापासून दुसरे स्थान", hi: "उपपद से दूसरा स्थान", en: "Second from the upapada"}
+place_fifth: {mr: "पाचवा भाव (अपत्य)", hi: "पाँचवाँ भाव (संतान)", en: "Fifth house (children)"}
+place_fourth: {mr: "चौथा भाव (घर)", hi: "चौथा भाव (घर)", en: "Fourth house (home)"}
+detail_family_marriage: {mr: "विवाहासाठी सवयी", hi: "विवाह के लिए आदतें", en: "Habits for the marriage"}
+detail_family_children: {mr: "अपत्यांसाठी सवयी", hi: "संतान के लिए आदतें", en: "Habits for the children"}
+detail_family_home: {mr: "घरासाठी सवयी", hi: "घर के लिए आदतें", en: "Habits for the home"}
+detail_family_talk: {mr: "घरात एकत्र बोलण्यासाठी प्रश्न", hi: "घर में साथ बैठकर बात करने के प्रश्न", en: "Questions to talk over at home"}
+detail_health_day: {mr: "दिवसाची रूपरेषा", hi: "दिन की रूपरेखा", en: "A shape for the day"}
+detail_health_week: {mr: "आठवड्याची रूपरेषा", hi: "सप्ताह की रूपरेखा", en: "A shape for the week"}
+detail_health_yoga: {mr: "योगासने आणि प्राणायाम", hi: "योगासन और प्राणायाम", en: "Yoga postures and breathing"}
+detail_health_mind: {mr: "मन सांभाळण्यासाठी", hi: "मन को सँभालने के लिए", en: "Looking after the mind"}
+col_time: {mr: "वेळ", hi: "समय", en: "Time"}
+col_do: {mr: "काय करावे", hi: "क्या करें", en: "What to do"}
+col_sign: {mr: "राशी", hi: "राशि", en: "Sign"}

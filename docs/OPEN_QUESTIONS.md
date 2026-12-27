@@ -547,3 +547,12 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1031 | C3.5 questions outside astrology (law, government rules, lottery, health). | The chart part is answered where there is one and the limit is stated in one sentence; health gets routine lines only, no verdict or dates. | Owner |
 | B1032 | C2.21: routine, yoga and breathing sentences of the health section cite no verse. | General, non-medical routine lines in `phrases/health.yaml`, with "ask a doctor"; no claim of effect on a condition. | Owner |
 | B1040 | Where the optional C1 and C4.7 details are typed: the order screen, the profile editor, or both? | Both, as one collapsible section. It is saved into the profile before the price is shown; the profile editor shows it while `report_complete` is on or when details are already saved, so they can be cleared. | Owner |
+
+## PROMPT 18, validators, fixtures and review pack (B1050 on)
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B1050 | C6.1 wants expected verdicts and windows per answer-key chart. | The births were found by searching random charts for each situation, and the expected values are what the engine computes by the general rules; they guard against change until an astrologer confirms them. | Astrologer |
+| B1051 | Some chapters hold less than their page budget (career about 4 of 6, family 3 to 4 of 5); personality runs 8 to 12 of 11. | Nothing is padded: the document as a whole is kept within 95-105 pages. | Owner |
+| B1052 | PROMPT 17's shared and family views are not on this branch. | Private answers carry the block id "private"; those views must drop such blocks when the two changes meet. | Owner |
+| B1053 | C2.11 asks for every antardasha with its BPHS conditions, in 4 pages. | The running and next 8 to 15 years are written out; earlier and later ones are one table with the count of supporting and caution conditions and the first verse. | Owner |

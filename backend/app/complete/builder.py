@@ -11,7 +11,7 @@ from pypdf import PdfReader
 from backend import i18n
 from backend.app.detailed import builder as detailed
 from backend.app.detailed import cards, render, rules
-from backend.app.detailed.contract import Claim, Collapse, Document, Grid, Note, Section, Table, dump
+from backend.app.detailed.contract import Claim, Collapse, Document, Factor, Grid, Heading, Note, Section, Table, dump
 from engine.complete import CompleteInputs, compute_complete
 from engine.complete.config import load
 
@@ -20,21 +20,25 @@ from . import common as c
 log = logging.getLogger(__name__)
 OWN = ("glance", "dasha_phala", "career", "income", "family", "wealth", "health", "questions", "timeline")
 MAX_RENDERS = 3
-# The list lengths of each fit level, from the longest (-2) to the shortest (3). Level 0 is printed first; the page
+# The list lengths of each fit level, from the longest (-3) to the shortest (3). Level 0 is printed first; the page
 # count moves it. `house_size`: sections printed in the body size instead of the small print. The body font itself
 # never changes.
 _SHORT = ("nature", "planets", "remedies")
-_BASE = {"reasons": 10, "stream_reasons": 3, "windows": 6, "cards": 12, "phala_rules": 2, "phala_dense": 1,
-         "timeline_dense": 1, "house_rules": 6, "house_size": _SHORT}  # fmt: skip
+# `phala_years`: antardashas starting within this many years are written out; the rest (past and far) are one table
+_BASE = {"phala_years": 8, "reasons": 10, "stream_reasons": 3, "windows": 6, "cards": 12, "phala_rules": 2,
+         "phala_dense": 1, "timeline_dense": 1, "house_rules": 6, "house_size": _SHORT}  # fmt: skip
 FIT = {
-    -2: _BASE | dict(reasons=30, stream_reasons=8, phala_rules=5, phala_dense=0, timeline_dense=0, house_rules=20,
+    -3: _BASE | dict(reasons=30, stream_reasons=8, phala_years=99, phala_rules=5, phala_dense=0,
+                     timeline_dense=0, house_rules=20,
                      house_size=(*_SHORT, "houses", "yogas", "saturn", "dashas", "jaimini", "varshaphal", "transits")),
-    -1: _BASE | dict(reasons=20, stream_reasons=5, phala_rules=3, timeline_dense=0, house_rules=10,
+    -2: _BASE | dict(phala_years=15, reasons=20, stream_reasons=5, phala_rules=3, timeline_dense=0, house_rules=10,
                      house_size=(*_SHORT, "houses", "yogas", "saturn")),
+    -1: _BASE | dict(phala_years=12, reasons=15, stream_reasons=4, house_rules=8),
     0: _BASE,
-    1: _BASE | dict(phala_rules=1, house_rules=4),
-    2: _BASE | dict(phala_rules=1, house_rules=3, windows=4, reasons=7, house_size=("nature",)),
-    3: _BASE | dict(phala_rules=1, house_rules=2, windows=3, reasons=5, stream_reasons=2, cards=6, house_size=()),
+    1: _BASE | dict(phala_years=6, phala_rules=1, house_rules=4),
+    2: _BASE | dict(phala_years=4, phala_rules=1, house_rules=3, windows=4, reasons=7, house_size=("nature",)),
+    3: _BASE | dict(phala_years=2, phala_rules=1, house_rules=2, windows=3, reasons=5, stream_reasons=2, cards=6,
+                    house_size=()),
 }  # fmt: skip
 
 
@@ -119,7 +123,22 @@ def _compare(ctx, section: Section) -> None:
     section.blocks += c.table(c.own("detail_compare", lang), head, said)
 
 
+def _practice(ctx, section: Section) -> None:
+    """The personality chapter closes with one table: each point to tend and its first practice."""
+    lang, seen, rows = ctx.lang, set(), []
+    for block in _walk(section.blocks):
+        if isinstance(block, Factor) and block.factor_id not in seen and block.actions:
+            seen.add(block.factor_id)
+            rows.append([block.what, block.actions[0], block.improves])
+    head = [c.own(k, lang) for k in ("col_point", "col_practice", "col_change")]
+    if rows:
+        section.blocks.append(Heading(text=c.own("detail_practice", lang), level=2, page_break=True))
+        section.blocks.append(Note(text=c.own("practice_intro", lang)))
+        section.blocks += c.table(c.own("detail_practice", lang), head, rows)
+
+
 ADJUST = {
+    "nature": _practice,
     "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped, "planets": _capped,
     "vargas": _sensitivity, "basic": _compare,
 }  # fmt: skip

@@ -1,0 +1,115 @@
+{
+  "input": {
+    "name": "नमुना सहा",
+    "gender": "female",
+    "birth": {
+      "birth_date": "1985-04-27",
+      "birth_time": "18:29",
+      "time_accuracy": "exact",
+      "latitude": 22.72,
+      "longitude": 75.86,
+      "utc_offset_minutes": 330
+    },
+    "complete": {
+      "compare": {
+        "moon_nakshatra": 3
+      },
+      "questions": [
+        "माझे करिअर कसे राहील?"
+      ]
+    }
+  },
+  "as_of": "2026-12-27",
+  "expect": {
+    "career": {
+      "career": "favourable",
+      "promotion": "favourable",
+      "foreign": "favourable"
+    },
+    "income": {
+      "income": "favourable",
+      "trading": "care",
+      "business": "favourable"
+    },
+    "family": {
+      "marriage": "mixed",
+      "children": "favourable"
+    },
+    "wealth": {
+      "wealth": "care",
+      "property": "favourable"
+    },
+    "windows": [
+      {
+        "chapter": "career",
+        "purpose": "promotion",
+        "start": "2030-04-17",
+        "end": "2030-05-01",
+        "tolerance_days": 86
+      },
+      {
+        "chapter": "career",
+        "purpose": "go_abroad",
+        "start": "2028-12-26",
+        "end": "2029-01-17",
+        "tolerance_days": 51
+      },
+      {
+        "chapter": "career",
+        "purpose": "settle_abroad",
+        "start": "2028-11-27",
+        "end": "2028-12-26",
+        "tolerance_days": 51
+      },
+      {
+        "chapter": "income",
+        "purpose": "business_start",
+        "start": "2028-04-09",
+        "end": "2028-07-24",
+        "tolerance_days": 18
+      },
+      {
+        "chapter": "income",
+        "purpose": "trading",
+        "start": "2028-04-09",
+        "end": "2028-07-24",
+        "tolerance_days": 18
+      },
+      {
+        "chapter": "family",
+        "purpose": "marriage",
+        "start": "2028-04-09",
+        "end": "2028-07-24",
+        "tolerance_days": 18
+      },
+      {
+        "chapter": "family",
+        "purpose": "children",
+        "start": "2030-12-09",
+        "end": "2031-02-17",
+        "tolerance_days": 25
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "property_purchase",
+        "start": "2028-07-24",
+        "end": "2028-11-27",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "investment",
+        "start": "2028-04-09",
+        "end": "2028-07-24",
+        "tolerance_days": 18
+      }
+    ],
+    "low_vargas": [
+      "D9",
+      "D10",
+      "D7",
+      "D24",
+      "D60"
+    ]
+  }
+}

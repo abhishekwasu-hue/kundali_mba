@@ -83,3 +83,17 @@ Built: engine `capacity`, verdict tempering and `personality`; optional track-re
 en) with factor cards in the existing report, the answers, the detailed patrika and the app; the personality chapter
 "Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
 Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.
+
+## Change order 18: complete patrika (PROMPT_18, 2026-12-27)
+
+Built: the complete patrika (95-105 A4 pages, flag `report_complete` off, not on sale until a price is set): chapter
+generators and one window engine (`engine/complete/`), builder with page budget, question answers, optional order-form
+details in the app, C4 validators, six fictional answer-key charts (`tests/fixtures/complete/`, page count checked in
+CI) and the review pack `docs/review/complete_patrika/`. Contract: `docs/modules/complete.md`.
+
+Owner tasks: set the price, store product ids and subscriber discount (`config/report_complete.yaml`, `product`);
+read the six Marathi PDFs and the Hindi and English one; give the common ashtakavarga table if it is to be printed
+beside the BPHS one (B1020); have an astrologer confirm the answer keys and the B1000-B1006 and B1030 defaults.
+
+Not done: PROMPT 17's shared and family views must drop the blocks marked "private" (B1052). No astrologer has checked
+the rules and no native speaker the Marathi and Hindi.
