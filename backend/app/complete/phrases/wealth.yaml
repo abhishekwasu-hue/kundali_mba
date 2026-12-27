@@ -1,0 +1,15 @@
+# C3.4: wealth, property and timing. The not_financial_advice sentence is always printed.
+not_financial_advice: {mr: "हे ज्योतिषीय मार्गदर्शन आहे, आर्थिक सल्ला नाही; निर्णयाआधी परवानाधारक सल्लागाराचा सल्ला घ्या.", hi: "यह ज्योतिषीय मार्गदर्शन है, वित्तीय सलाह नहीं; निर्णय से पहले लाइसेंस वाले सलाहकार से पूछें।", en: "This is astrological guidance, not financial advice; consult a licensed adviser before you decide."}
+label_asset_own_skill: {mr: "स्वतःचे कौशल्य", hi: "अपना कौशल", en: "your own skill"}
+label_asset_long_term_saving: {mr: "दीर्घकालीन बचत", hi: "लंबी अवधि की बचत", en: "long-term saving"}
+label_asset_property_land: {mr: "घर आणि जमीन", hi: "घर और ज़मीन", en: "property and land"}
+label_asset_gold: {mr: "सोने", hi: "सोना", en: "gold"}
+label_asset_business_capital: {mr: "व्यवसायातील भांडवल", hi: "व्यवसाय की पूँजी", en: "business capital"}
+label_asset_market_as_trade: {mr: "व्यापार म्हणून बाजार", hi: "व्यापार के रूप में बाज़ार", en: "market as a trade"}
+asset_suits: {mr: "{asset} या प्रकाराला तुमच्या कुंडलीत {level} आधार दिसतो.", hi: "{asset} को आपकी कुंडली में {level} आधार दिखता है।", en: "The chart shows {level} support for {asset} as a kind of asset."}
+consolidation_sade_sati: {mr: "{start} ते {end} साडेसाती आहे; नवे ओझे घेण्याआधी जे आहे ते नीट बांधा.", hi: "{start} से {end} तक साढ़ेसाती है; नया बोझ लेने से पहले जो है उसे ठीक से सँभालें।", en: "Sade Sati runs from {start} to {end}; secure what you hold before taking on anything new."}
+consolidation_ashtama_shani: {mr: "{start} ते {end} अष्टम शनी आहे; हा काळ बचत आणि स्थिरतेसाठी वापरा.", hi: "{start} से {end} तक अष्टम शनि है; यह समय बचत और स्थिरता के लिए रखें।", en: "Ashtama Shani runs from {start} to {end}; use this time for saving and for steadiness."}
+consolidation_period: {mr: "{start} ते {end} या {period} काळात मोठे निर्णय तपासून आणि टप्प्याटप्प्याने घ्या.", hi: "{start} से {end} तक {period} में अहम निर्णय जाँचकर और चरणों में लें।", en: "From {start} to {end}, during {period}, take weighty decisions in checked steps."}
+action_save_first: {mr: "खर्चाआधी ठरावीक रक्कम बाजूला काढून {asset} वाढवा.", hi: "खर्च से पहले एक तय हिस्सा अलग रखकर {asset} बढ़ाएँ।", en: "Set a fixed share aside before spending, and build up {asset}."}
+action_match_asset: {mr: "कुंडलीशी अधिक जुळणाऱ्या {asset} या प्रकाराचा आधी अभ्यास करा.", hi: "कुंडली से अधिक मेल खाने वाले {asset} का पहले अध्ययन करें।", en: "Study {asset} first, since it matches the chart best."}
+action_adviser: {mr: "महत्त्वाच्या गुंतवणुकीआधी परवानाधारक आर्थिक सल्लागाराशी बोला.", hi: "अहम निवेश से पहले लाइसेंस वाले वित्तीय सलाहकार से बात करें।", en: "Speak with a licensed financial adviser before an important investment."}

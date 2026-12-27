@@ -25,6 +25,7 @@ EMITTERS = {
         ("gochara", "engine.detailed.gochara"), ("birth", "engine.detailed.birthflags"),
         ("findings", "backend.findings.builder"), ("report_cards", "backend.narrator.karma_cards"),
         ("patrika", "backend.app.detailed.cards"),
+        ("complete", "engine.complete.income"),
     )
 }  # fmt: skip
 # the narrator's question conditions are read from its source: the kinds are literals there
