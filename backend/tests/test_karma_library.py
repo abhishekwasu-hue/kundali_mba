@@ -61,16 +61,27 @@ def test_card_checks_catch_fear_and_purchases():
     assert "fear wording" in found and "practice: no source" in found and "practice: wording" in found
 
 
-def test_an_older_text_with_a_scale_word_is_not_quoted():
-    """Cards stay universal even where a library of an earlier change order is not."""
+def test_the_older_libraries_carry_no_scale_words():
+    """Their texts are printed in the same reports and quoted on cards (K2.4)."""
     bad = [(i, field, lang) for i in list_factor_ids.rule_factor_ids() for field in ("text", "action")
            for lang in textcheck.LANGS
            if textcheck.scale_words((library.record(i).get(field) or {}).get(lang, ""), lang)]  # fmt: skip
-    assert bad  # if the older libraries are cleaned, this test can go
-    for i, _, lang in bad:
-        built = card([i], lang)
+    assert not bad
+
+
+def test_an_older_text_with_a_scale_word_is_not_quoted(monkeypatch):
+    """Cards stay universal even if such a library slips."""
+    rule = next(i for i in list_factor_ids.rule_factor_ids() if library.record(i).get("text"))
+    said = {"mr": "तुम्ही मोठी रक्कम सांभाळताना थोडे सावध राहावे.", "hi": "आप बड़ी रकम सँभालते समय थोड़े सावधान रहें।",
+            "en": "You may take extra care while handling a large sum."}  # fmt: skip
+    record = {**library.record(rule), "text": said, "action": said}
+    real = library.record
+    monkeypatch.setattr(library, "record", lambda i: record if i == rule else real(i))
+    for lang in textcheck.LANGS:
+        assert textcheck.scale_words(said[lang], lang)
+        built = card([rule], lang)
         assert textcheck.card_problems(built, lang) == []
-        assert built.what != built.why
+        assert said[lang] not in [built.what, *built.actions]
 
 
 def test_the_tool_passes():

@@ -45,7 +45,7 @@ class TrackRecord(BaseModel):
     past_results: Literal["good", "mixed", "poor"] | None = None
     systems: list[TrackSystem] = Field([], max_length=5)
     hard_times: Literal["recovered_stronger", "recovered", "still_recovering", "none_yet"] | None = None
-    hard_times_note: str = Field("", max_length=300)  # free text: redact before any LLM use
+    hard_times_note: str = Field("", max_length=300)  # free text: never sent to the model
 
 
 class Karma(BaseModel):

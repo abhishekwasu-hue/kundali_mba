@@ -5,6 +5,7 @@ import '../../charts/doc_chart.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/factor_card.dart';
 import '../pages.dart';
 import 'common.dart';
 import 'reports.dart';
@@ -199,50 +200,6 @@ class DocBlock extends StatelessWidget {
     );
   }
 
-  /// The guidance card of a weak point: what, why, daily life, what it can delay, what to do, what improves it.
-  Widget _factor(BuildContext context, Map<String, dynamic> f) {
-    final l = context.l;
-    final compact = f['compact'] == true;
-    final practice = f['practice'] as Map<String, dynamic>?;
-    final source = '${f['source']}';
-    Widget part(String label, String text) => Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(label, style: context.text.labelLarge?.copyWith(color: context.tokens.teal)),
-          Text(text),
-        ],
-      ),
-    );
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      padding: const EdgeInsets.only(left: 8),
-      decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: toneColor(context, 'low'), width: 3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          part(f['mixed'] == true ? l.karmaCardWatch : l.karmaCardWhat, '${f['what']}'),
-          if (source.isNotEmpty) Text('${l.dpSource}: $source', style: context.text.bodySmall),
-          if (!compact) ...[
-            part(l.karmaCardWhy, '${f['why']}'),
-            part(l.karmaCardDaily, '${f['daily']}'),
-            part(l.karmaCardReduces, '${f['reduces']}'),
-          ],
-          part(l.karmaCardActions, (f['actions'] as List).map((a) => '• $a').join('\n')),
-          if (practice != null) part(l.karmaCardPractice, '${practice['text']} (${practice['source']})'),
-          if (!compact) part(l.karmaCardImproves, '${f['improves']}'),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text('${f['closing']}', style: const TextStyle(fontStyle: FontStyle.italic)),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _table(BuildContext context) {
     final head = (block['head'] as List).cast<String>();
     final marked = (block['marked'] as List? ?? []).cast<int>();
@@ -308,7 +265,7 @@ class DocBlock extends StatelessWidget {
       case 'rule':
         return _rule(context, block);
       case 'factor':
-        return _factor(context, block);
+        return FactorCardView(card: block);
       case 'claim':
         final (mark, label) = switch (block['status']) {
           'met' => ('✓', l.dpMet),
@@ -330,7 +287,7 @@ class DocBlock extends StatelessWidget {
                 Text(name, style: context.text.labelLarge),
                 if ((rules as List).isEmpty) const Text('-'),
                 for (final r in rules.cast<Map<String, dynamic>>())
-                  r['type'] == 'factor' ? _factor(context, r) : _rule(context, r),
+                  r['type'] == 'factor' ? FactorCardView(card: r) : _rule(context, r),
               ],
             ],
           ),

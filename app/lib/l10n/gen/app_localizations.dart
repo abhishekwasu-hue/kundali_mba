@@ -9627,19 +9627,19 @@ abstract class AppLocalizations {
   /// No description provided for @karmaCondCurrentLevel.
   ///
   /// In en, this message translates to:
-  /// **'If you hold your current level and do not expand in a hurry.'**
+  /// **'This holds if you keep to your current level and do not expand in a hurry.'**
   String get karmaCondCurrentLevel;
 
   /// No description provided for @karmaCondOwnRules.
   ///
   /// In en, this message translates to:
-  /// **'If you keep following your own rules and written records.'**
+  /// **'This holds if you keep following your own rules and written records.'**
   String get karmaCondOwnRules;
 
   /// No description provided for @karmaCondRest.
   ///
   /// In en, this message translates to:
-  /// **'If you look after your sleep, food and rest.'**
+  /// **'This holds if you look after your sleep, food and rest.'**
   String get karmaCondRest;
 
   /// No description provided for @karmaOffsetNote.
@@ -9647,6 +9647,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your resilience and experience can offset much of this caution, though the caution still applies.'**
   String get karmaOffsetNote;
+
+  /// No description provided for @karmaOffsetResilience.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resilience can offset much of this caution, though the caution still applies.'**
+  String get karmaOffsetResilience;
+
+  /// No description provided for @karmaOffsetTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience and track record can offset much of this caution, though the caution still applies.'**
+  String get karmaOffsetTrack;
 
   /// No description provided for @karmaResilienceTitle.
   ///

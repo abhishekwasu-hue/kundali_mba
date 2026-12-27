@@ -129,6 +129,8 @@ def test_rules_answer_without_a_key_and_the_daily_limit(client, monkeypatch):
     pid = profile(client, me)
     first = ask(client, me, pid).json()
     assert first["source"] == "rules" and first["topic"] == "career" and first["answer"]
+    # change order 15: the guidance comes with the answer, never only its sentences
+    assert first["cards"] and all(c["actions"] for c in first["cards"]) and isinstance(first["notes"], list)
     assert first["ai_available"] is False and first["remaining"] == 1
     unclear = ask(client, me, pid, text="hmm what now then").json()
     assert unclear["answer"] is None and len(unclear["choices"]) == 2 and unclear["remaining"] == 1

@@ -230,7 +230,7 @@ lord_1_in_12: {strong: [[career, home, travel], [health, spiritual], [general]],
 lord_2_in_1: {strong: [[career, money, education], [money, home], [money]], medium: [[money], [money, home], [career, money, education]], weak: [[money], [health], [general]]}
 lord_2_in_2: {strong: [[money], [children, home], [money, education]], medium: [[money, marriage, home, health], [money, health], [general]], weak: [[money], [marriage, health], [career, money]]}
 lord_2_in_3: {strong: [[career, money, education], [money], [money, marriage]], medium: [[career, money, education], [money, marriage], [career, money, travel]], weak: [[money, spiritual, career], [money], [career]]}
-lord_2_in_4: {strong: [[money, home], [money, children, home], [money, education, home]], medium: [[money, home, health], [general], [money, home]], weak: [[home], [home], [children, home]]}
+lord_2_in_4: {strong: [[money, home], [money, children, home], [money, education, home]], medium: [[money, home, health], [general], [money, home]], weak: [[home], [money, home], [children, home]]}
 lord_2_in_5: {strong: [[money, education], [education, children], [general]], medium: [[money, education], [money, children, home, health], [money]], weak: [[money, education, home], [career, money], [spiritual]]}
 lord_2_in_6: {strong: [[money, spiritual], [general], [career]], medium: [[money, spiritual], [money, health], [money, home]], weak: [[general], [marriage], [money]]}
 lord_2_in_7: {strong: [[marriage, home], [career], [money, marriage]], medium: [[money, marriage], [money], [career]], weak: [[money], [money, marriage], [career, money]]}

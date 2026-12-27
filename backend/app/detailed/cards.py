@@ -10,6 +10,7 @@ import logging
 from backend import i18n
 from backend.karma import library, textcheck
 from backend.karma.contract import FactorCard, MissingGuidance, card
+from backend.narrator.karma_cards import offset_key
 from engine.karma import capacity, temper, years_of_practice
 
 from . import rules
@@ -132,7 +133,7 @@ def tempered(ctx, verdict: str) -> tuple[str | None, list[str]]:
         return None, []
     lang = ctx.lang
     notes = [i18n.t(key, lang) for key in found["conditions"]]
-    return i18n.t("karmaConsolidate", lang), [*notes, i18n.t("karmaOffsetNote", lang)]
+    return i18n.t("karmaConsolidate", lang), [*notes, i18n.t(offset_key(found["offsets"]), lang)]
 
 
 def practice_note(ctx, start) -> list[str]:

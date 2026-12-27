@@ -79,6 +79,16 @@ def walk(node, items: list[str], cells: list[str], cards: list[dict]) -> None:
             walk(value, items, cells, cards)
 
 
+def sections_of(name: str, data: dict) -> list[tuple[str, object]]:
+    """(section id, its part of the document), for the counts per section (K1.4)."""
+    if name == "patrika":
+        return [(s["id"], s) for s in data["sections"]]
+    part1 = data["part1"]
+    blocks = [(b["id"], b) for b in (part1.get("partb") or {}).get("blocks", [])]
+    rest = ("first_part", {k: v for k, v in part1.items() if k != "partb"})
+    return [rest, *blocks, *((s["id"].rstrip("0123456789").rstrip("_"), s) for s in data["sections"])]
+
+
 def report_of(case: dict, lang: str) -> dict:
     from backend.app.part1 import build_part1
     from backend.app.schemas import KundliRequest
@@ -132,6 +142,10 @@ def measure(job: tuple[dict, str]) -> dict:
             out[f"{name} items"] = len(items)
             out[f"{name} short items"] = sum(short(x, lang) for x in items)
             out[f"{name} short table cells"] = sum(short(x, lang) for x in cells)
+            for section, part in sections_of(name, data):
+                inside: list[str] = []
+                walk(part, inside, [], [])
+                out[f"section|{name}|{section}"] += sum(short(x, lang) for x in inside)
             out[f"{name} factor cards, full"] = sum(not c["compact"] for c in cards)
             out[f"{name} factor cards, short repeat"] = sum(c["compact"] for c in cards)
             text = json.dumps(data, ensure_ascii=False, default=str)
@@ -142,6 +156,7 @@ def measure(job: tuple[dict, str]) -> dict:
             if textcheck:
                 full = Counter(c["factor_id"] for c in cards if not c["compact"])
                 problems += [f"{name}: {i} printed {n} times in full" for i, n in full.items() if n > 1]
+                problems += [f"{name}: {i} never printed in full" for i in {c["factor_id"] for c in cards} - set(full)]
                 problems += [f"{name}: card {c['factor_id']} {p}" for c in cards
                              for p in textcheck.card_problems(c, lang)]  # fmt: skip
         problems += handler.found
@@ -162,7 +177,7 @@ def table(results: dict, before: dict | None) -> str:
         "or of technical terms only (the glossary is not counted); table cells are labels and are counted apart.",
         "",
     ]
-    names = list(results["totals"]["en"])
+    names = [n for n in results["totals"]["en"] if not n.startswith("section|")]
     head = ["Count"] + [f"{x} before | {x} after" if before else x for x in LANGS]
     lines += ["| " + " | ".join(head) + " |", "|" + "---|" * (1 + len(LANGS) * (2 if before else 1))]
     for name in names:
@@ -172,8 +187,24 @@ def table(results: dict, before: dict | None) -> str:
                 row.append(str(before["totals"][x].get(name, 0)))
             row.append(str(results["totals"][x].get(name, 0)))
         lines.append("| " + " | ".join(row) + " |")
-    lines += ["", "Births with a missing guidance entry, a card breaking the text rules or a card twice in full:",
-              f"{results['bad']}."]
+    lines += ["", "Births with a missing guidance entry, a card breaking the text rules, a card twice in full or short",
+              f"with no full one: {results['bad']}."]
+    sections: dict[str, None] = {}
+    for x in LANGS:
+        for totals in ([before["totals"][x]] if before else []) + [results["totals"][x]]:
+            sections.update(dict.fromkeys(n for n in totals if n.startswith("section|")))
+    lines += ["", "## Short items per section", ""]
+    lines += ["| Document | Section | " + " | ".join(head[1:]) + " |", "|" + "---|" * (len(head) + 1)]
+    for key in sections:
+        _, document, section = key.split("|")
+        row = []
+        for x in LANGS:
+            if before:
+                row.append(str(before["totals"][x].get(key, 0)))
+            row.append(str(results["totals"][x].get(key, 0)))
+        if any(v != "0" for v in row):
+            lines.append(f"| {document} | {section} | " + " | ".join(row) + " |")
+    lines += ["", "Sections not listed have none."]
     return "\n".join(lines) + "\n"
 
 
@@ -204,7 +235,7 @@ def main() -> int:
     seen = Counter(p for r in bad for p in set(r["problems"]))
     for p, n in seen.most_common(30):
         print(f"{n} x {p[:200]}")
-    order = list(found[0]["counts"])
+    order = list(dict.fromkeys(k for r in found for k in r["counts"]))
     results = {"births": len(people), "bad": len(bad), "totals": {x: {k: totals[x][k] for k in order} for x in LANGS}}
     print(f"{len(found)} documents pairs, {len(bad)} with problems")
     print(json.dumps(results["totals"]["en"], indent=1))

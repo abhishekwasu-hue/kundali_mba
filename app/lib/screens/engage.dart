@@ -8,6 +8,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/factor_card.dart';
 import 'consult/common.dart';
 import 'pages.dart';
 
@@ -229,6 +230,17 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
                   children: [
                     for (final p in (item['answer'] as List).cast<String>())
                       Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(p)),
+                    // the guidance is in the language of the answer, and so are its headings
+                    Localizations.override(
+                      context: context,
+                      locale: Locale('${item['lang'] ?? Localizations.localeOf(context).languageCode}'),
+                      child: Builder(
+                        builder: (context) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: FactorCardView.beneath(item['cards'], item['notes']),
+                        ),
+                      ),
+                    ),
                     if (item['source'] != 'care')
                       Text(item['source'] == 'ai' ? l.askByAi : l.askByRules, style: context.text.bodySmall),
                   ],

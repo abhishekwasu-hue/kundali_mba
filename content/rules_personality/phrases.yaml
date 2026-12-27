@@ -132,9 +132,9 @@ f.strength.moderate:
   hi: गणना के अनुसार {planet} मध्यम बल का है, इसलिए {theme} के मामलों में {quality} अभ्यास से बेहतर उभरते हैं।
   en: By calculation {planet} has middling strength, so practice brings out {quality} in matters of {theme}.
 f.dignity:
-  mr: '{planet} राशीच्या दृष्टीने {dignity} स्थितीत आहे, म्हणजे ती रास {quality} यांना {effect}.'
-  hi: '{planet} राशि के हिसाब से {dignity} स्थिति में है, यानी वह राशि {quality} को {effect}।'
-  en: '{planet} is placed as "{dignity}", which means that for {quality} that sign {effect}.'
+  mr: 'राशीच्या दृष्टीने {planet} ची स्थिती “{dignity}” अशी आहे, म्हणजे ती रास {quality} यांना {effect}.'
+  hi: 'राशि के हिसाब से {planet} की स्थिति “{dignity}” है, यानी वह राशि {quality} को {effect}।'
+  en: 'By its sign, {planet} is placed as "{dignity}": where {quality} are concerned, that sign {effect}.'
 eff.exalted:
   mr: सर्वात जास्त आधार देते
   hi: सबसे अधिक सहारा देती है
@@ -583,3 +583,7 @@ r.summary_good:
   mr: तुमची सावरण्याची आणि टिकून राहण्याची क्षमता {level} आहे आणि तिला {list} यांचा आधार आहे.
   hi: आपकी सँभलने और टिके रहने की क्षमता {level} है और उसे {list} का सहारा है।
   en: Your ability to recover and stay the course (resilience) is {level}, supported by {list}.
+r.points:
+  mr: '{value} आधार गुण'
+  hi: '{value} सहारा अंक'
+  en: '{value} support points'

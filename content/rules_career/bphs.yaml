@@ -1063,7 +1063,7 @@
   cancels: []
   fields: []
 - id: cr.bphs.24.68
-  text: {mr: मोठा खर्च लक्षात घेऊन नियोजन करावे लागते., hi: भारी खर्च को ध्यान में रखकर योजना बनानी पड़ती है।, en: Heavy expense is the main theme to plan for.}
+  text: {mr: वाढता खर्च लक्षात घेऊन नियोजन करावे लागते., hi: भारी खर्च को ध्यान में रखकर योजना बनानी पड़ती है।, en: Heavy expense is the main theme to plan for.}
   source: {work: BPHS, chapter: '24', verses: '144', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when: {house: 12, lord_in: 12}
   domain: wealth_retention

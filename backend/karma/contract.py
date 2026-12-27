@@ -53,6 +53,46 @@ class MissingGuidance(LookupError):
     pass
 
 
+# "why the chart says so" for a quoted record, from the chart fact the record was matched on (K2.1)
+_WHY = {
+    ("planet", "sign"): {
+        "mr": "तुमच्या कुंडलीत {planet} {sign} राशीत आहे आणि हा मुद्दा त्या स्थितीवरून वाचला आहे.",
+        "hi": "आपकी कुंडली में {planet} {sign} राशि में है और यह बात उसी स्थिति से पढ़ी गई है।",
+        "en": "In your chart {planet} stands in the sign {sign}, and this point is read from that.",
+    },
+    ("planet", "house"): {
+        "mr": "तुमच्या कुंडलीत {planet} {house}व्या भावात आहे आणि हा मुद्दा त्या स्थितीवरून वाचला आहे.",
+        "hi": "आपकी कुंडली में {planet} {house}वें भाव में है और यह बात उसी स्थिति से पढ़ी गई है।",
+        "en": "In your chart {planet} sits in house {house}, and this point is read from that.",
+    },
+    ("in_house", "lord_of"): {
+        "mr": "तुमच्या कुंडलीत {lord_of}व्या भावाचा स्वामी {in_house}व्या भावात आहे आणि हा मुद्दा त्यावरून वाचला आहे.",
+        "hi": "आपकी कुंडली में {lord_of}वें भाव का स्वामी {in_house}वें भाव में है और यह बात उसी से पढ़ी गई है।",
+        "en": "In your chart the ruler of house {lord_of} sits in house {in_house}, and this point is read from that.",
+    },
+}
+
+
+def _placed_why(rule: dict | None, lang: str) -> str:
+    when = (rule or {}).get("when")
+    if not isinstance(when, dict):
+        return ""
+    template = next((v for k, v in _WHY.items() if set(k) == set(when)), None)
+    if template is None:
+        return ""
+    values = {
+        k: i18n.planet(v, lang) if k == "planet" else i18n.sign(v, lang) if k == "sign" else i18n.num(v, lang)
+        for k, v in when.items()
+    }
+    return template[lang].format(**values)
+
+
+def _localised(source: str, lang: str) -> str:
+    from backend.app.detailed.rules import localise_source  # that package imports this module
+
+    return localise_source(source, lang) if source else ""
+
+
 def _source(source: dict | None) -> str:
     if not source:
         return ""
@@ -78,11 +118,12 @@ def card(rule_ids: list[str], lang: str, facts: dict | None = None) -> FactorCar
         said = ""
     if said and textcheck.too_short(said, lang):
         said = f"{_SHORT_RULE[lang]} {said}"
-    what = facts.get("what") or said or t(entry.term)
-    why = facts.get("why") or (t(entry.term) if said else i18n.t("karmaWhyComputed", lang))
+    what = textcheck.standalone(facts.get("what") or said, lang) or t(entry.term)
+    why = facts.get("why") or _placed_why(rule, lang) or (t(entry.term) if said else i18n.t("karmaWhyComputed", lang))
+    why = textcheck.ordinals(why, lang)
     source = facts.get("source")
     if source is None:
-        source = _source(rule.get("source") if rule else entry.source and entry.source.model_dump())
+        source = _localised(_source(rule.get("source") if rule else entry.source and entry.source.model_dump()), lang)
     # a rule's own action is used only when it is a full, scale-neutral sentence in every language
     action = (rule or {}).get("action")
     usable = action and not any(textcheck.too_short(action[x], x) or textcheck.scale_words(action[x], x)
@@ -94,7 +135,7 @@ def card(rule_ids: list[str], lang: str, facts: dict | None = None) -> FactorCar
     if not compact and entry.practice_ref:
         r = library.record(entry.practice_ref)
         if r and r["source"]["status"] == "read":
-            practice = Practice(text=r["text"][lang], source=_source(r["source"]))
+            practice = Practice(text=r["text"][lang], source=_localised(_source(r["source"]), lang))
     return FactorCard(
         factor_id=entry.id,
         rule_ids=list(rule_ids),

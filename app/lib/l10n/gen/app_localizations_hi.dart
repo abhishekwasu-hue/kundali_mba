@@ -5019,17 +5019,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get karmaConsolidate => 'चुनौती भरा: मज़बूती लाने और धीरे-धीरे बढ़ने का समय';
 
   @override
-  String get karmaCondCurrentLevel => 'यदि आप मौजूदा स्तर पर टिके रहें और जल्दबाज़ी में विस्तार न करें।';
+  String get karmaCondCurrentLevel => 'यह तब लागू होता है जब आप मौजूदा स्तर पर टिकें और जल्दबाज़ी में विस्तार न करें।';
 
   @override
-  String get karmaCondOwnRules => 'यदि आप अपने तय नियम और लिखित हिसाब निभाते रहें।';
+  String get karmaCondOwnRules => 'यह तब लागू होता है जब आप अपने तय नियम और लिखित हिसाब निभाते रहें।';
 
   @override
-  String get karmaCondRest => 'यदि आप नींद, भोजन और आराम का ध्यान रखें।';
+  String get karmaCondRest => 'यह तब लागू होता है जब आप नींद, भोजन और आराम का ध्यान रखें।';
 
   @override
   String get karmaOffsetNote =>
       'आपकी सहनशक्ति और अनुभव इस सावधानी का काफ़ी बोझ हल्का कर सकते हैं; फिर भी सतर्कता ज़रूरी है।';
+
+  @override
+  String get karmaOffsetResilience =>
+      'आपकी सँभलने की क्षमता इस सावधानी का काफ़ी बोझ हल्का कर सकती है; फिर भी सतर्कता ज़रूरी है।';
+
+  @override
+  String get karmaOffsetTrack =>
+      'आपका अनुभव और अब तक का सफ़र इस सावधानी का काफ़ी बोझ हल्का कर सकते हैं; फिर भी सतर्कता ज़रूरी है।';
 
   @override
   String get karmaResilienceTitle => 'सँभलने की क्षमता';

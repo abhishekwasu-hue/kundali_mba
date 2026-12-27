@@ -1234,6 +1234,10 @@ class _Composer:
                 if any(self.adverse(conditions) for _, conditions, _ in paragraph.links):
                     paragraph.notes = deck.temper_notes()
         karma_cards.compact([p.cards for s in sections for p in s.paragraphs], self.lang)
+        if deck.tempered["label"]:  # the tables of these answers hold periods that are running or coming
+            words, label = karma_cards.care_words(self.lang), i18n.t("karmaConsolidate", self.lang)
+            for table in (t for s in sections for t in s.tables or []):
+                karma_cards.relabel(table.__dict__, words, label)
 
     def adverse(self, conditions: list[str]) -> bool:
         """Whether a sentence reads a period as one for care."""

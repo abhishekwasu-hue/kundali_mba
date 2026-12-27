@@ -5019,17 +5019,25 @@ class AppLocalizationsMr extends AppLocalizations {
   String get karmaConsolidate => 'आव्हानात्मक: बळकटी आणण्याचा आणि हळूहळू वाढण्याचा काळ';
 
   @override
-  String get karmaCondCurrentLevel => 'तुम्ही सध्याच्या पातळीवर स्थिर राहिलात आणि घाईने वाढ केली नाही तर.';
+  String get karmaCondCurrentLevel => 'सध्याची पातळी टिकवून घाईने वाढ न केल्यास हे लागू होते.';
 
   @override
-  String get karmaCondOwnRules => 'तुम्ही स्वतः ठरवलेले नियम आणि नोंदी पाळल्या तर.';
+  String get karmaCondOwnRules => 'स्वतः ठरवलेले नियम आणि नोंदी पाळत राहिल्यास हे लागू होते.';
 
   @override
-  String get karmaCondRest => 'तुम्ही झोप, आहार आणि विश्रांती यांची काळजी घेतली तर.';
+  String get karmaCondRest => 'झोप, आहार आणि विश्रांती यांची काळजी घेतल्यास हे लागू होते.';
 
   @override
   String get karmaOffsetNote =>
       'तुमची सहनशक्ती आणि अनुभव या काळजीचा बराच भार हलका करू शकतात; तरीही सावधगिरी लागू राहते.';
+
+  @override
+  String get karmaOffsetResilience =>
+      'तुमची सावरण्याची क्षमता या काळजीचा बराच भार हलका करू शकते; तरीही सावधगिरी लागू राहते.';
+
+  @override
+  String get karmaOffsetTrack =>
+      'तुमचा अनुभव आणि आतापर्यंतची वाटचाल या काळजीचा बराच भार हलका करू शकतात; तरीही सावधगिरी लागू राहते.';
 
   @override
   String get karmaResilienceTitle => 'सावरण्याची क्षमता';

@@ -5030,17 +5030,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get karmaConsolidate => 'Challenging: a period to consolidate and grow slowly';
 
   @override
-  String get karmaCondCurrentLevel => 'If you hold your current level and do not expand in a hurry.';
+  String get karmaCondCurrentLevel => 'This holds if you keep to your current level and do not expand in a hurry.';
 
   @override
-  String get karmaCondOwnRules => 'If you keep following your own rules and written records.';
+  String get karmaCondOwnRules => 'This holds if you keep following your own rules and written records.';
 
   @override
-  String get karmaCondRest => 'If you look after your sleep, food and rest.';
+  String get karmaCondRest => 'This holds if you look after your sleep, food and rest.';
 
   @override
   String get karmaOffsetNote =>
       'Your resilience and experience can offset much of this caution, though the caution still applies.';
+
+  @override
+  String get karmaOffsetResilience =>
+      'Your resilience can offset much of this caution, though the caution still applies.';
+
+  @override
+  String get karmaOffsetTrack =>
+      'Your experience and track record can offset much of this caution, though the caution still applies.';
 
   @override
   String get karmaResilienceTitle => 'Resilience';

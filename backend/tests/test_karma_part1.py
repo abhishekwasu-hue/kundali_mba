@@ -108,11 +108,11 @@ def test_strong_track_record_tempers_without_removing(guidance):
     assert not any(n for g in groups(plain) for n in g["notes"])
 
 
-def test_hard_times_note_is_redacted_before_any_model_use():
-    data = _request(track={"hard_times_note": "Asha Rao of Pune, born 1 September 1942, call 9876543210"})
+def test_hard_times_note_is_never_sent_to_the_model():
+    data = _request(track={"hard_times_note": "Asha Rao of Pune, born 1 September 1942, call 9876543210, a hard loss"})
     chart, transits, report = compute(data.birth, AS_OF)
     person = person_of(data)
     person.private_name, person.private_places = data.name, ("Pune",)
     sent = str(llm.payload(chart, transits, report, person)["person"]["track"])
-    for private in ("Asha", "Rao", "Pune", "September", "1942", "9876543210"):
+    for private in ("Asha", "Rao", "Pune", "September", "1942", "9876543210", "hard loss"):
         assert private not in sent

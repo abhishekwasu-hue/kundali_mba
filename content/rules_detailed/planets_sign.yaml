@@ -932,7 +932,7 @@
   polarity: care
   themes: *id100
   part: null
-  text: {mr: 'तसेच मत्सर, वाद आणि मोठे कर्ज याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही ईर्ष्या, विवाद और भारी ऋण पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to jealousy, argument and heavy debt.'}
+  text: {mr: 'तसेच मत्सर, वाद आणि वाढते कर्ज याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही ईर्ष्या, विवाद और भारी ऋण पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to jealousy, argument and heavy debt.'}
   action: *id101
   source: *id110
 - id: ps.venus.sagittarius.1
@@ -956,7 +956,7 @@
   polarity: care
   themes: *id100
   part: null
-  text: {mr: 'तसेच मोठा खर्च, प्रामाणिकपणा आणि सत्कर्म याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही भारी खर्च, ईमानदारी और सत्कर्म पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to heavy expenses, honesty and good works.'}
+  text: {mr: 'तसेच वाढता खर्च, प्रामाणिकपणा आणि सत्कर्म याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही भारी खर्च, ईमानदारी और सत्कर्म पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to heavy expenses, honesty and good works.'}
   action: *id101
   source: *id112
 - id: ps.venus.aquarius.1

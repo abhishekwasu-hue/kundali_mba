@@ -157,6 +157,9 @@ TABLE_NOTES = {"houses12": "verdict", "strength": "verdict", "antardasha": "tone
                "career_advice": "tone"}  # fmt: skip
 
 
+TEMPERED_TABLES = ("antardasha", "pratyantar", "career_timing", "career_advice")
+
+
 def _karma_blocks(blocks: list[dict], deck, trace: Trace, reader) -> None:
     """Change order 15: the cards beneath every weakening factor of the blocks, the tempering and experience notes,
     a sentence under each table of verdicts, and the chapter on the person's nature after the summary."""
@@ -175,6 +178,12 @@ def _karma_blocks(blocks: list[dict], deck, trace: Trace, reader) -> None:
             if (start := group.pop("start", None)) is not None:
                 adverse = group.pop("verdict") == "care"
                 group["notes"] = (deck.temper_notes() if adverse else []) + deck.experience_note(start)
+        past = [set(table.pop("past", ())) for table in block["tables"]]
+        if deck.tempered["label"] and block["id"] in TEMPERED_TABLES:
+            words, label = karma_cards.care_words(deck.lang), i18n.t("karmaConsolidate", deck.lang)
+            changed = [karma_cards.relabel(t, words, label, p) for t, p in zip(block["tables"], past, strict=True)]
+            if any(changed) and not block.get("notes"):
+                block["notes"] = deck.temper_notes()
         if key := TABLE_NOTES.get(block["id"]):
             for table in block["tables"]:
                 table["note"] = karma_cards.note(key, deck.lang)
@@ -182,7 +191,7 @@ def _karma_blocks(blocks: list[dict], deck, trace: Trace, reader) -> None:
             periods = reader.r["dasha"]
             care = next((p for p in periods if p["verdict"] == "care"), None)
             good = next((p for p in periods if p["verdict"] == "favourable" and p["start"] > deck.today), None)
-            block["notes"] = (deck.temper_notes() if care else []) + (
+            block["notes"] = (block.get("notes") or (deck.temper_notes() if care else [])) + (
                 deck.experience_note(good["start"]) if good else [])  # fmt: skip
     printed = [x for b in blocks for x in [*b["lines"], *(y for g in b["groups"] for y in g["lines"])]]
     if chapter := karma_cards.nature_block(deck, trace, printed):

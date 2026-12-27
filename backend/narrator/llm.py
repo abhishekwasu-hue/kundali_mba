@@ -111,8 +111,7 @@ def outgoing(person: Person, private: Private) -> Person:
         "other_activities": [clean(a) for a in person.other_activities],
         "wake_time": person.wake_time if re.fullmatch(r"\d{1,2}:\d\d", person.wake_time) else "",
         "questions": [q.model_copy(update={"text": clean(q.text)}) for q in person.questions],
-        "track": person.track and {
-            **person.track, "hard_times_note": clean(person.track.get("hard_times_note", ""))},
+        "track": person.track and {**person.track, "hard_times_note": ""},  # nothing reads it: it is never sent
         "private_name": "", "private_places": (),
     })  # fmt: skip
 

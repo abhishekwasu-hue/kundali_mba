@@ -29,7 +29,7 @@
   themes: [finance, mind]
   part: null
   text: {en: 'A heavy, congested feeling and money leaks can cloud judgement, so move slowly on big matters.', mr: 'जडपणा, सर्दी आणि पैशाची गळती निर्णयक्षमता धूसर करू शकते, म्हणून मोठ्या बाबीत सावकाश चला.', hi: 'भारीपन, कफ और धन-रिसाव निर्णय धुँधला कर सकते हैं, इसलिए बड़े मामलों में धीमे चलें।'}
-  action: {en: Do not lend or borrow anything sizeable in these weeks., mr: या आठवड्यांत मोठी रक्कम उसनी देऊ वा घेऊ नका., hi: इन हफ़्तों में बड़ी रकम न उधार दें न लें।}
+  action: {en: Do not lend or borrow anything sizeable in these weeks., mr: या आठवड्यांत नेहमीपेक्षा जास्त रक्कम उसनी देऊ वा घेऊ नका., hi: इन हफ़्तों में हमेशा से ज़्यादा रकम न उधार दें न लें।}
   source: {work: BPHS, chapter: 61, verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.sun.jupiter
   when: {ad: sun, pd: jupiter}
@@ -404,7 +404,7 @@
   polarity: mixed
   themes: [venture, spending]
   part: null
-  text: {en: A clever idea may take shape at a high cost and with tiring social demands., mr: 'हुशार कल्पना आकार घेऊ शकते, मात्र मोठा खर्च आणि थकवणाऱ्या सामाजिक मागण्यांसह.', hi: 'चतुर विचार आकार ले सकता है, पर बड़े खर्च और थकाने वाली सामाजिक माँगों के साथ।'}
+  text: {en: A clever idea may take shape at a high cost and with tiring social demands., mr: 'हुशार कल्पना आकार घेऊ शकते, मात्र भरपूर खर्च आणि थकवणाऱ्या सामाजिक मागण्यांसह.', hi: 'चतुर विचार आकार ले सकता है, पर बड़े खर्च और थकाने वाली सामाजिक माँगों के साथ।'}
   action: {en: Cost the new venture before announcing it., mr: नव्या उपक्रमाचा खर्च मांडूनच घोषणा करा., hi: नए काम की लागत आँककर ही घोषणा करें।}
   source: {work: BPHS, chapter: 61, verses: '52', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.saturn.mars

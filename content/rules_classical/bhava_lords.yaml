@@ -1148,6 +1148,6 @@
   polarity: care
   themes: [expenses]
   part: null
-  text: {mr: 'मोठा खर्च, शारीरिक अस्वस्थता आणि चिडचिड यांकडे लक्ष द्या; एकांत साधना मात्र शांती देऊ शकते.', hi: 'भारी खर्च, शारीरिक बेचैनी और चिड़चिड़ाहट पर ध्यान दें; एकांत साधना शांति दे सकती है।', en: 'Heavy outgo, physical unease and irritability need watching, while quiet practice can bring calm.'}
+  text: {mr: 'वाढता खर्च, शारीरिक अस्वस्थता आणि चिडचिड यांकडे लक्ष द्या; एकांत साधना मात्र शांती देऊ शकते.', hi: 'भारी खर्च, शारीरिक बेचैनी और चिड़चिड़ाहट पर ध्यान दें; एकांत साधना शांति दे सकती है।', en: 'Heavy outgo, physical unease and irritability need watching, while quiet practice can bring calm.'}
   action: {mr: झोपेची ठरावीक वेळ ठेवा आणि महिन्याच्या खर्चाची वरची मर्यादा लिहा., hi: सोने का समय तय रखें और महीने के खर्च की ऊपरी सीमा लिखें।, en: Keep a fixed bedtime and write a monthly spending ceiling.}
   source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '144', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}

@@ -38,7 +38,7 @@ strength_mild:
     en: "The combined reckoning of its strength, divisional places and state shows this planet with less power."
 house_weak:
   what:
-    mr: "{h} याला आधार कमी आहे, म्हणून {theme} या बाबतीत तुम्हाला थोडे जास्त प्रयत्न करावे लागू शकतात."
+    mr: "{h}ाला आधार कमी आहे, म्हणून {theme} या बाबतीत तुम्हाला थोडे जास्त प्रयत्न करावे लागू शकतात."
     hi: "{h} को सहारा कम है, इसलिए {theme} के मामलों में आपको कुछ अधिक प्रयास करना पड़ सकता है।"
     en: "The {h} has less support, so matters of {theme} may ask for more effort from you."
   why:
@@ -120,5 +120,6 @@ fact:
   occupant: {mr: "{p} {h}व्या भावात आहे", hi: "{p} {h}वें भाव में है", en: "{p} sits in house {h}"}
   aspect: {mr: "{p} {h}व्या भावावर दृष्टी टाकतो", hi: "{p} {h}वें भाव को देखता है", en: "{p} looks at house {h}"}
   sits: {mr: "या काळाचा स्वामी {p} {h}व्या भावात आहे", hi: "इस काल का स्वामी {p} {h}वें भाव में है", en: "{p}, lord of this period, sits in house {h}"}
+  sits_rules: {mr: "या काळाचा स्वामी {p} {h}व्या भावात असून {r}व्या भावाचा स्वामी आहे", hi: "इस काल का स्वामी {p} {h}वें भाव में है और {r}वें भाव का स्वामी है", en: "{p}, lord of this period, sits in house {h} and rules house {r}"}
   rules: {mr: "या काळाचा स्वामी {p} {h}व्या भावाचा स्वामी आहे", hi: "इस काल का स्वामी {p} {h}वें भाव का स्वामी है", en: "{p}, lord of this period, rules house {h}"}
   period: {mr: "{p} हा या काळाचा स्वामी आहे", hi: "{p} इस काल का स्वामी है", en: "{p} is the lord of this period"}

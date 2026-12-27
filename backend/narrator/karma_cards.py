@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
-from backend.karma import library
+from backend.karma import library, textcheck
 from backend.karma.contract import MissingGuidance, card
 from backend.narrator import depth_section
 from backend.narrator.career_section import SPECULATION
@@ -80,18 +80,22 @@ class Deck:
         node = phrases()
         for key in path:
             node = node[key]
-        return node[self.lang].format(**values)
+        return textcheck.ordinals(node[self.lang].format(**values), self.lang)
 
     # -- cards ----------------------------------------------------------------------------------------------------
     def chart_why(self, conditions) -> str:
         """The chart facts a line was read from, as one sentence; "" when none can be named."""
-        found: list[str] = []
+        matched: list[tuple[str, dict]] = []
         for key, pattern in _FACTS:
             for c in conditions:
-                if len(found) < 2 and (m := pattern.match(c)):
+                if len(matched) < 2 and (m := pattern.match(c)):
                     values = {k: i18n.planet(v, self.lang) if k == "p" else i18n.num(int(v), self.lang)
                               for k, v in m.groupdict().items()}  # fmt: skip
-                    found.append(self.say("fact", key, **values))
+                    matched.append((key, values))
+        keys = [k for k, _ in matched]
+        if keys == ["sits", "rules"] and matched[0][1]["p"] == matched[1][1]["p"]:  # said once, not twice
+            matched = [("sits_rules", matched[0][1] | {"r": matched[1][1]["h"]})]
+        found = [self.say("fact", key, **values) for key, values in matched]
         if not found:
             return ""
         return self.say("fact", "lead", facts=f" {self.say('fact', 'and')} ".join(dict.fromkeys(found)))
@@ -209,7 +213,7 @@ class Deck:
             return [label]
         self._told_temper = True
         conditions = " ".join(i18n.t(k, self.lang) for k in self.tempered["conditions"])
-        return [f"{label} {conditions}", i18n.t("karmaOffsetNote", self.lang)]
+        return [f"{label} {conditions}", i18n.t(offset_key(self.tempered["offsets"]), self.lang)]
 
     def experience_note(self, start: date) -> list[str]:
         years = self.capacity["track"]["facts"].get("years_in_field")
@@ -224,15 +228,48 @@ def unique(cards: list[dict]) -> list[dict]:
     return [c for c in cards if not ((key := (c["factor_id"], c["what"])) in seen or seen.add(key))]
 
 
+def offset_key(offsets: list[str]) -> str:
+    """Which of the two softens the caution: nothing about experience is said when no track record was given."""
+    track = any(x.startswith("track.") for x in offsets)
+    resilient = any(not x.startswith("track.") for x in offsets)
+    return "karmaOffsetNote" if track and resilient else "karmaOffsetTrack" if track else "karmaOffsetResilience"
+
+
+def relabel(table: dict, care_words: tuple[str, ...], label: str, skip: set[int] = frozenset()) -> bool:
+    """K3.2 in a table of readings: a care reading of a period that is not over reads as the tempered label."""
+    found = False
+    for i, row in enumerate(table["rows"]):
+        if i in skip:
+            continue
+        for k, cell in enumerate(row):
+            for word in care_words:
+                if isinstance(cell, str) and (cell == word or f": {word}" in cell):
+                    row[k] = label if cell == word else cell.replace(f": {word}", f": {label}")
+                    cell, found = row[k], True
+    return found
+
+
+def care_words(lang: str) -> tuple[str, ...]:
+    """The words the two report writers print for a care reading."""
+    from backend.narrator import career_section
+
+    return (depth_section.phrases()["value"]["care"][lang], career_section.phrases()["tone"]["care"][lang])
+
+
 def compact(groups, lang: str) -> None:
     """A guidance entry printed once in full; after that what is weak, one action and a pointer. `groups`: the card
     lists in the order they are printed."""
     seen: dict[str, set[str]] = {}
+    full: set[str] = set()
     for cards in groups:
         kept = []
         for c in cards:
             told = seen.get(c["factor_id"])
-            if told is None:
+            if not c["compact"] and c["factor_id"] not in full:  # a short card before it never takes its place
+                full.add(c["factor_id"])
+                seen.setdefault(c["factor_id"], set()).add(c["what"])
+                kept.append(c)
+            elif told is None:
                 seen[c["factor_id"]] = {c["what"]}
                 kept.append(c)
             elif c["what"] not in told:

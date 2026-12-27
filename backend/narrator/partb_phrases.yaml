@@ -158,7 +158,7 @@ doshas:
     jupiter_conjunct: {mr: "गुरू मंगळासोबत आहे", hi: "गुरु मंगल के साथ है", en: "Jupiter is with Mars"}
     jupiter_aspect: {mr: "गुरूची मंगळावर दृष्टी आहे", hi: "गुरु की मंगल पर दृष्टि है", en: "Jupiter aspects Mars"}
     moon_conjunct: {mr: "चंद्र मंगळासोबत आहे", hi: "चंद्र मंगल के साथ है", en: "the Moon is with Mars"}
-  rule: {mr: "या कुंडलीत लागू होणारा निरसनाचा नियम: {rules}.", hi: "निरसन का नियम: {rules}।", en: "Cancelling rule: {rules}."}
+  rule: {mr: "या कुंडलीत लागू होणारा निरसनाचा नियम: {rules}.", hi: "इस कुंडली में लागू होने वाला निरसन का नियम: {rules}।", en: "The cancelling rule that applies here: {rules}."}
   rule_source: {mr: "हे निरसन-नियम परंपरेत प्रचलित आहेत; त्यांचा आधार दुय्यम ग्रंथांत आढळतो.", hi: "ये निरसन नियम परंपरा में प्रचलित हैं; इनका आधार द्वितीयक ग्रंथों में मिलता है।", en: "These cancelling rules are a widely followed tradition known from secondary sources."}
   cancelled_ref: {mr: "{ref} दिसणारी स्थिती निरस्त मानली जाते: {rules}.", hi: "{ref} दिखने वाली स्थिति निरस्त मानी जाती है: {rules}।", en: "{ref}, the placement is treated as cancelled: {rules}."}
   no_lagna: {mr: "जन्मवेळ माहीत नसल्याने लग्नापासूनची तपासणी केलेली नाही; हा निष्कर्ष फक्त चंद्र आणि शुक्रापासूनचा आहे.", hi: "जन्म समय पता न होने से लग्न से जाँच नहीं की गई; यह निष्कर्ष केवल चंद्र और शुक्र से है।", en: "Without a birth time the lagna is not checked; this result is from the Moon and Venus only."}
@@ -199,8 +199,8 @@ birth_time:
     sade_sati: {mr: "साडेसाती", hi: "साढ़ेसाती", en: "Sade Sati"}
     timing: {mr: "काळाचे अंदाज", hi: "समय के अनुमान", en: "timing"}
   near_sunrise: {mr: "जन्म सूर्योदयाच्या जवळचा आहे, त्यामुळे वार आणि लग्न नीट पडताळा.", hi: "जन्म सूर्योदय के पास का है, इसलिए वार और लग्न ध्यान से जाँचें।", en: "The birth was close to sunrise, so the weekday and lagna deserve a second look."}
-  near_sunset: {mr: "जन्म सूर्यास्ताच्या जवळचा आहे.", hi: "जन्म सूर्यास्त के पास का है।", en: "The birth was close to sunset."}
-  edge: {mr: "लग्न राशीच्या सीमेजवळ आहे.", hi: "लग्न राशि की सीमा के पास है।", en: "The lagna lies close to the edge of its sign."}
+  near_sunset: {mr: "जन्म सूर्यास्ताच्या जवळचा आहे, म्हणून जन्मवेळ एकदा पडताळून पाहा.", hi: "जन्म सूर्यास्त के पास का है, इसलिए जन्म समय एक बार जाँच लें।", en: "The birth was close to sunset, so please confirm the birth time once."}
+  edge: {mr: "लग्न राशीच्या सीमेजवळ आहे, म्हणून जन्मवेळ एकदा पडताळून पाहा.", hi: "लग्न राशि की सीमा के पास है, इसलिए जन्म समय एक बार जाँच लें।", en: "The lagna lies close to the edge of its sign, so please confirm the birth time once."}
 yogas:
   strength:
     strong: {mr: "प्रबळ", hi: "प्रबल", en: "strong"}

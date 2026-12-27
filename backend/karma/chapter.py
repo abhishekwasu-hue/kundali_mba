@@ -9,11 +9,12 @@ from functools import lru_cache
 import yaml
 
 from backend import i18n
-from backend.karma import contract, library
+from backend.karma import contract, library, textcheck
 from backend.narrator.transit_section import phrases as transit_phrases
 from engine.constants import PLANETS, SIGN_LORDS, SIGNS, VIMSHOTTARI
 from engine.karma import capacity as build_capacity
 from engine.karma import personality as build_personality
+from engine.karma.factors import Facts
 from engine.karma.personality import SYNTHESIS
 from engine.models import Chart
 from engine.positions import dignity
@@ -55,7 +56,7 @@ class _Writer:
 
     # -- small helpers
     def p(self, key: str, **values) -> str:
-        return _file("phrases")[key][self.lang].format(**values)
+        return textcheck.ordinals(_file("phrases")[key][self.lang].format(**values), self.lang)
 
     def num(self, value) -> str:
         return i18n.num(value, self.lang)
@@ -300,13 +301,12 @@ class _Writer:
         care = record.get("care")
         if care:
             theme = _by_id("themes")[care["theme"]]
-            why = self.cite(record["source"])
             what = care["text"][self.lang]
             systems = self.cap["track"]["facts"].get("systems", [])
             if theme["answered_by"] in systems:
                 system = i18n.t(SYSTEMS[theme["answered_by"]], self.lang)
                 what = f"{what} {self.p('contradicted', system=system)}"
-            why = " ".join([self.sentence(item["factors"][0])[0], f"({why})"])
+            why = self.sentence(item["factors"][0])[0]
             out.append(self.theme_card(care["theme"], [record["id"]], what, why, self.cite(record["source"])))
         return out
 
@@ -474,6 +474,7 @@ class _Writer:
             if i["value"] == "mild"
             for c in i["condition_ids"]
         }
+        facts = Facts(self.chart, self.as_of)
         for row in self.cap["maturity"]:
             p = row["planet"]
             if (row["weak"] or p in mild) and p not in covered:
@@ -486,6 +487,13 @@ class _Writer:
                     else f"c.{p}.dignity.debilitated"
                 )
                 wanted[cid] = {"condition_id": cid, "rule_ids": []}
+        # every weakness another section shows in short ("given under the sides to manage") has its full card here
+        for p in PLANETS:
+            for f in facts.weaknesses(p):
+                wanted.setdefault(f["condition_id"], f)
+        for p in mild:  # without a birth time the resilience part still names a planet of low strength
+            cid = f"c.{p}.strength.mild"
+            wanted.setdefault(cid, {"condition_id": cid, "rule_ids": []})
         cards = [self.card(cid, self.sentence(f)[0]) for cid, f in wanted.items()]
         return cards or [self.para("manage.none", [self.p("none.manage")])]
 
@@ -515,8 +523,8 @@ class _Writer:
                 no_yoga = True
                 continue
             label = self.p(f"r.name.{name}")
-            if isinstance(i["value"], int):
-                label = f"{label} ({self.num(i['value'])})"
+            if isinstance(i["value"], int) and name != "recovery_yogas":
+                label = f"{label} ({self.p('r.points', value=self.num(i['value']))})"
             groups["good" if points > 0 else "weak" if points < 0 else "mid"].append(label)
             if name in RESILIENCE_THEMES and points < 0:
                 cards.append(self.theme_card(RESILIENCE_THEMES[name], i["condition_ids"],

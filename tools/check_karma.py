@@ -2,7 +2,7 @@
 full sentences (K1.4) with universal, safe wording (K2.4), and practices come only from cited records.
 
 python tools/check_karma.py              # fails on any problem; prints the counts
-python tools/check_karma.py --existing   # also report (never fails) scale words and short items in older libraries
+python tools/check_karma.py --existing   # also report (never fails) short items in older libraries
 """
 
 import sys
@@ -79,20 +79,23 @@ def card_checks(groups: dict[str, list[str]]) -> tuple[list[str], Counter]:
     return out, counts
 
 
-def existing() -> list[str]:
-    """Scale words and short items in the libraries that older change orders wrote. Report only."""
+def existing() -> tuple[list[str], list[str]]:
+    """(scale words, short items) in the libraries that older change orders wrote. Their texts are printed in the same
+    reports, so a scale word fails the build (K2.4); the short items are labels too and are only reported."""
     scale, short = Counter(), Counter()
     examples: dict[str, str] = {}
 
     def walk(node, where: str) -> None:
         if isinstance(node, dict):
             for lang in LANGS:
-                if isinstance(node.get(lang), str):
-                    if found := textcheck.scale_words(node[lang], lang):
-                        scale[where, lang] += 1
-                        examples.setdefault(f"{where} {node.get('id', '')} {lang}", ", ".join(found))
-                    if textcheck.too_short(node[lang], lang):
-                        short[where, lang] += 1
+                value = node.get(lang)
+                for text in value if isinstance(value, list) else [value]:
+                    if isinstance(text, str):
+                        if found := textcheck.scale_words(text, lang):
+                            scale[where, lang] += 1
+                            examples.setdefault(f"{where} {node.get('id', '')} {lang}", ", ".join(found))
+                        if textcheck.too_short(text, lang):
+                            short[where, lang] += 1
             for v in node.values():
                 walk(v, where)
         elif isinstance(node, list):
@@ -109,11 +112,9 @@ def existing() -> list[str]:
                 for p in textcheck.scale_words(text, lang):
                     scale[str(path.relative_to(ROOT)), lang] += 1
                     examples.setdefault(str(path.relative_to(ROOT)), p)
-    lines = [f"existing scale words: {where} {lang}: {n}" for (where, lang), n in sorted(scale.items())]
-    lines += [f"  e.g. {k}: {v}" for k, v in sorted(examples.items())]
-    lines += [f"existing items under {textcheck.MIN_WORDS} words or jargon only (labels included): {where} {lang}: {n}"
+    found = [f"scale word in {k}: {v}" for k, v in sorted(examples.items())]
+    return found, [f"existing items under {textcheck.MIN_WORDS} words or jargon only, labels too: {where} {lang}: {n}"
               for (where, lang), n in sorted(short.items())]  # fmt: skip
-    return lines
 
 
 def main() -> int:
@@ -124,8 +125,10 @@ def main() -> int:
         found += entry_problems(e)
     cards, counts = card_checks(groups)
     found += cards
+    scale, short = existing()
+    found += scale
     if "--existing" in sys.argv:
-        print("\n".join(existing()))
+        print("\n".join(short))
     texts = sum(len(list(entry_texts(e, "en"))) for e in entries)
     print(f"guidance entries: {len(entries)}; texts per language: {texts}")
     for name, ids in groups.items():

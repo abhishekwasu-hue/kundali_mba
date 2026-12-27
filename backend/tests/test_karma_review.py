@@ -1,0 +1,105 @@
+"""Findings of the change order 15 review (docs/review/PROMPT_15_REVIEW.md). All births are fictional."""
+
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import pytest
+
+from backend import i18n
+from backend.karma import textcheck
+from backend.karma.contract import card
+from backend.narrator import karma_cards
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+
+import detailed_regression  # noqa: E402
+import karma_regression  # noqa: E402
+
+LANGS = ("mr", "hi", "en")
+PEOPLE = 6
+
+
+@lru_cache
+def _report(k: int, lang: str) -> dict:
+    return karma_regression.report_of(detailed_regression.people(PEOPLE)[k], lang)
+
+
+def _cards(node) -> list[dict]:
+    if isinstance(node, list):
+        return [c for x in node for c in _cards(x)]
+    if isinstance(node, dict):
+        return [node] if node.get("type") == "factor" else [c for x in node.values() for c in _cards(x)]
+    return []
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_short_card_has_its_full_card_and_no_section_is_empty(lang):
+    for k in range(PEOPLE):
+        data = _report(k, lang)
+        cards = _cards(data)
+        full = {c["factor_id"] for c in cards if not c["compact"]}
+        assert {c["factor_id"] for c in cards} <= full, f"birth {k}: only short cards"
+        nature = next(b for b in data["part1"]["partb"]["blocks"] if b["id"] == "nature")
+        assert all(g["lines"] or g["cards"] for g in nature["groups"]), f"birth {k}: an empty heading"
+
+
+@pytest.mark.parametrize("case_id", ["r_unknown_time_01", "r_unknown_time_03", "r_unknown_time_20"])
+def test_without_a_birth_time_every_short_card_has_its_full_card(case_id):
+    case = next(c for c in detailed_regression.people(300) if c["id"] == case_id)
+    cards = _cards(karma_regression.report_of(case, "en"))
+    assert {c["factor_id"] for c in cards} <= {c["factor_id"] for c in cards if not c["compact"]}
+
+
+def test_a_short_card_never_takes_the_place_of_the_full_one():
+    full = {"factor_id": "g.x", "what": "w", "compact": False, "actions": ["a", "b"], "practice": None}
+    groups = [[full | {"compact": True, "actions": ["a"]}], [dict(full)]]
+    karma_cards.compact(groups, "en")
+    assert [c["compact"] for g in groups for c in g] == [True, False]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_no_interpretive_item_of_a_report_is_short(lang):
+    """K1.4 on what is printed, not only on the library."""
+    for k in range(PEOPLE):
+        data = _report(k, lang)
+        items: list[str] = []
+        sections = [*data["part1"]["partb"]["blocks"], *data["sections"]]
+        karma_regression.walk(sections, items, [], [])
+        assert not [x for x in items if karma_regression.short(x, lang)]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_card_stands_alone_names_the_chart_fact_and_its_source_is_in_the_language(lang):
+    made = card(["ps.sun.cancer.2"], lang)
+    assert not made.what.startswith(textcheck._CONTINUES[lang][0])
+    assert i18n.sign(3, lang) in made.why
+    lord = card(["ph.sun.01.2"], lang)
+    assert i18n.planet("sun", lang) in lord.why
+    if lang != "en":
+        assert textcheck.problems(made.source.replace(".", " "), lang).count("Latin letters") == 0
+
+
+@pytest.mark.parametrize(
+    ("text", "lang", "wanted"),
+    [("१व्या भावाचा", "mr", "१ल्या भावाचा"), ("२व्या चरणात", "mr", "२ऱ्या चरणात"),
+     ("१२व्या भावात", "mr", "१२व्या भावात"), ("२वें चरण", "hi", "२रे चरण"), ("११वें भाव", "hi", "११वें भाव")],  # fmt: skip
+)
+def test_ordinals(text, lang, wanted):
+    assert textcheck.ordinals(text, lang) == wanted
+
+
+def test_the_offset_note_claims_experience_only_when_a_record_was_given():
+    assert karma_cards.offset_key(["moon"]) == "karmaOffsetResilience"
+    assert karma_cards.offset_key(["track.years_in_field"]) == "karmaOffsetTrack"
+    assert karma_cards.offset_key(["moon", "track.systems"]) == "karmaOffsetNote"
+    for lang in LANGS:
+        assert not textcheck.problems(i18n.t("karmaOffsetResilience", lang), lang)
+        for key in ("karmaCondCurrentLevel", "karmaCondOwnRules", "karmaCondRest"):
+            assert not textcheck.problems(i18n.t(key, lang), lang)
+
+
+def test_tempered_reading_in_a_table_leaves_past_periods_alone():
+    table = {"rows": [["A", "needs care"], ["B", "needs care"], ["C - D: go carefully", "mixed"]]}
+    assert karma_cards.relabel(table, ("needs care", "go carefully"), "Challenging", skip={0})
+    assert table["rows"] == [["A", "needs care"], ["B", "Challenging"], ["C - D: Challenging", "mixed"]]

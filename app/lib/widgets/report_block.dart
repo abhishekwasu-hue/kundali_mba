@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'common.dart';
+import 'factor_card.dart';
 
 /// One Part B block of a report (change order 10): everything in it is already written in the report's language by
 /// the server, so it is only laid out here.
@@ -60,15 +61,20 @@ class ReportBlock extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final line in _strings(block['lines'])) _line(line),
+            ...FactorCardView.beneath(block['cards'], block['notes']),
             for (final group in ((block['groups'] as List?) ?? const []).cast<Map<String, dynamic>>()) ...[
-              Padding(
-                padding: const EdgeInsets.only(top: 6, bottom: 6),
-                child: Text('${group['heading']}', style: context.text.titleMedium),
-              ),
+              if ('${group['heading'] ?? ''}'.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, bottom: 6),
+                  child: Text('${group['heading']}', style: context.text.titleMedium),
+                ),
               for (final line in _strings(group['lines'])) _line(line),
+              ...FactorCardView.beneath(group['cards'], group['notes']),
             ],
-            for (final t in ((block['tables'] as List?) ?? const []).cast<Map<String, dynamic>>())
+            for (final t in ((block['tables'] as List?) ?? const []).cast<Map<String, dynamic>>()) ...[
               table(context, t),
+              if ('${t['note'] ?? ''}'.isNotEmpty) _line('${t['note']}'),
+            ],
             if (link != null)
               Align(
                 alignment: AlignmentDirectional.centerStart,

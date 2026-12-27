@@ -40,3 +40,7 @@ big loan
 large loan
 small savings
 large savings
+large purchases
+big purchases
+large orders
+big orders
