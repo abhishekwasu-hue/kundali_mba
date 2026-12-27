@@ -29,6 +29,7 @@ from backend.app.db import now
 from backend.app.deps import DB, Me, write_limit
 from backend.app.money import billing as money_billing
 from backend.app.money.gateway import NotConfigured, get_gateway
+from backend.app.partners.service import ensure_partner
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store.partners import BankIn
 
@@ -172,7 +173,7 @@ def apply(db: DB, me: Me, body: ApplicationIn):
     if row and row.status != "rejected":
         raise HTTPException(409, "alreadyApplied")
     if row is None:
-        row = Astrologer(id=new_id(), user_id=me.id)
+        row = Astrologer(id=new_id(), user_id=me.id, partner=ensure_partner(db, me.id))
         db.add(row)
         app = AstrologerApplication(id=new_id(), user_id=me.id, astrologer_id=row.id)
         db.add(app)
@@ -227,6 +228,7 @@ def agreement(db: DB, me: Me, body: AgreementIn):
         raise HTTPException(409, "agreementNeeded")
     app = application_of(db, a)
     app.agreement_version, app.agreed_at = body.version, now()
+    a.partner.agreement_version, a.partner.agreed_at = app.agreement_version, app.agreed_at  # counts for every role
     db.commit()
     return status_view(db, a)
 

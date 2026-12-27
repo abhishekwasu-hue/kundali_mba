@@ -1,0 +1,4 @@
+# Family services (PROMPT 17 part B).
+month_system: amanta        # amanta | purnimanta (the user may choose per ancestor)
+adhika_masa: nija           # observe in the regular month and show a note (docs/OPEN_QUESTIONS.md B903)
+reminder_days_before: [7, 1]

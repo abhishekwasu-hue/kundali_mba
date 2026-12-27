@@ -1,0 +1,5 @@
+# Messages of astrologers and purohits that are held for moderation (owner reviews).
+reviewed_by: ""
+remedy_selling: {mr: [], hi: [], en: []}  # offers to sell or arrange pujas, gems, yantras, rituals for money
+customer_asked: {mr: [], hi: [], en: []}  # the customer asking first lifts an in-app offer
+fear: {mr: [], hi: [], en: []}            # harm, death or ruin unless something is bought

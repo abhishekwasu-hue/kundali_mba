@@ -1,0 +1,18 @@
+# Catalogue of rites a purohit can offer (owner reviews docs/review/rites_catalogue.md). Descriptions state the
+# tradition and promise no result. place: home | temple | online-sankalp. muhurta_activity: a key of
+# config/muhurta.yaml, or "" when no rule of the module fits. min/max bound the dakshina.
+rites:
+  satyanarayan_puja:
+    names: {mr: "सत्यनारायण पूजा", hi: "सत्यनारायण पूजा", en: "Satyanarayan puja"}
+    description:
+      mr: "कुटुंबात परंपरेनुसार केली जाणारी सत्यनारायणाची पूजा आणि कथा."
+      hi: "परिवार में परंपरा के अनुसार की जाने वाली सत्यनारायण की पूजा और कथा।"
+      en: "The traditional Satyanarayan worship and katha performed in the family."
+    duration_minutes: 120
+    places: [home, temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: []
+    purohit_samagri: []
+    min_paise: 50000
+    max_paise: 500000

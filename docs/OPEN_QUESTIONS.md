@@ -536,3 +536,12 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
 | B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
 
+
+## PROMPT 17: service partners, family services, trust
+
+| # | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B900 | Is commission taken on samagri and travel, or on dakshina only? | On dakshina only; samagri and travel pass to the purohit in full. | Owner. |
+| B901 | How much is the platform service fee on a rite booking? | 0 (`platform_fee_bps` in `config/partners.yaml`) until the owner sets it. | Owner. |
+| B902 | What is the late cancellation charge? | 0; free cancellation is shown up to 48 hours before. | Owner. |
+| B903 | In which month is shraddha observed when the lunar month repeats (adhika masa)? | In the nija (regular) month, with a note. | Astrologer. |

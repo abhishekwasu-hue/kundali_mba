@@ -12,6 +12,8 @@ from pathlib import Path
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
+from backend.app.booking.models import ServiceBooking
+from backend.app.booking.service import delete_blocker as booking_blocker
 from backend.app.config import get_settings
 from backend.app.consult.models import (
     Appointment,
@@ -50,6 +52,7 @@ from backend.app.db import (
     User,
     now,
 )
+from backend.app.family.models import Ancestor, FamilyPreference, FamilyReminder, NameShortlist
 from backend.app.money.models import (
     CreditLot,
     CreditNote,
@@ -67,10 +70,12 @@ from backend.app.money.models import (
     WebhookEvent,
 )
 from backend.app.notify import notify
+from backend.app.partners.models import PartnerRole, ServicePartner
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, decrypt_bytes, encrypt_bytes, new_id
 from backend.app.staff.models import Grievance, StaffTotp, Ticket, TicketMessage
 from backend.app.store.models import StoreOrder
+from backend.app.trust.models import Prediction, SecondOpinion
 from backend.app.upload.files import EXTENSIONS
 from backend.app.upload.models import KundliUpload
 from backend.app.vastu import privacy as vastu
@@ -90,7 +95,7 @@ ORPHAN_SECONDS = 3600
 
 # Later modules append checks that return a message code while an account must not be deleted
 # (an active session, an open dispute, a wallet balance).
-DELETE_BLOCKERS: list[Callable[[Session, User], str | None]] = []
+DELETE_BLOCKERS: list[Callable[[Session, User], str | None]] = [booking_blocker]
 
 # Money rows stay after deletion, under a random key, without their personal content (docs/DATA_MODEL.md).
 ANONYMISE: dict[type, dict] = {
@@ -98,8 +103,13 @@ ANONYMISE: dict[type, dict] = {
     Invoice: {"buyer_enc": None}, ReportOrder: {},
     Subscription: {}, Entitlement: {},
     # consultations: earnings and sessions are kept without their words; transcripts until their retention date
-    Astrologer: {"status": "suspended", "online": False, "bio_enc": None, "display_name": "", "photo_url": "",
-                 "linked_account_id": None, "public_listing": False, "bank_enc": None, "kyc_status": "none"},
+    Astrologer: {"online": False, "office_address_enc": None},
+    ServicePartner: {"bio_enc": None, "display_name": "", "photo_url": "", "linked_account_id": None,
+                     "public_listing": False, "bank_enc": None, "kyc_status": "none", "progress_enc": None,
+                     "referral_code": None},
+    PartnerRole: {"status": "suspended"},
+    # bookings are kept like store orders, without the address and the family's names
+    ServiceBooking: {"address_enc": None, "sankalp_enc": None, "profile_id": None},
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {"export_enc": None},
     Appointment: {"profile_id": None},
@@ -266,6 +276,8 @@ def erase_stored(db: Session, user: User) -> None:
                .values(status="skipped", error="erased"))  # fmt: skip
     db.execute(update(UpdateSend).where(UpdateSend.user_id == user.id).values(params_enc=None))
     for model in (*saved, ProfileHistory, Profile, PastPeriodAnswers, Kundli, KundliUpload, Export):
+        db.execute(delete(model).where(model.user_id == user.id))
+    for model in (Ancestor, FamilyPreference, FamilyReminder, NameShortlist, SecondOpinion, Prediction):
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None

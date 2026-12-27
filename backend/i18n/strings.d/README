@@ -1,0 +1,2 @@
+One file per area (name.yaml), same format as ../strings.yaml: key: [Marathi, Hindi, English].
+Run `python backend/tools/gen_i18n.py` after editing.
