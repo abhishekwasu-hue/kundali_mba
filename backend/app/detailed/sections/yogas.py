@@ -81,7 +81,6 @@ def _manglik(ctx) -> list:
     words = partb_phrases()["doshas"]
     settings = load_settings()
     out: list = [Heading(text=say("manglik")), Note(text=say("manglik_note"))]
-    cancelled = False
     for key, houses in HOUSES.items():
         config = settings.manglik.model_copy(update={"houses": houses})
         result = mangal_dosha(ctx.chart, settings.model_copy(update={"manglik": config}))
@@ -90,7 +89,6 @@ def _manglik(ctx) -> list:
             state = "absent" if not r.afflicted else "cancelled" if r.cancelled_by else "present"
             point = say("lagna") if r.reference == "lagna" else planet(r.reference, lang)
             why = "; ".join(words["cancel"][c][lang] for c in r.cancelled_by) or "-"
-            cancelled = cancelled or bool(r.cancelled_by)
             rows.append([point, num(r.house, lang), say(state), why])
         status = say(STATUS[result.status])
         if rows:
@@ -98,8 +96,9 @@ def _manglik(ctx) -> list:
             out.append(Table(caption=f"{say(key)}: {status}", head=head, rows=rows, dense=1))
         else:
             out.append(Note(text=f"{say(key)}: {status}"))
-    if cancelled:
-        out.append(Note(text=words["rule_source"][lang]))
+    checked = "; ".join(words["cancel"][c][lang] for c in settings.manglik.cancellations)
+    out.append(Note(text=rules.say("yogas", "cancel_checked", lang, rules=checked)))
+    out.append(Note(text=words["rule_source"][lang]))
     return out
 
 

@@ -1,4 +1,5 @@
-"""Without a birth time nothing counted from the made-up noon lagna is printed as if it were known."""
+"""Checks added by the review of change order 14. Without a birth time nothing counted from the made-up noon lagna
+is printed as if it were known."""
 
 from datetime import date
 
@@ -7,8 +8,10 @@ import pytest
 from backend.app.detailed import builder
 from backend.app.detailed.contract import dump
 from backend.app.detailed.rules import say
+from backend.narrator.partb_section import phrases as partb_phrases
 from engine import compute_chart
 from engine.models import BirthInput
+from engine.partb.settings import load_settings
 
 
 def _sections(accuracy: str, lang: str) -> dict[str, list[dict]]:
@@ -66,3 +69,13 @@ def test_the_kp_ayanamsa_is_a_setting_and_is_named_on_the_page():
         shown[setting] = (section.blocks[0].rows[0][1], section.blocks[1].rows[0][1])
     assert shown[None][0].startswith("KP ") and shown["lahiri"][0].startswith("Lahiri ")
     assert shown[None][1] != shown["lahiri"][1]  # the first cusp moves with the ayanamsa
+
+
+def test_manglik_lists_every_cancelling_rule_that_is_checked():
+    """Change order 14, D1.8: "Manglik with all cancellation rules"."""
+    birth = BirthInput(birth_date=date(1990, 8, 15), birth_time="10:30", latitude=18.52, longitude=73.86,
+                       utc_offset_minutes=330)  # fmt: skip
+    ctx = builder.Ctx(chart=compute_chart(birth), birth=birth, name="T", lang="en", as_of=date(2026, 12, 24))
+    notes = " ".join(b.text for b in builder.build_section("yogas", ctx).blocks if b.type == "note")
+    for rule in load_settings().manglik.cancellations:
+        assert partb_phrases()["doshas"]["cancel"][rule]["en"] in notes
