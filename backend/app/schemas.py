@@ -174,7 +174,8 @@ class ProfileIn(ProfileData):
 
 
 class ConsentIn(BaseModel):
-    purpose: Literal["age", "terms", "privacy", "storage", "improve", "marketing", "ai_assistant", "whatsapp"]
+    purpose: Literal["age", "terms", "privacy", "storage", "improve", "marketing", "ai_assistant", "whatsapp",
+                     "email_updates", "whatsapp_updates"]
     version: str = Field(pattern=r"^[A-Za-z0-9._-]{1,32}$")
 
 

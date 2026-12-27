@@ -31,6 +31,7 @@ from backend.app.money.models import (
 )
 from backend.app.notify import notify
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
+from backend.updates.models import RenewalCycle
 
 log = logging.getLogger(__name__)
 PAID = ("paid", "partially_refunded", "refunded")
@@ -383,7 +384,10 @@ def _grant(db: Session, payment: Payment, period_end: datetime | None = None) ->
                 alert(db, unwanted, payment.id)
         elif user_exists:  # subscription
             unwanted = activate(db, payment, period_end)
-    if user_exists:
+    # an update plan sends its own receipt with the invoice (updates/subscription.py)
+    receipted = (payment.product_type == "subscription" and not unwanted
+                 and "updates" in billing.plans(db).get(payment.product_id, {}).get("grants", []))  # fmt: skip
+    if user_exists and not receipted:
         notify(db, payment.user_id, "account", "paymentReceived", {"payment_id": payment.id})
     return unwanted
 
@@ -439,6 +443,11 @@ RETRY_CLAIM = timedelta(minutes=15)
 def cancel_mandate(db: Session, sub: Subscription, at_cycle_end: bool) -> None:
     """Tell the gateway to charge no more. Raises when it has not accepted that and the mandate still stands."""
     gateway = get_gateway()
+    # a mandate paused to skip a renewal cannot end "at the cycle's end": the paid period is ours and stays
+    paused = db.scalar(select(RenewalCycle.id).where(
+        RenewalCycle.subscription_id == sub.id, RenewalCycle.skip_requested_at.is_not(None),
+        RenewalCycle.receipt_at.is_(None)).limit(1))  # fmt: skip
+    at_cycle_end = at_cycle_end and paused is None
     try:
         gateway.cancel_subscription(sub.provider_ref, at_cycle_end)
     except Rejected:
