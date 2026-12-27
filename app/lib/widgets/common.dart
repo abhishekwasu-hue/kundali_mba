@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../api.dart';
 import '../generated/strings.g.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../screens/free/entry.dart';
 import '../state.dart';
 import '../theme.dart';
 
@@ -82,7 +83,8 @@ class Shell extends ConsumerWidget {
   /// Where Back leads when the screen was opened without one below it (`go`, a reload, a link).
   final String? back;
 
-  static const _paths = ['/', '/kundlis', '/panchang', '/settings'];
+  /// The fifth place is the marketplace; it is there only while that module is on.
+  static const _paths = ['/', '/kundlis', '/panchang', '/settings', '/nearby'];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,6 +96,7 @@ class Shell extends ConsumerWidget {
       (Icons.auto_stories_outlined, l.myKundlis),
       (Icons.calendar_today_outlined, l.panchang),
       (Icons.settings_outlined, l.settings),
+      if (ref.watch(flagProvider('area_marketplace'))) (Icons.near_me_outlined, l.p17NearbyTab),
     ];
     final switcher = PopupMenuButton<String>(
       tooltip: l.language,
@@ -147,7 +150,7 @@ class Shell extends ConsumerWidget {
                 switcher,
               ],
             ),
-            bottomNavigationBar: wide || tab == null
+            bottomNavigationBar: wide || tab == null || tab! >= items.length
                 ? null
                 : _BottomBar(
                     selected: tab!,

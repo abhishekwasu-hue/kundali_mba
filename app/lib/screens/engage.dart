@@ -11,6 +11,7 @@ import '../widgets/common.dart';
 import '../widgets/factor_card.dart';
 import 'consult/common.dart';
 import 'pages.dart';
+import 'trust/trust.dart';
 
 /// Hands a picture to the browser (download) or the phone (share sheet).
 final shareImageProvider = Provider<Future<void> Function(Uint8List)>(
@@ -222,6 +223,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
               ),
             ],
             const SizedBox(height: 16),
+            if (_items.firstOrNull?['source'] == 'care') const WellbeingCard(),
             for (final item in _items)
               Panel(
                 title: '${item['question']}',

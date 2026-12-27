@@ -2457,5 +2457,593 @@
  "sampleEnding": "Your free month ends soon. Choose a plan if you want to continue.",
  "questionAnswered": "The answer to your question is ready.",
  "memberInvite": "You are invited to join a family plan.",
- "dataDeletionNotice": "Your data will be deleted after 48 hours."
+ "dataDeletionNotice": "Your data will be deleted after 48 hours.",
+ "p17Ai": "AI",
+ "p17NotOpen": "This service is not open yet.",
+ "p17None": "Nothing here yet.",
+ "p17Any": "Any",
+ "p17Save": "Save",
+ "p17Saved": "Saved.",
+ "p17Edit": "Edit",
+ "p17Back": "Previous step",
+ "p17Continue": "Continue",
+ "p17SaveContinue": "Save and continue",
+ "p17FillRequired": "Please fill in all the required details.",
+ "p17BadTime": "Write times as hour:minute, with the start before the end.",
+ "p17JoinTitle": "Join as a service partner",
+ "p17JoinIntro": "You can join as an astrologer, a purohit or both. Every step is saved, so you can stop and resume later.",
+ "p17Role_astrologer": "Astrologer",
+ "p17Role_purohit": "Purohit",
+ "p17Both": "Both",
+ "p17Step": "Step {n} of {total}",
+ "@p17Step": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   },
+   "total": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Step_roles": "Roles",
+ "p17Step_identity": "About you",
+ "p17Step_documents": "Bank, PAN and agreement",
+ "p17Step_purohit": "Purohit details",
+ "p17Step_rites": "Rites and dakshina",
+ "p17Step_references": "References",
+ "p17Step_temple": "Temple authorisation",
+ "p17Step_areas": "Service area",
+ "p17Step_hours": "Availability",
+ "p17Step_astrologer": "Astrologer details",
+ "p17Step_done": "Your application",
+ "p17DisplayName": "Name shown to people",
+ "p17Languages": "Which languages do you serve in?",
+ "p17Experience": "Experience (years)",
+ "p17PhotoLink": "Photo link (optional, https)",
+ "p17Bio": "About you ({lang})",
+ "@p17Bio": {
+  "placeholders": {
+   "lang": {
+    "type": "String"
+   }
+  }
+ },
+ "p17PublicListing": "Show me in the public listing",
+ "p17PublicListingHelp": "Without your consent your name does not appear on the district pages of the website.",
+ "p17ReferredBy": "Referral code from someone (optional)",
+ "p17ReferralCode": "Your referral code: {code}",
+ "@p17ReferralCode": {
+  "placeholders": {
+   "code": {
+    "type": "String"
+   }
+  }
+ },
+ "p17DocumentsHelp": "A bank account or UPI and a PAN are needed to pay you. They are stored securely and are not shown again.",
+ "p17AccountName": "Account holder's name",
+ "p17AccountNumber": "Account number",
+ "p17Ifsc": "IFSC code",
+ "p17Upi": "UPI ID",
+ "p17Pan": "PAN",
+ "p17BankSaved": "Bank details are already saved. Fill them in again only to change them.",
+ "p17PanSaved": "The PAN is already saved.",
+ "p17AgreementSummary": "Under the agreement the commission is shown beforehand, rates are published, there is no pressure to sell remedies, and no money is taken from customers outside the app.",
+ "p17Agree": "I have read the agreement and I accept it.",
+ "p17Agreed": "You have accepted the current agreement.",
+ "p17AgreeNeeded": "Accept the agreement to continue.",
+ "p17AgreementVersion": "Agreement version {version} accepted.",
+ "@p17AgreementVersion": {
+  "placeholders": {
+   "version": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Traditions": "Shakha / tradition",
+ "p17Tradition_rigvedi": "Rigvedi",
+ "p17Tradition_yajurvedi": "Yajurvedi",
+ "p17Tradition_samavedi": "Samavedi",
+ "p17Tradition_atharvavedi": "Atharvavedi",
+ "p17Tradition_other": "Other",
+ "p17BasePlace": "Your town or city",
+ "p17Radius": "Home-visit radius (km; 0 means no home visits)",
+ "p17OnlineSankalp": "I offer online sankalp",
+ "p17Accepting": "I am taking new bookings",
+ "p17RitesHelp": "Choose the rites you perform. Keep each dakshina within the range shown.",
+ "p17ChooseRite": "Choose at least one rite.",
+ "p17DakshinaRange": "Dakshina range: {min} to {max}",
+ "@p17DakshinaRange": {
+  "placeholders": {
+   "min": {
+    "type": "String"
+   },
+   "max": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Dakshina": "Dakshina (₹)",
+ "p17Samagri": "Samagri",
+ "p17SamagriIncluded": "Samagri included in the dakshina",
+ "p17Travel": "Travel",
+ "p17Temple": "Temple",
+ "p17NoTemple": "No temple",
+ "p17TempleHelp": "If a rite is performed at a named temple, add the trust's written authorisation. The temple's name is not shown until it is checked. Otherwise, continue.",
+ "p17TempleName": "Temple name",
+ "p17UploadLetter": "Upload the authorisation",
+ "p17Temple_pending": "Being checked",
+ "p17Temple_verified": "Verified",
+ "p17Temple_rejected": "Not accepted",
+ "p17ReferencesHelp": "Name people such as a temple trustee, a guru or a regular client. Our staff will phone them.",
+ "p17Reference": "Reference {n}",
+ "@p17Reference": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "p17ReferenceRelation": "How they know you",
+ "p17Phone": "Phone number",
+ "p17AreasHelp": "Add the districts or talukas you serve.",
+ "p17AreaSearch": "Search for a town or city",
+ "p17AreaChosen": "District: {district}, {state}",
+ "@p17AreaChosen": {
+  "placeholders": {
+   "district": {
+    "type": "String"
+   },
+   "state": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Taluka": "Taluka (optional)",
+ "p17AddArea": "Add area",
+ "p17HoursHelp": "Give the hours of each day (India time). A day left empty counts as not available.",
+ "p17From": "From",
+ "p17To": "To",
+ "p17BlockedDates": "Dates you are away",
+ "p17AddDate": "Add date",
+ "p17AstrologerHelp": "First complete the astrologer application, test and rates. Save here once you have applied.",
+ "p17AstrologerApply": "Open the astrologer application",
+ "p17IntroOptIn": "Offer intro sessions to new customers",
+ "p17IntroOptInHelp": "You earn nothing for intro minutes, and the platform pays nothing for them.",
+ "p17InPersonFee": "Fee for a visit at your place (₹, optional)",
+ "p17InPersonFeeHelp": "Leave empty to offer no visits.",
+ "p17OfficeAddress": "Address for visits",
+ "p17OfficeAddressHelp": "Customers see the address only after they have paid for the booking.",
+ "p17SaveInPerson": "Save visit details",
+ "p17ApplicationSent": "We have your application. The status of each role changes here as it is checked.",
+ "p17RoleStatus_applied": "Applied",
+ "p17RoleStatus_test": "Test to be taken",
+ "p17RoleStatus_checks": "Being checked",
+ "p17RoleStatus_interview": "Interview",
+ "p17RoleStatus_approved": "Approved",
+ "p17RoleStatus_rejected": "Not approved",
+ "p17RoleStatus_suspended": "Suspended",
+ "p17Dashboard": "Partner dashboard",
+ "p17EditApplication": "Edit application and details",
+ "p17CommissionTitle": "Commission",
+ "p17Commission": "Commission",
+ "p17Kind_session": "Chat and call sessions",
+ "p17Kind_appointment": "Appointments",
+ "p17Kind_in_person": "Visits in person",
+ "p17Kind_rite": "Pujas and rites",
+ "p17PujaBookings": "Puja and visit bookings",
+ "p17Calendar": "Calendar",
+ "p17Earnings": "Earnings and payouts",
+ "p17Outstanding": "To be paid",
+ "p17Paid": "Paid out",
+ "p17Documents": "Documents and agreement",
+ "p17Kyc": "Identity check",
+ "p17Kyc_none": "Not started",
+ "p17Kyc_pending": "Pending",
+ "p17Kyc_verified": "Verified",
+ "p17Nearby": "Astrologers and purohits in your area",
+ "p17NearbyTab": "Nearby",
+ "p17RoleFilter": "Role",
+ "p17Rite": "Rite",
+ "p17UpTo": "Up to {price}",
+ "@p17UpTo": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Day": "Available on",
+ "p17SortDistance": "Distance: nearest first",
+ "p17ComingSoon": "Coming soon in this area. If you are a service partner, please join.",
+ "p17Km": "{km} km",
+ "@p17Km": {
+  "placeholders": {
+   "km": {
+    "type": "String"
+   }
+  }
+ },
+ "p17PriceFrom": "From {price}",
+ "@p17PriceFrom": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Badge_kyc": "Identity checked",
+ "p17Badge_references": "References checked",
+ "p17Badge_test": "Test passed",
+ "p17IntroOffer": "Intro session: {price}, up to {minutes} minutes",
+ "@p17IntroOffer": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   },
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "p17IntroLeft": "Intro sessions you have left: {count}",
+ "@p17IntroLeft": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "p17StartIntro": "Start an intro session",
+ "p17AtTemple": "Temple: {name}",
+ "@p17AtTemple": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Connect": "Connect and book",
+ "p17ContactAfterBooking": "Phone numbers and addresses are shown only after a confirmed booking, and only what it needs.",
+ "p17InPerson": "Book a visit in person ({price})",
+ "@p17InPerson": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17InPersonTitle": "Visit in person",
+ "p17BookRite": "Book {name}",
+ "@p17BookRite": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17BookPuja": "Book a puja or rite",
+ "p17MyBookings": "My bookings",
+ "p17NoBookings": "No bookings yet.",
+ "p17Booking": "Booking",
+ "p17FamilyBrings": "The family provides",
+ "p17PurohitBrings": "The purohit brings",
+ "p17Mode_home": "At home",
+ "p17Mode_temple": "At a temple",
+ "p17Mode_online": "Online sankalp",
+ "p17MuhurtaPlace": "Place for the muhurta",
+ "p17SuggestDates": "Suggest muhurta dates",
+ "p17ChooseDate": "Choose a date",
+ "p17TimeIndia": "Time (India time)",
+ "p17Nri": "I am booking from outside India",
+ "p17PayerZone": "Your time zone",
+ "p17FindPurohit": "Find a purohit",
+ "p17NoPurohit": "No purohit matches this date and area. Please try another date.",
+ "p17AddressLine": "Address",
+ "p17AddressLine2": "Locality (optional)",
+ "p17City": "Town or city",
+ "p17Pincode": "PIN code",
+ "p17SankalpNames": "Family names for the sankalp",
+ "p17Gotra": "Gotra",
+ "p17PlatformFee": "Platform service fee",
+ "p17FeeTax": "GST on the service fee",
+ "p17ConsultFee": "Consultation fee",
+ "p17AddressAfterPay": "The address is shown after payment.",
+ "p17TermsTitle": "Cancellation and refunds",
+ "p17TermsAccept": "The purohit accepts within {hours} hours; otherwise the booking is offered to another or refunded.",
+ "@p17TermsAccept": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TermsFreeCancel": "A cancellation is refunded in full.",
+ "p17TermsCancel": "Cancelling is free until {hours} hours before the rite; after that {percent}% is kept. If the platform cancels, it pays the same charge.",
+ "@p17TermsCancel": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   },
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TermsProof": "For online and overseas bookings a photo or video is provided within {hours} hours.",
+ "@p17TermsProof": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TermsRefund": "If the rite is not performed or the proof is missing, you are refunded in full.",
+ "p17Status_awaiting_payment": "Waiting for payment",
+ "p17Status_offered": "Waiting to be accepted",
+ "p17Status_accepted": "Accepted",
+ "p17Status_done": "Marked as done",
+ "p17Status_completed": "Completed",
+ "p17Status_cancelled": "Cancelled",
+ "p17Status_refunded": "Refunded",
+ "p17Status_disputed": "Under review",
+ "p17FamilyTime": "Family's time",
+ "p17PayerTime": "Your time",
+ "p17When": "When",
+ "p17Place": "Place",
+ "p17YourShare": "Your share",
+ "p17AcceptBy": "Accept by",
+ "p17Contact": "Contact",
+ "p17Proof": "Proof of completion",
+ "p17ProofDue": "The proof is due by {time}.",
+ "@p17ProofDue": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "p17ViewProof": "View proof",
+ "p17Video": "A video has been uploaded.",
+ "p17UploadProof": "Upload a photo or video",
+ "p17MarkDone": "Mark as done",
+ "p17ConfirmAsk": "Was the rite performed?",
+ "p17ConfirmYes": "Yes, it was",
+ "p17ConfirmNo": "No, there is a problem",
+ "p17CancelBooking": "Cancel booking",
+ "p17CancelAsk": "Cancel this booking?",
+ "p17CancelRefund": "You would get back {amount}.",
+ "@p17CancelRefund": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Rate": "Rate the booking",
+ "p17SendRating": "Send rating",
+ "p17Ancestors": "Ancestors' tithi",
+ "p17AncestorsHelp": "Add family members who have passed away. You are reminded 7 days and 1 day before the shraddha tithi.",
+ "p17AddAncestor": "Add an ancestor",
+ "p17RemoveAncestor": "Remove this entry?",
+ "p17Relation": "Relation",
+ "p17ObservingCity": "City where it is observed",
+ "p17MonthSystem": "Month system",
+ "p17Amanta": "Amanta",
+ "p17Purnimanta": "Purnimanta",
+ "p17KnowDeath": "I know the date of death",
+ "p17KnowTithi": "I know the tithi",
+ "p17KnowNothing": "I do not know the tithi",
+ "p17DeathDate": "Date of death",
+ "p17DeathTime": "Time of death (optional)",
+ "p17DeathPlace": "Place of death",
+ "p17PakshaLabel": "Paksha",
+ "p17TithiLabel": "Tithi",
+ "p17MonthLabel": "Lunar month",
+ "p17Paksha_shukla": "Shukla paksha",
+ "p17Paksha_krishna": "Krishna paksha",
+ "p17Purnima": "Purnima",
+ "p17Amavasya": "Amavasya",
+ "p17Tithi_1": "Pratipada",
+ "p17Tithi_2": "Dwitiya",
+ "p17Tithi_3": "Tritiya",
+ "p17Tithi_4": "Chaturthi",
+ "p17Tithi_5": "Panchami",
+ "p17Tithi_6": "Shashthi",
+ "p17Tithi_7": "Saptami",
+ "p17Tithi_8": "Ashtami",
+ "p17Tithi_9": "Navami",
+ "p17Tithi_10": "Dashami",
+ "p17Tithi_11": "Ekadashi",
+ "p17Tithi_12": "Dwadashi",
+ "p17Tithi_13": "Trayodashi",
+ "p17Tithi_14": "Chaturdashi",
+ "p17LunarMonth_chaitra": "Chaitra",
+ "p17LunarMonth_vaishakha": "Vaishakha",
+ "p17LunarMonth_jyeshtha": "Jyeshtha",
+ "p17LunarMonth_ashadha": "Ashadha",
+ "p17LunarMonth_shravana": "Shravana",
+ "p17LunarMonth_bhadrapada": "Bhadrapada",
+ "p17LunarMonth_ashwina": "Ashwin",
+ "p17LunarMonth_kartika": "Kartika",
+ "p17LunarMonth_margashirsha": "Margashirsha",
+ "p17LunarMonth_pausha": "Pausha",
+ "p17LunarMonth_magha": "Magha",
+ "p17LunarMonth_phalguna": "Phalguna",
+ "p17Remind": "Send reminders",
+ "p17Observed": "Shraddha tithi: {month} month, {tithi}, {paksha}",
+ "@p17Observed": {
+  "placeholders": {
+   "month": {
+    "type": "String"
+   },
+   "tithi": {
+    "type": "String"
+   },
+   "paksha": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TithiUnknown": "When the tithi is not known, shraddha can be done on Sarva Pitru Amavasya.",
+ "p17NextShraddha": "Next shraddha",
+ "p17PitruPaksha": "Pitru Paksha day",
+ "p17SarvaPitru": "Sarva Pitru Amavasya",
+ "p17Candidates": "Possible days: {dates}",
+ "@p17Candidates": {
+  "placeholders": {
+   "dates": {
+    "type": "String"
+   }
+  }
+ },
+ "p17BookShraddha": "Book a purohit for shraddha",
+ "p17Board": "Family board",
+ "p17NoMembers": "Add your family members' profiles to see the board.",
+ "p17ConsentNeeded": "Details appear here once this member has given their own consent.",
+ "p17Saturn": "Saturn",
+ "p17NextChange": "Next change",
+ "p17NextVrat": "Next vrat",
+ "p17NextBirthday": "Next tithi birthday",
+ "p17FullReport": "Open the full report",
+ "p17MemberSettings": "Choose vrats, festivals and city",
+ "p17Vrats": "Vrats",
+ "p17ShowTithiBirthday": "Show the tithi birthday",
+ "p17Names": "Baby names by nakshatra",
+ "p17BabyProfile": "Baby's profile",
+ "p17AllNames": "All names",
+ "p17Boy": "Boy",
+ "p17Girl": "Girl",
+ "p17Unisex": "Either",
+ "p17Syllable": "Starting syllable",
+ "p17Syllables": "Traditional syllables",
+ "p17SearchMeaning": "Search name or meaning",
+ "p17NakshatraLine": "Birth nakshatra: {name}, pada {pada}",
+ "@p17NakshatraLine": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "pada": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Source": "Source",
+ "p17BookNaming": "Book a purohit for the naming ceremony",
+ "p17SaveShortlist": "Save shortlist",
+ "p17ShareShortlist": "Share with family by link",
+ "p17CopyLink": "Copy link",
+ "p17Shared": "Shared by link",
+ "p17Held": "Held for review",
+ "p17TeleManas": "Call Tele-MANAS {number}",
+ "@p17TeleManas": {
+  "placeholders": {
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Emergency": "Call emergency {number}",
+ "@p17Emergency": {
+  "placeholders": {
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "p17SecondOpinion": "Second opinion",
+ "p17SecondOpinionHelp": "Write a claim someone else made. Each factor is checked against your chart.",
+ "p17Claim": "What were you told?",
+ "p17Check": "Check against the chart",
+ "p17Claim_present": "Present",
+ "p17Claim_not_present": "Not present",
+ "p17Claim_depends": "Depends on the method",
+ "p17Claim_not_checked": "Not checked",
+ "p17Strength_strong": "Strong",
+ "p17Strength_moderate": "Moderate",
+ "p17Strength_weak": "Weak",
+ "p17AskReview": "Ask an astrologer to review ({price})",
+ "@p17AskReview": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17ReviewAsked": "A review has been asked for.",
+ "p17ReviewDone": "The astrologer's review is done.",
+ "p17Diary": "Prediction diary",
+ "p17DiaryHelp": "This diary is private. When a prediction's window ends you are asked what happened.",
+ "p17AddPrediction": "Add a prediction",
+ "p17SourceLabel": "Who said it?",
+ "p17Source_app": "This app",
+ "p17Source_other": "Another astrologer",
+ "p17Source_self": "Myself",
+ "p17TopicLabel": "Topic",
+ "p17Topic_career": "Career",
+ "p17Topic_business": "Business",
+ "p17Topic_money": "Money",
+ "p17Topic_family": "Family",
+ "p17Topic_health_routine": "Health routine",
+ "p17Topic_education": "Education",
+ "p17Topic_property": "Property",
+ "p17Topic_other": "Other",
+ "p17PredictionText": "What was said?",
+ "p17Window": "When should it happen?",
+ "p17AggregateOptIn": "Let this entry count, without my name, in overall figures",
+ "p17AppRecord": "How this app's guidance worked for you",
+ "p17AppRecordLine": "Yes: {yes}, partly: {partly}, no: {no}, open: {open}",
+ "@p17AppRecordLine": {
+  "placeholders": {
+   "yes": {
+    "type": "String"
+   },
+   "partly": {
+    "type": "String"
+   },
+   "no": {
+    "type": "String"
+   },
+   "open": {
+    "type": "String"
+   }
+  }
+ },
+ "p17DidItHappen": "Did it happen?",
+ "p17Outcome_yes": "Yes",
+ "p17Outcome_partly": "Partly",
+ "p17Outcome_no": "No",
+ "p17NoteShraddha": "The shraddha tithi is on {date}.",
+ "@p17NoteShraddha": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "p17NoteSarvaPitru": "Sarva Pitru Amavasya is on {date}.",
+ "@p17NoteSarvaPitru": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "p17NoteFamily": "A family date falls on {date}.",
+ "@p17NoteFamily": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "p17NotePrediction": "A prediction's window has ended. Record what happened.",
+ "p17SessionCredit": "Money for live sessions with a person",
+ "p17SessionCreditHelp": "This money can only pay for live chat, voice or video with an astrologer, never for reports, subscriptions or AI.",
+ "badContent": "Please check what you entered.",
+ "careFirst": "We will not check this astrologically just now. Please talk to someone you trust, or call Tele-MANAS on 14416.",
+ "consentNeeded": "This member's consent is needed first.",
+ "notAvailable": "This is not available just now.",
+ "tooMany": "No more can be added. Please remove one first."
 }

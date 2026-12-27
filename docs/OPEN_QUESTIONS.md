@@ -545,3 +545,8 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B901 | How much is the platform service fee on a rite booking? | 0 (`platform_fee_bps` in `config/partners.yaml`) until the owner sets it. | Owner. |
 | B902 | What is the late cancellation charge? | 0; free cancellation is shown up to 48 hours before. | Owner. |
 | B903 | In which month is shraddha observed when the lunar month repeats (adhika masa)? | In the nija (regular) month, with a note. | Astrologer. |
+| B970 | Should the marketplace use the device location or the profile city as its first area? | Neither yet: the person picks a district; distance is measured from that district. The app has no location permission. | Owner. |
+| B971 | On which clock are rite and visit dates and times chosen? | India Standard Time. A payer abroad picks their zone from a short list and sees both clocks. | Owner. |
+| B972 | Where does a shared baby-name list open? | `<server origin>/#/names/shared/<token>`: the web app must be served at that origin. | Owner. |
+| B973 | How is a taluka chosen? | Typed as text; there is no taluka list yet. | Owner. |
+| B974 | Session credit goes through the payment gateway on Android as well as iOS (live sessions with a person). Is that allowed by the store rules? | Built that way behind the owner switch; digital purchases stay on store billing. | Owner, with a lawyer. |

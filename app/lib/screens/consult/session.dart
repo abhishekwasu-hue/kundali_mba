@@ -12,6 +12,8 @@ import '../result.dart';
 import '../account.dart';
 import '../money/common.dart';
 import '../pages.dart';
+import '../partners/common.dart' show AiChip;
+import '../trust/trust.dart';
 import 'appointments.dart' show when;
 import 'call.dart';
 import 'common.dart';
@@ -289,6 +291,10 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
     ];
     return Column(
       children: [
+        if (view['ai'] == true) const Center(child: AiChip()),
+        if (user) const SafetyNote(),
+        // the astrologer sees only the note to respond with care; the server decides which this is
+        if (_link.care || !user) WellbeingCard(key: ValueKey('care${_link.care}'), sessionId: widget.id),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(8),
@@ -454,6 +460,7 @@ class MessageBubble extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Align(alignment: Alignment.centerLeft, widthFactor: 1, child: Text('${message['text']}')),
+                if (message['held'] == true) Text(l.p17Held, style: context.text.bodySmall),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -651,7 +658,8 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final line in ((w['jaimini_unverified'] as Map)['lines'] as List).cast<String>()) Text('• $line'),
+                    for (final line in ((w['jaimini_unverified'] as Map)['lines'] as List).cast<String>())
+                      Text('• $line'),
                   ],
                 ),
               ),

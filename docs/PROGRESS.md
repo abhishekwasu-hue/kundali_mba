@@ -83,3 +83,14 @@ Built: engine `capacity`, verdict tempering and `personality`; optional track-re
 en) with factor cards in the existing report, the answers, the detailed patrika and the app; the personality chapter
 "Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
 Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.
+
+## Service partners, family services, trust (PROMPT_17, 2026-12-27): app, admin web and review pack
+
+Built: in the app, "Join as a service partner" (a form that resumes), the partner dashboard, the area tab and partner
+profile, purohit and in-person booking with proof, confirmation and rating, the intro session and AI labels, ancestor
+tithis, family board and calendar, baby names, second opinion, prediction diary, wellbeing card and safety note; admin
+pages for partners, rites, bookings and review lists; screenshots of `/join` in `docs/review/screenshots_p17/`
+(`tools/screenshots_p17.py`). Every entry is hidden while its flag is off, and all the flags are off.
+
+Not done: nothing was run on a real phone or against a real payment provider; the app screens were checked by widget
+tests with invented replies, not against a running server. Open: B970-B974.

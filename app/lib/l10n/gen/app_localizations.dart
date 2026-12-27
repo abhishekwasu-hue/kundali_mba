@@ -9893,6 +9893,2076 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data will be deleted after 48 hours.'**
   String get dataDeletionNotice;
+
+  /// No description provided for @p17Ai.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get p17Ai;
+
+  /// No description provided for @p17NotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not open yet.'**
+  String get p17NotOpen;
+
+  /// No description provided for @p17None.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get p17None;
+
+  /// No description provided for @p17Any.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get p17Any;
+
+  /// No description provided for @p17Save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get p17Save;
+
+  /// No description provided for @p17Saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get p17Saved;
+
+  /// No description provided for @p17Edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get p17Edit;
+
+  /// No description provided for @p17Back.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get p17Back;
+
+  /// No description provided for @p17Continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get p17Continue;
+
+  /// No description provided for @p17SaveContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get p17SaveContinue;
+
+  /// No description provided for @p17FillRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in all the required details.'**
+  String get p17FillRequired;
+
+  /// No description provided for @p17BadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Write times as hour:minute, with the start before the end.'**
+  String get p17BadTime;
+
+  /// No description provided for @p17JoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as a service partner'**
+  String get p17JoinTitle;
+
+  /// No description provided for @p17JoinIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can join as an astrologer, a purohit or both. Every step is saved, so you can stop and resume later.'**
+  String get p17JoinIntro;
+
+  /// No description provided for @p17Role_astrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer'**
+  String get p17Role_astrologer;
+
+  /// No description provided for @p17Role_purohit.
+  ///
+  /// In en, this message translates to:
+  /// **'Purohit'**
+  String get p17Role_purohit;
+
+  /// No description provided for @p17Both.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get p17Both;
+
+  /// No description provided for @p17Step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total}'**
+  String p17Step(String n, String total);
+
+  /// No description provided for @p17Step_roles.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get p17Step_roles;
+
+  /// No description provided for @p17Step_identity.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get p17Step_identity;
+
+  /// No description provided for @p17Step_documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank, PAN and agreement'**
+  String get p17Step_documents;
+
+  /// No description provided for @p17Step_purohit.
+  ///
+  /// In en, this message translates to:
+  /// **'Purohit details'**
+  String get p17Step_purohit;
+
+  /// No description provided for @p17Step_rites.
+  ///
+  /// In en, this message translates to:
+  /// **'Rites and dakshina'**
+  String get p17Step_rites;
+
+  /// No description provided for @p17Step_references.
+  ///
+  /// In en, this message translates to:
+  /// **'References'**
+  String get p17Step_references;
+
+  /// No description provided for @p17Step_temple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple authorisation'**
+  String get p17Step_temple;
+
+  /// No description provided for @p17Step_areas.
+  ///
+  /// In en, this message translates to:
+  /// **'Service area'**
+  String get p17Step_areas;
+
+  /// No description provided for @p17Step_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get p17Step_hours;
+
+  /// No description provided for @p17Step_astrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer details'**
+  String get p17Step_astrologer;
+
+  /// No description provided for @p17Step_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application'**
+  String get p17Step_done;
+
+  /// No description provided for @p17DisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name shown to people'**
+  String get p17DisplayName;
+
+  /// No description provided for @p17Languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Which languages do you serve in?'**
+  String get p17Languages;
+
+  /// No description provided for @p17Experience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience (years)'**
+  String get p17Experience;
+
+  /// No description provided for @p17PhotoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo link (optional, https)'**
+  String get p17PhotoLink;
+
+  /// No description provided for @p17Bio.
+  ///
+  /// In en, this message translates to:
+  /// **'About you ({lang})'**
+  String p17Bio(String lang);
+
+  /// No description provided for @p17PublicListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me in the public listing'**
+  String get p17PublicListing;
+
+  /// No description provided for @p17PublicListingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Without your consent your name does not appear on the district pages of the website.'**
+  String get p17PublicListingHelp;
+
+  /// No description provided for @p17ReferredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code from someone (optional)'**
+  String get p17ReferredBy;
+
+  /// No description provided for @p17ReferralCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral code: {code}'**
+  String p17ReferralCode(String code);
+
+  /// No description provided for @p17DocumentsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A bank account or UPI and a PAN are needed to pay you. They are stored securely and are not shown again.'**
+  String get p17DocumentsHelp;
+
+  /// No description provided for @p17AccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder\'s name'**
+  String get p17AccountName;
+
+  /// No description provided for @p17AccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get p17AccountNumber;
+
+  /// No description provided for @p17Ifsc.
+  ///
+  /// In en, this message translates to:
+  /// **'IFSC code'**
+  String get p17Ifsc;
+
+  /// No description provided for @p17Upi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get p17Upi;
+
+  /// No description provided for @p17Pan.
+  ///
+  /// In en, this message translates to:
+  /// **'PAN'**
+  String get p17Pan;
+
+  /// No description provided for @p17BankSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank details are already saved. Fill them in again only to change them.'**
+  String get p17BankSaved;
+
+  /// No description provided for @p17PanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The PAN is already saved.'**
+  String get p17PanSaved;
+
+  /// No description provided for @p17AgreementSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the agreement the commission is shown beforehand, rates are published, there is no pressure to sell remedies, and no money is taken from customers outside the app.'**
+  String get p17AgreementSummary;
+
+  /// No description provided for @p17Agree.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the agreement and I accept it.'**
+  String get p17Agree;
+
+  /// No description provided for @p17Agreed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have accepted the current agreement.'**
+  String get p17Agreed;
+
+  /// No description provided for @p17AgreeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the agreement to continue.'**
+  String get p17AgreeNeeded;
+
+  /// No description provided for @p17AgreementVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement version {version} accepted.'**
+  String p17AgreementVersion(String version);
+
+  /// No description provided for @p17Traditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Shakha / tradition'**
+  String get p17Traditions;
+
+  /// No description provided for @p17Tradition_rigvedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Rigvedi'**
+  String get p17Tradition_rigvedi;
+
+  /// No description provided for @p17Tradition_yajurvedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Yajurvedi'**
+  String get p17Tradition_yajurvedi;
+
+  /// No description provided for @p17Tradition_samavedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Samavedi'**
+  String get p17Tradition_samavedi;
+
+  /// No description provided for @p17Tradition_atharvavedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Atharvavedi'**
+  String get p17Tradition_atharvavedi;
+
+  /// No description provided for @p17Tradition_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get p17Tradition_other;
+
+  /// No description provided for @p17BasePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your town or city'**
+  String get p17BasePlace;
+
+  /// No description provided for @p17Radius.
+  ///
+  /// In en, this message translates to:
+  /// **'Home-visit radius (km; 0 means no home visits)'**
+  String get p17Radius;
+
+  /// No description provided for @p17OnlineSankalp.
+  ///
+  /// In en, this message translates to:
+  /// **'I offer online sankalp'**
+  String get p17OnlineSankalp;
+
+  /// No description provided for @p17Accepting.
+  ///
+  /// In en, this message translates to:
+  /// **'I am taking new bookings'**
+  String get p17Accepting;
+
+  /// No description provided for @p17RitesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the rites you perform. Keep each dakshina within the range shown.'**
+  String get p17RitesHelp;
+
+  /// No description provided for @p17ChooseRite.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one rite.'**
+  String get p17ChooseRite;
+
+  /// No description provided for @p17DakshinaRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Dakshina range: {min} to {max}'**
+  String p17DakshinaRange(String min, String max);
+
+  /// No description provided for @p17Dakshina.
+  ///
+  /// In en, this message translates to:
+  /// **'Dakshina (₹)'**
+  String get p17Dakshina;
+
+  /// No description provided for @p17Samagri.
+  ///
+  /// In en, this message translates to:
+  /// **'Samagri'**
+  String get p17Samagri;
+
+  /// No description provided for @p17SamagriIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Samagri included in the dakshina'**
+  String get p17SamagriIncluded;
+
+  /// No description provided for @p17Travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get p17Travel;
+
+  /// No description provided for @p17Temple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple'**
+  String get p17Temple;
+
+  /// No description provided for @p17NoTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'No temple'**
+  String get p17NoTemple;
+
+  /// No description provided for @p17TempleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If a rite is performed at a named temple, add the trust\'s written authorisation. The temple\'s name is not shown until it is checked. Otherwise, continue.'**
+  String get p17TempleHelp;
+
+  /// No description provided for @p17TempleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple name'**
+  String get p17TempleName;
+
+  /// No description provided for @p17UploadLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the authorisation'**
+  String get p17UploadLetter;
+
+  /// No description provided for @p17Temple_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked'**
+  String get p17Temple_pending;
+
+  /// No description provided for @p17Temple_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get p17Temple_verified;
+
+  /// No description provided for @p17Temple_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get p17Temple_rejected;
+
+  /// No description provided for @p17ReferencesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Name people such as a temple trustee, a guru or a regular client. Our staff will phone them.'**
+  String get p17ReferencesHelp;
+
+  /// No description provided for @p17Reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {n}'**
+  String p17Reference(String n);
+
+  /// No description provided for @p17ReferenceRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'How they know you'**
+  String get p17ReferenceRelation;
+
+  /// No description provided for @p17Phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get p17Phone;
+
+  /// No description provided for @p17AreasHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the districts or talukas you serve.'**
+  String get p17AreasHelp;
+
+  /// No description provided for @p17AreaSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a town or city'**
+  String get p17AreaSearch;
+
+  /// No description provided for @p17AreaChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'District: {district}, {state}'**
+  String p17AreaChosen(String district, String state);
+
+  /// No description provided for @p17Taluka.
+  ///
+  /// In en, this message translates to:
+  /// **'Taluka (optional)'**
+  String get p17Taluka;
+
+  /// No description provided for @p17AddArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Add area'**
+  String get p17AddArea;
+
+  /// No description provided for @p17HoursHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the hours of each day (India time). A day left empty counts as not available.'**
+  String get p17HoursHelp;
+
+  /// No description provided for @p17From.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get p17From;
+
+  /// No description provided for @p17To.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get p17To;
+
+  /// No description provided for @p17BlockedDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates you are away'**
+  String get p17BlockedDates;
+
+  /// No description provided for @p17AddDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add date'**
+  String get p17AddDate;
+
+  /// No description provided for @p17AstrologerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'First complete the astrologer application, test and rates. Save here once you have applied.'**
+  String get p17AstrologerHelp;
+
+  /// No description provided for @p17AstrologerApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the astrologer application'**
+  String get p17AstrologerApply;
+
+  /// No description provided for @p17IntroOptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer intro sessions to new customers'**
+  String get p17IntroOptIn;
+
+  /// No description provided for @p17IntroOptInHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn nothing for intro minutes, and the platform pays nothing for them.'**
+  String get p17IntroOptInHelp;
+
+  /// No description provided for @p17InPersonFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee for a visit at your place (₹, optional)'**
+  String get p17InPersonFee;
+
+  /// No description provided for @p17InPersonFeeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to offer no visits.'**
+  String get p17InPersonFeeHelp;
+
+  /// No description provided for @p17OfficeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address for visits'**
+  String get p17OfficeAddress;
+
+  /// No description provided for @p17OfficeAddressHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see the address only after they have paid for the booking.'**
+  String get p17OfficeAddressHelp;
+
+  /// No description provided for @p17SaveInPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Save visit details'**
+  String get p17SaveInPerson;
+
+  /// No description provided for @p17ApplicationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We have your application. The status of each role changes here as it is checked.'**
+  String get p17ApplicationSent;
+
+  /// No description provided for @p17RoleStatus_applied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get p17RoleStatus_applied;
+
+  /// No description provided for @p17RoleStatus_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test to be taken'**
+  String get p17RoleStatus_test;
+
+  /// No description provided for @p17RoleStatus_checks.
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked'**
+  String get p17RoleStatus_checks;
+
+  /// No description provided for @p17RoleStatus_interview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get p17RoleStatus_interview;
+
+  /// No description provided for @p17RoleStatus_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get p17RoleStatus_approved;
+
+  /// No description provided for @p17RoleStatus_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get p17RoleStatus_rejected;
+
+  /// No description provided for @p17RoleStatus_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get p17RoleStatus_suspended;
+
+  /// No description provided for @p17Dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner dashboard'**
+  String get p17Dashboard;
+
+  /// No description provided for @p17EditApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit application and details'**
+  String get p17EditApplication;
+
+  /// No description provided for @p17CommissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get p17CommissionTitle;
+
+  /// No description provided for @p17Commission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get p17Commission;
+
+  /// No description provided for @p17Kind_session.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat and call sessions'**
+  String get p17Kind_session;
+
+  /// No description provided for @p17Kind_appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get p17Kind_appointment;
+
+  /// No description provided for @p17Kind_in_person.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits in person'**
+  String get p17Kind_in_person;
+
+  /// No description provided for @p17Kind_rite.
+  ///
+  /// In en, this message translates to:
+  /// **'Pujas and rites'**
+  String get p17Kind_rite;
+
+  /// No description provided for @p17PujaBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja and visit bookings'**
+  String get p17PujaBookings;
+
+  /// No description provided for @p17Calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get p17Calendar;
+
+  /// No description provided for @p17Earnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings and payouts'**
+  String get p17Earnings;
+
+  /// No description provided for @p17Outstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'To be paid'**
+  String get p17Outstanding;
+
+  /// No description provided for @p17Paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get p17Paid;
+
+  /// No description provided for @p17Documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and agreement'**
+  String get p17Documents;
+
+  /// No description provided for @p17Kyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity check'**
+  String get p17Kyc;
+
+  /// No description provided for @p17Kyc_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get p17Kyc_none;
+
+  /// No description provided for @p17Kyc_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get p17Kyc_pending;
+
+  /// No description provided for @p17Kyc_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get p17Kyc_verified;
+
+  /// No description provided for @p17Nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologers and purohits in your area'**
+  String get p17Nearby;
+
+  /// No description provided for @p17NearbyTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get p17NearbyTab;
+
+  /// No description provided for @p17RoleFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get p17RoleFilter;
+
+  /// No description provided for @p17Rite.
+  ///
+  /// In en, this message translates to:
+  /// **'Rite'**
+  String get p17Rite;
+
+  /// No description provided for @p17UpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {price}'**
+  String p17UpTo(String price);
+
+  /// No description provided for @p17Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on'**
+  String get p17Day;
+
+  /// No description provided for @p17SortDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance: nearest first'**
+  String get p17SortDistance;
+
+  /// No description provided for @p17ComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon in this area. If you are a service partner, please join.'**
+  String get p17ComingSoon;
+
+  /// No description provided for @p17Km.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String p17Km(String km);
+
+  /// No description provided for @p17PriceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String p17PriceFrom(String price);
+
+  /// No description provided for @p17Badge_kyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity checked'**
+  String get p17Badge_kyc;
+
+  /// No description provided for @p17Badge_references.
+  ///
+  /// In en, this message translates to:
+  /// **'References checked'**
+  String get p17Badge_references;
+
+  /// No description provided for @p17Badge_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test passed'**
+  String get p17Badge_test;
+
+  /// No description provided for @p17IntroOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Intro session: {price}, up to {minutes} minutes'**
+  String p17IntroOffer(String price, String minutes);
+
+  /// No description provided for @p17IntroLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Intro sessions you have left: {count}'**
+  String p17IntroLeft(String count);
+
+  /// No description provided for @p17StartIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Start an intro session'**
+  String get p17StartIntro;
+
+  /// No description provided for @p17AtTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple: {name}'**
+  String p17AtTemple(String name);
+
+  /// No description provided for @p17Connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect and book'**
+  String get p17Connect;
+
+  /// No description provided for @p17ContactAfterBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers and addresses are shown only after a confirmed booking, and only what it needs.'**
+  String get p17ContactAfterBooking;
+
+  /// No description provided for @p17InPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a visit in person ({price})'**
+  String p17InPerson(String price);
+
+  /// No description provided for @p17InPersonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit in person'**
+  String get p17InPersonTitle;
+
+  /// No description provided for @p17BookRite.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {name}'**
+  String p17BookRite(String name);
+
+  /// No description provided for @p17BookPuja.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a puja or rite'**
+  String get p17BookPuja;
+
+  /// No description provided for @p17MyBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get p17MyBookings;
+
+  /// No description provided for @p17NoBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet.'**
+  String get p17NoBookings;
+
+  /// No description provided for @p17Booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get p17Booking;
+
+  /// No description provided for @p17FamilyBrings.
+  ///
+  /// In en, this message translates to:
+  /// **'The family provides'**
+  String get p17FamilyBrings;
+
+  /// No description provided for @p17PurohitBrings.
+  ///
+  /// In en, this message translates to:
+  /// **'The purohit brings'**
+  String get p17PurohitBrings;
+
+  /// No description provided for @p17Mode_home.
+  ///
+  /// In en, this message translates to:
+  /// **'At home'**
+  String get p17Mode_home;
+
+  /// No description provided for @p17Mode_temple.
+  ///
+  /// In en, this message translates to:
+  /// **'At a temple'**
+  String get p17Mode_temple;
+
+  /// No description provided for @p17Mode_online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online sankalp'**
+  String get p17Mode_online;
+
+  /// No description provided for @p17MuhurtaPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place for the muhurta'**
+  String get p17MuhurtaPlace;
+
+  /// No description provided for @p17SuggestDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest muhurta dates'**
+  String get p17SuggestDates;
+
+  /// No description provided for @p17ChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get p17ChooseDate;
+
+  /// No description provided for @p17TimeIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (India time)'**
+  String get p17TimeIndia;
+
+  /// No description provided for @p17Nri.
+  ///
+  /// In en, this message translates to:
+  /// **'I am booking from outside India'**
+  String get p17Nri;
+
+  /// No description provided for @p17PayerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time zone'**
+  String get p17PayerZone;
+
+  /// No description provided for @p17FindPurohit.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a purohit'**
+  String get p17FindPurohit;
+
+  /// No description provided for @p17NoPurohit.
+  ///
+  /// In en, this message translates to:
+  /// **'No purohit matches this date and area. Please try another date.'**
+  String get p17NoPurohit;
+
+  /// No description provided for @p17AddressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get p17AddressLine;
+
+  /// No description provided for @p17AddressLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality (optional)'**
+  String get p17AddressLine2;
+
+  /// No description provided for @p17City.
+  ///
+  /// In en, this message translates to:
+  /// **'Town or city'**
+  String get p17City;
+
+  /// No description provided for @p17Pincode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get p17Pincode;
+
+  /// No description provided for @p17SankalpNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Family names for the sankalp'**
+  String get p17SankalpNames;
+
+  /// No description provided for @p17Gotra.
+  ///
+  /// In en, this message translates to:
+  /// **'Gotra'**
+  String get p17Gotra;
+
+  /// No description provided for @p17PlatformFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform service fee'**
+  String get p17PlatformFee;
+
+  /// No description provided for @p17FeeTax.
+  ///
+  /// In en, this message translates to:
+  /// **'GST on the service fee'**
+  String get p17FeeTax;
+
+  /// No description provided for @p17ConsultFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation fee'**
+  String get p17ConsultFee;
+
+  /// No description provided for @p17AddressAfterPay.
+  ///
+  /// In en, this message translates to:
+  /// **'The address is shown after payment.'**
+  String get p17AddressAfterPay;
+
+  /// No description provided for @p17TermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation and refunds'**
+  String get p17TermsTitle;
+
+  /// No description provided for @p17TermsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'The purohit accepts within {hours} hours; otherwise the booking is offered to another or refunded.'**
+  String p17TermsAccept(String hours);
+
+  /// No description provided for @p17TermsFreeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancellation is refunded in full.'**
+  String get p17TermsFreeCancel;
+
+  /// No description provided for @p17TermsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling is free until {hours} hours before the rite; after that {percent}% is kept. If the platform cancels, it pays the same charge.'**
+  String p17TermsCancel(String hours, String percent);
+
+  /// No description provided for @p17TermsProof.
+  ///
+  /// In en, this message translates to:
+  /// **'For online and overseas bookings a photo or video is provided within {hours} hours.'**
+  String p17TermsProof(String hours);
+
+  /// No description provided for @p17TermsRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'If the rite is not performed or the proof is missing, you are refunded in full.'**
+  String get p17TermsRefund;
+
+  /// No description provided for @p17Status_awaiting_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get p17Status_awaiting_payment;
+
+  /// No description provided for @p17Status_offered.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be accepted'**
+  String get p17Status_offered;
+
+  /// No description provided for @p17Status_accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get p17Status_accepted;
+
+  /// No description provided for @p17Status_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done'**
+  String get p17Status_done;
+
+  /// No description provided for @p17Status_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get p17Status_completed;
+
+  /// No description provided for @p17Status_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get p17Status_cancelled;
+
+  /// No description provided for @p17Status_refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get p17Status_refunded;
+
+  /// No description provided for @p17Status_disputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get p17Status_disputed;
+
+  /// No description provided for @p17FamilyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Family\'s time'**
+  String get p17FamilyTime;
+
+  /// No description provided for @p17PayerTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time'**
+  String get p17PayerTime;
+
+  /// No description provided for @p17When.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get p17When;
+
+  /// No description provided for @p17Place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get p17Place;
+
+  /// No description provided for @p17YourShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share'**
+  String get p17YourShare;
+
+  /// No description provided for @p17AcceptBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept by'**
+  String get p17AcceptBy;
+
+  /// No description provided for @p17Contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get p17Contact;
+
+  /// No description provided for @p17Proof.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of completion'**
+  String get p17Proof;
+
+  /// No description provided for @p17ProofDue.
+  ///
+  /// In en, this message translates to:
+  /// **'The proof is due by {time}.'**
+  String p17ProofDue(String time);
+
+  /// No description provided for @p17ViewProof.
+  ///
+  /// In en, this message translates to:
+  /// **'View proof'**
+  String get p17ViewProof;
+
+  /// No description provided for @p17Video.
+  ///
+  /// In en, this message translates to:
+  /// **'A video has been uploaded.'**
+  String get p17Video;
+
+  /// No description provided for @p17UploadProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo or video'**
+  String get p17UploadProof;
+
+  /// No description provided for @p17MarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get p17MarkDone;
+
+  /// No description provided for @p17ConfirmAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Was the rite performed?'**
+  String get p17ConfirmAsk;
+
+  /// No description provided for @p17ConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it was'**
+  String get p17ConfirmYes;
+
+  /// No description provided for @p17ConfirmNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, there is a problem'**
+  String get p17ConfirmNo;
+
+  /// No description provided for @p17CancelBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get p17CancelBooking;
+
+  /// No description provided for @p17CancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get p17CancelAsk;
+
+  /// No description provided for @p17CancelRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'You would get back {amount}.'**
+  String p17CancelRefund(String amount);
+
+  /// No description provided for @p17Rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the booking'**
+  String get p17Rate;
+
+  /// No description provided for @p17SendRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get p17SendRating;
+
+  /// No description provided for @p17Ancestors.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancestors\' tithi'**
+  String get p17Ancestors;
+
+  /// No description provided for @p17AncestorsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family members who have passed away. You are reminded 7 days and 1 day before the shraddha tithi.'**
+  String get p17AncestorsHelp;
+
+  /// No description provided for @p17AddAncestor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an ancestor'**
+  String get p17AddAncestor;
+
+  /// No description provided for @p17RemoveAncestor.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this entry?'**
+  String get p17RemoveAncestor;
+
+  /// No description provided for @p17Relation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get p17Relation;
+
+  /// No description provided for @p17ObservingCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City where it is observed'**
+  String get p17ObservingCity;
+
+  /// No description provided for @p17MonthSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Month system'**
+  String get p17MonthSystem;
+
+  /// No description provided for @p17Amanta.
+  ///
+  /// In en, this message translates to:
+  /// **'Amanta'**
+  String get p17Amanta;
+
+  /// No description provided for @p17Purnimanta.
+  ///
+  /// In en, this message translates to:
+  /// **'Purnimanta'**
+  String get p17Purnimanta;
+
+  /// No description provided for @p17KnowDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'I know the date of death'**
+  String get p17KnowDeath;
+
+  /// No description provided for @p17KnowTithi.
+  ///
+  /// In en, this message translates to:
+  /// **'I know the tithi'**
+  String get p17KnowTithi;
+
+  /// No description provided for @p17KnowNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not know the tithi'**
+  String get p17KnowNothing;
+
+  /// No description provided for @p17DeathDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of death'**
+  String get p17DeathDate;
+
+  /// No description provided for @p17DeathTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of death (optional)'**
+  String get p17DeathTime;
+
+  /// No description provided for @p17DeathPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of death'**
+  String get p17DeathPlace;
+
+  /// No description provided for @p17PakshaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paksha'**
+  String get p17PakshaLabel;
+
+  /// No description provided for @p17TithiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi'**
+  String get p17TithiLabel;
+
+  /// No description provided for @p17MonthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar month'**
+  String get p17MonthLabel;
+
+  /// No description provided for @p17Paksha_shukla.
+  ///
+  /// In en, this message translates to:
+  /// **'Shukla paksha'**
+  String get p17Paksha_shukla;
+
+  /// No description provided for @p17Paksha_krishna.
+  ///
+  /// In en, this message translates to:
+  /// **'Krishna paksha'**
+  String get p17Paksha_krishna;
+
+  /// No description provided for @p17Purnima.
+  ///
+  /// In en, this message translates to:
+  /// **'Purnima'**
+  String get p17Purnima;
+
+  /// No description provided for @p17Amavasya.
+  ///
+  /// In en, this message translates to:
+  /// **'Amavasya'**
+  String get p17Amavasya;
+
+  /// No description provided for @p17Tithi_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pratipada'**
+  String get p17Tithi_1;
+
+  /// No description provided for @p17Tithi_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dwitiya'**
+  String get p17Tithi_2;
+
+  /// No description provided for @p17Tithi_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tritiya'**
+  String get p17Tithi_3;
+
+  /// No description provided for @p17Tithi_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaturthi'**
+  String get p17Tithi_4;
+
+  /// No description provided for @p17Tithi_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchami'**
+  String get p17Tithi_5;
+
+  /// No description provided for @p17Tithi_6.
+  ///
+  /// In en, this message translates to:
+  /// **'Shashthi'**
+  String get p17Tithi_6;
+
+  /// No description provided for @p17Tithi_7.
+  ///
+  /// In en, this message translates to:
+  /// **'Saptami'**
+  String get p17Tithi_7;
+
+  /// No description provided for @p17Tithi_8.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashtami'**
+  String get p17Tithi_8;
+
+  /// No description provided for @p17Tithi_9.
+  ///
+  /// In en, this message translates to:
+  /// **'Navami'**
+  String get p17Tithi_9;
+
+  /// No description provided for @p17Tithi_10.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashami'**
+  String get p17Tithi_10;
+
+  /// No description provided for @p17Tithi_11.
+  ///
+  /// In en, this message translates to:
+  /// **'Ekadashi'**
+  String get p17Tithi_11;
+
+  /// No description provided for @p17Tithi_12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dwadashi'**
+  String get p17Tithi_12;
+
+  /// No description provided for @p17Tithi_13.
+  ///
+  /// In en, this message translates to:
+  /// **'Trayodashi'**
+  String get p17Tithi_13;
+
+  /// No description provided for @p17Tithi_14.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaturdashi'**
+  String get p17Tithi_14;
+
+  /// No description provided for @p17LunarMonth_chaitra.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaitra'**
+  String get p17LunarMonth_chaitra;
+
+  /// No description provided for @p17LunarMonth_vaishakha.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaishakha'**
+  String get p17LunarMonth_vaishakha;
+
+  /// No description provided for @p17LunarMonth_jyeshtha.
+  ///
+  /// In en, this message translates to:
+  /// **'Jyeshtha'**
+  String get p17LunarMonth_jyeshtha;
+
+  /// No description provided for @p17LunarMonth_ashadha.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashadha'**
+  String get p17LunarMonth_ashadha;
+
+  /// No description provided for @p17LunarMonth_shravana.
+  ///
+  /// In en, this message translates to:
+  /// **'Shravana'**
+  String get p17LunarMonth_shravana;
+
+  /// No description provided for @p17LunarMonth_bhadrapada.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhadrapada'**
+  String get p17LunarMonth_bhadrapada;
+
+  /// No description provided for @p17LunarMonth_ashwina.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashwin'**
+  String get p17LunarMonth_ashwina;
+
+  /// No description provided for @p17LunarMonth_kartika.
+  ///
+  /// In en, this message translates to:
+  /// **'Kartika'**
+  String get p17LunarMonth_kartika;
+
+  /// No description provided for @p17LunarMonth_margashirsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Margashirsha'**
+  String get p17LunarMonth_margashirsha;
+
+  /// No description provided for @p17LunarMonth_pausha.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausha'**
+  String get p17LunarMonth_pausha;
+
+  /// No description provided for @p17LunarMonth_magha.
+  ///
+  /// In en, this message translates to:
+  /// **'Magha'**
+  String get p17LunarMonth_magha;
+
+  /// No description provided for @p17LunarMonth_phalguna.
+  ///
+  /// In en, this message translates to:
+  /// **'Phalguna'**
+  String get p17LunarMonth_phalguna;
+
+  /// No description provided for @p17Remind.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reminders'**
+  String get p17Remind;
+
+  /// No description provided for @p17Observed.
+  ///
+  /// In en, this message translates to:
+  /// **'Shraddha tithi: {month} month, {tithi}, {paksha}'**
+  String p17Observed(String month, String tithi, String paksha);
+
+  /// No description provided for @p17TithiUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'When the tithi is not known, shraddha can be done on Sarva Pitru Amavasya.'**
+  String get p17TithiUnknown;
+
+  /// No description provided for @p17NextShraddha.
+  ///
+  /// In en, this message translates to:
+  /// **'Next shraddha'**
+  String get p17NextShraddha;
+
+  /// No description provided for @p17PitruPaksha.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitru Paksha day'**
+  String get p17PitruPaksha;
+
+  /// No description provided for @p17SarvaPitru.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarva Pitru Amavasya'**
+  String get p17SarvaPitru;
+
+  /// No description provided for @p17Candidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible days: {dates}'**
+  String p17Candidates(String dates);
+
+  /// No description provided for @p17BookShraddha.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a purohit for shraddha'**
+  String get p17BookShraddha;
+
+  /// No description provided for @p17Board.
+  ///
+  /// In en, this message translates to:
+  /// **'Family board'**
+  String get p17Board;
+
+  /// No description provided for @p17NoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your family members\' profiles to see the board.'**
+  String get p17NoMembers;
+
+  /// No description provided for @p17ConsentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Details appear here once this member has given their own consent.'**
+  String get p17ConsentNeeded;
+
+  /// No description provided for @p17Saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturn'**
+  String get p17Saturn;
+
+  /// No description provided for @p17NextChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Next change'**
+  String get p17NextChange;
+
+  /// No description provided for @p17NextVrat.
+  ///
+  /// In en, this message translates to:
+  /// **'Next vrat'**
+  String get p17NextVrat;
+
+  /// No description provided for @p17NextBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Next tithi birthday'**
+  String get p17NextBirthday;
+
+  /// No description provided for @p17FullReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the full report'**
+  String get p17FullReport;
+
+  /// No description provided for @p17MemberSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose vrats, festivals and city'**
+  String get p17MemberSettings;
+
+  /// No description provided for @p17Vrats.
+  ///
+  /// In en, this message translates to:
+  /// **'Vrats'**
+  String get p17Vrats;
+
+  /// No description provided for @p17ShowTithiBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the tithi birthday'**
+  String get p17ShowTithiBirthday;
+
+  /// No description provided for @p17Names.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby names by nakshatra'**
+  String get p17Names;
+
+  /// No description provided for @p17BabyProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby\'s profile'**
+  String get p17BabyProfile;
+
+  /// No description provided for @p17AllNames.
+  ///
+  /// In en, this message translates to:
+  /// **'All names'**
+  String get p17AllNames;
+
+  /// No description provided for @p17Boy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get p17Boy;
+
+  /// No description provided for @p17Girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get p17Girl;
+
+  /// No description provided for @p17Unisex.
+  ///
+  /// In en, this message translates to:
+  /// **'Either'**
+  String get p17Unisex;
+
+  /// No description provided for @p17Syllable.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting syllable'**
+  String get p17Syllable;
+
+  /// No description provided for @p17Syllables.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional syllables'**
+  String get p17Syllables;
+
+  /// No description provided for @p17SearchMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name or meaning'**
+  String get p17SearchMeaning;
+
+  /// No description provided for @p17NakshatraLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth nakshatra: {name}, pada {pada}'**
+  String p17NakshatraLine(String name, String pada);
+
+  /// No description provided for @p17Source.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get p17Source;
+
+  /// No description provided for @p17BookNaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a purohit for the naming ceremony'**
+  String get p17BookNaming;
+
+  /// No description provided for @p17SaveShortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Save shortlist'**
+  String get p17SaveShortlist;
+
+  /// No description provided for @p17ShareShortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with family by link'**
+  String get p17ShareShortlist;
+
+  /// No description provided for @p17CopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get p17CopyLink;
+
+  /// No description provided for @p17Shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by link'**
+  String get p17Shared;
+
+  /// No description provided for @p17Held.
+  ///
+  /// In en, this message translates to:
+  /// **'Held for review'**
+  String get p17Held;
+
+  /// No description provided for @p17TeleManas.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Tele-MANAS {number}'**
+  String p17TeleManas(String number);
+
+  /// No description provided for @p17Emergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Call emergency {number}'**
+  String p17Emergency(String number);
+
+  /// No description provided for @p17SecondOpinion.
+  ///
+  /// In en, this message translates to:
+  /// **'Second opinion'**
+  String get p17SecondOpinion;
+
+  /// No description provided for @p17SecondOpinionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a claim someone else made. Each factor is checked against your chart.'**
+  String get p17SecondOpinionHelp;
+
+  /// No description provided for @p17Claim.
+  ///
+  /// In en, this message translates to:
+  /// **'What were you told?'**
+  String get p17Claim;
+
+  /// No description provided for @p17Check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check against the chart'**
+  String get p17Check;
+
+  /// No description provided for @p17Claim_present.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get p17Claim_present;
+
+  /// No description provided for @p17Claim_not_present.
+  ///
+  /// In en, this message translates to:
+  /// **'Not present'**
+  String get p17Claim_not_present;
+
+  /// No description provided for @p17Claim_depends.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the method'**
+  String get p17Claim_depends;
+
+  /// No description provided for @p17Claim_not_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get p17Claim_not_checked;
+
+  /// No description provided for @p17Strength_strong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get p17Strength_strong;
+
+  /// No description provided for @p17Strength_moderate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get p17Strength_moderate;
+
+  /// No description provided for @p17Strength_weak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get p17Strength_weak;
+
+  /// No description provided for @p17AskReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an astrologer to review ({price})'**
+  String p17AskReview(String price);
+
+  /// No description provided for @p17ReviewAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'A review has been asked for.'**
+  String get p17ReviewAsked;
+
+  /// No description provided for @p17ReviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer\'s review is done.'**
+  String get p17ReviewDone;
+
+  /// No description provided for @p17Diary.
+  ///
+  /// In en, this message translates to:
+  /// **'Prediction diary'**
+  String get p17Diary;
+
+  /// No description provided for @p17DiaryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This diary is private. When a prediction\'s window ends you are asked what happened.'**
+  String get p17DiaryHelp;
+
+  /// No description provided for @p17AddPrediction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a prediction'**
+  String get p17AddPrediction;
+
+  /// No description provided for @p17SourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who said it?'**
+  String get p17SourceLabel;
+
+  /// No description provided for @p17Source_app.
+  ///
+  /// In en, this message translates to:
+  /// **'This app'**
+  String get p17Source_app;
+
+  /// No description provided for @p17Source_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Another astrologer'**
+  String get p17Source_other;
+
+  /// No description provided for @p17Source_self.
+  ///
+  /// In en, this message translates to:
+  /// **'Myself'**
+  String get p17Source_self;
+
+  /// No description provided for @p17TopicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get p17TopicLabel;
+
+  /// No description provided for @p17Topic_career.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get p17Topic_career;
+
+  /// No description provided for @p17Topic_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get p17Topic_business;
+
+  /// No description provided for @p17Topic_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get p17Topic_money;
+
+  /// No description provided for @p17Topic_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get p17Topic_family;
+
+  /// No description provided for @p17Topic_health_routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Health routine'**
+  String get p17Topic_health_routine;
+
+  /// No description provided for @p17Topic_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get p17Topic_education;
+
+  /// No description provided for @p17Topic_property.
+  ///
+  /// In en, this message translates to:
+  /// **'Property'**
+  String get p17Topic_property;
+
+  /// No description provided for @p17Topic_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get p17Topic_other;
+
+  /// No description provided for @p17PredictionText.
+  ///
+  /// In en, this message translates to:
+  /// **'What was said?'**
+  String get p17PredictionText;
+
+  /// No description provided for @p17Window.
+  ///
+  /// In en, this message translates to:
+  /// **'When should it happen?'**
+  String get p17Window;
+
+  /// No description provided for @p17AggregateOptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Let this entry count, without my name, in overall figures'**
+  String get p17AggregateOptIn;
+
+  /// No description provided for @p17AppRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'How this app\'s guidance worked for you'**
+  String get p17AppRecord;
+
+  /// No description provided for @p17AppRecordLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes: {yes}, partly: {partly}, no: {no}, open: {open}'**
+  String p17AppRecordLine(String yes, String partly, String no, String open);
+
+  /// No description provided for @p17DidItHappen.
+  ///
+  /// In en, this message translates to:
+  /// **'Did it happen?'**
+  String get p17DidItHappen;
+
+  /// No description provided for @p17Outcome_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get p17Outcome_yes;
+
+  /// No description provided for @p17Outcome_partly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly'**
+  String get p17Outcome_partly;
+
+  /// No description provided for @p17Outcome_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get p17Outcome_no;
+
+  /// No description provided for @p17NoteShraddha.
+  ///
+  /// In en, this message translates to:
+  /// **'The shraddha tithi is on {date}.'**
+  String p17NoteShraddha(String date);
+
+  /// No description provided for @p17NoteSarvaPitru.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarva Pitru Amavasya is on {date}.'**
+  String p17NoteSarvaPitru(String date);
+
+  /// No description provided for @p17NoteFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'A family date falls on {date}.'**
+  String p17NoteFamily(String date);
+
+  /// No description provided for @p17NotePrediction.
+  ///
+  /// In en, this message translates to:
+  /// **'A prediction\'s window has ended. Record what happened.'**
+  String get p17NotePrediction;
+
+  /// No description provided for @p17SessionCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money for live sessions with a person'**
+  String get p17SessionCredit;
+
+  /// No description provided for @p17SessionCreditHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This money can only pay for live chat, voice or video with an astrologer, never for reports, subscriptions or AI.'**
+  String get p17SessionCreditHelp;
+
+  /// No description provided for @badContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check what you entered.'**
+  String get badContent;
+
+  /// No description provided for @careFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'We will not check this astrologically just now. Please talk to someone you trust, or call Tele-MANAS on 14416.'**
+  String get careFirst;
+
+  /// No description provided for @consentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'This member\'s consent is needed first.'**
+  String get consentNeeded;
+
+  /// No description provided for @notAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not available just now.'**
+  String get notAvailable;
+
+  /// No description provided for @tooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'No more can be added. Please remove one first.'**
+  String get tooMany;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
