@@ -220,3 +220,11 @@ def rated_yogas(chart: Chart, settings: PartBSettings | None = None) -> list[Rat
 
 def rule_ids() -> list[str]:
     return [r["id"] for r in load_rules()] + [r["id"] for r in extra_rules()]
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(
+    ["c.yoga.kemadruma", "c.yoga.shakata", "c.yoga.parivartana.dainya"]
+    + [f"c.yoga.factor.{n}" for n in ("combust", "debilitated", "d9_debilitated", "d9_enemy", "shadbala_weak",
+                                      "dusthana", "malefic_aspect", "no_dasha_in_life")]
+)  # fmt: skip

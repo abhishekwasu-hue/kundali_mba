@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend import i18n
-from backend.karma import library
+from backend.karma import library, textcheck
 
 
 class Practice(BaseModel):
@@ -40,6 +40,14 @@ class FactorCard(BaseModel):
         return self
 
 
+# put before a rule text that is too short to stand alone (K1.4)
+_SHORT_RULE = {
+    "mr": "ग्रंथात या मुद्द्याबद्दल असे सांगितले आहे:",
+    "hi": "ग्रंथ में इस बात के बारे में ऐसा कहा गया है:",
+    "en": "The classical text says this about the point:",
+}
+
+
 class MissingGuidance(LookupError):
     pass
 
@@ -63,12 +71,21 @@ def card(rule_ids: list[str], lang: str, facts: dict | None = None) -> FactorCar
     def t(text: library.Text) -> str:
         return getattr(text, lang)
 
-    what = facts.get("what") or (rule["text"][lang] if rule else t(entry.term))
-    why = facts.get("why") or (t(entry.term) if rule else i18n.t("karmaWhyComputed", lang))
+    said = rule["text"][lang] if rule else ""
+    if said and textcheck.scale_words(said, lang):  # an older text that breaks K2.4 is not quoted
+        said = ""
+    if said and textcheck.too_short(said, lang):
+        said = f"{_SHORT_RULE[lang]} {said}"
+    what = facts.get("what") or said or t(entry.term)
+    why = facts.get("why") or (t(entry.term) if said else i18n.t("karmaWhyComputed", lang))
     source = facts.get("source")
     if source is None:
         source = _source(rule.get("source") if rule else entry.source and entry.source.model_dump())
-    own = [rule["action"][lang]] if rule and rule.get("action") else []
+    # a rule's own action is used only when it is a full, scale-neutral sentence in every language
+    action = (rule or {}).get("action")
+    usable = action and not any(textcheck.too_short(action[x], x) or textcheck.scale_words(action[x], x)
+                                for x in textcheck.LANGS)  # fmt: skip
+    own = [action[lang]] if usable else []
     actions = list(dict.fromkeys(own + [t(a) for a in entry.actions]))[:4]
     compact = bool(facts.get("compact"))
     practice = None

@@ -118,3 +118,9 @@ def birth_flags(chart: Chart) -> dict:
         side = _gandanta(lagna, jd, GHATI / 2, (11, 3, 7), (0, 4, 8))
         flags.append(_flag("lagna_gandanta", side is not None, 92, side=side))
     return {"flags": flags, "not_checked": list(NOT_CHECKED)}
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(f"c.birth.{n}" for n in (
+    "amavasya", "krishna_chaturdashi", "bhadra", "tithi_kshaya", *_YOGAS.values(), "sankranti", "eclipse",
+    "tithi_gandanta", "nakshatra_gandanta", "abhukta_mula", "lagna_gandanta"))  # fmt: skip

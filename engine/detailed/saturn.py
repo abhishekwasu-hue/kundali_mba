@@ -37,3 +37,7 @@ def saturn_table(chart: Chart) -> dict:
              "age_end": _age(birth, e.end), "stays": stays}
         )  # fmt: skip
     return {"episodes": out, "bav": list(bav), "moon_sign": moon, "complete": complete}
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = ("c.saturn.sade_sati", "c.saturn.ashtama_shani")

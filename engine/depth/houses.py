@@ -55,3 +55,7 @@ def analyse(ctx: Context) -> list[dict]:
             }
         )
     return out
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(f"c.house.{n}.{m}" for n in range(1, 13) for m in ("lord_strength", "sav", "malefic_link"))

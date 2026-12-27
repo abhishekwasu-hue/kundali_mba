@@ -206,3 +206,15 @@ def varga_conflicts(ctx: Context) -> list[dict]:
             out.append({"planet": name, "kind": kind, "d1": p.dignity, "d9": d9,
                         "condition_ids": [f"c.career.varga.{name}.{kind}"], "rule_ids": []})  # fmt: skip
     return out
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(
+    [f"c.career.damage.house.{n}.{c}" for n in DAMAGE_HOUSES
+     for c in ("sav_low", "lord_weak_avastha", "lord_unaspecting_with_malefic", "lord_defeated_in_war")]
+    + [f"c.career.varga.{p}.{k}" for p in PLANETS for k in ("d1_exalted_d9_debilitated", "d1_debilitated_d9_exalted")]
+    + [f"c.career.{p}.{s}" for p in PLANETS for s in
+       ("combust", "war.lost", "dignity.debilitated", "d9.debilitated", "avastha.vriddha", "avastha.mrita")]
+    + [f"c.career.functional.{p}.{r}" for p in PLANETS for r in ("malefic", "maraka")]
+    + [f"c.career.arudha.a7_from_al.{n}" for n in (6, 8, 12)]
+)  # fmt: skip
