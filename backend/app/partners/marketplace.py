@@ -5,7 +5,7 @@ from datetime import timedelta
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import or_, select
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -256,7 +256,8 @@ def profile(request: Request, partner_id: str, db: DB, lang: str = Lang,
     from backend.app.booking.models import BookingRating
 
     rated = db.scalars(select(BookingRating).where(
-        BookingRating.partner_id == p.id, BookingRating.status == "published", or_(*(BookingRating.role == r for r in item["roles"])))
+        BookingRating.partner_id == p.id, BookingRating.status == "published",
+        BookingRating.role.in_(item["roles"]))
         .order_by(BookingRating.created_at.desc()).limit(20)).all()  # fmt: skip
     out = item | {
         "bio": decrypt(p.bio_enc) if p.bio_enc else {},
