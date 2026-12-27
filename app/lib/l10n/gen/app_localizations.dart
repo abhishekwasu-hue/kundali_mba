@@ -9893,6 +9893,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data will be deleted after 48 hours.'**
   String get dataDeletionNotice;
+
+  /// No description provided for @con_email_updates.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance by email'**
+  String get con_email_updates;
+
+  /// No description provided for @con_email_updates_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me about the dasha and transit changes in my chart.'**
+  String get con_email_updates_help;
+
+  /// No description provided for @con_whatsapp_updates.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance on WhatsApp'**
+  String get con_whatsapp_updates;
+
+  /// No description provided for @con_whatsapp_updates_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Send WhatsApp messages about dasha and transit changes to my number. Reply STOP to end them at any time.'**
+  String get con_whatsapp_updates_help;
+
+  /// No description provided for @upd_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My updates'**
+  String get upd_title;
+
+  /// No description provided for @upd_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan'**
+  String get upd_plan;
+
+  /// No description provided for @upd_noPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan is running.'**
+  String get upd_noPlan;
+
+  /// No description provided for @upd_sampleRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free month runs until {date}. Nothing is charged by itself.'**
+  String upd_sampleRunning(String date);
+
+  /// No description provided for @upd_sampleStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one month free'**
+  String get upd_sampleStart;
+
+  /// No description provided for @upd_sampleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment method is needed. At the end we ask; nothing converts by itself.'**
+  String get upd_sampleNote;
+
+  /// No description provided for @upd_nextDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment {amount} on {date}, GST included.'**
+  String upd_nextDebit(String amount, String date);
+
+  /// No description provided for @upd_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the next renewal'**
+  String get upd_skip;
+
+  /// No description provided for @upd_skipAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'The next payment will not be taken.'**
+  String get upd_skipAsk;
+
+  /// No description provided for @upd_skipDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The next renewal will be skipped.'**
+  String get upd_skipDone;
+
+  /// No description provided for @upd_questionsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Written questions: {used} of {quota} used.'**
+  String upd_questionsLeft(String used, String quota);
+
+  /// No description provided for @upd_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Update settings'**
+  String get upd_settings;
+
+  /// No description provided for @upd_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members'**
+  String get upd_family;
+
+  /// No description provided for @upd_questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Written questions'**
+  String get upd_questions;
+
+  /// No description provided for @upd_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice about your data'**
+  String get upd_notice;
+
+  /// No description provided for @upd_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get upd_messages;
+
+  /// No description provided for @upd_noMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get upd_noMessages;
+
+  /// No description provided for @upd_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String upd_source(String source);
+
+  /// No description provided for @upd_topics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get upd_topics;
+
+  /// No description provided for @upd_channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to send'**
+  String get upd_channels;
+
+  /// No description provided for @upd_ch_app.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get upd_ch_app;
+
+  /// No description provided for @upd_ch_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get upd_ch_email;
+
+  /// No description provided for @upd_ch_whatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get upd_ch_whatsapp;
+
+  /// No description provided for @upd_t_career.
+  ///
+  /// In en, this message translates to:
+  /// **'Career and job'**
+  String get upd_t_career;
+
+  /// No description provided for @upd_t_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade and business'**
+  String get upd_t_business;
+
+  /// No description provided for @upd_t_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get upd_t_money;
+
+  /// No description provided for @upd_t_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get upd_t_family;
+
+  /// No description provided for @upd_t_health_routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Health routine'**
+  String get upd_t_health_routine;
+
+  /// No description provided for @upd_t_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get upd_t_education;
+
+  /// No description provided for @upd_t_property.
+  ///
+  /// In en, this message translates to:
+  /// **'Property'**
+  String get upd_t_property;
+
+  /// No description provided for @upd_maxPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Most messages in a month'**
+  String get upd_maxPerMonth;
+
+  /// No description provided for @upd_mercury.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercury retrograde notices'**
+  String get upd_mercury;
+
+  /// No description provided for @upd_pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause for 30 days'**
+  String get upd_pause;
+
+  /// No description provided for @upd_pausedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are paused until {date}.'**
+  String upd_pausedUntil(String date);
+
+  /// No description provided for @upd_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get upd_resume;
+
+  /// No description provided for @upd_deleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my data after my plan ends'**
+  String get upd_deleteData;
+
+  /// No description provided for @upd_deleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data will be deleted after a 48-hour notice.'**
+  String get upd_deleteAsk;
+
+  /// No description provided for @upd_deleteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data will be deleted on {date}.'**
+  String upd_deleteOn(String date);
+
+  /// No description provided for @upd_keepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the deletion'**
+  String get upd_keepMine;
+
+  /// No description provided for @upd_memberAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Start updates for this member'**
+  String get upd_memberAdd;
+
+  /// No description provided for @upd_memberPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'I have this person\'s permission to use their details.'**
+  String get upd_memberPermission;
+
+  /// No description provided for @upd_memberMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'The member is under 18'**
+  String get upd_memberMinor;
+
+  /// No description provided for @upd_memberContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Member\'s email or phone'**
+  String get upd_memberContact;
+
+  /// No description provided for @upd_parentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent\'s name'**
+  String get upd_parentName;
+
+  /// No description provided for @upd_parentRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation to the member'**
+  String get upd_parentRelation;
+
+  /// No description provided for @upd_parentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'As the parent, I consent for this child.'**
+  String get upd_parentNote;
+
+  /// No description provided for @upd_memberInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited; waiting for the member\'s consent.'**
+  String get upd_memberInvited;
+
+  /// No description provided for @upd_memberActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates are on.'**
+  String get upd_memberActive;
+
+  /// No description provided for @upd_memberDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'The member declined.'**
+  String get upd_memberDeclined;
+
+  /// No description provided for @upd_memberWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent was withdrawn.'**
+  String get upd_memberWithdrawn;
+
+  /// No description provided for @upd_noMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a family member\'s kundli first.'**
+  String get upd_noMembers;
+
+  /// No description provided for @upd_inviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the member this invitation link:'**
+  String get upd_inviteLink;
+
+  /// No description provided for @upd_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the link'**
+  String get upd_copy;
+
+  /// No description provided for @upd_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied.'**
+  String get upd_copied;
+
+  /// No description provided for @upd_inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family invitation'**
+  String get upd_inviteTitle;
+
+  /// No description provided for @upd_inviteAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I consent to receive updates based on my chart.'**
+  String get upd_inviteAgree;
+
+  /// No description provided for @upd_inviteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your consent is recorded.'**
+  String get upd_inviteDone;
+
+  /// No description provided for @upd_ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get upd_ask;
+
+  /// No description provided for @upd_askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question'**
+  String get upd_askHint;
+
+  /// No description provided for @upd_answerEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by the system'**
+  String get upd_answerEngine;
+
+  /// No description provided for @upd_answerAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed by an astrologer'**
+  String get upd_answerAstrologer;
+
+  /// No description provided for @upd_answerWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is being reviewed.'**
+  String get upd_answerWaiting;
+
+  /// No description provided for @upd_answerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'It could not be answered.'**
+  String get upd_answerFailed;
+
+  /// No description provided for @upd_gst.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices shown include GST.'**
+  String get upd_gst;
+
+  /// No description provided for @upd_planSeva_about.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates in the app and by email, and a monthly digest.'**
+  String get upd_planSeva_about;
+
+  /// No description provided for @upd_planSevaPlus_about.
+  ///
+  /// In en, this message translates to:
+  /// **'Seva plus WhatsApp, birthday varshaphal, 6 written questions a year and muhurta.'**
+  String get upd_planSevaPlus_about;
+
+  /// No description provided for @upd_planFamily_about.
+  ///
+  /// In en, this message translates to:
+  /// **'Seva Plus for up to 4 people in one account.'**
+  String get upd_planFamily_about;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

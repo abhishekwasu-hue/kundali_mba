@@ -5157,4 +5157,230 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get dataDeletionNotice => 'तुमची माहिती ४८ तासांनंतर हटवली जाईल.';
+
+  @override
+  String get con_email_updates => 'ईमेलवर मार्गदर्शन';
+
+  @override
+  String get con_email_updates_help => 'तुमच्या कुंडलीतील दशा आणि गोचर बदलांचे संदेश ईमेलने पाठवणे.';
+
+  @override
+  String get con_whatsapp_updates => 'WhatsApp वर मार्गदर्शन';
+
+  @override
+  String get con_whatsapp_updates_help =>
+      'तुमच्या फोन नंबरवर दशा आणि गोचर बदलांचे WhatsApp संदेश पाठवणे. कधीही STOP लिहून बंद करा.';
+
+  @override
+  String get upd_title => 'माझे मार्गदर्शन';
+
+  @override
+  String get upd_plan => 'माझी योजना';
+
+  @override
+  String get upd_noPlan => 'सध्या कोणतीही योजना सुरू नाही.';
+
+  @override
+  String upd_sampleRunning(String date) {
+    return 'मोफत महिना $date पर्यंत सुरू आहे. आपोआप कोणतीही रक्कम घेतली जाणार नाही.';
+  }
+
+  @override
+  String get upd_sampleStart => 'एक महिना मोफत वापरून पाहा';
+
+  @override
+  String get upd_sampleNote => 'पैसे देण्याची माहिती लागत नाही. महिना संपल्यावर आम्ही विचारू; आपोआप शुल्क लागत नाही.';
+
+  @override
+  String upd_nextDebit(String amount, String date) {
+    return 'पुढील रक्कम $amount, $date रोजी (GST सह).';
+  }
+
+  @override
+  String get upd_skip => 'पुढील नूतनीकरण वगळा';
+
+  @override
+  String get upd_skipAsk => 'पुढील रक्कम घेतली जाणार नाही.';
+
+  @override
+  String get upd_skipDone => 'पुढील नूतनीकरण वगळले जाईल.';
+
+  @override
+  String upd_questionsLeft(String used, String quota) {
+    return 'लेखी प्रश्न: $quota पैकी $used वापरले.';
+  }
+
+  @override
+  String get upd_settings => 'मार्गदर्शन सेटिंग्ज';
+
+  @override
+  String get upd_family => 'कुटुंब सदस्य';
+
+  @override
+  String get upd_questions => 'लेखी प्रश्न';
+
+  @override
+  String get upd_notice => 'तुमच्या माहितीबद्दल सूचना';
+
+  @override
+  String get upd_messages => 'संदेश';
+
+  @override
+  String get upd_noMessages => 'अजून कोणताही संदेश नाही.';
+
+  @override
+  String upd_source(String source) {
+    return 'आधार: $source';
+  }
+
+  @override
+  String get upd_topics => 'विषय';
+
+  @override
+  String get upd_channels => 'संदेश कुठे पाठवायचे';
+
+  @override
+  String get upd_ch_app => 'अ‍ॅप';
+
+  @override
+  String get upd_ch_email => 'ईमेल';
+
+  @override
+  String get upd_ch_whatsapp => 'WhatsApp';
+
+  @override
+  String get upd_t_career => 'नोकरी आणि करिअर';
+
+  @override
+  String get upd_t_business => 'व्यापार आणि व्यवसाय';
+
+  @override
+  String get upd_t_money => 'धन';
+
+  @override
+  String get upd_t_family => 'कुटुंब';
+
+  @override
+  String get upd_t_health_routine => 'आरोग्य दिनक्रम';
+
+  @override
+  String get upd_t_education => 'शिक्षण';
+
+  @override
+  String get upd_t_property => 'मालमत्ता';
+
+  @override
+  String get upd_maxPerMonth => 'महिन्याला जास्तीत जास्त संदेश';
+
+  @override
+  String get upd_mercury => 'बुध वक्री-मार्गी सूचना';
+
+  @override
+  String get upd_pause => '३० दिवस थांबवा';
+
+  @override
+  String upd_pausedUntil(String date) {
+    return '$date पर्यंत संदेश थांबवले आहेत.';
+  }
+
+  @override
+  String get upd_resume => 'पुन्हा सुरू करा';
+
+  @override
+  String get upd_deleteData => 'सदस्यता संपल्यावर माझी माहिती हटवा';
+
+  @override
+  String get upd_deleteAsk => '४८ तासांच्या सूचनेनंतर तुमची माहिती हटवली जाईल.';
+
+  @override
+  String upd_deleteOn(String date) {
+    return 'तुमची माहिती $date रोजी हटवली जाईल.';
+  }
+
+  @override
+  String get upd_keepMine => 'हटवणे रद्द करा';
+
+  @override
+  String get upd_memberAdd => 'या सदस्यासाठी मार्गदर्शन सुरू करा';
+
+  @override
+  String get upd_memberPermission => 'या व्यक्तीची माहिती वापरण्याची परवानगी माझ्याकडे आहे.';
+
+  @override
+  String get upd_memberMinor => 'सदस्य १८ वर्षांखालील आहे';
+
+  @override
+  String get upd_memberContact => 'सदस्याचा ईमेल किंवा फोन';
+
+  @override
+  String get upd_parentName => 'पालकाचे नाव';
+
+  @override
+  String get upd_parentRelation => 'सदस्याशी नाते';
+
+  @override
+  String get upd_parentNote => 'पालक म्हणून मी या मुलासाठी संमती देतो/देते.';
+
+  @override
+  String get upd_memberInvited => 'आमंत्रण पाठवले; सदस्याच्या संमतीची वाट आहे.';
+
+  @override
+  String get upd_memberActive => 'मार्गदर्शन सुरू आहे.';
+
+  @override
+  String get upd_memberDeclined => 'सदस्याने नकार दिला.';
+
+  @override
+  String get upd_memberWithdrawn => 'संमती मागे घेतली.';
+
+  @override
+  String get upd_noMembers => 'आधी कुटुंबातील व्यक्तीची कुंडली जतन करा.';
+
+  @override
+  String get upd_inviteLink => 'हा आमंत्रण दुवा सदस्याला द्या:';
+
+  @override
+  String get upd_copy => 'दुवा कॉपी करा';
+
+  @override
+  String get upd_copied => 'दुवा कॉपी झाला.';
+
+  @override
+  String get upd_inviteTitle => 'कुटुंब आमंत्रण';
+
+  @override
+  String get upd_inviteAgree => 'माझ्या कुंडलीवर आधारित संदेश पाठवण्यास मी संमती देतो/देते.';
+
+  @override
+  String get upd_inviteDone => 'धन्यवाद. तुमची संमती नोंदवली.';
+
+  @override
+  String get upd_ask => 'प्रश्न विचारा';
+
+  @override
+  String get upd_askHint => 'तुमचा प्रश्न';
+
+  @override
+  String get upd_answerEngine => 'संगणक प्रणालीने लिहिलेले उत्तर';
+
+  @override
+  String get upd_answerAstrologer => 'ज्योतिषाने तपासलेले उत्तर';
+
+  @override
+  String get upd_answerWaiting => 'उत्तर तपासणीत आहे.';
+
+  @override
+  String get upd_answerFailed => 'उत्तर देता आले नाही.';
+
+  @override
+  String get upd_gst => 'दाखवलेल्या किमतीत GST समाविष्ट आहे.';
+
+  @override
+  String get upd_planSeva_about => 'अ‍ॅप आणि ईमेलवर मार्गदर्शन, मासिक सारांश.';
+
+  @override
+  String get upd_planSevaPlus_about => 'सेवा योजनेसह WhatsApp, वाढदिवस वर्षफळ, वर्षाला ६ लेखी प्रश्न आणि मुहूर्त.';
+
+  @override
+  String get upd_planFamily_about => 'एकाच खात्यात ४ व्यक्तींपर्यंत सेवा प्लस.';
 }

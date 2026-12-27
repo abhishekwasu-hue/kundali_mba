@@ -83,6 +83,7 @@ class MoneyLinks extends ConsumerWidget {
       if (reports || held.contains('reports')) (Icons.library_books_outlined, l.myReports, '/reports/library'),
       if (plans) (Icons.workspace_premium_outlined, l.plans, '/plans'),
       if (held.contains('subscription')) (Icons.autorenew, l.mySubscription, '/subscription'),
+      if (plans || held.contains('subscription')) (Icons.notifications_active_outlined, l.upd_title, '/updates'),
       if (recharge || held.contains('wallet')) (Icons.account_balance_wallet_outlined, l.wallet, '/wallet'),
       if (held.contains('invoices')) (Icons.receipt_long_outlined, l.invoices, '/invoices'),
     ];

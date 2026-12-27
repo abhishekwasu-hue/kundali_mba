@@ -42,6 +42,19 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
       setState(() => n['read_at'] = DateTime.now().toUtc().toIso8601String());
     }
     if (!mounted) return;
+    final messageId = (n['params'] as Map?)?['message_id'];
+    if (n['code'] == 'updateMessage' && messageId != null) context.push('/updates/$messageId');
+    if (n['code'] == 'questionAnswered') context.push('/updates/questions');
+    if (n['code'] == 'paymentReceipt') context.push('/invoices');
+    if (const [
+      'preDebitNotice',
+      'renewalReminder',
+      'renewalSkipped',
+      'sampleEnding',
+      'dataDeletionNotice',
+    ].contains(n['code'])) {
+      context.push('/updates');
+    }
     final sessionId = (n['params'] as Map?)?['session_id'];
     if (sessionId != null) context.push('/consult/session/$sessionId');
     if (n['code'] == 'astrologerStatus' || n['code'] == 'interviewScheduled') context.push('/astrologer');

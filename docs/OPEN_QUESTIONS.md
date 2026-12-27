@@ -563,3 +563,11 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B867 | A member under 18: how is the parent verified (DPDP verifiable consent, from mid-2027)? | The signed-in adult account holder states name and relation; recorded with time and notice version. | Lawyer. |
 | B868 | The under-18 account gate. | An account that did not confirm 18+, or whose own profile has a minor's birth date, cannot take a plan, the free month or settings. Profile creation is not blocked. | Lawyer. |
 | B869 | A minor member turns 18. | The parent's consent ends at the next hourly purge; the holder invites them again. | Lawyer. |
+
+## PROMPT 16, admin and app (agent E)
+
+- B880. The dashboard's "net revenue per channel" needs the fee each channel takes, which the code cannot know.
+  Default: collected minus done refunds, less an estimate (gateway 2%, Play 15%, Apple 30% until the Small Business
+  Program is enrolled; `FEE_BPS` in `backend/updates/admin.py`). GST is not deducted. Store invoices are the truth.
+- B881. The app cannot see a pending "delete my data" request after a reload: the agreed API has no read of it.
+  Default: the app shows `delete_after` if `GET /updates/subscription` carries it.
