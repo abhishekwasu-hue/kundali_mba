@@ -38,3 +38,17 @@ def test_known_birth_time_keeps_the_char_dasha():
     found = _sections("exact", "en")
     assert say("dashas", "char", "en") in _captions(found["dashas"])
     assert say("dashas", "no_time", "en") not in [b.get("text") for b in found["dashas"]]
+
+
+@pytest.mark.parametrize("lang", ("mr", "hi", "en"))
+def test_every_yoga_row_names_its_source(lang):
+    """Change order 14, D1.8: status, strength and source for every yoga, formed or not."""
+    birth = BirthInput(birth_date=date(1990, 8, 15), birth_time="10:30", latitude=18.52, longitude=73.86,
+                       utc_offset_minutes=330)  # fmt: skip
+    ctx = builder.Ctx(chart=compute_chart(birth), birth=birth, name="T", lang=lang, as_of=date(2026, 12, 24))
+    table = builder.build_section("yogas", ctx).blocks[0]
+    assert table.head[-1] == say("yogas", "source", lang)
+    for row in table.rows:
+        assert row[-1].strip()
+        if lang != "en":
+            assert not any(c.isascii() and c.isalpha() for c in row[-1]), row[-1]

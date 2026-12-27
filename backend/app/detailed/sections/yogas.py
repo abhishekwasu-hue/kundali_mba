@@ -5,7 +5,8 @@ from backend.narrator.partb_section import phrases as partb_phrases
 from engine.detailed.birthflags import birth_flags
 from engine.partb.doshas import kalsarpa, mangal_dosha
 from engine.partb.settings import load_settings
-from engine.partb.yogas import rated_yogas, rule_ids
+from engine.partb.yogas import extra_rules, rated_yogas, rule_ids
+from engine.yogas.evaluate import load_rules
 
 from .. import rules
 from ..contract import Heading, Note, Section, Table
@@ -48,6 +49,7 @@ def _yogas(ctx) -> list:
     for y in rated_yogas(chart):
         found.setdefault(y.id, []).append(y)
     rows, blocks = [], []
+    sources = {r["id"]: r["source"] for r in [*load_rules(), *extra_rules()]}
     for yid in rule_ids():
         hits = found.get(yid, [])
         # the engine also returns absent and cancelled yogas: neither is formed
@@ -59,7 +61,7 @@ def _yogas(ctx) -> list:
             tone = "mid"  # a formed yoga that asks for care is not a strength
         strength = say(live[0].strength) if live and live[0].strength else "-"
         cell = {"v": say(state), "tone": tone} if tone else say(state)
-        rows.append([name("yogas", yid, lang), cell, strength])
+        rows.append([name("yogas", yid, lang), cell, strength, rules.localise_source(sources[yid], lang)])
         if state == "not_formed":
             continue
         if records:
@@ -67,7 +69,7 @@ def _yogas(ctx) -> list:
             claim = rules.claim(title, records, lang)
             claim.dense = 1
             blocks.append(claim)
-    head = [say("yoga"), say("status"), say("strength")]
+    head = [say("yoga"), say("status"), say("strength"), say("source")]
     return [Table(caption=say("table"), head=head, rows=rows, dense=1), *blocks]
 
 
