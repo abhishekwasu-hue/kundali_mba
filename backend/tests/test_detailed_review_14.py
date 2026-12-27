@@ -2,6 +2,7 @@
 is printed as if it were known."""
 
 from datetime import date
+from pathlib import Path
 
 import pytest
 
@@ -79,3 +80,9 @@ def test_manglik_lists_every_cancelling_rule_that_is_checked():
     notes = " ".join(b.text for b in builder.build_section("yogas", ctx).blocks if b.type == "note")
     for rule in load_settings().manglik.cancellations:
         assert partb_phrases()["doshas"]["cancel"][rule]["en"] in notes
+
+
+def test_a_caption_or_table_head_is_not_left_alone_at_the_foot_of_a_page():
+    css = (Path(__file__).resolve().parents[1] / "report_templates" / "detailed.html").read_text(encoding="utf-8")
+    assert "tbody tr:first-child { break-before: avoid; }" in css
+    assert "color: var(--muted); break-after: avoid; }" in css
