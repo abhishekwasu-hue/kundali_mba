@@ -24,7 +24,6 @@ from backend.app.db import User, now
 from backend.app.money import billing, core, ledger
 from backend.app.money.models import Payment, Refund
 from backend.app.notify import notify
-from backend.app.partners import rites
 from backend.app.partners import service as partners
 from backend.app.partners.config import partners_config, rites_file
 from backend.app.partners.models import PartnerRite, PartnerRole, ServicePartner
@@ -42,21 +41,30 @@ IST_NAME = "Asia/Kolkata"
 MAX_AHEAD = timedelta(days=180)
 
 
-# -- the partner's rites, rates and commission ----------------------------------------------------------------
+# -- what the partner code (part 1) provides ------------------------------------------------------------------
 
 
 def _matches(db: Session, rite_key: str, **where) -> list[dict]:
     """Approved purohits for a rite, area, time and language; each item names its `partner_id`."""
-    return partners.match_purohits(db, rite_key, **where)
+    find = getattr(partners, "match_purohits", None)
+    return find(db, rite_key, **where) if find else []
 
 
 def commission_of(db: Session, partner_id: str, kind: str) -> int:
-    return partners.commission_bps(db, partner_id, kind)
+    found = getattr(partners, "commission_bps", None)
+    if found:
+        return found(db, partner_id, kind)
+    return partners_config()["commission_bps"][kind]
 
 
 def rite_of(db: Session, key: str) -> dict:
-    found = rites.rite(db, key)
-    if not found or not found["active"]:
+    try:
+        from backend.app.partners.rites import rite
+    except ImportError:
+        found = rites_file().get(key)
+    else:
+        found = rite(db, key)
+    if not found or found.get("active") is False:
         raise HTTPException(404, "not found")
     return found
 

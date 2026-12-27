@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from fastapi import HTTPException
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import func, or_, select, true, update
 from sqlalchemy.orm import Session
 
 from backend.app.consult import billing, moderation
@@ -56,13 +56,23 @@ def _repeat_strike(db: Session, s: ConsultSession, flagged: ReportFlag) -> None:
     if earlier < 2 or struck_here:
         return
     a = db.get(Astrologer, s.astrologer_id)
-    flagged.status = "struck"  # already counted: the moderator's strike would count it twice
     db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=flagged.id))
     db.flush()
     mine = AstrologerStrike.astrologer_id == a.id
     strikes = db.scalar(select(func.count()).select_from(AstrologerStrike).where(mine))
     if strikes >= consult(db)["strikes_to_suspend"] and a.status == "approved":
         suspend(db, a)
+
+
+def release(db: Session, flagged: ReportFlag) -> Message | None:
+    """A moderator found nothing wrong: the held message goes to the other side."""
+    if flagged.subject != "astrologer" or flagged.message_seq is None:
+        return None
+    row = db.scalar(select(Message).where(Message.session_id == flagged.session_id, Message.held,
+                                          Message.seq == flagged.message_seq))  # fmt: skip
+    if row:
+        row.held = False
+    return row
 
 
 def send(db: Session, session_id: str, side: str, client_id: str, text: str, at: datetime) -> dict:
@@ -106,8 +116,11 @@ def receipt(db: Session, session_id: str, side: str, kind: str, seq: int, at: da
     return {"type": kind, "seq": seq, "from": side}
 
 
-def history(db: Session, session_id: str, after: int = 0, limit: int = 100, side: str | None = None) -> list[dict]:
-    """Held messages are only in the history of the side that wrote them."""
+def history(db: Session, session_id: str, after: int = 0, limit: int = 100, side: str | None = None,
+            held: bool = False) -> list[dict]:  # fmt: skip
+    """Held messages are only in the history of the side that wrote them, and of staff (`held`)."""
     seen = ~Message.held if side is None else or_(~Message.held, Message.sender == side)
+    if held:
+        seen = true()
     query = select(Message).where(Message.session_id == session_id, Message.seq > after, seen).order_by(Message.seq)
     return [view(row) for row in db.scalars(query.limit(limit))]

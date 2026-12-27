@@ -33,6 +33,7 @@ from backend.app.money.routes import Key
 from backend.app.notify import notify
 from backend.app.partners.service import sync_puja_partner
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
+from backend.realtime.bus import publish_events
 
 router = APIRouter(prefix="/api/v1/admin", tags=["E admin"])
 Manager = Annotated[User, require("moderator", "astrologers.manage")]
@@ -354,19 +355,27 @@ def moderate(flag_id: str, db: DB, staff: Moderator, body: FlagIn):
     wanted = "dismissed" if body.action == "dismiss" else "struck"
     if flag.status not in ("open", wanted):
         raise HTTPException(409, "alreadyProcessed")
-    strikes = 0
+    strikes, released = 0, None
     if flag.status == "open":
         flag.status = wanted
-        if wanted == "struck" and flag.subject == "astrologer":
+        counted = db.scalar(select(AstrologerStrike).where(AstrologerStrike.flag_id == flag.id))
+        if wanted == "dismissed":
+            if counted:  # the automatic strike of a repeat held message is taken back
+                db.delete(counted)
+            released = chat.release(db, flag)
+        elif flag.subject == "astrologer":
             a = _astrologer(db, s.astrologer_id)
-            db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=flag.id))
-            db.flush()
+            if not counted:
+                db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=flag.id))
+                db.flush()
             strikes = db.scalar(select(func.count()).select_from(AstrologerStrike)
                                 .where(AstrologerStrike.astrologer_id == a.id))  # fmt: skip
             if strikes >= consult(db)["strikes_to_suspend"] and a.status == "approved":
                 suspend(db, a)
         money_billing.audit(db, staff.id, "moderation", flag.id, after=wanted)
     done(db)
+    if released:
+        publish_events([(released.session_id, chat.view(released))])
     return {"status": flag.status, "strikes": strikes}
 
 
@@ -425,7 +434,7 @@ def transcript(dispute_id: str, db: DB, staff: Support):
         return {"session_id": a.id, "billed_seconds": 0, "cost_paise": a.fee_paise, "items": [],
                 "appointment": appointments.view(db, a, "user")}  # fmt: skip
     return {"session_id": s.id, "billed_seconds": s.billed_seconds, "cost_paise": s.cost_paise,
-            "items": chat.history(db, s.id, 0, 5000)}  # fmt: skip
+            "items": chat.history(db, s.id, 0, 5000, held=True)}  # fmt: skip
 
 
 @router.post("/disputes/{dispute_id}/resolve")
