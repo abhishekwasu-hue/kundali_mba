@@ -35,6 +35,19 @@ class BirthData(BaseModel):
         return value
 
 
+TrackSystem = Literal["savings", "written_records", "fixed_routine", "risk_limit", "mentor"]
+
+
+class TrackRecord(BaseModel):
+    """Change order 15, K3.1: the user's own account of their past. All optional; nothing is assumed."""
+
+    years_in_field: int | None = Field(None, ge=0, le=60)  # experience_years when left out
+    past_results: Literal["good", "mixed", "poor"] | None = None
+    systems: list[TrackSystem] = Field([], max_length=5)
+    hard_times: Literal["recovered_stronger", "recovered", "still_recovering", "none_yet"] | None = None
+    hard_times_note: str = Field("", max_length=300)  # free text: redact before any LLM use
+
+
 class Karma(BaseModel):
     activity: Activity = "other"
     job_title: str = Field("", max_length=100)
@@ -48,6 +61,15 @@ class Karma(BaseModel):
     wake_time: str = Field("", max_length=5)
     exercise: Habit = "none"
     meditation: Habit = "none"
+    track: TrackRecord | None = None
+
+    def track_input(self) -> dict | None:
+        """The track record for engine.karma.capacity: years_in_field falls back to experience_years (above 0).
+        None when the user gave nothing."""
+        data = self.track.model_dump() if self.track else {}
+        if data.get("years_in_field") is None and self.experience_years:
+            data["years_in_field"] = self.experience_years
+        return data if any(v not in (None, "", []) for v in data.values()) else None
 
 
 class QuestionIn(BaseModel):
