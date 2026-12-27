@@ -24,7 +24,7 @@ PATHS = ("gateway", "play", "storekit", "blocked")
 PHYSICAL = {"physical_good", "physical_service"}
 IOS_DIGITAL = {"report", "subscription", "live_session", "async_consultation"}
 REFUND_TERMS = {"report": "refundTermsDigital", "subscription": "refundTermsSubscription",
-                "wallet_recharge": "refundTermsWallet",
+                "wallet_recharge": "refundTermsWallet", "session_credit": "refundTermsWallet",
                 "physical_good": "refundTermsGoods", "physical_service": "refundTermsPuja",
                 "live_session": "refundTermsLive"}  # fmt: skip
 
@@ -51,8 +51,15 @@ def billing_config(db: Session) -> dict:
     for key, value in _overrides(db, "route:").items():
         product, platform = key.split(":")
         routes.setdefault(product, {})[platform] = value
-    choice = _overrides(db, "flag:").get("play_user_choice", base.get("play_user_choice", False))
-    return {**base, "routes": routes, "play_user_choice": choice is True}
+    flags = _overrides(db, "flag:")
+    choice = flags.get("play_user_choice", base.get("play_user_choice", False))
+    # the owner's switch (docs/STORE_BILLING.md): one-to-one human sessions are paid at the gateway on the apps
+    switch = {p: flags.get(f"session_credit_gateway_{p}", base.get("session_credit_gateway", {}).get(p, False))
+              is True for p in ("android", "ios")}  # fmt: skip
+    for platform, on in switch.items():
+        if on and "session_credit" in routes:
+            routes["session_credit"][platform] = "gateway"
+    return {**base, "routes": routes, "play_user_choice": choice is True, "session_credit_gateway": switch}
 
 
 def _priced(db: Session, items: dict, prefix: str) -> dict[str, dict]:
@@ -107,11 +114,12 @@ def tax_of(amount: int, rate_bps: int, inclusive: bool) -> tuple[int, int, int]:
 
 def product(db: Session, product_type: str, product_id: str, amount: int | None) -> tuple[int, dict]:
     """The server's price of a product, and its catalogue entry. The client never sets a price."""
-    if product_type == "wallet_recharge":
+    if product_type in ("wallet_recharge", "session_credit"):
         wallet = billing_config(db).get("wallet", {})
         if amount is None or not wallet.get("min_recharge_paise", 1) <= amount <= wallet.get("max_recharge_paise", 0):
             raise HTTPException(422, "badAmount")
-        return amount, {"name_key": "walletRecharge", **wallet.get("store_products", {}).get(str(amount), {})}
+        name = "sessionCredit" if product_type == "session_credit" else "walletRecharge"
+        return amount, {"name_key": name, **wallet.get("store_products", {}).get(str(amount), {})}
     if product_type in PHYSICAL or product_type == "live_session":
         return _ordered(db, product_type, product_id)
     items = catalogue(db) if product_type == "report" else plans(db) if product_type == "subscription" else {}
@@ -217,13 +225,34 @@ def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "
     coupon = coupon.strip().upper()
     discount = _discount(db, user_id, coupon, product_type, path, price) if coupon else 0
     # a wallet is credited with exactly what was asked for, so its tax is always inside the amount
-    inclusive = s.tax_inclusive or product_type == "wallet_recharge"
+    inclusive = s.tax_inclusive or product_type in ("wallet_recharge", "session_credit")
     taxable, tax, total = tax_of(price - discount, rate, inclusive)
     quote = Quote(
         id=new_id(), user_id=user_id, product_type=product_type, product_id=product_id, platform=platform,
         country=country, path=path, user_choice=chosen.user_choice, price_paise=price, discount_paise=discount,
         coupon=coupon, taxable_paise=taxable, tax_rate_bps=rate, tax_inclusive=inclusive,
         tax_paise=tax, total_paise=total, currency="INR", refund_terms=REFUND_TERMS[product_type],
+        expires_at=now() + timedelta(minutes=s.quote_minutes),
+    )  # fmt: skip
+    db.add(quote)
+    db.flush()
+    return quote
+
+
+def booking_quote(db: Session, user_id: str, order_id: str, *, platform: str, country: str, total: int,
+                  taxable: int, tax: int) -> Quote:  # fmt: skip
+    """The quote of a service booking: GST is on the platform fee only (`taxable`, `tax`); the rest of the total is
+    passed on to the partner and carries none."""
+    s = get_settings()
+    rate, _, ready = tax_setup("physical_service", s)
+    if s.production and tax and not ready:
+        raise HTTPException(503, "paymentsUnavailable")
+    chosen = route(platform, country, "physical_service", billing_config(db))
+    quote = Quote(
+        id=new_id(), user_id=user_id, product_type="physical_service", product_id=order_id, platform=platform,
+        country=country, path=chosen.path, user_choice=False, price_paise=total - tax, discount_paise=0, coupon="",
+        taxable_paise=taxable, tax_rate_bps=rate, tax_inclusive=False, tax_paise=tax, total_paise=total,
+        currency="INR", refund_terms=REFUND_TERMS["physical_service"], used=True,
         expires_at=now() + timedelta(minutes=s.quote_minutes),
     )  # fmt: skip
     db.add(quote)

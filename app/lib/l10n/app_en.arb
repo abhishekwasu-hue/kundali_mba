@@ -2457,5 +2457,18 @@
  "sampleEnding": "Your free month ends soon. Choose a plan if you want to continue.",
  "questionAnswered": "The answer to your question is ready.",
  "memberInvite": "You are invited to join a family plan.",
- "dataDeletionNotice": "Your data will be deleted after 48 hours."
+ "dataDeletionNotice": "Your data will be deleted after 48 hours.",
+ "bookingInPerson": "In-person consultation",
+ "serviceBooking": "Service booking",
+ "sessionCredit": "Credit for one-to-one sessions with an astrologer",
+ "partnerNotAvailable": "This service partner is not available at that time. Choose another time or another partner.",
+ "modeNotOffered": "This rite is not offered in that way.",
+ "bookingState": "This cannot be done in the booking's present state.",
+ "proofNeeded": "The photo or video of the rite has not arrived yet.",
+ "proofBadFile": "This file cannot be accepted. Send a JPG, PNG or MP4 file.",
+ "cancelInBookings": "Cancel this from your bookings page.",
+ "bookingOpen": "Complete or cancel your open bookings before deleting the account.",
+ "partnerMoneyOwed": "There is money still owed to you. The account can be deleted after it is paid.",
+ "introNotOffered": "This astrologer does not offer an introductory session.",
+ "introUsed": "You have already used your introductory session."
 }

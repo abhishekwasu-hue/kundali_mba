@@ -843,6 +843,11 @@
       "title": "Astrologer Id",
       "type": "string"
      },
+     "intro": {
+      "default": false,
+      "title": "Intro",
+      "type": "boolean"
+     },
      "platform": {
       "enum": [
        "web",

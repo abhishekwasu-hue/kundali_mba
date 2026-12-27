@@ -545,3 +545,11 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B901 | How much is the platform service fee on a rite booking? | 0 (`platform_fee_bps` in `config/partners.yaml`) until the owner sets it. | Owner. |
 | B902 | What is the late cancellation charge? | 0; free cancellation is shown up to 48 hours before. | Owner. |
 | B903 | In which month is shraddha observed when the lunar month repeats (adhika masa)? | In the nija (regular) month, with a note. | Astrologer. |
+| B930 | What share of the late cancellation charge does the purohit get? | The charge is their earning, less their commission. A partner or platform cancellation after acceptance refunds everything and adds the same charge to the customer's wallet as promotional credit. | Owner. |
+| B931 | A home visit the customer neither confirms nor disputes: when is it complete? | After `dispute_window_days` from "done"; an accepted home booking nobody marked done goes to staff as disputed. | Owner. |
+| B932 | A purohit declines or does not answer: may the next one have another price? | Only one who asks no more than was paid; the difference is refunded. No such purohit: full refund. | Owner. |
+| B933 | Which GST rate and SAC apply to the platform service fee? | The store's puja rate and SAC (`STORE_TAX_RATE_BPS`, `PUJA_SAC_CODE`). Dakshina, samagri and travel are on the invoice total without tax. | CA. |
+| B934 | Does the ₹5 lakh TDS threshold count astrologer and purohit payouts together? | Yes, both kinds of one individual in April-March. A bank payout without a PAN is taxed at 5% from the first rupee. Partners staff add (temples) keep the flat rate. | CA. |
+| B935 | Does an intro session that billed nothing use up the customer's one intro? | No. One that billed anything does. | Owner. |
+| B936 | Video proof size. | The upload limit of the other image uploads (about 8 MB); photos and short clips. Longer video needs streaming upload. | Owner. |
+| B937 | May the customer's existing recharge lots pay for an AI-answered chat? | Only lots that may buy digital goods (Play, or trusted web); never `session_credit`, promo or app gateway recharges. | Owner with a lawyer. |

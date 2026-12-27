@@ -67,8 +67,13 @@ def credit_note(db: Session, payment: Payment, refund: Refund) -> CreditNote | N
     if total + sum(n.total_paise for n in earlier) >= invoice.total_paise:
         tax = invoice.tax_paise - sum(n.tax_paise for n in earlier)
     at = now()
+    taxable = total - tax
+    if invoice.taxable_paise + invoice.tax_paise < invoice.total_paise:  # part of it passed on to a partner, untaxed
+        taxable = (invoice.taxable_paise * total + invoice.total_paise // 2) // invoice.total_paise
+        if total + sum(n.total_paise for n in earlier) >= invoice.total_paise:
+            taxable = invoice.taxable_paise - sum(n.taxable_paise for n in earlier)
     row = CreditNote(id=new_id(), user_id=payment.user_id, invoice_id=invoice.id, refund_id=refund.id,
-                     number=next_number(db, "CN", at), taxable_paise=total - tax, tax_paise=tax, total_paise=total,
+                     number=next_number(db, "CN", at), taxable_paise=taxable, tax_paise=tax, total_paise=total,
                      issued_at=at)  # fmt: skip
     db.add(row)
     db.flush()

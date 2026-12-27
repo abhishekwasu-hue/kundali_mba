@@ -13,7 +13,6 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.booking.models import ServiceBooking
-from backend.app.booking.service import delete_blocker as booking_blocker
 from backend.app.config import get_settings
 from backend.app.consult.models import (
     Appointment,
@@ -95,7 +94,7 @@ ORPHAN_SECONDS = 3600
 
 # Later modules append checks that return a message code while an account must not be deleted
 # (an active session, an open dispute, a wallet balance).
-DELETE_BLOCKERS: list[Callable[[Session, User], str | None]] = [booking_blocker]
+DELETE_BLOCKERS: list[Callable[[Session, User], str | None]] = []
 
 # Money rows stay after deletion, under a random key, without their personal content (docs/DATA_MODEL.md).
 ANONYMISE: dict[type, dict] = {
