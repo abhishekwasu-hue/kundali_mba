@@ -109,3 +109,9 @@ Findings:
 - Repo: accounts, money/ (Razorpay, Play), notify.py outbox, alerts.py (MD/AD/transits, no pratyantar), consent routes exist; WhatsApp/push only log; plan prices null; flags off.
 Decision: proposed plans Rs 499 / 999 / 1,799 per year (owner to decide); phases: engine+app+email → WhatsApp → payments → growth.
 Applied: owner report (Claude Doc "Kundli app subscription service"); future PROMPT_16 after owner decisions.
+
+## 2026-12-27 — Astrologer chat/call, puja booking, gemstone store as services
+Question: how to offer per-minute consultation, online puja and certified gems ethically.
+Findings: Astrotalk FY26 revenue Rs 1,823 cr (consults Rs 1,657 cr, store Rs 166 cr, ads Rs 823 cr) (openthemagazine.com); per-minute Rs 10–200 (inc42.com/?p=424056); no public commission %; refund models (astrotalk.com refund policy; astroyogi.com/moneyback-guarantee); closed-system PPI needs no RBI authorisation (rbi.org.in FAQ 126) — wallet paying third-party astrologers to be checked by CA; TDS 194-O 0.1%. Puja: Sri Mandir 50+ temples, pooled pujas, ~25% platform share (inc42 AppsForBharat); CCPA fined Amazon over unauthorised temple prasad (inc42.com/?p=569454). Gems: labs GII/IGI/GIA/IIGJ, synthetic-as-natural fraud (rapaport.com), fake rudraksha (hinduismtoday.com); GST 3% polished / 0.25% rough (tallysolutions, confirm CBIC). Rules: E-Commerce Rules 2020, Dark Patterns Guidelines 2023, Drugs and Magic Remedies Act 1954, ASCI/CCPA penalties, Maharashtra anti-black-magic Act 2013 (fear and miracle claims).
+Decision (defaults, owner to confirm): 30% commission on chat and puja, 3 free minutes, pay-per-session first, own-network priests/temples with written consent, gems later (rudraksha/mala first), only lab-certified stones. App already has consult/ and store/ modules (flags off).
+Applied: owner report Claude Doc https://claude.ai/artifact/RjKiycQQT6FYBiffd42DoC ; future PROMPT_17.
