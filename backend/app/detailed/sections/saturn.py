@@ -8,6 +8,7 @@ import yaml
 from backend import i18n
 from engine.detailed.saturn import saturn_table
 
+from .. import cards
 from ..contract import Heading, Note, Rule, Section, Table
 
 PHRASES = Path(__file__).parents[1] / "phrases"
@@ -49,7 +50,9 @@ def build(ctx) -> Section:
             ],
         )
     )
+    blocks += cards.words_note(("bindu",), lang)
     running = None
+    carded: set[str] = set()  # one card of each kind, under its first period not yet over
     for episode in data["episodes"]:
         title = said["episode_heading"][lang].format(
             kind=said["kind"][episode["kind"]][lang],
@@ -88,9 +91,19 @@ def build(ctx) -> Section:
                 wide=True,
             )
         )
+        if episode["end"] > ctx.as_of:
+            blocks += [cards.note(line) for line in cards.practice_note(ctx, episode["start"])]
+            if episode["kind"] not in carded:
+                carded.add(episode["kind"])
+                ids = [f"c.saturn.{episode['kind']}", f"saturn.{episode['kind']}"]
+                blocks += cards.computed(ids, lang, f"why_{episode['kind']}")
     if running:
         key = {"good": "now_good", "mid": "now_mid", "low": "now_low"}[bindu_tone(running["bav"])]
-        blocks.insert(1, rule(said["rules"][key], lang, bav=i18n.num(running["bav"], lang)))
+        found = [rule(said["rules"][key], lang, bav=i18n.num(running["bav"], lang))]
+        if key == "now_low":
+            label, notes = cards.tempered(ctx, "care")
+            found += [cards.note(line) for line in ([label, *notes] if label else [])]
+        blocks[1:1] = found
     if not data["complete"]:
         blocks.append(Note(text=said["incomplete"][lang]))
     for block in blocks:

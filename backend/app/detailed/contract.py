@@ -7,7 +7,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-SECTION_IDS = ("cover", "basic", "charts", "vargas", "relations", "strength", "ashtakavarga", "yogas",
+from backend.karma.contract import FactorCard
+
+SECTION_IDS = ("cover", "basic", "nature", "charts", "vargas", "relations", "strength", "ashtakavarga", "yogas",
                "dashas", "jaimini", "saturn", "transits", "varshaphal", "houses", "planets", "remedies",
                "kp", "lalkitab", "glossary")
 OPTIONAL_SECTIONS = ("kp", "lalkitab")
@@ -36,6 +38,7 @@ class Note(Block):
     """Fixed template wording only; an interpretive sentence must be a Rule or a Claim."""
     type: Literal["note"] = "note"
     text: str
+    rule_ids: list[str] = Field(default_factory=list)  # set on the sentences of the personality chapter
 
 
 class Rule(Block):
@@ -47,13 +50,19 @@ class Rule(Block):
     detail: str | None = None
 
 
+class Factor(FactorCard, Block):
+    """The guidance card of a weakening factor (change order 15, K2), printed directly under it."""
+
+
 class Claim(Block):
     type: Literal["claim"] = "claim"
     title: str
     status: Literal["met", "partly", "not_met"]
     for_: list[Rule] = Field(default_factory=list, alias="for")
-    against: list[Rule] = Field(default_factory=list)
+    against: list[Rule | Factor] = Field(default_factory=list)  # a weakening rule with guidance is its card
     net: str
+    label: str | None = None  # replaces the status wording of a tempered care verdict (K3.2)
+    notes: list[str] = Field(default_factory=list)  # conditions of the tempering, years of practice
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
@@ -111,7 +120,7 @@ class Collapse(Block):
     blocks: list["AnyBlock"]
 
 
-AnyBlock = Heading | Note | Rule | Claim | KV | Table | ChartBlock | Grid | Bars | Legend | Collapse
+AnyBlock = Heading | Note | Factor | Rule | Claim | KV | Table | ChartBlock | Grid | Bars | Legend | Collapse
 Collapse.model_rebuild()
 
 

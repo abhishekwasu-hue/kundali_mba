@@ -3,7 +3,8 @@ import importlib
 from dataclasses import dataclass, field
 from datetime import date
 
-from .contract import SECTION_IDS, Claim, Document, Section
+from . import cards
+from .contract import SECTION_IDS, Claim, Document, Rule, Section
 from .rules import localise_source
 
 
@@ -15,7 +16,7 @@ class Ctx:
     lang: str                   # mr | hi | en
     as_of: date
     chart_style: str = "north"
-    settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets
+    settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets; track
     cache: dict = field(default_factory=dict)     # engine results shared between sections
 
 
@@ -38,7 +39,7 @@ def _localise(blocks: list, lang: str) -> None:
             block.source = localise_source(block.source, lang)
         _localise(getattr(block, "blocks", []), lang)
         if isinstance(block, Claim):
-            _localise([*block.for_, *block.against], lang)
+            _localise([*block.for_, *(r for r in block.against if isinstance(r, Rule))], lang)
 
 
 def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = False) -> Document:
@@ -62,5 +63,7 @@ def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = F
             raise MissingSection(section_id)
     for section in sections:
         _localise(section.blocks, ctx.lang)
+    cards.attach(sections, ctx.lang)
+    cards.compact_repeats(sections, ctx.lang)
     return Document(name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(), chart_style=ctx.chart_style,
                     modules=on, sections=sections)
