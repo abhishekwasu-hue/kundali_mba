@@ -539,7 +539,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 ## PROMPT 18, builder and product (B1020 on)
 
 - **B1020** C2.8 asks for the BPHS-text ashtakavarga beside the common table where they differ. The repository holds only the BPHS table and no record of the cells the common table changes. Default: the BPHS table alone.
-- **B1021** Without a birth time there are no houses or windows, and the patrika comes to about 85 pages. Default: its lower limit is `pages.min_unknown_time` (80) in config/report_complete.yaml.
+- **B1021** Without a birth time there are no houses or windows, and the patrika comes to about 85 pages. Default: its lower limit is `min_pages_unknown_time` (80) in config/report_complete.yaml.
 - **B1022** A subscriber's discount applies on gateway and wallet purchases only (a store sells at its own price). With a coupon, the larger of the two applies and the coupon is then not used up.
 - **B1023** A profile saved by an app that does not send the complete-patrika form keeps the form already stored; sending `complete: null` erases it.
 

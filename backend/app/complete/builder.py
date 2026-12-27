@@ -210,7 +210,8 @@ def build(ctx, fit: bool = True) -> Document:
         return compose(ctx)
     _computed(ctx)
     unknown = ctx.cache["complete"]["provisional"]
-    low, high = load()["pages"]["min_unknown_time" if unknown else "min"], load()["pages"]["max"]
+    low = load()["min_pages_unknown_time"] if unknown else load()["pages"]["min"]
+    high = load()["pages"]["max"]
     level, tried = min(FIT) if unknown else 0, ctx.cache.setdefault("fit", [])
     best = None
     for _ in range(MAX_RENDERS):

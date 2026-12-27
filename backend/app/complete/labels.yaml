@@ -1,24 +1,24 @@
 # Change order 18: the few headings and table words of the builder that are not in phrases/.
-detail_reasons: {mr: कुंडलीतील कारणे, hi: कुंडली के कारण, en: Reasons in the chart}
-detail_windows: {mr: तारखांचे टप्पे, hi: तारीखों के चरण, en: Dated windows}
-detail_actions: {mr: काय करावे, hi: क्या करें, en: What to do}
-detail_cards: {mr: लक्ष देण्याचे घटक, hi: ध्यान देने के घटक, en: Points to tend}
-detail_foreign: {mr: परदेशासंबंधी घटक, hi: विदेश से जुड़े घटक, en: Factors about living abroad}
-detail_business: {mr: व्यवसाय, hi: व्यवसाय, en: Business}
-detail_trading: {mr: व्यापार, hi: व्यापार, en: Trading}
-detail_timeline: {mr: उत्पन्नाचा कालपट, hi: आय की समय-रेखा, en: Income timeline}
-detail_events: {mr: तुमच्या आयुष्यातील घटना, hi: आपके जीवन की घटनाएँ, en: Your life events}
-detail_compare: {mr: दुसऱ्या गणनेशी तुलना, hi: दूसरी गणना से तुलना, en: Comparison with another report}
-col_houses: {mr: धनाशी जोडलेले भाव, hi: धन से जुड़े भाव, en: Money houses}
-col_factor: {mr: घटक, hi: घटक, en: Factor}
-col_found: {mr: आढळतो का, hi: मिलता है क्या, en: Found}
-col_phase: {mr: टप्पा, hi: चरण, en: Phase}
-col_state: {mr: स्थिती, hi: स्थिति, en: State}
-foreign_lord12_in_1_9_10: {mr: बाराव्या भावाचा स्वामी लग्न, नवम किंवा दशम भावात, hi: बारहवें भाव का स्वामी लग्न, नवम या दशम में, en: Ruler of the twelfth in house 1, 9 or 10}
-foreign_lord4_afflicted: {mr: चौथ्या भावाच्या स्वामीवर ताण, hi: चौथे भाव के स्वामी पर दबाव, en: Ruler of the fourth under strain}
-foreign_house4_afflicted: {mr: चौथ्या भावावर प्रभाव, hi: चौथे भाव पर प्रभाव, en: Fourth house under influence}
-foreign_rahu_in_house: {mr: राहूचे स्थान, hi: राहु का स्थान, en: Place of Rahu}
-foreign_rahu_dispositor: {mr: राहूच्या राशीचा स्वामी, hi: राहु की राशि का स्वामी, en: Ruler of Rahu's sign}
-foreign_link_9_12: {mr: नवम आणि व्यय स्वामींचा संबंध, hi: नवम और व्यय स्वामी का संबंध, en: Link of the ninth and twelfth rulers}
-foreign_dasha_sequence: {mr: येणाऱ्या महादशा, hi: आने वाली महादशा, en: Coming major periods}
+detail_reasons: {mr: "कुंडलीतील कारणे", hi: "कुंडली के कारण", en: "Reasons in the chart"}
+detail_windows: {mr: "तारखांचे टप्पे", hi: "तारीखों के चरण", en: "Dated windows"}
+detail_actions: {mr: "काय करावे", hi: "क्या करें", en: "What to do"}
+detail_cards: {mr: "लक्ष देण्याचे घटक", hi: "ध्यान देने के घटक", en: "Points to tend"}
+detail_foreign: {mr: "परदेशासंबंधी घटक", hi: "विदेश से जुड़े घटक", en: "Factors about living abroad"}
+detail_business: {mr: "व्यवसाय", hi: "व्यवसाय", en: "Business"}
+detail_trading: {mr: "व्यापार", hi: "व्यापार", en: "Trading"}
+detail_timeline: {mr: "उत्पन्नाचा कालपट", hi: "आय की समय-रेखा", en: "Income timeline"}
+detail_events: {mr: "तुमच्या आयुष्यातील घटना", hi: "आपके जीवन की घटनाएँ", en: "Your life events"}
+detail_compare: {mr: "दुसऱ्या गणनेशी तुलना", hi: "दूसरी गणना से तुलना", en: "Comparison with another report"}
+col_houses: {mr: "धनाशी जोडलेले भाव", hi: "धन से जुड़े भाव", en: "Money houses"}
+col_factor: {mr: "घटक", hi: "घटक", en: "Factor"}
+col_found: {mr: "आढळतो का", hi: "मिलता है क्या", en: "Found"}
+col_phase: {mr: "टप्पा", hi: "चरण", en: "Phase"}
+col_state: {mr: "स्थिती", hi: "स्थिति", en: "State"}
+foreign_lord12_in_1_9_10: {mr: "बाराव्या भावाचा स्वामी लग्न, नवम किंवा दशम भावात", hi: "बारहवें भाव का स्वामी लग्न, नवम या दशम में", en: "Ruler of the twelfth in house 1, 9 or 10"}
+foreign_lord4_afflicted: {mr: "चौथ्या भावाच्या स्वामीवर ताण", hi: "चौथे भाव के स्वामी पर दबाव", en: "Ruler of the fourth under strain"}
+foreign_house4_afflicted: {mr: "चौथ्या भावावर प्रभाव", hi: "चौथे भाव पर प्रभाव", en: "Fourth house under influence"}
+foreign_rahu_in_house: {mr: "राहूचे स्थान", hi: "राहु का स्थान", en: "Place of Rahu"}
+foreign_rahu_dispositor: {mr: "राहूच्या राशीचा स्वामी", hi: "राहु की राशि का स्वामी", en: "Ruler of Rahu's sign"}
+foreign_link_9_12: {mr: "नवम आणि व्यय स्वामींचा संबंध", hi: "नवम और व्यय स्वामी का संबंध", en: "Link of the ninth and twelfth rulers"}
+foreign_dasha_sequence: {mr: "येणाऱ्या महादशा", hi: "आने वाली महादशा", en: "Coming major periods"}
 no_questions: {mr: "तुम्ही या पत्रिकेसाठी प्रश्न दिलेले नाहीत; पुढील मागणीत पाचपर्यंत प्रश्न लिहू शकता.", hi: "आपने इस पत्रिका के लिए प्रश्न नहीं दिए; अगली बार पाँच तक प्रश्न लिख सकते हैं।", en: "You gave no questions for this report; you can write up to five with your next order."}

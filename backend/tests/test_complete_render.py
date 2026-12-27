@@ -96,6 +96,6 @@ def test_reused_sections_are_shortened_without_changing_the_detailed_report():
 def test_unknown_birth_time_has_no_windows_and_its_own_lower_limit():
     ctx, document = built("mr", "unknown")
     pages = ctx.cache["fit"][-1][1]
-    assert load()["pages"]["min_unknown_time"] <= pages <= load()["pages"]["max"]
+    assert load()["min_pages_unknown_time"] <= pages <= load()["pages"]["max"]
     assert not any(b["type"] == "table" and b["caption"] == "बढतीचा काळ"
                    for b in section(document, "career")["blocks"])  # fmt: skip
