@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from backend.app import pdf  # noqa: E402
+from backend.narrator.karma_cards import as_markdown  # noqa: E402
 from tests.regression_set import cases  # noqa: E402
 from tools.report_audit import LANGS, build_docs, computed  # noqa: E402
 
@@ -31,10 +32,12 @@ def markdown(case: dict, full) -> str:
         out += [f"## {block['title']}", ""]
         for line in block["lines"]:
             out += [line, ""]
+        out += as_markdown(block.get("cards", []), block.get("notes", []), full.lang)
         for group in block["groups"]:
             out += [f"### {group['heading']}", ""]
             for line in group["lines"]:
                 out += [line, ""]
+            out += as_markdown(group.get("cards", []), group.get("notes", []), full.lang)
         for table in block["tables"]:
             if table["caption"]:
                 out += [f"### {table['caption']}", ""]
@@ -47,6 +50,7 @@ def markdown(case: dict, full) -> str:
             if paragraph.get("heading"):
                 out += [f"### {paragraph['heading']}", ""]
             out += [paragraph["text"], ""]
+            out += as_markdown(paragraph.get("cards", []), paragraph.get("notes", []), full.lang)
     return "\n".join(out)
 
 

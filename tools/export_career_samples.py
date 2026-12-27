@@ -18,6 +18,7 @@ from backend.app.part1 import build_part1  # noqa: E402
 from backend.app.schemas import KundliRequest  # noqa: E402
 from backend.app.service import compute, person_of  # noqa: E402
 from backend.narrator.composer import RulesNarrator  # noqa: E402
+from backend.narrator.karma_cards import as_markdown  # noqa: E402
 from backend.narrator.trace import Trace, sentences  # noqa: E402
 from tools import interchangeability as ic  # noqa: E402
 
@@ -78,8 +79,10 @@ def markdown(number: int, birth: dict, lang: str) -> str:
         if not block["id"].startswith("career_"):
             continue
         out += ["", f"## {block['title']}", ""] + [f"- {line(x)}" for x in block["lines"]]
+        out += as_markdown(block.get("cards", []), block.get("notes", []), lang)
         for group in block["groups"]:
             out += ["", f"### {group['heading']}", ""] + [f"- {line(x)}" for x in group["lines"]]
+            out += as_markdown(group.get("cards", []), group.get("notes", []), lang)
         for t in block["tables"]:
             out += table(t)
     for section in analysis.sections:
@@ -88,6 +91,7 @@ def markdown(number: int, birth: dict, lang: str) -> str:
         out += ["", f"## {section.title}", ""]
         for p in section.paragraphs:
             out += [line(p.text), ""]
+            out += as_markdown(p.cards, p.notes, lang)
         for t in section.tables:
             out += table(t.model_dump())
     return "\n".join([*out, "", "## Appendix: condition ids | rule ids", "", *appendix]) + "\n"

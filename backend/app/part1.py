@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
-from backend.narrator import career_section, depth_section, guidance, partb_section
+from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section
 from backend.narrator.composer import fingerprint, matter_windows, phrases
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
@@ -83,7 +83,24 @@ def build_part1(
         line = because(line[:1].upper() + line[1:], reason, lang)
         trace.add(line, [f"c.house.{n}.lord.{owner}", f"c.house.{n}.sav.{chart.sav_by_sign[_sign_of(chart, n)]}"])
         house_scores.append({"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score, "line": line})
+    deck = karma_cards.Deck(chart, today, lang, person.track if person else None)
+    for row in house_scores:
+        n = row["house"]
+        weak = band_of_row(row) == "attention" or verdicts[n] == "mild"
+        row["cards"] = karma_cards.unique([c for c in [deck.house(n) if weak else None] if c]
+                                          + deck.lines([row["line"]], trace))  # fmt: skip
+    for row in yogas:
+        adverse = row.pop("adverse", "")
+        row["cards"] = karma_cards.unique([c for c in [deck.yoga(adverse) if adverse else None] if c]
+                                          + deck.lines([row["line"]], trace))  # fmt: skip
+    _karma_blocks(partb["blocks"], deck, trace, reader)
+    planet_cards = [c for p in PLANETS for c in deck.planet_cards(p)]
+    saturn_cards = [] if status is None else [c for c in [deck.saturn(status.kind, status.start, status.end)] if c]
+    _compact(partb["blocks"], planet_cards, house_scores, yogas, saturn_cards, lang)
     return {
+        "planet_cards": planet_cards,
+        "planet_note": "" if unknown else karma_cards.note("planets", lang),
+        "saturn_cards": saturn_cards,
         "partb": partb,
         "header": {
             "lagna_sign": None if unknown else chart.lagna.sign,
@@ -127,6 +144,62 @@ def build_part1(
         "saturn_status": None if status is None else
             {"kind": status.kind, "start": str(status.start), "end": str(status.end)},  # fmt: skip
     }
+
+
+def band_of_row(row: dict) -> str:
+    return _house_band(row["sav"])
+
+
+# blocks that are reference text, or the summary page: no cards
+NO_CARDS = ("nature", "summary", "panchang", "houses", "glossary", "remedies", "vastu")
+TABLE_NOTES = {"houses12": "verdict", "strength": "verdict", "antardasha": "tone", "pratyantar": "tone",
+               "career_weighing": "career", "career_compare": "career", "career_timing": "tone",
+               "career_advice": "tone"}  # fmt: skip
+
+
+def _karma_blocks(blocks: list[dict], deck, trace: Trace, reader) -> None:
+    """Change order 15: the cards beneath every weakening factor of the blocks, the tempering and experience notes,
+    a sentence under each table of verdicts, and the chapter on the person's nature after the summary."""
+    for block in blocks:
+        if block["id"] not in NO_CARDS:
+            block["cards"] = deck.lines(block["lines"], trace)
+            if block["id"] == "doshas":
+                for group in block["groups"]:
+                    key = group.pop("dosha", "")
+                    group["cards"] = [c for c in [deck.dosha(key) if key else None] if c]
+            else:
+                for group in block["groups"]:
+                    group["cards"] = deck.lines(group["lines"], trace)
+        for group in block["groups"]:
+            group.pop("dosha", None)
+            if (start := group.pop("start", None)) is not None:
+                adverse = group.pop("verdict") == "care"
+                group["notes"] = (deck.temper_notes() if adverse else []) + deck.experience_note(start)
+        if key := TABLE_NOTES.get(block["id"]):
+            for table in block["tables"]:
+                table["note"] = karma_cards.note(key, deck.lang)
+        if block["id"] == "career_timing":
+            periods = reader.r["dasha"]
+            care = next((p for p in periods if p["verdict"] == "care"), None)
+            good = next((p for p in periods if p["verdict"] == "favourable" and p["start"] > deck.today), None)
+            block["notes"] = (deck.temper_notes() if care else []) + (
+                deck.experience_note(good["start"]) if good else [])  # fmt: skip
+    if chapter := karma_cards.nature_block(deck):
+        after = next((i + 1 for i, b in enumerate(blocks) if b["id"] == "summary"), 0)
+        blocks.insert(after, chapter)
+
+
+def _compact(blocks, planet_cards, house_scores, yogas, saturn_cards, lang: str) -> None:
+    """In the order the report prints them (report.html): a card printed once in full is short after that."""
+    def of(place: str):
+        for block in (b for b in blocks if b["place"] == place):
+            yield block.setdefault("cards", [])
+            yield from (g.setdefault("cards", []) for g in block["groups"])
+
+    order = [*of("top"), *of("charts"), planet_cards, *(r["cards"] for r in house_scores),
+             *(r["cards"] for r in yogas), *of("strength"), *of("dasha"), *of("career"),
+             saturn_cards, *of("end")]  # fmt: skip
+    karma_cards.compact(order, lang)
 
 
 def _now(transits: Transits, planet: str):

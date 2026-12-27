@@ -52,7 +52,8 @@ def person_of(data: KundliRequest) -> Person:
         gender=data.gender,
         questions=[q.model_dump() for q in data.questions],
         private_name=data.name, private_places=(data.birth.place_name,),
-        **data.karma.model_dump(),
+        **data.karma.model_dump(exclude={"track"}),
+        track=data.karma.track_input(),
     )
 
 
