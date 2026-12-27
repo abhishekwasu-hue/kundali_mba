@@ -41,6 +41,7 @@ def markdown(lang: str, number: int, data, analysis) -> str:
             rule = "|" + " --- |" * len(table.head)
             lines += ["", f"### {table.caption}", "", "| " + " | ".join(table.head) + " |", rule]
             lines += ["| " + " | ".join(row) + " |" for row in table.rows]
+            lines += ["", table.note] if table.note else []
     return "\n".join(lines) + "\n"
 
 

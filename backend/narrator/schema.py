@@ -74,6 +74,7 @@ class Table(BaseModel):
     rows: list[list[str]]
     marked: list[int] = []
     planets: list[str] = []  # the planet each row is about, where it is about one
+    note: str = ""  # change order 15: the tempering conditions, printed under a table with a relabelled care reading
 
 
 class Section(BaseModel):

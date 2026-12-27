@@ -153,8 +153,8 @@ def band_of_row(row: dict) -> str:
 # blocks that are reference text, or the summary page: no cards
 NO_CARDS = ("nature", "summary", "panchang", "houses", "glossary", "remedies", "vastu")
 TABLE_NOTES = {"houses12": "verdict", "strength": "verdict", "antardasha": "tone", "pratyantar": "tone",
-               "career_weighing": "career", "career_compare": "career", "career_timing": "tone",
-               "career_advice": "tone"}  # fmt: skip
+               "career_weighing": "career", "career_compare": "career", "career_timing": "career_tone",
+               "career_advice": "career_tone"}  # fmt: skip
 
 
 TEMPERED_TABLES = ("antardasha", "pratyantar", "career_timing", "career_advice")

@@ -205,7 +205,7 @@ table .factor { font-size: 1.15em; }
 {{ cards(p.cards) }}{{ notes(p.notes) }}{% endfor %}
 {% for x in s.tables or [] %}{% if x.rows %}<h3>{{ x.caption }}</h3>
 <table><tr>{% for c in x.head %}<th>{{ c }}</th>{% endfor %}</tr>
-{% for r in x.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}{% endfor %}
+{% for r in x.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% if x.note %}<p class="legend">{{ x.note }}</p>{% endif %}{% endif %}{% endfor %}
 {% for p in s.paragraphs if p.kind == "basis" %}<p>{{ p.text }}</p>{% endfor %}
 {% endfor %}
 {% else %}

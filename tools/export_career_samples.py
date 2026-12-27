@@ -72,7 +72,8 @@ def markdown(number: int, birth: dict, lang: str) -> str:
 
     def table(t: dict) -> list[str]:
         head = ["", f"*{t['caption']}*" if t["caption"] else "", "", "| " + " | ".join(t["head"]) + " |"]
-        return [*head, "|" + " --- |" * len(t["head"]), *("| " + " | ".join(row) + " |" for row in t["rows"])]
+        note = ["", t["note"]] if t.get("note") else []
+        return [*head, "|" + " --- |" * len(t["head"]), *("| " + " | ".join(row) + " |" for row in t["rows"]), *note]
 
     out = [f"# {number:02d} ({lang}) - {data.birth.birth_date} {data.birth.birth_time:%H:%M}, "
            f"{data.birth.latitude}, {data.birth.longitude}"]  # fmt: skip

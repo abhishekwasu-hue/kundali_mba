@@ -75,3 +75,20 @@ not edit it.
   this change.
 - A line such as "Moon, Rahu stand strong" reads stiffly; left for the language review.
 - The detailed patrika sample PDFs of change order 14 were not regenerated; the few reworded lines are not in them.
+
+## Re-review of the fixes (`git diff c1bb549 HEAD`)
+
+A second reviewer ran the reports again and read the output. Two points did not hold and are fixed, with tests.
+
+| # | Finding | Fix |
+|---|---|---|
+| R1 | M1 did not hold for answer tables: a care reading was relabelled "Challenging" with no conditions under the table (in some answers no sentence of the section read as adverse, so they were nowhere in it). | The answer table carries its own note; the report, the web result screen and the review exports print it. The assistant, which shows no tables, is unchanged. |
+| R2 | The note under the two career tables explained "favourable" and "needs care", words those tables do not use ("supportive", "go carefully"). The H1 fix had also put it on the app screen. | A note with the words of those tables, in three languages. |
+
+- The career review samples now include the table notes, which the reports already printed under the report's tables.
+- Held on the births tried: no short card without its full one, cards stand alone, no wrong ordinals, mr/hi sources
+  localised, past periods keep their reading, no scale words (`check_karma.py`), the hard-times note is not sent.
+- Run: the karma, narrator, career report, Part B, engagement and model-narrator tests; the export `--check` tools,
+  `check_karma.py`, `check_guidance.py`, `check_detailed_rules.py`, `interchangeability.py --check`, ruff,
+  `flutter analyze`, the report block widget test. The full suite and `karma_regression.py` were left to CI or not
+  repeated; the sample PDFs were not regenerated.

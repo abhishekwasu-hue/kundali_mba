@@ -249,8 +249,12 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                     Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
                                     ...FactorCardView.beneath(p['cards'], p['notes']),
                                   ],
-                                  for (final t in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>())
+                                  for (final t
+                                      in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>()) ...[
                                     ReportBlock.table(context, t),
+                                    if ('${t['note'] ?? ''}'.isNotEmpty)
+                                      Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('${t['note']}')),
+                                  ],
                                   for (final p in (s['paragraphs'] as List).where((p) => p['kind'] == 'basis'))
                                     Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
                                   if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[

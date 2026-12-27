@@ -103,3 +103,34 @@ def test_tempered_reading_in_a_table_leaves_past_periods_alone():
     table = {"rows": [["A", "needs care"], ["B", "needs care"], ["C - D: go carefully", "mixed"]]}
     assert karma_cards.relabel(table, ("needs care", "go carefully"), "Challenging", skip={0})
     assert table["rows"] == [["A", "needs care"], ["B", "Challenging"], ["C - D: Challenging", "mixed"]]
+
+
+def test_a_relabelled_answer_table_carries_the_conditions_in_every_language():
+    from backend.app.schemas import KundliRequest
+    from backend.app.service import compute, person_of
+    from backend.narrator.composer import RulesNarrator
+
+    case = next(c for c in detailed_regression.people(40) if c["id"] == "r_uniform_17")
+    data = KundliRequest(
+        name=case["name"], birth=case["birth"] | {"birth_date": "2000-01-01"}, lang="en", consent_age=True,
+        consent_storage=True, karma={"track": {"years_in_field": 12, "past_results": "good"}},
+        questions=[{"category": "career", "text": "What direction should my career take?"}],
+    )  # fmt: skip
+    data.birth = data.birth.model_copy(update=case["birth"])
+    chart, _, report = compute(data.birth, case["as_of"])
+    for lang in LANGS:
+        sections = RulesNarrator().narrate(chart, report, person_of(data), lang, only=["question_1"]).sections
+        label = i18n.t("karmaConsolidate", lang)
+        relabelled = [t for s in sections for t in s.tables if any(label in c for r in t.rows for c in r)]
+        assert relabelled and all(label in t.note for t in relabelled)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_the_note_under_a_career_table_uses_the_words_of_that_table(lang):
+    from backend.narrator import career_section
+
+    note = karma_cards.note("career_tone", lang)
+    assert all(word[lang] in note for word in career_section.phrases()["tone"].values())
+    for block in _report(0, lang)["part1"]["partb"]["blocks"]:
+        if block["id"] in ("career_timing", "career_advice"):
+            assert all(t["note"] == note for t in block["tables"])

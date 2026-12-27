@@ -1227,17 +1227,19 @@ class _Composer:
         """Change order 15: the cards beneath every paragraph that names a weakness (weaknesses come with their cards
         before the dates and the step), and beside an adverse period how much the person's capacity offsets it."""
         deck = karma_cards.Deck(self.chart, self.today, self.lang, self.person.track)
+        words, label = karma_cards.care_words(self.lang), i18n.t("karmaConsolidate", self.lang)
         for section in sections:
             for paragraph in section.paragraphs:
                 paragraph.cards = karma_cards.unique(
                     [c for text, conditions, rules in paragraph.links for c in deck.sentence(conditions, rules, text)])
                 if any(self.adverse(conditions) for _, conditions, _ in paragraph.links):
                     paragraph.notes = deck.temper_notes()
+            # the tables of these answers hold periods that are running or coming; a relabelled one carries the note
+            # itself, as the assistant shows the paragraphs without the tables
+            for table in section.tables if deck.tempered["label"] else []:
+                if karma_cards.relabel(table.__dict__, words, label):
+                    table.note = " ".join(deck.temper_notes())
         karma_cards.compact([p.cards for s in sections for p in s.paragraphs], self.lang)
-        if deck.tempered["label"]:  # the tables of these answers hold periods that are running or coming
-            words, label = karma_cards.care_words(self.lang), i18n.t("karmaConsolidate", self.lang)
-            for table in (t for s in sections for t in s.tables or []):
-                karma_cards.relabel(table.__dict__, words, label)
 
     def adverse(self, conditions: list[str]) -> bool:
         """Whether a sentence reads a period as one for care."""
