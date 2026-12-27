@@ -31,6 +31,7 @@ from backend.app.money.models import (
 )
 from backend.app.notify import notify
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
+from backend.app.store.models import StoreOrder
 
 log = logging.getLogger(__name__)
 PAID = ("paid", "partially_refunded", "refunded")
@@ -38,6 +39,7 @@ MOVES = {
     "created": {"paid", "failed"}, "failed": {"paid"}, "paid": {"partially_refunded", "refunded"},
     "partially_refunded": {"partially_refunded", "refunded"}, "refunded": set(),
 }  # fmt: skip
+CREDIT = ("wallet_recharge", "session_credit")  # money that becomes wallet credit
 STORE_NAMES = {"physical_good": "storeGoods", "physical_service": "pujaBooking", "live_session": "liveSession"}
 SOURCE = {"razorpay": "gateway", "play": "play", "apple": "storekit"}
 
@@ -122,10 +124,11 @@ def store_amount(listed: int, tax_inclusive: bool, expected: int) -> int:
 
 
 def description_key(db: Session, payment: Payment) -> str:
-    if payment.product_type == "wallet_recharge":
-        return "walletRecharge"
+    if payment.product_type in CREDIT:
+        return "sessionCredit" if payment.product_type == "session_credit" else "walletRecharge"
     if payment.product_type in STORE_NAMES:
-        return STORE_NAMES[payment.product_type]
+        order = db.get(StoreOrder, payment.target_id)
+        return "serviceBooking" if order and order.kind == "booking" else STORE_NAMES[payment.product_type]
     items = billing.catalogue(db) if payment.product_type == "report" else billing.plans(db)
     return items.get(payment.product_id, {}).get("name_key", "walletRecharge")
 
@@ -135,7 +138,7 @@ def description_key(db: Session, payment: Payment) -> str:
 
 def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") -> tuple[Payment, dict]:
     """A payment waiting for money, and what the app needs to take it. Nothing is granted here."""
-    amount = quote.price_paise if quote.product_type == "wallet_recharge" else None
+    amount = quote.price_paise if quote.product_type in CREDIT else None
     _, item = billing.product(db, quote.product_type, quote.product_id, amount)
     payment = Payment(
         id=new_id(), user_id=user.id, quote_id=quote.id, product_type=quote.product_type,
@@ -357,8 +360,8 @@ def _grant(db: Session, payment: Payment, period_end: datetime | None = None) ->
     unwanted = None if user_exists else "paidAfterDeletion"
     if unwanted:
         alert(db, unwanted, payment.id)
-    if payment.product_type == "wallet_recharge":
-        path = funding_path(db, payment)
+    if payment.product_type in CREDIT:
+        path = "session_credit" if payment.product_type == "session_credit" else funding_path(db, payment)
         ledger.add_lot(db, payment.user_id, payment.amount_paise, path, payment.id)
         ledger.move_user(db, payment.user_id, payment.amount_paise, SOURCE[payment.provider], "recharge",
                          ref=payment.id, funding_path=path)  # fmt: skip
@@ -543,7 +546,7 @@ def reserve_refund(db: Session, payment: Payment, amount: int, reason: str, exte
         raise HTTPException(409, "refundTooLarge")
     row = Refund(id=new_id(), user_id=payment.user_id, payment_id=payment.id, amount_paise=amount,
                  status="pending", reason_enc=encrypt(reason))  # fmt: skip
-    if payment.product_type == "wallet_recharge" and not payment.ungranted:
+    if payment.product_type in CREDIT and not payment.ungranted:
         ledger.lock_wallet(db, payment.user_id)
         lot = db.scalars(select(CreditLot).where(CreditLot.payment_id == payment.id)
                          .execution_options(populate_existing=True)).one()  # fmt: skip
@@ -581,7 +584,7 @@ def complete_refund(db: Session, payment: Payment, refund: Refund, provider_ref:
 
     if payment.ungranted:
         pay_back("suspense", amount)
-    elif payment.product_type == "wallet_recharge":
+    elif payment.product_type in CREDIT:
         held = _held(db, refund)
         if held:
             pay_back("refund_clearing", held)
@@ -676,12 +679,12 @@ def fail_refund(db: Session, payment: Payment, refund: Refund) -> None:
         return
     refund.status = "failed"
     db.add(PaymentEvent(payment_id=payment.id, refund_id=refund.id, from_status="pending", to_status="failed"))
-    if payment.product_type == "wallet_recharge" and (held := _held(db, refund)):
+    if payment.product_type in CREDIT and (held := _held(db, refund)):
         lot = db.get(CreditLot, refund.lot_id, populate_existing=True)
         ledger.move_user(db, payment.user_id, held, "refund_clearing", "refund_release", ref=refund.id,
                          funding_path=lot.funding_path)  # fmt: skip
         lot.remaining_paise += held
-    if payment.product_type == "wallet_recharge" and not payment.ungranted:
+    if payment.product_type in CREDIT and not payment.ungranted:
         _claw_back(db, payment)
     if payment.product_type in STORE_NAMES and not payment.ungranted:
         from backend.app.store import orders
@@ -869,7 +872,7 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
     was_full = payment.status == "refunded"
     if payment.ungranted:
         take_back("suspense", amount)
-    elif payment.product_type == "wallet_recharge":
+    elif payment.product_type in CREDIT:
         if held := _held(db, refund):
             take_back("refund_clearing", held)
             lot = db.get(CreditLot, refund.lot_id, populate_existing=True)
@@ -883,7 +886,7 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
     refund.status = "failed"
     db.add(PaymentEvent(payment_id=payment.id, refund_id=refund.id, from_status="done", to_status="failed"))
     db.flush()
-    if payment.product_type == "wallet_recharge" and not payment.ungranted:
+    if payment.product_type in CREDIT and not payment.ungranted:
         _claw_back(db, payment)
     set_status(db, payment, "partially_refunded" if refunded_done(db, payment.id) else "paid", correction=True)
     alert(db, "refundFailed", refund.id)

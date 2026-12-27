@@ -22,7 +22,8 @@ from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store.models import LiveSession, PujaSlot, StoreItem, StoreOrder
 
 log = logging.getLogger(__name__)
-PRODUCT = {"physical": "physical_good", "puja": "physical_service", "live": "live_session"}
+PRODUCT = {"physical": "physical_good", "puja": "physical_service", "live": "live_session",
+           "booking": "physical_service"}  # fmt: skip
 OPEN = ("paid", "shipped", "return_requested")  # something is still owed to the buyer
 LIVE_OPEN = ("scheduled", "live")
 LIVE_OVER = ("ended", "cancelled")
@@ -164,7 +165,15 @@ def paid(db: Session, payment: Payment) -> str | None:
     if row is None or row.status != "awaiting_payment":
         return "cancelledOrder"
     row.status = "paid"
+    if row.kind == "booking":
+        return _booking().on_paid(db, row)
     return None
+
+
+def _booking():
+    from backend.app.booking import service  # it uses this module
+
+    return service
 
 
 def refunded(db: Session, payment: Payment) -> None:
@@ -175,6 +184,8 @@ def refunded(db: Session, payment: Payment) -> None:
     if row.status in ("awaiting_payment", "paid"):
         release(db, row)
     row.status = "refunded"
+    if row.kind == "booking":
+        _booking().on_refunded(db, row.id)
 
 
 def refund_failed(db: Session, payment: Payment) -> bool:
@@ -210,6 +221,8 @@ def cancel_locked(db: Session, payment: Payment | None, row: StoreOrder, reason:
     """Cancels an unpaid or a paid order, refunding what was paid. `core.settle` sends it after the commit."""
     release(db, row)
     row.status, row.cancelled_at = "cancelled", now()
+    if row.kind == "booking":
+        _booking().on_order_cancelled(db, row.id)
     if payment and payment.status in core.PAID:
         core.auto_refund(db, payment, reason)
 
@@ -218,6 +231,8 @@ def may_cancel(db: Session, payment: Payment | None, row: StoreOrder) -> str | N
     """Why the buyer may not cancel, or None."""
     if row.status == "awaiting_payment":
         return None
+    if row.kind == "booking":  # its own rules: booking/service.py
+        return "cancelInBookings"
     if row.status != "paid":
         return "orderState"
     if payment and payment.provider in ("play", "apple"):
@@ -359,6 +374,8 @@ def forget(db: Session, user_id: str) -> None:
     for row in db.scalars(unpaid.with_for_update()):
         release(db, row)
         row.status, row.cancelled_at = "cancelled", now()
+        if row.kind == "booking":
+            _booking().on_order_cancelled(db, row.id)
     db.flush()
 
 

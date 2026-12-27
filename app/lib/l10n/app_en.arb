@@ -2458,90 +2458,17 @@
  "questionAnswered": "The answer to your question is ready.",
  "memberInvite": "You are invited to join a family plan.",
  "dataDeletionNotice": "Your data will be deleted after 48 hours.",
- "notPartner": "You have not registered as a service partner yet.",
- "astrologerApplicationNeeded": "Please fill in the astrologer application first.",
- "badRite": "This rite cannot be chosen at present.",
- "badTemple": "Only a temple whose authorisation has been verified can be chosen.",
- "badArea": "Please choose a district and state from the list.",
- "badTradition": "Please choose a tradition from the list.",
- "badReferralCode": "This referral code was not found.",
- "tooManyReferences": "No more references can be added.",
- "officeAddressNeeded": "Please enter your office address for in-person consultations.",
- "partnerStatus": "The status of your service partner application has changed.",
- "web_join": "Join as a service partner",
- "web_joinIntro": "Register as an astrologer, a purohit or both. You can apply from any district in India, and one person can take both roles.",
- "web_joinWho": "Who can join",
- "web_roleAstrologer": "Astrologer",
- "web_rolePurohit": "Purohit",
- "web_joinWhoAstrologer": "People who read a kundli and give guidance by chat, call or in person.",
- "web_joinWhoPurohit": "People who perform religious rites at homes, at temples or through an online sankalp.",
- "web_joinBenefits": "What you get",
- "web_benefitCustomers": "Customers in your area reach you through the app.",
- "web_benefitPayout": "Your earnings are paid to your bank account every week.",
- "web_benefitFixedRates": "Rates are published in advance, and you set yours within the stated limits.",
- "web_benefitNoPressure": "There is no pressure to sell remedies, gems or pujas.",
- "web_joinCommission": "Platform commission",
- "web_commissionSession": "Chat and calls",
- "web_commissionAppointment": "Appointments",
- "web_commissionInPerson": "In-person consultation",
- "web_commissionRite": "Rites (on the dakshina)",
- "web_joinSteps": "Steps",
- "web_stepIdentity": "Once for every role: profile, languages, bank or UPI, PAN and the agreement.",
- "web_stepTest": "A skills test on three charts.",
- "web_stepInterview": "A short interview, then approval.",
- "web_stepRites": "Enter the rites you perform, your dakshina, your area and your hours.",
- "web_stepReferences": "Give two references; our staff telephone them.",
- "web_joinChecks": "What we check",
- "web_checkKyc": "Identity and bank details (KYC).",
- "web_checkReferences": "References of purohits.",
- "web_checkTest": "The skills test and interview of astrologers.",
- "web_checkTemple": "The trust's written authorisation before a temple's name is shown.",
- "web_joinAgreement": "Agreement in brief",
- "web_joinAgreementText": "Service is given through the app. A customer's phone number and address are shared only after a booking is confirmed, and only what the visit needs. Frightening customers, promising results or asking for money outside the app is not allowed.",
- "web_joinFaq": "Questions often asked",
- "web_faqBothQ": "Can I be both an astrologer and a purohit?",
- "web_faqBothA": "Yes. The identity check is done once, and each role is approved separately.",
- "web_faqResumeQ": "What if I stop halfway?",
- "web_faqResumeA": "What you have filled in is saved, and you can continue from there later.",
- "web_joinApply": "Apply in the app: choose “Join as a service partner” in the menu.",
- "web_districtAstrologers": "Astrologers in {district} district",
- "@web_districtAstrologers": {
-  "placeholders": {
-   "district": {
-    "type": "String"
-   }
-  }
- },
- "web_districtPurohits": "Purohits in {district} district",
- "@web_districtPurohits": {
-  "placeholders": {
-   "district": {
-    "type": "String"
-   }
-  }
- },
- "web_comingSoon": "This service is coming soon to this district.",
- "web_badgeKyc": "Identity checked",
- "web_badgeReferences": "References checked",
- "web_badgeTest": "Test passed",
- "web_aiLabel": "AI",
- "web_dakshinaFrom": "Dakshina: ₹{amount}",
- "@web_dakshinaFrom": {
-  "placeholders": {
-   "amount": {
-    "type": "String"
-   }
-  }
- },
- "web_reviewsAvg": "Rating: {rating} ({count} reviews)",
- "@web_reviewsAvg": {
-  "placeholders": {
-   "rating": {
-    "type": "String"
-   },
-   "count": {
-    "type": "String"
-   }
-  }
- }
+ "bookingInPerson": "In-person consultation",
+ "serviceBooking": "Service booking",
+ "sessionCredit": "Credit for one-to-one sessions with an astrologer",
+ "partnerNotAvailable": "This service partner is not available at that time. Choose another time or another partner.",
+ "modeNotOffered": "This rite is not offered in that way.",
+ "bookingState": "This cannot be done in the booking's present state.",
+ "proofNeeded": "The photo or video of the rite has not arrived yet.",
+ "proofBadFile": "This file cannot be accepted. Send a JPG, PNG or MP4 file.",
+ "cancelInBookings": "Cancel this from your bookings page.",
+ "bookingOpen": "Complete or cancel your open bookings before deleting the account.",
+ "partnerMoneyOwed": "There is money still owed to you. The account can be deleted after it is paid.",
+ "introNotOffered": "This astrologer does not offer an introductory session.",
+ "introUsed": "You have already used your introductory session."
 }

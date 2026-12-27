@@ -16,6 +16,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from backend.app.booking import service as bookings
 from backend.app.consult import billing, calls, earnings
 from backend.app.consult.common import Id, adult, blocked_between, iso, my_astrologer, participant, side_of
 from backend.app.consult.config import consult
@@ -105,7 +106,8 @@ def _free_slot(db: Session, a: Astrologer, user_id: str, start: datetime, at: da
     if start not in slot_starts(db, a.id, at):
         raise HTTPException(409, "slotNotOffered")
     end = start + timedelta(minutes=settings(db)["slot_minutes"])
-    if _taken(db, start, end, Appointment.astrologer_id == a.id, Appointment.user_id == user_id):
+    if _taken(db, start, end, Appointment.astrologer_id == a.id, Appointment.user_id == user_id) \
+            or bookings.booked(db, a.partner_id, start, end):  # fmt: skip
         raise HTTPException(409, "slotTaken")
     return end
 
@@ -130,8 +132,8 @@ def book(db: Session, me: User, astrologer_id: str, session_type: str, start: da
     except IntegrityError as error:
         raise HTTPException(409, "slotTaken") from error
     try:
-        ledger.spend(db, me.id, row.held_paise, "realtime_session", platform, txn_id=row.id, other="session_hold",
-                     kind="hold")  # fmt: skip
+        ledger.spend(db, me.id, row.held_paise, billing.product_of(db, a.id), platform, txn_id=row.id,
+                     other="session_hold", kind="hold")  # fmt: skip
     except ledger.LedgerError as error:
         raise HTTPException(409, str(error)) from error
     _tell(db, row, "appointmentBooked")
@@ -310,9 +312,10 @@ def session_ended(db: Session, s: ConsultSession, by: str | None, at: datetime) 
     status, bps = _ended_without_talk(db, row, s, by, at)
     ledger.lock_wallet(db, row.user_id)
     # nothing was billed, so the session's hold is still just what the appointment had reserved
-    fee = min(s.hold_paise * bps // 10000, billing.balance(db, row.user_id))
+    product = billing.product_of(db, row.astrologer_id)
+    fee = min(s.hold_paise * bps // 10000, billing.balance(db, row.user_id, product, row.platform))
     if fee:
-        ledger.spend(db, row.user_id, fee, "realtime_session", row.platform, txn_id=row.id, other="session_hold",
+        ledger.spend(db, row.user_id, fee, product, row.platform, txn_id=row.id, other="session_hold",
                      kind="hold")  # fmt: skip
         _fee(db, row, fee, at)
     row.status = status
@@ -506,7 +509,9 @@ def slots(db: DB, me: Me, astrologer_id: Annotated[str, Query(max_length=32)], t
         or_(Appointment.astrologer_id == a.id, Appointment.user_id == me.id), Appointment.status.in_(BUSY_SLOT),
         Appointment.end_at > at)).all()  # fmt: skip
     length = timedelta(minutes=settings(db)["slot_minutes"])
-    free = [s for s in slot_starts(db, a.id, at) if not any(b < s + length and e > s for b, e in taken)]
+    free = [s for s in slot_starts(db, a.id, at)
+            if not any(b < s + length and e > s for b, e in taken)
+            and not bookings.booked(db, a.partner_id, s, s + length)]  # fmt: skip
     return {
         "astrologer_id": a.id, "astrologer_name": a.display_name, "type": type, "rate_paise": rate.paise_per_minute,
         "slot_minutes": settings(db)["slot_minutes"], "slots": [iso(s) for s in free],

@@ -54,7 +54,8 @@ MAX_BODY = 32_000
 END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
 # the two routes that take a file (a floor-plan image, a kundli), from a sender with a genuine token
 UPLOAD_PATH = re.compile(
-    r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image|/api/v1/uploads|/api/v1/partners/me/temple-authorisations"
+    r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image|/api/v1/uploads"
+    r"|/api/v1/partners/me/temple-authorisations|/api/v1/bookings/[^/]+/proof"
 )
 UPLOAD_TIMEOUTS = 6  # times the usual time to send it
 

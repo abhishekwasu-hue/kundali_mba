@@ -35,6 +35,7 @@ from backend.app.money import core
 from backend.app.money.routes import Key, Platform
 from backend.app.notify import notify
 from backend.app.part1 import build_part1, focus_breakdown
+from backend.app.partners.config import partners_config
 from backend.app.schemas import BirthData, QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
@@ -55,6 +56,7 @@ class SessionIn(BaseModel):
     preview_consent: str | None = Field(None, max_length=8)  # the version of the notice that was agreed to
     questions: list[QuestionIn] = Field([], max_length=10)
     rate_paise: int | None = Field(None, ge=0)  # the rate the client was shown: refused if it is no longer that
+    intro: bool = False  # a first session at the intro price (PROMPT 17 A3)
 
 
 class TextIn(BaseModel):
@@ -108,6 +110,7 @@ def view(db, s: ConsultSession, side: str) -> dict:
         "state": s.state, "rate_paise": s.rate_paise, "billing_unit": s.billing_unit, "hold_paise": s.hold_paise,
         "billed_seconds": seconds, "cost_paise": paise, "refunded_paise": s.refunded_paise,
         "ends_by": iso(s.end_by), "extension_minutes": s.ext_minutes if s.state in OPEN_STATES else 0,
+        "intro": s.intro, "intro_minutes": partners_config()["intro"]["minutes"] if s.intro else None,
         "shared_profile": bool(consent and consent.withdrawn_at is None), "end_reason": s.end_reason or None,
         "preview_shared": bool(s.state == "requested" and previewed and previewed.withdrawn_at is None),
         "created_at": iso(s.created_at), "started_at": iso(s.started_at), "ended_at": iso(s.ended_at),
@@ -144,6 +147,8 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
                 raise HTTPException(404, "not found")
             if not body.share_consent:
                 raise HTTPException(422, "shareConsentNeeded")
+        if body.intro:
+            billing.take_intro(db, s, billing.clock())
         try:
             billing.request(db, s, billing.clock())
         except IntegrityError as error:

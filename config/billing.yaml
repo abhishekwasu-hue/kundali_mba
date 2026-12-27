@@ -8,8 +8,14 @@ routes:
   async_consultation: {web: gateway, android: play, ios: storekit}
   realtime_session: {web: gateway, android: wallet_recharge, ios: gateway}  # android: as the wallet recharge row
   wallet_recharge: {web: gateway, android: play, ios: gateway}
+  # credit that pays only for one-to-one real-time sessions with a human; see the owner switch below
+  session_credit: {web: gateway, android: play, ios: storekit}
   physical_good: {web: gateway, android: gateway, ios: gateway}
   physical_service: {web: gateway, android: gateway, ios: gateway}
+
+# Owner switch (docs/STORE_BILLING.md): send session_credit through the gateway on the apps. true overrides the row
+# above; turn it off at once if a store asks (PUT /api/v1/admin/billing/session-credit).
+session_credit_gateway: {android: true, ios: true}
 
 # India user choice billing next to Play billing; off until the owner's legal review.
 play_user_choice: false

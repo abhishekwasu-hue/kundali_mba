@@ -20,6 +20,7 @@ from backend.app.money.models import (
     Entitlement,
     Invoice,
     Payment,
+    Quote,
     Refund,
     ReportOrder,
     Subscription,
@@ -47,9 +48,9 @@ class Purchase(BaseModel):
 
 
 class QuoteIn(Purchase):
-    product: Literal["report", "subscription", "wallet_recharge"]
+    product: Literal["report", "subscription", "wallet_recharge", "session_credit"]
     product_id: str = Field("", max_length=32)
-    amount_paise: int | None = Field(None, gt=0, le=10_000_000)  # wallet recharge only
+    amount_paise: int | None = Field(None, gt=0, le=10_000_000)  # wallet recharge and session credit only
 
 
 class OrderIn(Purchase):
@@ -122,7 +123,7 @@ def selling(db, product: str, product_id: str = "") -> None:
         # sold by its own module: both of its switches
         on = enabled(db, "vastu") and enabled(db, "vastu_report")
     else:
-        on = any(enabled(db, name) for name in names[product])
+        on = any(enabled(db, name) for name in names["wallet_recharge" if product == "session_credit" else product])
     if not on:
         raise HTTPException(404, "featureOff")
 
@@ -154,7 +155,7 @@ def page(db, model, me: User, column, cursor: str | None, limit: int, view) -> d
 @router.post("/quotes", status_code=201, dependencies=[write_limit])
 def create_quote(db: DB, me: Me, body: QuoteIn):
     selling(db, body.product, body.product_id)
-    product_id = "" if body.product == "wallet_recharge" else body.product_id
+    product_id = "" if body.product in core.CREDIT else body.product_id
     quote = _quote(db, buyer(me), body.product, product_id, body, body.amount_paise)
     db.commit()
     return billing.quote_view(quote)
@@ -170,7 +171,9 @@ def recharge(db: DB, me: Me, body: RechargeIn, key: Key = None):
     buyer(me)
 
     def work() -> dict:
-        quote = billing.take_quote(db, me.id, body.quote_id, "wallet_recharge", "")
+        found = db.get(Quote, body.quote_id)
+        product = "session_credit" if found and found.product_type == "session_credit" else "wallet_recharge"
+        quote = billing.take_quote(db, me.id, body.quote_id, product, "")
         return core.create_intent(db, me, quote)[1]
 
     return core.idempotent(db, me.id, "recharge", key, body.model_dump(), work)
@@ -648,7 +651,8 @@ def reconciliation(db: DB, staff: Annotated[User, require("finance", "money.view
 @router.get("/admin/billing", dependencies=[require("admin", "money.config")])
 def billing_table(db: DB):
     config = billing.billing_config(db)
-    return {"routes": config["routes"], "play_user_choice": config["play_user_choice"]}
+    return {"routes": config["routes"], "play_user_choice": config["play_user_choice"],
+            "session_credit_gateway": config["session_credit_gateway"]}
 
 
 @router.put("/admin/billing/routes")
@@ -674,6 +678,19 @@ class ChoiceIn(BaseModel):
 @router.put("/admin/billing/user-choice")
 def put_user_choice(db: DB, staff: Owner, body: ChoiceIn):
     billing.set_setting(db, staff.id, "flag:play_user_choice", body.play_user_choice)
+    db.commit()
+    return billing_table(db)
+
+
+class SwitchIn(BaseModel):
+    platform: Literal["android", "ios"]
+    gateway: bool
+
+
+@router.put("/admin/billing/session-credit")
+def put_session_credit(db: DB, staff: Owner, body: SwitchIn):
+    """Off at once if a store asks (docs/STORE_BILLING.md)."""
+    billing.set_setting(db, staff.id, f"flag:session_credit_gateway_{body.platform}", body.gateway)
     db.commit()
     return billing_table(db)
 
