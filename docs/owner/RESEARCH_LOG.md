@@ -97,3 +97,15 @@ Applied: content/rules_career, docs/modules/career.md (added condition keys). Op
 - Question: can both be included, and under what source rules?
 - Findings: Lal Kitab = five volumes, 1939-1952, by Pt. Roop Chand Joshi (1898-1982); 1952 edition 1,173 pages is the final compilation; vol. 3 (1941) is on archive.org (Wikipedia "Lal Kitab"; Wikipedia "Pandit Roop Chand Joshi"). Indian copyright = author's life + 60 years, so protected to end of 2042: paraphrase only, no text reproduction. KP: method by K.S. Krishnamurti (KP Readers); methods are not copyrightable, so the rules are written in own words.
 - Decision: owner approved both, ON by default, switchable off. Lal Kitab source pages to be supplied privately by the owner (not committed). Applied in PROMPT_14 item 17.
+
+## 2026-12-27 — Subscription service: periodic dasha/transit updates (WhatsApp, email)
+Question: can paid/annual subscribers get personalised dasha/transit updates by WhatsApp and email; delivery cost, rules, competitors, what the app already has.
+Findings:
+- WhatsApp Cloud API: per-message billing since 1 Jul 2025; India marketing ~Rs 0.8631, utility/auth ~Rs 0.115 (+18% GST) (Meta pricing page via Interakt/MyOperator rate pages); INR billing mandatory by 31 Dec 2026; explicit opt-in; limits 250 → 2,000 (verified) → auto-scaling; astrology not a restricted category. Periodic horoscope/dasha content likely categorised marketing; renewal/report-ready notices can be utility. Sources: developers.facebook.com/docs/whatsapp/pricing, .../new-template-guidelines/, business.whatsapp.com/policy.
+- Email: Amazon SES $0.10/1,000; Brevo free 300/day; Gmail bulk-sender rules (SPF, DKIM, DMARC, one-click unsubscribe, spam <0.3%).
+- Payments: RBI e-mandate framework (21 Apr 2026): no AFA up to Rs 15,000, pre-debit notice ≥24 h; Razorpay 2% + GST; Cashfree UPI AutoPay Rs 7.5 + Rs 5/15 per debit. GST on astrology 18% (SAC 999799) — confirm with CA.
+- DPDP Rules 2025 notified 14 Nov 2025; notice/rights/retention rules apply ~May 2027; separate consent per purpose/channel.
+- Competitors (AstroSage, Astrotalk, AstroYogi, Clickastro, GaneshaSpeaks): per-minute chat, pujas, gems; no proactive own-chart dasha subscription found. Closest: align27 ($79.99/yr, English). Common complaints: wallet pressure, generic readings, undisclosed AI, hard cancel.
+- Repo: accounts, money/ (Razorpay, Play), notify.py outbox, alerts.py (MD/AD/transits, no pratyantar), consent routes exist; WhatsApp/push only log; plan prices null; flags off.
+Decision: proposed plans Rs 499 / 999 / 1,799 per year (owner to decide); phases: engine+app+email → WhatsApp → payments → growth.
+Applied: owner report (Claude Doc "Kundli app subscription service"); future PROMPT_16 after owner decisions.
