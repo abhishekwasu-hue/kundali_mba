@@ -598,8 +598,8 @@ def chapter(chart: Chart, lang: str, as_of: date, track=None, *, make_card=contr
     sections = []
     for key in SECTION_IDS:
         hidden = key in TIMED_ONLY and not w.timed
-        blocks = [w.para(f"{key}.no_time", [w.p("no_time")])] if hidden else build[key]()
         heading = i18n.t(headings[key], lang) if key in headings else w.p(f"h.{key}")
+        blocks = [w.para(f"{key}.no_time", [w.p("no_time", part=heading)])] if hidden else build[key]()
         if key != "manage":
             blocks = w.beneath(blocks)
         sections.append({"id": key, "heading": heading, "blocks": blocks})

@@ -184,7 +184,8 @@ def _karma_blocks(blocks: list[dict], deck, trace: Trace, reader) -> None:
             good = next((p for p in periods if p["verdict"] == "favourable" and p["start"] > deck.today), None)
             block["notes"] = (deck.temper_notes() if care else []) + (
                 deck.experience_note(good["start"]) if good else [])  # fmt: skip
-    if chapter := karma_cards.nature_block(deck):
+    printed = [x for b in blocks for x in [*b["lines"], *(y for g in b["groups"] for y in g["lines"])]]
+    if chapter := karma_cards.nature_block(deck, trace, printed):
         after = next((i + 1 for i, b in enumerate(blocks) if b["id"] == "summary"), 0)
         blocks.insert(after, chapter)
 

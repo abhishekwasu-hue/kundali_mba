@@ -17,6 +17,8 @@ from backend.karma import library
 from backend.karma.contract import MissingGuidance, card
 from backend.narrator import depth_section
 from backend.narrator.career_section import SPECULATION
+from backend.narrator.rules import VAGUE_DIGNITY, tips_in
+from backend.narrator.trace import _key, sentences
 from engine.constants import PLANETS
 from engine.karma import capacity, temper, years_of_practice
 from engine.karma.factors import Facts
@@ -50,6 +52,7 @@ _FACTS = (
     ("rules", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.rules_house\.(?P<h>\d+)$")),
     ("period", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})$")),
 )  # fmt: skip
+_BRACKET = re.compile(r"\s*\((?:[^()]|\([^()]*\))*\)")
 _QA = re.compile(rf"c\.qa\.({'|'.join(QA_CARE)})\.([a-z]*)\.(\d*)$")
 _PLANET = re.compile(rf"c\.({'|'.join(PLANETS)})\.(combust|war\.lost|dignity\.debilitated|strength\.mild)$")
 _LORD = re.compile(r"c\.(?:lord:(\d+)|(?:house|sign|dignity|combust):([a-z]+))$")
@@ -189,8 +192,6 @@ class Deck:
         return out
 
     def lines(self, lines, trace) -> list[dict]:
-        from backend.narrator.trace import sentences
-
         out = []
         for line in lines:
             for one in sentences(line):
@@ -274,10 +275,11 @@ class _NoCard:
         return None
 
 
-def nature_block(deck: Deck) -> dict | None:
+def nature_block(deck: Deck, trace=None, printed=()) -> dict | None:
     """"Your nature, strengths and capacity" (backend/karma/chapter.py): the one call into it, laid out as a block of
     part1. Nothing while the chapter is not there. A new group starts at every titled paragraph and after the cards,
-    so that each card stays directly beneath what it is about."""
+    so that each card stays directly beneath what it is about. `printed`: the sentences the report already has, which
+    are not said again. `trace`: each sentence is linked to the chart conditions it was read from."""
     try:
         from backend.karma.chapter import chapter
     except ImportError:
@@ -293,6 +295,23 @@ def nature_block(deck: Deck) -> dict | None:
             return _NoCard()
 
     found = chapter(deck.chart, deck.lang, deck.today, deck.track, make_card=make_card)
+    def key(one: str) -> str:  # without the bracketed source or placement: the same words are not said twice
+        return _key(_BRACKET.sub("", one))
+
+    said = {key(one) for line in printed for one in sentences(line)}
+
+    def fresh(x: dict, section: str) -> str:
+        kept = []
+        for one in sentences(x["text"]):
+            # a quoted line that breaks the report's own wording rules (a lifestyle tip, "own or exalted") is left out
+            if key(one) not in said and not (tips_in(one, deck.lang) or VAGUE_DIGNITY.search(one)):
+                said.add(key(one))
+                kept.append(one)
+        if trace is not None:
+            for one in kept:
+                trace.add(one, x["factors"] or [f"c.nature.{section}"])
+        return " ".join(kept)
+
     groups: list[dict] = []
     for section in found["sections"]:
         groups.append({"heading": section["heading"], "lines": [], "cards": []})
@@ -304,7 +323,9 @@ def nature_block(deck: Deck) -> dict | None:
                 continue
             if x.get("title") or groups[-1]["cards"]:
                 groups.append({"heading": x.get("title") or "", "lines": [], "cards": []})
-            groups[-1]["lines"].append(x["text"])
+            if text := fresh(x, section["id"]):
+                groups[-1]["lines"].append(text)
+    groups = [g for g in groups if g["lines"] or g["cards"]]
     return {"id": "nature", "title": found["title"], "place": "top", "lines": [], "groups": groups, "tables": [],
             "link": None}  # fmt: skip
 

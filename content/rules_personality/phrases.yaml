@@ -84,9 +84,9 @@ tendency:
   hi: यह कुंडली के एक ही कारक पर आधारित है, इसलिए इसे केवल एक झुकाव मानें।
   en: This rests on a single factor in your chart, so treat it only as a tendency.
 no_time:
-  mr: जन्मवेळ माहीत नसल्यामुळे लग्नावर अवलंबून असलेला हा भाग तपासलेला नाही. अचूक वेळ मिळाल्यास तो पाहता येईल.
-  hi: जन्म-समय ज्ञात न होने से लग्न पर निर्भर यह भाग नहीं जाँचा गया। सही समय मिलने पर इसे देखा जा सकता है।
-  en: Your birth time is not known, so this part, which depends on the rising sign, has not been judged. It can be read once the exact time is found.
+  mr: जन्मवेळ माहीत नसल्यामुळे "{part}" हा लग्नावर अवलंबून असलेला भाग तपासलेला नाही. अचूक वेळ मिळाल्यास तो पाहता येईल.
+  hi: जन्म-समय ज्ञात न होने से "{part}" नाम का लग्न पर निर्भर भाग नहीं जाँचा गया। सही समय मिलने पर इसे देखा जा सकता है।
+  en: Your birth time is not known, so "{part}", which depends on the rising sign, has not been judged. It can be read once the exact time is found.
 time_moon:
   mr: जन्मवेळ निश्चित नसल्याने चंद्राशी संबंधित निरीक्षणे तात्पुरती समजा.
   hi: जन्म-समय निश्चित न होने से चंद्रमा से जुड़ी बातें अस्थायी मानें।
@@ -328,9 +328,9 @@ daily.decision:
   hi: उदाहरण के लिए, {theme} से जुड़ा सौदा तय करते समय जाँचिए कि {quality} आप पर क्या असर डालते हैं।
   en: For example, before a purchase or agreement about {theme}, check how {quality} is steering you.
 daily.stress:
-  mr: उदाहरणार्थ, {theme} याबाबत ताण वाढल्यावर झोप, जेवण आणि बोलणे यांकडे लक्ष द्या; {quality} सांभाळायला हे मदत करते.
-  hi: उदाहरण के लिए, {theme} का तनाव बढ़े तो नींद, भोजन और बोलचाल पर ध्यान दें; इससे {quality} सँभले रहते हैं।
-  en: For example, when strain rises around {theme}, watch sleep, meals and tone to steady {quality}.
+  mr: उदाहरणार्थ, {theme} याबाबत ताण वाढल्यावर जेवण आणि बोलण्याचा सूर यांकडे लक्ष द्या; {quality} सांभाळायला हे मदत करते.
+  hi: उदाहरण के लिए, {theme} का तनाव बढ़े तो भोजन और बोलने के लहजे पर ध्यान दें; इससे {quality} सँभले रहते हैं।
+  en: For example, when strain rises around {theme}, watch your meals and tone to steady {quality}.
 daily.relationship:
   mr: उदाहरणार्थ, {theme} यावरून घरात मतभेद झाल्यास {quality} कसे वागतात ते पाहा.
   hi: उदाहरण के लिए, {theme} पर घर में मतभेद हो तो देखिए कि {quality} कैसे पेश आते हैं।
@@ -564,9 +564,9 @@ daily.moon_star:
   hi: उदाहरण के लिए, कुछ हफ़्ते लिखिए कि {theme} में मन किस ओर खिंचता है; उसमें {quality} दिखेंगे।
   en: For example, note for a few weeks what draws your mind in {theme}; you are likely to find {quality} there.
 daily.moon_strength:
-  mr: उदाहरणार्थ, {theme} याबाबतचा महत्त्वाचा निर्णय एक रात्र थांबून घ्या; त्याने {quality} स्थिर राहतात.
-  hi: उदाहरण के लिए, {theme} का बड़ा फ़ैसला एक रात रुककर लें; इससे {quality} स्थिर रहते हैं।
-  en: For example, sleep a night on a big decision about {theme}; it helps you keep {quality} steady.
+  mr: उदाहरणार्थ, {theme} याबाबतचा महत्त्वाचा निर्णय एक दिवस थांबून घ्या; त्याने {quality} स्थिर राहतात.
+  hi: उदाहरण के लिए, {theme} का बड़ा फ़ैसला एक दिन रुककर लें; इससे {quality} स्थिर रहते हैं।
+  en: For example, wait a day on a big decision about {theme}; it helps you keep {quality} steady.
 daily.ak:
   mr: उदाहरणार्थ, वर्षातून एकदा {theme} याबाबतचे ध्येय लिहा आणि {quality} त्याला कशी मदत करतात ते पाहा.
   hi: उदाहरण के लिए, साल में एक बार {theme} का लक्ष्य लिखें और देखें कि {quality} उसमें कैसे मदद करते हैं।

@@ -135,8 +135,10 @@ def measure(job: tuple[dict, str]) -> dict:
             out[f"{name} factor cards, full"] = sum(not c["compact"] for c in cards)
             out[f"{name} factor cards, short repeat"] = sum(c["compact"] for c in cards)
             text = json.dumps(data, ensure_ascii=False, default=str)
-            label = i18n.t("karmaConsolidate", lang)
-            out[f"{name} tempered verdicts"] = 0 if label == "karmaConsolidate" else text.count(label)
+            try:  # a checkout before the change has no such label, so it tempers nothing
+                out[f"{name} tempered verdicts"] = text.count(i18n.t("karmaConsolidate", lang))
+            except KeyError:
+                out[f"{name} tempered verdicts"] = 0
             if textcheck:
                 full = Counter(c["factor_id"] for c in cards if not c["compact"])
                 problems += [f"{name}: {i} printed {n} times in full" for i, n in full.items() if n > 1]
