@@ -1,6 +1,19 @@
 {
  "components": {
   "schemas": {
+   "AIIn": {
+    "properties": {
+     "is_ai": {
+      "title": "Is Ai",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "is_ai"
+    ],
+    "title": "AIIn",
+    "type": "object"
+   },
    "AgreementIn": {
     "properties": {
      "accept": {
@@ -421,6 +434,32 @@
     "title": "HTTPValidationError",
     "type": "object"
    },
+   "InPersonIn": {
+    "description": "Consultation at the astrologer's place. No fee: not offered.",
+    "properties": {
+     "inperson_paise": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inperson Paise"
+     },
+     "office_address": {
+      "default": "",
+      "maxLength": 400,
+      "title": "Office Address",
+      "type": "string"
+     }
+    },
+    "title": "InPersonIn",
+    "type": "object"
+   },
    "InterviewIn": {
     "properties": {
      "at": {
@@ -433,6 +472,19 @@
      "at"
     ],
     "title": "InterviewIn",
+    "type": "object"
+   },
+   "IntroIn": {
+    "properties": {
+     "opt_in": {
+      "title": "Opt In",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "opt_in"
+    ],
+    "title": "IntroIn",
     "type": "object"
    },
    "ListingIn": {
@@ -1250,6 +1302,77 @@
      }
     },
     "summary": "Astrologer",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/ai": {
+   "put": {
+    "description": "An AI-answered listing is labelled \"AI\" everywhere and never takes intro or in-person bookings.",
+    "operationId": "ai_label_api_v1_admin_astrologers__astrologer_id__ai_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AIIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ai Label",
     "tags": [
      "E admin"
     ]
@@ -3852,6 +3975,110 @@
     ]
    }
   },
+  "/api/v1/astrologer/in-person": {
+   "put": {
+    "description": "The address is shown to a customer only after a paid booking (part \"booking\").",
+    "operationId": "in_person_api_v1_astrologer_in_person_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InPersonIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "In Person",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/intro": {
+   "put": {
+    "description": "Short first sessions at the platform's intro price, for which the astrologer earns nothing.",
+    "operationId": "intro_api_v1_astrologer_intro_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IntroIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Intro",
+    "tags": [
+     "E"
+    ]
+   }
+  },
   "/api/v1/astrologer/payout-account": {
    "post": {
     "description": "Create the gateway's linked account once; identity and bank details are given to the gateway, not to us.",
@@ -4492,6 +4719,16 @@
         }
        ],
        "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "intro",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Intro",
+       "type": "boolean"
       }
      },
      {

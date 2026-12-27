@@ -545,3 +545,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B901 | How much is the platform service fee on a rite booking? | 0 (`platform_fee_bps` in `config/partners.yaml`) until the owner sets it. | Owner. |
 | B902 | What is the late cancellation charge? | 0; free cancellation is shown up to 48 hours before. | Owner. |
 | B903 | In which month is shraddha observed when the lunar month repeats (adhika masa)? | In the nija (regular) month, with a note. | Astrologer. |
+| B910 | The public site runs no scripts, forms or cookies. Where is the /join form filled in? | `/join` explains who, what and how; the form itself is in the app (menu "Join as a service partner"), which the page points to. | Owner. |
+| B911 | Should a purohit's home-visit radius exclude customers beyond it inside a listed district? | No: the listed districts and talukas decide who is matched; a radius above 0 only means home visits are offered. Distance orders the list. | Owner. |
+| B912 | The gazetteer has no list of talukas per district. How is a taluka chosen? | District and state must be in the gazetteer; the taluka is the typed name (empty = whole district). | Owner: a taluka list, if one with a suitable licence is wanted. |
+| B913 | Should district pages show partners' photos? | No: the site loads no outside files. Names, experience, rites, prices and checks only. | Owner. |
+| B914 | Are the rites of the catalogue, their durations, muhurta rules and dakshina ranges right? | The values of `config/rites.yaml` (review: `docs/review/rites_catalogue.md`). | Owner and a purohit. |
+| B915 | Does a purohit need both references submitted before approval? | No: approval needs one positive reference, verified KYC and the agreement; two are asked for in the form. | Owner. |
+| B916 | May a self-registered purohit be paid by the gateway, or only by bank transfer? | Bank transfer, through the existing puja partner payouts, once finance has verified the account. | Owner. |

@@ -19,3 +19,4 @@ intro:
 references_required: 2
 positive_references_needed: 1
 traditions: [rigvedi, yajurvedi, samavedi, atharvavedi, other]
+benefits: [web_benefitCustomers, web_benefitPayout, web_benefitFixedRates, web_benefitNoPressure]   # /join (string keys)

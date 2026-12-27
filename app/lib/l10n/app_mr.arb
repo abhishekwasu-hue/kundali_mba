@@ -2457,5 +2457,91 @@
  "sampleEnding": "तुमचा मोफत महिना लवकरच संपतो. पुढे चालू ठेवायचे असेल तर योजना निवडा.",
  "questionAnswered": "तुमच्या प्रश्नाचे उत्तर तयार आहे.",
  "memberInvite": "तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे.",
- "dataDeletionNotice": "तुमची माहिती ४८ तासांनंतर हटवली जाईल."
+ "dataDeletionNotice": "तुमची माहिती ४८ तासांनंतर हटवली जाईल.",
+ "notPartner": "तुमची सेवा भागीदार नोंदणी अजून नाही.",
+ "astrologerApplicationNeeded": "आधी ज्योतिषी म्हणून अर्ज भरा.",
+ "badRite": "हा विधी सध्या निवडता येत नाही.",
+ "badTemple": "पडताळणी झालेले अधिकारपत्र असलेले मंदिरच निवडता येते.",
+ "badArea": "यादीतील जिल्हा आणि राज्य निवडा.",
+ "badTradition": "यादीतील परंपरा निवडा.",
+ "badReferralCode": "हा संदर्भ कोड सापडला नाही.",
+ "tooManyReferences": "आणखी संदर्भ जोडता येणार नाहीत.",
+ "officeAddressNeeded": "प्रत्यक्ष भेटीसाठी तुमचा कार्यालयाचा पत्ता लिहा.",
+ "partnerStatus": "तुमच्या सेवा भागीदार अर्जाची स्थिती बदलली आहे.",
+ "web_join": "सेवा भागीदार व्हा",
+ "web_joinIntro": "ज्योतिषी, पुरोहित किंवा दोन्ही म्हणून नोंदणी करा. भारतातील कोणत्याही जिल्ह्यातून अर्ज करता येतो; एकच व्यक्ती दोन्ही भूमिका घेऊ शकते.",
+ "web_joinWho": "कोण जोडू शकतो",
+ "web_roleAstrologer": "ज्योतिषी",
+ "web_rolePurohit": "पुरोहित",
+ "web_joinWhoAstrologer": "कुंडली पाहून मार्गदर्शन करणारे, जे चॅट, कॉल किंवा प्रत्यक्ष भेटीत सल्ला देतात.",
+ "web_joinWhoPurohit": "घरी, मंदिरात किंवा ऑनलाइन संकल्पाने धार्मिक विधी करणारे.",
+ "web_joinBenefits": "तुम्हाला काय मिळेल",
+ "web_benefitCustomers": "तुमच्या परिसरातील ग्राहक अॅपमधून तुमच्यापर्यंत येतात.",
+ "web_benefitPayout": "कमाई दर आठवड्याला बँक खात्यात दिली जाते.",
+ "web_benefitFixedRates": "दर आधी प्रसिद्ध केलेले असतात; ते तुम्ही ठरवलेल्या मर्यादेत ठेवता.",
+ "web_benefitNoPressure": "उपाय, रत्ने किंवा पूजा विकण्याचा कोणताही दबाव नाही.",
+ "web_joinCommission": "प्लॅटफॉर्म कमिशन",
+ "web_commissionSession": "चॅट आणि कॉल",
+ "web_commissionAppointment": "ठरवलेल्या वेळेची भेट",
+ "web_commissionInPerson": "प्रत्यक्ष भेट",
+ "web_commissionRite": "धार्मिक विधी (दक्षिणेवर)",
+ "web_joinSteps": "टप्पे",
+ "web_stepIdentity": "सर्वांसाठी एकदाच: प्रोफाइल, भाषा, बँक किंवा UPI, PAN आणि करार.",
+ "web_stepTest": "तीन कुंडल्यांवर कौशल्य चाचणी.",
+ "web_stepInterview": "छोटी मुलाखत, त्यानंतर मंजुरी.",
+ "web_stepRites": "तुम्ही करता ते विधी, दक्षिणा, परिसर आणि उपलब्ध वेळ भरा.",
+ "web_stepReferences": "दोन संदर्भ द्या; आमचे कर्मचारी त्यांना फोन करतात.",
+ "web_joinChecks": "आम्ही काय तपासतो",
+ "web_checkKyc": "ओळख आणि बँक तपशील (KYC).",
+ "web_checkReferences": "पुरोहितांचे संदर्भ.",
+ "web_checkTest": "ज्योतिषांची कौशल्य चाचणी आणि मुलाखत.",
+ "web_checkTemple": "मंदिराचे नाव दाखवण्यापूर्वी विश्वस्तांचे लेखी अधिकारपत्र.",
+ "web_joinAgreement": "कराराचा सारांश",
+ "web_joinAgreementText": "सेवा अॅपमधूनच दिली जाते. ग्राहकाचा फोन क्रमांक आणि पत्ता फक्त बुकिंग निश्चित झाल्यावर आणि गरजेपुरताच मिळतो. भीती दाखवणे, हमी देणे किंवा अॅपबाहेर पैसे मागणे चालत नाही.",
+ "web_joinFaq": "नेहमीचे प्रश्न",
+ "web_faqBothQ": "मी ज्योतिषी आणि पुरोहित दोन्ही असू शकतो का?",
+ "web_faqBothA": "होय. ओळख तपासणी एकदाच होते; प्रत्येक भूमिकेची मंजुरी वेगळी मिळते.",
+ "web_faqResumeQ": "अर्ज अर्धवट सोडला तर?",
+ "web_faqResumeA": "भरलेली माहिती जतन होते; नंतर तिथूनच पुढे सुरू करता येते.",
+ "web_joinApply": "अर्ज अॅपमध्ये भरा: मेनूमधील “सेवा भागीदार व्हा” निवडा.",
+ "web_districtAstrologers": "{district} जिल्ह्यातील ज्योतिषी",
+ "@web_districtAstrologers": {
+  "placeholders": {
+   "district": {
+    "type": "String"
+   }
+  }
+ },
+ "web_districtPurohits": "{district} जिल्ह्यातील पुरोहित",
+ "@web_districtPurohits": {
+  "placeholders": {
+   "district": {
+    "type": "String"
+   }
+  }
+ },
+ "web_comingSoon": "या जिल्ह्यात ही सेवा लवकरच सुरू होईल.",
+ "web_badgeKyc": "ओळख तपासली",
+ "web_badgeReferences": "संदर्भ तपासले",
+ "web_badgeTest": "चाचणी उत्तीर्ण",
+ "web_aiLabel": "AI",
+ "web_dakshinaFrom": "दक्षिणा: ₹{amount}",
+ "@web_dakshinaFrom": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "web_reviewsAvg": "मूल्यांकन: {rating} ({count} अभिप्राय)",
+ "@web_reviewsAvg": {
+  "placeholders": {
+   "rating": {
+    "type": "String"
+   },
+   "count": {
+    "type": "String"
+   }
+  }
+ }
 }
