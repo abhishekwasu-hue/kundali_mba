@@ -28,3 +28,4 @@ figure.color figcaption{color:#9fd3ff}
 .svgbox svg{max-width:100%}
 .lvl{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11pt;font-weight:bold;margin-right:6px}
 .l1{background:#1f6f3f;color:#fff}.l2{background:#a8741a;color:#fff}.l3{background:#9b2c2c;color:#fff}
+li, td, p, a { overflow-wrap: anywhere; }
