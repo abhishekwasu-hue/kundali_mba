@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from backend.app import accounts, privacy
+from backend.app.booking.models import BookingRating
 from backend.app.config import get_settings
 from backend.app.consult.common import iso
 from backend.app.consult.config import PREFIX as CONSULT_PREFIX
@@ -181,7 +182,8 @@ def dashboard(db: DB, staff: Stats):
         "payouts_due_paise": owed,
         "open_disputes": count(Dispute, Dispute.status == "open"),
         "open_flags": count(ReportFlag, ReportFlag.status == "open"),
-        "pending_reviews": count(Review, Review.status == "pending"),
+        "pending_reviews": count(Review, Review.status == "pending")
+        + count(BookingRating, BookingRating.status == "pending"),
         "open_tickets": count(Ticket, Ticket.status == "open"),
         "open_grievances": count(Grievance, Grievance.status != "resolved"),
         "pending_refunds": count(Refund, Refund.status == "pending"),

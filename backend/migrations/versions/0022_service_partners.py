@@ -86,6 +86,7 @@ def upgrade() -> None:
         sa.Column("stars", sa.Integer(), nullable=False),
         sa.Column("text_enc", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.Column("status", sa.String(length=10), server_default="pending", nullable=False),
         sa.PrimaryKeyConstraint("booking_id"),
     )
     op.create_index(op.f("ix_booking_ratings_partner_id"), "booking_ratings", ["partner_id"], unique=False)
@@ -248,6 +249,7 @@ def upgrade() -> None:
         sa.Column("proof_due_at", sa.DateTime(), nullable=True),
         sa.Column("confirmed_at", sa.DateTime(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.Column("share_excluded", sa.Text(), server_default="", nullable=False),
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index(op.f("ix_service_bookings_accept_by"), "service_bookings", ["accept_by"], unique=False)

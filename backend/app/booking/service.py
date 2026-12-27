@@ -18,16 +18,18 @@ from backend import i18n
 from backend.app import privacy
 from backend.app.booking.models import BookingOffer, BookingProof, BookingRating, ServiceBooking
 from backend.app.config import get_settings
+from backend.app.consult.common import blocked_between
 from backend.app.consult.config import consult
-from backend.app.consult.models import BUSY_SLOT, Appointment, Astrologer, Earning, Payout
+from backend.app.consult.models import BUSY_SLOT, Appointment, Astrologer, AvailabilitySlot, Earning, Payout
+from backend.app.consult.onboarding import clean_public_text
 from backend.app.db import User, now
 from backend.app.money import billing, core, ledger
 from backend.app.money.models import Payment, Refund
 from backend.app.notify import notify
 from backend.app.partners import service as partners
 from backend.app.partners.config import partners_config, rites_file
-from backend.app.partners.models import PartnerRite, PartnerRole, ServicePartner
-from backend.app.security import decrypt, encrypt, new_id
+from backend.app.partners.models import PartnerBlockedDate, PartnerRite, PartnerRole, ServicePartner
+from backend.app.security import decrypt, decrypt_bytes, encrypt, encrypt_bytes, new_id
 from backend.app.store import orders, payouts
 from backend.app.store.models import PartnerEarning, PartnerPayout, PujaPartner, StoreOrder
 
@@ -78,7 +80,7 @@ def parts_of(db: Session, kind: str, partner_id: str, rite_key: str, mode: str) 
     """What the partner asks, from the server's own rows: {dakshina_paise, samagri_paise, travel_paise}."""
     if kind == "in_person":
         a = db.scalar(select(Astrologer).where(Astrologer.partner_id == partner_id))
-        if a is None or a.status != "approved" or not a.inperson_paise or not a.office_address_enc:
+        if a is None or a.status != "approved" or a.is_ai or not a.inperson_paise or not a.office_address_enc:
             raise HTTPException(404, "not found")
         return {"dakshina_paise": a.inperson_paise, "samagri_paise": 0, "travel_paise": 0}
     offer = db.get(PartnerRite, (partner_id, rite_key))
@@ -157,6 +159,15 @@ def busy_partner_ids(db: Session, start_at: datetime, end_at: datetime) -> set[s
     return found
 
 
+def consulting_at(db: Session, partner_id: str, start: datetime) -> bool:
+    """Whether an in-person visit at `start` (UTC) is inside the astrologer's weekly hours and on no blocked date."""
+    hours = db.scalars(select(AvailabilitySlot).join(Astrologer, Astrologer.id == AvailabilitySlot.astrologer_id)
+                       .where(Astrologer.partner_id == partner_id)).all()  # fmt: skip
+    day = (start + partners.IST).date()
+    blocked = {day} if db.get(PartnerBlockedDate, (partner_id, day)) else set()
+    return partners.open_at(hours, blocked, start, int(duration(db, "in_person", "").total_seconds() // 60))
+
+
 # -- booking and payment --------------------------------------------------------------------------------------
 
 
@@ -181,7 +192,7 @@ def book(db: Session, me: User, body: dict, at: datetime) -> tuple[ServiceBookin
     # one person's bookings, and one partner's calendar, are made one after the other
     ledger.lock_wallet(db, me.id)
     partner = db.get(ServicePartner, partner_id, with_for_update=True, populate_existing=True)
-    if partner is None or partner.user_id == me.id:
+    if partner is None or partner.user_id == me.id or blocked_between(db, me.id, partner.user_id):
         raise HTTPException(404, "not found")
     if kind == "rite":
         found = _matches(db, rite_key, state=body["state"], district=body["district"], taluka=body["taluka"],
@@ -189,6 +200,8 @@ def book(db: Session, me: User, body: dict, at: datetime) -> tuple[ServiceBookin
         if partner_id not in {m["partner_id"] for m in found}:
             raise HTTPException(409, "partnerNotAvailable")
     price = priced(parts_of(db, kind, partner_id, rite_key, mode))
+    if kind == "in_person" and not consulting_at(db, partner_id, start):
+        raise HTTPException(409, "partnerNotAvailable")
     if price["total_paise"] != body["expected_total_paise"]:
         raise HTTPException(409, "priceChanged")
     if booked(db, partner_id, start, start + duration(db, kind, rite_key)) or (
@@ -283,6 +296,14 @@ def on_refunded(db: Session, order_id: str) -> None:
         db.flush()
 
 
+def on_unrefunded(db: Session, order_id: str) -> None:
+    """A full refund did not happen after all."""
+    row = _of_order(db, order_id)
+    if row and row.status == "refunded":
+        row.status = "disputed"
+        db.flush()
+
+
 # -- earnings -------------------------------------------------------------------------------------------------
 
 
@@ -304,9 +325,17 @@ def accrue(db: Session, row: ServiceBooking, at: datetime, gross: int | None = N
     fee and its GST stay with the platform. False while the partner has no payout identity yet."""
     if earning_of(db, row) is not None:
         return True
+    payment = db.scalars(select(Payment).where(Payment.target_id == row.order_id, Payment.ungranted.is_(False))).first()
+    if payment is None:
+        return False
+    refunds = db.scalars(select(Refund).where(Refund.payment_id == payment.id, Refund.status != "failed")).all()
     if gross is None:
         gross = row.dakshina_paise + row.samagri_paise + row.travel_paise
         commissioned = row.dakshina_paise
+        # the difference returned for a cheaper purohit is already left out of the price
+        refunds = [r for r in refunds if r.reason_enc and decrypt(r.reason_enc) == "auto: lowerRate"]
+    # else: `gross` is what was kept of the payment, after every refund asked so far
+    row.share_excluded = ",".join(r.id for r in refunds)
     commission = ((gross if commissioned is None else commissioned) * row.commission_bps + 5000) // 10000
     net = gross - commission
     available = at + timedelta(days=consult(db)["dispute_window_days"])
@@ -326,20 +355,21 @@ def accrue(db: Session, row: ServiceBooking, at: datetime, gross: int | None = N
                        commission_paise=commission, net_paise=net, available_at=available, created_at=at))  # fmt: skip
         payouts._post(db, [("astro_payable", net), ("revenue", -net)], "partner_earning", row.id)
     db.flush()
+    sync(db, payment, row.order_id)  # part of it may have been refunded before the work was done
     return True
 
 
 def sync(db: Session, payment: Payment, order_id: str) -> None:
-    """The partner's share of refunds made after the earning was booked is taken back (or given again when a refund
-    turns out not to have happened). Refunds asked before it were already left out of the earning."""
+    """The partner's share of the refunds that the earning did not already leave out is taken back (or given again
+    when a refund turns out not to have happened)."""
     row = _of_order(db, order_id)
     earning = earning_of(db, row) if row else None
     if earning is None:
         return
-    before = db.scalar(select(func.coalesce(func.sum(Refund.amount_paise), 0)).where(
-        Refund.payment_id == payment.id, Refund.status == "done", Refund.created_at <= earning.created_at))  # fmt: skip
-    kept = payment.amount_paise - before
-    later = min(core.refunded_done(db, payment.id) - before, kept)
+    excluded = set(row.share_excluded.split(","))
+    refunds = db.scalars(select(Refund).where(Refund.payment_id == payment.id, Refund.status != "failed")).all()
+    kept = payment.amount_paise - sum(r.amount_paise for r in refunds if r.id in excluded)
+    later = min(sum(r.amount_paise for r in refunds if r.status == "done" and r.id not in excluded), kept)
     target = (earning.net_paise * later + kept // 2) // kept if kept > 0 else 0
     delta = target - earning.reversed_paise
     account = "partner_payable" if row.kind == "rite" else "astro_payable"
@@ -399,7 +429,7 @@ def cancel(db: Session, me: User, booking_id: str, side: str, at: datetime) -> S
     if row.status == "awaiting_payment":
         orders.cancel_locked(db, payment, order, "cancelled")
         return row
-    if row.status not in ("offered", "accepted") or (side == "user" and at >= end_of(db, row)):
+    if row.status not in ("offered", "accepted") or (side == "user" and at >= row.start_at):  # then: a dispute
         raise HTTPException(409, "bookingState")
     fee = late_fee(row, at)
     other = _partner_user(db, row.partner_id) if side == "user" else row.user_id
@@ -414,6 +444,7 @@ def cancel(db: Session, me: User, booking_id: str, side: str, at: datetime) -> S
         accrue(db, row, now(), gross=keep)
     else:
         _refund_all(db, payment, order, row, "cancelledOrder", "cancelled")
+        fee = min(fee, partners_config()["cancellation"]["credit_cap_paise"])  # the platform pays this
         if side == "partner" and fee and db.get(User, row.user_id):
             ledger.add_lot(db, row.user_id, fee, "promo")
             ledger.move_user(db, row.user_id, fee, "promo", "promo_grant", ref=row.id, funding_path="promo")
@@ -471,6 +502,7 @@ def _next(db: Session, payment: Payment | None, order: StoreOrder, row: ServiceB
         for match in found:
             ident = match["partner_id"]
             if ident in asked or _partner_user(db, ident) in ("", row.user_id) \
+                    or blocked_between(db, row.user_id, _partner_user(db, ident)) \
                     or booked(db, ident, row.start_at, end_of(db, row), but=row.id):  # fmt: skip
                 continue
             try:
@@ -557,7 +589,7 @@ MAX_PROOFS = 5
 
 def add_proof(db: Session, me: User, booking_id: str, content_type: str, data: bytes, at: datetime) -> ServiceBooking:
     payment, order, row = locked(db, booking_id)
-    if row.status not in ("accepted", "done") or at < row.start_at:
+    if row.status not in ("accepted", "done", "disputed") or at < row.start_at:
         raise HTTPException(409, "bookingState")
     found = PROOF_TYPES.get(content_type)
     if found is None or data[found[3]:found[3] + len(found[2])] != found[2]:
@@ -566,14 +598,21 @@ def add_proof(db: Session, me: User, booking_id: str, content_type: str, data: b
     if db.scalar(count) >= MAX_PROOFS:
         raise HTTPException(409, "proofBadFile")
     ident = new_id()
-    path = proof_root() / f"{ident}.{found[1]}"
+    path = proof_root() / f"{ident}-{found[1]}.bin"  # encrypted; the type stays in the name for the download
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+    path.write_bytes(encrypt_bytes(data))
     db.add(BookingProof(id=ident, booking_id=row.id, user_id=me.id, kind=found[0], path=str(path), created_at=at))
     db.flush()
     if row.status == "done" and proof_needed(row):
         _completed(db, payment, order, row, at)
     return row
+
+
+def read_proof(row: BookingProof) -> tuple[bytes, str]:
+    """The proof file in the clear, with its content type."""
+    path = Path(row.path)
+    ext = path.stem.rpartition("-")[2]
+    return decrypt_bytes(path.read_bytes()), next(kind for kind, v in PROOF_TYPES.items() if v[1] == ext)
 
 
 def confirm(db: Session, booking_id: str, ok: bool, at: datetime) -> ServiceBooking:
@@ -582,7 +621,7 @@ def confirm(db: Session, booking_id: str, ok: bool, at: datetime) -> ServiceBook
     if row.status == ("completed" if ok else "disputed"):
         return row
     window = timedelta(days=consult(db)["dispute_window_days"])
-    if row.status == "done" or (row.status == "accepted" and at >= end_of(db, row)):
+    if row.status == "done" or (row.status == "accepted" and at >= (end_of(db, row) if ok else row.start_at)):
         if not ok:
             row.status = "disputed"
         elif proof_needed(row) and not has_proof(db, row.id):
@@ -600,17 +639,28 @@ def confirm(db: Session, booking_id: str, ok: bool, at: datetime) -> ServiceBook
 
 
 def rate(db: Session, me: User, booking_id: str, stars: int, text: str, at: datetime) -> None:
-    """Once per completed booking."""
+    """Once per completed booking; counted and shown after a moderator has read it."""
+    if text:
+        clean_public_text(text)
     _, _, row = locked(db, booking_id)
     if row.status != "completed" or db.get(BookingRating, row.id):
         raise HTTPException(409, "reviewNotAllowed")
     role = "purohit" if row.kind == "rite" else "astrologer"
     db.add(BookingRating(booking_id=row.id, user_id=me.id, partner_id=row.partner_id, role=role, stars=stars,
-                         text_enc=encrypt(text) if text else None, created_at=at))  # fmt: skip
-    partner = db.get(ServicePartner, row.partner_id, with_for_update=True, populate_existing=True)
-    if partner and (mine := partner.role(role)):
-        mine.rating_sum += stars
-        mine.rating_count += 1
+                         text_enc=encrypt(text) if text else None, status="pending", created_at=at))  # fmt: skip
+    db.flush()
+
+
+def moderate_rating(db: Session, rating: BookingRating, status: str) -> None:
+    """published | rejected. The partner's rating counts published ones only."""
+    if rating.status == status:
+        return
+    change = 1 if status == "published" else -1 if rating.status == "published" else 0
+    partner = db.get(ServicePartner, rating.partner_id, with_for_update=True, populate_existing=True)
+    if partner and (mine := partner.role(rating.role)):
+        mine.rating_sum += change * rating.stars
+        mine.rating_count += change
+    rating.status = status
     db.flush()
 
 
@@ -649,7 +699,8 @@ def view(db: Session, row: ServiceBooking, side: str, at: datetime) -> dict:
         "done_at": iso(row.done_at), "proof_needed": proof_needed(row), "proof_due_at": iso(row.proof_due_at),
         "proofs": [{"id": p.id, "kind": p.kind, "created_at": iso(p.created_at)} for p in proofs],
         "confirmed_at": iso(row.confirmed_at), "contact": contact, "terms": terms(),
-        "rating": {"stars": rating.stars, "text": decrypt(rating.text_enc) if rating.text_enc else ""}
+        "rating": {"stars": rating.stars, "status": rating.status, "text": decrypt(rating.text_enc)
+                   if rating.text_enc and (not partner_side or rating.status == "published") else ""}
         if rating else None,
     }  # fmt: skip
     if partner_side:
@@ -658,7 +709,8 @@ def view(db: Session, row: ServiceBooking, side: str, at: datetime) -> dict:
         out["partner_payout_paise"] = base - (row.dakshina_paise * row.commission_bps + 5000) // 10000
     else:
         total = price_of(row)["total_paise"]
-        out["cancel_refund_paise"] = total - late_fee(row, at) if row.status in ("offered", "accepted") else 0
+        open_ = row.status in ("offered", "accepted") and at < row.start_at
+        out["cancel_refund_paise"] = total - late_fee(row, at) if open_ else 0
     return out
 
 
@@ -732,10 +784,10 @@ def _step(db: Session, booking_id: str, at: datetime) -> None:
         _outcome(db, row, "timeout")
         _next(db, payment, order, row, at)
     elif row.status == "accepted" and at > end_of(db, row) + grace:
-        if proof_needed(row):  # not marked done and no proof: the rite counts as not performed
+        if proof_needed(row) and not has_proof(db, row.id):  # not marked done, nothing shown: not performed
             _refund_all(db, payment, order, row, "notPerformed")
         else:
-            row.status = "disputed"  # staff asks both sides
+            row.status = "disputed"  # staff asks both sides, and looks at any proof
     elif row.status == "done" and proof_needed(row):
         if at > row.proof_due_at and not has_proof(db, row.id):
             _refund_all(db, payment, order, row, "proofMissing")

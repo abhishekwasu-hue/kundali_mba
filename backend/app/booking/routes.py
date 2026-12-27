@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from pydantic import AwareDatetime, BaseModel, Field
 from sqlalchemy import func, select
 
@@ -13,7 +13,7 @@ from backend.app.booking import service
 from backend.app.booking.models import STATUSES, BookingOffer, BookingProof, ServiceBooking
 from backend.app.config import get_settings
 from backend.app.consult import billing as consult_billing
-from backend.app.consult.common import adult, iso
+from backend.app.consult.common import adult, blocked_between, iso
 from backend.app.db import User, now
 from backend.app.deps import DB, Me, require, write_limit
 from backend.app.flags import feature
@@ -25,9 +25,10 @@ from backend.app.money.routes import Key, Platform, buyer
 from backend.app.partners import service as partners
 from backend.app.partners.config import partners_config
 from backend.app.store import orders
+from backend.app.trust import guard
 
 router = APIRouter(prefix="/api/v1/bookings", tags=["P17"])
-intro_router = APIRouter(prefix="/api/v1/intro", tags=["P17"])
+intro_router = APIRouter(prefix="/api/v1/intro", tags=["P17"], dependencies=[feature("area_marketplace")])
 admin = APIRouter(prefix="/api/v1/admin/bookings", tags=["P17"])
 Manager = Annotated[User, require("admin", "store.manage")]
 Finance = Annotated[User, require("finance", "money.refund")]
@@ -148,12 +149,16 @@ def dates(db: DB, me: Me, rite_key: str = Query(max_length=48), latitude: float 
 def matches(db: DB, me: Me, rite_key: str = Query(max_length=48), state: str = Query(max_length=100),
             district: str = Query(max_length=100), taluka: str = Query("", max_length=100),
             lang: Literal["mr", "hi", "en"] = "mr", start_at: AwareDatetime | None = None,
-            mode: Mode = "home"):  # fmt: skip
+            mode: Mode = "home", session_id: str | None = Query(None, max_length=32)):  # fmt: skip
     service.rite_of(db, rite_key)
+    if guard.remedies_suppressed(db, me.id, session_id):  # a quiet period: no puja is suggested
+        return {"items": [], "terms": service.terms()}
     found = service._matches(db, rite_key, state=state, district=district, taluka=taluka, lang=lang,
                              start_at=utc(start_at) if start_at else None, mode=mode)  # fmt: skip
     items = []
     for match in found:
+        if blocked_between(db, me.id, service._partner_user(db, match["partner_id"])):
+            continue
         try:
             items.append({**match, "price": _price(db, "rite", match["partner_id"], rite_key, mode)})
         except HTTPException:
@@ -264,7 +269,8 @@ def proof_file(booking_id: str, proof_id: str, db: DB, me: Me):
     row = db.get(BookingProof, proof_id)
     if row is None or row.booking_id != booking_id:
         raise HTTPException(404, "not found")
-    return FileResponse(row.path, headers={"Cache-Control": "private, no-store"})
+    data, kind = service.read_proof(row)
+    return Response(data, media_type=kind, headers={"Cache-Control": "private, no-store"})
 
 
 @router.post("/{booking_id}/confirm", dependencies=[write_limit])

@@ -175,6 +175,8 @@ def test_second_opinion_and_diary_routes(client, user):
 
 
 def test_safety_note_and_review_lists(client, admin, user):
+    assert client.get(f"{API}/safety-note", headers=user).status_code == 404  # no PROMPT 17 module is on
+    flags_on("purohit_booking")
     assert client.get(f"{API}/safety-note?lang=en", headers=user).json()["show"] is True
     for name in ("wellbeing", "safety", "names", "rites"):
         found = client.get(f"/api/v1/admin/review-lists/{name}", headers=admin)

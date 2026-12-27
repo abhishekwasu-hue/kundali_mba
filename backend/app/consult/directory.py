@@ -18,7 +18,7 @@ from backend.app.consult.models import (
 )
 from backend.app.consult.onboarding import rates_of, untag
 from backend.app.deps import DB, Me
-from backend.app.flags import any_feature
+from backend.app.flags import any_feature, enabled
 from backend.app.partners.config import partners_config
 from backend.app.security import decrypt
 
@@ -36,9 +36,9 @@ def presence_status(db, a: Astrologer) -> str:
     return "busy" if busy else "online" if a.online else "offline"
 
 
-def intro_offer(a: Astrologer) -> dict | None:
+def intro_offer(db, a: Astrologer) -> dict | None:
     """The short first session this astrologer offers new customers, if any."""
-    if not a.intro_opt_in or a.is_ai:
+    if not a.intro_opt_in or a.is_ai or not enabled(db, "area_marketplace"):
         return None
     intro = partners_config()["intro"]
     return {"price_paise": intro["price_paise"], "minutes": intro["minutes"]}
@@ -50,7 +50,7 @@ def card(db, a: Astrologer, favourite: bool) -> dict:
         "skills": untag(a.skills), "experience_years": a.experience_years, "rates": rates_of(db, a.id),
         "rating": rating(a), "rating_count": a.rating_count, "status": presence_status(db, a),
         "verified": a.verified_at is not None, "favourite": favourite,
-        "ai": a.is_ai, "intro": intro_offer(a), "inperson_paise": None if a.is_ai else a.inperson_paise,
+        "ai": a.is_ai, "intro": intro_offer(db, a), "inperson_paise": None if a.is_ai else a.inperson_paise,
         "partner_id": a.partner_id,
     }  # fmt: skip
 

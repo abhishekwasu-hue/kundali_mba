@@ -29,6 +29,7 @@ from backend.app.consult.models import (
 from backend.app.consult.onboarding import clean_public_text
 from backend.app.db import Profile
 from backend.app.deps import DB, Me, write_limit
+from backend.app.flags import enabled
 from backend.app.free import engine_call, heavy, today_ist
 from backend.app.money import billing as money_billing
 from backend.app.money import core
@@ -150,6 +151,8 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
             if not body.share_consent:
                 raise HTTPException(422, "shareConsentNeeded")
         if body.intro:
+            if not enabled(db, "area_marketplace"):
+                raise HTTPException(404, "featureOff")
             billing.take_intro(db, s, billing.clock())
         try:
             billing.request(db, s, billing.clock())
@@ -361,6 +364,8 @@ def summary(session_id: str, db: DB, me: Me, body: TextIn):
         raise HTTPException(403, "forbidden")
     if s.state in OPEN_STATES or not _window_open(db, s):
         raise HTTPException(409, "summaryNotAllowed")
+    if guard.screen_partner_text(db, s.id, body.text).hold:
+        raise HTTPException(422, "contentNotAllowed")
     row = db.get(SessionSummary, s.id)
     if row is None:
         row = SessionSummary(session_id=s.id, user_id=s.user_id)
@@ -403,6 +408,8 @@ def reply(review_id: str, db: DB, me: Me, body: TextIn):
         raise HTTPException(422, "contentNotAllowed")
     clean_public_text(body.text)
     s = db.get(ConsultSession, row.session_id)
+    if guard.screen_partner_text(db, s.id, body.text).hold:
+        raise HTTPException(422, "contentNotAllowed")
     chat.flag(db, s, "astrologer", body.text)
     row.reply_enc = encrypt(body.text)
     db.commit()

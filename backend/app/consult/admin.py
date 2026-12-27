@@ -8,6 +8,8 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 from sqlalchemy import func, select
 
+from backend.app.booking import service as bookings
+from backend.app.booking.models import BookingRating
 from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, chat, earnings, xlsx
 from backend.app.consult.common import iso
@@ -31,6 +33,7 @@ from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key
 from backend.app.notify import notify
+from backend.app.partners.models import ServicePartner
 from backend.app.partners.service import sync_puja_partner
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 from backend.realtime.bus import publish_events
@@ -384,15 +387,19 @@ def reviews(db: DB, staff: Moderator, status: str = Query("pending", max_length=
     rows = db.scalars(select(Review).where(Review.status == status).order_by(Review.created_at).limit(100)).all()
     money_billing.audit(db, staff.id, "reviews_read", status)
     db.commit()
+    rated = db.scalars(select(BookingRating).where(BookingRating.status == status)
+                       .order_by(BookingRating.created_at).limit(100)).all()  # fmt: skip
     return {"items": [{"id": r.id, "stars": r.stars, "text": decrypt(r.text_enc) if r.text_enc else ""}
-                      for r in rows]}  # fmt: skip
+                      for r in rows]
+            + [{"id": r.booking_id, "stars": r.stars, "text": decrypt(r.text_enc) if r.text_enc else ""}
+               for r in rated]}  # fmt: skip
 
 
 @router.post("/reviews/{review_id}")
 def moderate_review(review_id: str, db: DB, staff: Moderator, body: ReviewActionIn):
     row = db.get(Review, review_id, with_for_update=True, populate_existing=True)
     if row is None:
-        raise HTTPException(404, "not found")
+        return _moderate_rating(db, review_id, staff, "published" if body.action == "publish" else "rejected")
     a = _astrologer(db, row.astrologer_id)
     _not_party(staff, row.user_id, a.user_id)
     status = "published" if body.action == "publish" else "rejected"
@@ -403,6 +410,20 @@ def moderate_review(review_id: str, db: DB, staff: Moderator, body: ReviewAction
         money_billing.audit(db, staff.id, "review", row.id, after=status)
         db.commit()
     return {"status": row.status}
+
+
+def _moderate_rating(db, booking_id: str, staff: User, status: str) -> dict:
+    """The rating of a purohit or in-person booking, under its booking's id."""
+    rating = db.get(BookingRating, booking_id, with_for_update=True, populate_existing=True)
+    if rating is None:
+        raise HTTPException(404, "not found")
+    owner = db.scalar(select(ServicePartner.user_id).where(ServicePartner.id == rating.partner_id))
+    _not_party(staff, rating.user_id, owner)
+    if rating.status != status:
+        bookings.moderate_rating(db, rating, status)
+        money_billing.audit(db, staff.id, "review", booking_id, after=status)
+        db.commit()
+    return {"status": rating.status}
 
 
 @router.get("/disputes")

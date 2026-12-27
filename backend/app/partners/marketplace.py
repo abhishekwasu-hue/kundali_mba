@@ -4,18 +4,18 @@ and never a phone number or an address. Order: rating, distance, price; no paid 
 from datetime import timedelta
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from backend.app.consult.common import iso
+from backend.app.consult.common import blocked_between, iso
 from backend.app.consult.directory import intro_offer
 from backend.app.consult.models import Astrologer, Review
 from backend.app.consult.onboarding import rates_of, untag
-from backend.app.db import now
-from backend.app.deps import DB
-from backend.app.flags import feature
+from backend.app.db import Place, now
+from backend.app.deps import DB, client_of, token_user
+from backend.app.flags import any_feature, feature
 from backend.app.partners import rites
 from backend.app.partners.models import (
     MarketplaceEvent,
@@ -28,8 +28,10 @@ from backend.app.partners.models import (
     ServicePartner,
 )
 from backend.app.partners.service import _km, area_point, languages, serves, temple_names
-from backend.app.security import decrypt
+from backend.app.security import decrypt, limiter
+from backend.app.trust import guard
 
+EVENTS_PER_HOUR = 60  # counted searches and views of one client
 router = APIRouter(prefix="/api/v1", tags=["P17"])
 Lang = Query("mr", pattern="^(mr|hi|en)$")
 
@@ -97,8 +99,35 @@ def card(db: Session, p: ServicePartner, lang: str, here=None) -> dict:
         "rating": round(total / count, 1) if count else None, "rating_count": count,
         "badges": badges(db, p, a), "distance_km": _km(here, base) if here and base else None,
         "price_from_paise": min(prices) if prices else None, "astrologer_id": a.id if a else None, "rates": rates,
-        "inperson_paise": inperson, "intro": intro_offer(a) if a else None, "ai": bool(a and a.is_ai),
+        "inperson_paise": inperson, "intro": intro_offer(db, a) if a else None, "ai": bool(a and a.is_ai),
     }  # fmt: skip
+
+
+def known_area(db: Session, state: str, district: str) -> bool:
+    """Whether the gazetteer has the state and district (each may be empty)."""
+    if not (state or district):
+        return True
+    query = select(Place.id).where(Place.country == "IN", *([Place.state == state] if state else []),
+                                   *([Place.district == district] if district else []))  # fmt: skip
+    return db.scalar(query.limit(1)) is not None
+
+
+def may_record(db: Session, request: Request, state: str = "", district: str = "") -> bool:
+    """Counted only for real places, and only so often from one client; the search itself is never refused."""
+    return known_area(db, state, district) and limiter.allow(f"mevent:{client_of(request)}", EVENTS_PER_HOUR)
+
+
+def quiet_viewer(db: Session, request: Request, session_id: str | None) -> tuple[str, bool]:
+    """(signed-in user's id or "", whether no puja may be suggested to them now)."""
+    found = token_user(db, request.headers.get("authorization", ""))
+    if found is None:
+        return "", False
+    return found[0].id, guard.remedies_suppressed(db, found[0].id, session_id)
+
+
+def without_rites(item: dict) -> dict:
+    return item | {"rites": [], "traditions": [], "roles": [r for r in item["roles"] if r != "purohit"],
+                   "price_from_paise": item["inperson_paise"]}  # fmt: skip
 
 
 def record(db: Session, kind: str, state: str = "", district: str = "", role: str = "", partner_id: str = "") -> None:
@@ -118,14 +147,17 @@ def record(db: Session, kind: str, state: str = "", district: str = "", role: st
             db.rollback()
 
 
-@router.get("/rites")
+SHARED = ("partner_signup", "purohit_booking", "area_marketplace")
+
+
+@router.get("/rites", dependencies=[any_feature(*SHARED)])
 def rites_list(db: DB, lang: str = Lang):
     return {"items": [rites.view(r, lang) for r in rites.catalogue(db) if r["active"]]}
 
 
 @router.get("/marketplace", dependencies=[feature("area_marketplace")])
 def search(
-    db: DB, state: str = Query("", max_length=100), district: str = Query("", max_length=100),
+    request: Request, db: DB, state: str = Query("", max_length=100), district: str = Query("", max_length=100),
     taluka: str = Query("", max_length=100), role: Literal["astrologer", "purohit", "both"] | None = None,
     rite: str | None = Query(None, max_length=48), language: str | None = Query(None, pattern="^(mr|hi|en)$"),
     tradition: str | None = Query(None, max_length=24), min_price: int | None = Query(None, ge=0),
@@ -133,16 +165,22 @@ def search(
     weekday: int | None = Query(None, ge=0, le=6), lat: float | None = Query(None, ge=-90, le=90),
     lon: float | None = Query(None, ge=-180, le=180), sort: Literal["rating", "distance", "price"] = "rating",
     cursor: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=100), lang: str = Lang,
+    session_id: str | None = Query(None, max_length=32),
 ):  # fmt: skip
     """`lat`/`lon` are the device's, sent only with permission; else distance is from the district."""
     here = (lat, lon) if lat is not None and lon is not None else None
     if here is None and district:
         here = area_point(db, state, district, taluka)
     wanted = {"astrologer", "purohit"} if role in (None, "both") else {role}
+    viewer, quiet = quiet_viewer(db, request, session_id)
+    if quiet:  # a quiet period: no puja or purohit is suggested
+        wanted -= {"purohit"}
     found = []
     for p in listed_partners(db):
+        if viewer and blocked_between(db, viewer, p.user_id):
+            continue
         roles = set(_approved_roles(p))
-        if not (roles & wanted) or (role == "both" and roles < wanted):
+        if not (roles & wanted) or (role == "both" and (quiet or roles < wanted)):
             continue
         if language and f",{language}," not in p.languages:
             continue
@@ -153,6 +191,8 @@ def search(
         if state and not district and not any(a.state == state for a in areas):
             continue
         item = card(db, p, lang, here)
+        if quiet:
+            item = without_rites(item)
         if rite and rite not in {r["rite_key"] for r in item["rites"]}:
             continue
         if tradition and tradition not in item["traditions"]:
@@ -176,7 +216,7 @@ def search(
     }
     found.sort(key=lambda r: (*keys[sort](r), r[0]["id"]))
     page = [item for item, _ in found[cursor : cursor + limit]]
-    if cursor == 0:
+    if cursor == 0 and may_record(db, request, state, district):
         kind_role = role or ""
         record(db, "search", state, district, kind_role)
         if not found:
@@ -199,18 +239,24 @@ def _works_on(db: Session, partner_id: str, astrologer_id: str | None, weekday: 
 
 
 @router.get("/marketplace/{partner_id}", dependencies=[feature("area_marketplace")])
-def profile(partner_id: str, db: DB, lang: str = Lang):
+def profile(request: Request, partner_id: str, db: DB, lang: str = Lang,
+            session_id: str | None = Query(None, max_length=32)):  # fmt: skip
     p = db.get(ServicePartner, partner_id)
     if p is None or not p.public_listing or p.kyc_status != "verified" or not _approved_roles(p):
         raise HTTPException(404, "not found")
+    viewer, quiet = quiet_viewer(db, request, session_id)
+    if viewer and blocked_between(db, viewer, p.user_id):
+        raise HTTPException(404, "not found")
     item = card(db, p, lang)
+    if quiet:
+        item = without_rites(item)
     a_id = item["astrologer_id"]
     reviews = db.scalars(select(Review).where(Review.astrologer_id == a_id, Review.status == "published")
                          .order_by(Review.created_at.desc()).limit(20)).all() if a_id else []  # fmt: skip
     from backend.app.booking.models import BookingRating
 
     rated = db.scalars(select(BookingRating).where(
-        BookingRating.partner_id == p.id, or_(*(BookingRating.role == r for r in item["roles"])))
+        BookingRating.partner_id == p.id, BookingRating.status == "published", or_(*(BookingRating.role == r for r in item["roles"])))
         .order_by(BookingRating.created_at.desc()).limit(20)).all()  # fmt: skip
     out = item | {
         "bio": decrypt(p.bio_enc) if p.bio_enc else {},
@@ -221,7 +267,8 @@ def profile(partner_id: str, db: DB, lang: str = Lang):
         "reviews": [{"stars": r.stars, "text": decrypt(r.text_enc) if r.text_enc else "", "at": iso(r.created_at),
                      "role": getattr(r, "role", "astrologer")} for r in [*reviews, *rated]],
     }  # fmt: skip
-    record(db, "view", partner_id=p.id)
+    if may_record(db, request):
+        record(db, "view", partner_id=p.id)
     return out
 
 

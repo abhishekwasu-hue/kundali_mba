@@ -12,6 +12,7 @@ proof_hours: 48          # online-sankalp and NRI bookings
 cancellation:            # shown before payment; the platform pays the same charge when it cancels
   free_hours: 48
   late_fee_bps: 0        # owner sets it (B902)
+  credit_cap_paise: 50000  # most promo credit the platform adds when the partner cancels late (B992)
 intro:
   price_paise: 100
   minutes: 5

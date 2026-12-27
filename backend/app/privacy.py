@@ -160,8 +160,13 @@ def document(row: Kundli) -> dict:
     }  # fmt: skip
 
 
+def _theirs(row) -> bool:
+    """A partner's message held for moderation never reached this person, so it is not in their export."""
+    return not (isinstance(row, Message) and row.held and row.sender != "user")
+
+
 def build_zip(db: Session, user_id: str) -> bytes:
-    data = {m.__tablename__: [_values(r) for r in owned(db, m, user_id)] for m in personal_models()}
+    data = {m.__tablename__: [_values(r) for r in owned(db, m, user_id) if _theirs(r)] for m in personal_models()}
     user = db.get(User, user_id)
     mine = select(WalletAccount.id).where(WalletAccount.user_id == user_id)
     entries = db.scalars(select(LedgerEntry).where(LedgerEntry.account_id.in_(mine)).order_by(LedgerEntry.id))

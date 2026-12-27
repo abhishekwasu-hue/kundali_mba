@@ -56,6 +56,9 @@ def change(astro_id, **values):
 
 @pytest.fixture
 def pair(client, monkeypatch, admin, user, clock):
+    with db.session() as s:
+        s.add(db.FeatureFlag(name="area_marketplace", enabled=True))
+        s.commit()
     astro, astro_id = onboard(client, monkeypatch, admin)
     return client, user, astro, astro_id, clock, admin
 

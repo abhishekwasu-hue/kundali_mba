@@ -59,7 +59,7 @@ def platform_fee(monkeypatch, bps=1000, late=0, free_hours=48):
     from backend.app.partners.config import partners_config
 
     cfg = dict(partners_config(), platform_fee_bps=bps,
-               cancellation={"free_hours": free_hours, "late_fee_bps": late})  # fmt: skip
+               cancellation={"free_hours": free_hours, "late_fee_bps": late, "credit_cap_paise": 50000})  # fmt: skip
     for module in (service,):
         monkeypatch.setattr(module, "partners_config", lambda: cfg)
 
@@ -482,6 +482,7 @@ def astrologer(client, monkeypatch, admin, partner_price=50000, address="12 Temp
         a = c.Astrologer(partner=partner, id=new_id(), user_id=user_id, skills=",vedic,", inperson_paise=partner_price,
                          office_address_enc=encrypt(address), status="approved")  # fmt: skip
         s.add(a)
+        s.add_all([c.AvailabilitySlot(astrologer_id=a.id, weekday=d, start="00:00", end="24:00") for d in range(7)])
         s.commit()
         return headers, partner.id, a.id
 

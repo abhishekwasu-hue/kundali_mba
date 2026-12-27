@@ -12,7 +12,7 @@ from backend.app.db import Profile, User, now
 from backend.app.deps import DB, Me, require, write_limit
 from backend.app.family.service import chart_of
 from backend.app.family.service import config as family_config
-from backend.app.flags import enabled, feature
+from backend.app.flags import any_feature, enabled, feature
 from backend.app.free import heavy, owned, today_ist
 from backend.app.schemas import Lang
 from backend.app.security import decrypt, encrypt, new_id
@@ -162,7 +162,7 @@ def wellbeing_card(db: DB, me: Me, session_id: str | None = Query(None, max_leng
     return service.wellbeing_card(db, me.id, session_id, lang)
 
 
-@router.get("/safety-note")
+@router.get("/safety-note", dependencies=[any_feature("partner_signup", "purohit_booking", "area_marketplace")])
 def safety_note(db: DB, me: Me, lang: Lang = "mr"):
     return service.safety_note(db, me.id, lang)
 

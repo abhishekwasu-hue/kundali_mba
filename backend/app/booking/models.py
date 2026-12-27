@@ -52,6 +52,7 @@ class ServiceBooking(Base):
     proof_due_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
     created_at: Mapped[datetime] = _when()
+    share_excluded: Mapped[str] = mapped_column(Text, default="", server_default="")  # refund ids the earning left out
 
 
 class BookingOffer(Base):
@@ -82,6 +83,7 @@ class BookingRating(Base):
     role: Mapped[str] = mapped_column(String(12))
     stars: Mapped[int] = mapped_column(Integer, info=PERSONAL)
     text_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    status: Mapped[str] = mapped_column(String(10), default="pending", server_default="pending")  # as Review.status
     created_at: Mapped[datetime] = _when()
 
 

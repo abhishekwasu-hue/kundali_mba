@@ -204,6 +204,10 @@ def unrefunded(db: Session, payment: Payment) -> None:
     row = db.get(StoreOrder, payment.target_id, with_for_update=True, populate_existing=True)
     if row is None or row.status != "refunded":
         return
+    if row.kind == "booking":  # nothing to take back; what was to happen is for staff to decide
+        row.status = "paid"
+        _booking().on_unrefunded(db, row.id)
+        return
     if row.held:  # never given back: it had already left the shelf, or the service was over
         row.status = "done" if row.kind != "physical" else "delivered" if row.delivered_at else "shipped"
         return

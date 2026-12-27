@@ -167,8 +167,11 @@ def ancestor_view(db: Session, user_id: str, row: Ancestor, lang: str, at: datet
 
 def consented(db: Session, profile: Profile) -> bool:
     """The holder's own profile, or a member who gave their own consent (a minor: the parent's)."""
-    if profile.relation == "self":
-        return True
+    if profile.relation == "self":  # one profile of an account can be its holder; a second needs consent
+        first = db.scalar(select(Profile.id).where(Profile.user_id == profile.user_id, Profile.relation == "self")
+                          .order_by(Profile.created_at, Profile.id).limit(1))  # fmt: skip
+        if profile.id == first:
+            return True
     member = db.get(ProfileMember, profile.id)
     if member is None or member.user_id != profile.user_id or member.status != "active":
         return False

@@ -27,6 +27,7 @@ from backend.app.consult.models import (
 )
 from backend.app.db import now
 from backend.app.deps import DB, Me, write_limit
+from backend.app.flags import any_feature
 from backend.app.money import billing as money_billing
 from backend.app.money.gateway import NotConfigured, get_gateway
 from backend.app.partners.service import ensure_partner, sync_puja_partner
@@ -283,7 +284,7 @@ class InPersonIn(BaseModel):
     office_address: str = Field("", max_length=400)
 
 
-@router.put("/intro", dependencies=[write_limit])
+@router.put("/intro", dependencies=[any_feature("partner_signup", "area_marketplace"), write_limit])
 def intro(db: DB, me: Me, body: IntroIn):
     """Short first sessions at the platform's intro price, for which the astrologer earns nothing."""
     a = my_astrologer(db, adult(me), lock=True)
@@ -292,7 +293,7 @@ def intro(db: DB, me: Me, body: IntroIn):
     return status_view(db, a)
 
 
-@router.put("/in-person", dependencies=[write_limit])
+@router.put("/in-person", dependencies=[any_feature("partner_signup", "area_marketplace"), write_limit])
 def in_person(db: DB, me: Me, body: InPersonIn):
     """The address is shown to a customer only after a paid booking (part "booking")."""
     a = my_astrologer(db, adult(me), lock=True)
