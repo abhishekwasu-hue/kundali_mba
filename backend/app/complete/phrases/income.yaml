@@ -1,0 +1,26 @@
+# C3.2: income streams, business and trading (read as trade; scale-neutral wording).
+label_mode_own: {mr: "स्वतःचा व्यवसाय", hi: "अपना व्यवसाय", en: "own business"}
+label_mode_partnership: {mr: "भागीदारी", hi: "साझेदारी", en: "partnership"}
+mode_own: {mr: "कुंडलीचे संकेत भागीदारीपेक्षा स्वतःच्या नावाने काम करण्याला अधिक आधार देतात.", hi: "कुंडली के संकेत साझेदारी से अधिक अपने नाम से काम करने को सहारा देते हैं।", en: "The chart supports working in your own name more than working in partnership."}
+mode_partnership: {mr: "कुंडलीत भागीदारीला आधार आहे; कौशल्ये आणि जबाबदाऱ्या वाटून घेण्यासाठी तिचा उपयोग करा.", hi: "कुंडली में साझेदारी को सहारा है; कौशल और ज़िम्मेदारियाँ बाँटने के लिए इसका उपयोग करें।", en: "The chart supports partnership; use it to share skills and responsibilities."}
+terms_skills_and_roles_in_writing: {mr: "भागीदारीत प्रत्येकाचे कौशल्य आणि भूमिका सुरुवातीलाच लेखी ठरवा.", hi: "साझेदारी में हर व्यक्ति का कौशल और भूमिका शुरू में ही लिखकर तय करें।", en: "In a partnership, set down each person's skills and role in writing at the start."}
+terms_no_pooled_money: {mr: "भागीदारीत पैसे एकत्र करू नका; प्रत्येकाचा हिशेब वेगळा ठेवा.", hi: "साझेदारी में पैसा एक साथ न मिलाएँ; हर व्यक्ति का हिसाब अलग रखें।", en: "Never pool money in a partnership; keep each person's accounts separate."}
+kinds: {mr: "या कुंडलीला या प्रकारचे काम अधिक जुळते: {fields}.", hi: "इस कुंडली को इस प्रकार का काम अधिक अनुकूल है: {fields}।", en: "These kinds of work suit this chart best: {fields}."}
+label_phase_learning: {mr: "शिकण्याचा टप्पा", hi: "सीखने का चरण", en: "learning"}
+label_phase_small_start: {mr: "मर्यादित सुरुवात", hi: "सीमित शुरुआत", en: "limited start"}
+label_phase_scale: {mr: "विस्तार", hi: "विस्तार", en: "expansion"}
+label_phase_practice: {mr: "सरावाचा टप्पा", hi: "अभ्यास का चरण", en: "practice"}
+label_phase_results: {mr: "निकालाचा टप्पा", hi: "नतीजों का चरण", en: "results"}
+label_state_done: {mr: "पूर्ण", hi: "पूरा", en: "done"}
+label_state_now: {mr: "सध्याचा", hi: "अभी का", en: "now"}
+label_state_ahead: {mr: "पुढचा", hi: "आगे का", en: "ahead"}
+phase_span: {mr: "{phase}: {start} ते {end} या काळात हा टप्पा नियोजनात ठेवा.", hi: "{phase}: {start} से {end} तक इस चरण को योजना में रखें।", en: "{phase}: keep this stage in your plan from {start} to {end}."}
+phase_open: {mr: "{phase}: या टप्प्याची तारीख आधीचे टप्पे पूर्ण झाल्यावर ठरवा.", hi: "{phase}: इस चरण की तारीख पिछले चरण पूरे होने पर तय करें।", en: "{phase}: fix the date of this stage once the earlier stages are complete."}
+trading_as_trade: {mr: "बाजारातील व्यवहार येथे व्यापार म्हणून वाचला आहे; त्यासाठी शिक्षण, नियम आणि नोंदी लागतात.", hi: "बाज़ार का काम यहाँ व्यापार की तरह पढ़ा गया है; उसके लिए सीख, नियम और लेखा चाहिए।", en: "Market trading is read here as trade, which needs study, written rules and records."}
+money_link: {mr: "{house}व्या भावाचा स्वामी धनाशी जोडलेला आहे, त्यामुळे या मार्गाला अधिक आधार मिळतो.", hi: "{house}वें भाव का स्वामी धन से जुड़ा है, इसलिए इस मार्ग को अधिक सहारा मिलता है।", en: "The ruler of house {house} is linked with money, which adds support to this stream."}
+stream_rank: {mr: "उत्पन्नाच्या मार्गांत {stream} हा क्रमांक {rank} वर येतो; त्याचा आधार {level} आहे.", hi: "आय के मार्गों में {stream} क्रमांक {rank} पर आता है; उसका आधार {level} है।", en: "Among the ways of earning, {stream} comes at number {rank}, with {level} support."}
+action_first_stream: {mr: "आधी {stream} हा मार्ग पक्का करा आणि नंतरच दुसरा मार्ग जोडा.", hi: "पहले {stream} वाला मार्ग पक्का करें और उसके बाद ही दूसरा जोड़ें।", en: "Make {stream} steady first, and only then add a second way of earning."}
+action_partnership_in_writing: {mr: "कोणत्याही भागीदारीत भूमिका, काम आणि निर्णयाचा हक्क लेखी ठेवा.", hi: "किसी भी साझेदारी में भूमिका, काम और निर्णय का अधिकार लिखकर रखें।", en: "In any partnership, keep roles, tasks and the right to decide in writing."}
+action_steady_size: {mr: "तुमच्या नेहमीच्या मर्यादेपेक्षा व्यवहाराचे प्रमाण अचानक वाढवू नका.", hi: "अपनी सामान्य सीमा से सौदे का आकार अचानक न बढ़ाएँ।", en: "Avoid a sudden increase in position size beyond your current level."}
+action_written_rules: {mr: "व्यवहार करण्याआधी प्रवेश, बाहेर पडणे आणि तोट्याची मर्यादा लिहून ठेवा.", hi: "सौदा करने से पहले प्रवेश, निकास और घाटे की सीमा लिखकर रखें।", en: "Before each trade, write down the entry, the exit and the loss you will accept."}
+action_review_record: {mr: "दर आठवड्याला व्यवहारांची नोंद तपासा आणि एकाच चुकीवर काम करा.", hi: "हर हफ़्ते सौदों का लेखा देखें और किसी एक गलती पर काम करें।", en: "Review your record of trades every week and work on one mistake at a time."}

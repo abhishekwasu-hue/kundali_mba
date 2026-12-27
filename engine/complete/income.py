@@ -7,6 +7,8 @@ from engine.depth.conditions import associated, links
 
 PHASES = ("learning", "practice", "results")
 MONEY_HOUSES = {2, 11}
+# the weakening factors only this chapter emits (tools/list_factor_ids.py)
+FACTOR_IDS = ("c.complete.moon.with_rahu", "c.complete.trading.inconsistent")
 
 
 def streams(cx: ChapterContext) -> list[dict]:
@@ -59,11 +61,11 @@ def trading_factors(cx: ChapterContext) -> list[dict]:
     chart = cx.chart
     out = []
     if associated(chart, "moon", "rahu") or "rahu" in links(chart, "moon"):
-        out.append({"condition_id": "c.complete.moon.with_rahu", "rule_ids": []})
+        out.append({"condition_id": FACTOR_IDS[0], "rule_ids": []})
     out += cx.facts.weaknesses("mercury") + cx.facts.weaknesses("moon")
     track = cx.inputs.trading in ("practising", "active")
     if track and cx.career["advice"]["retention"]:
-        out.append({"condition_id": "c.complete.trading.inconsistent", "rule_ids": []})
+        out.append({"condition_id": FACTOR_IDS[1], "rule_ids": []})
     return out
 
 

@@ -542,3 +542,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 - **B1021** Without a birth time there are no houses or windows, and the patrika comes to about 85 pages. Default: its lower limit is `pages.min_unknown_time` (80) in config/report_complete.yaml.
 - **B1022** A subscriber's discount applies on gateway and wallet purchases only (a store sells at its own price). With a coupon, the larger of the two applies and the coupon is then not used up.
 - **B1023** A profile saved by an app that does not send the complete-patrika form keeps the form already stored; sending `complete: null` erases it.
+
+| B1030 | C3.5 extramarital question: "a tendency with verses", but the rule library holds no verse cited for it. | The answer is private, gives no verdict, date or count, says no classical verse is on record, and speaks only of the marriage houses and what to look after. | Astrologer |
+| B1031 | C3.5 questions outside astrology (law, government rules, lottery, health). | The chart part is answered where there is one and the limit is stated in one sentence; health gets routine lines only, no verdict or dates. | Owner |
+| B1032 | C2.21: routine, yoga and breathing sentences of the health section cite no verse. | General, non-medical routine lines in `phrases/health.yaml`, with "ask a doctor"; no claim of effect on a condition. | Owner |
