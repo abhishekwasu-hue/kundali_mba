@@ -2,12 +2,16 @@
 
 import subprocess
 import sys
+from datetime import date, time, timedelta
 from pathlib import Path
 
 import pytest
 
 from backend.karma import library, textcheck
+from backend.karma.chapter import chapter
 from backend.karma.contract import card
+from engine.chart import compute_chart
+from engine.models import BirthInput
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -72,3 +76,25 @@ def test_an_older_text_with_a_scale_word_is_not_quoted():
 def test_the_tool_passes():
     done = subprocess.run([sys.executable, "tools/check_karma.py"], cwd=ROOT, capture_output=True, text=True)
     assert done.returncode == 0, done.stdout[-2000:]
+
+
+def test_the_chapter_finds_guidance_for_every_card():
+    """K3A: the real library behind the personality chapter. card() raises MissingGuidance for an uncovered factor."""
+    cards = 0
+    for k in range(16):
+        birth = BirthInput(birth_date=date(1950, 1, 1) + timedelta(days=1511 * k), birth_time=time((5 * k) % 24, 40),
+                           latitude=18.52, longitude=73.86, utc_offset_minutes=330,
+                           time_accuracy="unknown" if k == 0 else "exact")  # fmt: skip
+        born = compute_chart(birth)
+        for lang in textcheck.LANGS:
+            for section in chapter(born, lang, date(2026, 6, 1))["sections"]:
+                for block in section["blocks"]:
+                    if block["type"] == "factor":
+                        cards += 1
+                        assert textcheck.card_problems(block, lang) == [], block["factor_id"]
+    assert cards
+
+
+def test_a_sign_name_is_not_the_banned_illness():
+    assert textcheck.problems("The Moon sits in the sign Cancer at birth.", "en") == []
+    assert textcheck.problems("This may bring cancer to your family members.", "en")

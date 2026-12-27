@@ -69,6 +69,8 @@ def problems(text: str, lang: str) -> list[str]:
     out = [kind] if kind else []
     out += [f"scale word: {p}" for p in scale_words(text, lang)]
     plain = _plain(text)
+    if lang == "en":
+        plain = re.sub(r"\bCancer\b", "", plain)  # the sign, which the banned list's illness is not
     out += [f"banned: {p}" for p in word_list("banned", lang) if contains(plain, _plain(p))]
     out += [f"wrong-language word: {p}" for p in word_list("purity", lang) if contains(plain, _plain(p))]
     out += [f"fear wording: {p}" for p in FEAR[lang] if contains(plain, p)]

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 CONTENT = Path(__file__).resolve().parents[2] / "content"
 GUIDANCE = CONTENT / "karma" / "guidance"
-RULE_FOLDERS = ("rules_classical", "rules_detailed", "rules_career")
+RULE_FOLDERS = ("rules_classical", "rules_detailed", "rules_career", "rules_personality")
 Domain = Literal["mind", "money", "work", "health", "relationship", "learning", "effort"]
 
 
