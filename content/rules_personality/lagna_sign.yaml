@@ -1,0 +1,58 @@
+# Lagna sign: own-words, gently worded paraphrase of Phaladeepika ch. 9 (V. Subrahmanya Sastri). Appearance, sexual,
+# caste and illness statements are left out. Care themes: themes.yaml.
+- id: pers.lagna.aries
+  when: {lagna_sign: 0}
+  text: {mr: 'तुमच्या स्वभावात धाडस, हालचाल आणि स्वतः पुढे होण्याची ऊर्जा आहे.', hi: 'आपके स्वभाव में साहस, फुर्ती और खुद आगे बढ़ने की ऊर्जा है।', en: 'Your nature carries courage, movement and the energy to step forward yourself.'}
+  care: {theme: haste, text: {mr: 'कधी कधी मन पटकन बदलते आणि प्रतिक्रिया तीव्र होऊ शकते.', hi: 'कभी-कभी मन जल्दी बदलता है और प्रतिक्रिया तेज़ हो सकती है।', en: 'At times your mind may change quickly and your reaction may be sharp.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '1', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.taurus
+  when: {lagna_sign: 1}
+  text: {mr: 'उदारता, क्षमाशीलता आणि कष्ट सहन करण्याची ताकद हे तुमचे गुण आहेत.', hi: 'उदारता, क्षमा का भाव और कष्ट सहने की ताक़त आपके गुण हैं।', en: 'Generosity, a forgiving heart and the strength to endure hardship are your qualities.'}
+  source: {work: Phaladeepika, chapter: '9', verses: '2', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.gemini
+  when: {lagna_sign: 2}
+  text: {mr: 'दुसऱ्याच्या मनातले ओळखण्याची हातोटी आणि संगीत-कलेची आवड तुमच्यात दिसू शकते.', hi: 'दूसरे के मन की बात समझने का हुनर और संगीत-कला में रुचि आपमें दिख सकती है।', en: 'You may read other people''s thoughts well and enjoy music and the arts.'}
+  source: {work: Phaladeepika, chapter: '9', verses: '3', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.cancer
+  when: {lagna_sign: 3}
+  text: {mr: 'तुम्ही बुद्धिमान आहात आणि मित्रपरिवार जोडून घर-आधार उभा करण्याकडे तुमचा कल असतो.', hi: 'आप बुद्धिमान हैं और मित्रों का साथ जोड़कर घर का आधार बनाने की ओर आपका झुकाव रहता है।', en: 'You are intelligent and tend to gather friends around you and build a secure home.'}
+  care: {theme: trust, text: {mr: 'काही वेळा सरळ बोलण्याऐवजी वळणाने विचार करण्याची सवय गैरसमज निर्माण करू शकते.', hi: 'कभी-कभी सीधे कहने के बजाय घुमाकर सोचने की आदत गलतफ़हमी पैदा कर सकती है।', en: 'Sometimes an indirect way of thinking may lead others to misunderstand you.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '4', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.leo
+  when: {lagna_sign: 4}
+  text: {mr: 'मनाचा ठामपणा, आत्मसन्मान आणि आईबद्दल आदर हे तुमचे आधार आहेत.', hi: 'मन की दृढ़ता, आत्मसम्मान और माँ के प्रति आदर आपके आधार हैं।', en: 'A firm mind, self-respect and regard for your mother are your foundations.'}
+  care: {theme: temper, text: {mr: 'लहान गोष्टींवरून राग येणे किंवा ताठर भूमिका घेणे हे जपण्यासारखे आहे.', hi: 'छोटी बातों पर गुस्सा आना या अकड़ दिखाना ध्यान देने लायक है।', en: 'Anger over small matters or a proud stance is worth watching.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '5', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.virgo
+  when: {lagna_sign: 5}
+  text: {mr: 'सत्य आणि गोड बोलणे, विनय आणि ग्रंथांचा अर्थ समजण्याची बुद्धी तुमच्यात आहे.', hi: 'सच्चा और मीठा बोलना, विनम्रता और ग्रंथों का अर्थ समझने की बुद्धि आपमें है।', en: 'You speak truthfully and kindly, with modesty and a mind that grasps the meaning of texts.'}
+  care: {theme: confidence, text: {mr: 'संकोचामुळे स्वतःचे मत किंवा काम पुढे मांडणे मागे राहू शकते.', hi: 'संकोच के कारण अपनी राय या काम सामने रखना पीछे रह सकता है।', en: 'Shyness may hold you back from putting your view or your work forward.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '6', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.libra
+  when: {lagna_sign: 6}
+  text: {mr: 'व्यापाराची हातोटी, धैर्य आणि वादात निःपक्ष विचार करण्याची क्षमता तुमच्यात आहे.', hi: 'व्यापार का हुनर, साहस और बहस में निष्पक्ष सोचने की क्षमता आपमें है।', en: 'You have skill in trade, courage and the ability to argue a point without taking sides.'}
+  care: {theme: haste, text: {mr: 'एका ठिकाणी स्थिर न राहता सतत फिरत राहण्याचा कल कामाची सलगता कमी करू शकतो.', hi: 'एक जगह टिकने के बजाय घूमते रहने का झुकाव काम की निरंतरता घटा सकता है।', en: 'A pull to keep moving may break the continuity of your work.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '7', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.scorpio
+  when: {lagna_sign: 7}
+  text: {mr: 'वरिष्ठांकडून मान मिळवण्याची आणि तीव्र एकाग्रतेने काम करण्याची शक्यता तुमच्यात आहे.', hi: 'वरिष्ठों से सम्मान पाने और गहरी एकाग्रता से काम करने की संभावना आपमें है।', en: 'You can earn the respect of those in authority and work with intense focus.'}
+  care: {theme: temper, text: {mr: 'रागाच्या भरात कठोर वागणे नात्यांवर आणि निर्णयांवर परिणाम करू शकते.', hi: 'गुस्से में कठोर व्यवहार रिश्तों और फ़ैसलों पर असर डाल सकता है।', en: 'Hard behaviour in a moment of anger can affect your ties and decisions.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '8', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.sagittarius
+  when: {lagna_sign: 8}
+  text: {mr: 'कामात मन लावणे, प्रभावी बोलणे, उदारता आणि विरोधावर मात करण्याची ताकद तुमच्यात आहे.', hi: 'काम में मन लगाना, प्रभावी बोलना, उदारता और विरोध पर जीत पाने की ताक़त आपमें है।', en: 'You are devoted to your work, speak with effect, give freely and can overcome opposition.'}
+  source: {work: Phaladeepika, chapter: '9', verses: '9', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.capricorn
+  when: {lagna_sign: 9}
+  text: {mr: 'धैर्य आणि हाती घेतलेले काम पूर्ण करण्याची चिकाटी हे तुमचे बळ आहे.', hi: 'साहस और हाथ में लिया काम पूरा करने की लगन आपका बल है।', en: 'Courage and the persistence to finish what you take up are your strength.'}
+  care: {theme: routine, text: {mr: 'कधी कधी आळस किंवा दिखाऊपणा कामाचा वेग कमी करू शकतो.', hi: 'कभी-कभी आलस या दिखावा काम की रफ़्तार घटा सकता है।', en: 'At times inertia or keeping up appearances may slow your work.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '10', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.aquarius
+  when: {lagna_sign: 10}
+  text: {mr: 'लांब आणि दमछाक करणाऱ्या कामातही टिकून राहण्याची ताकद तुमच्यात आहे.', hi: 'लंबे और थकाने वाले काम में भी टिके रहने की ताक़त आपमें है।', en: 'You can stay the course through long and tiring work.'}
+  care: {theme: money, text: {mr: 'पैशांत चढ-उतार येऊ शकतात आणि इतरांच्या साधनांवर अवलंबून राहण्याचा मोह होऊ शकतो.', hi: 'धन में उतार-चढ़ाव आ सकते हैं और दूसरों के साधनों पर निर्भर होने का मन हो सकता है।', en: 'Money may rise and fall, and it may be tempting to lean on other people''s means.'}}
+  source: {work: Phaladeepika, chapter: '9', verses: '11', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: pers.lagna.pisces
+  when: {lagna_sign: 11}
+  text: {mr: 'विद्या, उपकार स्मरण्याची कृतज्ञता आणि स्पर्धेवर मात करण्याची क्षमता तुमच्यात आहे.', hi: 'विद्या, उपकार याद रखने की कृतज्ञता और प्रतिस्पर्धा पर जीत पाने की क्षमता आपमें है।', en: 'You value learning, remember a kindness with gratitude and can outdo your rivals.'}
+  source: {work: Phaladeepika, chapter: '9', verses: '12', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
