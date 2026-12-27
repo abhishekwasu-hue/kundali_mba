@@ -60,6 +60,7 @@ def compose_detailed(db: Session, order: ReportOrder) -> dict:
             **{m: options.get(m, True) and flags.enabled(db, f"detailed_{m}") for m in ("kp", "lalkitab")},
             # KP ruling planets: the moment of the order (stored as UTC), at the birth place
             "report_time": order.created_at.replace(tzinfo=UTC),
+            "track": profile.karma.track_input(),
         },
     )  # fmt: skip
     document = dump(detailed_builder.build(ctx))

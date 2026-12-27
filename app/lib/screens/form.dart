@@ -446,6 +446,74 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         (h) => lookup(l, 'habit_$h'),
         (h) => karma['meditation'] = h,
       ),
+      ..._trackFields(),
+    ];
+  }
+
+  /// The person's track record, all optional: it changes how a demanding period is worded, never the calculation.
+  List<Widget> _trackFields() {
+    final l = context.l;
+    final track = karma['track'] as Map? ?? const {};
+    void put(String key, Object? value) =>
+        karma['track'] = <String, dynamic>{...track.cast<String, dynamic>(), key: value};
+    Widget one(String key, Map<String, String> options) => _choice<String>(
+      options.keys.toList(),
+      track[key] as String?,
+      (o) => options[o]!,
+      (o) => put(key, track[key] == o ? null : o),
+    );
+    final systems = (track['systems'] as List? ?? const []).cast<String>();
+    final systemNames = {
+      'savings': l.karmaTrackSavings,
+      'written_records': l.karmaTrackRecords,
+      'fixed_routine': l.karmaTrackRoutine,
+      'risk_limit': l.karmaTrackRiskLimit,
+      'mentor': l.karmaTrackMentor,
+    };
+    return [
+      _gap(l.karmaTrackTitle),
+      TextFormField(
+        key: ValueKey('track_years$_version'),
+        initialValue: '${track['years_in_field'] ?? ''}',
+        maxLength: 2,
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(labelText: l.karmaTrackYears, counterText: ''),
+        onChanged: (v) {
+          final years = int.tryParse(westernDigits(v.trim()));
+          _set(() => put('years_in_field', years != null && years >= 0 && years <= 60 ? years : null));
+        },
+      ),
+      _gap(l.karmaTrackResults),
+      one('past_results', {'good': l.karmaTrackGood, 'mixed': l.karmaTrackMixed, 'poor': l.karmaTrackPoor}),
+      _gap(l.karmaTrackSystems),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final MapEntry(:key, :value) in systemNames.entries)
+            FilterChip(
+              label: Text(value),
+              selected: systems.contains(key),
+              onSelected: (on) =>
+                  _set(() => put('systems', on ? [...systems, key] : systems.where((s) => s != key).toList())),
+            ),
+        ],
+      ),
+      _gap(l.karmaTrackHardTimes),
+      one('hard_times', {
+        'recovered_stronger': l.karmaTrackStronger,
+        'recovered': l.karmaTrackRecovered,
+        'still_recovering': l.karmaTrackRecovering,
+        'none_yet': l.karmaTrackNoneYet,
+      }),
+      _gap(null),
+      TextFormField(
+        key: ValueKey('track_note$_version'),
+        initialValue: '${track['hard_times_note'] ?? ''}',
+        maxLength: 300,
+        decoration: InputDecoration(labelText: l.karmaTrackNote, counterText: ''),
+        onChanged: (v) => _set(() => put('hard_times_note', v)),
+      ),
     ];
   }
 

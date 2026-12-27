@@ -7,7 +7,7 @@ from engine.partb.doshas import kalsarpa, mangal_dosha
 from engine.partb.settings import load_settings
 from engine.partb.yogas import rated_yogas, rule_ids
 
-from .. import rules
+from .. import cards, rules
 from ..contract import Heading, Note, Section, Table
 
 RANK = {"strong": 3, "moderate": 2, "weak": 1}
@@ -68,7 +68,8 @@ def _yogas(ctx) -> list:
             claim.dense = 1
             blocks.append(claim)
     head = [say("yoga"), say("status"), say("strength")]
-    return [Table(caption=say("table"), head=head, rows=rows, dense=1), *blocks]
+    used = ["formed", "partly", "not_formed", "strong", "moderate", "weak"]
+    return [Table(caption=say("table"), head=head, rows=rows, dense=1), *cards.words_note(used, lang), *blocks]
 
 
 def _manglik(ctx) -> list:
@@ -101,12 +102,25 @@ def _manglik(ctx) -> list:
     return out
 
 
+def _doshas(ctx) -> tuple[list, list]:
+    """K2: the cards of Manglik, Kalsarpa (each under its own heading)."""
+    lang, chart = ctx.lang, ctx.chart
+    states = {mangal_dosha(chart, load_settings()).status}
+    manglik = next((s for s in ("present", "present_cancelled") if s in states), None)
+    status = kalsarpa(chart).status
+    return (
+        cards.computed([f"c.mangal.{manglik}"], lang, "why_mangal") if manglik else [],
+        cards.computed([f"c.kalsarpa.{status}"], lang, "why_kalsarpa") if status in ("full", "partial") else [],
+    )
+
+
 def build(ctx) -> Section:
     lang = ctx.lang
     say = lambda key: rules.say("yogas", key, lang)  # noqa: E731
     status = kalsarpa(ctx.chart).status
-    blocks = [*_yogas(ctx), *_manglik(ctx)]
-    blocks += [Heading(text=say("kalsarpa")), Note(text=say(f"ks_{status or 'unknown'}"))]
+    manglik_cards, kalsarpa_cards = _doshas(ctx)
+    blocks = [*_yogas(ctx), *_manglik(ctx), *manglik_cards]
+    blocks += [Heading(text=say("kalsarpa")), Note(text=say(f"ks_{status or 'unknown'}")), *kalsarpa_cards]
     blocks.append(Heading(text=say("birth")))
     keys, others = birth_conditions(ctx.chart)
     ctx.cache["birth_conditions"] = keys
@@ -115,6 +129,9 @@ def build(ctx) -> Section:
     elif keys or others:
         blocks.append(Note(text=say("birth_note")))
         blocks += [rules.block(r, lang) for k in keys for r in rules.match("remedies", {"birth": k})]
+        for flag in [] if ctx.chart.time_dependent else birth_flags(ctx.chart)["flags"]:
+            if flag["present"]:
+                blocks += cards.computed([f"c.birth.{flag['id']}"], lang, "why_birth")
         if others:
             names = ", ".join(say(f"birth_{k}") for k in others)
             blocks.append(Note(text=f"{say('birth_others')}: {names}"))

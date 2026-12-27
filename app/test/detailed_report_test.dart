@@ -114,6 +114,8 @@ void main() {
       expect(find.byType(ChartKey), findsOneWidget);
       expect(find.text('▲ उत्तम'), findsOneWidget);
       expect(find.text('▼ कमी'), findsOneWidget);
+      expect(find.text('तुम्ही काय करू शकता'), findsOneWidget);
+      expect(find.textContaining('महत्त्वाचा निर्णय आधी लिहून काढा.'), findsOneWidget);
       expect(find.textContaining('BPHS 12.3'), findsOneWidget);
       expect(find.text('तपशील.'), findsNothing);
       await tester.tap(find.text('अधिक'));

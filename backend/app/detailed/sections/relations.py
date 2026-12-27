@@ -11,6 +11,7 @@ from engine.constants import PLANETS, SEVEN
 from engine.detailed.drishti import drishti
 from engine.detailed.maitri import maitri
 
+from .. import cards
 from ..contract import Heading, Note, Rule, Section, Table
 
 _PHRASES = Path(__file__).resolve().parents[1] / "phrases"
@@ -52,6 +53,7 @@ def build(ctx) -> Section:
     blocks = [Heading(text=w("compound"))]
     blocks += [_matrix(friends[key], w, lang, w(key)) for key in ("natural", "temporary", "compound")]
     blocks.append(Note(text=w("maitri_note")))
+    blocks += cards.words_note(("r2", "r1", "r0", "r-1", "r-2"), lang)
     blocks.append(Heading(text=w("to_planet")))
     blocks.append(Table(
         caption=w("to_planet"), head=[w("planet"), *(i18n.planet(q, lang) for q in PLANETS)], wide=True,

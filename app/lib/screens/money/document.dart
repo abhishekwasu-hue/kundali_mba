@@ -199,6 +199,50 @@ class DocBlock extends StatelessWidget {
     );
   }
 
+  /// The guidance card of a weak point: what, why, daily life, what it can delay, what to do, what improves it.
+  Widget _factor(BuildContext context, Map<String, dynamic> f) {
+    final l = context.l;
+    final compact = f['compact'] == true;
+    final practice = f['practice'] as Map<String, dynamic>?;
+    final source = '${f['source']}';
+    Widget part(String label, String text) => Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(label, style: context.text.labelLarge?.copyWith(color: context.tokens.teal)),
+          Text(text),
+        ],
+      ),
+    );
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.only(left: 8),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: toneColor(context, 'low'), width: 3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          part(l.karmaCardWhat, '${f['what']}'),
+          if (source.isNotEmpty) Text('${l.dpSource}: $source', style: context.text.bodySmall),
+          if (!compact) ...[
+            part(l.karmaCardWhy, '${f['why']}'),
+            part(l.karmaCardDaily, '${f['daily']}'),
+            part(l.karmaCardReduces, '${f['reduces']}'),
+          ],
+          part(l.karmaCardActions, (f['actions'] as List).map((a) => '• $a').join('\n')),
+          if (practice != null) part(l.karmaCardPractice, '${practice['text']} (${practice['source']})'),
+          if (!compact) part(l.karmaCardImproves, '${f['improves']}'),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text('${f['closing']}', style: const TextStyle(fontStyle: FontStyle.italic)),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _table(BuildContext context) {
     final head = (block['head'] as List).cast<String>();
     final marked = (block['marked'] as List? ?? []).cast<int>();
@@ -263,26 +307,31 @@ class DocBlock extends StatelessWidget {
         return Text('${block['text']}');
       case 'rule':
         return _rule(context, block);
+      case 'factor':
+        return _factor(context, block);
       case 'claim':
         final (mark, label) = switch (block['status']) {
           'met' => ('✓', l.dpMet),
           'partly' => ('±', l.dpPartly),
           _ => ('!', l.dpNotMet),
         };
+        // the order of a domain: verdict, strengths, weak points each with its card
         return Panel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('$mark $label', style: context.text.labelMedium),
+              Text('$mark ${block['label'] ?? label}', style: context.text.labelMedium),
               Text('${block['title']}', style: context.text.titleSmall),
+              const SizedBox(height: 8),
+              Text('${l.dpNet}: ${block['net']}', style: context.text.titleSmall),
+              for (final line in block['notes'] as List? ?? const []) Text('$line'),
               for (final (name, rules) in [(l.dpSupports, block['for']), (l.dpWeakens, block['against'])]) ...[
                 const SizedBox(height: 8),
                 Text(name, style: context.text.labelLarge),
                 if ((rules as List).isEmpty) const Text('-'),
-                for (final r in rules.cast<Map<String, dynamic>>()) _rule(context, r),
+                for (final r in rules.cast<Map<String, dynamic>>())
+                  r['type'] == 'factor' ? _factor(context, r) : _rule(context, r),
               ],
-              const SizedBox(height: 8),
-              Text('${l.dpNet}: ${block['net']}', style: context.text.titleSmall),
             ],
           ),
         );

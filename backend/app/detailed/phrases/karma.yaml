@@ -1,0 +1,109 @@
+# Change order 15: why a computed factor applies (the card's "why"), the words of keyword cells explained in full
+# sentences (K1), and the capacity part of the "nature" section. Template wording only.
+why_combust:
+  mr: "तुमच्या कुंडलीत {planet} अस्त आहे, म्हणजे सूर्याच्या फार जवळ आहे, म्हणून त्याची फळे संमिश्र मिळतात."
+  hi: "आपकी कुंडली में {planet} अस्त है, यानी सूर्य के बहुत पास है, इसलिए उसके फल मिले-जुले मिलते हैं।"
+  en: "{planet} is combust in your chart, that is, very close to the Sun, so its results come mixed."
+why_war:
+  mr: "{planet} ग्रहयुद्धात पराभूत आहे, म्हणजे दुसरा ग्रह अगदी जवळ असून तो विजेता गणला जातो."
+  hi: "{planet} ग्रह-युद्ध में हारा हुआ है, यानी दूसरा ग्रह बिलकुल पास है और वह विजेता गिना जाता है।"
+  en: "{planet} is defeated in a planetary war, that is, another planet stands very close and counts as the winner."
+why_debilitated:
+  mr: "{planet} नीच आहे, म्हणजे ज्या राशीत त्याचे फळ मिळवायला सर्वाधिक प्रयत्न लागतात त्या राशीत आहे."
+  hi: "{planet} नीच है, यानी उस राशि में है जहाँ उसका फल पाने में सबसे अधिक प्रयास लगता है।"
+  en: "{planet} is debilitated, that is, in the sign where its results take the most effort."
+why_mrita:
+  mr: "{planet} मृत अवस्थेत आहे, म्हणजे राशीतील त्याच्या अंशांनुसार तो स्वतः फार कमी फळ देतो."
+  hi: "{planet} मृत अवस्था में है, यानी राशि में अपने अंशों के अनुसार वह अपने आप बहुत कम फल देता है।"
+  en: "{planet} is in the mrita (resting) age-state, that is, by its degree in the sign it gives little by itself."
+why_vriddha:
+  mr: "{planet} वृद्ध अवस्थेत आहे, म्हणजे राशीतील त्याच्या अंशांनुसार त्याचे फळ मंद गतीने मिळते."
+  hi: "{planet} वृद्ध अवस्था में है, यानी राशि में अपने अंशों के अनुसार उसका फल धीमी गति से मिलता है।"
+  en: "{planet} is in the vriddha (old) age-state, that is, by its degree in the sign its results come slowly."
+why_shadbala:
+  mr: "षड्बळ या सहा प्रकारच्या बळाच्या गणनेत {planet} चे बळ आवश्यक प्रमाणापेक्षा कमी आहे."
+  hi: "षड्बल नाम की छह प्रकार के बल की गणना में {planet} का बल आवश्यक मात्रा से कम है।"
+  en: "In the six-fold strength calculation (shadbala), {planet} has less than the required strength."
+why_sav:
+  mr: "{n} भावाला सर्वाष्टकवर्गात {bindus} बिंदू आहेत; साधारण २८ पेक्षा कमी म्हणजे त्या क्षेत्राला आधार कमी."
+  hi: "{n} भाव को सर्वाष्टकवर्ग में {bindus} बिंदु हैं; लगभग २८ से कम यानी उस क्षेत्र को सहारा कम है।"
+  en: "House {n} holds {bindus} Sarvashtakavarga points; fewer than about 28 means this area has less support."
+why_lord:
+  mr: "{n} भावाचा स्वामी {planet} गणनेत कमी बळाचा आहे, म्हणून त्या क्षेत्राला अधिक प्रयत्न लागतात."
+  hi: "{n} भाव का स्वामी {planet} गणना में कम बल वाला है, इसलिए उस क्षेत्र में अधिक प्रयास लगता है।"
+  en: "{planet}, the lord of house {n}, has low strength in the calculation, so this area takes more effort."
+why_malefic:
+  mr: "{n} भावात किंवा त्यावर दृष्टी टाकणारे पापग्रह ({planets}) असल्याने त्या क्षेत्रात घर्षण वाढू शकते."
+  hi: "{n} भाव में या उस पर दृष्टि डालने वाले पाप ग्रह ({planets}) होने से उस क्षेत्र में घर्षण बढ़ सकता है।"
+  en: "Malefic planets ({planets}) sit in or look at house {n}, which can add friction in this area."
+why_mangal:
+  mr: "मंगळ अशा स्थानात आहे जे मांगलिक नियम गणतो; परंपरांत याविषयी मतभेद आहेत."
+  hi: "मंगल ऐसे भाव में है जिसे मांगलिक नियम गिनता है; इस पर परंपराओं में मतभेद है।"
+  en: "Mars stands in a house that the Manglik rule counts; the traditions differ about this."
+why_kalsarpa:
+  mr: "सात ग्रहांपैकी सर्व किंवा बहुतेक राहू-केतूच्या एका बाजूला आहेत; ही नंतरच्या परंपरेची संकल्पना आहे."
+  hi: "सात ग्रहों में सब या अधिकतर राहु-केतु की एक ओर हैं; यह बाद की परंपरा की अवधारणा है।"
+  en: "All or most of the seven planets lie on one side of Rahu and Ketu, a later-tradition idea."
+why_birth:
+  mr: "जन्माच्या क्षणी पंचांगातील ही विशेष स्थिती होती, असे गणनेत आढळते."
+  hi: "गणना में पाया गया कि जन्म के क्षण पंचांग की यह विशेष स्थिति थी।"
+  en: "The calculation shows that this special condition of the panchang was present at your birth."
+why_sade_sati:
+  mr: "या काळात गोचरीचा शनी तुमच्या चंद्रराशीपासून १२, १ किंवा २ ऱ्या राशीत असतो."
+  hi: "इस अवधि में गोचर का शनि आपकी चंद्र राशि से १२वीं, पहली या दूसरी राशि में रहता है।"
+  en: "In this period Saturn moves through the 12th, 1st or 2nd sign from your Moon sign."
+why_ashtama_shani:
+  mr: "या काळात गोचरीचा शनी तुमच्या चंद्रराशीपासून आठव्या राशीत असतो."
+  hi: "इस अवधि में गोचर का शनि आपकी चंद्र राशि से आठवीं राशि में रहता है।"
+  en: "In this period Saturn moves through the 8th sign from your Moon sign."
+why_transit:
+  mr: "{planet} सध्या तुमच्या चंद्रापासून {house} स्थानातून जात आहे; गोचर नियम हे स्थान अनुकूल मानत नाही."
+  hi: "{planet} अभी आपके चंद्र से {house}वें भाव से गुज़र रहा है; गोचर नियम इस भाव को अनुकूल नहीं मानता।"
+  en: "{planet} is passing through house {house} from your Moon, which the transit rule does not count as helpful."
+why_vedha:
+  mr: "{planet} चे अनुकूल गोचर दुसऱ्या ग्रहाच्या वेधामुळे अडवले गेले आहे."
+  hi: "{planet} का अनुकूल गोचर दूसरे ग्रह के वेध से रुका हुआ है।"
+  en: "The helpful transit of {planet} is blocked for now by another planet (called vedha)."
+
+# -- K1: the words of keyword cells, explained once on the page that uses them ------------------------------
+words_title: {mr: "या पानावरील शब्दांचा अर्थ", hi: "इस पृष्ठ के शब्दों का अर्थ", en: "What the words on this page mean"}
+word:
+  exalted: {mr: "उच्च: ग्रह अशा राशीत आहे जिथे त्याचे गुण सर्वात सहज दिसतात.", hi: "उच्च: ग्रह उस राशि में है जहाँ उसके गुण सबसे सहज दिखते हैं।", en: "Exalted: the planet is in the sign where its qualities show most easily."}
+  moolatrikona: {mr: "मूलत्रिकोण: ग्रह स्वतःच्या विशेष अनुकूल भागात आहे आणि स्थिरपणे काम करतो.", hi: "मूलत्रिकोण: ग्रह अपने विशेष अनुकूल भाग में है और स्थिरता से काम करता है।", en: "Moolatrikona: the planet is in its own especially suited portion and works steadily."}
+  own: {mr: "स्वराशी: ग्रह स्वतःच्या राशीत आहे, त्यामुळे त्याला आपली फळे देणे सोपे जाते.", hi: "स्वराशि: ग्रह अपनी ही राशि में है, इसलिए उसे अपने फल देना आसान होता है।", en: "Own sign: the planet is at home, so it finds it easy to give its results."}
+  friend: {mr: "मित्र राशी: ग्रह मित्राच्या घरात आहे, त्यामुळे त्याला बऱ्यापैकी सहकार्य मिळते.", hi: "मित्र राशि: ग्रह मित्र के घर में है, इसलिए उसे अच्छा सहयोग मिलता है।", en: "Friendly sign: the planet is in a friend's sign and gets fair cooperation there."}
+  neutral: {mr: "सम राशी: या राशीत ग्रहाला विशेष मदत किंवा अडथळा यापैकी काहीच नसते.", hi: "सम राशि: इस राशि में ग्रह को न विशेष मदद मिलती है और न विशेष बाधा।", en: "Neutral sign: the sign neither helps nor hinders the planet in a special way."}
+  enemy: {mr: "शत्रू राशी: ग्रह कमी सोयीच्या राशीत आहे, त्यामुळे त्याला थोडा अधिक प्रयत्न लागतो.", hi: "शत्रु राशि: ग्रह कम सुविधा वाली राशि में है, इसलिए थोड़ा अधिक प्रयास लगता है।", en: "Enemy sign: the planet is in a less comfortable sign, so it needs a little more effort."}
+  debilitated: {mr: "नीच: या राशीत ग्रहाचे फळ मिळवायला जास्त प्रयत्न लागतात, पण ते नाकारले जात नाही.", hi: "नीच: इस राशि में ग्रह का फल पाने में अधिक प्रयास लगता है, पर वह रुकता नहीं।", en: "Debilitated: in this sign the planet's results take more effort, but they are not denied."}
+  combust: {mr: "अस्त: ग्रह सूर्याच्या फार जवळ आहे, त्यामुळे त्याची फळे संमिश्र मिळतात.", hi: "अस्त: ग्रह सूर्य के बहुत पास है, इसलिए उसके फल मिले-जुले मिलते हैं।", en: "Combust: the planet is very close to the Sun, so its results come mixed."}
+  retro: {mr: "वक्री: पृथ्वीवरून ग्रह मागे जाताना दिसतो, त्यामुळे त्याच्या विषयांकडे पुन्हा पाहावे लागते.", hi: "वक्री: पृथ्वी से ग्रह पीछे चलता दिखता है, इसलिए उसके विषयों को दोबारा देखना पड़ता है।", en: "Retrograde: seen from the earth the planet moves backwards, so its matters ask for a second look."}
+  bala: {mr: "बाल अवस्था: ग्रह बालकासारखा आहे, त्यामुळे त्याचा विषय शिकत शिकत वाढतो.", hi: "बाल अवस्था: ग्रह बालक जैसा है, इसलिए उसका विषय सीखते हुए बढ़ता है।", en: "Infant state: the planet is like a child, so its matters grow as you learn."}
+  kumara: {mr: "कुमार अवस्था: ग्रह तरुण होत आहे आणि सरावाने त्याचे फळ वाढत जाते.", hi: "कुमार अवस्था: ग्रह तरुण हो रहा है और अभ्यास से उसका फल बढ़ता है।", en: "Youthful state: the planet is growing and its results rise with practice."}
+  yuva: {mr: "युवा अवस्था: ग्रह आपल्या पूर्ण जोमात आहे आणि पूर्ण फळ देण्याच्या स्थितीत आहे.", hi: "युवा अवस्था: ग्रह अपने पूरे जोश में है और पूरा फल देने की स्थिति में है।", en: "Adult state: the planet is in its prime and placed to give its full result."}
+  vriddha: {mr: "वृद्ध अवस्था: ग्रहाचे फळ मंद गतीने मिळते, म्हणून सातत्य उपयोगी पडते.", hi: "वृद्ध अवस्था: ग्रह का फल धीमी गति से मिलता है, इसलिए निरंतरता काम आती है।", en: "Mature state: the planet's results come slowly, so steady work helps."}
+  mrita: {mr: "मृत अवस्था: ग्रह स्वतःहून फार कमी फळ देतो; त्या विषयात पद्धत आणि मदत लागते.", hi: "मृत अवस्था: ग्रह अपने आप बहुत कम फल देता है; उस विषय में पद्धति और मदद चाहिए।", en: "Resting state: the planet gives little by itself, so method and help matter in its area."}
+  yogakaraka: {mr: "योगकारक: हा ग्रह तुमच्या लग्नासाठी केंद्र आणि त्रिकोण दोन्हींचा स्वामी असल्याने विशेष सहायक आहे.", hi: "योगकारक: यह ग्रह आपके लग्न के लिए केंद्र और त्रिकोण दोनों का स्वामी होने से विशेष सहायक है।", en: "Yogakaraka: this planet rules both an angle and a trine for your lagna, so it helps specially."}
+  trikona: {mr: "त्रिकोणेश: हा ग्रह १, ५ किंवा ९ या शुभ भावांचा स्वामी आहे.", hi: "त्रिकोणेश: यह ग्रह १, ५ या ९ जैसे शुभ भाव का स्वामी है।", en: "Lord of a trine: the planet rules house 1, 5 or 9, which are counted as supportive."}
+  kendra: {mr: "केंद्रेश: हा ग्रह ४, ७ किंवा १० या आधारस्तंभ भावांचा स्वामी आहे.", hi: "केंद्रेश: यह ग्रह ४, ७ या १० जैसे आधार-स्तंभ भाव का स्वामी है।", en: "Lord of an angle: the planet rules house 4, 7 or 10, the pillars of the chart."}
+  dusthana: {mr: "दुःस्थानेश: हा ग्रह ६, ८ किंवा १२ या कष्टाच्या भावांचा स्वामी आहे.", hi: "दुःस्थान स्वामी: यह ग्रह ६, ८ या १२ जैसे परिश्रम के भाव का स्वामी है।", en: "Lord of a difficult house: the planet rules house 6, 8 or 12, which ask for effort."}
+  other: {mr: "साधारण: या ग्रहाकडे तुमच्या लग्नासाठी विशेष शुभ किंवा कष्टाचे स्वामित्व नाही.", hi: "साधारण: इस ग्रह के पास आपके लग्न के लिए कोई विशेष शुभ या कठिन स्वामित्व नहीं है।", en: "General: for your lagna this planet rules no specially helpful or demanding house."}
+  r2: {mr: "परम मित्र: दोन ग्रह एकमेकांच्या कामाला मनापासून पूरक ठरतात.", hi: "अधिमित्र: दोनों ग्रह एक-दूसरे के काम में पूरा सहयोग देते हैं।", en: "Great friend: the two planets strongly support each other's work."}
+  r1: {mr: "मित्र: दोन ग्रह एकत्र काम करताना साधारणपणे सहकार्य करतात.", hi: "मित्र: साथ काम करते समय दोनों ग्रह सामान्यतः सहयोग करते हैं।", en: "Friend: the two planets generally cooperate when they work together."}
+  r0: {mr: "सम: दोन ग्रहांमध्ये विशेष आकर्षण किंवा विरोध यापैकी काहीही नाही.", hi: "सम: दोनों ग्रहों के बीच न कोई विशेष आकर्षण है, न विरोध।", en: "Neutral: there is no special pull or tension between the two planets."}
+  r-1: {mr: "शत्रू: दोन ग्रहांचे स्वभाव वेगळे असल्याने ताळमेळ राखण्यासाठी लक्ष लागते.", hi: "शत्रु: दोनों ग्रहों के स्वभाव अलग होने से तालमेल रखने में ध्यान लगता है।", en: "Enemy: the two natures differ, so keeping them in step takes attention."}
+  r-2: {mr: "परम शत्रू: दोन ग्रहांचे विषय एकत्र आल्यावर अधिक संयम आणि नियोजन लागते.", hi: "अधिशत्रु: दोनों के विषय साथ आने पर अधिक धैर्य और योजना लगती है।", en: "Great enemy: when their matters meet, more patience and planning are needed."}
+  formed: {mr: "बनला आहे: या योगाच्या अटी तुमच्या कुंडलीत पूर्ण होतात.", hi: "बना है: इस योग की शर्तें आपकी कुंडली में पूरी होती हैं।", en: "Formed: your chart meets the conditions of this yoga."}
+  partly: {mr: "अंशतः: अटी पूर्ण होतात पण बळ कमी आहे, म्हणून फळ हळू किंवा प्रयत्नाने मिळते.", hi: "आंशिक: शर्तें पूरी होती हैं पर बल कम है, इसलिए फल धीरे या प्रयास से मिलता है।", en: "Partly formed: the conditions are met but the strength is low, so results come slowly."}
+  not_formed: {mr: "बनत नाही: या योगाच्या अटी पूर्ण होत नाहीत; हा दोष किंवा उणीव नाही.", hi: "नहीं बनता: इस योग की शर्तें पूरी नहीं होतीं; यह कोई दोष या कमी नहीं है।", en: "Not formed: the conditions are not met; this is not a fault or a lack."}
+  strong: {mr: "बलवान: योग देणारे ग्रह चांगल्या स्थितीत असल्याने त्याचा आधार स्पष्ट दिसतो.", hi: "बलवान: योग बनाने वाले ग्रह अच्छी स्थिति में हैं, इसलिए सहारा साफ़ दिखता है।", en: "Strong: the planets forming the yoga are well placed, so its support shows clearly."}
+  moderate: {mr: "मध्यम: योगाचा आधार मिळतो, पण तो वापरायला नियमित प्रयत्न लागतो.", hi: "मध्यम: योग का सहारा मिलता है, पर उसे काम में लेने को नियमित प्रयास चाहिए।", en: "Moderate: the yoga gives support, but regular effort is needed to use it."}
+  weak: {mr: "सौम्य: योगाचा आधार हलका आहे, म्हणून तो तुमच्या कृतीने वाढवावा लागतो.", hi: "हल्का: योग का सहारा कम है, इसलिए उसे अपने कर्म से बढ़ाना होता है।", en: "Mild: the support of the yoga is light, so your own action has to build on it."}
+  sav: {mr: "सर्वाष्टकवर्ग बिंदू: त्या भावाला सर्व ग्रहांकडून मिळणारा आधार; साधारण २८ म्हणजे सरासरी.", hi: "सर्वाष्टकवर्ग बिंदु: उस भाव को सब ग्रहों से मिलने वाला सहारा; लगभग २८ औसत है।", en: "Sarvashtakavarga points: the support a house gets from all planets; about 28 is average."}
+  lord_karaka: {mr: "भावेश म्हणजे त्या भावाच्या राशीचा स्वामी ग्रह आणि कारक म्हणजे त्या विषयाचा नैसर्गिक प्रतिनिधी.", hi: "भावेश उस भाव की राशि का स्वामी ग्रह है और कारक उस विषय का स्वाभाविक प्रतिनिधि।", en: "The lord is the planet that rules the house's sign; the karaka is its natural representative."}
+  dasha: {mr: "महादशा म्हणजे एका ग्रहाचा मोठा काळ; अंतर्दशा आणि प्रत्यंतर त्याचे लहान उपविभाग आहेत.", hi: "महादशा किसी एक ग्रह की बड़ी अवधि है; अंतर्दशा और प्रत्यंतर उसके छोटे भाग हैं।", en: "A mahadasha is the long period of one planet; antardasha and pratyantar are smaller parts of it."}
+  bindu: {mr: "शनीचे बिंदू त्या राशीतील शनीला मिळणारा आधार दाखवतात; पाच किंवा अधिक चांगले मानतात.", hi: "शनि के बिंदु बताते हैं कि उस राशि में शनि को कितना सहारा है; पाँच या अधिक अच्छे माने जाते हैं।", en: "Saturn's bindus show how much support Saturn has in a sign; five or more are counted good."}
+
+# -- the "nature" section ------------------------------------------------------------------------------------
+nature_intro1: {mr: "कोणत्याही क्षेत्राचा निकाल पाहण्याआधी तुमचा स्वभाव आणि क्षमता समजून घ्या.", hi: "किसी भी क्षेत्र का निष्कर्ष देखने से पहले अपना स्वभाव और क्षमता समझें।", en: "Understand your own nature and capacity before reading the verdict on any area."}
+nature_intro2: {mr: "कुंडली कल दाखवते; अनुभव, सवयी आणि प्रयत्न यांनी तो घडवता येतो.", hi: "कुंडली झुकाव बताती है; अनुभव, आदतें और प्रयास उसे गढ़ते हैं।", en: "The chart shows leanings; experience, habits and effort shape what you make of them."}
+resilience: {mr: "कठीण काळातून सावरण्याची तुमची गणनेवरील क्षमता: {level}.", hi: "कठिन समय से उबरने की आपकी गणना के अनुसार क्षमता: {level}।", en: "Your capacity to recover from hard times, as the calculation reads it: {level}."}

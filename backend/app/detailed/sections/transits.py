@@ -4,6 +4,7 @@ from backend import i18n
 from backend.narrator.transit_section import phrases as themes
 from engine.detailed.gochara import gochara
 
+from .. import cards
 from ..contract import Heading, Note, Section, Table
 from .saturn import bindu_tone, intro, phrases, rule
 
@@ -41,6 +42,13 @@ def build(ctx) -> Section:
                 theme=themes()["houses"][p["house_moon"]][lang],
             )
         )
+        if key != "good":
+            kind = "unfavourable" if key == "other" else "vedha"
+            why = "why_transit" if key == "other" else "why_vedha"
+            readings += cards.computed(
+                [f"c.transit.{p['id']}.{kind}"], lang, why,
+                planet=i18n.planet(p["id"], lang), house=i18n.num(p["house_moon"], lang),
+            )  # fmt: skip
     keys = ["planet", "place", *([] if unknown else ["lagna"]), "moon", "bav", "vedha"]
     ingresses = [
         [i18n.fmt_date(e["date"], lang), i18n.planet(e["planet"], lang), i18n.sign(e["sign"], lang)]

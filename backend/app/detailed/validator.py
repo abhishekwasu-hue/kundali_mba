@@ -44,6 +44,8 @@ def _local_ids() -> frozenset[str]:
     for path in PHRASES.glob("*.yaml"):
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         found |= set(_record_ids(data.get("rules") if isinstance(data, dict) else None))
+    for path in (Path(__file__).resolve().parents[3] / "content" / "rules_personality").glob("*.yaml"):
+        found |= set(_record_ids(yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.CSafeLoader)))
     root = Path(__file__).resolve().parents[3] / "engine"
     for path in [*root.glob("yogas/*.yaml"), *root.glob("partb/*.yaml")]:
         found |= set(re.findall(r"\bid:\s*([\w.\-]+)", path.read_text(encoding="utf-8")))
@@ -141,6 +143,10 @@ def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[
                 problems += [f"{where}: unknown rule id {i}" for i in block["rule_ids"] if not resolves(i)]
                 if not block["rule_ids"]:
                     problems.append(f"{where}: rule without an id")
+            if block["type"] == "factor":
+                # condition ids of engine factors (c.*) are not rule records
+                problems += [f"{where}: unknown factor rule id {i}" for i in block["rule_ids"]
+                             if not (i.startswith(("c.", "saturn.")) or resolves(i))]  # fmt: skip
             if block["type"] == "claim" and not (block["for"] or block["against"]):
                 problems.append(f"{where}: claim without a rule")
         banned = {p for x in {lang, "en"} for p in word_list("banned", x)}
