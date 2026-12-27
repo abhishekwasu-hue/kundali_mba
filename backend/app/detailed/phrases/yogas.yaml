@@ -1,0 +1,39 @@
+title: {mr: "योग आणि दोष", hi: "योग और दोष", en: "Yogas and doshas"}
+intro1: {mr: "ग्रंथातील प्रत्येक योग तुमच्या कुंडलीत बनतो का, ते येथे दिसते.", hi: "ग्रंथ का हर योग आपकी कुंडली में बनता है या नहीं, यह यहाँ दिखता है।", en: "Whether each yoga of the library is formed in your chart."}
+intro2: {mr: "योग ही शक्यता आहे; तिचे फळ तुमच्या कर्मावर अवलंबून असते.", hi: "योग एक संभावना है; उसका फल आपके कर्म पर निर्भर है।", en: "A yoga is a possibility; your own effort turns it into a result."}
+table: {mr: "योगांची स्थिती", hi: "योगों की स्थिति", en: "Status of the yogas"}
+yoga: {mr: "योग", hi: "योग", en: "Yoga"}
+status: {mr: "स्थिती", hi: "स्थिति", en: "Status"}
+strength: {mr: "बळ", hi: "बल", en: "Strength"}
+formed: {mr: "बनला आहे", hi: "बना है", en: "Formed"}
+partly: {mr: "अंशतः", hi: "आंशिक", en: "Partly formed"}
+not_formed: {mr: "बनत नाही", hi: "नहीं बनता", en: "Not formed"}
+strong: {mr: "बलवान", hi: "बलवान", en: "strong"}
+moderate: {mr: "मध्यम", hi: "मध्यम", en: "moderate"}
+weak: {mr: "सौम्य", hi: "हल्का", en: "mild"}
+manglik: {mr: "मांगलिक (कुज) विचार", hi: "मांगलिक (कुज) विचार", en: "Manglik (Kuja) consideration"}
+manglik_note: {mr: "परंपरांत दुसऱ्या स्थानाविषयी मतभेद आहे, म्हणून दोन्ही गणना दिल्या आहेत. भाव: पूर्ण राशी पद्धत.", hi: "परंपराओं में दूसरे भाव पर मतभेद है, इसलिए दोनों गणनाएँ दी गई हैं। भाव: पूर्ण राशि पद्धति।", en: "Traditions differ on the 2nd house, so both counts are given. Houses are whole signs."}
+with2: {mr: "१, २, ४, ७, ८, १२ धरून", hi: "१, २, ४, ७, ८, १२ गिनकर", en: "Counting 1, 2, 4, 7, 8, 12"}
+without2: {mr: "१, ४, ७, ८, १२ धरून", hi: "१, ४, ७, ८, १२ गिनकर", en: "Counting 1, 4, 7, 8, 12"}
+from_point: {mr: "पासून", hi: "से", en: "From"}
+lagna: {mr: "लग्न", hi: "लग्न", en: "Lagna"}
+mars_house: {mr: "मंगळाचा भाव", hi: "मंगल का भाव", en: "House of Mars"}
+present: {mr: "लागू", hi: "लागू", en: "applies"}
+cancelled: {mr: "परिहार आहे", hi: "परिहार है", en: "cancelled"}
+absent: {mr: "लागू नाही", hi: "लागू नहीं", en: "does not apply"}
+cancelled_by: {mr: "परिहाराचे कारण", hi: "परिहार का कारण", en: "Cancelled because"}
+undecided: {mr: "जन्मवेळेवर अवलंबून", hi: "जन्म-समय पर निर्भर", en: "depends on the birth time"}
+birth_unknown: {mr: "जन्मवेळ अज्ञात असल्याने या विशेष स्थिती तपासलेल्या नाहीत.", hi: "जन्म-समय अज्ञात होने से ये विशेष स्थितियाँ नहीं जाँची गईं।", en: "The birth time is unknown, so these conditions are not judged."}
+kalsarpa: {mr: "कालसर्प स्थिती", hi: "कालसर्प स्थिति", en: "Kalsarpa position"}
+ks_full: {mr: "सर्व सात ग्रह राहू-केतूच्या एका बाजूला आहेत. ही नंतरच्या परंपरेची संकल्पना आहे; प्राचीन ग्रंथांत नाही.", hi: "सातों ग्रह राहु-केतु की एक ओर हैं। यह बाद की परंपरा की अवधारणा है; प्राचीन ग्रंथों में नहीं।", en: "All seven planets lie on one side of Rahu and Ketu. This is a later-tradition idea, not found in the early texts."}
+ks_partial: {mr: "बहुतेक ग्रह राहू-केतूच्या एका बाजूला आहेत (अंशतः). ही नंतरच्या परंपरेची संकल्पना आहे.", hi: "अधिकतर ग्रह राहु-केतु की एक ओर हैं (आंशिक)। यह बाद की परंपरा की अवधारणा है।", en: "Most planets lie on one side of Rahu and Ketu (partial). This is a later-tradition idea."}
+ks_not_present: {mr: "ही स्थिती तुमच्या कुंडलीत नाही.", hi: "यह स्थिति आपकी कुंडली में नहीं है।", en: "This position is not in your chart."}
+ks_unknown: {mr: "जन्मवेळ अज्ञात असल्याने ठरवता आले नाही.", hi: "जन्म-समय अज्ञात होने से तय नहीं हो सका।", en: "Not decided, as the birth time is unknown."}
+birth: {mr: "जन्मवेळचे विशेष योग", hi: "जन्म-समय के विशेष योग", en: "Special conditions at birth"}
+birth_note: {mr: "या स्थिती ग्रंथात शांती विधींसह सांगितल्या आहेत. त्या भीतीचे कारण नाहीत.", hi: "ये स्थितियाँ ग्रंथ में शांति-विधि के साथ बताई गई हैं; ये भय का कारण नहीं हैं।", en: "The text lists these with peace rites. They are not a cause for worry."}
+birth_none: {mr: "तपासलेल्या विशेष स्थितींपैकी एकही लागू नाही.", hi: "जाँची गई विशेष स्थितियों में से कोई लागू नहीं है।", en: "None of the checked conditions applies."}
+birth_others: {mr: "ग्रंथात नोंदलेली इतर स्थिती", hi: "ग्रंथ में दर्ज अन्य स्थिति", en: "Other factors the text lists"}
+birth_tithi_kshaya: {mr: "क्षय तिथी", hi: "क्षय तिथि", en: "Tithi Kshaya"}
+birth_vyatipata: {mr: "व्यतिपात योग", hi: "व्यतिपात योग", en: "Vyatipata yoga"}
+birth_paridha: {mr: "परिघ योग", hi: "परिघ योग", en: "Paridha yoga"}
+birth_vajra: {mr: "वज्र योग", hi: "वज्र योग", en: "Vajra yoga"}

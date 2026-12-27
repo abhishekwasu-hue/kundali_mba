@@ -1,0 +1,6 @@
+# KP method records used by the detailed report. The wording printed to readers is in
+# backend/app/detailed/phrases/kp.yaml (ids below). Method: K. S. Krishnamurti, KP Readers, in our own words; no text
+# is copied. Page numbers are not yet checked against a printed copy (B508).
+- {id: kp.cusp.sub_lord, topic: the sub lord of a cusp is the deciding factor of its house}
+- {id: kp.significators, topic: four levels of significators, star of occupant first and house lord last}
+- {id: kp.ruling_planets, topic: day lord, Moon and lagna sign and star lords as an aid in timing}

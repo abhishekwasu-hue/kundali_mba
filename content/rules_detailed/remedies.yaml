@@ -1,0 +1,217 @@
+# Practices. BPHS ch. 84 (planets), 52-60 (dasha) and 86-94 (birth conditions), paraphrased: no costly items, no promised result.
+- id: rm.sun
+  when: {planet: sun}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: सूर्यासाठी ग्रंथ 7000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि लाल फुले व गूळ-भात असे साधे दान., hi: सूर्य के लिए ग्रंथ 7000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और लाल फूल और गुड़-भात जैसा सादा दान बताता है।, en: 'For Sun, the text lists a mantra of 7,000 repetitions, taken up gradually if you wish, and a modest offering such as red flowers and jaggery-rice given simply.'}
+  action: &id001 {mr: दहा मिनिटे प्राणायाम आणि नियमित दिनचर्या जोडा., hi: दस मिनट प्राणायाम और नियमित दिनचर्या जोड़ें।, en: Add ten minutes of pranayama and a steady daily routine.}
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.moon
+  when: {planet: moon}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: चंद्रासाठी ग्रंथ 11000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि पांढरी फुले आणि दूध-भात असे साधे दान., hi: चंद्र के लिए ग्रंथ 11000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और सफ़ेद फूल और दूध-भात जैसा सादा दान बताता है।, en: 'For Moon, the text lists a mantra of 11,000 repetitions, taken up gradually if you wish, and a modest offering such as white flowers and milk-rice.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.mars
+  when: {planet: mars}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: मंगळासाठी ग्रंथ 11000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि लाल वस्त्र आणि साधे अन्न असे साधे दान., hi: मंगल के लिए ग्रंथ 11000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और लाल वस्त्र और सादा भोजन जैसा सादा दान बताता है।, en: 'For Mars, the text lists a mantra of 11,000 repetitions, taken up gradually if you wish, and a modest offering such as red cloth and simple cooked food.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.mercury
+  when: {planet: mercury}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: बुधासाठी ग्रंथ 9000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि दुधात शिजवलेला भात असे साधे दान., hi: बुध के लिए ग्रंथ 9000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और दूध में पका धान जैसा सादा दान बताता है।, en: 'For Mercury, the text lists a mantra of 9,000 repetitions, taken up gradually if you wish, and a modest offering such as milk-cooked paddy.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.jupiter
+  when: {planet: jupiter}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: गुरूसाठी ग्रंथ 19000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि दही-भात असे साधे दान., hi: गुरु के लिए ग्रंथ 19000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और दही-चावल जैसा सादा दान बताता है।, en: 'For Jupiter, the text lists a mantra of 19,000 repetitions, taken up gradually if you wish, and a modest offering such as curd-rice.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.venus
+  when: {planet: venus}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: शुक्रासाठी ग्रंथ 16000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि तूप-भात असे साधे दान., hi: शुक्र के लिए ग्रंथ 16000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और घी-चावल जैसा सादा दान बताता है।, en: 'For Venus, the text lists a mantra of 16,000 repetitions, taken up gradually if you wish, and a modest offering such as rice with ghee.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.saturn
+  when: {planet: saturn}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: शनीसाठी ग्रंथ 23000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि तीळ-भात असे साधे दान., hi: शनि के लिए ग्रंथ 23000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और तिल-चावल जैसा सादा दान बताता है।, en: 'For Saturn, the text lists a mantra of 23,000 repetitions, taken up gradually if you wish, and a modest offering such as sesame rice.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.rahu
+  when: {planet: rahu}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: राहूसाठी ग्रंथ 18000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि शिजवलेले अन्न वाटणे असे साधे दान., hi: राहु के लिए ग्रंथ 18000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और पका भोजन बाँटना जैसा सादा दान बताता है।, en: 'For Rahu, the text lists a mantra of 18,000 repetitions, taken up gradually if you wish, and a modest offering such as cooked food shared.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.ketu
+  when: {planet: ketu}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: केतूसाठी ग्रंथ 17000 मंत्रजप सांगतो (हवे तर हळूहळू) आणि शिजवलेले धान्य वाटणे असे साधे दान., hi: केतु के लिए ग्रंथ 17000 मंत्र-जप (इच्छा हो तो धीरे-धीरे) और पका अनाज बाँटना जैसा सादा दान बताता है।, en: 'For Ketu, the text lists a mantra of 17,000 repetitions, taken up gradually if you wish, and a modest offering such as cooked cereals shared.'}
+  action: *id001
+  source: {work: BPHS, chapter: 84 (Santhanam translation), verses: 15-25, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.sun
+  when: {md: sun, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'सूर्य महादशेतील अंतर्दशांसाठी ग्रंथ महामृत्युंजय जप, सूर्योपासना, दुर्गा सप्तशती पाठ, विष्णू सहस्रनाम, रुद्रजप आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'सूर्य महादशा की अंतर्दशाओं के लिए ग्रंथ महामृत्युंजय जप, सूर्योपासना, दुर्गा सप्तशती पाठ, विष्णु सहस्रनाम, रुद्र जप और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Sun mahadasha the chapter names
+      Mrityunjaya japa, Surya worship, Durga Saptashati recitation, Vishnu Sahasranama, Rudra japa, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 52 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.moon
+  when: {md: moon, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'चंद्र महादशेतील अंतर्दशांसाठी ग्रंथ शिव सहस्रनाम, महामृत्युंजय जप, विष्णू सहस्रनाम, रुद्रजप आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'चंद्र महादशा की अंतर्दशाओं के लिए ग्रंथ शिव सहस्रनाम, महामृत्युंजय जप, विष्णु सहस्रनाम, रुद्र जप और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Moon mahadasha the chapter names Shiva Sahasranama, Mrityunjaya japa,
+      Vishnu Sahasranama, Rudra japa, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 53 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.mars
+  when: {md: mars, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'मंगळ महादशेतील अंतर्दशांसाठी ग्रंथ रुद्रजप, महामृत्युंजय जप, शिव सहस्रनाम, विष्णू सहस्रनाम आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'मंगल महादशा की अंतर्दशाओं के लिए ग्रंथ रुद्र जप, महामृत्युंजय जप, शिव सहस्रनाम, विष्णु सहस्रनाम और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Mars mahadasha the chapter names Rudra japa, Mrityunjaya japa, Shiva
+      Sahasranama, Vishnu Sahasranama, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 54 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.rahu
+  when: {md: rahu, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: राहू महादशेतील अंतर्दशांसाठी ग्रंथ विष्णू सहस्रनाम आणि ऐपतीनुसार दान ही पूरक साधना सांगतो., hi: राहु महादशा की अंतर्दशाओं के लिए ग्रंथ विष्णु सहस्रनाम और सामर्थ्य अनुसार दान को सहायक साधना बताता है।, en: 'Across the sub-periods of the Rahu mahadasha the chapter names Vishnu Sahasranama, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 55 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.jupiter
+  when: {md: jupiter, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'गुरू महादशेतील अंतर्दशांसाठी ग्रंथ रुद्रजप, शिव सहस्रनाम, विष्णू सहस्रनाम, महामृत्युंजय जप, दुर्गा सप्तशती पाठ आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'गुरु महादशा की अंतर्दशाओं के लिए ग्रंथ रुद्र जप, शिव सहस्रनाम, विष्णु सहस्रनाम, महामृत्युंजय जप, दुर्गा सप्तशती पाठ और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Jupiter mahadasha the chapter
+      names Rudra japa, Shiva Sahasranama, Vishnu Sahasranama, Mrityunjaya japa, Durga Saptashati recitation, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 56 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.saturn
+  when: {md: saturn, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'शनी महादशेतील अंतर्दशांसाठी ग्रंथ महामृत्युंजय जप, विष्णू सहस्रनाम, दुर्गा सप्तशती पाठ, शिव सहस्रनाम आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'शनि महादशा की अंतर्दशाओं के लिए ग्रंथ महामृत्युंजय जप, विष्णु सहस्रनाम, दुर्गा सप्तशती पाठ, शिव सहस्रनाम और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Saturn mahadasha the chapter names Mrityunjaya japa,
+      Vishnu Sahasranama, Durga Saptashati recitation, Shiva Sahasranama, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 57 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.mercury
+  when: {md: mercury, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'बुध महादशेतील अंतर्दशांसाठी ग्रंथ विष्णू सहस्रनाम, महामृत्युंजय जप, शिव सहस्रनाम आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'बुध महादशा की अंतर्दशाओं के लिए ग्रंथ विष्णु सहस्रनाम, महामृत्युंजय जप, शिव सहस्रनाम और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Mercury mahadasha the chapter names Vishnu Sahasranama, Mrityunjaya japa, Shiva Sahasranama,
+      and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 58 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.ketu
+  when: {md: ketu, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: 'केतू महादशेतील अंतर्दशांसाठी ग्रंथ दुर्गा सप्तशती पाठ, महामृत्युंजय जप, शिव सहस्रनाम आणि ऐपतीनुसार दान ही पूरक साधना सांगतो.', hi: 'केतु महादशा की अंतर्दशाओं के लिए ग्रंथ दुर्गा सप्तशती पाठ, महामृत्युंजय जप, शिव सहस्रनाम और सामर्थ्य अनुसार दान को सहायक साधना बताता है।', en: 'Across the sub-periods of the Ketu mahadasha the chapter names Durga Saptashati recitation, Mrityunjaya japa, Shiva
+      Sahasranama, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 59 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.dasha.venus
+  when: {md: venus, kind: dasha}
+  polarity: good
+  themes: [practice]
+  part: null
+  text: {mr: शुक्र महादशेतील अंतर्दशांसाठी ग्रंथ दुर्गा सप्तशती पाठ आणि ऐपतीनुसार दान ही पूरक साधना सांगतो., hi: शुक्र महादशा की अंतर्दशाओं के लिए ग्रंथ दुर्गा सप्तशती पाठ और सामर्थ्य अनुसार दान को सहायक साधना बताता है।, en: 'Across the sub-periods of the Venus mahadasha the chapter names Durga Saptashati recitation, and giving within your means, as supportive practices.'}
+  action: *id001
+  source: {work: BPHS, chapter: 60 (Santhanam translation), verses: remedy verses of the chapter, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.amavasya
+  when: {birth: amavasya}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'अमावास्येचा जन्म: ग्रंथ सूर्य-चंद्रांची शांती सांगतो; कुलाचार असल्यास साध्या रूपात करता येते.', hi: 'अमावस्या का जन्म: ग्रंथ सूर्य-चंद्र की शांति बताता है; कुल-परंपरा हो तो सादे रूप में की जा सकती है।', en: 'Born on Amavasya: the text describes a peace rite honouring the Sun and Moon; a simple form may be observed if it is your family custom.'}
+  action: *id001
+  source: {work: BPHS, chapter: 86 (Santhanam translation), verses: 1-9, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.krishna_chaturdashi
+  when: {birth: krishna_chaturdashi}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'कृष्ण चतुर्दशीचा जन्म: ग्रंथ शिवपूजा आणि नवग्रह शांती सांगतो; साध्या रूपात करता येते.', hi: 'कृष्ण चतुर्दशी का जन्म: ग्रंथ शिव-पूजा और नवग्रह शांति बताता है; सादे रूप में की जा सकती है।', en: 'Born on Krishna Chaturdashi: the text describes a Shiva worship and nine-planet peace rite, which a family may keep in a simple form.'}
+  action: *id001
+  source: {work: BPHS, chapter: 87 (Santhanam translation), verses: 1-13, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.bhadra
+  when: {birth: bhadra}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'भद्रा करण किंवा अशुभ योगातील जन्म: ग्रंथ तोच योग पुन्हा येईल तेव्हा विष्णू-शिवपूजा, दीप आणि पिंपळ प्रदक्षिणा सुचवतो.', hi: 'भद्रा करण या अशुभ योग में जन्म: ग्रंथ वही योग लौटने पर विष्णु-शिव पूजा, दीप और पीपल की परिक्रमा सुझाता है।', en: 'Born in Bhadra karana or an inauspicious yoga: the text suggests worship of Vishnu and Shiva, a lamp and circling a peepal tree on a day when the same
+      yoga returns.'}
+  action: *id001
+  source: {work: BPHS, chapter: 88 (Santhanam translation), verses: 1-5, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.sankranti
+  when: {birth: sankranti}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'संक्रांतीच्या वेळचा जन्म: ग्रंथ नवग्रह शांती सांगतो; दरवर्षी त्या दिवशी साधी प्रार्थना करता येते.', hi: 'संक्रांति के समय जन्म: ग्रंथ नवग्रह शांति बताता है; हर वर्ष उस दिन सादी प्रार्थना की जा सकती है।', en: 'Born at a Sankranti: the text describes a nine-planet peace rite; a simple prayer on the same day each year is a gentle way to keep it.'}
+  action: *id001
+  source: {work: BPHS, chapter: 90 (Santhanam translation), verses: 3-18, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.eclipse
+  when: {birth: eclipse}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'ग्रहणकाळातील जन्म: ग्रंथ सूर्य वा चंद्र, राहू आणि नक्षत्रदेवतेची शांती सांगतो.', hi: 'ग्रहण के समय जन्म: ग्रंथ सूर्य या चंद्र, राहु और नक्षत्र-देवता की शांति बताता है।', en: 'Born during an eclipse: the text describes a peace rite for the Sun or Moon with Rahu and the birth star''s deity.'}
+  action: *id001
+  source: {work: BPHS, chapter: 91 (Santhanam translation), verses: 1-14, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.gandanta
+  when: {birth: gandanta}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'गंडांत संधीतील जन्म: ग्रंथ ऐपतीनुसार दानासह शांती सांगतो.', hi: 'गंडांत संधि में जन्म: ग्रंथ सामर्थ्य के अनुसार दान सहित शांति बताता है।', en: 'Born at a gandanta junction: the text describes a peace rite with charity according to one''s means.'}
+  action: *id001
+  source: {work: BPHS, chapter: 92 (Santhanam translation), verses: 1-11, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.abhukta_mula
+  when: {birth: abhukta_mula}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'अभुक्त मूळातील जन्म: ग्रंथ मूळ नक्षत्राची शांती सांगतो; आज अनेक कुटुंबे साधी शांती व प्रार्थना करतात.', hi: 'अभुक्त मूल में जन्म: ग्रंथ मूल शांति बताता है; आज अनेक परिवार सादी शांति और प्रार्थना करते हैं।', en: 'Born in Abhukta Mula: the text describes a detailed Mula peace rite; many families keep a simple shanti and prayer today.'}
+  action: *id001
+  source: {work: BPHS, chapter: 93 (Santhanam translation), verses: 1-20, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: rm.birth.jyeshtha
+  when: {birth: jyeshtha}
+  polarity: care
+  themes: [practice]
+  part: null
+  text: {mr: 'ज्येष्ठा गंडांतातील जन्म: ग्रंथ इंद्रपूजेची शांती सांगतो आणि पूर्ण विधी शक्य नसल्यास साधे दान पुरेसे म्हणतो.', hi: 'ज्येष्ठा गंडांत में जन्म: ग्रंथ इंद्र-पूजा की शांति बताता है और पूरा विधान संभव न हो तो सादा दान पर्याप्त कहता है।', en: 'Born in Jyeshtha gandanta: the text describes a peace rite honouring Indra, and says modest charity is enough when a full rite is not possible.'}
+  action: *id001
+  source: {work: BPHS, chapter: 94 (Santhanam translation), verses: 1-7, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}

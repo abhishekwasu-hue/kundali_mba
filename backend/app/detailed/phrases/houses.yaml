@@ -1,0 +1,14 @@
+title: {mr: "बारा भावांचे जीवनक्षेत्र", hi: "बारह भावों के जीवन-क्षेत्र", en: "Life areas house by house"}
+intro1: {mr: "प्रत्येक भावाची राशी, स्वामी, ग्रह, दृष्टी आणि ग्रंथोक्त फळ.", hi: "हर भाव की राशि, स्वामी, ग्रह, दृष्टि और ग्रंथोक्त फल।", en: "Each house with its sign, lord, planets, aspects and the cited results."}
+intro2: {mr: "आधार आणि लक्ष देण्याच्या बाबी शेजारी शेजारी दिल्या आहेत.", hi: "सहारा और ध्यान देने की बातें साथ-साथ दी गई हैं।", en: "Support and points to tend are shown side by side."}
+head: {mr: "{n} - {name}", hi: "{n} - {name}", en: "{n} - {name}"}
+lord: {mr: "भावेश", hi: "भावेश", en: "Lord"}
+lord_at: {mr: "भावेशाचे स्थान", hi: "भावेश की स्थिति", en: "Lord placed in"}
+occupants: {mr: "भावातील ग्रह", hi: "भाव में ग्रह", en: "Planets in the house"}
+aspects: {mr: "दृष्टी", hi: "दृष्टि", en: "Aspected by"}
+sav: {mr: "सर्वाष्टकवर्ग बिंदू", hi: "सर्वाष्टकवर्ग बिंदु", en: "Sarvashtakavarga points"}
+karaka: {mr: "कारक (बृहत् पाराशर अ. ३२)", hi: "कारक (बृहत् पाराशर अ. ३२)", en: "Karaka (BPHS ch. 32)"}
+moon_note: {mr: "जन्मवेळ अज्ञात असल्याने भाव चंद्रराशीपासून मोजले आहेत.", hi: "जन्म-समय अज्ञात होने से भाव चंद्र राशि से गिने गए हैं।", en: "The birth time is unknown, so houses are counted from the Moon sign."}
+claim: {mr: "{n} भावाचे फळ", hi: "{n} भाव का फल", en: "Results of house {n}"}
+bala: {mr: "भावबळ", hi: "भाव बल", en: "Bhava bala"}
+bala_value: {mr: "{rupas} रूप (१२ पैकी क्रमांक {rank})", hi: "{rupas} रूप (१२ में क्रम {rank})", en: "{rupas} rupas (rank {rank} of 12)"}

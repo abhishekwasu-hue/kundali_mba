@@ -183,6 +183,25 @@ def report(browser, admin: str, user: str) -> None:
     print("OK: buy a report (fake gateway) -> ready -> PDF -> library")
 
 
+def detailed_report(browser, admin: str, user: str) -> None:
+    call("/admin/billing/prices", {"kind": "report", "id": "detailed", "price_paise": 29900}, admin, method="PUT")
+    profile = call("/profiles", {"name": "Asha Test", "birth": BIRTH}, user)["id"]
+    body = {"report_id": "detailed", "profile_ids": [profile], "platform": "web", "lang": "en",
+            "chart_style": "south", "kp": True, "lalkitab": False}  # fmt: skip
+    order = call("/reports/orders", body, user)
+    pay(order["payment"])
+    order_id = order["order"]["id"]
+    until(lambda: call(f"/reports/orders/{order_id}", token=user), lambda o: o.get("status") == "ready", "detailed")
+    document = call(f"/reports/orders/{order_id}/document", token=user)
+    assert document["chart_style"] == "south" and document["sections"], "no document"
+    assert call(f"/reports/orders/{order_id}/pdf", token=user, raw=True)[:4] == b"%PDF"
+    w = Window(browser, user)
+    w.open(f"/reports/document/{order_id}")
+    w.see(NAMES["dpWhatTells"])
+    w.close()
+    print("OK: detailed report -> document on screen -> PDF")
+
+
 def consultation(browser, admin: str, user: str) -> None:
     astro = sign_in("astro@example.com")
     application = {"display_name": "Test Astrologer", "experience_years": 5, "systems": ["parashari"],
@@ -256,6 +275,7 @@ def main() -> None:
         ui_free_screens(browser)
         admin, user = sign_in("owner@example.com"), sign_in("user@example.com")
         report(browser, admin, user)
+        detailed_report(browser, admin, user)
         consultation(browser, admin, user)
         browser.close()
 

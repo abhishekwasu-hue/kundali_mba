@@ -9353,6 +9353,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The best-fitting times do not yet agree on any divisional chart.'**
   String get pastAvailableNone;
+
+  /// No description provided for @reportDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed Birth Chart Report'**
+  String get reportDetailed;
+
+  /// No description provided for @reportDetailedAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'The full chart: all divisional charts, strengths, dashas, Jaimini and house-by-house reading, with sources.'**
+  String get reportDetailedAbout;
+
+  /// No description provided for @dpContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get dpContents;
+
+  /// No description provided for @dpWhatTells.
+  ///
+  /// In en, this message translates to:
+  /// **'What this page tells you'**
+  String get dpWhatTells;
+
+  /// No description provided for @dpSeparateSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a separate system; read it apart from the Parashari analysis.'**
+  String get dpSeparateSystem;
+
+  /// No description provided for @dpSupports.
+  ///
+  /// In en, this message translates to:
+  /// **'Supports'**
+  String get dpSupports;
+
+  /// No description provided for @dpWeakens.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakens'**
+  String get dpWeakens;
+
+  /// No description provided for @dpNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get dpNet;
+
+  /// No description provided for @dpMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Supportive'**
+  String get dpMet;
+
+  /// No description provided for @dpPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Both sides'**
+  String get dpPartly;
+
+  /// No description provided for @dpNotMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs care'**
+  String get dpNotMet;
+
+  /// No description provided for @dpGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourable'**
+  String get dpGood;
+
+  /// No description provided for @dpMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get dpMixed;
+
+  /// No description provided for @dpCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Take care'**
+  String get dpCare;
+
+  /// No description provided for @dpToneGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get dpToneGood;
+
+  /// No description provided for @dpToneMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get dpToneMid;
+
+  /// No description provided for @dpToneLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get dpToneLow;
+
+  /// No description provided for @dpRefMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Required minimum'**
+  String get dpRefMark;
+
+  /// No description provided for @dpSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get dpSource;
+
+  /// No description provided for @dpRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrograde'**
+  String get dpRetro;
+
+  /// No description provided for @dpCombust.
+  ///
+  /// In en, this message translates to:
+  /// **'Combust'**
+  String get dpCombust;
+
+  /// No description provided for @dpExalted.
+  ///
+  /// In en, this message translates to:
+  /// **'Exalted'**
+  String get dpExalted;
+
+  /// No description provided for @dpDebilitated.
+  ///
+  /// In en, this message translates to:
+  /// **'Debilitated'**
+  String get dpDebilitated;
+
+  /// No description provided for @dpLagnaShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Asc'**
+  String get dpLagnaShort;
+
+  /// No description provided for @dpChartStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart style'**
+  String get dpChartStyle;
+
+  /// No description provided for @dpNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'North Indian'**
+  String get dpNorth;
+
+  /// No description provided for @dpSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'South Indian'**
+  String get dpSouth;
+
+  /// No description provided for @dpEast.
+  ///
+  /// In en, this message translates to:
+  /// **'East Indian'**
+  String get dpEast;
+
+  /// No description provided for @dpIncludeKp.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the KP section'**
+  String get dpIncludeKp;
+
+  /// No description provided for @dpIncludeLalKitab.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the Lal Kitab section'**
+  String get dpIncludeLalKitab;
+
+  /// No description provided for @dpOpenReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the report'**
+  String get dpOpenReport;
+
+  /// No description provided for @dpMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More detail'**
+  String get dpMore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

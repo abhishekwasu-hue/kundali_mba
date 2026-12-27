@@ -1,0 +1,28 @@
+title: {mr: संज्ञा आणि पद्धती, hi: शब्दावली और पद्धति, en: Glossary and method}
+intro:
+  - {mr: "पत्रिकेतील संज्ञांचे अर्थ आणि गणितासाठी वापरलेली पद्धत येथे आहे.", hi: "पत्रिका के शब्दों के अर्थ और गणना की पद्धति यहाँ है।", en: "The meaning of the terms and the method used for the calculations."}
+  - {mr: "वेगळी पद्धत वापरल्यास काही आकडे वेगळे येऊ शकतात.", hi: "अलग पद्धति अपनाने पर कुछ अंक अलग आ सकते हैं।", en: "Another method can give slightly different numbers."}
+terms: {mr: संज्ञा, hi: शब्दावली, en: Glossary}
+term: {mr: संज्ञा, hi: शब्द, en: Term}
+meaning: {mr: अर्थ, hi: अर्थ, en: Meaning}
+method: {mr: गणनेची पद्धत, hi: गणना की पद्धति, en: Method}
+ephemeris: {mr: ग्रहगणित, hi: ग्रह गणना, en: Ephemeris}
+ephemeris_value: {mr: "NASA JPL DE440s; भूकेंद्रित, निरयन", hi: "NASA JPL DE440s; भूकेंद्रीय, निरयन", en: "NASA JPL DE440s; geocentric, sidereal"}
+ayanamsa: {mr: अयनांश, hi: अयनांश, en: Ayanamsa}
+nodes: {mr: राहू-केतू, hi: राहु-केतु, en: Lunar nodes}
+true_node: {mr: स्पष्ट (true) पात, hi: स्पष्ट (true) पात, en: True node}
+mean_node: {mr: मध्यम (mean) पात, hi: मध्यम (mean) पात, en: Mean node}
+houses: {mr: भावपद्धत, hi: भाव पद्धति, en: House system}
+houses_value: {mr: "राशी हेच भाव (whole sign); चलित श्रीपती पद्धतीने", hi: "राशि ही भाव (whole sign); चलित श्रीपति पद्धति से", en: "Whole sign; chalit by the Sripati method"}
+year: {mr: दशा वर्ष, hi: दशा वर्ष, en: Dasha year}
+year_value: {mr: "{days} दिवस", hi: "{days} दिन", en: "{days} days"}
+sources: {mr: ग्रंथ आणि आवृत्त्या, hi: ग्रंथ और संस्करण, en: Sources and editions}
+work: {mr: ग्रंथ, hi: ग्रंथ, en: Work}
+edition: {mr: आवृत्ती, hi: संस्करण, en: Edition}
+works:
+  - - {mr: "बृहत् पाराशर होरा शास्त्र", hi: "बृहत् पाराशर होरा शास्त्र", en: "Brihat Parashara Hora Shastra (BPHS)"}
+    - {mr: "आर. संथानम यांचे इंग्रजी भाषांतर", hi: "आर. संथानम का अंग्रेज़ी अनुवाद", en: "English translation by R. Santhanam"}
+  - - {mr: "फलदीपिका", hi: "फलदीपिका", en: "Phaladeepika"}
+    - {mr: "मंत्रेश्वर; प्रत्येक नियमाखालील संदर्भ पाहा", hi: "मंत्रेश्वर; हर नियम के नीचे का संदर्भ देखें", en: "Mantreswara; see each rule's source line"}
+  - - {mr: "सारावली", hi: "सारावली", en: "Saravali"}
+    - {mr: "कल्याण वर्मा; प्रत्येक नियमाखालील संदर्भ पाहा", hi: "कल्याण वर्मा; हर नियम के नीचे का संदर्भ देखें", en: "Kalyana Varma; see each rule's source line"}

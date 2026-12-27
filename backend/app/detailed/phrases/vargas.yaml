@@ -1,0 +1,196 @@
+title:
+  mr: षोडशवर्ग
+  hi: षोडशवर्ग
+  en: The sixteen divisional charts
+intro:
+- mr: प्रत्येक वर्ग कुंडली जीवनातील एका विषयाकडे अधिक बारकाईने पाहण्यासाठी वापरली जाते.
+  hi: हर वर्ग कुंडली जीवन के किसी विषय को बारीकी से देखने के लिए है।
+  en: Each divisional chart looks more closely at one area of life.
+- mr: अनेक वर्गांत स्वराशी किंवा उच्च असलेला ग्रह अधिक बळ दाखवतो.
+  hi: कई वर्गों में स्वराशि या उच्च का ग्रह अधिक बल दिखाता है।
+  en: A planet in its own or exalted sign in many vargas shows more strength.
+source:
+  mr: BPHS अध्याय ७, श्लोक १-८
+  hi: BPHS अध्याय ७, श्लोक १-८
+  en: BPHS ch. 7, v. 1-8
+line:
+  mr: '{varga} कुंडलीवरून {matter} यांचा विचार करतात; अनुकूल स्थिती आधार देते, प्रतिकूल स्थिती अधिक प्रयत्न सुचवते.'
+  hi: '{varga} कुंडली से {matter} का विचार किया जाता है; अनुकूल स्थिति सहारा देती है, प्रतिकूल स्थिति अधिक प्रयास बताती है।'
+  en: The {varga} chart is read for {matter}; a favourable placing supports it, an unfavourable one asks for more effort.
+changes:
+  mr: जन्मवेळेत ±५ मिनिटांचा फरक पडल्यास या वर्गाचे लग्न बदलते.
+  hi: जन्म समय में ±५ मिनट का अंतर होने पर इस वर्ग का लग्न बदलता है।
+  en: The lagna of this varga changes if the birth time differs by ±5 minutes.
+changed_list:
+  mr: '±५ मिनिटांत लग्न बदलणारे वर्ग: {list}'
+  hi: '±५ मिनट में लग्न बदलने वाले वर्ग: {list}'
+  en: 'Vargas whose lagna changes within ±5 minutes: {list}'
+no_time:
+  mr: जन्मवेळ माहीत नसल्याने वर्ग कुंडल्या त्या वर्गातील चंद्रराशीपासून मांडल्या आहेत; त्या तात्पुरत्या समजाव्यात.
+  hi: जन्म समय ज्ञात न होने से वर्ग कुंडलियाँ उस वर्ग की चंद्र राशि से बनाई गई हैं; इन्हें अस्थायी समझें।
+  en: Without a birth time each varga chart is drawn from the Moon's sign in that varga; treat them as provisional.
+summary:
+  mr: ग्रह आणि वर्ग राशी
+  hi: ग्रह और वर्ग राशियाँ
+  en: Planets by varga sign
+count:
+  mr: स्वराशी/उच्च आणि विंशोपक बळ
+  hi: स्वराशि/उच्च और विंशोपक बल
+  en: Own or exalted vargas and vimshopaka strength
+planet:
+  mr: ग्रह
+  hi: ग्रह
+  en: Planet
+own:
+  mr: स्वराशी/उच्च वर्ग (१६ पैकी)
+  hi: स्वराशि/उच्च वर्ग (१६ में से)
+  en: Own/exalted vargas (of 16)
+vimshopaka:
+  mr: विंशोपक (२० पैकी)
+  hi: विंशोपक (२० में से)
+  en: Vimshopaka (of 20)
+rules:
+  bphs.varga.D1:
+    name:
+      mr: लग्न कुंडली
+      hi: लग्न कुंडली
+      en: Rasi
+    matter:
+      mr: शरीर आणि देहयष्टी
+      hi: शरीर और देह-रचना
+      en: the body and physique
+  bphs.varga.D2:
+    name:
+      mr: होरा
+      hi: होरा
+      en: Hora
+    matter:
+      mr: धनसंपत्ती
+      hi: धन-संपत्ति
+      en: wealth
+  bphs.varga.D3:
+    name:
+      mr: द्रेष्काण
+      hi: द्रेष्काण
+      en: Drekkana
+    matter:
+      mr: भावंडांपासून मिळणारे सुख
+      hi: भाई-बहनों से मिलने वाला सुख
+      en: happiness through brothers and sisters
+  bphs.varga.D4:
+    name:
+      mr: चतुर्थांश
+      hi: चतुर्थांश
+      en: Chaturthamsa
+    matter:
+      mr: भाग्य
+      hi: भाग्य
+      en: fortunes
+  bphs.varga.D7:
+    name:
+      mr: सप्तमांश
+      hi: सप्तमांश
+      en: Saptamsa
+    matter:
+      mr: पुत्र आणि नातवंडे
+      hi: पुत्र और पौत्र
+      en: children and grandchildren
+  bphs.varga.D9:
+    name:
+      mr: नवमांश
+      hi: नवांश
+      en: Navamsa
+    matter:
+      mr: जोडीदार
+      hi: जीवनसाथी
+      en: the spouse
+  bphs.varga.D10:
+    name:
+      mr: दशमांश
+      hi: दशमांश
+      en: Dasamsa
+    matter:
+      mr: अधिकार आणि पद
+      hi: अधिकार और पद
+      en: power and position
+  bphs.varga.D12:
+    name:
+      mr: द्वादशांश
+      hi: द्वादशांश
+      en: Dvadasamsa
+    matter:
+      mr: आई-वडील
+      hi: माता-पिता
+      en: parents
+  bphs.varga.D16:
+    name:
+      mr: षोडशांश
+      hi: षोडशांश
+      en: Shodasamsa
+    matter:
+      mr: वाहनांपासून होणारे लाभ आणि अडचणी
+      hi: वाहनों से होने वाले लाभ और कठिनाइयाँ
+      en: benefits and difficulties through conveyances
+  bphs.varga.D20:
+    name:
+      mr: विंशांश
+      hi: विंशांश
+      en: Vimsamsa
+    matter:
+      mr: उपासना
+      hi: उपासना
+      en: worship
+  bphs.varga.D24:
+    name:
+      mr: चतुर्विंशांश
+      hi: चतुर्विंशांश
+      en: Chaturvimsamsa
+    matter:
+      mr: विद्या
+      hi: विद्या
+      en: learning
+  bphs.varga.D27:
+    name:
+      mr: सप्तविंशांश
+      hi: सप्तविंशांश
+      en: Saptavimsamsa
+    matter:
+      mr: बलस्थाने आणि कमकुवत बाजू
+      hi: बल और दुर्बलता
+      en: strengths and weaknesses
+  bphs.varga.D30:
+    name:
+      mr: त्रिंशांश
+      hi: त्रिंशांश
+      en: Trimsamsa
+    matter:
+      mr: प्रतिकूल फल आणि सावधगिरीच्या बाबी
+      hi: प्रतिकूल फल और सावधानी की बातें
+      en: unfavourable results to be careful about
+  bphs.varga.D40:
+    name:
+      mr: खवेदांश
+      hi: खवेदांश
+      en: Khavedamsa
+    matter:
+      mr: शुभ आणि अशुभ परिणाम
+      hi: शुभ और अशुभ परिणाम
+      en: auspicious and inauspicious effects
+  bphs.varga.D45:
+    name:
+      mr: अक्षवेदांश
+      hi: अक्षवेदांश
+      en: Akshavedamsa
+    matter:
+      mr: सर्व बाबींचे संकेत
+      hi: सभी विषयों के संकेत
+      en: indications on all matters
+  bphs.varga.D60:
+    name:
+      mr: षष्ट्यंश
+      hi: षष्ट्यंश
+      en: Shashtiamsa
+    matter:
+      mr: सर्व बाबींचे संकेत
+      hi: सभी विषयों के संकेत
+      en: indications on all matters

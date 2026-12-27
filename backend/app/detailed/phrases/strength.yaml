@@ -1,0 +1,89 @@
+words:
+  title: {mr: ग्रहबळ आणि भावबळ, hi: ग्रह बल और भाव बल, en: Planet and house strength}
+  intro1: {mr: 'हे पान प्रत्येक ग्रहाचे षड्बळ आणि प्रत्येक भावाचे भावबळ आकड्यांत दाखवते.', hi: 'यह पृष्ठ हर ग्रह का षड्बल और हर भाव का भाव बल अंकों में दिखाता है।', en: 'This page gives, in numbers, the six-fold strength of each planet and the strength of each house.'}
+  intro2: {mr: 'आकडे कमी-जास्त असणे म्हणजे कुठे आधार सहज मिळतो आणि कुठे सराव व काळजी उपयोगी ठरते, एवढेच.', hi: 'अंक का कम या अधिक होना केवल यह बताता है कि कहाँ सहारा सहज है और कहाँ अभ्यास और ध्यान काम आएगा।', en: 'A higher or lower figure only shows where support comes easily and where practice and attention help.'}
+  no_time: {mr: 'षड्बळ, भावबळ आणि इष्ट-कष्ट जन्मवेळेवर अवलंबून असतात; जन्मवेळ माहीत नसल्याने ते दिलेले नाहीत.', hi: 'षड्बल, भाव बल और इष्ट-कष्ट जन्म समय पर निर्भर हैं; समय ज्ञात न होने से वे नहीं दिए गए हैं।', en: 'Shadbala, bhava bala and Ishta-Kashta depend on the birth time, which is unknown, so they are not given.'}
+  shadbala: {mr: षड्बळ (विरूपा), hi: षड्बल (विरूपा), en: Shadbala (virupas)}
+  bars: {mr: आवश्यक बळाशी प्रमाण, hi: आवश्यक बल से अनुपात, en: Ratio to the required strength}
+  component: {mr: घटक, hi: घटक, en: Component}
+  uchcha: {mr: उच्च बळ, hi: उच्च बल, en: Uchcha}
+  saptavargaja: {mr: सप्तवर्गज बळ, hi: सप्तवर्गज बल, en: Saptavargaja}
+  ojayugma: {mr: ओजयुग्म बळ, hi: ओजयुग्म बल, en: Ojayugma}
+  kendradi: {mr: केंद्रादि बळ, hi: केंद्रादि बल, en: Kendradi}
+  drekkana: {mr: द्रेष्काण बळ, hi: द्रेष्काण बल, en: Drekkana}
+  sthana: {mr: स्थान बळ (एकूण), hi: स्थान बल (कुल), en: Sthana bala (sum)}
+  dig: {mr: दिग्बळ, hi: दिग्बल, en: Dig bala}
+  natonnata: {mr: नतोन्नत बळ, hi: नतोन्नत बल, en: Natonnata}
+  paksha: {mr: पक्ष बळ, hi: पक्ष बल, en: Paksha}
+  tribhaga: {mr: त्रिभाग बळ, hi: त्रिभाग बल, en: Tribhaga}
+  abda: {mr: वर्षेश बळ, hi: वर्षेश बल, en: Year lord}
+  masa: {mr: मासेश बळ, hi: मासेश बल, en: Month lord}
+  vara: {mr: वारेश बळ, hi: वारेश बल, en: Day lord}
+  hora: {mr: होरेश बळ, hi: होरेश बल, en: Hora lord}
+  ayana: {mr: अयन बळ, hi: अयन बल, en: Ayana}
+  yuddha: {mr: युद्ध बळ, hi: युद्ध बल, en: Planetary war}
+  kala: {mr: काल बळ (एकूण), hi: काल बल (कुल), en: Kala bala (sum)}
+  cheshta: {mr: चेष्टा बळ, hi: चेष्टा बल, en: Cheshta bala}
+  naisargika: {mr: नैसर्गिक बळ, hi: नैसर्गिक बल, en: Naisargika bala}
+  drik: {mr: दृक् बळ, hi: दृक् बल, en: Drik bala}
+  total: {mr: एकूण विरूपा, hi: कुल विरूपा, en: Total virupas}
+  rupas: {mr: रूप, hi: रूप, en: Rupas}
+  required: {mr: आवश्यक रूप, hi: आवश्यक रूप, en: Required rupas}
+  ratio: {mr: प्रमाण, hi: अनुपात, en: Ratio}
+  rank: {mr: क्रम, hi: क्रम, en: Rank}
+  bhava: {mr: भावबळ (विरूपा), hi: भाव बल (विरूपा), en: Bhava bala (virupas)}
+  house: {mr: भाव, hi: भाव, en: House}
+  sign: {mr: मध्यराशी, hi: मध्य राशि, en: Sign of middle}
+  lord: {mr: भावेश, hi: भावेश, en: Lord}
+  lord_bala: {mr: भावेश बळ, hi: भावेश बल, en: Lord's strength}
+  bdig: {mr: भाव दिग्बळ, hi: भाव दिग्बल, en: Directional}
+  drishti: {mr: दृष्टी बळ, hi: दृष्टि बल, en: Aspects}
+  occupant: {mr: स्थित ग्रह, hi: स्थित ग्रह, en: Occupants}
+  rising: {mr: उदय बळ, hi: उदय बल, en: Rising sign}
+  bhava_note: {mr: 'भावमध्य श्रीपती पद्धतीचे. आधार: बृ.पा.हो.शा. अध्याय २७, श्लोक २६-३१.', hi: 'भाव मध्य श्रीपति पद्धति से। आधार: बृ.पा.हो.शा. अध्याय २७, श्लोक २६-३१।', en: 'House middles by the Sripati method. Source: BPHS ch. 27 v. 26-31.'}
+  ishta_t: {mr: इष्ट आणि कष्ट फल, hi: इष्ट और कष्ट फल, en: Ishta and Kashta phala}
+  ishta: {mr: इष्ट, hi: इष्ट, en: Ishta}
+  kashta: {mr: कष्ट, hi: कष्ट, en: Kashta}
+  avastha_t: {mr: ग्रहांच्या अवस्था, hi: ग्रहों की अवस्थाएँ, en: Avasthas of the planets}
+  baladi: {mr: बालादि अवस्था, hi: बालादि अवस्था, en: Baladi state}
+  jagradadi: {mr: जाग्रदादि अवस्था, hi: जाग्रदादि अवस्था, en: Waking state}
+  jagrat: {mr: जागृत, hi: जाग्रत, en: Awake}
+  swapna: {mr: स्वप्न, hi: स्वप्न, en: Dreaming}
+  sushupti: {mr: सुषुप्ती, hi: सुषुप्ति, en: Asleep}
+rules:
+  - id: sb.met
+    source: BPHS ch. 27 v. 32-33
+    polarity: good
+    text: {mr: '{planets}: आवश्यक षड्बळ पूर्ण आहे, त्यामुळे या ग्रहांच्या विषयांना भक्कम आधार मिळतो; तो टिकवण्यासाठी सातत्यपूर्ण प्रयत्न लागतोच.', hi: '{planets}: आवश्यक षड्बल पूरा है, इसलिए इन ग्रहों के विषयों को मज़बूत सहारा मिलता है; इसे बनाए रखने के लिए लगातार प्रयास भी चाहिए।', en: '{planets}: the required strength is met, so their matters have firm support; steady effort is still what turns it into results.'}
+  - id: sb.below
+    source: BPHS ch. 27 v. 32-33
+    polarity: mixed
+    text: {mr: '{planets}: षड्बळ आवश्यक मर्यादेपेक्षा कमी आहे; या विषयांत नियोजन आणि सराव जास्त उपयोगी ठरतात, आणि तसे केल्यास चांगली प्रगती होऊ शकते.', hi: '{planets}: षड्बल आवश्यक सीमा से कम है; इन विषयों में योजना और अभ्यास अधिक काम आते हैं, और ऐसा करने पर अच्छी प्रगति हो सकती है।', en: '{planets}: strength is below the required figure; planning and practice count for more here, and with them good progress is possible.'}
+  - id: bb.top
+    source: BPHS ch. 28 v. 15-20
+    polarity: good
+    text: {mr: 'सर्वाधिक भावबळ {house} (भाव {n}) मध्ये आहे: या क्षेत्रात कामे तुलनेने सहज पुढे जाऊ शकतात; फळ भावेशाच्या बळासह पाहावे.', hi: 'सबसे अधिक भाव बल {house} (भाव {n}) में है: इस क्षेत्र में काम अपेक्षाकृत सहज आगे बढ़ सकते हैं; फल को भावेश के बल के साथ देखें।', en: 'The highest bhava bala is in the {house} (house {n}): matters there may move more easily; read the result together with the strength of its lord.'}
+  - id: bb.low
+    source: BPHS ch. 28 v. 15-20
+    polarity: care
+    text: {mr: 'सर्वात कमी भावबळ {house} (भाव {n}) मध्ये आहे: येथे संयम आणि नियमित लक्ष उपयोगी ठरते, आणि सावध प्रयत्नांनी फळ सुधारू शकते.', hi: 'सबसे कम भाव बल {house} (भाव {n}) में है: यहाँ धैर्य और नियमित ध्यान काम आते हैं, और सोचे-समझे प्रयास से फल बेहतर हो सकता है।', en: 'The lowest bhava bala is in the {house} (house {n}): patience and regular attention help here, and careful effort can improve the result.'}
+  - id: ik.ishta
+    source: BPHS ch. 28 v. 6
+    polarity: good
+    text: {mr: '{planets}: इष्ट फल कष्ट फलापेक्षा जास्त आहे, म्हणून यांचा कल अनुकूलतेकडे आहे; तरी दशा आणि स्थानही पाहावे लागते.', hi: '{planets}: इष्ट फल कष्ट फल से अधिक है, इसलिए इनका झुकाव अनुकूलता की ओर है; फिर भी दशा और स्थान भी देखना पड़ता है।', en: '{planets}: Ishta exceeds Kashta, so their tendency leans to the helpful side; dasha and placement still matter.'}
+  - id: ik.kashta
+    source: BPHS ch. 28 v. 6
+    polarity: mixed
+    text: {mr: '{planets}: कष्ट फल इष्ट फलापेक्षा जास्त आहे; यांचे फळ जास्त मेहनतीनंतर मिळू शकते आणि शिस्त हा चांगला आधार ठरतो.', hi: '{planets}: कष्ट फल इष्ट फल से अधिक है; इनका फल अधिक मेहनत के बाद मिल सकता है और अनुशासन अच्छा सहारा बनता है।', en: '{planets}: Kashta exceeds Ishta; their results may come after more work, and discipline is a good support.'}
+  - id: jg.jagrat
+    source: BPHS ch. 45 v. 5-6
+    polarity: good
+    text: {mr: '{planets}: जागृत अवस्था, म्हणून फळ पूर्ण देण्याची क्षमता मानली आहे; त्याचा चांगला वापर आपल्या कृतीवर अवलंबून आहे.', hi: '{planets}: जाग्रत अवस्था, इसलिए पूरा फल देने की क्षमता मानी गई है; उसका अच्छा उपयोग आपके कर्म पर निर्भर है।', en: '{planets}: awake, so able to give the full result; making good use of it depends on what you do.'}
+  - id: jg.swapna
+    source: BPHS ch. 45 v. 5-6
+    polarity: mixed
+    text: {mr: '{planets}: स्वप्न अवस्था, म्हणून फळ मध्यम; नियमित सरावाने त्यात भर घालता येते.', hi: '{planets}: स्वप्न अवस्था, इसलिए फल मध्यम; नियमित अभ्यास से उसमें बढ़ोतरी की जा सकती है।', en: '{planets}: dreaming, so a middling result; regular practice can add to it.'}
+  - id: jg.sushupti
+    source: BPHS ch. 45 v. 5-6
+    polarity: care
+    text: {mr: '{planets}: सुषुप्त अवस्था, म्हणून ग्रंथानुसार या अवस्थेचे स्वतःचे फळ कमी; इतर बळ असल्यास आधार राहतो आणि जागरूक प्रयत्न मदत करतात.', hi: '{planets}: सुषुप्ति अवस्था, इसलिए ग्रंथ के अनुसार इस अवस्था का अपना फल कम है; अन्य बल होने पर सहारा बना रहता है और सजग प्रयास मदद करता है।', en: '{planets}: asleep, so by the text this state adds little of its own; other strengths still support, and conscious effort helps.'}

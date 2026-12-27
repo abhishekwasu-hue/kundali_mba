@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t("reportDetailed") }}: {{ doc.name }}</title>
+<style>
+{{ font_css }}
+:root { --text: #1D2040; --muted: #555A78; --line: #C9C3B6; --primary: #A9540B; --teal: #00727F;
+  --good: #1B6B2A; --good-bg: #DDF0DE; --mid: #7A5000; --mid-bg: #FCEFC7; --low: #A3330F; --low-bg: #FBE0D6; }
+@page {
+  size: A4; margin: 16mm 14mm 16mm;
+  @top-left { content: "{{ t('appName') }}"; font: 9pt Mukta; color: #555A78; }
+  @top-right { content: "{{ css(doc.name) }}"; font: 9pt Mukta; color: #555A78; }
+  @bottom-left { content: "{{ t('shortDisclaimer') }}"; font: 8pt Mukta; color: #555A78; }
+  @bottom-right { content: "{{ t('page') }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 8pt Mukta; color: #555A78; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--text); line-height: 1.45; overflow-wrap: break-word;
+  font-family: {{ "Inter, Mukta" if lang == "en" else "Mukta, Inter" }}, sans-serif;
+  font-size: {{ "10.5pt" if lang == "en" else "12pt" }}; }
+h1, h2, h3, h4 { font-family: {{ "Inter" if lang == "en" else ("'Tiro " ~ lang ~ "', Mukta") | safe }}, serif;
+  line-height: 1.35; padding-top: .15em; break-after: avoid; margin: .8em 0 .4em; }
+h1 { color: var(--primary); font-size: 1.9em; margin-top: 0; }
+h2 { color: var(--teal); font-size: 1.45em; border-bottom: 2px solid var(--line); margin-top: 0; }
+h3 { color: var(--primary); font-size: 1.15em; }
+h4 { font-size: 1.05em; }
+p { margin: .35em 0; orphans: 3; widows: 3; }
+section + section { break-before: page; }
+.keep { break-inside: avoid; }
+.newpage { break-before: page; }
+.intro, .system { border: 1.5px solid var(--teal); border-radius: 6px; padding: 6px 10px; margin: 0 0 .8em; break-inside: avoid; }
+.intro strong { color: var(--teal); }
+.system { border-style: dashed; border-color: var(--primary); font-weight: 700; }
+.scroll { overflow-x: auto; margin: .5em 0; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 700; padding: 2px 0; break-after: avoid; }
+thead { display: table-header-group; }
+table.short { break-inside: avoid; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 2px 5px; text-align: left; vertical-align: top; }
+th { background: #EFEBE2; }
+table.cols-7 { font-size: .85em; }
+table.cols-10 { font-size: .72em; }
+table.cols-14 { font-size: .62em; }
+table.cols-10 th, table.cols-10 td, table.cols-14 th, table.cols-14 td { padding: 1px 2px; }
+tr.marked td { font-weight: 700; background: #F3F0FA; }
+tr.marked td:first-child::before { content: "● "; }
+.good { background: var(--good-bg); color: var(--good); }
+.mid { background: var(--mid-bg); color: var(--mid); }
+.low { background: var(--low-bg); color: var(--low); }
+.tonekey, .chartkey, .source, .note-small { font-size: .82em; color: var(--muted); }
+.tonekey span, .chartkey span { display: inline-block; margin-right: .9em; white-space: nowrap; }
+.kv th { width: 34%; font-weight: 700; background: none; }
+.rule { border-left: 4px solid var(--line); padding: 1px 0 1px 8px; margin: .5em 0; break-inside: avoid; }
+.rule.pol-good { border-left-color: var(--good); }
+.rule.pol-mixed { border-left: 4px double var(--mid); }
+.rule.pol-care { border-left: 4px dashed var(--low); }
+.badge { display: inline-block; border: 1px solid currentcolor; border-radius: 4px; padding: 0 5px; font-size: .8em; font-weight: 700; margin-right: .4em; }
+.claim { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; margin: .7em 0; }
+.claim h4 { margin-top: .3em; }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.net { font-weight: 700; }
+.dense { font-size: {{ "8.6pt" if lang == "en" else "9.6pt" }}; line-height: 1.3; }
+.dense.cols2 { column-count: 2; column-gap: 6mm; }
+.dense.cols3 { column-count: 3; column-gap: 5mm; }
+.claimkey span { white-space: normal; }
+.dense h3, .dense h4 { margin: .5em 0 .2em; font-size: 1.15em; }
+.dense p { margin: .1em 0; }
+.dense .scroll { margin: .2em 0 .5em; }
+.dense th, .dense td { padding: 0 3px; line-height: 1.22; }
+.dense caption { padding: 0; }
+.dense.cols2 table, .dense.cols3 table { font-size: .9em; }
+.dense.cols2 td, .dense.cols3 td { overflow-wrap: normal; padding: 0 2px; }
+.dense .claim { padding: 1px 6px; margin: 0 0 4px; border-radius: 4px; }
+.dense .claim h4 { margin: .1em 0; font-size: 1.08em; }
+.dense .sides { gap: 6px; }
+.dense .rule { margin: 1px 0 3px; padding: 0 0 0 5px; border-left-width: 3px; }
+.dense .rule .src { color: var(--muted); }
+.dense .collapse { font-size: 1em; margin: 0; border-top: 0; padding-top: 0; }
+.dense .chart svg, .dense .chart.single svg { max-width: 68mm; }
+.dense .chart .note-small { display: none; }
+.dense .grid { margin: .1em 0; gap: 2px 14px; }
+.dense .chartkey, .dense .tonekey { margin: .15em 0; }
+.collapse { font-size: .82em; border-top: 1px dotted var(--line); padding-top: 3px; margin: .6em 0; }
+.collapse > .summary { font-weight: 700; color: var(--muted); }
+.grid { display: grid; gap: 6px 14px; margin: .4em 0; break-inside: avoid; }
+.grid + .grid { break-before: page; }
+.chart { text-align: center; break-inside: avoid; min-width: 0; }
+.chart .title { font-weight: 700; }
+.chart svg { width: 100%; max-width: 82mm; height: auto; }
+.chart.single svg { max-width: 100mm; }
+.grid.n1 svg { max-width: 105mm; }
+.frame { fill: none; stroke: var(--text); stroke-width: 1.3; }
+svg .p { font-weight: 700; fill: var(--text); font-family: {{ "Inter" if lang == "en" else "Mukta, Inter" }}, sans-serif; }
+svg .n { font-size: 10px; fill: var(--muted); font-family: {{ "Inter" if lang == "en" else "Mukta, Inter" }}, sans-serif; }
+svg .pt { stroke: var(--text); stroke-width: 1.2; }
+svg .pt.good { fill: var(--good-bg); }
+svg .pt.mid { fill: var(--mid-bg); }
+svg .pt.low { fill: var(--low-bg); stroke-dasharray: 3 3; }
+svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
+.bar { display: grid; grid-template-columns: 9em minmax(0, 1fr) 9em; gap: 8px; align-items: center; margin: 3px 0; break-inside: avoid; }
+.track { position: relative; height: 13px; background: #EDEAF0; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; }
+.fill.good { background: #2E7D32; }
+.fill.mid { background: repeating-linear-gradient(90deg, #C58A00 0 6px, #E7BC52 6px 9px); }
+.fill.low { background: repeating-linear-gradient(45deg, #C0451F 0 3px, #F1B7A3 3px 6px); }
+.ref { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 2px solid var(--text); }
+.legend { font-size: .85em; margin: .5em 0; }
+.legend span { display: inline-block; margin-right: 1.1em; }
+.toc { list-style: none; padding: 0; }
+.toc li { padding: {{ "3px" if lang == "en" else "0" }} 0; border-bottom: 1px dotted var(--line); }
+.toc a { color: var(--text); text-decoration: none; display: block; }
+.cover h1 { overflow-wrap: anywhere; }
+@media screen {
+  .dense { font-size: .9em; }
+  .dense.cols2, .dense.cols3 { column-count: 1; }  /* columns are for paper */
+  body { padding: 12px; max-width: 800px; margin: auto; }
+  section + section { border-top: 3px solid var(--line); margin-top: 24px; padding-top: 12px; }
+  .scroll table { width: max-content; min-width: 100%; font-size: .9em; }
+  .scroll th, .scroll td { max-width: 16em; }
+}
+@media screen and (max-width: 600px) {
+  .grid, .sides { grid-template-columns: minmax(0, 1fr) !important; }
+  .bar { grid-template-columns: 6em minmax(0, 1fr) 6.5em; }
+}
+</style>
+</head>
+<body>
+
+{% macro chartkey() %}
+<p class="chartkey">{% for symbol, meaning in key %}<span><b>{{ symbol }}</b> {{ meaning }}</span>{% endfor %}</p>
+{% endmacro %}
+
+{% macro figure(c, extra="") %}
+<div class="chart {{ extra }}">
+  <div class="title">{{ c.title }}{% if c.mark %} *{% endif %}</div>
+  {{ chart(c) }}
+  {% if c.mark %}<div class="note-small">* {{ c.mark }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro rule(b) %}
+<div class="rule pol-{{ b.polarity }}">
+  <span class="badge">{{ polarity[b.polarity][0] }} {{ polarity[b.polarity][1] }}</span>{{ b.text }}
+  <div class="source">{{ t("dpSource") }}: {{ b.source }}</div>
+  {% if b.detail %}<div class="note-small">{{ b.detail }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro compact(b, shown) %}
+{# small print: the mark stands for the badge (the key explains it); source and action follow in the same paragraph #}
+<div class="rule pol-{{ b.polarity }}"><b title="{{ polarity[b.polarity][1] }}">{{ polarity[b.polarity][0] }}</b>
+  {{ b.text }} <span class="src">({{ b.source }})</span>{% if b.detail and b.detail not in shown %} <i>{{ b.detail }}</i>{% set _ = shown.append(b.detail) %}{% endif %}</div>
+{% endmacro %}
+
+{% macro claimkey() %}
+<p class="chartkey claimkey">{% for k, v in statuses.items() %}<span><b>{{ v[0] }} {{ v[1] }}</b> {{ usual[k] }}</span> {% endfor %}
+{% for k, v in polarity.items() %}<span><b>{{ v[0] }}</b> {{ v[1] }}</span>{% endfor %}
+<span>{{ t("dpSupports") }} | {{ t("dpWeakens") }}</span></p>
+{% endmacro %}
+
+{% macro block(b) %}
+{% set cls = ("newpage " if b.page_break else "") ~ ("keep" if b.keep else "") %}
+<div class="{{ cls }}">
+{% if b.type == "heading" %}
+  {% if b.level == 2 %}<h3>{{ b.text }}</h3>{% else %}<h4>{{ b.text }}</h4>{% endif %}
+{% elif b.type == "note" %}
+  <p>{{ b.text }}</p>
+{% elif b.type == "rule" %}
+  {% if b.dense %}{{ compact(b, []) }}{% else %}{{ rule(b) }}{% endif %}
+{% elif b.type == "claim" and b.dense %}
+  {% set shown = [] %}
+  <div class="claim keep">
+    <h4>{{ statuses[b.status][0] }} {{ statuses[b.status][1] }}: {{ b.title }}</h4>
+    {% if b["for"] and b.against %}
+    <div class="sides">
+      <div>{% for r in b["for"] %}{{ compact(r, shown) }}{% endfor %}</div>
+      <div>{% for r in b.against %}{{ compact(r, shown) }}{% endfor %}</div>
+    </div>
+    {% else %}
+      {% for r in (b["for"] or b.against) %}{{ compact(r, shown) }}{% endfor %}
+    {% endif %}
+    {% if b.net != usual[b.status] %}<p class="net">{{ t("dpNet") }}: {{ b.net }}</p>{% endif %}
+  </div>
+{% elif b.type == "claim" %}
+  <div class="claim">
+    <h4><span class="badge">{{ statuses[b.status][0] }} {{ statuses[b.status][1] }}</span>{{ b.title }}</h4>
+    <div class="sides">
+      <div><b>{{ t("dpSupports") }}</b>{% for r in b["for"] %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
+      <div><b>{{ t("dpWeakens") }}</b>{% for r in b.against %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
+    </div>
+    <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
+  </div>
+{% elif b.type == "kv" %}
+  <table class="kv"><tbody>{% for k, v in b.rows %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>
+{% elif b.type == "table" %}
+  {% set n = b["head"] | length %}
+  <div class="scroll">
+  <table class="{{ 'short ' if b.rows | length <= 14 else '' }}{{ 'cols-14' if n >= 14 else 'cols-10' if n >= 10 else 'cols-7' if n >= 7 else '' }}">
+    {% if b.caption %}<caption>{{ b.caption }}</caption>{% endif %}
+    <thead><tr>{% for h in b["head"] %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in b.rows %}
+      <tr{% if loop.index0 in b.marked %} class="marked"{% endif %}>
+      {% for cell in row %}
+        {% if cell is mapping %}<td{% if cell.tone %} class="{{ cell.tone }}"{% endif %}>{% if cell.tone %}{{ tones[cell.tone] }} {% endif %}{{ cell.v }}</td>
+        {% else %}<td>{{ cell }}</td>{% endif %}
+      {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if has_tones(b.rows) %}<p class="tonekey"><span>▲ {{ t("dpToneGood") }}</span><span>■ {{ t("dpToneMid") }}</span><span>▼ {{ t("dpToneLow") }}</span></p>{% endif %}
+{% elif b.type == "chart" %}
+  {{ figure(b, "single") }}{{ chartkey() }}
+{% elif b.type == "grid" %}
+  {# at most four charts a page, each page with its own key #}
+  {% for page in b["items"] | batch(per_page) %}
+  <div class="grid n{{ page | length }}" style="grid-template-columns: repeat({{ b.columns if page | length > 1 else 1 }}, minmax(0, 1fr))">
+    {% for c in page %}{{ figure(c) }}{% endfor %}
+    <div style="grid-column: 1 / -1">{{ chartkey() }}</div>
+  </div>
+  {% endfor %}
+{% elif b.type == "bars" %}
+  <h4>{{ b.title }}</h4>
+  {% for r in b.rows %}
+    {% set top = [r.max, r.value, r.ref or 0, 0.000001] | max %}
+    <div class="bar"><span>{{ r.label }}</span>
+      <span class="track"><span class="fill {{ r.tone }}" style="width: {{ ([r.value, 0] | max) / top * 100 }}%"></span>
+      {% if r.ref is not none %}<span class="ref" style="left: {{ r.ref / top * 100 }}%"></span>{% endif %}</span>
+      <span>{{ tones[r.tone] }} {{ num("%g" | format(r.value)) }}{% if r.ref is not none %} / {{ num("%g" | format(r.ref)) }}{% endif %}</span>
+    </div>
+  {% endfor %}
+  <p class="tonekey"><span>▲ {{ t("dpToneGood") }}</span><span>■ {{ t("dpToneMid") }}</span><span>▼ {{ t("dpToneLow") }}</span>{% if b.rows | selectattr("ref", "ne", none) | list %}<span>| {{ t("dpRefMark") }}</span>{% endif %}</p>
+{% elif b.type == "legend" %}
+  <p class="legend">{% for symbol, meaning in b["items"] %}<span><b>{{ symbol }}</b> {{ meaning }}</span>{% endfor %}</p>
+{% elif b.type == "collapse" %}
+  <div class="collapse"><div class="summary">{{ b.summary }}</div>{% for child in b.blocks %}{{ block(child) }}{% endfor %}</div>
+{% endif %}
+</div>
+{% endmacro %}
+
+{% macro toc() %}
+<h3>{{ t("dpContents") }}</h3>
+<ul class="toc">
+{% for s in doc.sections %}<li><a href="#sec-{{ s.id }}">{{ num(loop.index) }}. {{ s.title }}</a></li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% if not doc.sections or doc.sections[0].id != "cover" %}
+<section class="cover"><h1>{{ t("reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{{ toc() }}</section>
+{% endif %}
+{% for s in doc.sections %}
+<section id="sec-{{ s.id }}"{% if s.id == "cover" %} class="cover"{% endif %}>
+  {% if s.id == "cover" %}<h1>{{ t("reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{% else %}<h2>{{ num(loop.index) }}. {{ s.title }}</h2>{% endif %}
+  {% if s.system %}<p class="system">{{ t("dpSeparateSystem") }}</p>{% endif %}
+  {% if s.intro %}<div class="intro"><strong>{{ t("dpWhatTells") }}</strong>{% for line in s.intro %}<p>{{ line }}</p>{% endfor %}</div>{% endif %}
+  {% set keyed = [] %}
+  {% for dense, newpage, group in runs(s.blocks) %}
+    {% if dense and not keyed and group | selectattr("type", "eq", "claim") | list %}{{ claimkey() }}{% set _ = keyed.append(1) %}{% endif %}
+    <div class="{{ 'dense cols' ~ dense if dense else '' }}{{ ' newpage' if newpage else '' }}">
+    {% for b in group %}{{ block(b) }}{% endfor %}
+    {% if dense and group | selectattr("type", "eq", "grid") | list %}{% for c in (group | selectattr("type", "eq", "grid") | first)["items"] | selectattr("mark") | list %}{% if loop.first %}<p class="chartkey">* {{ c.mark }}</p>{% endif %}{% endfor %}{% endif %}
+    </div>
+  {% endfor %}
+  {% if s.id == "cover" %}{{ toc() }}{% endif %}
+</section>
+{% endfor %}
+</body>
+</html>

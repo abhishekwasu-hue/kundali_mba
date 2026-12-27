@@ -1,0 +1,552 @@
+# House results. BPHS ch. 12-23 (Santhanam), paraphrased; health, death and marriage-loss verses are left out (B520).
+- id: hr.01.a
+  when:
+    house: 1
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [self]
+  part: null
+  text: {mr: लग्नेश केंद्र किंवा त्रिकोणात असल्याने शारीरिक सुख आणि जोम यांना चांगला आधार मिळतो., hi: लग्नेश के केंद्र या त्रिकोण में होने से शारीरिक सुख और ऊर्जा को अच्छा सहारा मिलता है।, en: 'With the lagna lord in an angle or trine, physical comfort and vitality are well supported.'}
+  action: &id001 {mr: 'या महिन्यासाठी झोप, जेवण आणि हालचालीच्या वेळा ठरवा.', hi: 'इस महीने के लिए नींद, भोजन और व्यायाम का समय तय करें।', en: 'Fix sleep, meal and movement times for this month.'}
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.01.b
+  when:
+    house: 1
+    lord_group: [dusthana]
+  polarity: care
+  themes: [self]
+  part: null
+  text: {mr: 'लग्नेश ६, ८ किंवा १२ व्या स्थानी असल्याने शरीरस्वास्थ्यासाठी नियमित दिनचर्या हवी.', hi: 'लग्नेश के ६, ८ या १२वें भाव में होने से शारीरिक सुख के लिए नियमित दिनचर्या चाहिए।', en: 'The lagna lord in the 6th, 8th or 12th asks for a steady routine to keep physical comfort up.'}
+  action: *id001
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.01.c
+  when:
+    house: 1
+    lord_dignity: [debilitated]
+  polarity: care
+  themes: [self]
+  part: null
+  text: {mr: 'लग्नेश राशीने दुर्बल असल्याने विश्रांती, आहार आणि व्यायामाकडे अधिक लक्ष हवे.', hi: 'लग्नेश के राशि से कमज़ोर होने पर विश्राम, आहार और व्यायाम पर अधिक ध्यान चाहिए।', en: 'A lagna lord that is weak by sign calls for extra attention to rest, food and exercise.'}
+  action: *id001
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.01.d
+  when: {house: 1, benefic_in_kendra_trikona: true}
+  polarity: good
+  themes: [self]
+  part: null
+  text: {mr: शुभ ग्रह केंद्र किंवा त्रिकोणात असल्याने आरोग्याला मोठा आधार मिळतो., hi: शुभ ग्रह के केंद्र या त्रिकोण में होने से स्वास्थ्य को बड़ा सहारा मिलता है।, en: A benefic in an angle or trine is a strong support for wellbeing.}
+  action: *id001
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.01.e
+  when: {house: 1, benefic_in: true}
+  polarity: good
+  themes: [self]
+  part: null
+  text: {mr: लग्नात शुभ ग्रह असल्याने प्रसन्न व्यक्तिमत्त्व आणि शरीराला सुख मिळते., hi: लग्न में शुभ ग्रह होने से आकर्षक व्यक्तित्व और शारीरिक सुख मिलता है।, en: A benefic in the lagna gives a pleasing presence and bodily ease.}
+  action: *id001
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.01.f
+  when: {house: 1, malefic_in: true}
+  polarity: care
+  themes: [self]
+  part: null
+  text: {mr: लग्नात पापग्रह असल्याने स्वभाव आणि दैनंदिन सवयींकडे लक्ष द्यावे लागते., hi: लग्न में पाप ग्रह होने से स्वभाव और रोज़ की आदतों पर ध्यान देना पड़ता है।, en: 'A malefic in the lagna asks for more care of appearance, temper and daily habits.'}
+  action: *id001
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.01.g
+  when: {house: 1, malefic_aspect: true, benefic_aspect: false, benefic_in: false}
+  polarity: care
+  themes: [self]
+  part: null
+  text: {mr: लग्नावर केवळ पापग्रहांचा प्रभाव असल्याने आरोग्य तुमच्या सातत्यपूर्ण काळजीवर अवलंबून राहते., hi: लग्न पर केवल पाप प्रभाव होने से स्वास्थ्य आपकी निरंतर देखभाल पर टिका रहता है।, en: 'With only malefic influence on the lagna, bodily wellbeing rests on your own consistent care.'}
+  action: *id001
+  source: {work: BPHS, chapter: 12 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.a
+  when:
+    house: 2
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [wealth]
+  part: null
+  text: {mr: धनेश केंद्र किंवा त्रिकोणात असल्याने आर्थिक स्थिती वाढीस लागण्याचा संकेत आहे., hi: धनेश के केंद्र या त्रिकोण में होने से आर्थिक स्थिति के बढ़ने का संकेत है।, en: 'With the 2nd lord in an angle or trine, the text expects money matters to grow.'}
+  action: &id002 {mr: मासिक अंदाजपत्रक लिहा आणि आधी बचत बाजूला काढा., hi: मासिक बजट लिखें और पहले बचत अलग करें।, en: Write a monthly budget and set aside savings first.}
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.b
+  when: {house: 2, lord_in: 2}
+  polarity: good
+  themes: [wealth]
+  part: null
+  text: {mr: धनेश स्वस्थानात असल्याने बचत आणि कौटुंबिक साधनांना आधार मिळतो., hi: धनेश के स्वभाव में होने से बचत और पारिवारिक साधनों को सहारा मिलता है।, en: The 2nd lord in its own house supports savings and family resources.}
+  action: *id002
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.c
+  when:
+    house: 2
+    lord_group: [dusthana]
+  polarity: care
+  themes: [wealth]
+  part: null
+  text: {mr: 'धनेश ६, ८ किंवा १२ व्या स्थानी असल्याने लेखी अंदाजपत्रक आणि पैशाबाबत सावधपणा हवा.', hi: 'धनेश के ६, ८ या १२वें भाव में होने से लिखित बजट और धन में सावधानी चाहिए।', en: 'The 2nd lord in the 6th, 8th or 12th asks for a written budget and caution with money.'}
+  action: *id002
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.d
+  when: {house: 2, benefic_in: true}
+  polarity: good
+  themes: [wealth]
+  part: null
+  text: {mr: धनस्थानात शुभ ग्रह असल्याने धनाला आधार मिळतो., hi: धन भाव में शुभ ग्रह होने से धन को सहारा मिलता है।, en: A benefic in the 2nd house supports wealth.}
+  action: *id002
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.e
+  when: {house: 2, malefic_in: true}
+  polarity: care
+  themes: [wealth]
+  part: null
+  text: {mr: धनस्थानात पापग्रह असल्याने अविचारी खर्चापासून बचत जपावी., hi: धन भाव में पाप ग्रह होने से आवेश के खर्च से बचत बचानी चाहिए।, en: A malefic in the 2nd house asks you to guard savings from impulsive spending.}
+  action: *id002
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.f
+  when:
+    house: 2
+    lord_dignity: [own, exalted, moolatrikona]
+  polarity: good
+  themes: [wealth]
+  part: null
+  text: {mr: 'धनेश बलवान असल्याने आप्तांचा सांभाळ, इतरांना मदत आणि त्यातून लौकिक मिळू शकतो.', hi: 'धनेश के बलवान होने से अपनों की देखभाल, दूसरों की मदद और उससे यश मिल सकता है।', en: 'A strong 2nd lord points to looking after your people, helping others and being known for it.'}
+  action: *id002
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: '10', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.02.g
+  when: {house: 2, malefic_in: true, lord_with_malefic: true}
+  polarity: care
+  themes: [wealth]
+  part: null
+  text: {mr: धनस्थान आणि धनेश दोन्ही पापप्रभावात असल्याने शब्द जपून आणि सत्य बोलावे., hi: धन भाव और धनेश दोनों पर पाप प्रभाव होने से शब्द सोचकर और सच बोलें।, en: 'With the 2nd house and its lord both pressed by malefics, choose words carefully and keep speech truthful.'}
+  action: *id002
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: '13', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.03.a
+  when: {house: 3, benefic_aspect: true}
+  polarity: good
+  themes: [effort]
+  part: null
+  text: {mr: तृतीय स्थानावर शुभ दृष्टी असल्याने धैर्य आणि भावंडांशी चांगले संबंध मिळतात., hi: तीसरे भाव पर शुभ दृष्टि से साहस और भाई-बहनों से अच्छे संबंध मिलते हैं।, en: A benefic aspect on the 3rd house gives courage and good relations with brothers and sisters.}
+  action: &id003 {mr: पुढे ढकललेले एक छोटे पाऊल उचला., hi: टाला हुआ एक छोटा कदम उठाएँ।, en: Take one small initiative you have been postponing.}
+  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.03.b
+  when: {house: 3, benefic_in: true}
+  polarity: good
+  themes: [effort]
+  part: null
+  text: {mr: तृतीय स्थानात शुभ ग्रह असल्याने धाडस आणि भावंडांचे सहकार्य मिळते., hi: तीसरे भाव में शुभ ग्रह से साहस और भाई-बहनों का सहयोग मिलता है।, en: A benefic in the 3rd house supports courage and support from siblings.}
+  action: *id003
+  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.03.c
+  when: {house: 3, lord_in: 3}
+  polarity: good
+  themes: [effort]
+  part: null
+  text: {mr: पराक्रमेश स्वस्थानात असल्याने पुढाकाराला आधार मिळतो., hi: तृतीयेश के स्वभाव में होने से पहल को सहारा मिलता है।, en: The 3rd lord in its own house supports initiative and the good results of this house.}
+  action: *id003
+  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.03.d
+  when:
+    house: 3
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [effort]
+  part: null
+  text: {mr: तृतीयेश केंद्र किंवा त्रिकोणात असल्याने भावंडांसोबत सुख लाभते., hi: तृतीयेश के केंद्र या त्रिकोण में होने से भाई-बहनों से सुख मिलता है।, en: The 3rd lord in an angle or trine supports happy ties with siblings.}
+  action: *id003
+  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: 5-6, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.03.e
+  when: {house: 3, malefic_in: true}
+  polarity: care
+  themes: [effort]
+  part: null
+  text: {mr: तृतीय स्थानात पापग्रह असल्याने भावंडांच्या बाबतीत संयम ठेवावा., hi: तीसरे भाव में पाप ग्रह से भाई-बहनों के मामलों में धैर्य रखना चाहिए।, en: 'A malefic in the 3rd house asks for patience in sibling matters, even while it gives push.'}
+  action: *id003
+  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.04.a
+  when: {house: 4, lord_in: 4, benefic_aspect: true}
+  polarity: good
+  themes: [home]
+  part: null
+  text: {mr: चतुर्थेश स्वस्थानात आणि शुभ दृष्ट असल्याने घराचे पूर्ण सुख मिळते., hi: चतुर्थेश के स्वभाव में शुभ दृष्टि सहित होने से घर का पूरा सुख मिलता है।, en: The 4th lord in its own house with a benefic aspect gives full comfort of home.}
+  action: &id004 {mr: घर आणि कुटुंबासाठी आठवड्याचा ठरावीक वेळ द्या., hi: घर और परिवार के लिए साप्ताहिक समय तय करें।, en: Give fixed weekly time to home and family.}
+  source: {work: BPHS, chapter: 15 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.04.b
+  when: {house: 4, lord5_strong: true}
+  polarity: good
+  themes: [home]
+  part: null
+  text: {mr: 'पंचमेश बलवान असल्याने जमीन, वाहन, घर आणि संगीताचा आनंद यांना आधार मिळतो.', hi: 'पंचमेश के बलवान होने से भूमि, वाहन, घर और संगीत-आनंद को सहारा मिलता है।', en: 'A well-placed 5th lord supports land, vehicles, a house and the enjoyment of music.'}
+  action: *id004
+  source: {work: BPHS, chapter: 15 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.04.c
+  when:
+    house: 4
+    lord_with_lord10: true
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [home]
+  part: null
+  text: {mr: चतुर्थेश आणि दशमेश केंद्र-त्रिकोणात एकत्र असल्याने सुंदर घर मिळण्याचा योग दिसतो., hi: चतुर्थेश और दशमेश के केंद्र-त्रिकोण में साथ होने से सुंदर घर मिलने का योग दिखता है।, en: The 4th and 10th lords together in an angle or trine point to acquiring a fine home.}
+  action: *id004
+  source: {work: BPHS, chapter: 15 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.04.d
+  when: {house: 4, benefic_in: true}
+  polarity: good
+  themes: [home]
+  part: null
+  text: {mr: सुखस्थानात शुभ ग्रह असल्याने वाहनसुख आणि घरातील आनंदाला आधार मिळतो., hi: सुख भाव में शुभ ग्रह से वाहन-सुख और घर के आनंद को सहारा मिलता है।, en: A benefic in the 4th house supports comfort with vehicles and a happier home.}
+  action: *id004
+  source: {work: BPHS, chapter: 15 (Santhanam translation), verses: 10-14, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.04.e
+  when: {house: 4, malefic_in: true}
+  polarity: care
+  themes: [home]
+  part: null
+  text: {mr: 'सुखस्थानात पापग्रह असल्याने वाहन, प्रवास-सुरक्षा आणि देखभालीकडे लक्ष द्यावे.', hi: 'सुख भाव में पाप ग्रह से वाहन, यात्रा-सुरक्षा और रखरखाव पर ध्यान दें।', en: 'A malefic in the 4th asks for care with vehicles, travel safety and maintenance.'}
+  action: *id004
+  source: {work: BPHS, chapter: 15 (Santhanam translation), verses: 10-14, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.04.f
+  when:
+    house: 4
+    benefic_in: true
+    lord_dignity: [exalted, own]
+  polarity: good
+  themes: [home]
+  part: null
+  text: {mr: बलवान चतुर्थेश आणि तेथे शुभ ग्रह असल्याने आईच्या सुखाला आधार मिळतो., hi: बलवान चतुर्थेश और वहाँ शुभ ग्रह से माता के सुख को सहारा मिलता है।, en: A strong 4th lord with a benefic there supports your mother's wellbeing and happiness.}
+  action: *id004
+  source: {work: BPHS, chapter: 15 (Santhanam translation), verses: 6-7, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.05.a
+  when:
+    house: 5
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [children]
+  part: null
+  text: {mr: पंचमेश केंद्र किंवा त्रिकोणात असल्याने संततीकडून आनंद मिळतो., hi: पंचमेश के केंद्र या त्रिकोण में होने से संतान से आनंद मिलता है।, en: The 5th lord in an angle or trine brings joy through children and their wellbeing.}
+  action: &id005 {mr: रोज वीस मिनिटे अभ्यास किंवा सर्जन करा., hi: रोज़ बीस मिनट अध्ययन या सृजन करें।, en: Study or create something for twenty minutes a day.}
+  source: {work: BPHS, chapter: 16 (Santhanam translation), verses: 1-3, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.05.b
+  when:
+    house: 5
+    lord_group: [dusthana]
+  polarity: care
+  themes: [children]
+  part: null
+  text: {mr: 'पंचमेश ६, ८ किंवा १२ व्या स्थानी असल्याने मुले आणि सर्जनशील कामात संयम व पाठिंबा हवा.', hi: 'पंचमेश के ६, ८ या १२वें भाव में होने से संतान और रचनात्मक कार्य में धैर्य व सहयोग चाहिए।', en: 'The 5th lord in the 6th, 8th or 12th asks for patience and support around children and creative work.'}
+  action: *id005
+  source: {work: BPHS, chapter: 16 (Santhanam translation), verses: 1-3, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.05.c
+  when:
+    house: 5
+    lord_dignity: [debilitated]
+  polarity: care
+  themes: [children]
+  part: null
+  text: {mr: पंचमेश दुर्बल असल्याने शिक्षण आणि संततीच्या विषयात अधिक वेळ व काळजी द्यावी., hi: पंचमेश के कमज़ोर होने पर शिक्षा और संतान के विषय में अधिक समय और देखभाल दें।, en: A weak 5th lord asks for extra time and care in matters of learning and children.}
+  action: *id005
+  source: {work: BPHS, chapter: 16 (Santhanam translation), verses: '8', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.05.d
+  when:
+    house: 5
+    lord_dignity: [exalted]
+  polarity: good
+  themes: [children]
+  part: null
+  text: {mr: पंचमेश उच्च असल्याने संतती आणि विद्येच्या बाबतीत आधार मिळतो., hi: पंचमेश के उच्च होने से संतान और विद्या को सहारा मिलता है।, en: An exalted 5th lord supports the blessing of children and learning.}
+  action: *id005
+  source: {work: BPHS, chapter: 16 (Santhanam translation), verses: '16', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.05.e
+  when: {house: 5, jupiter_link: true}
+  polarity: good
+  themes: [children]
+  part: null
+  text: {mr: गुरू पंचमेशासोबत किंवा त्यावर दृष्टी ठेवत असल्याने संतती व विद्येला आधार मिळतो., hi: गुरु के पंचमेश के साथ या उस पर दृष्टि से संतान और विद्या को सहारा मिलता है।, en: Jupiter with or aspecting the 5th lord supports children and learning.}
+  action: *id005
+  source: {work: BPHS, chapter: 16 (Santhanam translation), verses: '16', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.05.f
+  when: {house: 5, jupiter_aspect: true}
+  polarity: good
+  themes: [children]
+  part: null
+  text: {mr: 'पंचमावर गुरू, शुक्र किंवा बुधाची दृष्टी सर्जनशील आणि कौटुंबिक जीवनाला पोषक आहे.', hi: 'पंचम पर गुरु, शुक्र या बुध की दृष्टि रचनात्मक और पारिवारिक जीवन के लिए पोषक है।', en: 'Aspects from Jupiter, Venus or Mercury on the 5th support a fruitful creative and family life.'}
+  action: *id005
+  source: {work: BPHS, chapter: 16 (Santhanam translation), verses: '12', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.06.a
+  when:
+    house: 6
+    lord_in: [1, 6, 8]
+  polarity: care
+  themes: [health]
+  part: null
+  text: {mr: 'षष्ठेश १, ६ किंवा ८ व्या स्थानी असल्याने लहान इजांपासून जपावे आणि दिनचर्या पाळावी.', hi: 'षष्ठेश के १, ६ या ८वें भाव में होने से छोटी चोटों से बचें और दिनचर्या रखें।', en: 'The 6th lord in the 1st, 6th or 8th asks you to protect skin and body from small injuries and to keep routines.'}
+  action: {mr: नियमित तपासणी आणि शांत व्यायामाची सवय ठेवा., hi: नियमित जाँच और शांत व्यायाम की आदत रखें।, en: Keep a routine check-up and a calm exercise habit.}
+  source: {work: BPHS, chapter: 17 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.07.a
+  when:
+    house: 7
+    lord_dignity: [own, exalted]
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: सप्तमेश स्वराशीत किंवा उच्च असल्याने सहजीवनातून पूर्ण सुख मिळते., hi: सप्तमेश के स्वराशि या उच्च होने से साझेदारी से पूरा सुख मिलता है।, en: The 7th lord strong by sign points to full happiness through partnership.}
+  action: &id006 {mr: जोडीदार किंवा सहकाऱ्याशी आठवड्यात निवांत संवाद ठेवा., hi: साथी या सहयोगी से सप्ताह में इत्मीनान से बात करें।, en: Set a weekly unhurried talk with your partner or partner-in-work.}
+  source: {work: BPHS, chapter: 18 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.07.b
+  when:
+    house: 7
+    lord_group: [dusthana]
+  polarity: care
+  themes: [partnership]
+  part: null
+  text: {mr: 'सप्तमेश ६, ८ किंवा १२ व्या स्थानी असल्याने जोडीदाराच्या स्वास्थ्याकडे आणि सामायिक दिनचर्येकडे लक्ष द्या.', hi: 'सप्तमेश के ६, ८ या १२वें भाव में होने से साथी के स्वास्थ्य और साझा दिनचर्या पर ध्यान दें।', en: 'The 7th lord in the 6th, 8th or 12th asks you to care for your partner''s wellbeing and your shared routine.'}
+  action: *id006
+  source: {work: BPHS, chapter: 18 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.07.c
+  when: {house: 7, lord_with_benefic: true, lord_strong: true}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'बलवान सप्तमेश शुभसंयुक्त असल्याने सुखी, मानाचे आणि भाग्यशाली सहजीवन मिळते.', hi: 'बलवान सप्तमेश शुभ-संयुक्त होने से सुखी, सम्मानित और भाग्यशाली साझेदारी मिलती है।', en: 'A strong 7th lord with benefic contact supports a happy, respected and fortunate partnership.'}
+  action: *id006
+  source: {work: BPHS, chapter: 18 (Santhanam translation), verses: 4-5, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.07.d
+  when:
+    house: 7
+    lord_dignity: [debilitated, enemy]
+  polarity: care
+  themes: [partnership]
+  part: null
+  text: {mr: सप्तमेश दुर्बल किंवा शत्रुराशीत असल्याने नात्यांत संयमी संवाद हवा., hi: सप्तमेश के कमज़ोर या शत्रु राशि में होने से संबंधों में धैर्य से संवाद चाहिए।, en: A 7th lord weak or in an unfriendly sign asks for patient communication in relationships.}
+  action: *id006
+  source: {work: BPHS, chapter: 18 (Santhanam translation), verses: 4-5, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.07.e
+  when: {house: 7, malefic_in: true}
+  polarity: care
+  themes: [partnership]
+  part: null
+  text: {mr: सप्तमस्थानात पापग्रह असल्याने जोडीदाराशी वागताना काळजी आणि न्याय ठेवावा., hi: सातवें भाव में पाप ग्रह से साथी के साथ व्यवहार में सावधानी और न्याय रखें।, en: A malefic in the 7th asks for care and fairness in your dealings with a partner.}
+  action: *id006
+  source: {work: BPHS, chapter: 18 (Santhanam translation), verses: '16', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.07.f
+  when:
+    house: 7
+    benefic_in: true
+    lord_dignity: [exalted]
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: उच्च सप्तमेश आणि स्थानात शुभ ग्रह असल्याने गुणी जोडीदार व कुटुंबवृद्धीला आधार मिळतो., hi: उच्च सप्तमेश और भाव में शुभ ग्रह से गुणी जीवनसाथी और परिवार-वृद्धि को सहारा मिलता है।, en: An exalted 7th lord with a benefic in the house supports a virtuous partner and family growth.}
+  action: *id006
+  source: {work: BPHS, chapter: 18 (Santhanam translation), verses: 14-15, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.09.a
+  when: {house: 9, lord_in: 9, lord_strong: true}
+  polarity: good
+  themes: [fortune]
+  part: null
+  text: {mr: भाग्येश स्वस्थानात बलवान असल्याने भाग्याचा मोठा आधार मिळतो., hi: भाग्येश के स्वभाव में बलवान होने से भाग्य का बड़ा सहारा मिलता है।, en: A strong 9th lord in its own house is a mark of good fortune.}
+  action: &id007 {mr: गुरू किंवा वडीलधाऱ्यांकडून शिका आणि आठवड्यातून एकदा सेवा करा., hi: गुरु या बड़ों से सीखें और सप्ताह में एक बार सेवा करें।, en: 'Learn from a teacher or elder, and offer service once a week.'}
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.09.b
+  when: {house: 9, occupants: jupiter, lord_strong: true, lord1_strong: true}
+  polarity: good
+  themes: [fortune]
+  part: null
+  text: {mr: 'नवमात गुरू, त्यासोबत बलवान लग्नेश-भाग्येश, अत्यंत भाग्यकारक मानले आहे.', hi: 'नवम में गुरु, साथ में बलवान लग्नेश-भाग्येश, अत्यंत भाग्यकारी माना गया है।', en: 'Jupiter in the 9th, with a strong lagna lord and 9th lord, is read as very fortunate.'}
+  action: *id007
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.09.c
+  when:
+    house: 9
+    lord_group: [kendra]
+  polarity: good
+  themes: [fortune]
+  part: null
+  text: {mr: भाग्येश केंद्रात असल्याने वडील आणि गुरुजनांचा आधार मिळतो., hi: भाग्येश के केंद्र में होने से पिता और गुरुजनों का सहारा मिलता है।, en: The 9th lord in an angle supports your father's standing and help from teachers.}
+  action: *id007
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: 6-7, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.09.d
+  when: {house: 9, lord_in: 10}
+  polarity: good
+  themes: [fortune]
+  part: null
+  text: {mr: भाग्येश दशमात असल्याने तत्त्वनिष्ठ कामातून यश व लौकिक मिळतो., hi: भाग्येश के दशम में होने से सिद्धांतपूर्ण कार्य से सफलता और यश मिलता है।, en: The 9th lord in the 10th supports success and reputation through principled work.}
+  action: *id007
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: '7', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.09.e
+  when: {house: 9, lord1_in: 9, lord_with_lord6: true}
+  polarity: care
+  themes: [fortune]
+  part: null
+  text: {mr: 'लग्नेश नवमात षष्ठेशासह असल्याने वडिलांशी संयमाने, आदराने बोलावे.', hi: लग्नेश के नवम में षष्ठेश सहित होने से पिता से धैर्य और आदर से बात करें।, en: 'A lagna lord in the 9th with the 6th lord asks for patient, respectful talk with your father.'}
+  action: *id007
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: '11', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.09.f
+  when:
+    house: 9
+    lord_dignity: [debilitated]
+  polarity: care
+  themes: [fortune]
+  part: null
+  text: {mr: भाग्येश दुर्बल असल्याने नशिबावर न अवलंबता सातत्यपूर्ण प्रयत्नांनी भाग्य घडवावे., hi: भाग्येश के कमज़ोर होने पर भाग्य के भरोसे न रहकर निरंतर प्रयास करें।, en: A weak 9th lord asks you to earn fortune by steady effort rather than rely on luck.}
+  action: *id007
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: '12', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.10.a
+  when:
+    house: 10
+    lord_dignity: [own, exalted]
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'कर्मेश बलवान असल्याने चांगली कामे, कीर्ती आणि वडिलांकडून सुख मिळते.', hi: 'कर्मेश के बलवान होने से अच्छे कार्य, यश और पिता-पक्ष से सुख मिलता है।', en: 'A strong 10th lord supports good work, fame and deep satisfaction from the father''s side.'}
+  action: &id008 {mr: कामाचे एक ध्येय निवडा आणि दर आठवड्याला आढावा घ्या., hi: काम का एक लक्ष्य चुनें और हर सप्ताह समीक्षा करें।, en: Choose one work goal and review it every week.}
+  source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.10.b
+  when:
+    house: 10
+    lord_dignity: [debilitated]
+  polarity: care
+  themes: [career]
+  part: null
+  text: {mr: 'कर्मेश दुर्बल असल्याने कामात अडथळे येऊ शकतात, म्हणून लहान टप्प्यांत नियोजन करा.', hi: 'कर्मेश के कमज़ोर होने से काम में रुकावटें आ सकती हैं, इसलिए छोटे चरणों में योजना बनाएँ।', en: 'A weak 10th lord can bring obstacles at work, so plan in smaller steps.'}
+  action: *id008
+  source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.10.c
+  when: {house: 10, lord_with_benefic: true}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: कर्मेश शुभसंयुक्त असल्याने व्यवसाय आणि अधिकारी वर्गाकडून लाभ मिळू शकतो., hi: कर्मेश के शुभ-संयुक्त होने से व्यापार और अधिकारी-वर्ग से लाभ मिल सकता है।, en: The 10th lord with a benefic supports gains in business and from those in authority.}
+  action: *id008
+  source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.10.d
+  when: {house: 10, malefic_in: true}
+  polarity: care
+  themes: [career]
+  part: null
+  text: {mr: कर्मस्थानात पापग्रह असल्याने कामाचा मार्ग स्वच्छ ठेवावा आणि आपल्या लोकांचा आदर करावा., hi: कर्म भाव में पाप ग्रह से काम का तरीका साफ़ रखें और अपनों का सम्मान करें।, en: A malefic in the 10th asks you to keep your methods clean and your people respected.}
+  action: *id008
+  source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '5', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.10.e
+  when:
+    house: 10
+    jupiter_link: true
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: कर्मेश गुरुयुक्त होऊन केंद्र-त्रिकोणात असल्याने हेतुपूर्ण कर्माला आधार मिळतो., hi: कर्मेश के गुरु-युक्त होकर केंद्र-त्रिकोण में होने से उद्देश्यपूर्ण कर्म को सहारा मिलता है।, en: The 10th lord linked with Jupiter in an angle or trine supports purposeful action.}
+  action: *id008
+  source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '14', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.10.f
+  when: {house: 10, lord_in: 8}
+  polarity: care
+  themes: [career]
+  part: null
+  text: {mr: कर्मेश अष्टमात असल्याने करिअरच्या वळणांवर संयमी आणि नीतिमत्तेचे निर्णय घ्या., hi: कर्मेश के अष्टम में होने से करियर के मोड़ पर धैर्य और नीति से निर्णय लें।, en: 'The 10th lord in the 8th asks for patient, ethical choices in career turns.'}
+  action: *id008
+  source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '6', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.11.a
+  when:
+    house: 11
+    lord_group: [kendra, trikona]
+  polarity: good
+  themes: [gains]
+  part: null
+  text: {mr: लाभेश केंद्र किंवा त्रिकोणात असल्याने अनेक लाभ मिळण्याचा संकेत आहे., hi: लाभेश के केंद्र या त्रिकोण में होने से अनेक लाभ का संकेत है।, en: The 11th lord in an angle or trine points to many gains.}
+  action: &id009 {mr: वाढवता येणारे उत्पन्नस्रोत लिहा आणि एक निवडा., hi: बढ़ाए जा सकने वाले आय-स्रोत लिखें और एक चुनें।, en: List the sources of income you can strengthen and pick one.}
+  source: {work: BPHS, chapter: 22 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.11.b
+  when: {house: 11, lord_in: 11}
+  polarity: good
+  themes: [gains]
+  part: null
+  text: {mr: लाभेश स्वस्थानात असल्याने नियमित उत्पन्नाला आधार मिळतो., hi: लाभेश के स्वभाव में होने से नियमित आय को सहारा मिलता है।, en: The 11th lord in its own house supports steady income.}
+  action: *id009
+  source: {work: BPHS, chapter: 22 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.11.c
+  when:
+    house: 11
+    lord_dignity: [exalted]
+  polarity: good
+  themes: [gains]
+  part: null
+  text: {mr: लाभेश उच्च असल्याने अस्त असला तरी अनेक लाभ होतात., hi: लाभेश के उच्च होने से अस्त होने पर भी अनेक लाभ होते हैं।, en: An exalted 11th lord supports many gains even if combust.}
+  action: *id009
+  source: {work: BPHS, chapter: 22 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.11.d
+  when:
+    house: 11
+    lord_dignity: [debilitated]
+  polarity: care
+  themes: [gains]
+  part: null
+  text: {mr: लाभेश दुर्बल असल्याने वास्तववादी उद्दिष्टे ठेवा; फळ उशिरा मिळू शकते., hi: लाभेश के कमज़ोर होने से यथार्थ लक्ष्य रखें; फल देर से मिल सकता है।, en: 'A weak 11th lord asks for realistic goals, as effort may take longer to pay.'}
+  action: *id009
+  source: {work: BPHS, chapter: 22 (Santhanam translation), verses: '11', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.11.e
+  when:
+    house: 11
+    lord_group: [dusthana]
+    lord_with_malefic: true
+  polarity: care
+  themes: [gains]
+  part: null
+  text: {mr: 'लाभेश ६, ८, १२ मध्ये पापयुक्त असल्याने उत्पन्नाचे सावध नियोजन करा.', hi: 'लाभेश के ६, ८, १२ में पाप-युक्त होने से आय की सावधान योजना बनाएँ।', en: 'The 11th lord in the 6th, 8th or 12th with a malefic asks for cautious planning of income.'}
+  action: *id009
+  source: {work: BPHS, chapter: 22 (Santhanam translation), verses: '11', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.12.a
+  when: {house: 12, lord_with_benefic: true}
+  polarity: good
+  themes: [expenses]
+  part: null
+  text: {mr: व्ययेश शुभसंयुक्त असल्याने चांगल्या कामांवर खर्च होतो., hi: व्ययेश के शुभ-संयुक्त होने से अच्छे कामों पर खर्च होता है।, en: The 12th lord with a benefic supports spending on worthy causes.}
+  action: &id010 {mr: महिनाभर खर्च नोंदवा आणि शांततेसाठी वेळ ठेवा., hi: महीने भर खर्च लिखें और एकांत का समय रखें।, en: Track expenses for a month and keep quiet time.}
+  source: {work: BPHS, chapter: 23 (Santhanam translation), verses: 1-4, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.12.b
+  when: {house: 12, benefic_in: true}
+  polarity: good
+  themes: [expenses]
+  part: null
+  text: {mr: व्ययस्थानात शुभ ग्रह असल्याने खर्च योग्य दिशेने होतो आणि सुख मिळते., hi: व्यय भाव में शुभ ग्रह से खर्च सही दिशा में होता है और सुख मिलता है।, en: A benefic in the 12th points to well-directed expenses and comfort.}
+  action: *id010
+  source: {work: BPHS, chapter: 23 (Santhanam translation), verses: 1-4, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.12.c
+  when:
+    house: 12
+    lord_dignity: [own, exalted]
+  polarity: good
+  themes: [expenses]
+  part: null
+  text: {mr: व्ययेश बलवान असल्याने आरामदायी जीवन आणि पैशाचा चांगला उपयोग होतो., hi: व्ययेश के बलवान होने से आरामदायक जीवन और धन का सदुपयोग होता है।, en: A strong 12th lord supports comfortable living and good use of money.}
+  action: *id010
+  source: {work: BPHS, chapter: 23 (Santhanam translation), verses: 1-4, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.12.d
+  when:
+    house: 12
+    lord_in: [6, 8]
+  polarity: care
+  themes: [expenses]
+  part: null
+  text: {mr: व्ययेश ६ किंवा ८ मध्ये असल्याने खर्चावर नजर आणि कुटुंबासाठी वेळ ठेवा., hi: व्ययेश के ६ या ८ में होने से खर्च पर नज़र रखें और परिवार को समय दें।, en: The 12th lord in the 6th or 8th asks you to watch expenses and keep family time.}
+  action: *id010
+  source: {work: BPHS, chapter: 23 (Santhanam translation), verses: 5-6, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.12.e
+  when: {house: 12, benefic_in: true, benefic_aspect: true}
+  polarity: good
+  themes: [expenses]
+  part: null
+  text: {mr: व्ययस्थान आणि स्वामी शुभप्रभावात असल्याने स्वदेशात सुखाचे प्रवास घडतात., hi: व्यय भाव और स्वामी पर शुभ प्रभाव से अपने देश में सुखद यात्राएँ होती हैं।, en: 'Benefic links of the 12th house and lord support movement within one''s own land, comfortably.'}
+  action: *id010
+  source: {work: BPHS, chapter: 23 (Santhanam translation), verses: '12', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: hr.12.f
+  when: {house: 12, malefic_in: true, benefic_aspect: false}
+  polarity: care
+  themes: [expenses]
+  part: null
+  text: {mr: व्ययस्थानात शुभदृष्टीशिवाय पापग्रह असल्याने कमाई स्वच्छ आणि हिशेब प्रामाणिक ठेवा., hi: व्यय भाव में शुभ दृष्टि के बिना पाप ग्रह से कमाई साफ़ और हिसाब ईमानदार रखें।, en: A malefic in the 12th without benefic aspect asks you to keep earnings clean and accounts honest.}
+  action: *id010
+  source: {work: BPHS, chapter: 23 (Santhanam translation), verses: '13', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}

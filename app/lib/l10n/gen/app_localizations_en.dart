@@ -4890,4 +4890,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pastAvailableNone => 'The best-fitting times do not yet agree on any divisional chart.';
+
+  @override
+  String get reportDetailed => 'Detailed Birth Chart Report';
+
+  @override
+  String get reportDetailedAbout =>
+      'The full chart: all divisional charts, strengths, dashas, Jaimini and house-by-house reading, with sources.';
+
+  @override
+  String get dpContents => 'Contents';
+
+  @override
+  String get dpWhatTells => 'What this page tells you';
+
+  @override
+  String get dpSeparateSystem => 'This is a separate system; read it apart from the Parashari analysis.';
+
+  @override
+  String get dpSupports => 'Supports';
+
+  @override
+  String get dpWeakens => 'Weakens';
+
+  @override
+  String get dpNet => 'Net';
+
+  @override
+  String get dpMet => 'Supportive';
+
+  @override
+  String get dpPartly => 'Both sides';
+
+  @override
+  String get dpNotMet => 'Needs care';
+
+  @override
+  String get dpGood => 'Favourable';
+
+  @override
+  String get dpMixed => 'Mixed';
+
+  @override
+  String get dpCare => 'Take care';
+
+  @override
+  String get dpToneGood => 'Strong';
+
+  @override
+  String get dpToneMid => 'Medium';
+
+  @override
+  String get dpToneLow => 'Weak';
+
+  @override
+  String get dpRefMark => 'Required minimum';
+
+  @override
+  String get dpSource => 'Source';
+
+  @override
+  String get dpRetro => 'Retrograde';
+
+  @override
+  String get dpCombust => 'Combust';
+
+  @override
+  String get dpExalted => 'Exalted';
+
+  @override
+  String get dpDebilitated => 'Debilitated';
+
+  @override
+  String get dpLagnaShort => 'Asc';
+
+  @override
+  String get dpChartStyle => 'Chart style';
+
+  @override
+  String get dpNorth => 'North Indian';
+
+  @override
+  String get dpSouth => 'South Indian';
+
+  @override
+  String get dpEast => 'East Indian';
+
+  @override
+  String get dpIncludeKp => 'Include the KP section';
+
+  @override
+  String get dpIncludeLalKitab => 'Include the Lal Kitab section';
+
+  @override
+  String get dpOpenReport => 'Read the report';
+
+  @override
+  String get dpMore => 'More detail';
 }

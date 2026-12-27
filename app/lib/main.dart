@@ -24,6 +24,7 @@ import 'screens/help.dart';
 import 'screens/home.dart';
 import 'screens/income_plan.dart';
 import 'screens/inbox.dart';
+import 'screens/money/document.dart';
 import 'screens/money/invoices.dart';
 import 'screens/money/plans.dart';
 import 'screens/money/reports.dart';
@@ -155,6 +156,10 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
     GoRoute(
       path: '/reports/order/:id',
       pageBuilder: (c, s) => _page(c, s, OrderScreen(reportId: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/reports/document/:id',
+      pageBuilder: (c, s) => _page(c, s, DocumentScreen(orderId: s.pathParameters['id']!)),
     ),
     GoRoute(path: '/reports/library', pageBuilder: (c, s) => _page(c, s, const LibraryScreen())),
     GoRoute(path: '/wallet', pageBuilder: (c, s) => _page(c, s, const WalletScreen())),

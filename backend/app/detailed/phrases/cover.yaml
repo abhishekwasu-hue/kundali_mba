@@ -1,0 +1,19 @@
+title: {mr: विस्तृत जन्मपत्रिका, hi: विस्तृत जन्मपत्रिका, en: Detailed Birth Chart Report}
+intro:
+  - {mr: "या पत्रिकेत तुमच्या जन्मकुंडलीतील गणित आणि ग्रंथांतील नियम विभागवार दिले आहेत.", hi: "इस पत्रिका में आपकी जन्मकुंडली की गणना और ग्रंथों के नियम खंडवार दिए गए हैं।", en: "This report gives the calculations of your birth chart and the rules of the texts, section by section."}
+  - {mr: "खालील जन्मतपशील तपासा; तो चुकल्यास पुढील गणितही बदलते.", hi: "नीचे का जन्म विवरण जाँच लें; उसके बदलने से आगे की गणना भी बदलती है।", en: "Please check the birth details below; if they differ, the calculations differ too."}
+name: {mr: नाव, hi: नाम, en: Name}
+date: {mr: जन्मतारीख, hi: जन्म तिथि, en: Date of birth}
+time: {mr: जन्मवेळ, hi: जन्म समय, en: Time of birth}
+time_unknown: {mr: माहीत नाही, hi: ज्ञात नहीं, en: Not known}
+time_approx: {mr: "{time} (अंदाजे)", hi: "{time} (अनुमानित)", en: "{time} (approximate)"}
+place: {mr: जन्मस्थान, hi: जन्म स्थान, en: Place of birth}
+coordinates: {mr: अक्षांश आणि रेखांश, hi: अक्षांश और देशांतर, en: Latitude and longitude}
+offset: {mr: प्रमाण वेळेचा फरक (UTC), hi: मानक समय का अंतर (UTC), en: Offset from UTC}
+ayanamsa: {mr: अयनांश, hi: अयनांश, en: Ayanamsa}
+as_of: {mr: अहवालाची तारीख, hi: रिपोर्ट की तिथि, en: Report date}
+ayanamsas:
+  lahiri: {mr: लाहिरी, hi: लाहिड़ी, en: Lahiri}
+  kp: {mr: केपी, hi: केपी, en: KP}
+  raman: {mr: रामन, hi: रमन, en: Raman}
+  true_chitra: {mr: शुद्ध चित्रा, hi: शुद्ध चित्रा, en: True Chitra}

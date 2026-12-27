@@ -1,13 +1,16 @@
 """Module C: paid report orders. The text is composed from the computed chart and the interpretation library."""
 
 import logging
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app import flags, service
 from backend.app.db import User, now
+from backend.app.detailed import builder as detailed_builder
+from backend.app.detailed.contract import dump
+from backend.app.detailed.validator import validate as validate_detailed
 from backend.app.money import billing
 from backend.app.money.core import abandon_report_order, alert
 from backend.app.money.models import ReportOrder
@@ -18,6 +21,7 @@ from backend.app.security import decrypt, encrypt
 from backend.app.vastu import report as vastu_report
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import section_ids
+from engine import compute_chart
 
 log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 5
@@ -38,6 +42,31 @@ def compose(data: dict, lang: str, sections: list[str], vastu: bool = False) -> 
         "part1": build_part1(chart, transits, report, lang, vastu, person),
         "sections": analysis.model_dump()["sections"],
     }  # fmt: skip
+
+
+class DetailedInvalid(RuntimeError):
+    """The finished detailed patrika failed its checks: it is retried, then reported to staff, never delivered."""
+
+
+def compose_detailed(db: Session, order: ReportOrder) -> dict:
+    """The stored document of a detailed patrika: rules only, no language model."""
+    data = decrypt(order.data_enc)
+    profile = ProfileData(**data["profile"])
+    birth, options = profile.birth, data.get("detailed") or {}
+    ctx = detailed_builder.Ctx(
+        chart=compute_chart(service.birth_input(birth)), birth=birth, name=profile.name, lang=order.lang,
+        as_of=date.fromisoformat(data["as_of"]), chart_style=options.get("chart_style", "north"),
+        settings={
+            **{m: options.get(m, True) and flags.enabled(db, f"detailed_{m}") for m in ("kp", "lalkitab")},
+            # KP ruling planets: the moment of the order (stored as UTC), at the birth place
+            "report_time": order.created_at.replace(tzinfo=UTC),
+        },
+    )  # fmt: skip
+    document = dump(detailed_builder.build(ctx))
+    if problems := validate_detailed(document, private=(profile.name, birth.place_name)):
+        log.error("a detailed report failed validation: %s", problems[:10])  # no personal words in these
+        raise DetailedInvalid()
+    return document
 
 
 def run_one(db: Session, at: datetime | None = None) -> bool:
@@ -62,6 +91,8 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
         item = billing.catalogue(db)[order.report_id]
         if item.get("kind") == "vastu":
             document = vastu_report.compose(db, order)
+        elif item.get("format") == "detailed":
+            document = compose_detailed(db, order)
         else:
             document = compose(decrypt(order.data_enc), order.lang, item["sections"], flags.enabled(db, "vastu"))
         order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)

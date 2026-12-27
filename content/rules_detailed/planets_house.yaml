@@ -1,0 +1,1105 @@
+# Planets in the twelve houses from the lagna. Phaladeepika ch. 8 (Sun 1-7: Saravali ch. 30), paraphrased.
+- id: ph.sun.01.1
+  when: &id001 {planet: sun, house: 1}
+  polarity: good
+  themes: &id002 [authority]
+  part: null
+  text: {mr: 'ही स्थिती लक्षणीय, सन्माननीय व्यक्तिमत्त्व आणि धैर्य यांच्याशी जोडली आहे.', hi: 'इस स्थिति को प्रभावशाली, सम्मानित व्यक्तित्व और साहस से जोड़ा गया है।', en: 'This placement is linked with a prominent, honourable personality and courage.'}
+  action: &id003 {mr: एक ठळक जबाबदारी घेऊन ती उघडपणे पूर्ण करा., hi: एक स्पष्ट ज़िम्मेदारी लें और उसे खुले रूप से पूरा करें।, en: Take one visible responsibility and finish it openly.}
+  source: &id004 {work: Saravali, chapter: 30 (Santhanam translation), verses: '2', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.01.2
+  when: *id001
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'तसेच राग, आळस आणि डोळ्यांची निगा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही क्रोध, आलस्य और आँखों की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to anger, inertia and eye care.'}
+  action: *id003
+  source: *id004
+- id: ph.sun.02.2
+  when: {planet: sun, house: 2}
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'या स्थितीत पैसा, सुखसोयी आणि चेहऱ्याची निगा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में धन, सुख और चेहरे की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to money, comfort and care of the face.'}
+  action: *id003
+  source: {work: Saravali, chapter: 30 (Santhanam translation), verses: '3', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.03.1
+  when: &id005 {planet: sun, house: 3}
+  polarity: good
+  themes: *id002
+  part: null
+  text: {mr: 'ही स्थिती पराक्रम, बळ, विद्या, लोकप्रियता आणि विरोधकांवर मात यांच्याशी जोडली आहे.', hi: 'इस स्थिति को पराक्रम, बल, विद्या, लोकप्रियता और विरोधियों पर विजय से जोड़ा गया है।', en: 'This placement is linked with valour, strength, learning, popularity and overcoming opponents.'}
+  action: *id003
+  source: &id006 {work: Saravali, chapter: 30 (Santhanam translation), verses: '4', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.03.2
+  when: *id005
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: तसेच भावंडांशी सद्भाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही भाई-बहनों से सद्भाव पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to goodwill with siblings.}
+  action: *id003
+  source: *id006
+- id: ph.sun.04.2
+  when: {planet: sun, house: 4}
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'या स्थितीत घर, आप्त, कौटुंबिक मालमत्ता आणि हृदयासाठी हितकर दिनचर्या याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में घर, संबंधी, पारिवारिक संपत्ति और हृदय के लिए हितकर दिनचर्या पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to home, relatives, family property and heart-friendly routine.'}
+  action: *id003
+  source: {work: Saravali, chapter: 30 (Santhanam translation), verses: '5', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.05.1
+  when: &id007 {planet: sun, house: 5}
+  polarity: good
+  themes: *id002
+  part: null
+  text: {mr: ही स्थिती विद्वत्ता यांच्याशी जोडली आहे., hi: इस स्थिति को विद्वत्ता से जोड़ा गया है।, en: This placement is linked with scholarship.}
+  action: *id003
+  source: &id008 {work: Saravali, chapter: 30 (Santhanam translation), verses: '6', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.05.2
+  when: *id007
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'तसेच चंचलता, बचत आणि मुलांशी आनंदी नाते याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही चंचलता, बचत और संतान से आनंद पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to fickleness, savings and joy with children.'}
+  action: *id003
+  source: *id008
+- id: ph.sun.06.1
+  when: &id009 {planet: sun, house: 6}
+  polarity: good
+  themes: *id002
+  part: null
+  text: {mr: 'ही स्थिती बळ, समृद्धी, गुणांची कीर्ती आणि नेतृत्व यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बल, समृद्धि, गुणों की ख्याति और नेतृत्व से जोड़ा गया है।', en: 'This placement is linked with strength, affluence, fame for virtues and leadership.'}
+  action: *id003
+  source: &id010 {work: Saravali, chapter: 30 (Santhanam translation), verses: '7', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.06.2
+  when: *id009
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: तसेच भावनांतील संयम याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही भावनाओं में संयम पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to moderation in passions.}
+  action: *id003
+  source: *id010
+- id: ph.sun.07.2
+  when: {planet: sun, house: 7}
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'या स्थितीत आत्मसन्मान, योग्य वर्तन, आरोग्य-दिनचर्या आणि जोडीदाराशी नाते याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में आत्मसम्मान, उचित आचरण, स्वास्थ्य-दिनचर्या और साथी से संबंध पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to self-respect, fair conduct, health routine and partnership.'}
+  action: *id003
+  source: {work: Saravali, chapter: 30 (Santhanam translation), verses: '8', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: ph.sun.08.2
+  when: {planet: sun, house: 8}
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'या स्थितीत पैसा, मैत्री आणि डोळ्यांची निगा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में धन, मित्रता और आँखों की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to money, friendships and eye care.'}
+  action: *id003
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.sun.09.1
+  when: &id011 {planet: sun, house: 9}
+  polarity: good
+  themes: *id002
+  part: null
+  text: {mr: 'ही स्थिती श्रद्धा, आप्त आणि कुटुंब यांच्याशी जोडली आहे.', hi: 'इस स्थिति को श्रद्धा, संबंधी और परिवार से जोड़ा गया है।', en: 'This placement is linked with devotion, relations and family.'}
+  action: *id003
+  source: &id012 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.sun.09.2
+  when: *id011
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: तसेच वडिलांशी नाते याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही पिता से संबंध पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to the bond with father.}
+  action: *id003
+  source: *id012
+- id: ph.sun.10.1
+  when: {planet: sun, house: 10}
+  polarity: good
+  themes: *id002
+  part: null
+  text: {mr: 'ही स्थिती वाहन, संपत्ती, बुद्धी, बळ आणि कीर्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को वाहन, धन, बुद्धि, बल और यश से जोड़ा गया है।', en: 'This placement is linked with vehicles, wealth, intelligence, strength and renown.'}
+  action: *id003
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.sun.11.1
+  when: {planet: sun, house: 11}
+  polarity: good
+  themes: *id002
+  part: null
+  text: {mr: ही स्थिती चांगली मिळकत आणि चिंतामुक्तता यांच्याशी जोडली आहे., hi: इस स्थिति को अच्छी आय और चिंता से राहत से जोड़ा गया है।, en: This placement is linked with good income and relief from grief.}
+  action: *id003
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.sun.12.2
+  when: {planet: sun, house: 12}
+  polarity: care
+  themes: *id002
+  part: null
+  text: {mr: 'या स्थितीत खर्च, डोळ्यांची निगा आणि वडिलांशी नाते याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में खर्च, आँखों की देखभाल और पिता से संबंध पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to spending, eye care and the bond with father.'}
+  action: *id003
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.01.1
+  when: &id013 {planet: moon, house: 1}
+  polarity: good
+  themes: &id014 [mind]
+  part: null
+  text: {mr: 'ही स्थिती शुक्ल पक्षातील चंद्र असल्यास बळकट प्रकृती, धैर्य आणि संपत्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को शुक्ल पक्ष का चंद्र होने पर अच्छी काया, साहस और धन से जोड़ा गया है।', en: 'This placement is linked with a strong constitution, courage and wealth when the Moon is waxing.'}
+  action: &id015 {mr: झोपेची वेळ नियमित ठेवा आणि दहा मिनिटे शांत श्वसन करा., hi: सोने का समय नियमित रखें और दस मिनट शांत श्वास-अभ्यास करें।, en: Keep a regular sleep time and ten quiet minutes of breathing.}
+  source: &id016 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.01.2
+  when: *id013
+  polarity: care
+  themes: *id014
+  part: null
+  text: {mr: तसेच कृष्ण पक्षातील चंद्र असल्यास स्थिरता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही कृष्ण पक्ष का चंद्र होने पर स्थिरता पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to steadiness when the Moon is waning.}
+  action: *id015
+  source: *id016
+- id: ph.moon.02.1
+  when: {planet: moon, house: 2}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: 'ही स्थिती संपत्ती, विद्या आणि गोड वाणी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को धन, विद्या और मधुर वाणी से जोड़ा गया है।', en: 'This placement is linked with wealth, learning and soft speech.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.03.1
+  when: {planet: moon, house: 3}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: 'ही स्थिती भावंडे, बळ आणि जोम यांच्याशी जोडली आहे.', hi: 'इस स्थिति को भाई-बहन, बल और ऊर्जा से जोड़ा गया है।', en: 'This placement is linked with brothers and sisters, strength and vigour.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.04.1
+  when: {planet: moon, house: 4}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: 'ही स्थिती सुख, दानशीलता, मित्र, वाहन आणि कीर्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को सुख, दानशीलता, मित्र, वाहन और यश से जोड़ा गया है।', en: 'This placement is linked with happiness, generosity, friends, vehicles and renown.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.05.1
+  when: {planet: moon, house: 5}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: ही स्थिती बुद्धिमत्ता आणि संततिसुख यांच्याशी जोडली आहे., hi: इस स्थिति को बुद्धि और संतान-सुख से जोड़ा गया है।, en: This placement is linked with intelligence and joy from children.}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.06.2
+  when: {planet: moon, house: 6}
+  polarity: care
+  themes: *id014
+  part: null
+  text: {mr: 'या स्थितीत पचन, शिक्षण आणि आत्मसन्मान याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में पाचन, शिक्षा और आत्मसम्मान पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to digestion, learning and self-respect.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.07.1
+  when: {planet: moon, house: 7}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: ही स्थिती आकर्षक व्यक्तिमत्त्व आणि प्रेमळ जोडीदार यांच्याशी जोडली आहे., hi: इस स्थिति को आकर्षक व्यक्तित्व और स्नेही जीवनसाथी से जोड़ा गया है।, en: This placement is linked with a pleasing presence and a loving partner.}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.08.2
+  when: {planet: moon, house: 8}
+  polarity: care
+  themes: *id014
+  part: null
+  text: {mr: या स्थितीत आरोग्यदायी दिनचर्या याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में स्वस्थ दिनचर्या पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to health routine.}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.09.1
+  when: {planet: moon, house: 9}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: 'ही स्थिती समृद्धी, सद्गुण, संतती आणि कार्यसिद्धी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को समृद्धि, सद्गुण, संतान और कार्य-सफलता से जोड़ा गया है।', en: 'This placement is linked with prosperity, virtue, children and success in undertakings.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.10.1
+  when: {planet: moon, house: 10}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: ही स्थिती सत्कर्म आणि सज्जनांना मदत यांच्याशी जोडली आहे., hi: इस स्थिति को सत्कर्म और सज्जनों की सहायता से जोड़ा गया है।, en: This placement is linked with good deeds and helpfulness to good people.}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.11.1
+  when: {planet: moon, house: 11}
+  polarity: good
+  themes: *id014
+  part: null
+  text: {mr: 'ही स्थिती उदात्त मन, संपत्ती, संतती आणि सहाय्यक यांच्याशी जोडली आहे.', hi: 'इस स्थिति को उदार मन, संपत्ति, संतान और सहायक से जोड़ा गया है।', en: 'This placement is linked with high-mindedness, riches, children and helpers.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.moon.12.2
+  when: {planet: moon, house: 12}
+  polarity: care
+  themes: *id014
+  part: null
+  text: {mr: 'या स्थितीत निरुत्साह, टीका आणि आळस याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में निराशा, आलोचना और आलस्य पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to low spirits, criticism and inertia.'}
+  action: *id015
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.01.2
+  when: {planet: mars, house: 1}
+  polarity: care
+  themes: &id017 [effort]
+  part: null
+  text: {mr: या स्थितीत अविचारी धाडस आणि इजा टाळणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में अविचारी जोखिम और चोट से बचाव पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to rash risk and injuries.}
+  action: &id018 {mr: 'ऊर्जेला नियोजित वाट द्या: व्यायाम किंवा हाताने करण्याचे काम.', hi: 'ऊर्जा को योजनाबद्ध दिशा दें: व्यायाम या हाथ का काम।', en: 'Give your energy a planned outlet: exercise or a hands-on task.'}
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.02.2
+  when: {planet: mars, house: 2}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: 'या स्थितीत शिक्षण, पैसा आणि संगत याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में शिक्षा, धन और संगति पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to learning, money and choice of company.'}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.03.1
+  when: &id019 {planet: mars, house: 3}
+  polarity: good
+  themes: *id017
+  part: null
+  text: {mr: 'ही स्थिती सद्गुण, संपत्ती, शौर्य आणि सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को सद्गुण, धन, वीरता और सुख से जोड़ा गया है।', en: 'This placement is linked with good qualities, wealth, bravery and happiness.'}
+  action: *id018
+  source: &id020 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.03.2
+  when: *id019
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: तसेच भावंडांशी संबंध याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही भाई-बहनों से संबंध पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to bonds with siblings.}
+  action: *id018
+  source: *id020
+- id: ph.mars.04.2
+  when: {planet: mars, house: 4}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: 'या स्थितीत मैत्री, घरचे सुख, मालमत्ता आणि आईची काळजी याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में मित्रता, घर का सुख, संपत्ति और माता की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to friendships, home comfort, property and care for the mother.'}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.05.2
+  when: {planet: mars, house: 5}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: 'या स्थितीत संयम, परनिंदा टाळणे आणि मुलांशी सुसंवाद याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में संयम, परनिंदा से बचना और बच्चों से तालमेल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to patience, speaking well of others and joy with children.'}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.06.1
+  when: &id021 {planet: mars, house: 6}
+  polarity: good
+  themes: *id017
+  part: null
+  text: {mr: 'ही स्थिती संपत्ती, कीर्ती आणि स्पर्धेत विजय यांच्याशी जोडली आहे.', hi: 'इस स्थिति को धन, यश और प्रतिस्पर्धा में विजय से जोड़ा गया है।', en: 'This placement is linked with wealth, renown and victory in contests.'}
+  action: *id018
+  source: &id022 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.06.2
+  when: *id021
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: तसेच आसक्तीत संयम याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही आसक्ति में संयम पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to moderation in attachments.}
+  action: *id018
+  source: *id022
+- id: ph.mars.07.2
+  when: {planet: mars, house: 7}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: या स्थितीत योग्य वर्तन आणि भागीदारीत संयम याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में उचित आचरण और साझेदारी में धैर्य पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to fair conduct and patience in partnership.}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.08.2
+  when: {planet: mars, house: 8}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: या स्थितीत सुरक्षिततेच्या सवयी आणि पैसा याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में सुरक्षा की आदतें और धन पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to safety habits and money.}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.09.2
+  when: {planet: mars, house: 9}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: या स्थितीत लोकांचा स्नेह आणि वडिलांशी नाते याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में लोगों का सद्भाव और पिता से संबंध पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to others' goodwill and the bond with father.}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.10.1
+  when: &id023 {planet: mars, house: 10}
+  polarity: good
+  themes: *id017
+  part: null
+  text: {mr: 'ही स्थिती औदार्य, मान्यवरांकडून प्रशंसा आणि नेतृत्व यांच्याशी जोडली आहे.', hi: 'इस स्थिति को उदारता, प्रतिष्ठित लोगों से प्रशंसा और नेतृत्व से जोड़ा गया है।', en: 'This placement is linked with generosity, praise from important people and leadership.'}
+  action: *id018
+  source: &id024 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.10.2
+  when: *id023
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: तसेच कठोरपणा याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही कठोरता पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to harshness.}
+  action: *id018
+  source: *id024
+- id: ph.mars.11.1
+  when: {planet: mars, house: 11}
+  polarity: good
+  themes: *id017
+  part: null
+  text: {mr: 'ही स्थिती संपत्ती, सुख, शौर्य आणि चारित्र्य यांच्याशी जोडली आहे.', hi: 'इस स्थिति को धन, सुख, वीरता और अच्छा चरित्र से जोड़ा गया है।', en: 'This placement is linked with riches, happiness, bravery and good character.'}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mars.12.2
+  when: {planet: mars, house: 12}
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: 'या स्थितीत खर्च, परनिंदा आणि जोडीदाराची काळजी याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में खर्च, परनिंदा और साथी की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to spending, speaking against others and partnership care.'}
+  action: *id018
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.01.1
+  when: {planet: mercury, house: 1}
+  polarity: good
+  themes: &id025 [learning]
+  part: null
+  text: {mr: 'ही स्थिती गोड व चतुर वाणी, तीक्ष्ण बुद्धी आणि बहुश्रुतता यांच्याशी जोडली आहे.', hi: 'इस स्थिति को मधुर व चतुर वाणी, तीक्ष्ण बुद्धि और व्यापक विद्या से जोड़ा गया है।', en: 'This placement is linked with long life of effort, sweet and clever speech and wide learning.'}
+  action: &id026 {mr: आठवड्यातून एकदा घेतलेले निर्णय आणि कारणे लिहा., hi: सप्ताह में एक बार अपने निर्णय और कारण लिखें।, en: 'Write down what you decided and why, once a week.'}
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.02.1
+  when: {planet: mercury, house: 2}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती स्वगुणांनी धन, काव्य आणि प्रामाणिक वाणी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को अपने गुणों से धन, काव्य और सच्ची वाणी से जोड़ा गया है।', en: 'This placement is linked with wealth earned by one''s own talent, poetry and truthful speech.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.03.1
+  when: &id027 {planet: mercury, house: 3}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: ही स्थिती शौर्य आणि चांगली भावंडे यांच्याशी जोडली आहे., hi: इस स्थिति को वीरता और अच्छे भाई-बहन से जोड़ा गया है।, en: This placement is linked with bravery and good siblings.}
+  action: *id026
+  source: &id028 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.03.2
+  when: *id027
+  polarity: care
+  themes: *id025
+  part: null
+  text: {mr: तसेच थकवा आणि खिन्नता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही थकान और उदासी पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to fatigue and dejection.}
+  action: *id026
+  source: *id028
+- id: ph.mercury.04.1
+  when: {planet: mercury, house: 4}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती विद्या, मिश्किल वाणी, मित्र, भूमी आणि सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, वाक्चातुर्य, मित्र, भूमि और सुख से जोड़ा गया है।', en: 'This placement is linked with learning, witty speech, friends, land and comforts.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.05.1
+  when: {planet: mercury, house: 5}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती विद्या, सुख आणि विशेष अभ्यासाची गोडी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, सुख और विशेष अध्ययन की योग्यता से जोड़ा गया है।', en: 'This placement is linked with learning, happiness and aptitude for special study.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.06.2
+  when: {planet: mercury, house: 6}
+  polarity: care
+  themes: *id025
+  part: null
+  text: {mr: 'या स्थितीत वादातील राग, कठोर शब्द आणि आळस याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में विवाद में क्रोध, कठोर वचन और आलस्य पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to anger in disputes, harsh words and idleness.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.07.1
+  when: {planet: mercury, house: 7}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती विद्या, नीटनेटकेपणा आणि संपन्न जोडीदार यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, सुरुचि और संपन्न जीवनसाथी से जोड़ा गया है।', en: 'This placement is linked with learning, good dress and a well-to-do partner.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.08.1
+  when: {planet: mercury, house: 8}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती कीर्ती, कुटुंबाचा आधार आणि अधिकार यांच्याशी जोडली आहे.', hi: 'इस स्थिति को यश, परिवार का सहारा और नेतृत्व से जोड़ा गया है।', en: 'This placement is linked with renown, support of family and command.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.09.1
+  when: {planet: mercury, house: 9}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती विद्या, संपत्ती, सदाचार आणि वक्तृत्व यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, धन, सदाचार और वाक्पटुता से जोड़ा गया है।', en: 'This placement is linked with learning, wealth, good conduct and eloquence.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.10.1
+  when: {planet: mercury, house: 10}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती कार्यसिद्धी, विद्या, सत्यनिष्ठा आणि सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को कार्य-सफलता, विद्या, सत्यनिष्ठा और सुख से जोड़ा गया है।', en: 'This placement is linked with success in undertakings, learning, truthfulness and happiness.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.11.1
+  when: {planet: mercury, house: 11}
+  polarity: good
+  themes: *id025
+  part: null
+  text: {mr: 'ही स्थिती सत्यनिष्ठा, संपत्ती, सुख आणि सहाय्यक यांच्याशी जोडली आहे.', hi: 'इस स्थिति को सत्यनिष्ठा, धन, सुख और सहायक से जोड़ा गया है।', en: 'This placement is linked with truthfulness, wealth, happiness and helpers.'}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.mercury.12.2
+  when: {planet: mercury, house: 12}
+  polarity: care
+  themes: *id025
+  part: null
+  text: {mr: या स्थितीत अभ्यासातील सातत्य आणि आत्मसन्मान याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में अध्ययन में निरंतरता और आत्मसम्मान पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to regular study and self-respect.}
+  action: *id026
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.01.1
+  when: {planet: jupiter, house: 1}
+  polarity: good
+  themes: &id029 [growth]
+  part: null
+  text: {mr: 'ही स्थिती प्रसन्न व्यक्तिमत्त्व, भाग्य आणि निर्भयता यांच्याशी जोडली आहे.', hi: 'इस स्थिति को आकर्षक व्यक्तित्व, भाग्य और निर्भयता से जोड़ा गया है।', en: 'This placement is linked with a pleasing personality, good fortune and fearlessness.'}
+  action: &id030 {mr: अभ्यास आणि कुणाला मार्गदर्शन यासाठी आठवड्याचा ठरावीक तास ठेवा., hi: अध्ययन और किसी को मार्गदर्शन के लिए साप्ताहिक समय तय करें।, en: Set a weekly hour for study and for guiding someone.}
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.02.1
+  when: {planet: jupiter, house: 2}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: 'ही स्थिती वक्तृत्व, संपत्ती आणि विद्या यांच्याशी जोडली आहे.', hi: 'इस स्थिति को वाक्पटुता, धन और विद्या से जोड़ा गया है।', en: 'This placement is linked with eloquence, wealth and learning.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.03.1
+  when: &id031 {planet: jupiter, house: 3}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: ही स्थिती नामवंत भावंड यांच्याशी जोडली आहे., hi: इस स्थिति को प्रसिद्ध भाई-बहन से जोड़ा गया है।, en: This placement is linked with a renowned sibling.}
+  action: *id030
+  source: &id032 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.03.2
+  when: *id031
+  polarity: care
+  themes: *id029
+  part: null
+  text: {mr: 'तसेच औदार्य, सौजन्य आणि सरळ हेतू याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही उदारता, शिष्टता और नेक नीयत पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to generosity, courtesy and upright intent.'}
+  action: *id030
+  source: *id032
+- id: ph.jupiter.04.1
+  when: {planet: jupiter, house: 4}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: 'ही स्थिती आई, मित्र, कुटुंब आणि सुखसोयी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को माता, मित्र, परिवार और सुख-सुविधा से जोड़ा गया है।', en: 'This placement is linked with life with mother, friends, family and comforts.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.05.1
+  when: &id033 {planet: jupiter, house: 5}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: ही स्थिती बुद्धिमत्ता आणि सल्लागाराची भूमिका यांच्याशी जोडली आहे., hi: इस स्थिति को बुद्धि और सलाहकार की भूमिका से जोड़ा गया है।, en: This placement is linked with intelligence and a role as adviser.}
+  action: *id030
+  source: &id034 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.05.2
+  when: *id033
+  polarity: care
+  themes: *id029
+  part: null
+  text: {mr: तसेच मुलांविषयीच्या चिंता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही संतान को लेकर चिंता पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to worries through children.}
+  action: *id030
+  source: *id034
+- id: ph.jupiter.06.1
+  when: &id035 {planet: jupiter, house: 6}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: ही स्थिती विरोधकांवर मात यांच्याशी जोडली आहे., hi: इस स्थिति को विरोधियों पर विजय से जोड़ा गया है।, en: This placement is linked with overcoming opponents.}
+  action: *id030
+  source: &id036 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.06.2
+  when: *id035
+  polarity: care
+  themes: *id029
+  part: null
+  text: {mr: तसेच निष्क्रियता आणि आत्मसन्मान याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही निष्क्रियता और आत्मसम्मान पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to inactivity and self-respect.}
+  action: *id030
+  source: *id036
+- id: ph.jupiter.07.1
+  when: {planet: jupiter, house: 7}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: 'ही स्थिती सुस्वभावी जोडीदार, संतती आणि औदार्य यांच्याशी जोडली आहे.', hi: 'इस स्थिति को अच्छा जीवनसाथी, संतान और उदारता से जोड़ा गया है।', en: 'This placement is linked with a good partner and children, amiability and generosity.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.08.1
+  when: &id037 {planet: jupiter, house: 8}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: ही स्थिती दीर्घ सहनशीलता यांच्याशी जोडली आहे., hi: इस स्थिति को दीर्घ सहनशीलता से जोड़ा गया है।, en: This placement is linked with long endurance.}
+  action: *id030
+  source: &id038 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.08.2
+  when: *id037
+  polarity: care
+  themes: *id029
+  part: null
+  text: {mr: तसेच सन्मानाने अर्थार्जन याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही सम्मान के साथ आजीविका पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to earning with dignity.}
+  action: *id030
+  source: *id038
+- id: ph.jupiter.09.1
+  when: {planet: jupiter, house: 9}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: 'ही स्थिती सल्लागाराचे पद, संपत्ती आणि सत्कर्म यांच्याशी जोडली आहे.', hi: 'इस स्थिति को परामर्श का पद, धन और सत्कर्म से जोड़ा गया है।', en: 'This placement is linked with advisory standing, wealth and virtuous acts.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.10.1
+  when: {planet: jupiter, house: 10}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: 'ही स्थिती सदाचार, गुणांची कीर्ती आणि संपत्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को सदाचार, गुणों की ख्याति और धन से जोड़ा गया है।', en: 'This placement is linked with right conduct, renown for virtues and wealth.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.11.1
+  when: {planet: jupiter, house: 11}
+  polarity: good
+  themes: *id029
+  part: null
+  text: {mr: 'ही स्थिती संपत्ती, निर्भयता, वाहन आणि दीर्घ टिकाव यांच्याशी जोडली आहे.', hi: 'इस स्थिति को धन, निर्भयता, वाहन और दीर्घ स्थायित्व से जोड़ा गया है।', en: 'This placement is linked with wealth, fearlessness, vehicles and long endurance.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.jupiter.12.2
+  when: {planet: jupiter, house: 12}
+  polarity: care
+  themes: *id029
+  part: null
+  text: {mr: 'या स्थितीत बोलणे, आळस आणि लोकांशी सद्भाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में वाणी, आलस्य और लोगों से सद्भाव पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to words, idleness and others'' goodwill.'}
+  action: *id030
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.01.1
+  when: {planet: venus, house: 1}
+  polarity: good
+  themes: &id039 [comfort]
+  part: null
+  text: {mr: ही स्थिती निरोगी सुंदर शरीर आणि आनंदी वृत्ती यांच्याशी जोडली आहे., hi: इस स्थिति को स्वस्थ सुंदर शरीर और प्रसन्न स्वभाव से जोड़ा गया है।, en: 'This placement is linked with a healthy, pleasing body and a happy nature.'}
+  action: &id040 {mr: सुखसोयींचे अंदाजपत्रक करा आणि एक सर्जनशील सवय जपा., hi: सुख-सुविधा का बजट बनाएँ और एक रचनात्मक आदत रखें।, en: Plan comforts within a budget and keep one creative habit.}
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.02.1
+  when: {planet: venus, house: 2}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: ही स्थिती काव्यगुण आणि विविध संपत्ती यांच्याशी जोडली आहे., hi: इस स्थिति को काव्य-गुण और विविध संपत्ति से जोड़ा गया है।, en: This placement is linked with poetry and varied wealth.}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.03.2
+  when: {planet: venus, house: 3}
+  polarity: care
+  themes: *id039
+  part: null
+  text: {mr: 'या स्थितीत पैसा, औदार्य आणि लोकसंबंध याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में धन, उदारता और लोक-संबंध पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to money, generosity and relations with people.'}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.04.1
+  when: {planet: venus, house: 4}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: 'ही स्थिती वाहन, चांगले घर, वस्त्रे आणि सुगंध यांच्याशी जोडली आहे.', hi: 'इस स्थिति को वाहन, अच्छा घर, वस्त्र और सुगंध से जोड़ा गया है।', en: 'This placement is linked with vehicles, a good house, clothes and fragrance.'}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.05.1
+  when: {planet: venus, house: 5}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: 'ही स्थिती मोठी संपत्ती, शहाणपण, पालकत्व आणि संतती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बड़ा धन, बुद्धिमत्ता, संरक्षण-भाव और संतान से जोड़ा गया है।', en: 'This placement is linked with great wealth, wisdom, protecting others and children.'}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.06.1
+  when: &id041 {planet: venus, house: 6}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: ही स्थिती विरोधक कमी यांच्याशी जोडली आहे., hi: इस स्थिति को विरोधी कम से जोड़ा गया है।, en: This placement is linked with few adversaries.}
+  action: *id040
+  source: &id042 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.06.2
+  when: *id041
+  polarity: care
+  themes: *id039
+  part: null
+  text: {mr: 'तसेच पैशाच्या सवयी, खिन्नता आणि आकर्षणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही धन की आदतें, उदासी और आकर्षण पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to money habits, sorrow and attractions.'}
+  action: *id040
+  source: *id042
+- id: ph.venus.07.1
+  when: &id043 {planet: venus, house: 7}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: ही स्थिती सुस्वभावी जोडीदार आणि संपत्ती यांच्याशी जोडली आहे., hi: इस स्थिति को अच्छा जीवनसाथी और धन से जोड़ा गया है।, en: This placement is linked with a good partner and wealth.}
+  action: *id040
+  source: &id044 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.07.2
+  when: *id043
+  polarity: care
+  themes: *id039
+  part: null
+  text: {mr: तसेच नात्यांतील विश्वास याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही रिश्तों में भरोसे पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to trust in close relationships.}
+  action: *id040
+  source: *id044
+- id: ph.venus.08.1
+  when: {planet: venus, house: 8}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: ही स्थिती दीर्घ टिकाव आणि संपत्ती यांच्याशी जोडली आहे., hi: इस स्थिति को दीर्घ स्थायित्व और धन से जोड़ा गया है।, en: This placement is linked with endurance and wealth.}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.09.1
+  when: {planet: venus, house: 9}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: 'ही स्थिती जोडीदार, मित्र, संतती आणि शासकीय अनुकूलतेतून उन्नती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को जीवनसाथी, मित्र, संतान और शासकीय अनुकूलता से उन्नति से जोड़ा गया है।', en: 'This placement is linked with partner, friends, children and prosperity through official favour.'}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.10.1
+  when: {planet: venus, house: 10}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: 'ही स्थिती मोठी कीर्ती, मित्र आणि आनंदी काम यांच्याशी जोडली आहे.', hi: 'इस स्थिति को व्यापक यश, मित्र और प्रसन्न कार्य से जोड़ा गया है।', en: 'This placement is linked with wide renown, friends and happy work.'}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.11.1
+  when: &id045 {planet: venus, house: 11}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: ही स्थिती संपत्ती आणि अनेक सुखसोयी यांच्याशी जोडली आहे., hi: इस स्थिति को धन और अनेक सुख-सुविधाएँ से जोड़ा गया है।, en: This placement is linked with wealth and many comforts.}
+  action: *id040
+  source: &id046 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.venus.11.2
+  when: *id045
+  polarity: care
+  themes: *id039
+  part: null
+  text: {mr: तसेच नात्यांतील विश्वास याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही रिश्तों में भरोसे पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to trust in close relationships.}
+  action: *id040
+  source: *id046
+- id: ph.venus.12.1
+  when: {planet: venus, house: 12}
+  polarity: good
+  themes: *id039
+  part: null
+  text: {mr: ही स्थिती उपभोग आणि सुख यांच्याशी जोडली आहे., hi: इस स्थिति को भोग और सुख से जोड़ा गया है।, en: This placement is linked with enjoyment and comfort.}
+  action: *id040
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.01.1
+  when: &id047 {planet: saturn, house: 1}
+  polarity: good
+  themes: &id048 [discipline]
+  part: null
+  text: {mr: ही स्थिती स्वराशीत किंवा उच्च असल्यास पुढारपण यांच्याशी जोडली आहे., hi: इस स्थिति को अपनी या उच्च राशि में हो तो अगुआई से जोड़ा गया है।, en: This placement is linked with leadership when in its own or exaltation sign.}
+  action: &id049 {mr: दीर्घ काम लहान रोजच्या टप्प्यांत विभागा आणि पाळा., hi: लंबे काम को छोटे दैनिक चरणों में बाँटें और निभाएँ।, en: Break long work into small daily steps and keep them.}
+  source: &id050 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.01.2
+  when: *id047
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: 'तसेच सुरुवातीचे कष्ट, टापटीप आणि उत्साह याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही आरंभिक कष्ट, सफ़ाई और स्फूर्ति पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to early hardship, tidiness and energy.'}
+  action: *id049
+  source: *id050
+- id: ph.saturn.02.1
+  when: &id051 {planet: saturn, house: 2}
+  polarity: good
+  themes: *id048
+  part: null
+  text: {mr: 'ही स्थिती उत्तरायुष्यात, अनेकदा दूरदेशी, वाहन, धन आणि सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को आगे की आयु में, प्रायः दूर देश में, वाहन, धन और सुख से जोड़ा गया है।', en: 'This placement is linked with vehicles, wealth and comforts in later years, often away from home.'}
+  action: *id049
+  source: &id052 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.02.2
+  when: *id051
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: तसेच सुरुवातीची तंगी आणि निवडलेला मार्ग याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही आरंभिक तंगी और चुना गया रास्ता पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to early scarcity and the path chosen.}
+  action: *id049
+  source: *id052
+- id: ph.saturn.03.1
+  when: &id053 {planet: saturn, house: 3}
+  polarity: good
+  themes: *id048
+  part: null
+  text: {mr: 'ही स्थिती बुद्धिमत्ता, औदार्य आणि जोडीदारासह सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बुद्धि, उदारता और जीवनसाथी के साथ सुख से जोड़ा गया है।', en: 'This placement is linked with intelligence, generosity and happiness with partner.'}
+  action: *id049
+  source: &id054 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.03.2
+  when: *id053
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: तसेच निष्क्रियता आणि खिन्नता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही निष्क्रियता और उदासी पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to inactivity and low spirits.}
+  action: *id049
+  source: *id054
+- id: ph.saturn.04.2
+  when: {planet: saturn, house: 4}
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: 'या स्थितीत घरचे सुख, आईची काळजी आणि बालपणीची आरोग्य-दिनचर्या याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में घर का सुख, माता की देखभाल और बचपन की स्वास्थ्य-दिनचर्या पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to home comfort, mother''s care and early health routine.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.05.2
+  when: {planet: saturn, house: 5}
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: 'या स्थितीत एकाग्रता, मुलांशी आनंदी नाते आणि सरळपणा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में एकाग्रता, संतान से आनंद और सरलता पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to focus, joy with children and straightforwardness.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.06.1
+  when: &id055 {planet: saturn, house: 6}
+  polarity: good
+  themes: *id048
+  part: null
+  text: {mr: 'ही स्थिती संपत्ती, आत्मसन्मान आणि दृढता यांच्याशी जोडली आहे.', hi: 'इस स्थिति को धन, आत्मसम्मान और दृढ़ता से जोड़ा गया है।', en: 'This placement is linked with wealth, self-respect and firmness.'}
+  action: *id049
+  source: &id056 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.06.2
+  when: *id055
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: तसेच आहार-संयम आणि विरोधक याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही भोजन में संयम और विरोधी पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to moderate eating and opponents.}
+  action: *id049
+  source: *id056
+- id: ph.saturn.07.2
+  when: {planet: saturn, house: 7}
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: या स्थितीत भागीदारीतील स्थैर्य आणि प्रवास याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में साझेदारी में स्थिरता और यात्रा पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to steadiness in partnership and travel.}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.08.2
+  when: {planet: saturn, house: 8}
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: 'या स्थितीत स्वच्छता, पैसा, पचनाची दिनचर्या आणि स्वभाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में स्वच्छता, धन, पाचन की दिनचर्या और स्वभाव पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to cleanliness, money, digestion routine and temper.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.09.2
+  when: {planet: saturn, house: 9}
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: 'या स्थितीत भाग्य, वडिलांशी नाते आणि सत्कर्म याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में भाग्य, पिता से संबंध और सत्कर्म पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to fortune, the bond with father and good works.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.10.1
+  when: {planet: saturn, house: 10}
+  polarity: good
+  themes: *id048
+  part: null
+  text: {mr: 'ही स्थिती पुढारपण वा सल्लागारपद, शेती, धैर्य, धन आणि कीर्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को नेतृत्व या परामर्श-पद, कृषि, साहस, धन और यश से जोड़ा गया है।', en: 'This placement is linked with leadership or counsel, farming, courage, wealth and renown.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.11.1
+  when: {planet: saturn, house: 11}
+  polarity: good
+  themes: *id048
+  part: null
+  text: {mr: 'ही स्थिती दीर्घ टिकाव, स्थिर संपत्ती, चांगली मिळकत आणि धैर्य यांच्याशी जोडली आहे.', hi: 'इस स्थिति को दीर्घ स्थायित्व, स्थायी धन, अच्छी आय और साहस से जोड़ा गया है।', en: 'This placement is linked with long endurance, lasting wealth, good income and courage.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.saturn.12.2
+  when: {planet: saturn, house: 12}
+  polarity: care
+  themes: *id048
+  part: null
+  text: {mr: 'या स्थितीत पैसा, विनय आणि विरोधकांशी व्यवहार याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में धन, विनय और विरोधियों से व्यवहार पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to money, modesty and dealings with opponents.'}
+  action: *id049
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.01.1
+  when: &id057 {planet: rahu, house: 1}
+  polarity: good
+  themes: &id058 [change]
+  part: null
+  text: {mr: ही स्थिती संपत्ती आणि बळ यांच्याशी जोडली आहे., hi: इस स्थिति को धन और बल से जोड़ा गया है।, en: This placement is linked with wealth and strength.}
+  action: &id059 {mr: मोठ्या नव्या उपक्रमांपूर्वी तथ्ये आणि स्रोत तपासा., hi: बड़े नए कार्य से पहले तथ्य और स्रोत जाँचें।, en: Check facts and the source before big new ventures.}
+  source: &id060 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.01.2
+  when: *id057
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: तसेच डोके व चेहरा यांची निगा याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही सिर और चेहरे की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to health routine for head and face.}
+  action: *id059
+  source: *id060
+- id: ph.rahu.02.1
+  when: &id061 {planet: rahu, house: 2}
+  polarity: good
+  themes: *id058
+  part: null
+  text: {mr: ही स्थिती कोमल मन आणि शासनातून लाभ यांच्याशी जोडली आहे., hi: इस स्थिति को कोमल हृदय और शासन से लाभ से जोड़ा गया है।, en: This placement is linked with tender heart and gains through authority.}
+  action: *id059
+  source: &id062 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.02.2
+  when: *id061
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: 'तसेच स्पष्ट बोलणे, मुखाची निगा आणि राग याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही स्पष्ट वाणी, मुख की देखभाल और क्रोध पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to plain speech, oral care and temper.'}
+  action: *id059
+  source: *id062
+- id: ph.rahu.03.1
+  when: &id063 {planet: rahu, house: 3}
+  polarity: good
+  themes: *id058
+  part: null
+  text: {mr: 'ही स्थिती दृढ इच्छाशक्ती, टिकाव आणि संपत्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को दृढ़ इच्छाशक्ति, स्थायित्व और धन से जोड़ा गया है।', en: 'This placement is linked with strong will, endurance and wealth.'}
+  action: *id059
+  source: &id064 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.03.2
+  when: *id063
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: तसेच भावंडांशी सद्भाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही भाई-बहनों से सद्भाव पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to goodwill with siblings.}
+  action: *id059
+  source: *id064
+- id: ph.rahu.04.2
+  when: {planet: rahu, house: 4}
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: 'या स्थितीत मैत्री, शिक्षण आणि मनःशांती याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में मित्रता, शिक्षा और मन की शांति पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to friendships, learning and calm.'}
+  action: *id059
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.05.2
+  when: {planet: rahu, house: 5}
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: 'या स्थितीत सहृदयता, मुले आणि पचन याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में सहृदयता, संतान और पाचन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to warmth, children and digestion.'}
+  action: *id059
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.06.1
+  when: &id065 {planet: rahu, house: 6}
+  polarity: good
+  themes: *id058
+  part: null
+  text: {mr: ही स्थिती संपत्ती आणि टिकाव यांच्याशी जोडली आहे., hi: इस स्थिति को धन और स्थायित्व से जोड़ा गया है।, en: This placement is linked with wealth and endurance.}
+  action: *id059
+  source: &id066 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.06.2
+  when: *id065
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: तसेच विरोधक आणि आरोग्य-दिनचर्या याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही विरोधी और स्वास्थ्य-दिनचर्या पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to opponents and health routine.}
+  action: *id059
+  source: *id066
+- id: ph.rahu.07.2
+  when: {planet: rahu, house: 7}
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: 'या स्थितीत विश्वास, हट्ट आणि नात्यांतील पैसा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में भरोसा, हठ और संबंधों में धन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to trust, self-will and money in relationships.'}
+  action: *id059
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.08.2
+  when: {planet: rahu, house: 8}
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: या स्थितीत स्वच्छ सवयी आणि आरोग्य-दिनचर्या याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में स्वच्छ आदतें और स्वास्थ्य-दिनचर्या पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to clean habits and health routine.}
+  action: *id059
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.09.1
+  when: &id067 {planet: rahu, house: 9}
+  polarity: good
+  themes: *id058
+  part: null
+  text: {mr: ही स्थिती समूहाचे वा समाजाचे पुढारपण यांच्याशी जोडली आहे., hi: इस स्थिति को समूह या समाज की अगुआई से जोड़ा गया है।, en: This placement is linked with headship of a group or community.}
+  action: *id059
+  source: &id068 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.09.2
+  when: *id067
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: तसेच संयत बोलणे आणि न्याय्य वर्तन याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही संयत वाणी और न्यायपूर्ण आचरण पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to measured speech and fair acts.}
+  action: *id059
+  source: *id068
+- id: ph.rahu.10.1
+  when: &id069 {planet: rahu, house: 10}
+  polarity: good
+  themes: *id058
+  part: null
+  text: {mr: ही स्थिती कीर्ती यांच्याशी जोडली आहे., hi: इस स्थिति को ख्याति से जोड़ा गया है।, en: This placement is linked with renown.}
+  action: *id059
+  source: &id070 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.10.2
+  when: *id069
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: तसेच स्वतःच्या कामावर लक्ष याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही अपने काम पर ध्यान पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to focus on one's own work.}
+  action: *id059
+  source: *id070
+- id: ph.rahu.11.1
+  when: &id071 {planet: rahu, house: 11}
+  polarity: good
+  themes: *id058
+  part: null
+  text: {mr: ही स्थिती समृद्धी आणि टिकाव यांच्याशी जोडली आहे., hi: इस स्थिति को समृद्धि और स्थायित्व से जोड़ा गया है।, en: This placement is linked with prosperity and endurance.}
+  action: *id059
+  source: &id072 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.rahu.11.2
+  when: *id071
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: तसेच कानांची निगा याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही कानों की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to ear care.}
+  action: *id059
+  source: *id072
+- id: ph.rahu.12.2
+  when: {planet: rahu, house: 12}
+  polarity: care
+  themes: *id058
+  part: null
+  text: {mr: या स्थितीत खर्च आणि वर्तनातील पारदर्शकता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में खर्च और आचरण में पारदर्शिता पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to spending and openness in conduct.}
+  action: *id059
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.01.2
+  when: {planet: ketu, house: 1}
+  polarity: care
+  themes: &id073 [inner]
+  part: null
+  text: {mr: 'या स्थितीत कृतज्ञता, स्थैर्य आणि संगत याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में कृतज्ञता, स्थिरता और संगति पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to gratitude, steadiness and choice of company.'}
+  action: &id074 {mr: ध्यानासारखा एक शांत सराव निवडा आणि तो चालू ठेवा., hi: ध्यान जैसा एक शांत अभ्यास चुनें और जारी रखें।, en: 'Choose one quiet practice, such as meditation, and keep it.'}
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.02.2
+  when: {planet: ketu, house: 2}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: 'या स्थितीत शिक्षण, पैसा, मृदू वाणी आणि स्वावलंबन याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में शिक्षा, धन, मधुर वाणी और स्वावलंबन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to learning, money, kind speech and self-reliance.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.03.1
+  when: &id075 {planet: ketu, house: 3}
+  polarity: good
+  themes: *id073
+  part: null
+  text: {mr: 'ही स्थिती बळ, संपत्ती, कीर्ती आणि सुखी सहजीवन यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बल, धन, यश और सुखी दांपत्य से जोड़ा गया है।', en: 'This placement is linked with strength, wealth, fame and a happy partnership.'}
+  action: *id074
+  source: &id076 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.03.2
+  when: *id075
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: तसेच भावंडांशी सद्भाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही भाई-बहनों से सद्भाव पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to goodwill with siblings.}
+  action: *id074
+  source: *id076
+- id: ph.ketu.04.2
+  when: {planet: ketu, house: 4}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: 'या स्थितीत घर, मालमत्ता, आईची काळजी आणि स्वावलंबन याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में घर, संपत्ति, माता की देखभाल और स्वावलंबन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to home, property, care for mother and independence.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.05.2
+  when: {planet: ketu, house: 5}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: 'या स्थितीत पचन, मुले आणि सकारात्मक विचार याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में पाचन, संतान और सकारात्मक सोच पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to digestion, children and positive thinking.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.06.1
+  when: {planet: ketu, house: 6}
+  polarity: good
+  themes: *id073
+  part: null
+  text: {mr: 'ही स्थिती औदार्य, उत्तम गुण, अधिकार, कीर्ती आणि विरोधकांवर मात यांच्याशी जोडली आहे.', hi: 'इस स्थिति को उदारता, उत्तम गुण, अधिकार, यश और विरोधियों पर विजय से जोड़ा गया है।', en: 'This placement is linked with generosity, fine qualities, authority, fame and victory over opponents.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.07.2
+  when: {planet: ketu, house: 7}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: 'या स्थितीत नात्यांतील आदर, संगत आणि पचन याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में संबंधों में सम्मान, संगति और पाचन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to respect in relationships, company kept and digestion.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.08.2
+  when: {planet: ketu, house: 8}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: 'या स्थितीत मैत्री, भांडणे आणि सुरक्षितता याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में मित्रता, झगड़े और सुरक्षा पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to friendships, quarrels and physical safety.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.09.2
+  when: {planet: ketu, house: 9}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: या स्थितीत न्याय्य वर्तन आणि सज्जनांचा आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: इस स्थिति में न्यायपूर्ण आचरण और सज्जनों का सम्मान पर नियमित ध्यान देना उपयोगी रहता है।, en: This placement asks for steady attention to fair conduct and respect for good people.}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.10.1
+  when: &id077 {planet: ketu, house: 10}
+  polarity: good
+  themes: *id073
+  part: null
+  text: {mr: 'ही स्थिती उत्साह, धाडस आणि मोठी कीर्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को ऊर्जा, साहस और व्यापक ख्याति से जोड़ा गया है।', en: 'This placement is linked with energy, boldness and wide renown.'}
+  action: *id074
+  source: &id078 {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.10.2
+  when: *id077
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: तसेच सत्कार्यातील अडथळे आणि स्वच्छ साधने याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही सत्कार्य में बाधाएँ और शुद्ध साधन पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to obstacles to good works and clean means.}
+  action: *id074
+  source: *id078
+- id: ph.ketu.11.1
+  when: {planet: ketu, house: 11}
+  polarity: good
+  themes: *id073
+  part: null
+  text: {mr: 'ही स्थिती सद्गुण, बचत, आनंद आणि उद्दिष्टसिद्धी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को सद्गुण, बचत, आनंद और लक्ष्य-सिद्धि से जोड़ा गया है।', en: 'This placement is linked with good qualities, savings, enjoyment and success in aims.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: ph.ketu.12.2
+  when: {planet: ketu, house: 12}
+  polarity: care
+  themes: *id073
+  part: null
+  text: {mr: 'या स्थितीत खर्च, शुद्ध आचरण आणि डोळ्यांची निगा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'इस स्थिति में खर्च, शुद्ध आचरण और आँखों की देखभाल पर नियमित ध्यान देना उपयोगी रहता है।', en: 'This placement asks for steady attention to spending, clean conduct and eye care.'}
+  action: *id074
+  source: {work: Phaladeepika, chapter: '8 (V. Subrahmanya Sastri, 2nd ed.)', verses: slokas on the 12 houses, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}

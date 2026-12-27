@@ -1,0 +1,286 @@
+{
+ "kind": "detailed",
+ "version": 1,
+ "name": "नमुना",
+ "lang": "mr",
+ "as_of": "2026-12-26",
+ "chart_style": "north",
+ "modules": {
+  "kp": true,
+  "lalkitab": true
+ },
+ "sections": [
+  {
+   "id": "charts",
+   "title": "मुख्य कुंडल्या",
+   "intro": [
+    "या पानावर लग्न कुंडली आणि ग्रहस्थिती आहे."
+   ],
+   "system": null,
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "ग्रह",
+     "level": 2
+    },
+    {
+     "type": "note",
+     "text": "ठराविक सूचना."
+    },
+    {
+     "type": "kv",
+     "rows": [
+      [
+       "लग्न",
+       "मेष"
+      ],
+      [
+       "नक्षत्र",
+       "अश्विनी"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "ग्रहस्थिती",
+     "head": [
+      "ग्रह",
+      "राशी",
+      "अंश",
+      "बल"
+     ],
+     "rows": [
+      [
+       "सूर्य",
+       "मेष",
+       "10°05′",
+       {
+        "v": "उत्तम",
+        "tone": "good"
+       }
+      ],
+      [
+       "चंद्र",
+       "वृषभ",
+       "03°10′",
+       {
+        "v": "कमी",
+        "tone": "low"
+       }
+      ]
+     ],
+     "marked": [
+      0
+     ],
+     "wide": true
+    },
+    {
+     "type": "legend",
+     "items": [
+      [
+       "(व)",
+       "वक्री"
+      ],
+      [
+       "(अ)",
+       "अस्त"
+      ],
+      [
+       "↑",
+       "उच्च"
+      ],
+      [
+       "↓",
+       "नीच"
+      ]
+     ]
+    },
+    {
+     "type": "grid",
+     "columns": 2,
+     "items": [
+      {
+       "type": "chart",
+       "title": "D1",
+       "chart": {
+        "lagna_sign": 0,
+        "planets_by_sign": [
+         [
+          {
+           "id": "sun",
+           "retrograde": false,
+           "combust": false,
+           "exalted": true
+          },
+          {
+           "id": "mercury",
+           "retrograde": true,
+           "combust": true,
+           "exalted": false
+          },
+          {
+           "id": "saturn",
+           "retrograde": false,
+           "combust": false,
+           "exalted": false
+          }
+         ],
+         [
+          {
+           "id": "moon",
+           "retrograde": false,
+           "combust": false,
+           "exalted": true
+          }
+         ],
+         [],
+         [
+          {
+           "id": "mars",
+           "retrograde": false,
+           "combust": false,
+           "exalted": false
+          }
+         ],
+         [
+          {
+           "id": "ketu",
+           "retrograde": false,
+           "combust": false,
+           "exalted": false
+          }
+         ],
+         [
+          {
+           "id": "venus",
+           "retrograde": false,
+           "combust": false,
+           "exalted": false
+          }
+         ],
+         [],
+         [],
+         [],
+         [
+          {
+           "id": "jupiter",
+           "retrograde": false,
+           "combust": false,
+           "exalted": false
+          }
+         ],
+         [
+          {
+           "id": "rahu",
+           "retrograde": false,
+           "combust": false,
+           "exalted": false
+          }
+         ],
+         []
+        ]
+       },
+       "mark": null
+      },
+      {
+       "type": "chart",
+       "title": "SAV",
+       "chart": {
+        "lagna_sign": 0,
+        "planets_by_sign": [
+         [],
+         [],
+         [],
+         [],
+         [],
+         [],
+         [],
+         [],
+         [],
+         [],
+         [],
+         []
+        ]
+       },
+       "points": [
+        28,
+        30,
+        25,
+        22,
+        31,
+        27,
+        29,
+        26,
+        33,
+        30,
+        28,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "षड्बल",
+     "rows": [
+      {
+       "label": "सूर्य",
+       "value": 6.2,
+       "max": 10,
+       "ref": 6.5,
+       "tone": "mid"
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "text": "नमुना फल.",
+     "rule_ids": [
+      "sample.1"
+     ],
+     "source": "BPHS 12.1",
+     "polarity": "mixed",
+     "detail": "सविस्तर."
+    },
+    {
+     "type": "claim",
+     "title": "नमुना दावा",
+     "status": "partly",
+     "for": [
+      {
+       "type": "rule",
+       "text": "बाजूचे.",
+       "rule_ids": [
+        "sample.2"
+       ],
+       "source": "BPHS 12.2",
+       "polarity": "good"
+      }
+     ],
+     "against": [
+      {
+       "type": "rule",
+       "text": "विरुद्ध.",
+       "rule_ids": [
+        "sample.3"
+       ],
+       "source": "BPHS 12.3",
+       "polarity": "care"
+      }
+     ],
+     "net": "निष्कर्ष."
+    },
+    {
+     "type": "collapse",
+     "summary": "अधिक",
+     "blocks": [
+      {
+       "type": "note",
+       "text": "तपशील."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

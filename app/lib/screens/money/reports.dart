@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../api.dart';
+import '../../charts/doc_chart.dart';
 import '../../generated/strings.g.dart';
 import '../../payments.dart';
 import '../../state.dart';
@@ -131,6 +132,9 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
   final _questions = [TextEditingController()];
   final _coupon = TextEditingController();
   Map<String, dynamic>? _quote;
+  String _style = 'north';
+  bool _kp = true, _lalkitab = true;
+  bool get _detailed => widget.item['id'] == 'detailed';
   int get _max => widget.item['max_questions'] as int? ?? 0;
 
   @override
@@ -189,6 +193,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
           for (final q in _asked) {'text': q},
         ],
         'coupon': _coupon.text.trim(),
+        if (_detailed) ...{'chart_style': _style, 'kp': _kp, 'lalkitab': _lalkitab},
         'lang': ref.read(settingsProvider).lang,
         'quote_id': quote['id'],
         'pay_with': provider == null ? 'wallet' : 'new_payment',
@@ -245,6 +250,38 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
                     icon: const Icon(Icons.add),
                     label: Text(l.addQuestion),
                   ),
+              ],
+              if (_detailed) ...[
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: _style,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: l.dpChartStyle),
+                  items: [
+                    for (final s in chartStyles)
+                      DropdownMenuItem(
+                        value: s,
+                        child: Text(switch (s) {
+                          'south' => l.dpSouth,
+                          'east' => l.dpEast,
+                          _ => l.dpNorth,
+                        }),
+                      ),
+                  ],
+                  onChanged: (v) => _style = v!,
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.dpIncludeKp),
+                  value: _kp,
+                  onChanged: (v) => setState(() => _kp = v),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.dpIncludeLalKitab),
+                  value: _lalkitab,
+                  onChanged: (v) => setState(() => _lalkitab = v),
+                ),
               ],
               const SizedBox(height: 12),
               if (ref.watch(flagProvider('coupons')))
@@ -345,6 +382,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with Busy {
                     Text('${day(o['created_at'], lang)} · ${lookup(l, _status[o['status']] ?? 'somethingWrong')}'),
                     if (o['status'] == 'ready') ...[
                       const SizedBox(height: 8),
+                      if (o['report_id'] == 'detailed') ...[
+                        OutlinedButton.icon(
+                          key: ValueKey('read_${o['id']}'),
+                          onPressed: () => context.push('/reports/document/${o['id']}'),
+                          icon: const Icon(Icons.menu_book_outlined),
+                          label: Text(l.dpOpenReport),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
                       FilledButton.icon(
                         onPressed: busy ? null : () => _pdf(o),
                         icon: const Icon(Icons.picture_as_pdf_outlined),

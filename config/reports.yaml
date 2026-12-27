@@ -33,6 +33,17 @@ reports:
     max_questions: 5
     play_product_id: ""
     apple_product_id: ""
+  # The detailed patrika (PROMPT 14): every section of the chart, written from the rules only. `format` picks its
+  # own composer and PDF template; it takes no questions.
+  detailed:
+    format: detailed
+    name_key: reportDetailed
+    desc_key: reportDetailedAbout
+    price_paise: null
+    sections: []
+    max_questions: 0
+    play_product_id: ""
+    apple_product_id: ""
   # The Vastu report of one property, bought on the Vastu page (POST /vastu/properties/{id}/report/orders), not listed
   # with the others. Sold only while the flags `vastu` and `vastu_report` are on and a price is set.
   vastu:

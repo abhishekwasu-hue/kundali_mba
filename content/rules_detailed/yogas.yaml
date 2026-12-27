@@ -1,0 +1,209 @@
+# Yoga texts for the yogas the engine evaluates, paraphrased from the cited chapter.
+- id: yg.raja_kendra_trikona
+  when: {yoga: raja_kendra_trikona}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'केंद्रेश आणि त्रिकोणेश एकत्र आल्यास मान, पद आणि सुख यांना आधार मानला जातो.', hi: 'केंद्रेश और त्रिकोणेश के जुड़ने से सम्मान, पद और सुख को सहारा माना जाता है।', en: 'When lords of an angle and a trine join, the chart is read as supporting honour, position and happiness.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 39 (Santhanam translation), verses: 6-8, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.dhana
+  when: {yoga: dhana}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: धनकारक स्वामींचे संबंध धनसंचयाला आधार देणारे मानले जातात., hi: धनदायक स्वामियों के संबंध धन-संचय को सहारा देने वाले माने जाते हैं।, en: Links between wealth-giving lords are read as supporting the building of money.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 41 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.ruchaka
+  when: {yoga: ruchaka}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'रुचक योग उत्साह, धैर्य, स्पर्धेत विजय आणि विवेक देणारा सांगितला आहे.', hi: 'रुचक योग उत्साह, साहस, प्रतिस्पर्धा में विजय और विवेक देने वाला बताया गया है।', en: 'Ruchaka is described as giving energy, courage, victory over rivals and good judgement.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 75 (Santhanam translation), verses: 3-7, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.bhadra
+  when: {yoga: bhadra}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'भद्र योग विद्या, स्वावलंबन, सुखसोयी आणि कुटुंबाचे पालन देणारा सांगितला आहे.', hi: 'भद्र योग विद्या, स्वावलंबन, सुख-सुविधा और परिवार की देखभाल देने वाला बताया गया है।', en: 'Bhadra is described as giving learning, independence, comforts and care for family.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 75 (Santhanam translation), verses: 8-12, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.hamsa
+  when: {yoga: hamsa}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'हंस योग आकर्षक व्यक्तिमत्त्व, तीक्ष्ण बुद्धी आणि भरलेले आनंदी जीवन देणारा सांगितला आहे.', hi: 'हंस योग आकर्षक व्यक्तित्व, तेज़ बुद्धि और भरा-पूरा आनंदमय जीवन देने वाला बताया गया है।', en: 'Hamsa is described as giving a pleasing presence, sharp intelligence and a full, enjoyable life.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 75 (Santhanam translation), verses: 13-16, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.malavya
+  when: {yoga: malavya}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'मालव्य योग देखणेपणा, सुखसोयी आणि आनंदी जीवन देणारा सांगितला आहे.', hi: 'मालव्य योग सौंदर्य, सुख-सुविधा और प्रसन्न जीवन देने वाला बताया गया है।', en: 'Malavya is described as giving grace, comforts and a happy life.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 75 (Santhanam translation), verses: 17-19, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.shasha
+  when: {yoga: shasha}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: शश योग पाच महापुरुष योगांपैकी एक असून नेतृत्व आणि स्थिर अधिकार देणारा मानला जातो., hi: 'शश योग पाँच महापुरुष योगों में से एक है, जिसे नेतृत्व और स्थिर अधिकार देने वाला माना जाता है।', en: 'Sasha is one of the five great-person yogas, read as giving command and steady authority.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 75 (Santhanam translation), verses: 20-22, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.gajakesari
+  when: {yoga: gajakesari}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'गजकेसरी योग तेज, संपत्ती, बुद्धी आणि अनेक प्रशंसनीय गुण देणारा सांगितला आहे.', hi: 'गजकेसरी योग तेज, धन, बुद्धि और अनेक प्रशंसनीय गुण देने वाला बताया गया है।', en: 'Gajakesari is described as giving brilliance, wealth, intelligence and many praiseworthy qualities.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 36 (Santhanam translation), verses: 3-4, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.budha_aditya
+  when: {yoga: budha_aditya}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'सूर्य-बुध युती गोड वाणी, कीर्ती, अर्थार्जन, विद्या आणि चांगली प्रतिष्ठा देणारी मानली जाते.', hi: 'सूर्य-बुध युति मधुर वाणी, यश, आय, विद्या और अच्छी प्रतिष्ठा देने वाली मानी जाती है।', en: 'The Sun and Mercury together are read as supporting sweet speech, fame, earnings, learning and good standing.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Saravali, chapter: 15 (Santhanam translation), verses: '4', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: yg.chandra_mangala
+  when: {yoga: chandra_mangala}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: चंद्र-मंगळ युती धैर्य आणि हस्तकौशल्य देणारी मानली जाते., hi: चंद्र-मंगल युति साहस और हस्त-कौशल देने वाली मानी जाती है।, en: The Moon and Mars together are read as giving courage and skill in making things by hand.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Saravali, chapter: 15 (Santhanam translation), verses: '8', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+- id: yg.neecha_bhanga
+  when: {yoga: neecha_bhanga}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'नीचभंग झाल्यास पद, समृद्धी आणि कीर्ती यांकडे उन्नती होते असे ग्रंथ सांगतो.', hi: 'नीचभंग होने पर पद, समृद्धि और यश की ओर उन्नति होती है, ऐसा ग्रंथ कहता है।', en: 'When a debilitation is cancelled, the text reads it as a rise to position, prosperity and fame.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '7 (V. Subrahmanya Sastri, 2nd ed.)', verses: 26-30, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.vipareeta_raja
+  when: {yoga: vipareeta_raja}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'दुःस्थानेश दुःस्थानीच असल्यास दडपणातून सामर्थ्य, सुख आणि निर्धार उदयास येऊ शकतो.', hi: 'दुःभाव के स्वामी दुःभाव में ही हों तो दबाव से बल, सुख और संकल्प उभर सकता है।', en: 'Difficult-house lords placed in difficult houses can turn pressure into strength, happiness and resolve.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: 57-69, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.parivartana
+  when: {yoga: parivartana}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: दोन स्वामींची राशी-अदलाबदल त्यांच्या स्थानांना जोडते; ती एकमेकांना आधार देतात., hi: 'दो स्वामियों का राशि-परिवर्तन उनके भावों को जोड़ता है, और वे एक-दूसरे को सहारा देते हैं।', en: An exchange of signs between two lords links their houses so that each supports the other.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '32', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.kemadruma
+  when: {yoga: kemadruma}
+  polarity: care
+  themes: [yoga]
+  part: null
+  text: {mr: 'केमद्रुम योगात स्थैर्य, बचत आणि आधार देणारी संगत जपणे उपयोगी ठरते.', hi: 'केमद्रुम योग में स्थिरता, बचत और सहारा देने वाली संगति बनाना उपयोगी होता है।', en: 'Kemadruma is read as asking for steadiness, savings and company that supports you.'}
+  action: {mr: बचत आणि आधार आधीच आखा आणि आठवड्यात एक स्थिर पाऊल टाका., hi: बचत और सहारे की योजना पहले बनाएँ और हर सप्ताह एक स्थिर कदम रखें।, en: 'Plan savings and support in advance, and take one steady step a week.'}
+  source: {work: BPHS, chapter: 37 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.sunapha
+  when: {yoga: sunapha}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'सुनफा योग स्वकष्टाची मालमत्ता, शहाणपण आणि धन देणारा मानला आहे.', hi: 'सुनफा योग स्व-अर्जित संपत्ति, बुद्धिमत्ता और धन देने वाला माना गया है।', en: 'Sunapha is read as giving self-earned property, wisdom and wealth.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '5', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.anapha
+  when: {yoga: anapha}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'अनफा योग आरोग्य, सुस्वभाव, कीर्ती, सुख आणि समाधान देणारा मानला आहे.', hi: 'अनफा योग स्वास्थ्य, सुशील स्वभाव, यश, सुख और संतोष देने वाला माना गया है।', en: 'Anapha is read as giving health, amiable manners, reputation, comforts and contentment.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '6', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.durudhara
+  when: {yoga: durudhara}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'दुरुधरा योग जीवनाचा आनंद, भरपूर साधने आणि विश्वासू सहाय्यक देणारा मानला आहे.', hi: 'दुरुधरा योग जीवन का आनंद, भरपूर साधन और निष्ठावान सहायक देने वाला माना गया है।', en: 'Durudhara is read as giving enjoyment of life, plentiful means and loyal helpers.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '7', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.veshi
+  when: {yoga: veshi}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: वेशी योग सत्यनिष्ठा आणि समाधानी जीवन देणारा; फळ तो बनवणाऱ्या ग्रहांवर अवलंबून., hi: वेशि योग सत्यनिष्ठा और संतोषी जीवन देने वाला; फल उसे बनाने वाले ग्रहों पर निर्भर।, en: Veshi is read as supporting truthfulness and a contented life; effects depend on the planets forming it.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 38 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.voshi
+  when: {yoga: voshi}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'वोशी योग कौशल्य, दानशीलता, कीर्ती, विद्या आणि बळ देणारा मानला आहे.', hi: 'वोशि योग कौशल, दानशीलता, यश, विद्या और बल देने वाला माना गया है।', en: 'Voshi is read as giving skill, generosity, fame, learning and strength.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 38 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.ubhayachari
+  when: {yoga: ubhayachari}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: उभयचारी योग प्रतिष्ठा आणि सुख देणारा मानला आहे., hi: उभयचारी योग प्रतिष्ठा और सुख देने वाला माना गया है।, en: Ubhayachari is read as giving standing and happiness.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 38 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.adhi
+  when: {yoga: adhi}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: अधियोग ग्रहबळानुसार प्रभावशाली पद देणारा मानला आहे., hi: अधियोग ग्रहों के बल के अनुपात में प्रभावशाली पद देने वाला माना गया है।, en: Adhi yoga is read as giving a position of influence in proportion to the strength of the planets.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 37 (Santhanam translation), verses: '5', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.amala
+  when: {yoga: amala}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'अमला योग टिकणारी सत्कीर्ती, दान, परोपकार आणि सद्गुण देणारा सांगितला आहे.', hi: 'अमला योग टिकाऊ सुनाम, दान, परोपकार और सद्गुण देने वाला बताया गया है।', en: 'Amala yoga is described as lasting good name, charity, helpfulness and virtue.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: BPHS, chapter: 36 (Santhanam translation), verses: 5-6, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: yg.vasumati
+  when: {yoga: vasumati}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: वसुमती योग घरात भरपूर धन टिकवणारा मानला आहे., hi: वसुमती योग घर में भरपूर धन टिकाने वाला माना गया है।, en: Vasumati yoga is read as keeping plentiful money in the person's own home.}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '12', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.saraswati
+  when: {yoga: saraswati}
+  polarity: good
+  themes: [yoga]
+  part: null
+  text: {mr: 'सरस्वती योग उच्च बुद्धी, लेखन-काव्य-गणितातील कौशल्य आणि मान्यताप्राप्त विद्या देणारा सांगितला आहे.', hi: 'सरस्वती योग उच्च बुद्धि, लेखन-काव्य-गणित में कुशलता और सम्मानित विद्या देने वाला बताया गया है।', en: 'Saraswati yoga is described as high intelligence, skill in writing, poetry and accounts, and respected learning.'}
+  action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '27', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.shakata
+  when: {yoga: shakata}
+  polarity: care
+  themes: [yoga]
+  part: null
+  text: {mr: शकट योगात चढउतार असतात; संयमाने गमावलेले परत मिळू शकते., hi: शकट योग में उतार-चढ़ाव रहते हैं; धैर्य से खोया हुआ फिर मिल सकता है।, en: 'Shakata is read as ups and downs, where what is lost can be regained through patience.'}
+  action: {mr: बचत आणि आधार आधीच आखा आणि आठवड्यात एक स्थिर पाऊल टाका., hi: बचत और सहारे की योजना पहले बनाएँ और हर सप्ताह एक स्थिर कदम रखें।, en: 'Plan savings and support in advance, and take one steady step a week.'}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '17', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+- id: yg.parivartana.dainya
+  when: {yoga: parivartana, yoga_variant: dainya}
+  polarity: care
+  themes: [yoga]
+  part: null
+  text: {mr: '६, ८ किंवा १२ च्या स्वामींची अदलाबदल जोडलेल्या विषयांत अधिक संयम मागते.', hi: '६, ८ या १२वें स्वामी के परिवर्तन से जुड़े विषयों में अधिक धैर्य चाहिए।', en: 'An exchange involving the 6th, 8th or 12th lord asks for extra patience in the houses it links.'}
+  action: {mr: बचत आणि आधार आधीच आखा आणि आठवड्यात एक स्थिर पाऊल टाका., hi: बचत और सहारे की योजना पहले बनाएँ और हर सप्ताह एक स्थिर कदम रखें।, en: 'Plan savings and support in advance, and take one steady step a week.'}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '32', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}

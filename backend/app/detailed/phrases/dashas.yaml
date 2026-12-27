@@ -1,0 +1,27 @@
+title: {mr: "दशा आणि दशाफल", hi: "दशा और दशाफल", en: "Dashas and their results"}
+intro1: {mr: "तुमच्या आयुष्यातील महादशा, अंतर्दशा आणि त्यांचे ग्रंथोक्त फळ.", hi: "आपके जीवन की महादशा, अंतर्दशा और ग्रंथोक्त फल।", en: "Your major and sub periods with the results the texts give."}
+intro2: {mr: "दशा संधी दाखवते; फळ तुमच्या प्रयत्नांतून घडते.", hi: "दशा अवसर दिखाती है; फल आपके प्रयास से बनता है।", en: "A period shows openings; your effort shapes the result."}
+vim: {mr: "विंशोत्तरी महादशा", hi: "विंशोत्तरी महादशा", en: "Vimshottari mahadasha"}
+antar: {mr: "{lord} महादशेतील अंतर्दशा", hi: "{lord} महादशा की अंतर्दशाएँ", en: "Antardashas of the {lord} mahadasha"}
+praty: {mr: "{lord} महादशेतील प्रत्यंतर दशा", hi: "{lord} महादशा की प्रत्यंतर दशाएँ", en: "Pratyantar dashas of the {lord} mahadasha"}
+lord: {mr: "स्वामी", hi: "स्वामी", en: "Lord"}
+sub: {mr: "अंतर्दशा", hi: "अंतर्दशा", en: "Antardasha"}
+pd: {mr: "प्रत्यंतर", hi: "प्रत्यंतर", en: "Pratyantar"}
+yogini: {mr: "योगिनी दशा", hi: "योगिनी दशा", en: "Yogini dasha"}
+yogini_col: {mr: "योगिनी", hi: "योगिनी", en: "Yogini"}
+yogini_planet: {mr: "ग्रह", hi: "ग्रह", en: "Planet"}
+mangala: {mr: "मंगला", hi: "मंगला", en: "Mangala"}
+pingala: {mr: "पिंगला", hi: "पिंगला", en: "Pingala"}
+dhanya: {mr: "धान्या", hi: "धान्या", en: "Dhanya"}
+bhramari: {mr: "भ्रामरी", hi: "भ्रामरी", en: "Bhramari"}
+bhadrika: {mr: "भद्रिका", hi: "भद्रिका", en: "Bhadrika"}
+ulka: {mr: "उल्का", hi: "उल्का", en: "Ulka"}
+siddha: {mr: "सिद्धा", hi: "सिद्धा", en: "Siddha"}
+sankata: {mr: "संकटा", hi: "संकटा", en: "Sankata"}
+char: {mr: "जैमिनी चर दशा", hi: "जैमिनी चर दशा", en: "Jaimini Char dasha"}
+char_note: {mr: "पद्धत: केएन राव. उच्च-नीच स्वामीसाठी वाढ-घट केलेली नाही.", hi: "पद्धति: केएन राव। उच्च-नीच स्वामी के लिए कोई जोड़-घटाव नहीं।", en: "Method: K. N. Rao; nothing is added or removed for an exalted or debilitated lord."}
+phala: {mr: "दशाफल", hi: "दशाफल", en: "Results of the periods"}
+phala_note: {mr: "महादशाफल बृहत् पाराशर होरा शास्त्र अध्याय ४७, अंतर्दशाफल अध्याय ५२-६० वरून.", hi: "महादशाफल बृहत् पाराशर होरा शास्त्र अध्याय ४७, अंतर्दशाफल अध्याय ५२-६० से।", en: "Major period results from BPHS ch. 47, sub period results from ch. 52-60."}
+md_title: {mr: "{lord} महादशा ({start} - {end})", hi: "{lord} महादशा ({start} - {end})", en: "{lord} mahadasha ({start} - {end})"}
+ad_title: {mr: "{md} - {lord} अंतर्दशा ({start} - {end})", hi: "{md} - {lord} अंतर्दशा ({start} - {end})", en: "{md} - {lord} antardasha ({start} - {end})"}
+no_rule: {mr: "या काळासाठी ग्रंथातील लागू नियम नोंदवलेला नाही.", hi: "इस अवधि के लिए ग्रंथ का लागू नियम दर्ज नहीं है।", en: "No rule of the library applies to this period."}

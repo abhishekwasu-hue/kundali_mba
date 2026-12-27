@@ -1,0 +1,46 @@
+title: {mr: वर्षफळ, hi: वर्षफल, en: Annual chart (Varshaphal)}
+intro:
+  - {mr: सूर्य जन्माच्या अंशावर परत येतो तेव्हा ज्योतिषीय वर्ष सुरू होते., hi: सूर्य के जन्म अंश पर लौटने से ज्योतिषीय वर्ष शुरू होता है।, en: Your astrological year starts when the Sun returns to its birth degree.}
+  - {mr: मुंथा, वर्षेश आणि मुद्दा दशा हे या वर्षाचे मुख्य आधार आहेत., hi: मुंथा, वर्षेश और मुद्दा दशा इस वर्ष के मुख्य आधार हैं।, en: 'The muntha, the year lord and the Mudda dasha are the main points of the year.'}
+kv:
+  period: {mr: वर्ष काळ, hi: वर्ष की अवधि, en: Year runs}
+  age: {mr: पूर्ण वय, hi: पूर्ण आयु, en: Completed years}
+  lagna: {mr: वर्ष लग्न, hi: वर्ष लग्न, en: Annual lagna}
+  muntha: {mr: मुंथा, hi: मुंथा, en: Muntha}
+  muntha_value: {mr: '{sign}, स्थान {house}', hi: '{sign}, भाव {house}', en: '{sign}, house {house}'}
+  muntha_lord: {mr: मुंथेश, hi: मुंथेश, en: Muntha lord}
+  year_lord: {mr: वर्षेश, hi: वर्षेश, en: Year lord}
+  return: {mr: वर्ष प्रवेश, hi: वर्ष प्रवेश, en: Solar return}
+  day: {mr: दिवसा, hi: दिन में, en: by day}
+  night: {mr: रात्री, hi: रात में, en: by night}
+range: {mr: '{a} ते {b}', hi: '{a} से {b}', en: '{a} to {b}'}
+chart_title: {mr: वर्ष कुंडली, hi: वर्ष कुंडली, en: Annual chart}
+mudda_caption: {mr: मुद्दा दशा, hi: मुद्दा दशा, en: Mudda dasha}
+claim_caption: {mr: वर्षेशपदाचे दावेदार, hi: वर्षेश पद के दावेदार, en: Candidates for year lord}
+head:
+  lord: {mr: ग्रह, hi: ग्रह, en: Planet}
+  start: {mr: सुरुवात, hi: आरंभ, en: From}
+  end: {mr: शेवट, hi: अंत, en: To}
+  bala: {mr: 'बल (२० पैकी)', hi: 'बल (२० में)', en: 'Strength (of 20)'}
+  lagna: {mr: लग्नावर दृष्टी, hi: लग्न पर दृष्टि, en: Sees the lagna}
+'yes': {mr: होय, hi: हाँ, en: 'yes'}
+'no': {mr: नाही, hi: नहीं, en: 'no'}
+# the transit themes have no entry for the Moon, which can be the year lord
+moon_gift: {mr: 'मनाची स्थिरता आणि आपुलकी', hi: 'मन की स्थिरता और अपनापन', en: 'emotional steadiness and care'}
+unknown_note: {mr: जन्मवेळ माहीत नसल्याने वर्ष लग्न व मुंथा तात्पुरते आहेत., hi: जन्म समय ज्ञात न होने से वर्ष लग्न और मुंथा अस्थायी हैं।, en: 'Without a birth time the annual lagna and muntha are provisional.'}
+rules:
+  muntha_good:
+    id: varshaphal.muntha.support
+    source: 'Tajika Neelakanthi (muntha results)'
+    polarity: good
+    text: {mr: 'मुंथा स्थान क्रमांक {house} मध्ये आहे; या वर्षी {theme} या विषयांना साथ मिळते. ठरवलेली कामे पुढे न्या.', hi: 'मुंथा भाव {house} में है; इस वर्ष {theme} के विषयों को साथ मिलता है। तय काम आगे बढ़ाएँ।', en: 'The muntha is in house {house}: {theme} get support this year. Carry your plans forward.'}
+  muntha_care:
+    id: varshaphal.muntha.care
+    source: 'Tajika Neelakanthi (muntha results)'
+    polarity: care
+    text: {mr: 'मुंथा स्थान क्रमांक {house} मध्ये आहे; या वर्षी {theme} या विषयांना अधिक तयारी लागते. महिन्याचे नियोजन लिहून ठेवा.', hi: 'मुंथा भाव {house} में है; इस वर्ष {theme} के विषयों में अधिक तैयारी चाहिए। महीने की योजना लिखें।', en: 'The muntha is in house {house}: {theme} need more preparation this year. Write a plan for each month.'}
+  year_lord:
+    id: varshaphal.year_lord
+    source: 'Tajika Neelakanthi (year lord)'
+    polarity: mixed
+    text: {mr: 'या वर्षाचा स्वामी {planet} आहे; {gift} यांवर या वर्षी विशेष लक्ष द्या.', hi: 'इस वर्ष का स्वामी {planet} है; {gift} पर इस वर्ष विशेष ध्यान दें।', en: '{planet} is the year lord: give special attention to {gift} this year.'}
