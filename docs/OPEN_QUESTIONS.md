@@ -511,3 +511,5 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B706 | Patrika lines that are not rule records (KP, divisional charts, middling bands): weakening factors? | No. The weak readings (`backend/app/detailed/cards.py` `FACTOR_IDS`) get cards; the rest are information. | Astrologer. |
 | B707 | The classical Moon-sign, lagna-sign and nakshatra records, the guidance library and all new mr/hi text were written without a native or scholar review. | Shown as they are; review pack in `docs/review/samples/karma_guidance/`. | Owner and astrologer. |
 | B708 | Should the existing single-question answer of the assistant shorten cards already printed in the report? | No: it is read on its own, so its cards stay full. | Owner. |
+| B709 | A few one-line notes and headings stay under six words (counts.md: report mr 84, en 33; patrika mr 1215, hi 610 over 305 births). | Kept: in a sample they were notes and headings, not readings. | Owner. |
+| B710 | In a domain section a factor card's action can repeat the section's own action sentence. | Shown as it is. | Owner. |

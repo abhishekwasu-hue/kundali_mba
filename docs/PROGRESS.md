@@ -70,4 +70,4 @@ real phone; no scholar has checked the Sanskrit readings and no native speaker t
 Built: engine `capacity`, verdict tempering and `personality`; optional track-record fields; guidance library (mr, hi,
 en) with factor cards in the existing report, the answers, the detailed patrika and the app; the personality chapter
 "Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
-Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B708.
+Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.
