@@ -2,3 +2,11 @@
 month_system: amanta        # amanta | purnimanta (the user may choose per ancestor)
 adhika_masa: nija           # observe in the regular month and show a note (docs/OPEN_QUESTIONS.md B903)
 reminder_days_before: [7, 1]
+rites:                      # keys of config/rites.yaml for the "book a purohit" links
+  shraddha: shraddha
+  naming: namkaran
+max_ancestors: 30
+max_shortlist_names: 40
+share_days: 30
+second_opinion:
+  review_price_paise: 0     # 0 = no paid astrologer review is offered

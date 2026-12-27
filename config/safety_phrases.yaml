@@ -1,5 +1,37 @@
-# Messages of astrologers and purohits that are held for moderation (owner reviews).
+# Messages of astrologers and purohits that are held for moderation (the owner reviews). Regular expressions; the
+# same normalisation as the wellbeing list. A remedy offer is held unless the customer asked first; an offer that
+# also asks for payment or contact outside the app, and any threat, is always held.
 reviewed_by: ""
-remedy_selling: {mr: [], hi: [], en: []}  # offers to sell or arrange pujas, gems, yantras, rituals for money
-customer_asked: {mr: [], hi: [], en: []}  # the customer asking first lifts an in-app offer
-fear: {mr: [], hi: [], en: []}            # harm, death or ruin unless something is bought
+remedy_selling:   # offers to sell or arrange pujas, gems, yantras or rituals for money
+  mr:
+    - "(पूजा|होम|हवन|रत्न|खडा|यंत्र|शांती|विधी|अनुष्ठान|कवच).{0,40}(रुपये|रु\\.|₹|पैसे|शुल्क|फी|खर्च येईल)"
+    - "(पूजा|होम|हवन|रत्न|खडा|यंत्र|शांती|विधी|अनुष्ठान|कवच).{0,30}(करून (देतो|देते|देईन)|करवून (देतो|देते|देईन)|पाठवतो|पाठवते|पाठवीन|विकत घ्या माझ्याकडून)"
+    - "माझ्याकडून.{0,30}(रत्न|खडा|यंत्र|पूजा|कवच)"
+    - "\\b(puja|pooja|ratna|khada|yantra|shanti).{0,40}(rupaye|paise|karun deto|karun dete|pathvato|pathavto)"
+  hi:
+    - "(पूजा|होम|हवन|रत्न|यंत्र|शांति|विधि|अनुष्ठान|कवच|ताबीज).{0,40}(रुपये|रुपए|रु\\.|₹|पैसे|शुल्क|फीस|खर्च आएगा)"
+    - "(पूजा|होम|हवन|रत्न|यंत्र|शांति|विधि|अनुष्ठान|कवच|ताबीज).{0,30}(करवा (दूंगा|दूंगी|देता|देती)|कर दूंगा|कर दूंगी|भेज (दूंगा|दूंगी)|मुझसे खरीद)"
+    - "मुझसे.{0,30}(रत्न|यंत्र|पूजा|कवच|ताबीज)"
+    - "\\b(puja|pooja|ratna|yantra|shanti|tabiz).{0,40}(rupaye|paise|karwa dunga|kar dunga|bhej dunga)"
+  en:
+    - "\\b(puja|pooja|havan|gem(stone)?|sapphire|yantra|ritual|anushthan|talisman)s?\\b.{0,50}(₹|\\brs\\.?\\s?\\d|\\brupees\\b|\\bfee\\b|\\bcharges?\\b|\\bpay\\b|\\bcosts?\\b)"
+    - "\\b(i|we)( can| will|'ll| shall)? (sell|arrange|perform|send|supply|get you)\\b.{0,40}\\b(puja|pooja|havan|gem|stone|sapphire|yantra|ritual|anushthan|talisman)"
+    - "\\b(buy|order).{0,30}\\b(puja|gem|stone|yantra|talisman)s?\\b.{0,20}\\bfrom (me|us)\\b"
+customer_asked:   # the customer asking first lifts an in-app offer
+  mr: ["(पूजा|होम|रत्न|खडा|यंत्र|शांती|विधी).{0,40}(कराल|करू शकता|करून द्या|किती|कुठे|हवी|हवा|हवे)", "(कराल|करू शकता|किती).{0,30}(पूजा|रत्न|यंत्र|शांती)"]
+  hi: ["(पूजा|होम|रत्न|यंत्र|शांति|विधि).{0,40}(करवा सकते|करेंगे|करवाइए|कितन|कहां|कहाँ|चाहिए)", "(कितन|क्या आप).{0,30}(पूजा|रत्न|यंत्र|शांति)"]
+  en: ["\\b(can|could|will|would) you\\b.{0,40}\\b(puja|pooja|gem|stone|yantra|ritual)", "\\b(how much|price|cost)\\b.{0,40}\\b(puja|pooja|gem|stone|yantra|ritual)", "\\bi (want|need)\\b.{0,30}\\b(puja|pooja|gem|stone|yantra|ritual)"]
+outside_app:      # besides phone numbers, payment handles and links, which are detected by pattern
+  mr: ["अॅपच्या बाहेर", "ॲपच्या बाहेर", "थेट पैसे", "वेगळे पैसे पाठवा"]
+  hi: ["ऐप के बाहर", "एप के बाहर", "सीधे पैसे"]
+  en: ["outside (the )?app", "pay me directly"]
+fear:             # harm, death or ruin unless something is bought or done
+  mr:
+    - "(नाही (केली|केलं|केले|केल्यास|घातला|घेतला)|शिवाय|न केल्यास).{0,60}(मृत्यू|अपघात|बरबाद|नाश|संकट येईल|घात)"
+    - "(मृत्यू|अपघात|बरबाद|नाश|घात).{0,60}(नाही केल(ी|्यास)|टाळायच|म्हणून.{0,20}(पूजा|रत्न|यंत्र))"
+  hi:
+    - "(नहीं (की|किया|करवाई|कराई|पहना)|के बिना|न करने पर).{0,60}(मृत्यु|मौत|दुर्घटना|बरबाद|बर्बाद|नाश|अनहोनी)"
+    - "(मृत्यु|मौत|दुर्घटना|बर्बाद|बरबाद|नाश|अनहोनी).{0,60}(नहीं (की|करवाई)|टालने के लिए|इसलिए.{0,20}(पूजा|रत्न|यंत्र))"
+  en:
+    - "\\b(unless|if you (do not|don'?t)|without)\\b.{0,80}\\b(die|death|accident|ruin|destroy|disaster|lose everything)"
+    - "\\b(die|death|accident|ruin(ed)?|destroy(ed)?|disaster)\\b.{0,80}\\b(unless|if you (do not|don'?t))\\b"
