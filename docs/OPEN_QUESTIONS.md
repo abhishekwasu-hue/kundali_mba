@@ -523,3 +523,15 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B711 | At 390 px the report HTML is wider than the screen (446 px mr, 629 px en) because of its wide tables. The same widths come from the code before change order 15. | Not changed here. | Owner: a separate change for the report's tables. |
 | B712 | When the model rewrites a report section, that section's factor cards are all placed on its first paragraph. | Kept: no card is lost. | Owner, when the model narrator is switched on. |
 | B713 | The free-text note about hard times is collected and saved, but no rule reads it and it is not sent to the model. | Kept as an optional field (change order 15, K3.1). | Owner: keep the field, or remove it from the form. |
+
+## Change order 18: complete patrika (engine part)
+
+| # | Question | Default | Who |
+|---|---|---|---|
+| B1000 | No classical text gives points or limits for a "foreign settlement" level (C3.1). | Our own points per factor and floors for strong/good/moderate in `config/report_complete.yaml`; every factor is printed, found or not. | Astrologer |
+| B1001 | Which houses the dasha lords signify for each kind of window (go abroad, settle, return, marriage, property and the others), and which house the double transit is read on. | The table `purposes` in `config/report_complete.yaml`; promotion is as the change order states it. A house is signified by standing in it or ruling it; a node also by its sign lord's houses. | Astrologer |
+| B1002 | C4.2 "apply forward only the factors that fired": fired on one past event or on all, and may a Mahadasha become a new demand? | Fired on at least one. Of AD, PD and double transit only those that fired are required forward; MD is required only when nothing else fired. If nothing fired, the default stays and confidence is "low". | Astrologer |
+| B1003 | C4.3 says ±5 minutes; an approximate birth time is doubtful by ±15. | A varga is low weight when its lagna changes within 5 minutes for an exact time and within 15 for an approximate one. D60 (about 2 minutes) is nearly always low. | Owner |
+| B1004 | The engine's six windows per purpose: more exist over 15 years. | The six with the most signified target houses are kept (`windows.max_per_purpose`); the timeline is capped at 40 rows, opportunity rows dropped first. | Owner |
+| B1005 | Lists of income streams, asset types and their houses and karakas (C3.2, C3.4) are not given by one classical list. | `streams` and `assets` in `config/report_complete.yaml`; a stream or asset is scored like the change order 13 domains. | Astrologer |
+| B1006 | "Possible return" and "duration of stay" (C3.1). | Return windows: lords of 4 or 2 with the transit on the 4th. Stay: years of antardashas of the 9th or 12th within 15 years, printed as a tendency (short under 2, long from 5). | Astrologer |

@@ -40,9 +40,10 @@ def _fields(found: dict, key: str) -> tuple[list[str], list[str]]:
 
 
 def compute_career(chart: Chart, as_of: date | None = None, experience_years: float | None = None,
-                   rules_root: Path | None = None) -> dict:  # fmt: skip
+                   rules_root: Path | None = None, horizon_years: int | None = None) -> dict:  # fmt: skip
+    """`horizon_years`: how far the dated rows and windows look ahead (config `dasha_horizon_years` when None)."""
     as_of = as_of or (datetime.now(UTC) + timedelta(minutes=chart.time.utc_offset_minutes)).date()
-    cfg = settings()
+    cfg = settings() if horizon_years is None else {**settings(), "dasha_horizon_years": horizon_years}
     ctx = Context(chart, as_of, load_settings())
     records = rules.load(rules_root or rules.ROOT)
     wars = F.war(chart)
