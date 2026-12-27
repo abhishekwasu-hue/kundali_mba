@@ -10,7 +10,8 @@ import yaml
 
 from backend import i18n
 from backend.karma import contract, library
-from engine.constants import SIGNS
+from backend.narrator.transit_section import phrases as transit_phrases
+from engine.constants import PLANETS, SIGN_LORDS, SIGNS, VIMSHOTTARI
 from engine.karma import capacity as build_capacity
 from engine.karma import personality as build_personality
 from engine.karma.personality import SYNTHESIS
@@ -48,6 +49,9 @@ class _Writer:
         self.items = found["items"]
         self.timed = not chart.time_dependent
         self.printed: set[str] = set()  # guidance entries already given in full
+        self.said: set[str] = set()  # conditions already explained: a later paragraph does not repeat them
+        self.told_rule = False  # the weak-planet rule (BPHS 24.145-148) is given in full once
+        self.cap_ak = chart.jaimini.karakas["atmakaraka"]
 
     # -- small helpers
     def p(self, key: str, **values) -> str:
@@ -65,8 +69,24 @@ class _Writer:
     def quality(self, p: str) -> str:
         return _by_id("planets")[f"pers.planet.{p}"]["quality"][self.lang]
 
-    def topic(self, house: int) -> str:
-        return i18n.house(house, self.lang)
+    def theme(self, house: int | None) -> str:
+        """The everyday matters of a house; without a birth time no house is claimed."""
+        if house is None or not self.timed:
+            return self.p("anywhere")
+        return transit_phrases()["houses"][house][self.lang]
+
+    def near(self, planet: str) -> str:
+        return self.theme(self.chart.planets[planet].house if self.timed else None)
+
+    def ruled(self, house: int) -> str:
+        """Where the ruler of a house sits, as everyday matters."""
+        return self.near(self.chart.houses[house - 1].lord) if self.timed else self.p("anywhere")
+
+    def about(self, planet: str) -> dict:
+        return {"planet": self.planet(planet), "quality": self.quality(planet), "theme": self.near(planet)}
+
+    def daily(self, key: str, planet: str) -> str:
+        return self.p(f"daily.{key}", quality=self.quality(planet), theme=self.near(planet))
 
     def cite(self, source: dict) -> str:
         work = _file("phrases").get(f"works.{source['work']}", {}).get(self.lang, source["work"])
@@ -80,9 +100,10 @@ class _Writer:
         tags = list(dict.fromkeys(self.cite(r["source"]) for r in records if r.get("source")))
         source = "; ".join(tags)
         text = " ".join(s.strip() for s in sentences if s)
-        if source:
-            text += f" ({source})"
-        if tendency:
+        if source:  # inside the last sentence, so that the tag is not read as a sentence of its own
+            end = text[-1] if text[-1] in ".।!?" else ""
+            text = f"{text[: len(text) - len(end)]} ({source}){end}"
+        if tendency and pid.startswith("synthesis."):  # K3A: the two-factor rule is the synthesis's
             text += " " + self.p("tendency")
         rule_ids = [r["id"] for r in records] + [i for f in factors for i in f["rule_ids"]]
         return {"type": "paragraph", "id": pid, "title": title, "text": text, "source": source, "tendency": tendency,
@@ -153,99 +174,114 @@ class _Writer:
         parts = cid.split(".")[1:]
         head, records = parts[0], []
         if cid.startswith("c.lagna.sign."):
-            return self.p("f.lagna_sign", sign=self.sign(parts[-1])), []
+            sign = SIGNS.index(parts[-1])
+            return self.p("f.lagna_sign", sign=self.sign(parts[-1]), planet=self.planet(SIGN_LORDS[sign]),
+                          quality=self.quality(SIGN_LORDS[sign])), []  # fmt: skip
         if head == "lagna" and parts[1] == "vargottama":
             return self.p("f.lagna_vargottama"), []
         if head == "house" and parts[2] == "lord_in":
             n, placed = int(parts[1]), int(parts[3])
             records = self.records(factor)
-            lead = self.p("f.lord_in", house=self.num(n), topic=self.topic(n), placed=self.num(placed),
-                          placed_topic=self.topic(placed))  # fmt: skip
+            lord = self.chart.houses[n - 1].lord
+            lead = self.p("f.lord_in", house=self.num(n), placed=self.num(placed), placed_theme=self.theme(placed),
+                          planet=self.planet(lord), quality=self.quality(lord))  # fmt: skip
             return " ".join([lead, *(r["text"][self.lang] for r in records)]), records
         if head == "house" and parts[2] == "aspected_by":
-            return self.p("f.aspect", planet=self.planet(parts[3])), []
+            return self.p("f.aspect", **self.about(parts[3])), []
         if head == "nakshatra":
             return self._star(parts), []
         if head == "yoga":
             if parts[1] == "neecha_bhanga":
-                return self.p("f.neecha", planet=self.planet(parts[2])), []
+                return self.p("f.neecha", **self.about(parts[2])), []
             other = next(y for y in self.chart.yogas if y.id == "parivartana" and parts[2] in y.planets)
-            a, b = (self.planet(x) for x in other.planets[:2])
-            return self.p("f.parivartana", a=a, b=b), []
+            a, b = other.planets[:2]
+            return self.p("f.parivartana", a=self.planet(a), b=self.planet(b), theme_a=self.near(a),
+                          theme_b=self.near(b)), []  # fmt: skip
         if head == "d9":
             sign = SIGNS.index(parts[-1])
             if parts[1] == "lagna":
-                return self.p("f.d9_lagna", sign=self.sign(parts[-1])), []
+                lord = SIGN_LORDS[sign]
+                return self.p("f.d9_lagna", sign=self.sign(parts[-1]), planet=self.planet(lord),
+                              quality=self.quality(lord)), []  # fmt: skip
             state = dignity(parts[1], sign, None)
-            state = {"own": "own", "moolatrikona": "own", "exalted": "exalted", "debilitated": "debilitated"}.get(
-                state, "plain"
-            )
-            lead = self.p("f.d9_planet", planet=self.planet(parts[1]), sign=self.sign(parts[-1]))
-            return f"{lead} {self.p(f'd9.{state}')}", []
+            state = {"own": "own", "moolatrikona": "own", "exalted": "exalted", "debilitated": "debilitated"}.get(state)
+            lead = self.p("f.d9_planet", planet=self.planet(parts[1]), sign=self.sign(parts[-1]),
+                          quality=self.quality(parts[1]), lord_quality=self.quality(SIGN_LORDS[sign]))  # fmt: skip
+            return f"{lead} {self.p(f'd9.{state}')}" if state else lead, []
         if head == "jaimini":
             if parts[1] == "atmakaraka":
                 records = self.records(factor)
-                lead = self.p("f.ak", planet=self.planet(parts[2]))
+                lead = self.p("f.ak", **self.about(parts[2]))
                 return " ".join([lead, *(r["text"][self.lang] for r in records)]), records
             if parts[1] == "karakamsha":
                 records = self.records(factor)
                 lead = self.p("f.karakamsha", sign=self.sign(parts[-1]))
-                return " ".join([lead, *(r["text"][self.lang] for r in records)]), records
+                return f"{lead}: " + " ".join(r["text"][self.lang] for r in records), records
         return self._planet_sentence(head, parts[1:], factor)
 
     def _star(self, parts: list[str]) -> str:
         who = parts[1]
         x = self.chart.lagna if who == "lagna" else self.chart.planets[who]
-        key = "f.lagna_star" if who == "lagna" else "f.moon_star"
-        return self.p(key, star=i18n.nakshatra(x.nakshatra, self.lang), pada=self.num(x.pada))
+        star = {"star": i18n.nakshatra(x.nakshatra, self.lang), "pada": self.num(x.pada)}
+        if who != "lagna":
+            return self.p("f.moon_star", **star)
+        lord = VIMSHOTTARI[x.nakshatra % 9][0]
+        return self.p("f.lagna_star", lord=self.planet(lord), quality=self.quality(lord), **star)
 
     def _planet_sentence(self, planet: str, rest: list[str], factor: dict) -> tuple[str, list[dict]]:
         name, kind = self.planet(planet), rest[0]
         if kind == "strength":
-            if rest[1] == "mild":
-                weak = i18n.t("karmaWeakPlanet", self.lang).format(planet=name)
-                record = _by_id("strength")["pers.strength.proportion"]
-                return weak, [record]
-            return self.p(f"f.strength.{rest[1]}", planet=name), []
+            if rest[1] != "mild":
+                return self.p(f"f.strength.{rest[1]}", **self.about(planet)), []
+            record = _by_id("strength")["pers.strength.proportion"]
+            if self.told_rule:
+                return self.p("f.weak_again", **self.about(planet)), [record]
+            self.told_rule = True
+            return self.p("f.weak_first", **self.about(planet)), [record]
         if kind == "dignity":
             if rest[1] == "debilitated":
-                if self.cancelled(planet):
-                    return self.p("f.neecha", planet=name), []
-                return self.p("f.debilitated", planet=name), []
-            return self.p("f.dignity", planet=name, dignity=i18n.dignity_name(rest[1], self.lang),
-                          effect=self.p(f"eff.{rest[1]}")), []  # fmt: skip
+                key = "f.neecha" if self.cancelled(planet) else "f.debilitated"
+                return self.p(key, **self.about(planet)), []
+            return self.p("f.dignity", dignity=i18n.dignity_name(rest[1], self.lang),
+                          effect=self.p(f"eff.{rest[1]}"), **self.about(planet)), []  # fmt: skip
         if kind in ("sign", "house"):
             records = self.records(factor)
+            said = " ".join(r["text"][self.lang] for r in records)
             if kind == "sign":
                 lead = self.p("f.sign", planet=name, sign=self.sign(rest[1]))
-            else:
-                h = int(rest[1])
-                if planet in ("rahu", "ketu") and not records:
-                    return self.p("f.node", planet=name, house=self.num(h), quality=self.quality(planet)), []
-                lead = self.p("f.house", planet=name, house=self.num(h), topic=self.topic(h))
-            return " ".join([lead, *(r["text"][self.lang] for r in records)]), records
+                return (f"{lead.rstrip('.।')}: {said}" if said else lead), records
+            h = int(rest[1])
+            if planet in ("rahu", "ketu") and not records:
+                return self.p("f.node", planet=name, house=self.num(h), quality=self.quality(planet)), []
+            lead = self.p("f.house", planet=name, house=self.num(h), theme=self.theme(h), quality=self.quality(planet))
+            return f"{lead} {said}".strip(), records
         if kind == "avastha":
-            record = library.record(f"av.{rest[1]}")
-            lead = self.p("f.avastha", planet=name, state=i18n.name("baladi", rest[1], self.lang))
-            return f"{lead} {record['text'][self.lang]}" if record else lead, [record] if record else []
+            record = library.record(f"av.{rest[1]}")  # quoted for its card and source tag
+            text = self.p(f"f.avastha.{rest[1]}", state=i18n.name("baladi", rest[1], self.lang), **self.about(planet))
+            return text, [record] if record else []
         if kind == "paksha":
-            return self.p(f"f.paksha.{rest[1]}"), []
+            lord = SIGN_LORDS[self.chart.planets["moon"].sign]
+            return self.p(f"f.paksha.{rest[1]}", lord_quality=self.quality(lord)), []
         if kind == "combust":
-            return self.p("f.combust", planet=name), []
+            return self.p("f.combust", **self.about(planet)), []
         if kind == "war":
             advice = _by_id("planets")[f"pers.planet.{planet}"]
             if rest[1] == "won":
                 return self.p("f.war_won", planet=name, way=advice["way"][self.lang]), []
             return self.p("f.war_lost", planet=name, risk=advice["risk"][self.lang], way=advice["way"][self.lang]), []
         if kind == "vargottama":
-            return self.p("f.vargottama", planet=name), []
+            return self.p("f.vargottama", **self.about(planet)), []
         raise ValueError(f"no sentence for {factor['condition_id']}")
 
     def joined(self, factors: list[dict]) -> tuple[list[str], list[dict]]:
         texts, records = [], []
         for f in factors:
+            if f["condition_id"] in self.said:
+                continue
+            self.said.add(f["condition_id"])
             text, found = self.sentence(f)
-            texts.append(text)
+            if text not in texts:  # two conditions may say the same thing (a cancelled debilitation)
+                texts.append(text)
             records += found
         return texts, records
 
@@ -258,7 +294,8 @@ class _Writer:
         name = "lagna_sign" if kind == "lagna" else "moon_sign"
         record = _by_id(name)[f"pers.{kind}.{SIGNS[sign]}"]
         texts, records = self.joined(item["factors"])
-        out = [self.para(item["trait_id"], [*texts, record["text"][self.lang], self.p(f"daily.{section}")],
+        driver = "moon" if kind == "moon" else SIGN_LORDS[sign]
+        out = [self.para(item["trait_id"], [*texts, record["text"][self.lang], self.daily(section, driver)],
                          factors=item["factors"], records=[*records, record], tendency=item["tendency"])]  # fmt: skip
         care = record.get("care")
         if care:
@@ -277,9 +314,22 @@ class _Writer:
         out = []
         for item in self.found(section):
             texts, records = self.joined(item["factors"])
-            out.append(self.para(item["trait_id"], [*texts, self.p(f"daily.{section}")], factors=item["factors"],
-                                 records=records, tendency=item["tendency"]))  # fmt: skip
+            key = item["trait_id"] if item["trait_id"] == "karakamsha" else section
+            key = "ak" if item["trait_id"] == "atmakaraka" else key
+            driver = self.cap_ak if key == "karakamsha" else self.driver(item)
+            out.append(self.para(item["trait_id"], [*texts, self.daily(key, driver)],
+                                 factors=item["factors"], records=records, tendency=item["tendency"]))  # fmt: skip
         return out
+
+    def driver(self, item: dict) -> str:
+        """The planet a paragraph is about: the first one its conditions name, else the Moon."""
+        for f in item["factors"]:
+            for part in f["condition_id"].split(".")[1:]:
+                if part in PLANETS:
+                    return part
+        if item["trait_id"].startswith("vargottama"):
+            return self.chart.houses[0].lord
+        return "moon"
 
     def lagna(self) -> list[dict]:
         out = []
@@ -288,8 +338,8 @@ class _Writer:
                 out += self.sign_item(item, "lagna", self.chart.lagna.sign, "lagna")
             else:
                 texts, records = self.joined(item["factors"])
-                lead = self.p("f.lagna_lord", planet=self.planet(self.chart.houses[0].lord))
-                out.append(self.para(item["trait_id"], [lead, *texts, self.p("daily.lagna")], factors=item["factors"],
+                daily = self.daily("lord", self.chart.houses[0].lord)
+                out.append(self.para(item["trait_id"], [*texts, daily], factors=item["factors"],
                                      records=records, tendency=item["tendency"]))  # fmt: skip
         return out
 
@@ -297,7 +347,8 @@ class _Writer:
         out = []
         for item in self.found("nakshatra"):
             star = self.sentence(item["factors"][0])[0]
-            out.append(self.para(item["trait_id"], [star, self.p("lagna_star_note")], factors=item["factors"]))
+            self.said.add(item["factors"][0]["condition_id"])
+            out.append(self.para(item["trait_id"], [star], factors=item["factors"]))
         return out
 
     def moon(self) -> list[dict]:
@@ -309,13 +360,18 @@ class _Writer:
             elif item["trait_id"] == "moon.nakshatra":
                 record = _by_id("nakshatra_work")[f"pers.nak.{moon.nakshatra + 1}"]
                 rule = self.records(item["factors"][0])
-                sentences = [self.sentence(item["factors"][0])[0], *(r["text"][self.lang] for r in rule),
-                             self.p("nak_work", work=record["text"][self.lang]), self.p("daily.moon")]  # fmt: skip
+                self.said.add(item["factors"][0]["condition_id"])
+                star = self.sentence(item["factors"][0])[0].rstrip(".।")
+                lord = VIMSHOTTARI[moon.nakshatra % 9][0]
+                sentences = [f"{star}: " + " ".join(r["text"][self.lang] for r in rule),
+                             self.p("nak_work", work=record["text"][self.lang]),
+                             self.daily("moon_star", lord)]  # fmt: skip
                 out.append(self.para(item["trait_id"], sentences, factors=item["factors"], records=[*rule, record],
                                      tendency=item["tendency"]))  # fmt: skip
             else:
                 texts, records = self.joined(item["factors"])
-                out.append(self.para(item["trait_id"], [*texts, self.p("daily.moon")], factors=item["factors"],
+                out.append(self.para(item["trait_id"], [*texts, self.daily("moon_strength", "moon")],
+                                     factors=item["factors"],
                                      records=records, tendency=item["tendency"]))  # fmt: skip
         return out
 
@@ -323,18 +379,19 @@ class _Writer:
         return self.plain_items("special") or [self.para("special.none", [self.p("none.special")])]
 
     def d9(self) -> list[dict]:
-        out = self.plain_items("d9")
-        return [*out, self.para("d9.note", [self.p("d9.note")])]
+        return self.plain_items("d9")
 
     def arudha(self) -> list[dict]:
         out = []
         for item in self.found("arudha"):
             sign_id, house_id = (f["condition_id"] for f in item["factors"][:2])
-            lead = self.p("f.arudha", sign=self.sign(sign_id.rsplit(".", 1)[1]),
-                          house=self.num(house_id.rsplit(".", 1)[1]))  # fmt: skip
+            house = int(house_id.rsplit(".", 1)[1])
+            lead = self.p("f.arudha", sign=self.sign(sign_id.rsplit(".", 1)[1]), house=self.num(house),
+                          theme=self.theme(house))  # fmt: skip
             records = [r for f in item["factors"] for r in self.records(f)]
+            lord = SIGN_LORDS[SIGNS.index(sign_id.rsplit(".", 1)[1])]
             out.append(self.para(item["trait_id"], [lead, *(r["text"][self.lang] for r in records),
-                                 self.p("daily.arudha")], factors=item["factors"], records=records,
+                                 self.daily("arudha", lord)], factors=item["factors"], records=records,
                                  tendency=item["tendency"]))  # fmt: skip
         return out
 
@@ -349,29 +406,41 @@ class _Writer:
         return [self.para("panchang", [self.p("panchang", **values)])]
 
     # -- synthesis
-    def _lead(self, key: str, item: dict) -> list[str]:
-        ctx_strength = {f["condition_id"].split(".")[1]: f["condition_id"].rsplit(".", 1)[1]
-                        for f in item["factors"] if ".strength." in f["condition_id"]}  # fmt: skip
+    def _driver(self, key: str, strong: dict) -> str:
+        if key == "strengths" and strong:
+            return next(iter(strong))
+        if key in ("work", "relationship", "learning", "money") and self.timed:
+            return self.chart.houses[{"work": 10, "relationship": 7, "learning": 5, "money": 2}[key] - 1].lord
+        return {"decision": "mercury", "stress": "moon", "relationship": "venus", "learning": "mercury",
+                "money": "jupiter"}.get(key, "moon")  # fmt: skip
+
+    def listed(self, planets) -> dict:
+        return {"list": ", ".join(self.planet(p) for p in planets),
+                "qualities": ", ".join(self.quality(p) for p in planets)}  # fmt: skip
+
+    def _lead(self, key: str, strengths: dict) -> list[str]:
         if key == "strengths":
-            names = ", ".join(f"{self.planet(p)} ({self.quality(p)})" for p in ctx_strength)
-            return [self.p("s.strengths", list=names)]
+            return [self.p("s.strengths", **self.listed(strengths))]
         if key == "work":
             if not self.timed:
                 return [self.p("s.thin")]
             lord = self.chart.houses[9].lord
             return [self.p("s.work", planet=self.planet(lord), quality=self.quality(lord))]
         if key == "decision":
-            extra = (
-                []
-                if not ctx_strength
-                else [self.p("s.decision.data" if "mild" in ctx_strength.values() else "s.decision.ok")]
-            )
-            return [self.p("s.decision"), *extra]
+            values = {"a": self.near("mercury"), "b": self.near("moon")}
+            extra = []
+            if strengths:
+                extra = [self.p("s.decision.data" if "mild" in strengths.values() else "s.decision.ok", **values)]
+            return [self.p("s.decision", **values), *extra]
         if key == "stress":
-            moon = ctx_strength.get("moon")
-            extra = [] if moon is None else [self.p("s.stress.strong" if moon == "strong" else "s.stress.care")]
-            return [self.p("s.stress"), *extra]
-        return [self.p(f"s.{key}")]
+            moon = strengths.get("moon")
+            theme = self.near("moon")
+            extra = [] if moon is None else [self.p(f"s.stress.{'strong' if moon == 'strong' else 'care'}",
+                                                    theme=self.ruled(6))]  # fmt: skip
+            return [self.p("s.stress", theme=theme), *extra]
+        if key == "money":
+            return [self.p("s.money", a=self.ruled(2), b=self.ruled(11))]
+        return [self.p(f"s.{key}", theme=self.ruled(7 if key == "relationship" else 5))]
 
     def synthesis(self) -> list[dict]:
         out = []
@@ -380,13 +449,17 @@ class _Writer:
             items = self.found(f"synthesis.{key}")
             if not items:
                 text = self.p("s.strengths.none") if key == "strengths" else self.p("s.thin")
-                out.append(self.para(f"synthesis.{key}", [text, self.p(f"daily.{key}")], title=title, tendency=True))
+                daily = self.daily(key, self._driver(key, {}))
+                out.append(self.para(f"synthesis.{key}", [text, daily], title=title, tendency=True))
                 continue
             item = items[0]
-            texts, records = self.joined(item["factors"])
+            strengths = {f["condition_id"].split(".")[1]: f["condition_id"].rsplit(".", 1)[1]
+                         for f in item["factors"] if ".strength." in f["condition_id"]}  # fmt: skip
             if key == "strengths":
-                texts = []  # the lead already names them
-            sentences = [*self._lead(key, item), *texts, self.p(f"daily.{key}")]
+                texts, records = [], []  # the lead already names them
+            else:
+                texts, records = self.joined(item["factors"])
+            sentences = [*self._lead(key, strengths), *texts, self.daily(key, self._driver(key, strengths))]
             out.append(self.para(item["trait_id"], sentences, factors=item["factors"], records=records, title=title,
                                  tendency=item["tendency"]))  # fmt: skip
         return out
@@ -420,38 +493,42 @@ class _Writer:
         item = self.found("forward")[0]
         ids = [f["condition_id"] for f in item["factors"]]
         strong = [i.split(".")[1] for i in ids if i.endswith(".strength.strong")]
-        names = ", ".join(f"{self.planet(p)} ({self.quality(p)})" for p in strong)
-        lead = self.p("forward.strong", list=names) if strong else self.p("forward.plain")
+        theme = self.near("moon")
+        lead = self.p("forward.strong", **self.listed(strong)) if strong else self.p("forward.plain", theme=theme)
         track = self.cap["track"]
-        record = self.p("forward.record" if track["level"] in ("strong", "some") else "forward.build")
-        return [self.para("forward", [lead, record, self.p("forward.close")], factors=item["factors"],
+        if track["level"] in ("strong", "some"):
+            record = self.p("forward.record")
+        else:
+            record = self.p("forward.build", theme=self.ruled(1))
+        return [self.para("forward", [lead, record], factors=item["factors"],
                           tendency=item["tendency"])]  # fmt: skip
 
     def resilience(self) -> list[dict]:
         r = self.cap["resilience"]
         level = i18n.t(f"karmaResilience{r['level'].title()}", self.lang)
-        out = [self.para("resilience.level", [self.p("r.level", level=level), self.p("r.daily")])]
+        groups: dict[str, list[str]] = {"good": [], "mid": [], "weak": []}
+        cards, factors, no_yoga = [], [], False
         for i in r["indicators"]:
             name, points = i["id"], i["points"]
-            key = f"r.{name}"
+            factors += [{"condition_id": c, "rule_ids": []} for c in i["condition_ids"]]
             if name == "recovery_yogas" and not i["value"]:
-                key = "r.recovery_none"
-            if name in ("lagna_lord", "moon", "atmakaraka"):
-                view = self.p(f"pview.{i['value']}")
-            else:
-                view = self.p("view.good" if points > 0 else "view.weak" if points < 0 else "view.mid")
-            value = self.num(i["value"]) if isinstance(i["value"], int) else ""
-            text = self.p(key, value=value, view=view)
-            extra = []
-            if i["value"] == "mild":
-                planet = i["condition_ids"][0].split(".")[1]
-                extra = [i18n.t("karmaWeakPlanet", self.lang).format(planet=self.planet(planet))]
-            factors = [{"condition_id": c, "rule_ids": []} for c in i["condition_ids"]]
-            out.append(self.para(f"resilience.{name}", [text, *extra], factors=factors))
+                no_yoga = True
+                continue
+            label = self.p(f"r.name.{name}")
+            if isinstance(i["value"], int):
+                label = f"{label} ({self.num(i['value'])})"
+            groups["good" if points > 0 else "weak" if points < 0 else "mid"].append(label)
             if name in RESILIENCE_THEMES and points < 0:
-                out.append(self.theme_card(RESILIENCE_THEMES[name], i["condition_ids"], text,
-                                           i18n.t("karmaWhyComputed", self.lang)))  # fmt: skip
-        return out
+                cards.append(self.theme_card(RESILIENCE_THEMES[name], i["condition_ids"],
+                                             self.p("r.care", name=self.p(f"r.name.{name}")),
+                                             i18n.t("karmaWhyComputed", self.lang)))  # fmt: skip
+        good = groups.pop("good")
+        sentences = [self.p("r.summary_good", level=level, list=", ".join(good)) if good
+                     else self.p("r.summary", level=level)]  # fmt: skip
+        sentences += [self.p(f"r.{key}", list=", ".join(v)) for key, v in groups.items() if v]
+        if no_yoga:
+            sentences.append(self.p("r.recovery_none", theme=self.ruled(1)))
+        return [self.para("resilience.level", sentences, factors=factors), *cards]
 
     def track(self) -> list[dict]:
         track = self.cap["track"]
@@ -487,14 +564,14 @@ class _Writer:
                 out.append(self.para(f"experience.{row['md']}.{row['ad']}.{row['start']}", [text]))
         phase = cap["naisargika"]
         record = _by_id("strength")["pers.naisargika"]
-        text = self.p("x.phase", planet=self.planet(phase["lord"]), low=self.num(phase["from_age"]),
-                      high=self.num(phase["to_age"]))  # fmt: skip
-        out.append(self.para("experience.naisargika", [text, record["text"][self.lang], self.p("x.phase.daily")],
+        text = self.p("x.phase", low=self.num(phase["from_age"]), high=self.num(phase["to_age"]),
+                      **self.about(phase["lord"]))  # fmt: skip
+        out.append(self.para("experience.naisargika", [text, record["text"][self.lang]],
                              records=[record], title=i18n.t("karmaNaisargikaTitle", self.lang)))  # fmt: skip
         ages = ", ".join(f"{self.planet(r['planet'])} {self.num(r['age'])}" for r in cap["maturity"])
         sentences = [self.p("x.ages", list=ages), i18n.t("karmaMaturityNote", self.lang)]
-        sentences += [self.p("x.passed" if r["passed"] else "x.coming", planet=self.planet(r["planet"]),
-                             age=self.num(r["age"])) for r in cap["maturity"] if r["weak"]]  # fmt: skip
+        sentences += [self.p("x.passed" if r["passed"] else "x.coming", age=self.num(r["age"]),
+                             **self.about(r["planet"])) for r in cap["maturity"] if r["weak"]]  # fmt: skip
         out.append(self.para("experience.maturity", sentences, title=i18n.t("karmaMaturityTitle", self.lang)))
         return out
 
@@ -507,7 +584,8 @@ def chapter(chart: Chart, lang: str, as_of: date, track=None, *, make_card=contr
     w = _Writer(chart, lang, as_of, build_personality(chart, as_of), build_capacity(chart, as_of, track), make_card)
 
     def lagna_planets() -> list[dict]:
-        return w.plain_items("lagna_planets") or [w.para("lagna_planets.none", [w.p("none.lagna_planets")])]
+        empty = [w.para("lagna_planets.none", [w.p("none.lagna_planets", quality=w.quality(chart.houses[0].lord))])]
+        return w.plain_items("lagna_planets") or empty
 
     build = {
         "lagna": w.lagna, "nakshatra": w.nakshatra, "moon": w.moon, "sun_ak": lambda: w.plain_items("sun_ak"),

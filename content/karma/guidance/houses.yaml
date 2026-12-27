@@ -42,6 +42,7 @@
   domain: health
   applies_to:
     conditions:
+    - c.house.1.weak
     - c.house.1.lord_strength
     - c.house.1.malefic_link
     - c.house.1.sav
@@ -124,6 +125,7 @@
   domain: money
   applies_to:
     conditions:
+    - c.house.2.weak
     - c.career.damage.house.2.lord_defeated_in_war
     - c.career.damage.house.2.lord_unaspecting_with_malefic
     - c.career.damage.house.2.lord_weak_avastha
@@ -211,6 +213,7 @@
   domain: effort
   applies_to:
     conditions:
+    - c.house.3.weak
     - c.house.3.lord_strength
     - c.house.3.malefic_link
     - c.house.3.sav
@@ -289,6 +292,7 @@
   domain: relationship
   applies_to:
     conditions:
+    - c.house.4.weak
     - c.house.4.lord_strength
     - c.house.4.malefic_link
     - c.house.4.sav
@@ -368,6 +372,7 @@
   domain: learning
   applies_to:
     conditions:
+    - c.house.5.weak
     - c.house.5.lord_strength
     - c.house.5.malefic_link
     - c.house.5.sav
@@ -452,6 +457,7 @@
   domain: effort
   applies_to:
     conditions:
+    - c.house.6.weak
     - c.career.damage.house.6.lord_defeated_in_war
     - c.career.damage.house.6.lord_unaspecting_with_malefic
     - c.career.damage.house.6.lord_weak_avastha
@@ -538,6 +544,7 @@
   domain: relationship
   applies_to:
     conditions:
+    - c.house.7.weak
     - c.career.damage.house.7.lord_defeated_in_war
     - c.career.damage.house.7.lord_unaspecting_with_malefic
     - c.career.damage.house.7.lord_weak_avastha
@@ -629,6 +636,7 @@
   domain: mind
   applies_to:
     conditions:
+    - c.house.8.weak
     - c.house.8.lord_strength
     - c.house.8.malefic_link
     - c.house.8.sav
@@ -703,6 +711,7 @@
   domain: learning
   applies_to:
     conditions:
+    - c.house.9.weak
     - c.house.9.lord_strength
     - c.house.9.malefic_link
     - c.house.9.sav
@@ -780,6 +789,7 @@
   domain: work
   applies_to:
     conditions:
+    - c.house.10.weak
     - c.career.damage.house.10.lord_defeated_in_war
     - c.career.damage.house.10.lord_unaspecting_with_malefic
     - c.career.damage.house.10.lord_weak_avastha
@@ -862,6 +872,7 @@
   domain: money
   applies_to:
     conditions:
+    - c.house.11.weak
     - c.career.damage.house.11.lord_defeated_in_war
     - c.career.damage.house.11.lord_unaspecting_with_malefic
     - c.career.damage.house.11.lord_weak_avastha
@@ -951,6 +962,7 @@
   domain: money
   applies_to:
     conditions:
+    - c.house.12.weak
     - c.house.12.lord_strength
     - c.house.12.malefic_link
     - c.house.12.sav

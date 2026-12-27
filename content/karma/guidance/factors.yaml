@@ -753,6 +753,7 @@
   domain: work
   applies_to:
     conditions:
+    - c.yoga.dainya
     - c.yoga.parivartana.dainya
     - yoga.dainya
     rule_ids:
@@ -1046,6 +1047,7 @@
   domain: relationship
   applies_to:
     conditions:
+    - c.dosha.mangal
     - c.mangal.present
     - c.mangal.present_cancelled
   term:
@@ -1082,6 +1084,7 @@
   domain: mind
   applies_to:
     conditions:
+    - c.dosha.kalsarpa
     - c.kalsarpa.full
     - c.kalsarpa.partial
   term:
@@ -1194,6 +1197,7 @@
   domain: effort
   applies_to:
     conditions:
+    - c.saturn.kantaka_shani
     - c.year.saturn.kantaka.1
     - c.year.saturn.kantaka.2
     - c.year.saturn.kantaka.3

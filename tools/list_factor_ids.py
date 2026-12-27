@@ -23,7 +23,7 @@ EMITTERS = {
         ("houses", "engine.depth.houses"), ("yogas", "engine.partb.yogas"), ("doshas", "engine.partb.doshas"),
         ("timeline", "engine.depth.timeline"), ("saturn", "engine.detailed.saturn"),
         ("gochara", "engine.detailed.gochara"), ("birth", "engine.detailed.birthflags"),
-        ("findings", "backend.findings.builder"),
+        ("findings", "backend.findings.builder"), ("report_cards", "backend.narrator.karma_cards"),
     )
 }  # fmt: skip
 # the narrator's question conditions are read from its source: the kinds are literals there

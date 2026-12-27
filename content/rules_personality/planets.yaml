@@ -25,11 +25,11 @@
   risk: {mr: 'सुखसोयीसाठी शिस्त सैल करणे', hi: 'सुख-सुविधा के लिए अनुशासन ढीला करना', en: 'loosening discipline for the sake of comfort'}
   way: {mr: 'सहकार्य, सौंदर्यदृष्टी आणि संतुलन वापरणे', hi: 'सहयोग, सौंदर्य-बोध और संतुलन अपनाना', en: 'using cooperation, taste and balance'}
 - id: pers.planet.saturn
-  quality: {mr: 'कठीण काळाला तोंड देण्याची पद्धत आणि धीर', hi: 'कठिन समय से निपटने का ढंग और धीरज', en: 'the way you meet hardship, with patience'}
+  quality: {mr: 'कठीण काळाला तोंड देण्याची पद्धत आणि धीर', hi: 'कठिन समय से निपटने का ढंग और धीरज', en: 'patience in hardship'}
   risk: {mr: 'निराशेत काम अर्धवट सोडणे', hi: 'निराशा में काम अधूरा छोड़ना', en: 'leaving work half done when you feel low'}
   way: {mr: 'नियमित, संथ आणि सलग प्रयत्न करणे', hi: 'नियमित, धीमा और लगातार प्रयास करना', en: 'regular, patient and continuous effort'}
 - id: pers.planet.rahu
-  quality: {mr: 'नव्या आणि अनोळखी गोष्टींची ओढ', hi: 'नई और अनजानी चीज़ों की ललक', en: 'a pull towards the new and unfamiliar'}
+  quality: {mr: 'नाविन्याची ओढ आणि कुतूहल', hi: 'नएपन की ललक और जिज्ञासा', en: 'curiosity and a pull to the new'}
   risk: {mr: 'न समजलेल्या गोष्टीत घाईने उतरणे', hi: 'बिना समझे किसी चीज़ में जल्दी उतरना', en: 'rushing into what you do not yet understand'}
   way: {mr: 'लहान प्रयोग करून शिकत पुढे जाणे', hi: 'छोटे प्रयोग करके सीखते हुए आगे बढ़ना', en: 'learning through small trials first'}
 - id: pers.planet.ketu
