@@ -52,3 +52,17 @@ def test_every_yoga_row_names_its_source(lang):
         assert row[-1].strip()
         if lang != "en":
             assert not any(c.isascii() and c.isalpha() for c in row[-1]), row[-1]
+
+
+def test_the_kp_ayanamsa_is_a_setting_and_is_named_on_the_page():
+    """Change order 14, D1.17: stored as a setting and shown."""
+    birth = BirthInput(birth_date=date(1990, 8, 15), birth_time="10:30", latitude=18.52, longitude=73.86,
+                       utc_offset_minutes=330)  # fmt: skip
+    shown = {}
+    for setting in (None, "lahiri"):
+        ctx = builder.Ctx(chart=compute_chart(birth), birth=birth, name="T", lang="en", as_of=date(2026, 12, 24),
+                          settings={"kp_ayanamsa": setting} if setting else {})  # fmt: skip
+        section = builder.build_section("kp", ctx)
+        shown[setting] = (section.blocks[0].rows[0][1], section.blocks[1].rows[0][1])
+    assert shown[None][0].startswith("KP ") and shown["lahiri"][0].startswith("Lahiri ")
+    assert shown[None][1] != shown["lahiri"][1]  # the first cusp moves with the ayanamsa
