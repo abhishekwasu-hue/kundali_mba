@@ -143,3 +143,7 @@ def words_note(keys, lang: str, dense: int = 1) -> list:
         return []
     title = rules.say("karma", "words_title", lang)
     return [Heading(text=title, level=3, dense=dense), *(Note(text=t, dense=dense) for t in found)]
+
+
+def note(text: str) -> Note:
+    return Note(text=text, dense=1)

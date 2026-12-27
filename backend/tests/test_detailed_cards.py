@@ -1,7 +1,7 @@
 """Change order 15 in the patrika: cards under weakening points, one full card per guidance entry, tempering.
 Made-up births only."""
 
-from datetime import date
+from datetime import date, time
 
 from backend.app import pdf as _pdf  # noqa: F401 - the import order of the app
 from backend.app.detailed import cards
@@ -65,3 +65,18 @@ def test_tempering_and_years_of_practice_follow_capacity():
     assert cards.tempered(Ctx, "good") == (None, [])
     assert "6" in cards.practice_note(Ctx, date(2028, 3, 1))[0]
     assert cards.practice_note(Ctx, date(2040, 1, 1)) == []
+
+
+def test_a_given_track_record_builds_the_coming_periods():
+    """Years of practice are printed under coming dashas and Saturn periods."""
+    from backend.app.detailed import builder
+    from backend.app.schemas import BirthData
+    from backend.app.service import birth_input
+    from engine import compute_chart
+
+    birth = BirthData(birth_date=date(1991, 3, 14), birth_time=time(6, 40), time_accuracy="exact",
+                      place_name="Testgaon", latitude=18.52, longitude=73.86)  # fmt: skip
+    ctx = builder.Ctx(chart=compute_chart(birth_input(birth)), birth=birth, name="Sample", lang="en",
+                      as_of=date(2026, 12, 26), settings={"track": {"years_in_field": 12}})  # fmt: skip
+    for section_id in ("nature", "dashas", "saturn"):
+        assert builder.build_section(section_id, ctx).blocks
