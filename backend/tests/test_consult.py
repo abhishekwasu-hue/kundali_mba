@@ -970,7 +970,7 @@ def test_payout_failures(pair, monkeypatch):
     assert payout_action(client, admin, first, "release")["status"] == "processing"
     payout_action(client, admin, first, "reverse", expect=409)
     with db.session() as s:
-        assert "payoutStuck" not in [code for code, _ in earnings.problems(s, db.now())]
+        assert "payoutStuck" not in [code for code, _ in earnings.problems(s, billing.clock())]
     with db.session() as s:
         s.execute(update(c.Payout).values(created_at=db.now() - timedelta(days=2)))
         s.commit()

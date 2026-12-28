@@ -22,6 +22,7 @@ from sqlalchemy import create_engine, func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from backend.app import config, db, privacy, routes, security, worker
+from backend.app.consult import billing as consult_billing
 from backend.app.main import create_app
 from backend.app.money import billing, core, events, gateway, invoices, ledger, reconcile, reports
 from backend.app.money import models as m
@@ -244,7 +245,8 @@ def count(model, *where) -> int:
 
 def books_agree() -> None:
     with db.session() as s:
-        assert list(reconcile._problems(s, db.now())) == []
+        # the clock that stamps payouts: a test that moves it must not look "stuck" as real days go by
+        assert list(reconcile._problems(s, consult_billing.clock())) == []
 
 
 # -- router, tax, config -------------------------------------------------------------------------------------
