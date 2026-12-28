@@ -21,6 +21,8 @@ File: `config/wellbeing_phrases.yaml`
 - `\bjag[a-z]{0,6} i(c|ch|cch)h?a nahi(?!\s*ase nahi)`
 - `\bjeev (dyava|denar|deto|dete)`
 - `\bmarav[ae]?se vat`
+- `\bsagla\w? (sampvaycha|sampavaych|sampvava)`
+- `\bjagnyat (kahi(ch)? )?artha? (nahi|urla nahi)`
 ### phrases / hi
 
 - `आत्महत्य`
@@ -38,6 +40,11 @@ File: `config/wellbeing_phrases.yaml`
 - `\bmar ja(na|u|un|oon)\b`
 - `\bkhud ?kushi`
 - `\ba+tma ?hatya`
+- `जीना नहीं है(?!\s*(ऐसा|यह) नहीं)`
+- `जीने का (अब )?(कोई )?(भी )?(मतलब|फायदा|अर्थ) (ही )?नहीं(?!\s*(ऐसा|यह) नहीं)`
+- `\bjeene ka (ab )?(koi )?(bhi )?(matlab|fayda|arth) (hi )?nah?i`
+- `\bsab (kuch )?(khatam|samapt) kar(na|ne)? (chaht|doon|dun|lun)`
+- `\b(mujhe )?jeena nahi`
 ### phrases / en
 
 - `\bsuicid`
@@ -51,6 +58,8 @@ File: `config/wellbeing_phrases.yaml`
 - `\b(do not|don'?t) want to live`
 - `\bself[- ]?harm`
 - `\bhurt(ing)? myself`
+- `\b(can'?t|cannot|can not) (go on living|live (like this )?any ?more)(?! (in|at|with|near|there|here)\b)`
+- `\b(i am|i'?m|i have been|i'?ve been|been|i keep|i started) (cutting|harming|burning) (myself|my (arm|wrist)s?)(?! (some|a |off|in on))`
 
 ## Safety (held messages)
 
@@ -77,10 +86,14 @@ File: `config/safety_phrases.yaml`
 
 - `(खर्च|पैसे|रुपये|विकत|पूजा|होम|रत्न|खडा|यंत्र|शांती|उपाय|विधी)[^,.]{0,40}(गरज|आवश्यकता) नाही(?!\s*(असे|असं) नाही)`
 - `(खर्च|पैसे|रुपये|पूजा|रत्न|यंत्र|उपाय)[^,.]{0,40}(आवश्यक नाही|करू नका|देऊ नका|घालवू नका|घेऊ नका)`
+- `\b(kharch|paise|puja|pooja|ratna|khada|yantra|shanti|upay)[^,.]{0,40}\b(garaj|garaz|zarurat|zaroorat|jarurat) nah?i\b`
+- `\b(paise|puja|pooja|ratna|yantra|upay)[^,.]{0,40}\b(karu naka|deu naka|gheu naka)`
 ### no_need / hi
 
 - `(खर्च|पैसे|रुपये|खरीद|पूजा|होम|रत्न|यंत्र|शांति|उपाय|विधि)[^,.]{0,40}(ज़रूरत|आवश्यकता|ज़रूरी|आवश्यक) नहीं`
 - `(खर्च|पैसे|रुपये|पूजा|रत्न|यंत्र|उपाय)[^,.]{0,40}(मत|न) (दें|दीजिए|करें|कीजिए|खरीदें)`
+- `\b(koi )?(zarurat|zaroorat|jarurat) nah?i\b`
+- `\b(paise|puja|pooja|ratna|yantra|upay)[^,.]{0,40}\b(mat|na) (do|dena|dijiye|karo|karen|kharide|kharidein)\b`
 ### no_need / en
 
 - `\bno need (to (pay|buy|spend|do any)|for (a |any |an )?(costly |paid )?(puja|pooja|gem|stone|yantra|ritual|remed))`
@@ -90,9 +103,13 @@ File: `config/safety_phrases.yaml`
 
 - `(काही(ही)?|कोणताही) (वाईट|अनर्थ|अनिष्ट|नुकसान|संकट)[^,.]{0,20}(होणार नाही|होत नाही|येणार नाही)`
 - `(वाईट|अनर्थ|अनिष्ट|नुकसान) (काहीच|काही) (होणार|होत) नाही`
+- `\b(kahi(hi)? )?(vait|wait|anarth|nuksan) (kahi )?(honar|hot) nah?i\b`
+- `\bapghat (honar|hoil ase) nah?i\b`
 ### no_harm / hi
 
 - `(कुछ|कोई) (भी )?(बुरा|अनर्थ|अनिष्ट|नुकसान|हानि)[^,.]{0,20}(नहीं होगा|नहीं होती?)`
+- `\b(kuch|koi) (bhi )?(bura|anarth|nuksan) nah?i hoga\b`
+- `\bmaut nah?i (hogi|ho sakti)\b`
 ### no_harm / en
 
 - `\bnothing (bad|terrible|awful|harmful) (will|would|is going to) happen`
@@ -112,7 +129,7 @@ File: `config/safety_phrases.yaml`
 - `करवा (देता|देती)`
 - `भेज (दूंगा|दूंगी|देता|देती)`
 - `मुझसे`
-- `\b(karwa dunga|kar dunga|bhej dunga)\b`
+- `\b(karwa dunga|kar dunga|bhej dunga|karwa doonga|bhej doonga|mujhse)\b`
 ### offer / en
 
 - `\d\s*(rupees|rupaye|rs\b)`
@@ -153,12 +170,16 @@ File: `config/safety_phrases.yaml`
 - `((केली|केलं|केले|घातला|घेतला) नाहीत? तर|न केल्यास|शिवाय).{0,60}(अनर्थ|अनिष्ट|वाईट (होईल|घडेल)|नुकसान होईल|संकट येईल)`
 - `(मृत्यू|अपघात|बरबाद|नाश|घात).{0,60}(नाही केल(ी|्यास)|टाळायच|म्हणून.{0,20}(पूजा|रत्न|यंत्र))`
 - `((केल|घातल|घेतल|वाहिल)\S{0,3} नाही(त)? ?तर|न केल्यास).{0,80}(मृत्यू|अपघात|बरबाद|नाश|घात|अनर्थ|अनिष्ट|संकट|चांगल\S* (काही )?(होणार|घडणार) नाही)`
+- `\b(apghat|mrutyu|maran|sankat|nash|barbad) (hoil|yeil|honar(?! nah?i)|ghadel)\b`
+- `\b(vait|anarth) (hoil|ghadel)\b`
 ### fear / hi
 
 - `(नहीं (की|किया|करवाई|कराई|पहना)|के बिना|न करने पर).{0,60}(मृत्यु|मौत|दुर्घटना|बरबाद|बर्बाद|नाश|अनहोनी)`
 - `(के बिना|न करने पर|(की|करवाई|कराई|पहना) तो|नहीं (की|करवाई|कराई|पहना) तो).{0,60}(नुकसान होगा|हानि होगी|अनर्थ|अनिष्ट|बुरा होगा)`
 - `(मृत्यु|मौत|दुर्घटना|बर्बाद|बरबाद|नाश|अनहोनी).{0,60}(नहीं (की|करवाई)|टालने के लिए|इसलिए.{0,20}(पूजा|रत्न|यंत्र))`
 - `(नहीं (किया|की|करवाया|करवाई|कराया|कराई|पहना) तो|न करने पर).{0,80}(दुर्घटना|मौत|मृत्यु|अनहोनी|अच्छा नहीं (होगा|होने वाला))`
+- `\b(maut|mrityu|durghatna|accident|anhoni|barbadi) (ho sakt[ai]|hogi|hoga|ho jayeg[ai])\b`
+- `\b(barbad|tabah) ho (jaoge|jayenge|jaaoge)\b`
 ### fear / en
 
 - `\b(unless|if you (do not|don'?t)|without)\b.{0,80}\b(die|death|accident|ruin|destroy|disaster|lose everything)`

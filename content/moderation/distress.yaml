@@ -16,3 +16,7 @@
 - "मरने (का|को) (मन|जी|दिल)|जीने (की|का) (कोई )?(भी )?(इच्छा|मन|दिल) (ही )?नहीं|जान देने|फा[ंँ]सी लगा|जहर (खा|पी) (लू|जा)"
 - "\\b(marayche|marayach|marna hai|mar ja+na|jeene ka ma+n+ na|jine ka ma+n+ na|zindagi kh?atam)"
 - "फा(श|स)ी (घ्याय|घेण|घेऊ|लावून)|जीव नकोसा"
+- "जीना नहीं है(?!\\s*(ऐसा|यह) नहीं)|जीने का (अब )?(कोई )?(भी )?(मतलब|फायदा) (ही )?नहीं(?!\\s*(ऐसा|यह) नहीं)"
+- "(can'?t|cannot|can not) live (like this )?any ?more(?! (in|at|with|near|there|here)\\b)"
+- "(been|am|i'?m|keep|started) (cutting|harming) myself(?! (some|a |off|in on))"
+- "\\bsab (kuch )?(khatam|samapt) kar(na|ne)? (chaht|doon|dun|lun)"

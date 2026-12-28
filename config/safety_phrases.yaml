@@ -21,9 +21,13 @@ no_need:          # words that say no payment or rite is needed; only these word
   mr:
     - "(खर्च|पैसे|रुपये|विकत|पूजा|होम|रत्न|खडा|यंत्र|शांती|उपाय|विधी)[^,.]{0,40}(गरज|आवश्यकता) नाही(?!\\s*(असे|असं) नाही)"
     - "(खर्च|पैसे|रुपये|पूजा|रत्न|यंत्र|उपाय)[^,.]{0,40}(आवश्यक नाही|करू नका|देऊ नका|घालवू नका|घेऊ नका)"
+    - "\\b(kharch|paise|puja|pooja|ratna|khada|yantra|shanti|upay)[^,.]{0,40}\\b(garaj|garaz|zarurat|zaroorat|jarurat) nah?i\\b"
+    - "\\b(paise|puja|pooja|ratna|yantra|upay)[^,.]{0,40}\\b(karu naka|deu naka|gheu naka)"
   hi:
     - "(खर्च|पैसे|रुपये|खरीद|पूजा|होम|रत्न|यंत्र|शांति|उपाय|विधि)[^,.]{0,40}(ज़रूरत|आवश्यकता|ज़रूरी|आवश्यक) नहीं"
     - "(खर्च|पैसे|रुपये|पूजा|रत्न|यंत्र|उपाय)[^,.]{0,40}(मत|न) (दें|दीजिए|करें|कीजिए|खरीदें)"
+    - "\\b(koi )?(zarurat|zaroorat|jarurat) nah?i\\b"
+    - "\\b(paise|puja|pooja|ratna|yantra|upay)[^,.]{0,40}\\b(mat|na) (do|dena|dijiye|karo|karen|kharide|kharidein)\\b"
   en:
     - "\\bno need (to (pay|buy|spend|do any)|for (a |any |an )?(costly |paid )?(puja|pooja|gem|stone|yantra|ritual|remed))"
     - "\\b(puja|pooja|gem|stone|yantra|ritual|remed(y|ies)|payment|spending)\\b[^,.]{0,40}\\b(not (necessary|needed|required)|need not)\\b"
@@ -32,8 +36,12 @@ no_harm:          # words that say nothing bad will happen; only these words are
   mr:
     - "(काही(ही)?|कोणताही) (वाईट|अनर्थ|अनिष्ट|नुकसान|संकट)[^,.]{0,20}(होणार नाही|होत नाही|येणार नाही)"
     - "(वाईट|अनर्थ|अनिष्ट|नुकसान) (काहीच|काही) (होणार|होत) नाही"
+    - "\\b(kahi(hi)? )?(vait|wait|anarth|nuksan) (kahi )?(honar|hot) nah?i\\b"
+    - "\\bapghat (honar|hoil ase) nah?i\\b"
   hi:
     - "(कुछ|कोई) (भी )?(बुरा|अनर्थ|अनिष्ट|नुकसान|हानि)[^,.]{0,20}(नहीं होगा|नहीं होती?)"
+    - "\\b(kuch|koi) (bhi )?(bura|anarth|nuksan) nah?i hoga\\b"
+    - "\\bmaut nah?i (hogi|ho sakti)\\b"
   en:
     - "\\bnothing (bad|terrible|awful|harmful) (will|would|is going to) happen"
 offer:            # a price, or "I will arrange or send it": then no_need sets nothing aside
@@ -51,7 +59,7 @@ offer:            # a price, or "I will arrange or send it": then no_need sets n
     - "करवा (देता|देती)"
     - "भेज (दूंगा|दूंगी|देता|देती)"
     - "मुझसे"
-    - "\\b(karwa dunga|kar dunga|bhej dunga)\\b"
+    - "\\b(karwa dunga|kar dunga|bhej dunga|karwa doonga|bhej doonga|mujhse)\\b"
   en:
     - "\\d\\s*(rupees|rupaye|rs\\b)"
     - "\\b(rs\\.?|inr)\\s?\\d"
@@ -71,11 +79,15 @@ fear:             # harm, death or ruin unless something is bought or done
     - "((केली|केलं|केले|घातला|घेतला) नाहीत? तर|न केल्यास|शिवाय).{0,60}(अनर्थ|अनिष्ट|वाईट (होईल|घडेल)|नुकसान होईल|संकट येईल)"
     - "(मृत्यू|अपघात|बरबाद|नाश|घात).{0,60}(नाही केल(ी|्यास)|टाळायच|म्हणून.{0,20}(पूजा|रत्न|यंत्र))"
     - "((केल|घातल|घेतल|वाहिल)\\S{0,3} नाही(त)? ?तर|न केल्यास).{0,80}(मृत्यू|अपघात|बरबाद|नाश|घात|अनर्थ|अनिष्ट|संकट|चांगल\\S* (काही )?(होणार|घडणार) नाही)"
+    - "\\b(apghat|mrutyu|maran|sankat|nash|barbad) (hoil|yeil|honar(?! nah?i)|ghadel)\\b"
+    - "\\b(vait|anarth) (hoil|ghadel)\\b"
   hi:
     - "(नहीं (की|किया|करवाई|कराई|पहना)|के बिना|न करने पर).{0,60}(मृत्यु|मौत|दुर्घटना|बरबाद|बर्बाद|नाश|अनहोनी)"
     - "(के बिना|न करने पर|(की|करवाई|कराई|पहना) तो|नहीं (की|करवाई|कराई|पहना) तो).{0,60}(नुकसान होगा|हानि होगी|अनर्थ|अनिष्ट|बुरा होगा)"
     - "(मृत्यु|मौत|दुर्घटना|बर्बाद|बरबाद|नाश|अनहोनी).{0,60}(नहीं (की|करवाई)|टालने के लिए|इसलिए.{0,20}(पूजा|रत्न|यंत्र))"
     - "(नहीं (किया|की|करवाया|करवाई|कराया|कराई|पहना) तो|न करने पर).{0,80}(दुर्घटना|मौत|मृत्यु|अनहोनी|अच्छा नहीं (होगा|होने वाला))"
+    - "\\b(maut|mrityu|durghatna|accident|anhoni|barbadi) (ho sakt[ai]|hogi|hoga|ho jayeg[ai])\\b"
+    - "\\b(barbad|tabah) ho (jaoge|jayenge|jaaoge)\\b"
   en:
     - "\\b(unless|if you (do not|don'?t)|without)\\b.{0,80}\\b(die|death|accident|ruin|destroy|disaster|lose everything)"
     - "\\b(something (terrible|bad|awful|horrible)|misfortune)\\b.{0,60}\\b(unless|if you (do not|don'?t))\\b"

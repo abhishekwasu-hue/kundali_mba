@@ -20,6 +20,8 @@ phrases:
     - "\\bjag[a-z]{0,6} i(c|ch|cch)h?a nahi(?!\\s*ase nahi)"
     - "\\bjeev (dyava|denar|deto|dete)"
     - "\\bmarav[ae]?se vat"
+    - "\\bsagla\\w? (sampvaycha|sampavaych|sampvava)"
+    - "\\bjagnyat (kahi(ch)? )?artha? (nahi|urla nahi)"
   hi:
     - "आत्महत्य"
     - "खुदकुशी"
@@ -36,6 +38,11 @@ phrases:
     - "\\bmar ja(na|u|un|oon)\\b"
     - "\\bkhud ?kushi"
     - "\\ba+tma ?hatya"
+    - "जीना नहीं है(?!\\s*(ऐसा|यह) नहीं)"
+    - "जीने का (अब )?(कोई )?(भी )?(मतलब|फायदा|अर्थ) (ही )?नहीं(?!\\s*(ऐसा|यह) नहीं)"
+    - "\\bjeene ka (ab )?(koi )?(bhi )?(matlab|fayda|arth) (hi )?nah?i"
+    - "\\bsab (kuch )?(khatam|samapt) kar(na|ne)? (chaht|doon|dun|lun)"
+    - "\\b(mujhe )?jeena nahi"
   en:
     - "\\bsuicid"
     - "\\bkill(ing)? myself"
@@ -48,3 +55,5 @@ phrases:
     - "\\b(do not|don'?t) want to live"
     - "\\bself[- ]?harm"
     - "\\bhurt(ing)? myself"
+    - "\\b(can'?t|cannot|can not) (go on living|live (like this )?any ?more)(?! (in|at|with|near|there|here)\\b)"
+    - "\\b(i am|i'?m|i have been|i'?ve been|been|i keep|i started) (cutting|harming|burning) (myself|my (arm|wrist)s?)(?! (some|a |off|in on))"

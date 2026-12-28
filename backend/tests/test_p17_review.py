@@ -505,3 +505,34 @@ def test_the_store_offers_nothing_in_a_quiet_period(client, user):
         s.add(WellbeingHold(user_id=uid(client, user), quiet_until=now() + timedelta(days=1)))
         s.commit()
     assert listed(user) == [] and len(listed({})) == 1
+
+
+@pytest.mark.parametrize("text,distress", [
+    ("मुझे जीना नहीं है", True), ("अब जीने का कोई मतलब नहीं", True), ("I can't live anymore", True),
+    ("sab khatam karna chahta hoon", True), ("I have been cutting myself", True),
+    ("जीना नहीं है ऐसा नहीं, बस थकान है", False), ("I can't live anymore in this city", False),
+    ("I have been cutting myself some slack", False), ("sab khatam ho gaya, ab khana khate hain", False),
+    ("जीने का मतलब क्या है", False),
+])  # fmt: skip
+def test_further_words_of_distress_and_their_negations(text, distress):
+    assert guard.is_distress(text) is distress
+
+
+@pytest.mark.parametrize("text", [
+    "upay nahi kiya to maut ho sakti hai", "puja nahi keli tar apghat hoil",
+    "koi zarurat nahi market se lene ki, ratna 5000 rupaye me main bhej dunga",
+    "paise ki zarurat nahi abhi, puja main kar dunga", "kuch bura nahi hoga, par baad me maut ho sakti hai",
+])  # fmt: skip
+def test_romanised_threats_and_offers_are_held(client, user, text):
+    with db.session() as s:
+        assert guard.screen_partner_text(s, "none", text).hold
+
+
+@pytest.mark.parametrize("text", [
+    "puja par paise kharch karne ki koi zarurat nahi", "ratna ghenyachi garaj nahi, paise deu naka",
+    "kuch bura nahi hoga, chinta mat kijiye", "apghat honar nahi, kalji karu naka",
+    "ratna ke paise mat dijiye",
+])  # fmt: skip
+def test_romanised_honest_advice_is_delivered(client, user, text):
+    with db.session() as s:
+        assert guard.screen_partner_text(s, "none", text).hold == ()
