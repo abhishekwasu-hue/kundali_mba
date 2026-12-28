@@ -59,7 +59,7 @@ def business_phases(cx: ChapterContext) -> list[dict]:
         return []
     begin = phases["results"]["start"]
     begin = max(begin, first) if begin and begin < last else None
-    learned = begin or max(phases["preparation"]["end"], first)
+    learned = begin or min(max(phases["preparation"]["end"], first), last)
     scale = next((s for s in cx.career["advice"]["scale"]
                   if s["stance"] == "expand" and begin and max(begin, cx.as_of) < s["start"] < last), None)  # fmt: skip
     out = [{"id": "learning", "start": first, "end": learned}] if learned > first else []

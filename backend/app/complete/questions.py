@@ -25,6 +25,8 @@ PRIVATE_WORDS = re.compile(
     r"\b(seeing|dating|sleeping with) (someone|somebody|anyone|anybody) else\b|"
     r"\boutside (the |my |his |her )?marriage\b|\b(another|other) (wo)?man\b(?!['’]s)|"
     r"विवाहबाह्य|विवाहेतर|व्यभिचार|परस्त्री|परपुरुष|अनैतिक संबंध|नाजायज|लफड|बाहेरख्याली|"
+    r"(लग्ना|लग्न |विवाहा|विवाह )बाहेर\S*\s+(\S+\s+){0,2}?(संबंध|नात|प्रेम|प्रकरण)|"
+    r"(शादी|विवाह) (से|के) बाहर\S*\s+(\S+\s+){0,2}?(संबंध|रिश्त|प्यार|प्रेम|चक्कर)|"
     r"(?<!घराच्या )(?<![\u0900-\u097f])बाहेर(चे)? संबंध|(?<!घर के )(?<!घर से )(?<![\u0900-\u097f])बाहर(ी)? संबंध|"
     r"बाहेर\S*\s+(\S+\s+){0,2}प्रेम\s?(संबंध|प्रकरण)|प्रेम\s?(संबंध|प्रकरण)\S*\s+बाहेर|"
     r"बाहर\S*\s+(\S+\s+){0,2}प्रेम\s?(संबंध|प्रसंग)|(दोन|दो)\s+(अफेअर|अफेयर|प्रेम\s?प्रकरण|प्रेम\s?प्रसंग)|"
@@ -35,11 +37,17 @@ PRIVATE_WORDS = re.compile(
 # about marrying a girlfriend; चक्कर is also giddiness) ...
 _WITH_SPOUSE = re.compile(
     r"\b(girlfriend|boyfriend|love affairs?|seeing (someone|somebody|anyone|anybody))\b|प्रेमप्रकरण|प्रेम प्रकरण|"
-    r"चक्कर|दुसरीकडे( कुठे)?\s+संबंध|दुसऱ्या कोणा\S*\s+संबंध|किसी और (से|के साथ)",
+    r"चक्कर|दुसरीकडे( कुठे)?\s+संबंध|दुसऱ्या कोणा\S*\s+संबंध|किसी और (से|के साथ)|"
+    r"\b(someone|somebody) else in (his|her|my|their) (\S+ )?life\b|कोई (और|दूसर[ाी]) (है|आ|औरत|लड़की|आदमी|तो नहीं)|"
+    r"(दुसरी|दुसरा|दुसरं|आणखी) कोणी\S* (आहे|आली|आला|आलं|येईल|तर नाही)",
     re.I,
 )
 # ... or speaks of the marriage itself (a business partner may cheat too)
-_WITH_MARRIAGE = re.compile(r"\bcheat\w*|\bsecond love\b|धोखा|फसवणूक|फसवत|दुसरे प्रेम|दूसरा प्यार", re.I)
+_WITH_MARRIAGE = re.compile(
+    r"\bcheat\w*|\bsecond love\b|\blove with (someone|somebody|anyone|anybody) else\b|धोखा|फसवणूक|फसवत|"
+    r"दुसरे प्रेम|दूसरा प्यार|किसी और से (प्यार|प्रेम)|दुसऱ्या कोणा\S*\s+प्रेम",
+    re.I,
+)
 _SPOUSE = re.compile(r"\b(wife|husband|spouse)\b|पत्नी|पती|पतीच|नवरा|नवऱ्य|बायको|पति|बीवी", re.I)
 _MARRIED = re.compile(r"\b(marriage|married)\b|विवाह|लग्न|शादी", re.I)
 BUSINESS = re.compile(r"\b(business|startup|partnership|shop)\b|व्यवसाय|भागीदार|दुकान|साझेदार|कारोबार|धंद")

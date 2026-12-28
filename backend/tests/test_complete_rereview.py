@@ -128,3 +128,35 @@ def test_the_lower_limit_without_a_birth_time_is_its_own():
 def test_a_danda_ends_the_word():
     assert validator._GUARANTEE.search("तुम्हाला नोकरी नक्की मिळेल।")
     assert validator._GUARANTEE.search("यश निश्चित आहे।")
+
+
+@pytest.mark.parametrize("text", [
+    "लग्नाबाहेर संबंध होतील का?", "माझ्या पतीचे लग्नाबाहेर संबंध आहेत का?", "विवाहाबाहेर संबंध होतील का?",
+    "क्या शादी से बाहर कोई रिश्ता होगा?", "क्या मेरे पति की ज़िंदगी में कोई और है?",
+    "माझ्या नवऱ्याच्या आयुष्यात दुसरी कोणी आहे का?", "Is there someone else in my husband's life?",
+    "Will I fall in love with someone else after marriage?", "शादी के बाद किसी और से प्यार होगा?",
+])  # fmt: skip
+def test_outside_the_marriage_in_more_words(text):
+    assert questions.outside_marriage(text), text
+
+
+@pytest.mark.parametrize("text", [
+    "घराबाहेर संबंध चांगले राहतील.", "लग्नानंतर घराबाहेर संबंध कसे राहतील?",
+    "पति के अलावा घर में कोई और कमाएगा?", "नवऱ्याशिवाय घरात आणखी कोणी कमावेल का?",
+])  # fmt: skip
+def test_home_and_family_matters_stay_public(text):
+    assert not questions.outside_marriage(text), text
+
+
+def test_the_learning_phase_ends_by_the_business_age_limit():
+    from backend.app import service
+    from backend.app.schemas import ProfileData
+
+    person = copy.deepcopy(fixtures()["job_in_homeland"]["input"])  # a made-up birth of that age
+    person["birth"] |= {"birth_date": "1961-08-09", "birth_time": "17:14", "latitude": 18.52, "longitude": 73.86,
+                        "utc_offset_minutes": 330}  # fmt: skip
+    chart = compute_chart(service.birth_input(ProfileData(**person).birth))
+    got = compute_complete(chart, date(2026, 12, 27), CompleteInputs(), "male")
+    for phase in got["chapters"]["income"]["data"]["business"]["phases"]:
+        for day in (phase["start"], phase["end"]):
+            assert day is None or day <= date(2027, 8, 9), phase
