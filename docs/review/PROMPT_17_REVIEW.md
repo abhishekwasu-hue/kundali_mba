@@ -40,7 +40,8 @@ Reviewers were fresh agents that did not write the code: one for the requirement
 | Capped diary rows could starve others | All due rows are read in batches |
 | Free-month question was lost in a quiet period | Asked after the period, with "has ended" wording if the month is over |
 | STOP with words of distress got no care message | Stop is applied and the care message sent |
-| Planner did not count reminders | Counted per profile (B1001) |
+| Planner did not count reminders | First counted; the re-review showed this could push out paid updates, so the planner ignores reminders again and only reminders are capped (B1001) |
+| Month-ended notice had no WhatsApp template | `notice_sampleEnded` added (needs native review and Meta approval) |
 
 ## Open
 - Phrase lists are pattern based and will miss some wordings; owner and counsellor review needed before `wellbeing_referral` goes on.
