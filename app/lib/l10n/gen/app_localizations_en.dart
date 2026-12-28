@@ -5161,6 +5161,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sampleEnding => 'Your free month ends soon. Choose a plan if you want to continue.';
 
   @override
+  String get sampleEnded => 'Your free month has ended. Choose a plan if you want to continue.';
+
+  @override
   String get questionAnswered => 'The answer to your question is ready.';
 
   @override

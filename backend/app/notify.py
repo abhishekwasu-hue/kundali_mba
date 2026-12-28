@@ -25,6 +25,11 @@ log = logging.getLogger(__name__)
 # family and diary reminders follow the channels chosen for updates (PROMPT 16 S6.1)
 REMINDERS = ("shraddhaReminder", "sarvaPitruReminder", "familyReminder", "predictionDue")
 
+def _quiet_astrology(db: Session, user_id: str, category: str, code: str) -> bool:
+    """Astrology content that is not sent out in a distress quiet period (the inbox row is still kept)."""
+    return (code == "transitAlert" or category == "horoscope") and guard.marketing_quiet(db, user_id)
+
+
 # "account" (security and privacy messages) cannot be switched off
 CATEGORIES = ("account", "reports", "horoscope", "alerts", "consultations", "offers")
 
@@ -183,7 +188,7 @@ def notify(db: Session, user_id: str, category: str, code: str, params: dict | N
     db.add(row)
     settings = db.get(NotificationSettings, user_id)
     user = db.get(User, user_id)
-    if user is None or not _wanted(db, user_id, category, settings):
+    if user is None or not _wanted(db, user_id, category, settings) or _quiet_astrology(db, user_id, category, code):
         return row
     after, channels = now(), [c for c in _channels(db, user) if c in copies]
     if category != "account" and quiet(settings, after):
@@ -246,7 +251,11 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     # flags, choices and consent as they are now
     if user is None or not _wanted(db, user_id, category, settings) or _stale(db, code, params, current):
         return True
+    if _quiet_astrology(db, user_id, category, code):
+        return True
     if code in REMINDERS:  # choices, and a quiet period, that came while the message was held
+        if contract.preferences(db, user_id).paused(current) or not _consented(db, user_id, "storage"):
+            return True
         copies, push = contract.reminder_delivery(db, user_id)
         if not (push if channel == "push" else channel in copies):
             return True

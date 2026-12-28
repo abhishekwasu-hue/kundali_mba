@@ -23,7 +23,7 @@ from backend.app.schemas import BirthData
 from backend.app.security import decrypt
 from backend.app.service import birth_input
 from backend.app.trust import guard
-from backend.updates.contract import has_consent, reminder_delivery, reminders_capped
+from backend.updates.contract import has_consent, preferences, reminder_delivery, reminders_capped
 from backend.updates.models import ProfileMember
 from engine import compute_chart, shraddha
 from engine.daily import _zone
@@ -344,7 +344,8 @@ def _once(db: Session, user_id: str, subject: str, kind: str, day: date) -> bool
 
 def _shraddha_reminders(db: Session, row: Ancestor, at: datetime) -> int:
     data = decrypt(row.data_enc)
-    if not data.get("remind", True):
+    # outside the monthly limit (B953), but not sent while updates are paused; a later run catches up
+    if not data.get("remind", True) or preferences(db, row.user_id).paused(at):
         return 0
     today = local_today(data["city"], at)
     sent = 0
@@ -380,7 +381,7 @@ def _member_reminders(db: Session, row: FamilyPreference, at: datetime) -> int:
     sent = 0
     for day, key in sorted(coming):
         days = _due(today, day)
-        if days is None or reminders_capped(db, row.user_id, at):
+        if days is None or reminders_capped(db, row.user_id, profile.id, at, on=day):
             continue
         if _once(db, row.user_id, profile.id, f"family:{key}:{days}"[:48], day):
             copies, push = reminder_delivery(db, row.user_id)

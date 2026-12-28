@@ -5150,6 +5150,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get sampleEnding => 'तुमचा मोफत महिना लवकरच संपतो. पुढे चालू ठेवायचे असेल तर योजना निवडा.';
 
   @override
+  String get sampleEnded => 'तुमचा मोफत महिना संपला आहे. पुढे चालू ठेवायचे असेल तर योजना निवडा.';
+
+  @override
   String get questionAnswered => 'तुमच्या प्रश्नाचे उत्तर तयार आहे.';
 
   @override

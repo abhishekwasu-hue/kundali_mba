@@ -656,3 +656,12 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B815 | Our own advice is labelled "our suggestion, not a classical statement"; S2.1 asks a classical citation on every interpretive sentence. | Only what a source says is cited to it. | Owner and astrologer. |
 | B816 | No message is planned in the last 6 days of a month (it goes early), so the next digest stays 7 days away. A day-of notice can thus come up to 6 days before the day; its text names the date. | As built. | Owner. |
 | B817 | Every WhatsApp template ends with the disclaimer, the utility notices too; Meta's sign-in code text is fixed. Meta may re-class a utility template for it. | As built. | Owner: watch Meta's review. |
+
+## Integration of change order 16 and PROMPT 17
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B1000 | In a distress quiet period, what does a WhatsApp question get? | The care message, for every text that is not small talk; no question is counted or offered. The app still answers a question that shows no distress. | Owner and counsellor. |
+| B1001 | Do family and diary reminders use up a profile's monthly limit of update messages? | Yes, both ways, per profile: the planner counts the reminders already sent, so a reminder can take the place of a later update message of that month. A diary entry without a profile is the holder's own. Shraddha reminders are outside the limit (B953). | Owner. |
+| B1002 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
+

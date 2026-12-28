@@ -308,28 +308,56 @@ def reminder_delivery(db: Session, user_id: str) -> tuple[tuple[str, ...], bool]
     return copies, "app" in chosen
 
 
-def reminders_capped(db: Session, user_id: str, at: datetime) -> bool:
-    """Nothing while updates are paused, and no more messages in a month (update messages, family and diary
-    reminders together) than the user's limit. Shraddha reminders are outside this limit (B953)."""
-    from sqlalchemy import func
+def own_profile(db: Session, user_id: str) -> str | None:
+    """The holder's own profile: the oldest that says "self"."""
+    from backend.app.db import Profile
+
+    return db.scalar(select(Profile.id).where(Profile.user_id == user_id, Profile.relation == "self")
+                     .order_by(Profile.created_at, Profile.id).limit(1))  # fmt: skip
+
+
+def reminders_in_month(db: Session, user_id: str, profile_id: str, day: date) -> int:
+    """Family and diary reminders of one profile in the month of `day`. A diary entry without a profile is the
+    holder's own. Shraddha reminders are not counted (B953)."""
+    from sqlalchemy import func, or_
 
     from backend.app.family.models import FamilyReminder
     from backend.app.trust.models import Prediction
+
+    start = day.replace(day=1)
+    end = (start + timedelta(days=32)).replace(day=1)
+    of = Prediction.profile_id == profile_id
+    if profile_id == own_profile(db, user_id):
+        of = or_(of, Prediction.profile_id.is_(None))
+    family = db.scalar(select(func.count()).select_from(FamilyReminder).where(
+        FamilyReminder.user_id == user_id, FamilyReminder.subject_id == profile_id,
+        FamilyReminder.kind.like("family:%"), FamilyReminder.on_date >= start,
+        FamilyReminder.on_date < end))  # fmt: skip
+    diary = db.scalar(select(func.count()).select_from(Prediction).where(
+        Prediction.user_id == user_id, of, Prediction.reminded_at >= datetime(start.year, start.month, 1),
+        Prediction.reminded_at < datetime(end.year, end.month, 1)))  # fmt: skip
+    return family + diary
+
+
+def reminders_capped(db: Session, user_id: str, profile_id: str | None, at: datetime,
+                     on: date | None = None) -> bool:  # fmt: skip
+    """Nothing while updates are paused, and no more messages in a month for one profile (update messages, family
+    and diary reminders together; S2.4) than the user's limit. `on`: the day whose month counts."""
+    from sqlalchemy import func
+
     from backend.updates.models import UpdateMessage
 
     prefs = preferences(db, user_id)
     if prefs.paused(at):
         return True
-    month = at.date().replace(day=1)
-    counts = (
-        (UpdateMessage, UpdateMessage.send_on >= month, UpdateMessage.send_on <= at.date(),
-         UpdateMessage.status.in_(("queued", "sent"))),
-        (FamilyReminder, FamilyReminder.kind.like("family:%"), FamilyReminder.on_date >= month),
-        (Prediction, Prediction.reminded_at >= datetime(month.year, month.month, 1)),
-    )  # fmt: skip
-    used = sum(db.scalar(select(func.count()).select_from(model).where(model.user_id == user_id, *where))
-               for model, *where in counts)  # fmt: skip
-    return used >= prefs.max_per_month
+    day = on or at.date()
+    profile_id = profile_id or own_profile(db, user_id)
+    start = day.replace(day=1)
+    end = (start + timedelta(days=32)).replace(day=1)
+    messages = db.scalar(select(func.count()).select_from(UpdateMessage).where(
+        UpdateMessage.profile_id == profile_id, UpdateMessage.send_on >= start, UpdateMessage.send_on < end,
+        UpdateMessage.status.in_(("queued", "sent"))))  # fmt: skip
+    return messages + reminders_in_month(db, user_id, profile_id, day) >= prefs.max_per_month
 
 
 def channel_open(db: Session, channel: str) -> bool:

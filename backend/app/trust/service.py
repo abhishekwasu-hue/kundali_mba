@@ -18,6 +18,7 @@ from backend.app.trust.models import Prediction
 from backend.updates.contract import has_consent, reminder_delivery, reminders_capped
 
 log = logging.getLogger(__name__)
+DIARY_BATCH = 500
 
 
 def wellbeing_card(db: Session, user_id: str, session_id: str | None, lang: str) -> dict:
@@ -68,25 +69,30 @@ def run_diary_reminders(db: Session, at: datetime) -> int:
     if not enabled(db, "prediction_diary"):
         return 0
     today = (at + timedelta(minutes=330)).date()
-    due = db.scalars(select(Prediction.id).where(Prediction.window_to < today, Prediction.outcome == "",
-                                                 Prediction.reminded_at.is_(None)).limit(500)).all()  # fmt: skip
-    sent = 0
-    for key in due:
-        try:
-            row = db.get(Prediction, key)
-            user = db.get(User, row.user_id)
-            if user is None or user.delete_after is not None or not has_consent(db, user.id, "storage"):
-                continue
-            if reminders_capped(db, user.id, at):  # asked again on a later run
-                continue
-            row.reminded_at = at
-            copies, push = reminder_delivery(db, user.id)
-            notify(db, row.user_id, "alerts", "predictionDue", {"prediction_id": row.id}, copies=copies, push=push)
-            db.commit()
-            sent += 1
-        except Exception as error:
-            db.rollback()
-            log.warning("a diary reminder failed: %s", type(error).__name__)
+    query = (select(Prediction.id).where(Prediction.window_to < today, Prediction.outcome == "",
+                                         Prediction.reminded_at.is_(None))
+             .order_by(Prediction.id).limit(DIARY_BATCH))  # fmt: skip
+    sent, last = 0, ""
+    # every due row is looked at, a batch at a time: rows that must wait never hold back the ones after them
+    while batch := db.scalars(query.where(Prediction.id > last)).all():
+        last = batch[-1]
+        for key in batch:
+            try:
+                row = db.get(Prediction, key)
+                user = db.get(User, row.user_id)
+                if user is None or user.delete_after is not None or not has_consent(db, user.id, "storage"):
+                    continue
+                if reminders_capped(db, user.id, row.profile_id, at):  # asked again on a later run
+                    continue
+                row.reminded_at = at
+                copies, push = reminder_delivery(db, user.id)
+                notify(db, row.user_id, "alerts", "predictionDue", {"prediction_id": row.id}, copies=copies,
+                       push=push)  # fmt: skip
+                db.commit()
+                sent += 1
+            except Exception as error:
+                db.rollback()
+                log.warning("a diary reminder failed: %s", type(error).__name__)
     return sent
 
 

@@ -30,6 +30,18 @@ Reviewers were fresh agents that did not write the code: one for the requirement
 | Store still shown in a quiet period; quiet searches recorded; dead counsellor link; demand counted cancelled bookings | Fixed |
 | Distress phrases and romanised Hindi/Marathi missed | Added |
 
+## Integration review (merge with change order 16): findings and fixes
+| Finding | Fix |
+|---|---|
+| Transit alerts still went by email, push and WhatsApp in a quiet period | Not sent, when raised or when held; the inbox row is kept |
+| Reminder limit counted all profiles against a per-profile limit | Counted per profile |
+| Shraddha reminders ignored the pause | Paused too; still outside the monthly limit |
+| Held reminders ignored a later pause or withdrawn storage consent | Checked again at send time |
+| Capped diary rows could starve others | All due rows are read in batches |
+| Free-month question was lost in a quiet period | Asked after the period, with "has ended" wording if the month is over |
+| STOP with words of distress got no care message | Stop is applied and the care message sent |
+| Planner did not count reminders | Counted per profile (B1001) |
+
 ## Open
 - Phrase lists are pattern based and will miss some wordings; owner and counsellor review needed before `wellbeing_referral` goes on.
 - The paid astrologer review of a second opinion is not built and is forced unavailable (B990).
