@@ -18,7 +18,8 @@ from backend.app.consult.models import (
 )
 from backend.app.consult.onboarding import rates_of, untag
 from backend.app.deps import DB, Me
-from backend.app.flags import any_feature
+from backend.app.flags import any_feature, enabled
+from backend.app.partners.config import partners_config
 from backend.app.security import decrypt
 
 router = APIRouter(prefix="/api/v1", tags=["E"], dependencies=[
@@ -35,12 +36,22 @@ def presence_status(db, a: Astrologer) -> str:
     return "busy" if busy else "online" if a.online else "offline"
 
 
+def intro_offer(db, a: Astrologer) -> dict | None:
+    """The short first session this astrologer offers new customers, if any."""
+    if not a.intro_opt_in or a.is_ai or not enabled(db, "area_marketplace"):
+        return None
+    intro = partners_config()["intro"]
+    return {"price_paise": intro["price_paise"], "minutes": intro["minutes"]}
+
+
 def card(db, a: Astrologer, favourite: bool) -> dict:
     return {
         "id": a.id, "name": a.display_name, "photo_url": a.photo_url, "languages": untag(a.languages),
         "skills": untag(a.skills), "experience_years": a.experience_years, "rates": rates_of(db, a.id),
         "rating": rating(a), "rating_count": a.rating_count, "status": presence_status(db, a),
         "verified": a.verified_at is not None, "favourite": favourite,
+        "ai": a.is_ai, "intro": intro_offer(db, a), "inperson_paise": None if a.is_ai else a.inperson_paise,
+        "partner_id": a.partner_id,
     }  # fmt: skip
 
 
@@ -60,7 +71,7 @@ def search(
     db: DB, me: Me, language: str | None = Query(None, pattern="^(mr|hi|en)$"),
     skill: str | None = Query(None, max_length=24, pattern=r"^[a-z_-]+$"), max_rate: int | None = Query(None, ge=1),
     min_rating: float | None = Query(None, ge=0, le=5), online: bool = False, favourites: bool = False,
-    q: str | None = Query(None, max_length=40),
+    q: str | None = Query(None, max_length=40), intro: bool = False,
     sort: Literal["rating", "price_low", "price_high", "experience"] = "rating",
     cursor: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=100),
 ):  # fmt: skip
@@ -73,6 +84,8 @@ def search(
         query = query.where(Astrologer.skills.contains(f",{skill},", autoescape=True))
     if max_rate:
         query = query.where(AstrologerRate.paise_per_minute <= max_rate)
+    if intro:
+        query = query.where(Astrologer.intro_opt_in, Astrologer.is_ai.is_(False))
     if online:
         query = query.where(Astrologer.online)
     if q:

@@ -30,6 +30,8 @@ from backend.app.money.models import Entitlement, Invoice, MoneySetting, Payment
 from backend.app.schemas import BirthData, Karma
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 from backend.app.service import compute
+from backend.app.trust import guard
+from backend.app.trust.models import WellbeingHold
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.questions import classify
 from backend.narrator.schema import Person, Question
@@ -475,13 +477,18 @@ def _receipt(db: Session, at: datetime) -> bool:
 def _sample_end(db: Session, at: datetime) -> bool:
     """Ask before the free month ends. Nothing converts by itself (S4.4)."""
     ask = timedelta(days=contract.config()["billing"]["sample_ask_days"])
-    sample = db.scalars(select(FreeSample).where(FreeSample.asked_at.is_(None), FreeSample.ends_at <= at + ask)
+    # in a quiet period nobody is offered a plan: the question waits and is asked when the period is over
+    quiet = select(WellbeingHold.user_id).where(WellbeingHold.user_id == FreeSample.user_id,
+                                                WellbeingHold.quiet_until > at)  # fmt: skip
+    sample = db.scalars(select(FreeSample).where(FreeSample.asked_at.is_(None), FreeSample.ends_at <= at + ask,
+                                                 ~quiet.exists())
                         .order_by(FreeSample.ends_at).limit(1).with_for_update(skip_locked=True)
                         .execution_options(populate_existing=True)).first()  # fmt: skip
     if sample is None:
         return False
     if running(db, sample.user_id, at) is None:  # someone who has bought a plan is not asked
-        contract.service_notice(db, sample.user_id, "sampleEnding", {"at": _iso(sample.ends_at)})
+        code = "sampleEnding" if sample.ends_at > at else "sampleEnded"
+        contract.service_notice(db, sample.user_id, code, {"at": _iso(sample.ends_at)})
     sample.asked_at = at
     db.commit()
     return True
@@ -860,7 +867,9 @@ def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | N
     reply. Commits."""
     lang = contract.preferences(db, user_id).lang
     text = " ".join(text.split())[:1000]
-    if in_distress(text):  # before anything else: not counted, not stored, never sent anywhere
+    screen = guard.screen_user_text(db, user_id, text)  # the quiet period; the words are not kept
+    if screen.distress or in_distress(text):  # before anything else: not counted, not stored, never sent anywhere
+        db.commit()
         return "care", i18n.t("careMessage", lang), None
     user = db.get(User, user_id)
     if user is None or user.delete_after is not None:

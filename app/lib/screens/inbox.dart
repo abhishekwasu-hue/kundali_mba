@@ -45,6 +45,17 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
     if (params['at'] != null && n['code'] == 'renewalReminder') {
       return l.upd_in_renewal(plan, day(params['at'], lang));
     }
+    String on() => formatDate('${params['on']}', lang);
+    switch (n['code']) {
+      case 'shraddhaReminder':
+        return l.p17NoteShraddha(on());
+      case 'sarvaPitruReminder':
+        return l.p17NoteSarvaPitru(on());
+      case 'familyReminder':
+        return l.p17NoteFamily(on());
+      case 'predictionDue':
+        return l.p17NotePrediction;
+    }
     final text = lookup(l, '${n['code']}');
     return text == l.somethingWrong ? l.otherMessage : text;
   }
@@ -67,6 +78,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
       'renewalReminder',
       'renewalSkipped',
       'sampleEnding',
+      'sampleEnded',
       'dataDeletionNotice',
     ].contains(n['code'])) {
       context.push('/updates');
@@ -81,6 +93,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
     if (n['code'] == 'ticketAnswered') context.push('/help/tickets/${(n['params'] as Map?)?['ticket_id']}');
     if (n['code'] == 'deletionCancelledByStaff') context.push('/privacy-centre');
     if (n['code'] == 'storageWithdrawn') context.push('/consents');
+    if (n['code'] == 'shraddhaReminder' || n['code'] == 'sarvaPitruReminder') context.push('/family/ancestors');
+    if (n['code'] == 'familyReminder') context.push('/family/board');
+    if (n['code'] == 'predictionDue') context.push('/diary');
   }
 
   @override
@@ -119,7 +134,18 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
                           _words(n, lang),
                           style: n['read_at'] == null ? context.text.titleSmall : context.text.bodyMedium,
                         ),
-                        subtitle: Text(day(n['created_at'], lang)),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(day(n['created_at'], lang)),
+                            if (n['params'] case {'rite_key': final String rite}
+                                when n['code'] == 'shraddhaReminder' || n['code'] == 'sarvaPitruReminder')
+                              TextButton(
+                                onPressed: () => context.push('/rites/$rite/book'),
+                                child: Text(l.p17BookShraddha),
+                              ),
+                          ],
+                        ),
                         onTap: () => _open(n),
                       ),
                     ),

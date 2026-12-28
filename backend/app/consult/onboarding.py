@@ -27,8 +27,10 @@ from backend.app.consult.models import (
 )
 from backend.app.db import now
 from backend.app.deps import DB, Me, write_limit
+from backend.app.flags import any_feature
 from backend.app.money import billing as money_billing
 from backend.app.money.gateway import NotConfigured, get_gateway
+from backend.app.partners.service import ensure_partner, sync_puja_partner
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store.partners import BankIn
 
@@ -141,6 +143,14 @@ def clean_public_text(*texts: str) -> None:
             raise HTTPException(422, "contentNotAllowed")
 
 
+def check_photo(url: str) -> None:
+    """A photo link may only point to a host the site's owner allowed."""
+    hosts = {h.strip().lower() for h in get_settings().photo_hosts.split(",") if h.strip()}
+    parts = urlsplit(url)
+    if parts.username or parts.password or (parts.hostname or "") not in hosts or "\\" in url:
+        raise HTTPException(422, "contentNotAllowed")
+
+
 def application_of(db, astrologer: Astrologer) -> AstrologerApplication:
     return db.scalars(select(AstrologerApplication).where(AstrologerApplication.astrologer_id == astrologer.id)).one()
 
@@ -157,8 +167,11 @@ def status_view(db, a: Astrologer) -> dict:
         "test_passed": app.test_passed, "interview_at": iso(app.interview_at), "kyc_status": a.kyc_status,
         "public_listing": a.public_listing, "has_bank": bool(a.bank_enc), "has_pan": bool(a.pan_enc),
         "bank_payouts": get_settings().bank_payouts_enabled,
-        "agreement_version": app.agreement_version or None, "agreement_needed": consult(db)["agreement_version"],
-        "online": a.online, "rates": rates_of(db, a.id), "bio": decrypt(a.bio_enc) if a.bio_enc else {},
+        "agreement_version": app.agreement_version or a.partner.agreement_version or None,
+        "agreement_needed": consult(db)["agreement_version"],
+        "intro_opt_in": a.intro_opt_in, "inperson_paise": a.inperson_paise,
+        "has_office_address": bool(a.office_address_enc), "online": a.online, "rates": rates_of(db, a.id),
+        "bio": decrypt(a.bio_enc) if a.bio_enc else {},
         "languages": untag(a.languages), "skills": untag(a.skills), "photo_url": a.photo_url,
     }  # fmt: skip
 
@@ -172,7 +185,7 @@ def apply(db: DB, me: Me, body: ApplicationIn):
     if row and row.status != "rejected":
         raise HTTPException(409, "alreadyApplied")
     if row is None:
-        row = Astrologer(id=new_id(), user_id=me.id)
+        row = Astrologer(id=new_id(), user_id=me.id, partner=ensure_partner(db, me.id))
         db.add(row)
         app = AstrologerApplication(id=new_id(), user_id=me.id, astrologer_id=row.id)
         db.add(app)
@@ -227,6 +240,7 @@ def agreement(db: DB, me: Me, body: AgreementIn):
         raise HTTPException(409, "agreementNeeded")
     app = application_of(db, a)
     app.agreement_version, app.agreed_at = body.version, now()
+    a.partner.agreement_version, a.partner.agreed_at = app.agreement_version, app.agreed_at  # counts for every role
     db.commit()
     return status_view(db, a)
 
@@ -235,10 +249,7 @@ def agreement(db: DB, me: Me, body: AgreementIn):
 def profile(db: DB, me: Me, body: ProfileIn):
     a = my_astrologer(db, adult(me), lock=True)
     if body.photo_url:
-        hosts = {h.strip().lower() for h in get_settings().photo_hosts.split(",") if h.strip()}
-        url = urlsplit(body.photo_url)
-        if url.username or url.password or (url.hostname or "") not in hosts or "\\" in body.photo_url:
-            raise HTTPException(422, "contentNotAllowed")
+        check_photo(body.photo_url)
     bio = body.bio.model_dump() if body.bio else {}
     clean_public_text(body.display_name or "", *bio.values())
     if body.bio:
@@ -258,6 +269,40 @@ def profile(db: DB, me: Me, body: ProfileIn):
 def public_listing(db: DB, me: Me, body: ListingIn):
     a = my_astrologer(db, adult(me), lock=True)
     a.public_listing = body.listed
+    db.commit()
+    return status_view(db, a)
+
+
+class IntroIn(BaseModel):
+    opt_in: bool
+
+
+class InPersonIn(BaseModel):
+    """Consultation at the astrologer's place. No fee: not offered."""
+
+    inperson_paise: int | None = Field(None, gt=0, le=10_000_000)
+    office_address: str = Field("", max_length=400)
+
+
+@router.put("/intro", dependencies=[any_feature("partner_signup", "area_marketplace"), write_limit])
+def intro(db: DB, me: Me, body: IntroIn):
+    """Short first sessions at the platform's intro price, for which the astrologer earns nothing."""
+    a = my_astrologer(db, adult(me), lock=True)
+    a.intro_opt_in = body.opt_in
+    db.commit()
+    return status_view(db, a)
+
+
+@router.put("/in-person", dependencies=[any_feature("partner_signup", "area_marketplace"), write_limit])
+def in_person(db: DB, me: Me, body: InPersonIn):
+    """The address is shown to a customer only after a paid booking (part "booking")."""
+    a = my_astrologer(db, adult(me), lock=True)
+    address = body.office_address.strip()
+    if body.inperson_paise and not address and not a.office_address_enc:
+        raise HTTPException(422, "officeAddressNeeded")
+    a.inperson_paise = body.inperson_paise
+    if address:
+        a.office_address_enc = encrypt(address)
     db.commit()
     return status_view(db, a)
 
@@ -347,6 +392,7 @@ def put_bank(db: DB, me: Me, body: AstrologerBankIn):
         a.pan_enc, changed = encrypt(body.pan), True
     if changed:
         a.kyc_status, a.online = "pending", False
+        sync_puja_partner(db, a.partner)
         money_billing.audit(db, me.id, "astrologer_bank", a.id)  # never the numbers
     db.commit()
     return {"kyc_status": a.kyc_status, "has_bank": True, "has_pan": bool(a.pan_enc)}

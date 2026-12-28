@@ -13,6 +13,8 @@ import 'screens/consult/astrologer.dart';
 import 'screens/consult/session.dart';
 import 'screens/consult/user.dart';
 import 'screens/engage.dart';
+import 'screens/family/family.dart';
+import 'screens/family/names.dart';
 import 'screens/form.dart';
 import 'screens/free/horoscope.dart';
 import 'screens/free/learn.dart';
@@ -30,12 +32,17 @@ import 'screens/money/plans.dart';
 import 'screens/money/reports.dart';
 import 'screens/money/wallet.dart';
 import 'screens/pages.dart';
+import 'screens/partners/booking.dart';
+import 'screens/partners/dashboard.dart';
+import 'screens/partners/join.dart';
+import 'screens/partners/marketplace.dart';
 import 'screens/past_periods.dart';
 import 'screens/profiles.dart';
 import 'screens/progress.dart';
 import 'screens/result.dart';
 import 'screens/server.dart';
 import 'screens/store.dart';
+import 'screens/trust/trust.dart';
 import 'screens/updates/family.dart';
 import 'screens/updates/hub.dart';
 import 'screens/updates/settings.dart';
@@ -124,6 +131,38 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
       path: '/vastu/shared/:sessionId',
       pageBuilder: (c, s) => _page(c, s, SharedScreen(sessionId: s.pathParameters['sessionId']!)),
     ),
+    GoRoute(path: '/partner/join', pageBuilder: (c, s) => _page(c, s, const JoinScreen())),
+    GoRoute(path: '/partner', pageBuilder: (c, s) => _page(c, s, const PartnerDashboardScreen())),
+    GoRoute(path: '/nearby', pageBuilder: (c, s) => _page(c, s, const MarketplaceScreen())),
+    GoRoute(
+      path: '/nearby/:id',
+      pageBuilder: (c, s) => _page(c, s, PartnerProfileScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/rites', pageBuilder: (c, s) => _page(c, s, const RitesScreen())),
+    GoRoute(
+      path: '/rites/:key/book',
+      pageBuilder: (c, s) =>
+          _page(c, s, BookRiteScreen(rite: s.pathParameters['key']!, partner: s.uri.queryParameters['partner'])),
+    ),
+    GoRoute(path: '/bookings', pageBuilder: (c, s) => _page(c, s, const BookingsScreen())),
+    GoRoute(
+      path: '/bookings/inperson/:partner',
+      pageBuilder: (c, s) => _page(c, s, InPersonScreen(partner: s.pathParameters['partner']!)),
+    ),
+    GoRoute(
+      path: '/bookings/:id',
+      pageBuilder: (c, s) => _page(c, s, BookingScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/family/ancestors', pageBuilder: (c, s) => _page(c, s, const AncestorsScreen())),
+    GoRoute(path: '/family/board', pageBuilder: (c, s) => _page(c, s, const FamilyBoardScreen())),
+    GoRoute(path: '/family/calendar', pageBuilder: (c, s) => _page(c, s, const FamilyCalendarScreen())),
+    GoRoute(path: '/family/names', pageBuilder: (c, s) => _page(c, s, const NamesScreen())),
+    GoRoute(
+      path: '/names/shared/:token',
+      pageBuilder: (c, s) => _page(c, s, SharedNamesScreen(token: s.pathParameters['token']!)),
+    ),
+    GoRoute(path: '/second-opinion', pageBuilder: (c, s) => _page(c, s, const SecondOpinionScreen())),
+    GoRoute(path: '/diary', pageBuilder: (c, s) => _page(c, s, const DiaryScreen())),
     GoRoute(path: '/upload', pageBuilder: (c, s) => _page(c, s, const UploadScreen())),
     GoRoute(
       path: '/upload/:id',
@@ -201,7 +240,11 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
       pageBuilder: (c, s) => _page(
         c,
         s,
-        RequestScreen(astrologerId: s.pathParameters['id']!, type: s.uri.queryParameters['type'] ?? 'chat'),
+        RequestScreen(
+          astrologerId: s.pathParameters['id']!,
+          type: s.uri.queryParameters['type'] ?? 'chat',
+          intro: s.uri.queryParameters['intro'] == 'true',
+        ),
       ),
     ),
     GoRoute(

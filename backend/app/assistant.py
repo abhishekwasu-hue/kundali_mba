@@ -35,6 +35,7 @@ from backend.app.money.core import running_subscription
 from backend.app.schemas import BirthData, Karma
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
+from backend.app.trust import guard
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import PRICES, Usage
 from backend.narrator.questions import classify, closest
@@ -246,7 +247,9 @@ def clear(profile_id: str, db: DB, me: Me):
 def ask(profile_id: str, db: DB, me: Me, body: Ask):
     profile = decrypt(owned(db, Profile, profile_id, me).data_enc)
     text = " ".join(body.text.split())
-    if in_distress(text):  # before anything else: not counted, not stored, never sent anywhere
+    screen = guard.screen_user_text(db, me.id, text)  # the quiet period; the words are not kept
+    db.commit()
+    if screen.distress or in_distress(text):  # before anything else: not counted, not stored, never sent anywhere
         message = i18n.t("careMessage", body.lang)
         if helpline := get_settings().assistant_helpline.strip():  # without a number, nothing is said of one
             message += " " + i18n.t("careHelpline", body.lang).replace("{helpline}", helpline)

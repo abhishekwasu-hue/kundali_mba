@@ -37,7 +37,7 @@ SEND_STATES = ("queued", "sent", "delivered", "read", "failed", "fallback", "ski
 MEMBER_STATES = ("invited", "active", "declined", "withdrawn")
 QUESTION_STATES = ("answered", "queued_review", "reviewed", "failed")
 MESSAGE_CODE = "updateMessage"  # the inbox code of a new message; params {message_id, profile_id}
-NOTICE_CODES = ("preDebitNotice", "renewalReminder", "paymentReceipt", "renewalSkipped", "sampleEnding",
+NOTICE_CODES = ("preDebitNotice", "renewalReminder", "paymentReceipt", "renewalSkipped", "sampleEnding", "sampleEnded",
                 "questionAnswered", "memberInvite", "dataDeletionNotice")  # fmt: skip
 
 
@@ -298,6 +298,66 @@ def eligible_profiles(db: Session, user_id: str, at: datetime | None = None) -> 
     ready = [m.profile_id for m in members
              if m.profile_id not in own and (m.parent_consent_at if m.is_minor else m.consented_at)]  # fmt: skip
     return [*own, *ready][:4]
+
+
+def reminder_delivery(db: Session, user_id: str) -> tuple[tuple[str, ...], bool]:
+    """(copies, push) for a family or diary reminder: only the channels chosen in the update settings, each with its
+    own consent. The inbox row is always kept; "app" covers push."""
+    chosen = preferences(db, user_id).channels
+    copies = tuple(c for c in ("email", "whatsapp") if c in chosen and has_consent(db, user_id, CONSENT_OF[c]))
+    return copies, "app" in chosen
+
+
+def own_profile(db: Session, user_id: str) -> str | None:
+    """The holder's own profile: the oldest that says "self"."""
+    from backend.app.db import Profile
+
+    return db.scalar(select(Profile.id).where(Profile.user_id == user_id, Profile.relation == "self")
+                     .order_by(Profile.created_at, Profile.id).limit(1))  # fmt: skip
+
+
+def reminders_in_month(db: Session, user_id: str, profile_id: str, day: date) -> int:
+    """Family and diary reminders of one profile in the month of `day`. A diary entry without a profile is the
+    holder's own. Shraddha reminders are not counted (B953)."""
+    from sqlalchemy import func, or_
+
+    from backend.app.family.models import FamilyReminder
+    from backend.app.trust.models import Prediction
+
+    start = day.replace(day=1)
+    end = (start + timedelta(days=32)).replace(day=1)
+    of = Prediction.profile_id == profile_id
+    if profile_id == own_profile(db, user_id):
+        of = or_(of, Prediction.profile_id.is_(None))
+    family = db.scalar(select(func.count()).select_from(FamilyReminder).where(
+        FamilyReminder.user_id == user_id, FamilyReminder.subject_id == profile_id,
+        FamilyReminder.kind.like("family:%"), FamilyReminder.on_date >= start,
+        FamilyReminder.on_date < end))  # fmt: skip
+    diary = db.scalar(select(func.count()).select_from(Prediction).where(
+        Prediction.user_id == user_id, of, Prediction.reminded_at >= datetime(start.year, start.month, 1),
+        Prediction.reminded_at < datetime(end.year, end.month, 1)))  # fmt: skip
+    return family + diary
+
+
+def reminders_capped(db: Session, user_id: str, profile_id: str | None, at: datetime,
+                     on: date | None = None) -> bool:  # fmt: skip
+    """Nothing while updates are paused, and no more messages in a month for one profile (update messages, family
+    and diary reminders together; S2.4) than the user's limit. `on`: the day whose month counts."""
+    from sqlalchemy import func
+
+    from backend.updates.models import UpdateMessage
+
+    prefs = preferences(db, user_id)
+    if prefs.paused(at):
+        return True
+    day = on or at.date()
+    profile_id = profile_id or own_profile(db, user_id)
+    start = day.replace(day=1)
+    end = (start + timedelta(days=32)).replace(day=1)
+    messages = db.scalar(select(func.count()).select_from(UpdateMessage).where(
+        UpdateMessage.profile_id == profile_id, UpdateMessage.send_on >= start, UpdateMessage.send_on < end,
+        UpdateMessage.status.in_(("queued", "sent"))))  # fmt: skip
+    return messages + reminders_in_month(db, user_id, profile_id, day) >= prefs.max_per_month
 
 
 def channel_open(db: Session, channel: str) -> bool:

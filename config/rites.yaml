@@ -1,0 +1,283 @@
+# Catalogue of rites a purohit can offer (owner reviews docs/review/rites_catalogue.md). Descriptions state the
+# tradition and promise no result. place: home | temple | online-sankalp. muhurta_activity: a kind of
+# engine/muhurta.py, or "" when no rule of the module fits (needs_muhurta is then false). min/max bound the dakshina;
+# staff change them in the admin (rite_settings).
+samagri:
+  diya: {mr: "दिवा", hi: "दीया", en: "Lamp"}
+  flowers: {mr: "फुले", hi: "फूल", en: "Flowers"}
+  fruit: {mr: "फळे", hi: "फल", en: "Fruit"}
+  prasad: {mr: "प्रसादाचे साहित्य", hi: "प्रसाद की सामग्री", en: "Prasad ingredients"}
+  durva: {mr: "दूर्वा", hi: "दूर्वा", en: "Durva grass"}
+  kalash: {mr: "कलश", hi: "कलश", en: "Kalash"}
+  new_vessel_milk: {mr: "दूध आणि नवे भांडे", hi: "दूध और नया बर्तन", en: "Milk and a new vessel"}
+  water: {mr: "पाणी", hi: "पानी", en: "Water"}
+  cradle: {mr: "पाळणा", hi: "पालना", en: "Cradle"}
+  sweets: {mr: "मिठाई", hi: "मिठाई", en: "Sweets"}
+  kheer: {mr: "खीर", hi: "खीर", en: "Kheer"}
+  new_cloth: {mr: "नवे वस्त्र", hi: "नया वस्त्र", en: "New clothes"}
+  garlands: {mr: "हार", hi: "मालाएँ", en: "Garlands"}
+  coconut: {mr: "नारळ", hi: "नारियल", en: "Coconut"}
+  account_book: {mr: "जमा-खर्चाची वही", hi: "बही-खाता", en: "Account book"}
+  milk: {mr: "दूध", hi: "दूध", en: "Milk"}
+  bilva_leaves: {mr: "बेलपत्र", hi: "बेलपत्र", en: "Bilva leaves"}
+  rice: {mr: "तांदूळ", hi: "चावल", en: "Rice"}
+  sesame: {mr: "तीळ", hi: "तिल", en: "Sesame"}
+  puja_thali: {mr: "पूजेचे साहित्य व ताट", hi: "पूजा की थाली और सामग्री", en: "Puja plate and materials"}
+  katha_book: {mr: "कथेची पोथी", hi: "कथा की पुस्तक", en: "Katha book"}
+  havan_materials: {mr: "हवन साहित्य", hi: "हवन सामग्री", en: "Havan materials"}
+  foundation_materials: {mr: "पायाभरणीचे साहित्य", hi: "नींव पूजन की सामग्री", en: "Foundation materials"}
+  sacred_thread: {mr: "यज्ञोपवीत", hi: "जनेऊ", en: "Sacred thread"}
+  darbha: {mr: "दर्भ", hi: "कुशा", en: "Darbha grass"}
+rites:
+  satyanarayan_puja:
+    names: {mr: "सत्यनारायण पूजा", hi: "सत्यनारायण पूजा", en: "Satyanarayan puja"}
+    description:
+      mr: "कुटुंबात परंपरेनुसार केली जाणारी सत्यनारायणाची पूजा आणि कथा."
+      hi: "परिवार में परंपरा के अनुसार की जाने वाली सत्यनारायण की पूजा और कथा।"
+      en: "The traditional Satyanarayan worship and katha performed in the family."
+    duration_minutes: 120
+    places: [home, temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [diya, flowers, fruit, prasad]
+    purohit_samagri: [puja_thali, katha_book]
+    min_paise: 50000
+    max_paise: 500000
+  ganesh_puja:
+    names: {mr: "गणेश पूजन", hi: "गणेश पूजन", en: "Ganesh puja"}
+    description:
+      mr: "शुभ कार्याच्या आरंभी परंपरेनुसार केले जाणारे श्री गणेशाचे पूजन."
+      hi: "शुभ कार्य के आरंभ में परंपरा के अनुसार किया जाने वाला श्री गणेश का पूजन।"
+      en: "The traditional worship of Ganesha, performed at the start of an auspicious work."
+    duration_minutes: 60
+    places: [home, temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [diya, flowers, fruit, durva]
+    purohit_samagri: [puja_thali]
+    min_paise: 30000
+    max_paise: 300000
+  griha_pravesh:
+    names: {mr: "गृहप्रवेश", hi: "गृह प्रवेश", en: "Griha pravesh"}
+    description:
+      mr: "नव्या घरात प्रवेश करताना परंपरेनुसार केले जाणारे विधी."
+      hi: "नए घर में प्रवेश करते समय परंपरा के अनुसार किए जाने वाले विधि-विधान।"
+      en: "The traditional rites performed when a family enters a new house."
+    duration_minutes: 180
+    places: [home]
+    needs_muhurta: true
+    muhurta_activity: "griha_pravesh"
+    family_samagri: [kalash, flowers, fruit, diya, new_vessel_milk]
+    purohit_samagri: [puja_thali, havan_materials]
+    min_paise: 150000
+    max_paise: 1500000
+  vastu_shanti:
+    names: {mr: "वास्तुशांती", hi: "वास्तु शांति", en: "Vastu shanti"}
+    description:
+      mr: "घरासाठी परंपरेनुसार केली जाणारी वास्तुपूजा आणि हवन."
+      hi: "घर के लिए परंपरा के अनुसार की जाने वाली वास्तु पूजा और हवन।"
+      en: "The traditional Vastu worship and havan performed for a house."
+    duration_minutes: 240
+    places: [home]
+    needs_muhurta: true
+    muhurta_activity: "griha_pravesh"
+    family_samagri: [kalash, flowers, fruit, diya]
+    purohit_samagri: [puja_thali, havan_materials]
+    min_paise: 200000
+    max_paise: 2100000
+  bhoomi_puja:
+    names: {mr: "भूमिपूजन", hi: "भूमि पूजन", en: "Bhumi puja"}
+    description:
+      mr: "बांधकाम सुरू करण्यापूर्वी जागेवर परंपरेनुसार केले जाणारे पूजन."
+      hi: "निर्माण शुरू करने से पहले स्थल पर परंपरा के अनुसार किया जाने वाला पूजन।"
+      en: "The traditional worship at a site before construction begins."
+    duration_minutes: 90
+    places: [home]
+    needs_muhurta: true
+    muhurta_activity: "bhoomi_puja"
+    family_samagri: [flowers, fruit, diya, water]
+    purohit_samagri: [puja_thali, foundation_materials]
+    min_paise: 100000
+    max_paise: 1000000
+  namakaran:
+    names: {mr: "नामकरण (बारसे)", hi: "नामकरण संस्कार", en: "Naming ceremony (namakaran)"}
+    description:
+      mr: "बाळाचे नाव ठेवण्याचा परंपरागत विधी."
+      hi: "शिशु का नाम रखने का पारंपरिक संस्कार।"
+      en: "The traditional rite of giving a child a name."
+    duration_minutes: 90
+    places: [home, temple, online-sankalp]
+    needs_muhurta: true
+    muhurta_activity: "naming"
+    family_samagri: [cradle, flowers, sweets, diya]
+    purohit_samagri: [puja_thali]
+    min_paise: 50000
+    max_paise: 600000
+  annaprashan:
+    names: {mr: "अन्नप्राशन (उष्टावण)", hi: "अन्नप्राशन", en: "Annaprashan (first food)"}
+    description:
+      mr: "बाळाला प्रथमच अन्न भरवण्याचा परंपरागत विधी."
+      hi: "शिशु को पहली बार अन्न खिलाने का पारंपरिक संस्कार।"
+      en: "The traditional rite of a child's first solid food."
+    duration_minutes: 60
+    places: [home, temple]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [kheer, flowers, diya]
+    purohit_samagri: [puja_thali]
+    min_paise: 50000
+    max_paise: 500000
+  mundan:
+    names: {mr: "जावळ (चौल)", hi: "मुंडन (चूड़ाकर्म)", en: "Mundan (first haircut)"}
+    description:
+      mr: "बाळाचे पहिले केस कापण्याचा परंपरागत विधी."
+      hi: "शिशु के पहले बाल उतारने का पारंपरिक संस्कार।"
+      en: "The traditional rite of a child's first haircut."
+    duration_minutes: 60
+    places: [home, temple]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [flowers, diya, new_cloth]
+    purohit_samagri: [puja_thali]
+    min_paise: 50000
+    max_paise: 500000
+  upanayan:
+    names: {mr: "मुंज (उपनयन)", hi: "उपनयन (जनेऊ)", en: "Upanayan (thread ceremony)"}
+    description:
+      mr: "विद्यारंभाशी जोडलेला उपनयन संस्कार."
+      hi: "विद्यारंभ से जुड़ा उपनयन संस्कार।"
+      en: "The thread ceremony, tied by tradition to the start of study."
+    duration_minutes: 240
+    places: [home, temple]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [flowers, fruit, diya, new_cloth]
+    purohit_samagri: [puja_thali, havan_materials, sacred_thread]
+    min_paise: 300000
+    max_paise: 3000000
+  sakharpuda:
+    names: {mr: "साखरपुडा (वाङ्निश्चय)", hi: "सगाई (वाग्दान)", en: "Engagement (vagdan)"}
+    description:
+      mr: "दोन कुटुंबांमध्ये विवाह ठरल्याचा परंपरागत विधी."
+      hi: "दो परिवारों के बीच विवाह तय होने का पारंपरिक विधि।"
+      en: "The traditional rite that marks an agreed marriage between two families."
+    duration_minutes: 90
+    places: [home, temple]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [flowers, sweets, diya, new_cloth]
+    purohit_samagri: [puja_thali]
+    min_paise: 100000
+    max_paise: 1000000
+  vivah:
+    names: {mr: "विवाह संस्कार", hi: "विवाह संस्कार", en: "Wedding rites (vivah)"}
+    description:
+      mr: "परंपरेनुसार विवाहाचे धार्मिक विधी."
+      hi: "परंपरा के अनुसार विवाह के धार्मिक विधि-विधान।"
+      en: "The religious rites of a traditional wedding."
+    duration_minutes: 360
+    places: [home, temple]
+    needs_muhurta: true
+    muhurta_activity: "marriage"
+    family_samagri: [flowers, garlands, new_cloth, diya]
+    purohit_samagri: [puja_thali, havan_materials]
+    min_paise: 500000
+    max_paise: 5100000
+  vehicle_puja:
+    names: {mr: "वाहन पूजन", hi: "वाहन पूजन", en: "Vehicle puja"}
+    description:
+      mr: "नव्या वाहनाचे परंपरेनुसार केले जाणारे पूजन."
+      hi: "नए वाहन का परंपरा के अनुसार किया जाने वाला पूजन।"
+      en: "The traditional worship of a new vehicle."
+    duration_minutes: 45
+    places: [home, temple]
+    needs_muhurta: true
+    muhurta_activity: "vehicle"
+    family_samagri: [flowers, coconut, sweets]
+    purohit_samagri: [puja_thali]
+    min_paise: 20000
+    max_paise: 200000
+  business_opening:
+    names: {mr: "व्यवसाय उद्घाटन पूजन", hi: "व्यापार उद्घाटन पूजन", en: "Business opening puja"}
+    description:
+      mr: "नवा व्यवसाय किंवा दुकान सुरू करताना केले जाणारे पूजन."
+      hi: "नया व्यापार या दुकान शुरू करते समय किया जाने वाला पूजन।"
+      en: "The traditional worship when a new business or shop opens."
+    duration_minutes: 90
+    places: [home]
+    needs_muhurta: true
+    muhurta_activity: "business_start"
+    family_samagri: [flowers, fruit, diya, account_book]
+    purohit_samagri: [puja_thali]
+    min_paise: 100000
+    max_paise: 1100000
+  lakshmi_puja:
+    names: {mr: "लक्ष्मी पूजन", hi: "लक्ष्मी पूजन", en: "Lakshmi puja"}
+    description:
+      mr: "दिवाळी किंवा इतर प्रसंगी परंपरेनुसार केले जाणारे लक्ष्मी पूजन."
+      hi: "दीपावली या अन्य अवसर पर परंपरा के अनुसार किया जाने वाला लक्ष्मी पूजन।"
+      en: "The traditional worship of Lakshmi, at Diwali or another occasion."
+    duration_minutes: 60
+    places: [home, temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [diya, flowers, fruit, account_book]
+    purohit_samagri: [puja_thali]
+    min_paise: 50000
+    max_paise: 500000
+  rudrabhishek:
+    names: {mr: "रुद्राभिषेक", hi: "रुद्राभिषेक", en: "Rudrabhishek"}
+    description:
+      mr: "शिवलिंगावर रुद्रपठणासह केला जाणारा परंपरागत अभिषेक."
+      hi: "रुद्र पाठ के साथ शिवलिंग पर किया जाने वाला पारंपरिक अभिषेक।"
+      en: "The traditional abhishek of Shiva with the Rudra recitation."
+    duration_minutes: 90
+    places: [home, temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [milk, water, bilva_leaves, diya]
+    purohit_samagri: [puja_thali]
+    min_paise: 50000
+    max_paise: 700000
+  shraddha:
+    names: {mr: "श्राद्ध विधी", hi: "श्राद्ध कर्म", en: "Shraddha"}
+    description:
+      mr: "पूर्वजांच्या तिथीला किंवा पितृपक्षात परंपरेनुसार केला जाणारा श्राद्ध विधी."
+      hi: "पूर्वजों की तिथि या पितृपक्ष में परंपरा के अनुसार किया जाने वाला श्राद्ध कर्म।"
+      en: "The traditional rite performed in remembrance of ancestors, on their tithi or in Pitru Paksha."
+    duration_minutes: 120
+    places: [home, temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [rice, sesame, water, flowers]
+    purohit_samagri: [darbha, puja_thali]
+    min_paise: 100000
+    max_paise: 1000000
+  pind_daan:
+    names: {mr: "पिंडदान", hi: "पिंडदान", en: "Pind daan"}
+    description:
+      mr: "पूर्वजांच्या स्मरणार्थ परंपरेनुसार केले जाणारे पिंडदान."
+      hi: "पूर्वजों की स्मृति में परंपरा के अनुसार किया जाने वाला पिंडदान।"
+      en: "The traditional offering of pindas in remembrance of ancestors."
+    duration_minutes: 120
+    places: [temple, online-sankalp]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [rice, sesame, water]
+    purohit_samagri: [darbha, puja_thali]
+    min_paise: 100000
+    max_paise: 1100000
+  udak_shanti:
+    names: {mr: "उदकशांती", hi: "उदक शांति", en: "Udak shanti"}
+    description:
+      mr: "मंत्रपठणाने सिद्ध केलेल्या जलाने केला जाणारा परंपरागत शांती विधी."
+      hi: "मंत्र पाठ से अभिमंत्रित जल से किया जाने वाला पारंपरिक शांति विधि।"
+      en: "A traditional peace rite with water over which mantras are recited."
+    duration_minutes: 150
+    places: [home]
+    needs_muhurta: false
+    muhurta_activity: ""
+    family_samagri: [kalash, flowers, diya]
+    purohit_samagri: [puja_thali]
+    min_paise: 100000
+    max_paise: 1100000

@@ -22,6 +22,7 @@ from backend.app.consult.models import (
     SessionSummary,
 )
 from backend.app.db import User
+from backend.app.partners.models import ServicePartner
 from backend.app.security import decrypt
 
 
@@ -46,7 +47,8 @@ def forget(db: Session, user_id: str) -> None:
     # the PAN stays only where tax was withheld from a transfer made: the TDS returns name it
     withheld = select(Payout.astrologer_id).where(Payout.user_id == user_id, Payout.status == "paid",
                                                   Payout.tds_paise > 0)  # fmt: skip
-    db.execute(update(Astrologer).where(Astrologer.user_id == user_id, Astrologer.id.not_in(withheld))
+    kept = select(Astrologer.partner_id).where(Astrologer.id.in_(withheld))
+    db.execute(update(ServicePartner).where(ServicePartner.user_id == user_id, ServicePartner.id.not_in(kept))
                .values(pan_enc=None))  # fmt: skip
     db.execute(delete(AstrologerNote).where(AstrologerNote.client_id == user_id))
     db.execute(delete(Block).where(Block.blocked_user_id == user_id))

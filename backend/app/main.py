@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend import i18n
 from backend.app import accounts, assistant, cms, engagement, free, free_profiles, monitoring, share, site, worker
+from backend.app.booking import routes as booking_routes
 from backend.app.config import get_settings
 from backend.app.consult import admin as consult_admin
 from backend.app.consult import appointments as consult_appointments
@@ -23,8 +24,12 @@ from backend.app.consult import calls as consult_calls
 from backend.app.consult import directory as consult_directory
 from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
+from backend.app.family import routes as family_routes
 from backend.app.flags import file_flag
 from backend.app.money import routes as money_routes
+from backend.app.partners import admin as partners_admin
+from backend.app.partners import marketplace as partners_marketplace
+from backend.app.partners import registration as partners_registration
 from backend.app.routes import router
 from backend.app.security import _derive, read_token
 from backend.app.staff import admin as staff_admin
@@ -34,6 +39,7 @@ from backend.app.staff import support as staff_support
 from backend.app.store import partners as store_partners
 from backend.app.store import routes as store_routes
 from backend.app.store import shipping as store_shipping
+from backend.app.trust import routes as trust_routes
 from backend.app.upload import routes as upload_routes
 from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import report as vastu_report
@@ -50,7 +56,10 @@ PROVIDER_PATHS = ("/api/v1/webhooks/ses", "/api/v1/webhooks/whatsapp")
 MAX_PROVIDER_BODY = 512_000
 END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
 # the two routes that take a file (a floor-plan image, a kundli), from a sender with a genuine token
-UPLOAD_PATH = re.compile(r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image|/api/v1/uploads")
+UPLOAD_PATH = re.compile(
+    r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image|/api/v1/uploads"
+    r"|/api/v1/partners/me/temple-authorisations|/api/v1/bookings/[^/]+/proof"
+)
 UPLOAD_TIMEOUTS = 6  # times the usual time to send it
 
 
@@ -229,6 +238,10 @@ def create_app() -> FastAPI:
     for module in (vastu_routes, vastu_shares, vastu_report, vastu_orders):
         app.include_router(module.router)
     app.include_router(staff_promo.router)
+    for p17 in (partners_registration.router, partners_marketplace.router, partners_admin.router,
+                partners_admin.rites_router, booking_routes.router, booking_routes.intro_router, booking_routes.admin,
+                family_routes.router, trust_routes.router, trust_routes.admin):
+        app.include_router(p17)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,
                    consult_calls, ws):
         app.include_router(module.router)

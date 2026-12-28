@@ -29,15 +29,18 @@ from backend.app.consult.models import (
 from backend.app.consult.onboarding import clean_public_text
 from backend.app.db import Profile
 from backend.app.deps import DB, Me, write_limit
+from backend.app.flags import enabled
 from backend.app.free import engine_call, heavy, today_ist
 from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key, Platform
 from backend.app.notify import notify
 from backend.app.part1 import build_part1, focus_breakdown
+from backend.app.partners.config import partners_config
 from backend.app.schemas import BirthData, QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
+from backend.app.trust import guard
 from backend.narrator import depth_section
 from backend.narrator.schema import Lang
 from backend.realtime.bus import publish_events
@@ -55,6 +58,7 @@ class SessionIn(BaseModel):
     preview_consent: str | None = Field(None, max_length=8)  # the version of the notice that was agreed to
     questions: list[QuestionIn] = Field([], max_length=10)
     rate_paise: int | None = Field(None, ge=0)  # the rate the client was shown: refused if it is no longer that
+    intro: bool = False  # a first session at the intro price (PROMPT 17 A3)
 
 
 class TextIn(BaseModel):
@@ -104,10 +108,12 @@ def view(db, s: ConsultSession, side: str) -> dict:
     consent = db.get(SessionConsent, s.id)
     previewed = db.get(SessionPreviewConsent, s.id)
     return {
-        "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "as": side, "type": s.type,
+        "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "ai": a.is_ai,
+        "as": side, "type": s.type,
         "state": s.state, "rate_paise": s.rate_paise, "billing_unit": s.billing_unit, "hold_paise": s.hold_paise,
         "billed_seconds": seconds, "cost_paise": paise, "refunded_paise": s.refunded_paise,
         "ends_by": iso(s.end_by), "extension_minutes": s.ext_minutes if s.state in OPEN_STATES else 0,
+        "intro": s.intro, "intro_minutes": partners_config()["intro"]["minutes"] if s.intro else None,
         "shared_profile": bool(consent and consent.withdrawn_at is None), "end_reason": s.end_reason or None,
         "preview_shared": bool(s.state == "requested" and previewed and previewed.withdrawn_at is None),
         "created_at": iso(s.created_at), "started_at": iso(s.started_at), "ended_at": iso(s.ended_at),
@@ -144,6 +150,10 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
                 raise HTTPException(404, "not found")
             if not body.share_consent:
                 raise HTTPException(422, "shareConsentNeeded")
+        if body.intro:
+            if not enabled(db, "area_marketplace"):
+                raise HTTPException(404, "featureOff")
+            billing.take_intro(db, s, billing.clock())
         try:
             billing.request(db, s, billing.clock())
         except IntegrityError as error:
@@ -153,6 +163,7 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
         if body.preview_consent:
             db.add(SessionPreviewConsent(session_id=s.id, user_id=me.id, profile_id=body.profile_id,
                                          version=body.preview_consent, given_at=billing.clock()))  # fmt: skip
+        guard.screen_questions(db, me.id, [q.text for q in body.questions], s.id)
         notify(db, a.user_id, "consultations", "consultRequest", {"session_id": s.id})
         db.flush()
         return {"session_id": s.id}
@@ -268,8 +279,8 @@ def request_preview(session_id: str, db: DB, me: Me):
 
 @router.get("/sessions/{session_id}/messages")
 def messages(session_id: str, db: DB, me: Me, cursor: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=100)):
-    s, _ = participant(db, session_id, me)
-    items = chat.history(db, s.id, cursor, limit)
+    s, side = participant(db, session_id, me)
+    items = chat.history(db, s.id, cursor, limit, side=side)
     return {"items": items, "next_cursor": items[-1]["seq"] if len(items) == limit else None}
 
 
@@ -353,6 +364,8 @@ def summary(session_id: str, db: DB, me: Me, body: TextIn):
         raise HTTPException(403, "forbidden")
     if s.state in OPEN_STATES or not _window_open(db, s):
         raise HTTPException(409, "summaryNotAllowed")
+    if guard.screen_partner_text(db, s.id, body.text).hold:
+        raise HTTPException(422, "contentNotAllowed")
     row = db.get(SessionSummary, s.id)
     if row is None:
         row = SessionSummary(session_id=s.id, user_id=s.user_id)
@@ -395,6 +408,8 @@ def reply(review_id: str, db: DB, me: Me, body: TextIn):
         raise HTTPException(422, "contentNotAllowed")
     clean_public_text(body.text)
     s = db.get(ConsultSession, row.session_id)
+    if guard.screen_partner_text(db, s.id, body.text).hold:
+        raise HTTPException(422, "contentNotAllowed")
     chat.flag(db, s, "astrologer", body.text)
     row.reply_enc = encrypt(body.text)
     db.commit()

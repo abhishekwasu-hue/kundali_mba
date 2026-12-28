@@ -32,6 +32,40 @@
 {% for s in document.sections %}<h2>{{ s.heading }}</h2>{% for item in s['items'] %}<p>{{ item }}</p>{% endfor %}{% endfor %}
 {% elif body == 'astrologers' %}
 {% for a in people %}<section class="card"><h2>{{ a.name }}</h2><p>{{ t('web_years', count=num(a.years)) }}</p><p>{{ a.skills | join(', ') }}</p></section>{% endfor %}
+{% elif body == 'nearby' %}
+<p>{{ t('web_nearbyIntro') }}</p>
+{% for kind, heading in (('astrologers', 'web_roleAstrologer'), ('purohits', 'web_rolePurohit')) %}<h2>{{ t(heading) }}</h2>
+{% if districts[kind] %}<ul>{% for slug, name in districts[kind] %}<li><a href="/{{ lang }}/{{ kind }}/{{ slug }}">{{ name }}</a></li>{% endfor %}</ul>{% else %}<p>{{ t('web_nearbyNone') }}</p>{% endif %}{% endfor %}
+{% if join %}<p><a href="/{{ lang }}/join">{{ t('web_join') }}</a></p>{% endif %}
+{% elif body == 'district' %}
+{% if not people %}<p>{{ t('web_comingSoon') }}</p>{% endif %}
+{% for a in people %}<section class="card"><h2>{{ a.name }}{% if a.ai %} <span class="tag">{{ t('web_aiLabel') }}</span>{% endif %}</h2>
+<p>{{ t('web_years', count=num(a.years)) }}</p>
+{% if a.details %}<p>{{ a.details | join(', ') }}</p>{% endif %}
+{% if a.rites %}<ul>{% for name, amount in a.rites %}<li>{{ name }} — {{ t('web_dakshinaFrom', amount=amount) }}</li>{% endfor %}</ul>{% endif %}
+{% if a.rating %}<p>{{ t('web_reviewsAvg', rating=a.rating, count=a.count) }}</p>{% endif %}
+<p>{% for b in a.badges %}<span class="tag">{{ b }}</span> {% endfor %}</p></section>{% endfor %}
+{% if join %}<p><a href="/{{ lang }}/join">{{ t('web_join') }}</a></p>{% endif %}
+{% elif body == 'join' %}
+<p>{{ t('web_joinIntro') }}</p>
+<h2>{{ t('web_joinWho') }}</h2>
+<h3>{{ t('web_roleAstrologer') }}</h3><p>{{ t('web_joinWhoAstrologer') }}</p>
+<h3>{{ t('web_rolePurohit') }}</h3><p>{{ t('web_joinWhoPurohit') }}</p>
+<h2>{{ t('web_joinBenefits') }}</h2>
+<ul>{% for key in benefits %}<li>{{ t(key) }}</li>{% endfor %}</ul>
+<h2>{{ t('web_joinCommission') }}</h2>
+<table>{% for key, value in commission %}<tr><th>{{ t(key) }}</th><td>{{ value }}%</td></tr>{% endfor %}</table>
+<h2>{{ t('web_joinSteps') }}</h2>
+<p>{{ t('web_stepIdentity') }}</p>
+<h3>{{ t('web_roleAstrologer') }}</h3><ol><li>{{ t('web_stepTest') }}</li><li>{{ t('web_stepInterview') }}</li></ol>
+<h3>{{ t('web_rolePurohit') }}</h3><ol><li>{{ t('web_stepRites') }}</li><li>{{ t('web_stepReferences') }}</li></ol>
+<h2>{{ t('web_joinChecks') }}</h2>
+<ul><li>{{ t('web_checkKyc') }}</li><li>{{ t('web_checkTest') }}</li><li>{{ t('web_checkReferences') }}</li><li>{{ t('web_checkTemple') }}</li></ul>
+<h2>{{ t('web_joinAgreement') }}</h2><p>{{ t('web_joinAgreementText') }}</p>
+<h2>{{ t('web_joinFaq') }}</h2>
+<h3>{{ t('web_faqBothQ') }}</h3><p>{{ t('web_faqBothA') }}</p>
+<h3>{{ t('web_faqResumeQ') }}</h3><p>{{ t('web_faqResumeA') }}</p>
+<p class="notice">{{ t('web_joinApply') }}</p>
 {% elif body == 'articles' %}
 <ul>{% for a in articles %}<li><a href="/{{ lang }}/learn/{{ a.slug }}">{{ a.title }}</a></li>{% endfor %}</ul>
 {% elif body == 'article' %}

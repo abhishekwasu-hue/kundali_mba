@@ -15,11 +15,21 @@ from backend.app.consult.models import Appointment, ConsultSession
 from backend.app.db import Consent, Device, Notification, NotificationSettings, Outbox, User, now
 from backend.app.mail import send_notice
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.trust import guard
 from backend.updates import contract, email_providers, whatsapp
 from backend.updates.contract import ProviderError
 from backend.updates.push import fcm
 
 log = logging.getLogger(__name__)
+
+# family and diary reminders follow the channels chosen for updates (PROMPT 16 S6.1)
+REMINDERS = ("shraddhaReminder", "sarvaPitruReminder", "familyReminder", "predictionDue")
+
+
+def _quiet_astrology(db: Session, user_id: str, category: str, code: str) -> bool:
+    """Astrology content that is not sent out in a distress quiet period (the inbox row is still kept)."""
+    return (code == "transitAlert" or category == "horoscope") and guard.marketing_quiet(db, user_id)
+
 
 # "account" (security and privacy messages) cannot be switched off
 CATEGORIES = ("account", "reports", "horoscope", "alerts", "consultations", "offers")
@@ -64,6 +74,8 @@ def message(code: str, params: dict, lang: str, offset_minutes: int = 330) -> st
     values = {}
     if day := params.get("delete_after"):
         values["date"] = i18n.fmt_date(_local(day, offset_minutes).date(), lang)
+    if day := params.get("on"):
+        values["date"] = i18n.fmt_date(datetime.fromisoformat(day).date(), lang)
     if at := params.get("at"):
         local = _local(at, offset_minutes)
         values["when"] = f"{i18n.fmt_date(local.date(), lang)}, {i18n.num(local.strftime('%H:%M'), lang)}"
@@ -82,7 +94,11 @@ def _local(value: str, offset_minutes: int) -> datetime:
 
 def body_of(category: str, code: str, params: dict, lang: str, offset_minutes: int = 330) -> str:
     footer = "mail_footerAccount" if category == "account" else "mail_footer"
-    return f"{message(code, params, lang, offset_minutes)}\n\n{i18n.t(footer, lang)}"
+    text = message(code, params, lang, offset_minutes)
+    base = get_settings().public_base_url.rstrip("/")
+    if base and (rite := params.get("rite_key")):  # one tap to book; absent in a quiet period
+        text += "\n" + i18n.t("mail_bookLink", lang).replace("{link}", f"{base}/#/rites/{rite}/book")
+    return f"{text}\n\n{i18n.t(footer, lang)}"
 
 
 RETRIES = 3  # more tries for an account message that could not be sent
@@ -143,7 +159,7 @@ def _channels(db: Session, user: User) -> list[str]:
 def _wanted(db: Session, user_id: str, category: str, settings: NotificationSettings | None) -> bool:
     if category == "account":  # security and privacy messages
         return True
-    if category == "offers" and not _consented(db, user_id, "marketing"):
+    if category == "offers" and (not _consented(db, user_id, "marketing") or guard.marketing_quiet(db, user_id)):
         return False
     return (json.loads(settings.categories) if settings else {}).get(category, True)
 
@@ -173,7 +189,7 @@ def notify(db: Session, user_id: str, category: str, code: str, params: dict | N
     db.add(row)
     settings = db.get(NotificationSettings, user_id)
     user = db.get(User, user_id)
-    if user is None or not _wanted(db, user_id, category, settings):
+    if user is None or not _wanted(db, user_id, category, settings) or _quiet_astrology(db, user_id, category, code):
         return row
     after, channels = now(), [c for c in _channels(db, user) if c in copies]
     if category != "account" and quiet(settings, after):
@@ -236,6 +252,16 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     # flags, choices and consent as they are now
     if user is None or not _wanted(db, user_id, category, settings) or _stale(db, code, params, current):
         return True
+    if _quiet_astrology(db, user_id, category, code):
+        return True
+    if code in REMINDERS:  # choices, and a quiet period, that came while the message was held
+        if contract.preferences(db, user_id).paused(current) or not _consented(db, user_id, "storage"):
+            return True
+        copies, push = contract.reminder_delivery(db, user_id)
+        if not (push if channel == "push" else channel in copies):
+            return True
+        if guard.remedies_suppressed(db, user_id):
+            params.pop("rite_key", None)
     if channel == "push":
         _push(db, user_id, category, code)
     elif channel in _channels(db, user):

@@ -84,7 +84,8 @@ async def _handle(session_id: str, side: str, data: dict, send) -> None:
         client_id, text = str(data.get("client_id", "")), str(data.get("text", ""))
         message = await _db(lambda s: chat.send(s, session_id, side, client_id, text, at))
         get_bus().publish(session_id, message)
-        await send({"type": "ack", "client_id": client_id, "seq": message["seq"]})
+        held = {"held": True} if message.get("held") else {}
+        await send({"type": "ack", "client_id": client_id, "seq": message["seq"]} | held)
     elif kind == "typing":
         get_bus().publish(session_id, {"type": "typing", "from": side})
     elif kind in ("delivered", "read"):
@@ -101,7 +102,7 @@ async def _handle(session_id: str, side: str, data: dict, send) -> None:
 def _wanted(message: dict, side: str) -> bool:
     """A sender is told by `ack`, not by its own echo."""
     if message["type"] == "message":
-        return message["sender"] != side
+        return message["sender"] != side and not message.get("held")
     return message.get("from") != side
 
 
@@ -173,7 +174,7 @@ async def _serve(socket: WebSocket, session_id: str) -> None:
     try:
         state, seconds, paise = await _db(_presence(session_id, side, True))
         await send({"type": "state", "state": state, "billed_seconds": seconds, "cost_paise": paise})
-        for message in await _db(lambda s: chat.history(s, session_id, last_seq, 1000)):
+        for message in await _db(lambda s: chat.history(s, session_id, last_seq, 1000, side)):
             await send(message)
         if state not in OPEN_STATES:
             await socket.close(1000)

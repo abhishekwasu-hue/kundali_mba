@@ -12,11 +12,13 @@ from html import escape
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from backend import i18n
 from backend.app import notify as notices
 from backend.app.db import Consent, Device, NotificationSettings, User, UserRole, now
 from backend.app.deps import admin_hashes
 from backend.app.flags import enabled
 from backend.app.security import decrypt, encrypt, keyed_hash, limiter
+from backend.app.trust import guard
 from backend.updates import contract, email_providers, whatsapp
 from backend.updates.contract import MESSAGE_CODE, Attachment, Message, ProviderError, config, send_key
 from backend.updates.models import (
@@ -187,6 +189,9 @@ def _process(db: Session, row: UpdateSend, at: datetime) -> None:
         return _defer(db, row, notices.quiet_end(settings, at))
     if row.message_id is None:
         return _notice(db, row, user, at)
+    # A quiet period (distress): an update message is not sent out. It stays on the app page and in the inbox.
+    if row.category == "marketing" and row.channel != "app" and guard.marketing_quiet(db, user.id):
+        return _skip(db, row, "quiet")
     stored = db.get(UpdateMessage, row.message_id)
     if stored is None or user.delete_after is not None:
         return _skip(db, row, "gone")
@@ -270,6 +275,8 @@ def _push(db: Session, user: User, stored: UpdateMessage, message: Message, at: 
     # Message.short, the message id or a link.
     settings = db.get(NotificationSettings, user.id)
     devices = list(db.scalars(select(Device).where(Device.user_id == user.id)))
+    if guard.marketing_quiet(db, user.id):
+        return
     if not devices or not contract.channel_open(db, "push") or _row(db, stored.id, "push") is not None:
         return
     if not notices._wanted(db, user.id, "alerts", settings):
@@ -591,19 +598,26 @@ def _throttled(db: Session, user_id: str, at: datetime) -> bool:
 
 
 def _reply_to(db: Session, user: User, contact: WhatsAppContact, message_id: str, text: str,
-              at: datetime) -> str:  # fmt: skip
-    """The answer to one message; "" = none. A written question is counted only after the person says yes."""
+              at: datetime, distress: bool) -> str:  # fmt: skip
+    """The answer to one message; "" = none. A written question is counted only after the person says yes, and never
+    in distress or in the quiet period after it: no question is spent and nothing is offered then."""
+    questions = contract._part("subscription")
+    care = i18n.t("careMessage", contract.preferences(db, user.id).lang)
+    if distress or questions.in_distress(text):  # never held back, never counted
+        contact.pending_enc = contact.pending_at = None
+        return care
     window = timedelta(hours=config()["whatsapp"]["window_hours"])
     waiting = bool(contact.pending_enc) and contact.pending_at > at - window
+    if guard.marketing_quiet(db, user.id):
+        contact.pending_enc = contact.pending_at = None
+        ignored = not waiting and _is_small_talk(text)
+        return "" if ignored or _throttled(db, user.id, at) else care
     if _is_confirm(text):
         if not waiting:
             return ""
         asked = decrypt(contact.pending_enc)
         contact.pending_enc = contact.pending_at = None
         return contract.ask_question(db, user.id, asked["text"], key=asked["key"], channel="whatsapp")
-    questions = contract._part("subscription")
-    if questions.in_distress(text):  # never held back, never counted
-        return contract.ask_question(db, user.id, text, key=message_id, channel="whatsapp")
     if waiting and _is_decline(text):
         contact.pending_enc = contact.pending_at = None
         return ""
@@ -628,16 +642,26 @@ def inbound(db: Session, sender: str, message_id: str, text: str, at: datetime |
     at = at or now()
     phone = "+" + sender.lstrip("+")
     user = db.scalar(select(User).where(User.phone_hash == phone_key(phone)))
+    # every text of a customer is screened, whatever is open (a STOP too): distress starts the quiet period
+    distress = user is not None and guard.screen_user_text(db, user.id, text).distress
     if _is_stop(text):
-        return _stop(db, user, phone, at)
+        _stop(db, user, phone, at)
+        in_care = user is not None and (distress or contract._part("subscription").in_distress(text))
+        if in_care and contract.channel_open(db, "whatsapp"):
+            _count_reply(db, phone, at)
+            care = i18n.t("careMessage", contract.preferences(db, user.id).lang)
+            _send_text(db, _reply_row(user, "care", at), phone, care)
+        return
     if user is None:
         return db.commit()
     contact = contact_of(db, user.id, phone)
     contact.last_inbound_at = at
+    if distress:
+        contact.pending_enc = contact.pending_at = None
     if not (text.strip() and enabled(db, "subscriptions") and contract.channel_open(db, "whatsapp")
             and contract.has_consent(db, user.id, "whatsapp_updates")):  # fmt: skip
         return db.commit()
-    reply = _reply_to(db, user, contact, message_id, text.strip()[:1000], at)
+    reply = _reply_to(db, user, contact, message_id, text.strip()[:1000], at, distress)
     if not reply:
         return db.commit()
     _count_reply(db, phone, at)
