@@ -43,6 +43,9 @@ import 'screens/result.dart';
 import 'screens/server.dart';
 import 'screens/store.dart';
 import 'screens/trust/trust.dart';
+import 'screens/updates/family.dart';
+import 'screens/updates/hub.dart';
+import 'screens/updates/settings.dart';
 import 'screens/upload.dart';
 import 'screens/vastu/detail.dart';
 import 'screens/vastu/guide.dart';
@@ -204,6 +207,19 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
     GoRoute(path: '/wallet', pageBuilder: (c, s) => _page(c, s, const WalletScreen())),
     GoRoute(path: '/plans', pageBuilder: (c, s) => _page(c, s, const PlansScreen())),
     GoRoute(path: '/subscription', pageBuilder: (c, s) => _page(c, s, const SubscriptionScreen())),
+    GoRoute(path: '/updates', pageBuilder: (c, s) => _page(c, s, const UpdatesScreen())),
+    GoRoute(path: '/updates/settings', pageBuilder: (c, s) => _page(c, s, const UpdateSettingsScreen())),
+    GoRoute(path: '/updates/family', pageBuilder: (c, s) => _page(c, s, const UpdateFamilyScreen())),
+    GoRoute(path: '/updates/questions', pageBuilder: (c, s) => _page(c, s, const UpdateQuestionsScreen())),
+    GoRoute(path: '/updates/notice', pageBuilder: (c, s) => _page(c, s, const UpdatesNoticeScreen())),
+    GoRoute(
+      path: '/updates/:id',
+      pageBuilder: (c, s) => _page(c, s, UpdateMessageScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/updates/invite/:token',
+      pageBuilder: (c, s) => _page(c, s, InviteScreen(token: s.pathParameters['token']!)),
+    ),
     GoRoute(path: '/invoices', pageBuilder: (c, s) => _page(c, s, const InvoicesScreen())),
     GoRoute(
       path: '/invoices/:id',

@@ -15,6 +15,7 @@ from backend.app.partners.marketplace import listed_partners
 from backend.app.security import decrypt
 from backend.app.trust import guard
 from backend.app.trust.models import Prediction
+from backend.updates.contract import has_consent, reminder_delivery, reminders_capped
 
 log = logging.getLogger(__name__)
 
@@ -74,10 +75,13 @@ def run_diary_reminders(db: Session, at: datetime) -> int:
         try:
             row = db.get(Prediction, key)
             user = db.get(User, row.user_id)
-            if user is None or user.delete_after is not None:
+            if user is None or user.delete_after is not None or not has_consent(db, user.id, "storage"):
+                continue
+            if reminders_capped(db, user.id, at):  # asked again on a later run
                 continue
             row.reminded_at = at
-            notify(db, row.user_id, "alerts", "predictionDue", {"prediction_id": row.id})
+            copies, push = reminder_delivery(db, user.id)
+            notify(db, row.user_id, "alerts", "predictionDue", {"prediction_id": row.id}, copies=copies, push=push)
             db.commit()
             sent += 1
         except Exception as error:

@@ -963,9 +963,9 @@
   topic: spirit
   meaning_en: Some money slips away at first, and things even out afterwards.
   alt:
-    mr: ['सुरुवातीला थोडा पैसा निसटू शकतो, पण नंतर तोल सावरतो.', 'आरंभी छोटे नुकसान होऊ शकते, त्यामुळे घाबरून भरपाईच्या मागे धावू नका.', खर्च शांतपणे हाताळलात तर सुरुवातीची गळती कालांतराने भरून निघेल.]
-    hi: ['शुरू में कुछ पैसा हाथ से निकल सकता है, बाद में संतुलन लौट आता है।', आरंभ में थोड़ा नुक़सान हो तो घबराकर उसकी भरपाई के पीछे न भागें।, ख़र्च शांति से सँभालें तो शुरुआती रिसाव समय के साथ भर जाएगा।]
-    en: ['Some money may slip away early, and the balance comes back later.', 'You may lose a little at first, so do not panic or chase it.', Early outgo evens out with time if you keep your spending calm.]
+    mr: ['सुरुवातीला थोडा पैसा निसटू शकतो, पण नंतर तोल सावरतो.', 'आरंभी छोटे नुकसान होऊ शकते, त्यामुळे भरपाईची घाई करू नका.', खर्च शांतपणे हाताळलात तर सुरुवातीची गळती कालांतराने भरून निघेल.]
+    hi: ['शुरू में कुछ पैसा हाथ से निकल सकता है, बाद में संतुलन लौट आता है।', आरंभ में थोड़ा नुक़सान हो तो भरपाई की जल्दी न करें।, ख़र्च शांति से सँभालें तो शुरुआती रिसाव समय के साथ भर जाएगा।]
+    en: ['Some money may slip away early, and the balance comes back later.', 'You may lose a little at first, so wait before you try to recover it.', Early outgo evens out with time if you keep your spending calm.]
   actions:
     mr: [पहिले काही आठवडे अनावश्यक खरेदी थांबवा.]
     hi: [पहले कुछ हफ़्ते ग़ैर-ज़रूरी ख़रीद रोक दें।]

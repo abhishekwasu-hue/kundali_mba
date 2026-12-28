@@ -155,6 +155,8 @@ class WhatsAppContact(Base):
     last_inbound_at: Mapped[datetime | None] = _personal_time()  # the 24-hour window
     stopped_at: Mapped[datetime | None] = _personal_time()  # STOP
     marketing_retry_after: Mapped[datetime | None] = mapped_column(DateTime)  # after error 131049
+    pending_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # {text, key}: a question not yet confirmed
+    pending_at: Mapped[datetime | None] = _personal_time()
 
 
 class WhatsAppUsage(Base):
@@ -183,6 +185,7 @@ class ProviderEvent(Base):
     provider: Mapped[str] = mapped_column(String(8), primary_key=True)
     event_id: Mapped[str] = mapped_column(String(160), primary_key=True)
     received_at: Mapped[datetime] = mapped_column(DateTime, default=now, index=True)
+    user_id: Mapped[str | None] = mapped_column(String(32), index=True)  # so that account deletion removes it
 
 
 class RenewalCycle(Base):
@@ -215,6 +218,14 @@ class FreeSample(Base):
     asked_at: Mapped[datetime | None] = _personal_time()  # asked at the end; never converted by itself
 
 
+class SampleClaim(Base):
+    """A sign-in address that has had the free month: only its keyed hash, kept after the account is deleted."""
+
+    __tablename__ = "update_sample_claims"
+    contact_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
 class WrittenQuestion(Base):
     """A written question inside the plan (S5). The rows of a plan year are the quota used."""
 
@@ -226,7 +237,7 @@ class WrittenQuestion(Base):
     idempotency_key: Mapped[str] = mapped_column(String(80), unique=True)  # per user: "<user_id>:<key>"
     source_channel: Mapped[str] = mapped_column(String(8), default="app", info=PERSONAL)  # app|whatsapp
     data_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # {question, answer, lang}
-    status: Mapped[str] = mapped_column(String(12), default="answered", info=PERSONAL)  # contract.QUESTION_STATES
+    status: Mapped[str] = mapped_column(String(16), default="answered", info=PERSONAL)  # contract.QUESTION_STATES
     answered_by: Mapped[str] = mapped_column(String(12), default="engine", info=PERSONAL)  # engine|astrologer
     astrologer_id: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[datetime] = _made()

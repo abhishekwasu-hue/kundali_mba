@@ -20,6 +20,9 @@ from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import report as vastu_report
 from backend.app.vastu import routes as vastu_routes
 from backend.app.vastu import shares as vastu_shares
+from backend.updates import admin as updates_admin
+from backend.updates import routes as updates_routes
+from backend.updates import routes_delivery as updates_delivery
 
 FOLDER = Path(__file__).resolve().parents[2] / "docs" / "modules" / "openapi"
 PATH = FOLDER / "A.json"
@@ -30,6 +33,7 @@ PATH_F = FOLDER / "F.json"
 PATH_G = FOLDER / "G.json"
 PATH_V = FOLDER / "V.json"
 PATH_UPLOAD = FOLDER / "upload.json"
+PATH_UPDATES = FOLDER / "updates.json"
 
 
 def _document(title: str, *routers: APIRouter) -> str:
@@ -79,6 +83,11 @@ def document_upload() -> str:
     return _document("Own kundli upload", upload_routes.router)
 
 
+def document_updates() -> str:
+    """Subscription updates (change order 16)."""
+    return _document("Subscription updates", updates_routes.router, updates_delivery.router, updates_admin.router)
+
+
 if __name__ == "__main__":
     FOLDER.mkdir(parents=True, exist_ok=True)
     PATH.write_text(document(), encoding="utf-8")
@@ -89,3 +98,4 @@ if __name__ == "__main__":
     PATH_G.write_text(document_g(), encoding="utf-8")
     PATH_V.write_text(document_v(), encoding="utf-8")
     PATH_UPLOAD.write_text(document_upload(), encoding="utf-8")
+    PATH_UPDATES.write_text(document_updates(), encoding="utf-8")

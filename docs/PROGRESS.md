@@ -101,3 +101,14 @@ Built (contract: `docs/owner/PROMPT_17_PARTNERS_FAMILY_TRUST.md`; migration 0022
 Not done: the paid astrologer review of a second opinion (B990); nothing was run on a real phone or against a real
 payment provider; the app screens were checked by widget tests with invented replies; no purohit, counsellor, lawyer,
 CA or native reader has checked the catalogue, names, phrase lists, `session_credit` routing or tax defaults.
+
+## Change order 16: subscription updates (PROMPT_16, 2026-12-27)
+
+Built (flags off): dated events per profile with an importance score; messages in mr, hi and en with a monthly digest
+and a birthday PDF, held until the owner approves each template; delivery by inbox, push (FCM), email (SES) and
+WhatsApp (Meta Cloud API) with consents, STOP, unsubscribe, limits and fallback; plans, free month, pre-debit notices,
+receipts and skip; written questions; settings, family consent and deletion; admin dashboard, template review, send
+history and kill switches; app screens. Simulation: `docs/review/subscription_templates/simulation.md`. Module note:
+`docs/modules/D_subscriptions.md`. Open: B800-B894.
+
+Not done: no live call to Razorpay, SES, Meta, FCM or the stores; no astrologer, lawyer or native-speaker review.

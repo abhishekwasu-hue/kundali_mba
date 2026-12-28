@@ -87,7 +87,9 @@
        "improve",
        "marketing",
        "ai_assistant",
-       "whatsapp"
+       "whatsapp",
+       "email_updates",
+       "whatsapp_updates"
       ],
       "title": "Purpose",
       "type": "string"

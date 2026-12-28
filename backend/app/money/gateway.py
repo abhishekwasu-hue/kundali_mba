@@ -130,6 +130,13 @@ class Razorpay:
         body = {"cancel_at_cycle_end": int(at_cycle_end)}
         self._send("POST", f"/subscriptions/{subscription_id}/cancel", body)
 
+    def pause_subscription(self, subscription_id: str) -> None:
+        """No debit is made while paused (a skipped renewal)."""
+        self._send("POST", f"/subscriptions/{subscription_id}/pause", {"pause_at": "now"})
+
+    def resume_subscription(self, subscription_id: str) -> None:
+        self._send("POST", f"/subscriptions/{subscription_id}/resume", {"resume_at": "now"})
+
     def subscription_status(self, subscription_id: str) -> str:
         return self._send("GET", f"/subscriptions/{subscription_id}").get("status", "")
 

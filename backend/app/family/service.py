@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend import i18n
@@ -23,7 +23,7 @@ from backend.app.schemas import BirthData
 from backend.app.security import decrypt
 from backend.app.service import birth_input
 from backend.app.trust import guard
-from backend.updates.contract import preferences
+from backend.updates.contract import has_consent, reminder_delivery, reminders_capped
 from backend.updates.models import ProfileMember
 from engine import compute_chart, shraddha
 from engine.daily import _zone
@@ -342,17 +342,6 @@ def _once(db: Session, user_id: str, subject: str, kind: str, day: date) -> bool
     return True
 
 
-def _capped(db: Session, user_id: str, at: datetime) -> bool:
-    """PROMPT 16 caps: nothing while paused, and no more family reminders a month than the user's message limit."""
-    prefs = preferences(db, user_id)
-    if prefs.paused(at):
-        return True
-    month = at.date().replace(day=1)
-    sent = db.scalar(select(func.count()).select_from(FamilyReminder).where(
-        FamilyReminder.user_id == user_id, FamilyReminder.kind.like("family:%"), FamilyReminder.on_date >= month))
-    return sent >= prefs.max_per_month
-
-
 def _shraddha_reminders(db: Session, row: Ancestor, at: datetime) -> int:
     data = decrypt(row.data_enc)
     if not data.get("remind", True):
@@ -364,9 +353,11 @@ def _shraddha_reminders(db: Session, row: Ancestor, at: datetime) -> int:
         if days is None or not _once(db, row.user_id, row.id, f"shraddha:{days}", found.date):
             continue
         code = "sarvaPitruReminder" if key == "sarva_pitru" else "shraddhaReminder"
+        copies, push = reminder_delivery(db, row.user_id)
         notify(db, row.user_id, "alerts", code, {"on": found.date.isoformat(), "days": (found.date - today).days,
                                                  "ancestor_id": row.id,
-                                                 "rite_key": booking_link(db, row.user_id, "shraddha")})  # fmt: skip
+                                                 "rite_key": booking_link(db, row.user_id, "shraddha")},
+               copies=copies, push=push)  # fmt: skip
         sent += 1
     return sent
 
@@ -389,11 +380,12 @@ def _member_reminders(db: Session, row: FamilyPreference, at: datetime) -> int:
     sent = 0
     for day, key in sorted(coming):
         days = _due(today, day)
-        if days is None or _capped(db, row.user_id, at):
+        if days is None or reminders_capped(db, row.user_id, at):
             continue
         if _once(db, row.user_id, profile.id, f"family:{key}:{days}"[:48], day):
+            copies, push = reminder_delivery(db, row.user_id)
             notify(db, row.user_id, "alerts", "familyReminder",
-                   {"on": day.isoformat(), "profile_id": profile.id, "id": key})  # fmt: skip
+                   {"on": day.isoformat(), "profile_id": profile.id, "id": key}, copies=copies, push=push)  # fmt: skip
             sent += 1
     return sent
 
@@ -410,7 +402,7 @@ def run_reminders(db: Session, at: datetime) -> int:
         try:
             row = db.get(model, key)
             user = db.get(User, row.user_id) if row else None
-            if user is None or user.delete_after is not None:
+            if user is None or user.delete_after is not None or not has_consent(db, user.id, "storage"):
                 continue
             sent += job(db, row, at)
             db.commit()

@@ -2458,6 +2458,200 @@
  "questionAnswered": "आपके प्रश्न का उत्तर तैयार है।",
  "memberInvite": "आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।",
  "dataDeletionNotice": "आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।",
+ "upd_in_preDebit": "{date} को {plan} प्लान के लिए {amount} लिए जाएँगे।",
+ "@upd_in_preDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_renewal": "{plan} वार्षिक सदस्यता {date} को पूरी होती है।",
+ "@upd_in_renewal": {
+  "placeholders": {
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_receipt": "{amount} की रसीद तैयार है (क्रमांक {number})।",
+ "@upd_in_receipt": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_inviteWithdraw": "मेरी सहमति वापस लें",
+ "upd_inviteWithdrawn": "आपकी सहमति वापस ले ली गई है। इस कुंडली के लिए अब संदेश नहीं बनेंगे।",
+ "upd_inviteKeep": "सहमति कभी भी वापस लेने के लिए यही लिंक दोबारा खोलें।",
+ "whatsappQualityLow": "WhatsApp गुणवत्ता कम हो गई है; विपणन संदेश रोक दिए गए हैं।",
+ "sampleUsed": "मुफ़्त महीना इस खाते में पहले ही इस्तेमाल हो चुका है।",
+ "skipInStore": "यह सदस्यता Play Store या App Store से है; बदलाव वहीं से करें।",
+ "nothingToSkip": "छोड़ने के लिए कोई अगला नवीनीकरण नहीं है।",
+ "skipRefused": "भुगतान सेवा ने यह नवीनीकरण छोड़ने नहीं दिया। ज़रूरत हो तो सदस्यता रद्द करें।",
+ "noPlan": "इसके लिए चालू प्लान चाहिए।",
+ "questionQuota": "इस वर्ष के लिखित प्रश्न पूरे हो गए हैं।",
+ "noFamilyPlan": "इसके लिए फ़ैमिली प्लान चाहिए।",
+ "ownProfile": "यह आपकी अपनी कुंडली है।",
+ "ageMismatch": "उम्र का चुनाव कुंडली की जन्म तारीख से मेल नहीं खाता।",
+ "parentNeeded": "१८ वर्ष से कम के सदस्य के लिए अभिभावक का नाम और रिश्ता दें।",
+ "familyFull": "फ़ैमिली प्लान में अधिकतम ४ लोग हो सकते हैं।",
+ "inviteExpired": "यह निमंत्रण लिंक पुराना हो गया है। नया लिंक माँगें।",
+ "con_email_updates": "ईमेल पर मार्गदर्शन",
+ "con_email_updates_help": "आपकी कुंडली के दशा और गोचर बदलावों के संदेश ईमेल से भेजना।",
+ "con_whatsapp_updates": "WhatsApp पर मार्गदर्शन",
+ "con_whatsapp_updates_help": "आपके फ़ोन नंबर पर दशा और गोचर बदलावों के WhatsApp संदेश भेजना। कभी भी STOP लिखकर बंद करें।",
+ "upd_title": "मेरा मार्गदर्शन",
+ "upd_plan": "मेरा प्लान",
+ "upd_noPlan": "अभी कोई प्लान चालू नहीं है।",
+ "upd_sampleRunning": "मुफ़्त महीना {date} तक चालू है। अपने आप कोई राशि नहीं ली जाएगी।",
+ "@upd_sampleRunning": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sampleStart": "एक महीना मुफ़्त आज़माएँ",
+ "upd_sampleNote": "भुगतान की जानकारी नहीं चाहिए। महीना पूरा होने पर हम पूछेंगे; अपने आप शुल्क नहीं लगता।",
+ "upd_nextDebit": "अगली राशि {amount}, {date} को (GST सहित)।",
+ "@upd_nextDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_skip": "अगला नवीनीकरण छोड़ें",
+ "upd_skipAsk": "अगली राशि नहीं ली जाएगी।",
+ "upd_skipDone": "अगला नवीनीकरण छोड़ दिया जाएगा।",
+ "upd_questionsLeft": "लिखित प्रश्न: {quota} में से {used} इस्तेमाल हुए।",
+ "@upd_questionsLeft": {
+  "placeholders": {
+   "used": {
+    "type": "String"
+   },
+   "quota": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_settings": "मार्गदर्शन सेटिंग्स",
+ "upd_family": "परिवार के सदस्य",
+ "upd_questions": "लिखित प्रश्न",
+ "upd_notice": "आपकी जानकारी के बारे में सूचना",
+ "upd_messages": "संदेश",
+ "upd_noMessages": "अभी कोई संदेश नहीं है।",
+ "upd_source": "आधार: {source}",
+ "@upd_source": {
+  "placeholders": {
+   "source": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_topics": "विषय",
+ "upd_channels": "संदेश कहाँ भेजें",
+ "upd_ch_app": "ऐप",
+ "upd_ch_email": "ईमेल",
+ "upd_ch_whatsapp": "WhatsApp",
+ "upd_t_career": "नौकरी और करियर",
+ "upd_t_business": "व्यापार और कारोबार",
+ "upd_t_money": "धन",
+ "upd_t_family": "परिवार",
+ "upd_t_health_routine": "सेहत की दिनचर्या",
+ "upd_t_education": "शिक्षा",
+ "upd_t_property": "संपत्ति",
+ "upd_maxPerMonth": "महीने में अधिकतम संदेश",
+ "upd_mercury": "बुध वक्री-मार्गी सूचना",
+ "upd_pause": "३० दिन रोकें",
+ "upd_pausedUntil": "{date} तक संदेश रुके हैं।",
+ "@upd_pausedUntil": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_resume": "फिर चालू करें",
+ "upd_deleteData": "सदस्यता खत्म होने पर मेरा डेटा हटाएँ",
+ "upd_deleteAsk": "४८ घंटे की सूचना के बाद आपका डेटा हटा दिया जाएगा।",
+ "upd_deleteOn": "आपका डेटा {date} को हटाया जाएगा।",
+ "@upd_deleteOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_keepMine": "हटाना रद्द करें",
+ "upd_memberAdd": "इस सदस्य के लिए मार्गदर्शन चालू करें",
+ "upd_memberPermission": "इस व्यक्ति की जानकारी इस्तेमाल करने की अनुमति मेरे पास है।",
+ "upd_memberMinor": "सदस्य १८ वर्ष से कम उम्र का है",
+ "upd_memberContact": "सदस्य का ईमेल या फ़ोन",
+ "upd_parentName": "अभिभावक का नाम",
+ "upd_parentRelation": "सदस्य से रिश्ता",
+ "upd_parentNote": "अभिभावक के रूप में मैं इस बच्चे के लिए सहमति देता/देती हूँ।",
+ "upd_memberInvited": "निमंत्रण भेजा; सदस्य की सहमति बाकी है।",
+ "upd_memberActive": "मार्गदर्शन चालू है।",
+ "upd_memberDeclined": "सदस्य ने मना किया।",
+ "upd_memberWithdrawn": "सहमति वापस ली गई।",
+ "upd_noMembers": "पहले परिवार के व्यक्ति की कुंडली सहेजें।",
+ "upd_inviteSent": "निमंत्रण सदस्य के ईमेल या फ़ोन पर भेज दिया गया है।",
+ "upd_inviteBy": "{inviter} ने {about} की कुंडली के लिए आपको आमंत्रित किया है।",
+ "@upd_inviteBy": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   },
+   "about": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sendCode": "मुझे कोड भेजें",
+ "upd_codeSent": "कोड भेज दिया गया है।",
+ "upd_inviteCode": "6 अंकों का कोड",
+ "upd_inviteTitle": "पारिवारिक निमंत्रण",
+ "upd_inviteAgree": "मेरी कुंडली पर आधारित संदेश बनकर {inviter} को भेजे जाएँ, इसकी मैं सहमति देता/देती हूँ।",
+ "@upd_inviteAgree": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_inviteDone": "धन्यवाद। आपकी सहमति दर्ज हो गई।",
+ "upd_ask": "प्रश्न पूछें",
+ "upd_askHint": "आपका प्रश्न",
+ "upd_answerEngine": "सिस्टम द्वारा लिखा उत्तर",
+ "upd_answerAstrologer": "ज्योतिषी द्वारा जाँचा उत्तर",
+ "upd_answerWaiting": "उत्तर जाँच में है।",
+ "upd_answerFailed": "उत्तर नहीं दिया जा सका।",
+ "upd_gst": "दिखाई गई कीमत में GST शामिल है।",
+ "upd_planSeva_about": "ऐप और ईमेल पर मार्गदर्शन, मासिक सारांश।",
+ "upd_planSevaPlus_about": "सेवा के साथ WhatsApp, जन्मदिन वर्षफल, साल में ६ लिखित प्रश्न और मुहूर्त।",
+ "upd_planFamily_about": "एक ही खाते में ४ लोगों तक सेवा प्लस।",
+ "contactNeeded": "सदस्य का ईमेल पता या फ़ोन नंबर दें।",
+ "ownContact": "यह आपका ही ईमेल या फ़ोन है; सदस्य का अपना दें।",
+ "contactUnreachable": "इस पते पर अभी संदेश नहीं भेजा जा सका।",
+ "codeNeeded": "आपको भेजा गया कोड भरें।",
  "p17Ai": "AI",
  "p17NotOpen": "यह सेवा अभी शुरू नहीं हुई है।",
  "p17None": "अभी कुछ नहीं है।",

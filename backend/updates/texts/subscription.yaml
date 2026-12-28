@@ -1,0 +1,82 @@
+# Server texts of plans, questions, consents and deletion (change order 16, S4-S6). {key: {mr, hi, en}}.
+# The notice texts wait for the lawyer's review (owner task).
+q_noPlan:
+  mr: "लेखी प्रश्न सेवा प्लस किंवा कुटुंब योजनेत मिळतात. योजनेचा तपशील अ‍ॅपमधील सदस्यता पानावर पाहा."
+  hi: "लिखित प्रश्न सेवा प्लस या परिवार प्लान में मिलते हैं। प्लान की जानकारी ऐप के सदस्यता पेज पर देखें।"
+  en: "Written questions come with the Seva Plus and Family plans. You can see the plans on the subscription page of the app."
+q_noConsent:
+  mr: "उत्तर देण्यासाठी तुमचे जन्मतपशील साठवण्याची संमती आवश्यक आहे. ती अ‍ॅपमध्ये देता येते."
+  hi: "उत्तर देने के लिए आपका जन्म विवरण सहेजने की सहमति ज़रूरी है। यह सहमति ऐप में दी जा सकती है।"
+  en: "To answer, we need your consent to keep your birth details. You can give it in the app."
+q_noProfile:
+  mr: "या व्यक्तीची कुंडली अजून उपलब्ध नाही. अ‍ॅपमध्ये स्वतःचा तपशील जोडा, किंवा सदस्याची संमती पूर्ण करा."
+  hi: "इस व्यक्ति की कुंडली अभी उपलब्ध नहीं है। ऐप में अपना विवरण जोड़ें, या सदस्य की सहमति पूरी करें।"
+  en: "There is no chart available for this person yet. Please add your details in the app, or complete the member's consent."
+q_quota:
+  mr: "या योजना-वर्षातील तुमचे सर्व लेखी प्रश्न वापरले आहेत. पुढील योजना-वर्षात नवीन प्रश्न विचारता येतील."
+  hi: "इस प्लान-वर्ष के आपके सभी लिखित प्रश्न इस्तेमाल हो चुके हैं। अगले प्लान-वर्ष में नए प्रश्न पूछे जा सकेंगे।"
+  en: "You have used all the written questions of this plan year. New questions can be asked in the next plan year."
+q_unclear:
+  mr: "प्रश्नाचा विषय समजला नाही, म्हणून तो मोजलेला नाही. कृपया विषय लिहा, उदा. नोकरी, पैसा, शिक्षण, विवाह, घर किंवा प्रकृती."
+  hi: "प्रश्न का विषय समझ नहीं आया, इसलिए इसे गिना नहीं गया है। कृपया विषय लिखें, जैसे नौकरी, धन, पढ़ाई, विवाह, घर या सेहत।"
+  en: "We could not tell the subject of your question, so it has not been counted. Please name it, for example job, money, studies, marriage, home or health."
+q_engine_label:
+  mr: "हे उत्तर गणना-यंत्राने लिहिले आहे."
+  hi: "यह उत्तर गणना-प्रणाली ने लिखा है।"
+  en: "This answer was written by the engine."
+q_pending_label:
+  mr: "हे उत्तर गणना-यंत्राने लिहिले आहे. ज्योतिषी ते तपासणार आहेत."
+  hi: "यह उत्तर गणना-प्रणाली ने लिखा है। ज्योतिषी इसकी जाँच करेंगे।"
+  en: "This answer was written by the engine. An astrologer will review it."
+q_reviewed_label:
+  mr: "हे उत्तर ज्योतिषांनी तपासले आहे."
+  hi: "इस उत्तर की जाँच ज्योतिषी ने की है।"
+  en: "An astrologer has reviewed this answer."
+notice_data_h:
+  mr: "आम्ही कोणती माहिती वापरतो"
+  hi: "हम कौन-सी जानकारी इस्तेमाल करते हैं"
+  en: "What data we use"
+notice_data:
+  mr: "नाव, जन्मतारीख, जन्मवेळ, जन्मठिकाण, तुम्ही निवडलेले विषय, भाषा, ई-मेल पत्ता व फोन क्रमांक (तुम्ही दिल्यास), तुमचे लेखी प्रश्न आणि पाठवलेल्या संदेशांची नोंद."
+  hi: "नाम, जन्म तारीख, जन्म समय, जन्म स्थान, आपके चुने हुए विषय, भाषा, ईमेल पता और फ़ोन नंबर (यदि आप दें), आपके लिखित प्रश्न और भेजे गए संदेशों का रिकॉर्ड।"
+  en: "Name, date, time and place of birth, the topics you choose, your language, your email address and phone number if you give them, your written questions, and a record of the messages sent."
+notice_purpose_h:
+  mr: "ती कशासाठी वापरली जाते"
+  hi: "इसका उपयोग किसलिए होता है"
+  en: "Why we use it"
+notice_purpose:
+  mr: "तुमच्या कुंडलीनुसार दशा व गोचर बदलांची माहिती पाठवणे, तुमच्या प्रश्नांना उत्तर देणे आणि योजनेचे बिल व सूचना पाठवणे. तपासणीसाठी प्रश्न ज्योतिषांकडे गेला तर त्यांना फक्त प्रश्न आणि उत्तराचा मसुदा दिसतो."
+  hi: "आपकी कुंडली के अनुसार दशा और गोचर के बदलावों की जानकारी भेजना, आपके प्रश्नों के उत्तर देना और प्लान के बिल व सूचनाएँ भेजना। जाँच के लिए प्रश्न ज्योतिषी के पास जाए तो उन्हें केवल प्रश्न और उत्तर का मसौदा दिखता है।"
+  en: "To send you the dasha and transit changes of your chart, to answer your questions, and to send the bills and notices of your plan. If a question goes to an astrologer for review, they see only the question and the draft answer."
+notice_consent_h:
+  mr: "संमती आणि ती मागे घेणे"
+  hi: "सहमति और उसे वापस लेना"
+  en: "Consent and withdrawing it"
+notice_consent:
+  mr: "माहिती साठवणे, ई-मेल, व्हॉट्सअ‍ॅप आणि जाहिरात यांची संमती वेगवेगळी घेतली जाते. कोणतीही संमती अ‍ॅपमधून देण्याइतक्याच सहजतेने मागे घेता येते. व्हॉट्सअ‍ॅपवर STOP, थांबवा किंवा रोको लिहूनही ते बंद करता येते."
+  hi: "जानकारी सहेजने, ईमेल, व्हाट्सऐप और विज्ञापन की सहमति अलग-अलग ली जाती है। कोई भी सहमति ऐप से उतनी ही आसानी से वापस ली जा सकती है जितनी आसानी से दी गई थी। व्हाट्सऐप पर STOP, थांबवा या रोको लिखकर भी उसे बंद किया जा सकता है।"
+  en: "Consent to keep your data, to email, to WhatsApp and to marketing is asked separately. Each can be withdrawn in the app as easily as it was given. On WhatsApp you can also write STOP to turn it off."
+notice_retention_h:
+  mr: "माहिती किती काळ राहते"
+  hi: "जानकारी कब तक रखी जाती है"
+  en: "How long we keep it"
+notice_retention:
+  mr: "तुम्ही हटवायला सांगेपर्यंत किंवा खाते बंद करेपर्यंत माहिती राहते. सदस्यता संपल्यावर हटवण्याची विनंती केल्यास ४८ तासांची सूचना देऊन ती हटवली जाते. पाठवणीची नोंद एक वर्ष आणि कायद्यानुसार आवश्यक बिले ठरलेल्या काळापर्यंत ठेवली जातात."
+  hi: "जानकारी तब तक रहती है जब तक आप उसे हटाने को न कहें या खाता बंद न करें। सदस्यता समाप्त होने पर हटाने का अनुरोध करने पर ४८ घंटे की सूचना देकर उसे हटा दिया जाता है। भेजे गए संदेशों का रिकॉर्ड एक वर्ष और कानून के अनुसार ज़रूरी बिल तय अवधि तक रखे जाते हैं।"
+  en: "Your data stays until you ask us to delete it or close your account. If you ask for deletion after a subscription ends, we give 48 hours' notice and then delete it. The record of sent messages is kept for one year, and bills are kept as long as the law requires."
+notice_family_h:
+  mr: "कुटुंबातील सदस्य आणि मुले"
+  hi: "परिवार के सदस्य और बच्चे"
+  en: "Family members and children"
+notice_family:
+  mr: "प्रत्येक प्रौढ सदस्याची स्वतंत्र संमती घेतली जाते. सदस्याच्या कुंडलीचे संदेश योजना घेणाऱ्या खातेधारकाला पाठवले जातात. १८ वर्षांखालील व्यक्ती खाते ठेवू शकत नाही; त्यांचा तपशील आई-वडील किंवा पालकांच्या खात्यात, त्यांच्या संमतीनेच ठेवला जातो."
+  hi: "हर वयस्क सदस्य की अपनी अलग सहमति ली जाती है। सदस्य की कुंडली के संदेश प्लान लेने वाले खाताधारक को भेजे जाते हैं। १८ वर्ष से कम आयु का व्यक्ति खाता नहीं रख सकता; उसका विवरण माता-पिता या अभिभावक के खाते में, उनकी सहमति से ही रखा जाता है।"
+  en: "Each adult member gives their own consent. Messages about a member's chart are sent to the account holder who bought the plan. A person under 18 cannot hold an account; their details are kept in a parent's or guardian's account, only with that person's consent."
+notice_rights_h:
+  mr: "तुमचे हक्क आणि तक्रार निवारण"
+  hi: "आपके अधिकार और शिकायत निवारण"
+  en: "Your rights and grievances"
+notice_rights:
+  mr: "तुम्ही तुमची माहिती पाहू, उतरवून घेऊ, दुरुस्त करू आणि हटवू शकता, तसेच तुमच्या वतीने हक्क वापरण्यासाठी व्यक्ती नेमू शकता. तक्रारीसाठी अ‍ॅप किंवा संकेतस्थळावरील तक्रार निवारण पानावरून तक्रार निवारण अधिकाऱ्यांशी संपर्क साधा. समाधान न झाल्यास भारतीय डेटा संरक्षण मंडळाकडे तक्रार करता येते."
+  hi: "आप अपनी जानकारी देख सकते हैं, डाउनलोड कर सकते हैं, सुधार सकते हैं और हटा सकते हैं, और अपनी ओर से अधिकारों का उपयोग करने के लिए किसी व्यक्ति को नामित कर सकते हैं। शिकायत के लिए ऐप या वेबसाइट के शिकायत निवारण पेज से शिकायत अधिकारी से संपर्क करें। समाधान न होने पर भारतीय डेटा संरक्षण बोर्ड में शिकायत की जा सकती है।"
+  en: "You can see, download, correct and delete your data, and name a person to use these rights for you. For a complaint, contact the Grievance Officer through the grievance page of the app or website. If it is not resolved, you can complain to the Data Protection Board of India."

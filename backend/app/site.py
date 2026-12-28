@@ -82,7 +82,7 @@ def render(request: Request, db, lang: str, path: str, title: str, template: str
     html = templates.get_template("page.html").render(
         lang=lang, langs=LANGS, path=tail, base=base, canonical=f"{base}/{lang}{tail}", title=title, t=t,
         nav=sections(on), legal=list(zip(LEGAL, LEGAL_TITLES, strict=True)), body=template,
-        app_url=get_settings().app_url, num=lambda v: i18n.num(v, lang), **values,
+        app_url=get_settings().app_url, plans=on.get("subscriptions", False), num=lambda v: i18n.num(v, lang), **values,
     )  # fmt: skip
     return HTMLResponse(html, headers=HEADERS)
 

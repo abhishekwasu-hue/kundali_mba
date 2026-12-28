@@ -27,7 +27,7 @@ def moon_based(chart: Chart) -> bool:
     return chart.birth.time_accuracy != "exact" or chart.lagna.near_border or min(degree, 30 - degree) < margin
 
 
-class _Frame:
+class Frame:
     """The houses of a chart counted from the lagna, or from the Moon sign when the lagna is not sure."""
 
     def __init__(self, chart: Chart, topics: tuple[str, ...]) -> None:
@@ -82,7 +82,7 @@ class _Frame:
         return Event(kind=kind, date=day, houses=sorted(set(houses)), topics=self.topics(houses), **fields)
 
 
-def _dashas(frame: _Frame, today: date, until: date) -> list[Event]:
+def _dashas(frame: Frame, today: date, until: date) -> list[Event]:
     """Antardasha changes (a new Mahadasha is its first Antardasha) and significant Pratyantar changes."""
     chart, out = frame.chart, []
     if chart.time_dependent:  # without a birth time the periods are not known
@@ -109,7 +109,7 @@ def _dashas(frame: _Frame, today: date, until: date) -> list[Event]:
     return out
 
 
-def _transits(frame: _Frame, today: date, until: date) -> list[Event]:
+def _transits(frame: Frame, today: date, until: date) -> list[Event]:
     chart = frame.chart
     transits = compute_transits(chart, today, years_ahead=2)
     out = []
@@ -188,7 +188,7 @@ def birthdays(chart: Chart, today: date, until: date) -> list[tuple[date, int]]:
 def detect(chart: Chart, today: date, days: int, topics: tuple[str, ...] = (), *, mercury: bool = False) -> list[Event]:
     """Every event from `today` to `today + days`, by date and then importance (highest first)."""
     until = today + timedelta(days=days)
-    frame = _Frame(chart, tuple(topics))
+    frame = Frame(chart, tuple(topics))
     out = _dashas(frame, today, until) + _transits(frame, today, until)
     if mercury:
         out += [frame.event("station", day, [frame.house(sign)], planet="mercury", sign=sign, motion=motion)

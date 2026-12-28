@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../api.dart';
 import '../../generated/strings.g.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../names.dart';
 import '../../payments.dart';
 import '../../state.dart';
@@ -19,6 +20,20 @@ class PlansScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<PlansScreen> createState() => _PlansScreenState();
 }
+
+/// What can be bought comes first, and the yearly plan before the monthly one (change order 16, S4.6).
+List<Map<String, dynamic>> _ordered(List<Map<String, dynamic>> plans) {
+  int rank(Map<String, dynamic> p) => (p['on_sale'] == true ? 0 : 2) + ((p['period_days'] as int) > 31 ? 0 : 1);
+  return [for (var r = 0; r < 4; r++) ...plans.where((p) => rank(p) == r)];
+}
+
+/// What a plan of the subscription service gives; its prices include GST. Null for any other plan.
+String? _about(AppLocalizations l, Object? name) => switch (name) {
+  'planSeva' => l.upd_planSeva_about,
+  'planSevaPlus' => l.upd_planSevaPlus_about,
+  'planFamily' => l.upd_planFamily_about,
+  _ => null,
+};
 
 class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
   Map<String, dynamic>? _quote;
@@ -84,18 +99,19 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
             builder: (context, reply) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final plan in (reply['items'] as List).cast<Map<String, dynamic>>())
+                for (final plan in _ordered((reply['items'] as List).cast<Map<String, dynamic>>()))
                   Panel(
                     title: lookup(l, '${plan['name']}'),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (_about(l, plan['name']) case final about?) Text(about),
                         if (plan['on_sale'] == true) ...[
                           Text(
                             '${money(plan['price_paise'], lang)} · ${l.everyDays(digits(plan['period_days'] as int, lang))}',
                             style: context.text.titleSmall,
                           ),
-                          Text(l.taxAtCheckout),
+                          Text(_about(l, plan['name']) == null ? l.taxAtCheckout : l.upd_gst),
                           const SizedBox(height: 8),
                           if (signedIn)
                             FilledButton(
@@ -201,8 +217,10 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> with Bu
               },
             ),
           ),
-          if (ref.watch(flagProvider('subscriptions')))
+          if (ref.watch(flagProvider('subscriptions'))) ...[
             TextButton(onPressed: () => context.push('/plans'), child: Text(l.plans)),
+            TextButton(onPressed: () => context.push('/updates'), child: Text(l.upd_title)),
+          ],
         ],
       ),
     );

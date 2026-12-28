@@ -117,6 +117,7 @@ class Message(BaseModel):
     lang: Literal["mr", "hi", "en"]
     send_on: date
     events: list[Event]
+    person: str = ""  # whose chart, when the account has more than one (family plan)
     templates: list[str]  # template ids used; all must be approved in `lang` or nothing is sent
     title: str  # in-app and email subject: no health or relationship detail
     short: str = Field(max_length=600)  # WhatsApp and push
@@ -132,6 +133,12 @@ class Message(BaseModel):
     def dedup_key(self) -> str:
         joined = "\n".join(sorted(e.key for e in self.events)) or self.send_on.strftime("%Y-%m")
         return hashlib.sha256(f"{self.kind}\n{joined}\n{self.send_on}".encode()).hexdigest()
+
+
+def app_link(path: str) -> str:
+    """The full address of a page of the web app, which keeps its routes after "#"."""
+    s = get_settings()
+    return (s.app_url or s.public_base_url).rstrip("/") + "/#" + path
 
 
 def send_key(message_id: str, channel: str) -> str:
@@ -291,6 +298,38 @@ def eligible_profiles(db: Session, user_id: str, at: datetime | None = None) -> 
     ready = [m.profile_id for m in members
              if m.profile_id not in own and (m.parent_consent_at if m.is_minor else m.consented_at)]  # fmt: skip
     return [*own, *ready][:4]
+
+
+def reminder_delivery(db: Session, user_id: str) -> tuple[tuple[str, ...], bool]:
+    """(copies, push) for a family or diary reminder: only the channels chosen in the update settings, each with its
+    own consent. The inbox row is always kept; "app" covers push."""
+    chosen = preferences(db, user_id).channels
+    copies = tuple(c for c in ("email", "whatsapp") if c in chosen and has_consent(db, user_id, CONSENT_OF[c]))
+    return copies, "app" in chosen
+
+
+def reminders_capped(db: Session, user_id: str, at: datetime) -> bool:
+    """Nothing while updates are paused, and no more messages in a month (update messages, family and diary
+    reminders together) than the user's limit. Shraddha reminders are outside this limit (B953)."""
+    from sqlalchemy import func
+
+    from backend.app.family.models import FamilyReminder
+    from backend.app.trust.models import Prediction
+    from backend.updates.models import UpdateMessage
+
+    prefs = preferences(db, user_id)
+    if prefs.paused(at):
+        return True
+    month = at.date().replace(day=1)
+    counts = (
+        (UpdateMessage, UpdateMessage.send_on >= month, UpdateMessage.send_on <= at.date(),
+         UpdateMessage.status.in_(("queued", "sent"))),
+        (FamilyReminder, FamilyReminder.kind.like("family:%"), FamilyReminder.on_date >= month),
+        (Prediction, Prediction.reminded_at >= datetime(month.year, month.month, 1)),
+    )  # fmt: skip
+    used = sum(db.scalar(select(func.count()).select_from(model).where(model.user_id == user_id, *where))
+               for model, *where in counts)  # fmt: skip
+    return used >= prefs.max_per_month
 
 
 def channel_open(db: Session, channel: str) -> bool:

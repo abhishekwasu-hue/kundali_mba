@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, or_, select
 
 from backend.app import heavy as load
+from backend.app.config import get_settings
 from backend.app.db import Profile, User, now
 from backend.app.deps import DB, Me, client_of, require, write_limit
 from backend.app.flags import enabled, feature
@@ -31,6 +32,7 @@ from backend.app.security import decrypt, encrypt, new_id
 from backend.app.trust import guard
 from backend.app.vastu import report as vastu_report
 from backend.narrator.schema import Lang
+from backend.updates import subscription
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["money"])
@@ -469,9 +471,15 @@ def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Quer
 
 @router.get("/plans", dependencies=[feature("subscriptions")])
 def list_plans(db: DB):
+    s = get_settings()
+    rate, _, _ = billing.tax_setup("subscription", s)
+    # config/billing.yaml lists the yearly plan of each tier first (change order 16, S4.6); `total_paise` has the GST
     return {"items": [
         {"id": key, "name": plan["name_key"], "price_paise": plan["price_paise"], "currency": "INR",
-         "period_days": plan["period_days"], "on_sale": bool(plan["price_paise"])}
+         "period_days": plan["period_days"], "on_sale": bool(plan["price_paise"]), "tier": plan.get("tier"),
+         "period": plan.get("period"), "grants": plan.get("grants", []), "max_profiles": plan.get("max_profiles", 1),
+         "questions_per_year": plan.get("questions_per_year", 0), "tax_rate_bps": rate,
+         "total_paise": billing.tax_of(plan["price_paise"], rate, s.tax_inclusive)[2] if plan["price_paise"] else None}
         for key, plan in billing.plans(db).items()
     ]}  # fmt: skip
 
@@ -479,6 +487,8 @@ def list_plans(db: DB):
 @router.post("/subscriptions", status_code=201, dependencies=[feature("subscriptions"), write_limit])
 def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
     buyer(me)
+    if "updates" in billing.plans(db).get(body.plan_id, {}).get("grants", []) and subscription.minor_self(db, me.id):
+        raise HTTPException(403, "ageNeeded")
 
     def work() -> dict:
         ledger.lock_wallet(db, me.id)  # one pending or live subscription per person
