@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 # family and diary reminders follow the channels chosen for updates (PROMPT 16 S6.1)
 REMINDERS = ("shraddhaReminder", "sarvaPitruReminder", "familyReminder", "predictionDue")
 
+
 def _quiet_astrology(db: Session, user_id: str, category: str, code: str) -> bool:
     """Astrology content that is not sent out in a distress quiet period (the inbox row is still kept)."""
     return (code == "transitAlert" or category == "horoscope") and guard.marketing_quiet(db, user_id)

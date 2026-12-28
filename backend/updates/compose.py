@@ -179,7 +179,6 @@ def _plan(db: Session, profile_id: str, user_id: str, relation: str, data_enc: s
             continue
         keys = [f"{k}@{d.isoformat()}" for k, d in fresh] + ([digest_key] if slot.digest else [])
         count = db.scalar(select(func.count()).where(*month))
-        count += contract.reminders_in_month(db, user_id, profile_id, today)
         last = db.scalar(select(func.max(UpdateMessage.send_on)).where(UpdateMessage.profile_id == profile_id))
         if count >= prefs.max_per_month or (last is not None and slot.send_on < last + merge):
             continue  # the cap, and no two messages closer than the merge window, across months too

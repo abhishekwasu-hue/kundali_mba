@@ -37,7 +37,7 @@ SEND_STATES = ("queued", "sent", "delivered", "read", "failed", "fallback", "ski
 MEMBER_STATES = ("invited", "active", "declined", "withdrawn")
 QUESTION_STATES = ("answered", "queued_review", "reviewed", "failed")
 MESSAGE_CODE = "updateMessage"  # the inbox code of a new message; params {message_id, profile_id}
-NOTICE_CODES = ("preDebitNotice", "renewalReminder", "paymentReceipt", "renewalSkipped", "sampleEnding",
+NOTICE_CODES = ("preDebitNotice", "renewalReminder", "paymentReceipt", "renewalSkipped", "sampleEnding", "sampleEnded",
                 "questionAnswered", "memberInvite", "dataDeletionNotice")  # fmt: skip
 
 

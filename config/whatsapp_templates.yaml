@@ -278,6 +278,21 @@ templates:
       en: 'Your free month ends soon. Nothing will be charged by itself. See the details here: {{1}} . Thank you.
         Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical,
         legal or financial advice.'
+  notice_sampleEnded:
+    category: utility
+    variables:
+    - link
+    examples: *id001
+    body:
+      mr: 'तुमचा मोफत महिना संपला आहे. आपोआप कोणतीही रक्कम घेतली जाणार नाही. तपशील येथे पाहा: {{1}} . धन्यवाद.
+        हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय,
+        कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'आपका मुफ़्त महीना पूरा हो चुका है। अपने आप कोई राशि नहीं ली जाएगी। विवरण यहाँ देखें: {{1}} . धन्यवाद।
+        ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही
+        चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Your free month has ended. Nothing will be charged by itself. See the details here: {{1}} . Thank you.
+        Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical,
+        legal or financial advice.'
   notice_questionAnswered:
     category: utility
     variables:

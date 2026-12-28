@@ -747,6 +747,14 @@ hash `dea07454f718`
 Your free month ends soon. Nothing will be charged by itself. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
+## wa:notice_sampleEnded
+
+hash `3694f003f627`
+
+```text
+Your free month has ended. Nothing will be charged by itself. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+```
+
 ## wa:notice_questionAnswered
 
 hash `9ce9b0499d3c`

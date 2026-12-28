@@ -662,6 +662,6 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | Id | Question | Provisional default | Who |
 |---|---|---|---|
 | B1000 | In a distress quiet period, what does a WhatsApp question get? | The care message, for every text that is not small talk; no question is counted or offered. The app still answers a question that shows no distress. | Owner and counsellor. |
-| B1001 | Do family and diary reminders use up a profile's monthly limit of update messages? | Yes, both ways, per profile: the planner counts the reminders already sent, so a reminder can take the place of a later update message of that month. A diary entry without a profile is the holder's own. Shraddha reminders are outside the limit (B953). | Owner. |
+| B1001 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
 | B1002 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
 
