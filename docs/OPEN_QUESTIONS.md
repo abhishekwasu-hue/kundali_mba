@@ -539,7 +539,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 ## PROMPT 18, builder and product (B1020 on)
 
 - **B1020** C2.8 asks for the BPHS-text ashtakavarga beside the common table where they differ. The repository holds only the BPHS table and no record of the cells the common table changes. Default: the BPHS table alone.
-- **B1021** Without a birth time there are no houses or windows, and the patrika comes to about 85 pages. Default: its lower limit is `min_pages_unknown_time` (80) in config/report_complete.yaml.
+- **B1021** C2's 95-105 pages assume houses and windows. Without a birth time there are none, and the patrika comes to 72-82 pages (measured over charts of several ages). Default: nothing is padded; its own lower limit is `min_pages_unknown_time` (70) in config/report_complete.yaml.
 - **B1022** A subscriber's discount applies on gateway and wallet purchases only (a store sells at its own price). With a coupon, the larger of the two applies and the coupon is then not used up.
 - **B1023** A profile saved by an app that does not send the complete-patrika form keeps the form already stored; sending `complete: null` erases it.
 
@@ -556,6 +556,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1051 | Some chapters hold less than their page budget (career about 4 of 6, family 3 to 4 of 5); personality runs 8 to 12 of 11. | Nothing is padded: the document as a whole is kept within 95-105 pages. | Owner |
 | B1052 | PROMPT 17's shared and family views are not on this branch. | Private answers carry the block id "private"; those views must drop such blocks when the two changes meet. Until then the report screen offers a PDF to share without them (`?share=true`). | Owner |
 | B1053 | C2.11 asks for every antardasha with its BPHS conditions, in 4 pages. | The running and next 8 to 15 years are written out; earlier and later ones are one table with the count of supporting and caution conditions and the first verse. | Owner |
+| B1105 | C3 gives no ages for dated windows. | `ages` in `config/report_complete.yaml` sets, for each purpose and question topic, the ages at which a window is given (for example promotion 18-65, marriage 21-60, children 21-45); windows are cut to them. A short tail of a list or table can still end a section on a mostly blank page, since each section starts on a new page. | Owner |
 | B1100 | Sections that cannot reach their budget from real content: divisional charts and ashtakavarga run to 5 pages (budget 3), remedies to 1 (budget 3), questions to 1-3 (budget 4, it depends on how many were asked); in English the Sade Sati table runs to 3 pages (budget 1) and the timeline, which keeps every window, to 4 (budget 2). | `config/report_complete.yaml` gives these a `max` or `min` of their own; nothing is padded and the font is unchanged. | Owner |
 | B1101 | Each section is checked within a quarter of its budget, at least one page. | `section_tolerance: 0.25`. | Owner |
 | B1102 | C4.3 gives no amount for the lower weight; the shashtiamsa lagna changes every few minutes, so it is nearly always near a boundary. | A division near its boundary counts half (`sensitivity.low_weight`) in Vimshopaka and node strengths, and a doubtful D10 does not tip the career reading. | Astrologer |

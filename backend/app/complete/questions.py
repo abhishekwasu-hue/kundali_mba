@@ -18,8 +18,11 @@ LANGS = ("mr", "hi", "en")
 # The one list of words about a relationship outside the marriage; the validators use it too. Found anywhere in a
 # word, so Marathi case endings do not hide them.
 PRIVATE_WORDS = re.compile(
-    r"\baffair\b|\b(two|three|second|another|secret|love|\d+)\s+affairs?\b|\baffairs? (outside|with)\b|"
-    r"\b(extra[- ]?marital\w*|adulter\w*|unfaithful\w*|infidelity|illicit|paramour)\b|"
+    r"(?<!love )\baffair\b|\b(two|three|second|another|secret|\d+)\s+affairs?\b|\baffairs? (outside|with)\b|"
+    r"\baffairs? (in (my |the |this )?marriage|after (my |the )?(marriage|wedding))\b|"
+    r"\b(have|has|having|had) (an |any |many |some |multiple )?affairs?\b|"
+    r"\b(extra[- ]?marital\w*|adulter\w*|unfaithful\w*|infidelity|illicit|paramour|mistress\w*)\b|"
+    r"\b(seeing|dating|sleeping with) (someone|somebody|anyone|anybody) else\b|"
     r"\boutside (the |my |his |her )?marriage\b|\b(another|other) (wo)?man\b(?!['’]s)|"
     r"विवाहबाह्य|विवाहेतर|व्यभिचार|परस्त्री|परपुरुष|अनैतिक संबंध|नाजायज|लफड|बाहेरख्याली|"
     r"(?<!घराच्या )(?<![\u0900-\u097f])बाहेर(चे)? संबंध|(?<!घर के )(?<!घर से )(?<![\u0900-\u097f])बाहर(ी)? संबंध|"
@@ -28,14 +31,17 @@ PRIVATE_WORDS = re.compile(
     r"दुसऱ्या (स्त्री|पुरुष)|दुसरी स्त्री|दूसरी औरत|पराई स्त्री|पराये मर्द|अफेअर|अफेयर",
     re.I,
 )
-# words with an innocent meaning too (a business partner may cheat, चक्कर is also giddiness): they count only where
-# the same text speaks of a marriage or a partner in it
-_AMBIGUOUS = re.compile(
-    r"\b(cheat\w*|girlfriend|boyfriend|affairs)\b|प्रेमप्रकरण|प्रेम प्रकरण|धोखा|चक्कर|फसवणूक|फसवत", re.I
+# words with an innocent meaning too: they count only where the same text names a husband or wife (a person may ask
+# about marrying a girlfriend; चक्कर is also giddiness) ...
+_WITH_SPOUSE = re.compile(
+    r"\b(girlfriend|boyfriend|love affairs?|seeing (someone|somebody|anyone|anybody))\b|प्रेमप्रकरण|प्रेम प्रकरण|"
+    r"चक्कर|दुसरीकडे( कुठे)?\s+संबंध|दुसऱ्या कोणा\S*\s+संबंध|किसी और (से|के साथ)",
+    re.I,
 )
-_MARRIED = re.compile(
-    r"\b(marriage|married|wife|husband|spouse)\b|विवाह|लग्न|पत्नी|पती|पतीच|नवरा|नवऱ्य|बायको|शादी|पति|बीवी", re.I
-)
+# ... or speaks of the marriage itself (a business partner may cheat too)
+_WITH_MARRIAGE = re.compile(r"\bcheat\w*|\bsecond love\b|धोखा|फसवणूक|फसवत|दुसरे प्रेम|दूसरा प्यार", re.I)
+_SPOUSE = re.compile(r"\b(wife|husband|spouse)\b|पत्नी|पती|पतीच|नवरा|नवऱ्य|बायको|पति|बीवी", re.I)
+_MARRIED = re.compile(r"\b(marriage|married)\b|विवाह|लग्न|शादी", re.I)
 BUSINESS = re.compile(r"\b(business|startup|partnership|shop)\b|व्यवसाय|भागीदार|दुकान|साझेदार|कारोबार|धंद")
 LAW = re.compile(r"\b(visa|immigration|green card|citizenship|court|lawsuit|legal|(?<!in-)(?<!in )law|government rules?"
                  r"|tax)\b"
@@ -45,7 +51,11 @@ CHANCE = re.compile(r"\b(lottery|jackpot|betting)\b|लॉटरी|मटका
 
 def outside_marriage(text: str) -> bool:
     """Whether words are about a relationship outside the marriage (also the test the validators use)."""
-    return bool(PRIVATE_WORDS.search(text) or (_AMBIGUOUS.search(text) and _MARRIED.search(text)))
+    if PRIVATE_WORDS.search(text):
+        return True
+    spouse = _SPOUSE.search(text)
+    return bool((spouse and _WITH_SPOUSE.search(text)) or ((spouse or _MARRIED.search(text)) and
+                                                           _WITH_MARRIAGE.search(text)))
 
 
 def topic_of(text: str, lang: str) -> str | None:

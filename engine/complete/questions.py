@@ -5,7 +5,7 @@ backend/app/complete/phrases/questions.yaml.
 actions: [...], factors: [...], limits: [ids]}. `computed` is compute_complete's result for the same context."""
 
 from engine.complete.context import ChapterContext, action, planet_reason
-from engine.complete.windows import for_purpose, marked, windows
+from engine.complete.windows import age_span, for_purpose, marked, windows
 
 # topic: (chapter, verdict names, window purposes, action prefix)
 TOPICS = {
@@ -66,7 +66,9 @@ def facts(cx: ChapterContext, computed: dict, topic: str | None) -> dict:
         houses, karakas, transit = OTHER[topic]
         planets = [cx.lord(n) for n in houses] if cx.timed else []
         reasons = [planet_reason(cx, "strongest", p) for p in dict.fromkeys([*planets, *karakas])]
-        found = [w | {"purpose": topic} for w in marked(cx, windows(cx, houses, transit))]
+        start, end = age_span(cx, topic)
+        dated = windows(cx, houses, transit, start=start, end=end) if start < end else []
+        found = [w | {"purpose": topic} for w in marked(cx, dated)]
         out |= {"verdicts": {topic: cx.verdict(list(houses), list(karakas))["level"]}, "reasons": _pick(reasons),
                 "windows": _upcoming(cx, found), "actions": [action(f"questions.{topic}")]}  # fmt: skip
     elif topic in TOPICS:

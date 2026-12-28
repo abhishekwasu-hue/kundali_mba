@@ -93,12 +93,23 @@ def marked(cx: ChapterContext, found: list[dict]) -> list[dict]:
             for w in found]  # fmt: skip
 
 
+def age_span(cx: ChapterContext, name: str, start: date | None = None, end: date | None = None) -> tuple[date, date]:
+    """[start, end) cut to the ages config `ages` allows for a purpose or topic; start >= end: nothing is left."""
+    low, high = cx.cfg["ages"][name]
+    born = cx.chart.birth.birth_date
+    return (max(start or cx.as_of, cx.depth.add_years(born, low)),
+            min(end or cx.horizon, cx.depth.add_years(born, high + 1)))  # fmt: skip
+
+
 def for_purpose(cx: ChapterContext, purpose: str, **over) -> list[dict]:
     """The windows of a named purpose in config/report_complete.yaml."""
     spec = cx.cfg["purposes"][purpose]
     if required := spec.get("require"):
         asked = {*over.get("factors", cx.factors), *required}
         over["factors"] = [f for f in (*LEVELS, "double_transit") if f in asked]
+    over["start"], over["end"] = age_span(cx, purpose, over.get("start"), over.get("end"))
+    if over["start"] >= over["end"]:
+        return []
     found = windows(cx, spec["houses"], spec["transit"], spec.get("planets", ()), **over)
     fixed = {"mark": spec["mark"]} if "mark" in spec else {}
     return [w | fixed | {"purpose": purpose} for w in marked(cx, found)]

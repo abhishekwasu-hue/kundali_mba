@@ -29,20 +29,38 @@ _LATIN = str.maketrans("०१२३४५६७८९", "0123456789")
 VERDICT_SECTIONS = ("career", "income", "family", "wealth", "health", "houses", "planets", "questions", "timeline")
 _DIGIT = "[0-9०-९]"
 # no promise of an outcome, no advice on entry papers of a country, no sum of money
+_DEV = "\u0900-\u0963\u0966-\u097f"  # Devanagari without the dandas, which end a sentence
+_SURE_MR = r"(नक्की|निश्चितच|निश्चितपणे|हमखास|खात्रीने)(च)?"
+_SURE_HI = "(अवश्य|\u091c\u093c?रूर|\u095bरूर|निश्चित रूप से|निश्चय ही|पक्का)"
+_OUTCOME = r"(यश|सफलता|नोकरी|नौकरी|विवाह|लग्न|शादी|लाभ|फायदा|प्रगती|तरक्की|पदोन्नती|पदोन्नति|प्रमोशन)"
 _GUARANTEE = re.compile(
     r"\b(will (definitely|surely|certainly)|(definitely|certainly|surely) will)\b|(?<!no )(?<!not )\bguarantee[sd]?\b|"
-    r"(नक्की|निश्चितच|निश्चितपणे|हमखास)(च)?\s+[\u0900-\u097f]+(ईल|एल|ेल|तील|शील|णार)(?![\u0900-\u097f])|"
-    r"(ज़रूर|जरूर|निश्चित रूप से|पक्का)\s+([\u0900-\u097f]+\s+)?(होगा|होगी|होंगे|मिलेगा|मिलेगी|जाएँगे|जाएंगे|जाएगा|जाएगी)",
+    r"\bassured\b|\b(success|job|marriage|promotion|profit) is (sure|certain)\b|"
+    rf"{_SURE_MR}\s+([{_DEV}]+\s+){{0,3}}?[{_DEV}]+(ईल|एल|ेल|तील|शील|णार)(?![{_DEV}])|"
+    rf"{_SURE_HI}\s+([{_DEV}]+\s+){{0,3}}?(होगा|होगी|होंगे|होंगी|[{_DEV}]*(ेगा|ेगी|एँगे|एंगे|ओगे|ओगी))(?![{_DEV}])|"
+    rf"{_OUTCOME}\s+(निश्चित|नक्की|पक्की|पक्का|पक्के|अटळ|तय)\s+(आहे|है|हैं)(?![{_DEV}])",
     re.I,
 )
 _VISA = re.compile(
-    r"\b(visa|immigration|green card|work permit|citizenship)\b|व्हिसा|व्हीसा|वीज़ा|वीजा|इमिग्रेशन|नागरिकत्व|नागरिकता", re.I
-)
-_MONEY = re.compile(
-    rf"(₹|\bRs\.?|\bINR\b|\$|\bUSD\b)\s*{_DIGIT}|{_DIGIT}[0-9०-९,.]*\s*"
-    r"(रुपय\S*|रुपया\S*|rupees?\b|lakhs?\b|crores?\b|लाख|कोटी|करोड़|dollars?\b)",
+    r"\b(visa|immigration|green card|work permit|residence permit|citizenship|H-?1B)\b|"
+    r"\b(permanent residen(cy|ce)|PR) (application|petition|file)\b|"
+    r"व्हिसा|व्हीसा|वीज़ा|वीजा|इमिग्रेशन|नागरिकत्व|नागरिकता|पी\.?आर\.?\s+(अर्ज|आवेदन|फाइल|फाईल)",
     re.I,
 )
+_NUMBER_WORD = (
+    r"(एक|दोन|तीन|चार|पाच|सहा|सात|आठ|नऊ|दहा|वीस|पन्नास|शंभर|दो|पांच|पाँच|छह|नौ|दस|बीस|पचास|सौ|हजार|हज़ार|"
+    r"one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand)"
+)
+_MONEY = re.compile(
+    rf"(₹|€|£|\bRs\.?|\b(INR|USD|EUR|GBP)\b|\$)\s*{_DIGIT}|{_DIGIT}[0-9०-९,.]*\s*"
+    rf"(रुपय\S*|रुपया\S*|रु\.|रु(?![{_DEV}])|/-|rupees?\b|lakhs?\b|crores?\b|Cr\b|लाख|कोटी|करोड़|dollars?\b|"
+    r"euros?\b|pounds?\b)|"
+    rf"(?<![{_DEV}a-z]){_NUMBER_WORD}\s+(lakhs?\b|crores?\b|million\b|लाख|कोटी|करोड़|(हजार |हज़ार )?रुप)|"
+    r"(लाख|कोटी|करोड़|हजार|हज़ार)\s+रुप",
+    re.I,
+)
+_ENGLISH_MONTHS = ("January|February|March|April|May|June|July|August|September|October|November|December|"
+                   "Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec")
 _GEMS = re.compile(r"\b(buy|purchase|order now|for sale)\b|खरेदी करा|खरीदें", re.I)
 
 
@@ -212,12 +230,16 @@ def _dates(document: dict) -> list[str]:
     transit = phrases.say("common", "label_source_transit", lang)
     months = "|".join(i18n.name("months", m, lang) for m in range(1, 13))
     spelled = re.compile(rf"(?<!{_DIGIT})({_DIGIT}{{1,2}} )?({months}),? {_DIGIT}{{4}}(?!{_DIGIT})")
+    english = re.compile(rf"\b({_ENGLISH_MONTHS})\.? ({_DIGIT}{{1,2}}(st|nd|rd|th)?,? )?{_DIGIT}{{4}}(?!{_DIGIT})")
+    # year first, dots or slashes, a day or month of one digit, a month and year alone
     other = re.compile(
-        rf"(?<!{_DIGIT})({_DIGIT}{{4}}-{_DIGIT}{{2}}-{_DIGIT}{{2}}|{_DIGIT}{{1,2}}[/.]{_DIGIT}{{1,2}}[/.]{_DIGIT}{{2,4}})"
+        rf"(?<!{_DIGIT})({_DIGIT}{{4}}-{_DIGIT}{{2}}-{_DIGIT}{{2}}|{_DIGIT}{{1,2}}[/.]{_DIGIT}{{1,2}}[/.]{_DIGIT}{{2,4}})|"
+        rf"(?<![0-9०-९-])(({_DIGIT}-{_DIGIT}{{1,2}}|{_DIGIT}{{2}}-{_DIGIT})-{_DIGIT}{{4}}|{_DIGIT}{{1,2}}-{_DIGIT}{{4}})"
+        rf"(?![0-9०-९-])"
     )
     for section in document["sections"]:
         where = section["id"]
-        for pattern in (spelled, other):
+        for pattern in (spelled, english, other):
             out += [f"{where}: date not in DD-MM-YYYY: {m.group()}" for t in _texts(section)
                     if (m := pattern.search(t))]  # fmt: skip
         for block in _blocks(section["blocks"]):

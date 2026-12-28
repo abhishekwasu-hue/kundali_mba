@@ -85,14 +85,13 @@ def family_chapter(cx: ChapterContext) -> dict:
     factors += cx.facts.weaknesses(l7) + cx.facts.weaknesses(l5)
     if not married:
         windows["marriage"] = for_purpose(cx, "marriage")
-    # no birth windows for a person who already has children, nor past the age limit at the window's own date
-    last = cx.depth.add_years(chart.birth.birth_date, cx.cfg["children_windows_max_age"] + 1)
+    # no birth windows for a person who already has children; for others the engine cuts them by age
     if cx.inputs.has_children:
         notes.append("children_given")
-    elif last > cx.as_of:
-        windows["children"] = for_purpose(cx, "children", end=min(cx.horizon, last))
-    else:
+    elif cx.depth.add_years(chart.birth.birth_date, cx.cfg["ages"]["children"][1] + 1) <= cx.as_of:
         notes.append("children_age")
+    else:
+        windows["children"] = for_purpose(cx, "children")
     windows["home_move"] = for_purpose(cx, "home_move")
     return chapter(cx, "family", verdicts=verdicts, reasons=reasons, windows=windows, actions=actions,
                    factors=factors, data=data, notes=notes)  # fmt: skip

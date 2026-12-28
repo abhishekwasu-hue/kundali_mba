@@ -37,3 +37,6 @@ guard against change; they are not an astrologer's reading. `backend/tests/test_
     python tools/export_complete_samples.py --check   # CI: validators and page count of all six
     python tools/export_complete_samples.py           # docs/review/complete_patrika/*.pdf (needs fonttools)
     python tools/screenshots_p18.py                   # order-form screenshots (after flutter build web)
+
+Ages: every dated window of a purpose or question topic is cut to `ages` in `config/report_complete.yaml`, judged
+at the window's own dates (`engine/complete/windows.py`, `age_span`); business phases follow `business_start`.

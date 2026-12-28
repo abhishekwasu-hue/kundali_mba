@@ -2,7 +2,7 @@
 never as speculation; wording made from this is scale-neutral."""
 
 from engine.complete.context import LEVELS, ChapterContext, action, career_reasons, chapter, planet_reason, reason
-from engine.complete.windows import for_purpose
+from engine.complete.windows import age_span, for_purpose
 from engine.depth.conditions import associated, links
 
 PHASES = ("learning", "practice", "results")
@@ -52,16 +52,21 @@ def business(cx: ChapterContext) -> dict:
 def business_phases(cx: ChapterContext) -> list[dict]:
     """Learning, then a limited start, then expansion, in that order in time: expansion is the first favourable
     antardasha that begins after the start does. A phase with nothing left of it is not listed; `end` or `start`
-    None: not dated."""
+    None: not dated. Dates lie within the ages of a business start (config `ages`); past them there is no phase."""
     phases = cx.career["phases"]
+    first, last = age_span(cx, "business_start")
+    if first >= last:
+        return []
     begin = phases["results"]["start"]
-    learned = begin or phases["preparation"]["end"]
+    begin = max(begin, first) if begin and begin < last else None
+    learned = begin or max(phases["preparation"]["end"], first)
     scale = next((s for s in cx.career["advice"]["scale"]
-                  if s["stance"] == "expand" and begin and s["start"] > max(begin, cx.as_of)), None)  # fmt: skip
-    out = [{"id": "learning", "start": cx.as_of, "end": learned}] if learned > cx.as_of else []
-    out.append({"id": "small_start", "start": max(begin, cx.as_of) if begin else None,
+                  if s["stance"] == "expand" and begin and max(begin, cx.as_of) < s["start"] < last), None)  # fmt: skip
+    out = [{"id": "learning", "start": first, "end": learned}] if learned > first else []
+    out.append({"id": "small_start", "start": max(begin, first) if begin else None,
                 "end": scale["start"] if scale else None})  # fmt: skip
-    out.append({"id": "scale", "start": scale["start"] if scale else None, "end": scale["end"] if scale else None})
+    out.append({"id": "scale", "start": scale["start"] if scale else None,
+                "end": min(scale["end"], last) if scale else None})
     return out
 
 
