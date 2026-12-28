@@ -126,7 +126,8 @@ def _compare(ctx, section: Section) -> None:
         said.append([c.label("compare", row["field"], lang), value(row["field"], row["ours"]),
                      value(row["field"], row["theirs"]), c.common(key, lang)])  # fmt: skip
     head = [c.col(k, lang) for k in ("field", "ours", "theirs", "reason")]
-    section.blocks += c.table(c.own("detail_compare", lang), head, said)
+    # typed on the order form: not for the copy to share
+    section.blocks += [b.model_copy(update={"id": "typed"}) for b in c.table(c.own("detail_compare", lang), head, said)]
 
 
 def _practice(ctx, section: Section) -> None:
