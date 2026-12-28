@@ -245,8 +245,9 @@ def count(model, *where) -> int:
 
 def books_agree() -> None:
     with db.session() as s:
-        # the clock that stamps payouts: a test that moves it must not look "stuck" as real days go by
-        assert list(reconcile._problems(s, consult_billing.clock())) == []
+        # payout rows are stamped by the movable consult clock, their events by the real one: the earlier of the
+        # two never calls a fresh payout "stuck", whichever side of the real date the test clock stands
+        assert list(reconcile._problems(s, min(db.now(), consult_billing.clock()))) == []
 
 
 # -- router, tax, config -------------------------------------------------------------------------------------
