@@ -27,10 +27,11 @@ payout:
   every_days: 7
   min_paise: 50000
   auto_release: false        # false: finance releases each payout
-  tds_bps: 0                 # owner's accountant decides; 0 = nothing withheld
-  tcs_bps: 0
-  tds_threshold_paise: 0     # yearly (April-March) payouts up to this carry no TDS; 0 = off. Value: the CA's
-  tds_no_pan_bps: 0          # higher rate for a bank payout to an astrologer without a PAN; 0 = off. Value: the CA's
+  # PROMPT 17 A5.6 defaults, approved by the owner; the CA confirms before launch
+  tds_bps: 10                # 0.1% on e-commerce payouts (Income-tax Act 2025 s.393, formerly 194-O)
+  tcs_bps: 0                 # 0.5% (CGST s.52) only once registered as an e-commerce operator
+  tds_threshold_paise: 50000000  # an individual with a PAN: none up to Rs 5 lakh a year (April-March)
+  tds_no_pan_bps: 500        # 5% for a bank payout without a PAN
 agreement_version: "1"
 call_poll_seconds: 5         # how often the provider is asked who is in a call; keep well under presence_seconds
 recording: false             # calls are not recorded; true only adds the on-screen consent step (no recorder is built)

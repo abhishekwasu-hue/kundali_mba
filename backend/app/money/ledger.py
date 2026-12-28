@@ -11,8 +11,9 @@ SYSTEM = (
     "gateway", "play", "storekit", "revenue", "promo", "refund_clearing", "suspense",
     "session_hold", "astro_payable", "tax_withheld", "astro_held", "partner_payable", "bank",
 )  # fmt: skip
-REALTIME = {"realtime_session"}
-DIGITAL = {"report", "subscription", "async_consultation", "live_session"}
+REALTIME = {"realtime_session"}  # one-to-one, with a human
+# an AI-answered chat is a digital item: never paid with session credit (PROMPT 17 E3)
+DIGITAL = {"report", "subscription", "async_consultation", "live_session", "ai_session"}
 
 
 PLATFORMS = ("web", "android", "ios")

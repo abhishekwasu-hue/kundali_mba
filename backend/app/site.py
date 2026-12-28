@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.requests import Request
-from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 from sqlalchemy import select
@@ -18,10 +18,15 @@ from backend.app import free_narrator
 from backend.app.config import get_settings
 from backend.app.consult.models import Astrologer, AstrologerRate
 from backend.app.consult.onboarding import rates_of, untag
+from backend.app.db import Place
 from backend.app.deps import DB, throttle
 from backend.app.flags import feature, flags
 from backend.app.free import CONTENT, SLUG, _article, horoscope_facts, panchang_of, today_ist
 from backend.app.part1 import panchang_card
+from backend.app.partners import marketplace
+from backend.app.partners.config import partners_config
+from backend.app.partners.models import PartnerArea
+from backend.app.partners.service import is_approved
 from backend.app.staff import support
 from backend.i18n import LANGS
 from engine.constants import SIGNS
@@ -29,6 +34,7 @@ from engine.constants import SIGNS
 FOLDER = Path(__file__).resolve().parent / "site_templates"
 FONTS = Path(__file__).resolve().parents[1] / "report_templates" / "fonts"
 FONT_FILES = ("Mukta-Regular.ttf", "Mukta-Bold.ttf")
+SLUG_NAME = re.compile(r"[\w-]{1,100}")
 HEADERS = {"Content-Security-Policy": "default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; "
                                       "form-action 'none'; frame-ancestors 'none'"}  # fmt: skip
 LEGAL = ("terms", "privacy", "refunds", "astrologer-terms", "disclaimer", "grievance", "contact")
@@ -51,7 +57,9 @@ def sections(on: dict[str, bool]) -> list[tuple[str, str]]:
     out = [("kundli", "web_kundli", True), ("matching", "web_matching", on.get("matching")),
            ("panchang", "panchang", on.get("panchang")), ("horoscope", "web_horoscope", on.get("horoscope")),
            ("astrologers", "web_astrologers", any(on.get(f) for f in CONSULT_FLAGS)),
-           ("learn", "web_learn", on.get("learn"))]  # fmt: skip
+           ("learn", "web_learn", on.get("learn")),
+           ("nearby", "web_nearby", on.get("area_marketplace")),
+           ("join", "web_join", on.get("partner_signup"))]  # fmt: skip
     return [(path, key) for path, key, shown in out if shown]
 
 
@@ -74,7 +82,7 @@ def render(request: Request, db, lang: str, path: str, title: str, template: str
     html = templates.get_template("page.html").render(
         lang=lang, langs=LANGS, path=tail, base=base, canonical=f"{base}/{lang}{tail}", title=title, t=t,
         nav=sections(on), legal=list(zip(LEGAL, LEGAL_TITLES, strict=True)), body=template,
-        app_url=get_settings().app_url, num=lambda v: i18n.num(v, lang), **values,
+        app_url=get_settings().app_url, plans=on.get("subscriptions", False), num=lambda v: i18n.num(v, lang), **values,
     )  # fmt: skip
     return HTMLResponse(html, headers=HEADERS)
 
@@ -90,6 +98,56 @@ def not_found(path: str, accept: str) -> HTMLResponse | None:
         lang=lang, app=i18n.t("appName", lang), message=i18n.t("web_notFound", lang), home=i18n.t("home", lang),
     )  # fmt: skip
     return HTMLResponse(html, 404, headers=HEADERS)
+
+
+def district_slug(name: str) -> str:
+    return "-".join(name.casefold().split())
+
+
+def _listed(db, role: str) -> list[tuple]:
+    """(partner, card areas) of the publicly listed partners approved in a role, with where they serve."""
+    areas: dict[str, set] = {}
+    for a in db.scalars(select(PartnerArea).where(PartnerArea.role == role)):
+        areas.setdefault(a.partner_id, set()).add(a.district)
+    return [(p, areas.get(p.id, set())) for p in marketplace.listed_partners(db)
+            if is_approved(p, role)]  # fmt: skip
+
+
+def _district_of(db, slug: str) -> list[str]:
+    """The gazetteer's district names behind an address (the same name can exist in two states)."""
+    names = db.scalars(select(Place.district).where(Place.country == "IN", Place.district != "").distinct())
+    return [n for n in names if district_slug(n) == slug]
+
+
+DISTRICT_PAGES = {"astrologers": ("astrologer", "web_districtAstrologers"),
+                  "purohits": ("purohit", "web_districtPurohits")}  # fmt: skip
+
+
+def _district_page(request: Request, db, lang: str, kind: str, slug: str) -> HTMLResponse:
+    _need(db, "area_marketplace")
+    role, title_key = DISTRICT_PAGES[kind]
+    names = _district_of(db, slug)
+    if not names:
+        raise HTTPException(404, "not found")
+    words = i18n.strings()[lang]
+    people = []
+    for partner, served in _listed(db, role):
+        if not served.intersection(names):
+            continue
+        card = marketplace.card(db, partner, lang)  # nothing in a card is a phone number or an address
+        people.append({
+            "name": card["name"], "years": card["experience_years"], "ai": card["ai"] and role == "astrologer",
+            "details": [words.get(f"skill_{s}") or words.get(f"cat_{s}", s) for s in card["skills"]]
+            if role == "astrologer" else [],
+            "rites": [(r["name"], i18n.num(r["dakshina_paise"] // 100, lang)) for r in card["rites"]]
+            if role == "purohit" else [],
+            "badges": [words[f"web_badge{b.capitalize()}"] for b in card["badges"]],
+            "rating": i18n.num(card["rating"], lang) if card["rating"] else None,
+            "count": i18n.num(card["rating_count"], lang),
+        })  # fmt: skip
+    title = i18n.t(title_key, lang).replace("{district}", names[0])
+    return render(request, db, lang, f"{kind}/{slug}", title, "district", people=people,
+                  join=flags(db).get("partner_signup"))  # fmt: skip
 
 
 def markdown(text: str) -> Markup:
@@ -181,6 +239,32 @@ def _pages(lang: str) -> APIRouter:
         ]  # fmt: skip
         return render(request, db, lang, "astrologers", i18n.t("web_astrologers", lang), "astrologers", people=people)
 
+    @pages.get("/nearby")
+    def nearby(request: Request, db: DB):
+        _need(db, "area_marketplace")
+        districts = {kind: sorted({(district_slug(d), d) for _, served in _listed(db, role) for d in served})
+                     for kind, (role, _) in DISTRICT_PAGES.items()}  # fmt: skip
+        return render(request, db, lang, "nearby", i18n.t("web_nearby", lang), "nearby", districts=districts,
+                      join=flags(db).get("partner_signup"))  # fmt: skip
+
+    @pages.get("/astrologers/{district}")
+    def district_astrologers(request: Request, db: DB, district: str):
+        return _district_page(request, db, lang, "astrologers", district)
+
+    @pages.get("/purohits/{district}")
+    def district_purohits(request: Request, db: DB, district: str):
+        return _district_page(request, db, lang, "purohits", district)
+
+    @pages.get("/join")
+    def join(request: Request, db: DB):
+        _need(db, "partner_signup")
+        cfg = partners_config()
+        commission = [(key, i18n.num(f"{cfg['commission_bps'][kind] / 100:g}", lang)) for kind, key in (
+            ("session", "web_commissionSession"), ("appointment", "web_commissionAppointment"),
+            ("in_person", "web_commissionInPerson"), ("rite", "web_commissionRite"))]  # fmt: skip
+        return render(request, db, lang, "join", i18n.t("web_join", lang), "join", benefits=cfg["benefits"],
+                      commission=commission)  # fmt: skip
+
     @pages.get("/learn")
     def learn(request: Request, db: DB):
         _need(db, "learn")
@@ -211,6 +295,30 @@ for _lang in LANGS:
     router.include_router(_pages(_lang))
 
 
+def _wanted_lang(request: Request) -> str:
+    accepted = (part.strip()[:2].lower() for part in request.headers.get("accept-language", "").split(","))
+    return next((x for x in accepted if x in LANGS), "mr")
+
+
+@router.get("/join")
+def join_redirect(request: Request):
+    return RedirectResponse(f"/{_wanted_lang(request)}/join", 302)
+
+
+@router.get("/astrologers/{district}")
+def astrologers_redirect(request: Request, district: str):
+    if not SLUG_NAME.fullmatch(district):
+        raise HTTPException(404, "not found")
+    return RedirectResponse(f"/{_wanted_lang(request)}/astrologers/{district}", 302)
+
+
+@router.get("/purohits/{district}")
+def purohits_redirect(request: Request, district: str):
+    if not SLUG_NAME.fullmatch(district):
+        raise HTTPException(404, "not found")
+    return RedirectResponse(f"/{_wanted_lang(request)}/purohits/{district}", 302)
+
+
 @router.get("/site/{name}")
 def asset(name: str):
     if name == "site.css":
@@ -227,6 +335,10 @@ def paths(db) -> list[str]:
         out += [f"horoscope/{s.lower()}" for s in SIGNS]
     if on.get("learn"):
         out += [f"learn/{p.stem}" for p in sorted((CONTENT / "en").glob("*.md"))]
+    if on.get("area_marketplace"):  # only districts that have someone to show
+        for kind, (role, _) in DISTRICT_PAGES.items():
+            served = set().union(*(areas for _, areas in _listed(db, role)))
+            out += [f"{kind}/{district_slug(d)}" for d in sorted(served)]
     return out
 
 

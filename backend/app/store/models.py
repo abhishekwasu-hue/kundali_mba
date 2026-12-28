@@ -90,6 +90,7 @@ class PujaPartner(Base):
     commission_bps: Mapped[int | None] = mapped_column(Integer)  # null = PUJA_COMMISSION_BPS
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    service_partner_id: Mapped[str | None] = mapped_column(String(32), unique=True)  # a self-registered pandit
 
 
 class PartnerEarning(Base):

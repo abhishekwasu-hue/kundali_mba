@@ -29,9 +29,13 @@ final checkoutProvider = Provider<Checkout?>(
 /// through Google Play there, whatever a server's configuration says.
 const physicalProducts = {'physical_good', 'physical_service'};
 
+/// Also allowed by the gateway on Android: credit for one-to-one live sessions with a person (never digital goods,
+/// never AI), sent there by the owner's switch (docs/STORE_BILLING.md). The server decides the path.
+const gatewayOnAndroid = {...physicalProducts, 'session_credit'};
+
 /// The provider for a server quote, or null when this build must not or cannot take that money.
 PaymentProvider? providerFor(Map<String, PaymentProvider> providers, Map<String, dynamic> quote, String platform) {
-  if (platform == 'android' && quote['path'] == 'gateway' && !physicalProducts.contains(quote['product'])) return null;
+  if (platform == 'android' && quote['path'] == 'gateway' && !gatewayOnAndroid.contains(quote['product'])) return null;
   return providers[quote['path']];
 }
 

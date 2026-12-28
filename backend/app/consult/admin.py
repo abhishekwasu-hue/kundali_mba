@@ -8,6 +8,8 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 from sqlalchemy import func, select
 
+from backend.app.booking import service as bookings
+from backend.app.booking.models import BookingRating
 from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, chat, earnings, xlsx
 from backend.app.consult.common import iso
@@ -31,7 +33,10 @@ from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key
 from backend.app.notify import notify
+from backend.app.partners.models import ServicePartner
+from backend.app.partners.service import sync_puja_partner
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
+from backend.realtime.bus import publish_events
 
 router = APIRouter(prefix="/api/v1/admin", tags=["E admin"])
 Manager = Annotated[User, require("moderator", "astrologers.manage")]
@@ -263,8 +268,9 @@ def decision(astrologer_id: str, db: DB, staff: Manager, body: DecisionIn):
     app = application_of(db, a)
     before = a.status
     if body.action == "approve":
+        agreed = app.agreement_version or a.partner.agreement_version  # agreed once, for every role
         if a.status != "interview" or not (app.test_passed and app.interview_at
-                                           and app.agreement_version == consult(db)["agreement_version"]):  # fmt: skip
+                                           and agreed == consult(db)["agreement_version"]):  # fmt: skip
             raise HTTPException(409, "approvalIncomplete")
         a.status, a.verified_at = "approved", now()
         if db.get(UserRole, (a.user_id, "astrologer")) is None:
@@ -315,6 +321,20 @@ def commission(astrologer_id: str, db: DB, staff: Owner, body: CommissionIn):
     return {"commission_bps": a.commission_bps}
 
 
+class AIIn(BaseModel):
+    is_ai: bool
+
+
+@router.put("/astrologers/{astrologer_id}/ai")
+def ai_label(astrologer_id: str, db: DB, staff: Manager, body: AIIn):
+    """An AI-answered listing is labelled "AI" everywhere and never takes intro or in-person bookings."""
+    a = _astrologer(db, astrologer_id)
+    money_billing.audit(db, staff.id, "astrologer_ai", a.id, a.is_ai, body.is_ai)
+    a.is_ai = body.is_ai
+    db.commit()
+    return {"is_ai": a.is_ai}
+
+
 @router.get("/moderation")
 def queue(db: DB, staff: Moderator, status: str = Query("open", max_length=10), limit: int = Query(50, ge=1, le=100)):
     rows = db.scalars(select(ReportFlag).where(ReportFlag.status == status)
@@ -338,19 +358,27 @@ def moderate(flag_id: str, db: DB, staff: Moderator, body: FlagIn):
     wanted = "dismissed" if body.action == "dismiss" else "struck"
     if flag.status not in ("open", wanted):
         raise HTTPException(409, "alreadyProcessed")
-    strikes = 0
+    strikes, released = 0, None
     if flag.status == "open":
         flag.status = wanted
-        if wanted == "struck" and flag.subject == "astrologer":
+        counted = db.scalar(select(AstrologerStrike).where(AstrologerStrike.flag_id == flag.id))
+        if wanted == "dismissed":
+            if counted:  # the automatic strike of a repeat held message is taken back
+                db.delete(counted)
+            released = chat.release(db, flag)
+        elif flag.subject == "astrologer":
             a = _astrologer(db, s.astrologer_id)
-            db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=flag.id))
-            db.flush()
+            if not counted:
+                db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=flag.id))
+                db.flush()
             strikes = db.scalar(select(func.count()).select_from(AstrologerStrike)
                                 .where(AstrologerStrike.astrologer_id == a.id))  # fmt: skip
             if strikes >= consult(db)["strikes_to_suspend"] and a.status == "approved":
                 suspend(db, a)
         money_billing.audit(db, staff.id, "moderation", flag.id, after=wanted)
     done(db)
+    if released:
+        publish_events([(released.session_id, chat.view(released))])
     return {"status": flag.status, "strikes": strikes}
 
 
@@ -359,15 +387,19 @@ def reviews(db: DB, staff: Moderator, status: str = Query("pending", max_length=
     rows = db.scalars(select(Review).where(Review.status == status).order_by(Review.created_at).limit(100)).all()
     money_billing.audit(db, staff.id, "reviews_read", status)
     db.commit()
+    rated = db.scalars(select(BookingRating).where(BookingRating.status == status)
+                       .order_by(BookingRating.created_at).limit(100)).all()  # fmt: skip
     return {"items": [{"id": r.id, "stars": r.stars, "text": decrypt(r.text_enc) if r.text_enc else ""}
-                      for r in rows]}  # fmt: skip
+                      for r in rows]
+            + [{"id": r.booking_id, "stars": r.stars, "text": decrypt(r.text_enc) if r.text_enc else ""}
+               for r in rated]}  # fmt: skip
 
 
 @router.post("/reviews/{review_id}")
 def moderate_review(review_id: str, db: DB, staff: Moderator, body: ReviewActionIn):
     row = db.get(Review, review_id, with_for_update=True, populate_existing=True)
     if row is None:
-        raise HTTPException(404, "not found")
+        return _moderate_rating(db, review_id, staff, "published" if body.action == "publish" else "rejected")
     a = _astrologer(db, row.astrologer_id)
     _not_party(staff, row.user_id, a.user_id)
     status = "published" if body.action == "publish" else "rejected"
@@ -378,6 +410,20 @@ def moderate_review(review_id: str, db: DB, staff: Moderator, body: ReviewAction
         money_billing.audit(db, staff.id, "review", row.id, after=status)
         db.commit()
     return {"status": row.status}
+
+
+def _moderate_rating(db, booking_id: str, staff: User, status: str) -> dict:
+    """The rating of a purohit or in-person booking, under its booking's id."""
+    rating = db.get(BookingRating, booking_id, with_for_update=True, populate_existing=True)
+    if rating is None:
+        raise HTTPException(404, "not found")
+    owner = db.scalar(select(ServicePartner.user_id).where(ServicePartner.id == rating.partner_id))
+    _not_party(staff, rating.user_id, owner)
+    if rating.status != status:
+        bookings.moderate_rating(db, rating, status)
+        money_billing.audit(db, staff.id, "review", booking_id, after=status)
+        db.commit()
+    return {"status": rating.status}
 
 
 @router.get("/disputes")
@@ -409,7 +455,7 @@ def transcript(dispute_id: str, db: DB, staff: Support):
         return {"session_id": a.id, "billed_seconds": 0, "cost_paise": a.fee_paise, "items": [],
                 "appointment": appointments.view(db, a, "user")}  # fmt: skip
     return {"session_id": s.id, "billed_seconds": s.billed_seconds, "cost_paise": s.cost_paise,
-            "items": chat.history(db, s.id, 0, 5000)}  # fmt: skip
+            "items": chat.history(db, s.id, 0, 5000, held=True)}  # fmt: skip
 
 
 @router.post("/disputes/{dispute_id}/resolve")
@@ -629,6 +675,7 @@ def verify_bank(astrologer_id: str, db: DB, staff: Payer, body: VerifyIn):
         raise HTTPException(409, "bankChanged")
     if a.kyc_status != "verified":
         a.kyc_status = "verified"
+        sync_puja_partner(db, a.partner)
         money_billing.audit(db, staff.id, "astrologer_bank_verify", a.id, after=body.version)
         db.commit()
     return {"kyc_status": a.kyc_status}

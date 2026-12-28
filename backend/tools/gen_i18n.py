@@ -68,9 +68,21 @@ def load_strings(text: str) -> dict:
     return yaml.load(text, Loader=UniqueKeys)  # noqa: S506 - UniqueKeys is a SafeLoader
 
 
+def load_sources() -> dict:
+    """strings.yaml, then the files of backend/i18n/strings.d in name order; a key may be written only once."""
+    folder = ROOT / "backend/i18n"
+    source = load_strings((folder / "strings.yaml").read_text(encoding="utf-8"))
+    for path in sorted((folder / "strings.d").glob("*.yaml")):
+        more = load_strings(path.read_text(encoding="utf-8")) or {}
+        if twice := sorted(set(source) & set(more)):
+            raise SystemExit(f"{path.name}: already defined: {', '.join(twice)}")
+        source |= more
+    return source
+
+
 def outputs() -> dict[Path, str]:
     identity = json.loads((ROOT / "app/identity.json").read_text(encoding="utf-8"))
-    source = load_strings((ROOT / "backend/i18n/strings.yaml").read_text(encoding="utf-8"))
+    source = load_sources()
     if "appName" in source:
         raise SystemExit("appName belongs in app/identity.json, not in strings.yaml")
     source = {"appName": [identity["display_name"][lang] for lang in LANGS], **source}

@@ -362,7 +362,8 @@
       "enum": [
        "report",
        "subscription",
-       "wallet_recharge"
+       "wallet_recharge",
+       "session_credit"
       ],
       "title": "Product",
       "type": "string"
@@ -510,6 +511,28 @@
      "plan_id"
     ],
     "title": "SubscribeIn",
+    "type": "object"
+   },
+   "SwitchIn": {
+    "properties": {
+     "gateway": {
+      "title": "Gateway",
+      "type": "boolean"
+     },
+     "platform": {
+      "enum": [
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     }
+    },
+    "required": [
+     "platform",
+     "gateway"
+    ],
+    "title": "SwitchIn",
     "type": "object"
    },
    "ValidationError": {
@@ -805,6 +828,68 @@
      }
     },
     "summary": "Put Route",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/billing/session-credit": {
+   "put": {
+    "description": "Off at once if a store asks (docs/STORE_BILLING.md).",
+    "operationId": "put_session_credit_api_v1_admin_billing_session_credit_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SwitchIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Session Credit",
     "tags": [
      "money"
     ]

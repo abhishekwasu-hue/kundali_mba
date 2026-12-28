@@ -39,6 +39,7 @@ from backend.app.security import (
     new_id,
 )
 from backend.app.signin import sign_in
+from backend.app.trust import guard
 from backend.narrator.schema import Lang
 from engine import compute_chart
 from engine.career import project
@@ -205,6 +206,7 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
     with load.calculation(db):
         throttle(request, "kundli", get_settings().generate_limit_per_hour)  # busy is not charged
         notices.record_kundli(db, me, body)  # committed together with the kundli
+        guard.screen_questions(db, me.id, [q.text for q in body.questions])
         kundli = engine_call(service.create_kundli, db, me, body)
     return {"id": kundli.id, "status": kundli.status}
 

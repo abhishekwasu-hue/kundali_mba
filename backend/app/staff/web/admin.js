@@ -35,6 +35,7 @@ async function api(method, path, body, once) {
   }
   if ((reply.headers.get('content-type') || '').startsWith('text/csv')) return reply.text();
   if ((reply.headers.get('content-type') || '').includes('spreadsheetml')) return reply.blob();
+  if ((reply.headers.get('content-disposition') || '').startsWith('attachment')) return reply.blob();
   return reply.status === 204 ? {} : reply.json();
 }
 const get = (path) => api('GET', path);
@@ -74,6 +75,9 @@ function cell(key, value) {
   if (value === null || value === undefined || value === '') return '—';
   if (key.endsWith('_paise')) return '₹' + (value / 100).toFixed(2);
   if (typeof value === 'boolean') return t(value ? 'yes' : 'no');
+  if (key === 'status' && S['adm_s_' + value]) return t('s_' + value);
+  if (key === 'kind' && S['adm_v_' + value]) return t('v_' + value);
+  if (key === 'offers') return String(value).split(', ').map((v) => S['adm_v_' + v] ? t('v_' + v) : v).join(', ');
   if (/(^at|_at|_by|_after)$/.test(key) && /^\d{4}-/.test(value)) return new Date(value).toLocaleString();
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }
@@ -138,6 +142,13 @@ const PAGES = {
         can('users.support') && u.by_staff && u.delete_after && ['delete_cancel', () => act('delete_cancel', [['reason']], (v) => post(`/admin/users/${u.id}/delete/cancel`, v))],
         can('roles.grant') && ['roles', () => act('roles', [['role', 'select', ['support', 'moderator', 'finance', 'admin']], ['grant', 'select', ['yes', 'no']], ['reason']],
           (v) => put(`/admin/users/${u.id}/roles`, {role: v.role, grant: v.grant === 'yes', reason: v.reason}))],
+        can('updates.view') && ['send_history', async () => {
+          const list = await pages(`/admin/updates/users/${u.id}/sends`);
+          const dialog = $('dialog');
+          dialog.onclose = null;
+          dialog.replaceChildren(el('h2', {}, t('send_history')), list, el('button', {type: 'button', onclick: () => dialog.close()}, t('close')));
+          dialog.showModal();
+        }],
         can('roles.grant') && ['reset_step', () => act('reset_step', [['reason']], (v) => post(`/admin/users/${u.id}/second-step-reset`, v))],
       ]));
     };
@@ -157,6 +168,7 @@ const PAGES = {
       a.status === 'test' && ['test_review', () => testReview(a, url(a, 'test-review'))],
       a.status === 'interview' && ['interview', () => act('interview', [['time', 'datetime-local']], (v) => post(url(a, 'interview'), {at: new Date(v.time).toISOString()}))],
       ['decision', () => act('decision', [['action', 'select', ['approve', 'reject', 'suspend', 'reinstate']], ['reason']], (v) => post(url(a, 'decision'), v))],
+      ['ai_label', () => act('ai_label', [['is_ai', 'select', ['no', 'yes']]], (v) => put(url(a, 'ai'), {is_ai: v.is_ai === 'yes'}))],
       can('money.config') && ['commission', () => act('commission', [['commission_bps', 'number']], (v) => put(url(a, 'commission'), {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))],
       can('money.payout') && ['settlement', () => act('settlement', [['action', 'select', ['pay', 'hold']], ['reason']], (v) => post(url(a, 'settlement'), v, true))],
     ])];
@@ -294,6 +306,47 @@ const PAGES = {
   flags: ['flags.edit', async () => {
     const {items} = await get('/admin/flags');
     return [table(items, (f) => [[f.enabled ? 'switch_off' : 'switch_on', () => act(f.enabled ? 'switch_off' : 'switch_on', [['reason']], (v) => put('/admin/flags/' + f.name, {enabled: !f.enabled, reason: v.reason}))]])];
+  }],
+  updates: ['updates.manage', async () => {
+    const [d, ch] = await Promise.all([get('/admin/updates/dashboard'), get('/admin/updates/channels')]);
+    const pick = el('select', {'aria-label': t('f_status')}, ...['review_pending', 'approved', 'rejected', '']
+      .map((v) => el('option', {value: v}, v ? t('s_' + v) : t('all'))));
+    const list = el('div');
+    const load = async () => {
+      const {items} = await get('/admin/updates/templates' + (pick.value ? '?status=' + pick.value : ''));
+      const full = new Map(items.map((x) => [x.template_id + ' ' + x.lang, x]));
+      const rows = items.map(({body, hash, ...row}) => row);
+      // the decision is made with the text on screen, and holds only for that text
+      const decide = (row, status) => [status, async () => {
+        const x = full.get(row.template_id + ' ' + row.lang);
+        const yes = await ask(status, [], el('pre', {}, x.body));
+        if (!yes) return;
+        await post('/admin/updates/templates/review', {template_id: x.template_id, lang: x.lang, status: status === 'approve' ? 'approved' : 'rejected', hash: x.hash});
+        await load();
+        say(t('done'));
+      }];
+      list.replaceChildren(table(rows, (row) => [['view', async () => show('view', full.get(row.template_id + ' ' + row.lang).body)],
+        row.status !== 'approved' && decide(row, 'approve'), row.status !== 'rejected' && decide(row, 'reject')]));
+    };
+    pick.addEventListener('change', () => guard(load));
+    pick.value = 'review_pending';
+    await load();
+    const change = (c, key, label) => [label, () => act(label, [['reason']], (v) => put('/admin/updates/channels/' + c.channel, {[key]: !c[key], reason: v.reason}))];
+    return [
+      ...section('subscribers', table(d.subscribers), el('p', {}, t('f_free_months') + ': ' + d.free_months)),
+      ...section('sends', table(d.sends)),
+      ...section('channels', table(ch.items, (c) => [
+        change(c, 'killed', c.killed ? 'switch_on' : 'switch_off'),
+        c.channel === 'whatsapp' && change(c, 'marketing_paused', c.marketing_paused ? 'marketing_resume' : 'marketing_pause'),
+        c.channel === 'whatsapp' && ['daily_limit', () => act('daily_limit', [['daily_limit', 'number', c.daily_limit], ['reason']],
+          (v) => put('/admin/updates/channels/whatsapp', {daily_limit: v.daily_limit === '' ? null : Number(v.daily_limit), reason: v.reason}))],
+      ])),
+      ...section('whatsapp', table([d.whatsapp])),
+      ...section('opt_outs', table([d.opt_outs])),
+      ...section('questions', table([d.questions])),
+      ...section('revenue', el('p', {}, t('revenue_note')), table(d.revenue)),
+      ...section('templates', el('div', {class: 'bar'}, pick), list),
+    ];
   }],
   settings: ['site.edit', async () => {
     const [s, b] = await Promise.all([get('/admin/settings'), get('/admin/billing')]);
@@ -451,6 +504,106 @@ const PAGES = {
     };
     await find();
     return [el('div', {class: 'bar'}, actor, action, button('search', find)), out];
+  }],
+  service_partners: [['astrologers.manage', 'money.payout'], async () => {
+    const role = el('select', {'aria-label': t('f_role')}, ...['', 'astrologer', 'purohit'].map((v) => el('option', {value: v}, v ? t(v) : t('all'))));
+    const state = el('select', {'aria-label': t('f_status')}, ...['', 'applied', 'test', 'checks', 'interview', 'approved', 'rejected', 'suspended'].map((v) => el('option', {value: v}, v ? t('s_' + v) : t('all'))));
+    const out = el('div');
+    const base = '/admin/service-partners';
+    const manage = can('astrologers.manage');
+    const open = async (id) => {
+      const d = await get(`${base}/${id}`);
+      const again = async () => { await open(id); say(t('done')); };
+      const roles = Object.keys(d.roles || {});
+      const refs = d.references || [], temples = d.temples || [];
+      const run = async (title, fields, send) => { const v = await ask(title, fields); if (v) { await send(v); await again(); } };
+      const bar = el('div', {class: 'bar'},
+        manage && roles.length ? button('decision', () => run('decision', [['role', 'select', roles.map((r) => [r, t(r)])], ['action', 'select', ['approve', 'reject', 'suspend', 'reinstate']], ['reason']],
+          (v) => post(`${base}/${id}/roles/${v.role}/decision`, {action: v.action, reason: v.reason}))) : null,
+        manage && refs.length ? button('reference_check', () => run('reference_check', [['reference_id', 'select', refs.map((r) => [r.id, r.name])], ['outcome', 'select', ['positive', 'negative']], ['notes', 'textarea']],
+          (v) => post(`${base}/references/${v.reference_id}`, {outcome: v.outcome, notes: v.notes}))) : null,
+        manage && temples.length ? button('temple_check', () => run('temple_check', [['temple_id', 'select', temples.map((x) => [x.id, x.temple_name])], ['action', 'select', ['verify', 'reject']]],
+          (v) => post(`${base}/temple-authorisations/${v.temple_id}`, {action: v.action}))) : null,
+        manage && temples.length ? button('temple_file', () => run('temple_file', [['temple_id', 'select', temples.map((x) => [x.id, x.temple_name])]],
+          async (v) => {
+            const file = await get(`${base}/temple-authorisations/${v.temple_id}/file`);
+            const kind = {'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp'}[file.type];
+            el('a', {href: URL.createObjectURL(file), download: 'authorisation.' + kind}).click();
+          })) : null,
+        can('money.payout') ? button('bank_view', async () => {
+          const {version, ...details} = await get(`${base}/${id}/bank`);
+          show('bank_view', details);
+          // what is verified is what was looked at
+          if (details.kyc_status !== 'verified') $('dialog').append(button('verify', async () => { $('dialog').close(); await post(`${base}/${id}/kyc`, {version}); await again(); }));
+        }) : null,
+        can('money.config') && roles.length ? button('commission', () => run('commission', [['role', 'select', roles.map((r) => [r, t(r)])], ['commission_bps', 'number']],
+          (v) => put(`${base}/${id}/roles/${v.role}/commission`, {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))) : null);
+      out.replaceChildren(el('h3', {}, d.display_name || id), bar, el('pre', {}, JSON.stringify(d, null, 2)));
+    };
+    const list = async () => {
+      const query = [role.value && 'role=' + role.value, state.value && 'status=' + state.value].filter(Boolean).join('&');
+      const table_ = await pages(base + (query ? '?' + query : ''), manage ? (x) => [['view', () => open(x.id)]] : null);
+      out.replaceChildren(table_);
+    };
+    for (const f of [role, state]) f.addEventListener('change', () => guard(list));
+    const parts = [el('div', {class: 'bar'}, role, state), out];
+    if (manage) {
+      await list();
+      const r = await get(base + '/report');
+      parts.push(...section('per_district', table(r.partners_per_district)), ...section('unserved', table(r.unserved)), ...section('conversion', table(r.conversion)));
+    } else {
+      const id = el('input', {placeholder: t('f_id'), 'aria-label': t('f_id')});
+      parts.unshift(el('div', {class: 'bar'}, id, button('view', () => open(id.value.trim()))));
+    }
+    return parts;
+  }],
+  rites: ['astrologers.manage', async () => {
+    const {items} = await get('/admin/rites');
+    return [el('p', {}, t('rites_note')), table(items.map((r) => ({key: r.key, name: r.name || (r.names && r.names.en) || r.key, min_paise: r.min_paise, max_paise: r.max_paise, active: r.active, overridden: r.overridden})), (r) => [
+      ['edit', () => act('edit', [['min_rupees', 'number', r.min_paise / 100], ['max_rupees', 'number', r.max_paise / 100], ['active', 'select', r.active ? ['yes', 'no'] : ['no', 'yes']]],
+        (v) => put('/admin/rites/' + r.key, {min_paise: Math.round(Number(v.min_rupees) * 100), max_paise: Math.round(Number(v.max_rupees) * 100), active: v.active === 'yes'}))],
+    ])];
+  }],
+  bookings: ['store.manage', async () => {
+    const statuses = ['', 'awaiting_payment', 'offered', 'accepted', 'done', 'completed', 'cancelled', 'refunded', 'disputed'];
+    const filter = el('select', {'aria-label': t('f_status')}, ...statuses.map((v) => el('option', {value: v}, v ? t('s_' + v) : t('all'))));
+    const out = el('div');
+    const list = async () => {
+      const d = await get('/admin/bookings' + (filter.value ? '?status=' + filter.value : ''));
+      const rows = d.items.map((b) => ({id: b.id, kind: b.kind, rite_key: b.rite_key, status: b.status, start_at: b.start_at, partner_name: b.partner_name,
+        total_paise: b.price && b.price.total_paise, refunded_paise: b.refunded_paise, proof_overdue: b.proof_overdue,
+        offers: (b.offers || []).map((o) => o.outcome || 'open').join(', ')}));
+      out.replaceChildren(el('p', {}, Object.entries(d.counts || {}).map(([k, v]) => `${t('s_' + k)}: ${v}`).join(' · ')),
+        table(rows, (b) => [
+          ['view', async () => show('view', d.items.find((x) => x.id === b.id))],
+          can('money.refund') && ['refund', async () => {
+            const v = await ask('refund', [['rupees', 'number'], ['reason']]);
+            if (!v) return;
+            await post(`/admin/bookings/${b.id}/refund`, {reason: v.reason, ...(v.rupees === '' ? {} : {amount_paise: Math.round(Number(v.rupees) * 100)})}, true);
+            await list(); say(t('done'));
+          }],
+          ['done', 'disputed'].includes(b.status) && ['complete', async () => {
+            const v = await reason('complete');
+            if (!v) return;
+            await post(`/admin/bookings/${b.id}/complete`, v);
+            await list(); say(t('done'));
+          }],
+        ]));
+    };
+    filter.addEventListener('change', () => guard(list));
+    await list();
+    return [el('div', {class: 'bar'}, filter), out];
+  }],
+  review_lists: ['reviews.moderate', async () => {
+    const out = el('div');
+    const pick = el('select', {'aria-label': t('p_review_lists')}, ...['wellbeing', 'safety', 'names', 'rites'].map((v) => el('option', {value: v}, t('list_' + v))));
+    const open = async () => {
+      const d = await get('/admin/review-lists/' + pick.value);
+      out.replaceChildren(el('p', {}, `${t('f_file')}: ${d.file} · ${t('f_reviewed_by')}: ${d.reviewed_by || t('not_reviewed')}`), table(d.items));
+    };
+    pick.addEventListener('change', () => guard(open));
+    await open();
+    return [el('div', {class: 'bar'}, pick), out];
   }],
 };
 const allowed = (name) => [].concat(PAGES[name][0]).some(can);

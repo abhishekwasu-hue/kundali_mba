@@ -8,8 +8,14 @@ routes:
   async_consultation: {web: gateway, android: play, ios: storekit}
   realtime_session: {web: gateway, android: wallet_recharge, ios: gateway}  # android: as the wallet recharge row
   wallet_recharge: {web: gateway, android: play, ios: gateway}
+  # credit that pays only for one-to-one real-time sessions with a human; see the owner switch below
+  session_credit: {web: gateway, android: play, ios: storekit}
   physical_good: {web: gateway, android: gateway, ios: gateway}
   physical_service: {web: gateway, android: gateway, ios: gateway}
+
+# Owner switch (docs/STORE_BILLING.md): send session_credit through the gateway on the apps. true overrides the row
+# above; turn it off at once if a store asks (PUT /api/v1/admin/billing/session-credit).
+session_credit_gateway: {android: true, ios: true}
 
 # India user choice billing next to Play billing; off until the owner's legal review.
 play_user_choice: false
@@ -47,6 +53,89 @@ plans:
     price_paise: null
     grants: [premium]
     name_key: planYearly
+    gateway_plan_id: ""
+    play_product_id: ""
+    play_base_plan_id: ""
+    apple_product_id: ""
+
+# The subscription service (change order 16, S4.1). Prices in paise, GST inclusive. A plan is sold only with the
+# module `subscriptions` on and the gateway or store product ids below filled in by the owner.
+# tier and grants decide what the plan gives (backend/updates/contract.py); the two plans above are not on sale.
+
+  seva_yearly:
+    tier: seva
+    period: yearly
+    period_days: 365
+    price_paise: 49900
+    grants: [premium, updates, digest]
+    questions_per_year: 0
+    max_profiles: 1
+    name_key: planSeva
+    gateway_plan_id: ""
+    play_product_id: ""
+    play_base_plan_id: ""
+    apple_product_id: ""
+  seva_monthly:
+    tier: seva
+    period: monthly
+    period_days: 30
+    price_paise: 4900
+    grants: [premium, updates, digest]
+    questions_per_year: 0
+    max_profiles: 1
+    name_key: planSeva
+    gateway_plan_id: ""
+    play_product_id: ""
+    play_base_plan_id: ""
+    apple_product_id: ""
+  seva_plus_yearly:
+    tier: seva_plus
+    period: yearly
+    period_days: 365
+    price_paise: 99900
+    grants: [premium, updates, digest, updates_whatsapp, birthday, written_questions, muhurta]
+    questions_per_year: 6
+    max_profiles: 1
+    name_key: planSevaPlus
+    gateway_plan_id: ""
+    play_product_id: ""
+    play_base_plan_id: ""
+    apple_product_id: ""
+  seva_plus_monthly:
+    tier: seva_plus
+    period: monthly
+    period_days: 30
+    price_paise: 9900
+    grants: [premium, updates, digest, updates_whatsapp, birthday, written_questions, muhurta]
+    questions_per_year: 6
+    max_profiles: 1
+    name_key: planSevaPlus
+    gateway_plan_id: ""
+    play_product_id: ""
+    play_base_plan_id: ""
+    apple_product_id: ""
+  family_yearly:
+    tier: family
+    period: yearly
+    period_days: 365
+    price_paise: 179900
+    grants: [premium, updates, digest, updates_whatsapp, birthday, written_questions, muhurta, family]
+    questions_per_year: 6
+    max_profiles: 4
+    name_key: planFamily
+    gateway_plan_id: ""
+    play_product_id: ""
+    play_base_plan_id: ""
+    apple_product_id: ""
+  family_monthly:
+    tier: family
+    period: monthly
+    period_days: 30
+    price_paise: 17900
+    grants: [premium, updates, digest, updates_whatsapp, birthday, written_questions, muhurta, family]
+    questions_per_year: 6
+    max_profiles: 4
+    name_key: planFamily
     gateway_plan_id: ""
     play_product_id: ""
     play_base_plan_id: ""

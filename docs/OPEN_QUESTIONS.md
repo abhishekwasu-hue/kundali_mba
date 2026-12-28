@@ -524,6 +524,139 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B712 | When the model rewrites a report section, that section's factor cards are all placed on its first paragraph. | Kept: no card is lost. | Owner, when the model narrator is switched on. |
 | B713 | The free-text note about hard times is collected and saved, but no rule reads it and it is not sent to the model. | Kept as an optional field (change order 15, K3.1). | Owner: keep the field, or remove it from the form. |
 
+## Change order 16: subscription updates (step 0 and S1)
+
+| No. | Question | Provisional default | Who answers |
+|---|---|---|---|
+| B800 | The unpriced `monthly` and `yearly` premium plans from module D are still in `config/billing.yaml`. | Kept beside the six new plans; they are not on sale. | Owner: remove them when the new plans go on sale. |
+| B801 | S1.3 sends a Pratyantar change when its lord is lagna or Moon-sign lord, or rules or occupies one of houses 1, 2, 5, 7, 9, 10, 11 or a chosen topic's house. Most lords meet this. | `importance.pd_threshold` 0.3 in `config/updates.yaml`, the rule as written. 0.5 would need rulership, not only occupation. | Owner and astrologer. |
+| B802 | No lead time is given for a transit over a natal point (`natal_hit`). | 3 days. | Owner. |
+| B803 | What do the new plans give of the older `premium` entitlement? | All three grant it. | Owner. |
+| B804 | Meta's starting messaging tier and the free service-reply allowance. | 250 users a day and 1000 replies per number per month, both in `config/updates.yaml`. | Owner: confirm with Meta's current terms. |
+| B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
+| B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
+
+
+## PROMPT 17: service partners, family services, trust
+
+| # | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B900 | Is commission taken on samagri and travel, or on dakshina only? | On dakshina only; samagri and travel pass to the purohit in full. | Owner. |
+| B901 | How much is the platform service fee on a rite booking? | 0 (`platform_fee_bps` in `config/partners.yaml`) until the owner sets it. | Owner. |
+| B902 | What is the late cancellation charge? | 0; free cancellation is shown up to 48 hours before. | Owner. |
+| B903 | In which month is shraddha observed when the lunar month repeats (adhika masa)? | In the nija (regular) month, with a note. | Astrologer. |
+| B910 | The public site runs no scripts, forms or cookies. Where is the /join form filled in? | `/join` explains who, what and how; the form itself is in the app (menu "Join as a service partner"), which the page points to. | Owner. |
+| B911 | Should a purohit's home-visit radius exclude customers beyond it inside a listed district? | No: the listed districts and talukas decide who is matched; a radius above 0 only means home visits are offered. Distance orders the list. | Owner. |
+| B912 | The gazetteer has no list of talukas per district. How is a taluka chosen? | District and state must be in the gazetteer; the taluka is the typed name (empty = whole district). | Owner: a taluka list, if one with a suitable licence is wanted. |
+| B913 | Should district pages show partners' photos? | No: the site loads no outside files. Names, experience, rites, prices and checks only. | Owner. |
+| B914 | Are the rites of the catalogue, their durations, muhurta rules and dakshina ranges right? | The values of `config/rites.yaml` (review: `docs/review/rites_catalogue.md`). | Owner and a purohit. |
+| B915 | Does a purohit need both references submitted before approval? | No: approval needs one positive reference, verified KYC and the agreement; two are asked for in the form. | Owner. |
+| B916 | May a self-registered purohit be paid by the gateway, or only by bank transfer? | Bank transfer, through the existing puja partner payouts, once finance has verified the account. | Owner. |
+| B930 | What share of the late cancellation charge does the purohit get? | The charge is their earning, less their commission. A partner or platform cancellation after acceptance refunds everything and adds the same charge to the customer's wallet as promotional credit. | Owner. |
+| B931 | A home visit the customer neither confirms nor disputes: when is it complete? | After `dispute_window_days` from "done"; an accepted home booking nobody marked done goes to staff as disputed. | Owner. |
+| B932 | A purohit declines or does not answer: may the next one have another price? | Only one who asks no more than was paid; the difference is refunded. No such purohit: full refund. | Owner. |
+| B933 | Which GST rate and SAC apply to the platform service fee? | The store's puja rate and SAC (`STORE_TAX_RATE_BPS`, `PUJA_SAC_CODE`). Dakshina, samagri and travel are on the invoice total without tax. | CA. |
+| B934 | Does the ₹5 lakh TDS threshold count astrologer and purohit payouts together? | Yes, both kinds of one individual in April-March. A bank payout without a PAN is taxed at 5% from the first rupee. Partners staff add (temples) keep the flat rate. | CA. |
+| B935 | Does an intro session that billed nothing use up the customer's one intro? | No. One that billed anything does. | Owner. |
+| B936 | Video proof size. | The upload limit of the other image uploads (about 8 MB); photos and short clips. Longer video needs streaming upload. | Owner. |
+| B937 | May the customer's existing recharge lots pay for an AI-answered chat? | Only lots that may buy digital goods (Play, or trusted web); never `session_credit`, promo or app gateway recharges. | Owner with a lawyer. |
+| B950 | Which Pitru Paksha day is kept for a death on a Purnima? | Bhadrapada Purnima. | Astrologer. |
+| B951 | Which tithi is used when the time of death is not known but the date is? | The tithi at midday, with a note. | Astrologer. |
+| B952 | At which time of day is the tithi birthday decided? | The tithi running at sunrise (udaya tithi). | Astrologer. |
+| B953 | Which family reminders count against the PROMPT 16 monthly limit? | Board reminders only; shraddha reminders are always sent (they can be switched off per ancestor or with the category). | Owner. |
+| B954 | When does a held message add a strike by itself? | From the second held message on, at most one strike for a session; the first only goes to the moderator. | Owner. |
+| B955 | Should the second opinion give practices quoted from the classical texts instead of the guidance library? | The reviewed free practices of the karma guidance library; a citation is given for the factor, not for the practice. | Owner, astrologer. |
+| B956 | What does the paid astrologer review of a second opinion cost, and how is it paid? | Price 0, so it is not offered; payment is not built. | Owner. |
+| B957 | What should the shraddha rule show when the tithi is in two days' Aparahna? | As `engine/festivals.py` period rules: the day covered longer (the first if equal); both days are listed with a note. | Astrologer. |
+| B970 | Should the marketplace use the device location or the profile city as its first area? | Neither yet: the person picks a district; distance is measured from that district. The app has no location permission. | Owner. |
+| B971 | On which clock are rite and visit dates and times chosen? | India Standard Time. A payer abroad picks their zone from a short list and sees both clocks. | Owner. |
+| B972 | Where does a shared baby-name list open? | `<server origin>/#/names/shared/<token>`: the web app must be served at that origin. | Owner. |
+| B973 | How is a taluka chosen? | Typed as text; there is no taluka list yet. | Owner. |
+| B974 | Session credit goes through the payment gateway on Android as well as iOS (live sessions with a person). Is that allowed by the store rules? | Built that way behind the owner switch; digital purchases stay on store billing. | Owner, with a lawyer. |
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B990 | The paid astrologer review of a second opinion: who receives it, how is it paid and answered? Not built: there is no queue for an astrologer to answer in, no product to charge and no payout for it, and each needs a decision first (it would be a digital item, so store billing applies on Android and iOS). | Not offered (`available: false`), whatever `second_opinion.review_price_paise` holds. The engine check, its explanations and the free practices work without it. | Owner: price, turnaround, who reviews, and the astrologer's share. |
+| B991 | A moderator dismisses the flag of a repeat held message after its automatic strike had already suspended the astrologer. Is the astrologer reinstated on its own? | No: the message is delivered and the strike is taken back; staff reinstate with the existing action. | Owner. |
+| B992 | How large may the platform-funded credit be when a purohit cancels late? | At most ₹500 per booking (`credit_cap_paise` in `config/partners.yaml`). | Owner. |
+| B993 | The shraddha date test key is our own second calculation (its own code, the same DE440 ephemeris): it is not an independent or printed panchang. | Kept as a regression check only; compare the listed cases with a printed panchang before relying on it. | Owner. |
+| B994 | 20 of the 108 nakshatra padas (for example ङ, ण, ठ, ञ) have no name in the list. | The page says that no name is listed for this syllable. Names for these are needed. | Owner input. |
+| B995 | Which switch opens the new entry points that had none: intro offer, in-person settings, the rites list, the safety note? | Intro: `area_marketplace`. In-person settings: `partner_signup` or `area_marketplace`. Rites: marketplace or booking. Safety note: `partner_signup`, `purohit_booking` or `area_marketplace`. All stay off. | Owner. |
+| B996 | A booking whose time has started: may the customer still cancel? | No. The customer reports a problem (a dispute, decided by staff). Proof uploaded without "done" also goes to dispute, not to an automatic refund. | Owner. |
+| B997 | Are booking ratings public at once? | No: stars and text count only after a moderator approves them. | Owner. |
+| B998 | Who counts as the account holder when several profiles say "self"? | Only the oldest; the others need consent like any family member. An in-person visit can be booked only inside the astrologer's weekly hours, and not with an AI listing. | Owner. |
+| B999 | Which days are shown to a purohit as "muhurta-day demand"? | The next 30 days that have a muhurta for a rite they offer (computed at their place, or their first area), with the count of bookings in their districts, without names. | Owner. |
+
+## Change order 16: delivery (agent C)
+
+| id | Question | Provisional default |
+|---|---|---|
+| B840 | Legacy notices on WhatsApp once Meta is the provider | One utility template `account_notice` for account, report and consultation notices; horoscope, alert and offer notices are not sent on WhatsApp (they would be marketing) |
+| B841 | What does "unsubscribe" turn off? | Update mails: the consent `email_updates`. Other mails: that notice category (offers also withdraws `marketing`) |
+| B842 | A message held back (kill switch, template not approved, limits) | Kept 7 days, then dropped from that channel |
+| B843 | Who may use the WhatsApp number for questions | Accounts with `whatsapp_updates`; unknown numbers get no reply (STOP is still confirmed) |
+| B844 | Language of the sign-in code template | Marathi (the sender interface carries no language) |
+| B845 | Does the WhatsApp kill switch stop the sign-in code? | No: the flag `signin_phone` governs sign-in |
+| B846 | STOP confirmation while the WhatsApp flag is off | Sent unless the kill switch is on |
+
+## Change order 16: plans, consents, questions and deletion (S4-S6)
+
+| No. | Question | Provisional default | Who answers |
+|---|---|---|---|
+| B860 | How is one renewal skipped at Razorpay? | The mandate is paused and resumed a day after the skipped date; no access is added for the skipped period. Not tried against the live gateway. | Owner: try in Razorpay test mode. |
+| B861 | Until when may a renewal be skipped? | Until the debit time; a charge the gateway already started is granted as usual. | Owner. |
+| B862 | What does "delete my data" after a subscription remove? | Profiles, kundlis (paid reports included), update messages, settings and the WhatsApp contact; the account, invoices and send logs stay. Account deletion is separate. | Lawyer. |
+| B863 | The free month and a deleted account. | A keyed hash of each sign-in address that took it is kept (B809). | Owner and lawyer. |
+| B864 | When does a plan year of written questions start? | Every 365 days from the account's first paid subscription charge, so cancelling and buying again brings no new quota. | Owner. |
+| B865 | Who is the astrologer "assigned" to review written answers? | One astrologer, set by an admin (`PUT /api/v1/admin/updates/reviewer`). Without one, answers are engine-written. The user sees the engine answer, marked as such, while review is pending. | Owner. |
+| B866 | How does the invitation reach the member? | Only to the member's own email or phone, with a one-time code to it before consent; the holder never sees the link (B807). | Owner. |
+| B867 | A member under 18: how is the parent verified (DPDP verifiable consent, from mid-2027)? | The signed-in adult account holder states name and relation; recorded with time and notice version. | Lawyer. |
+| B868 | The under-18 account gate. | An account that did not confirm 18+, or whose own profile has a minor's birth date, cannot take a plan, the free month or settings. Profile creation is not blocked. | Lawyer. |
+| B869 | A minor member turns 18. | The parent's consent ends at the next hourly purge; the holder invites them again. | Lawyer. |
+
+## PROMPT 16, admin and app (agent E)
+
+- B880. The dashboard's "net revenue per channel" needs the fee each channel takes, which the code cannot know.
+  Default: collected minus done refunds, less an estimate (gateway 2%, Play 15%, Apple 30% until the Small Business
+  Program is enrolled; `FEE_BPS` in `backend/updates/admin.py`). GST is not deducted. Store invoices are the truth.
+
+## Change order 16: composition (B820-B839)
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B820 | Do the monthly digest and the birthday message count toward the cap of messages a month? | Yes. The birthday is kept first, then the digest, then events by importance; with a cap of 1 a quiet month is the digest only. | Owner. |
+| B821 | Messages closer than 7 days apart merge. Does that reach across a month end? | No: a message late in a month and the digest of the 1st may be closer. | Owner. |
+| B822 | What may the short form (WhatsApp, push) say about meaning? | Only the change, a fixed topic vocabulary without health or partnership, the matter of one house of the chart, and one general action; library texts stay on the app page and in email. | Owner. |
+| B823 | Which classical basis do the transit guidance sentences cite? | Phaladeepika ch. 26 v. 2-8 (gochara from the Moon); house themes BPHS ch. 11. | Astrologer. |
+| B824 | How are the messages kept specific to the chart (PROMPT 15 validator, limit 15%)? | Every interpretive sentence is tied, in the same sentence, to a house the planet rules or occupies at birth, in words without health or partnership. Part by part the fixed wording still repeats (last column of simulation.md, not limited, as B383). | Owner and astrologer: read the samples for tone. |
+| B825 | Owner task: approve every template in three languages (admin panel; texts in docs/review/subscription_templates/). Nothing is sent until then. | Held messages older than 14 days are dropped. | Owner, with a Marathi and a Hindi reader. |
+
+## Change order 16: integration
+
+| id | Question | Provisional default | Who |
+|---|---|---|---|
+| B890 | A change that falls in the month's digest or in the birthday message: does it reach WhatsApp, which gets neither? | Yes: the WhatsApp template of the most important change in it is sent. A digest or birthday message with no change goes by email and in the app only. | Owner. |
+| B891 | The birthday annual chart and the `seva` plan. | Birthday events are composed only for plans that grant `birthday` (seva plus, family). | Owner. |
+| B892 | Private blocks (health, partnership; also any event of the 1st or 6th house). | Left out of the email body and of the emailed birthday PDF; they are on the app page only. | Owner and lawyer. |
+| B893 | The `muhurta` grant of seva plus: muhurta search is free today. | The grant is recorded; nothing is gated by it. | Owner. |
+| B894 | WhatsApp template wording exists once per event kind and language (`config/whatsapp_templates.yaml`); the owner approves those texts as `wa:<name>` beside the message templates. | As built. Both approvals are needed for a WhatsApp send. | Owner. |
+
+## Change order 16: review fixes (B807-B817)
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B807 | Can the account holder still consent for a member by giving a second address of their own? | The holder's sign-in addresses are refused as a member's contact, and consent needs a code sent to the contact. Another address of the holder cannot be told apart. | Lawyer. |
+| B808 | After a skipped renewal, when is the next debit? The gateway is not asked. | One calendar month (or year) after the skipped date; the pre-debit notice goes against that. | Owner: confirm in Razorpay test mode. |
+| B809 | How long is the keyed hash kept that stops a second free month? | Without limit, after account deletion too. | Lawyer. |
+| B810 | A WhatsApp text is not counted as a question until the person replies YES. | As built; 5 replies an hour to one number. | Owner. |
+| B811 | Editing birth details: messages already sent stay, with what they said of the old details. | Kept, so that the month's cap and the once-only rule hold; unsent ones are composed again. Deleting a profile and adding it again still starts a new cap. | Owner. |
+| B812 | Invitations by WhatsApp need the approved `notice_memberInvite` template, and by email the `email_notices` flag. | Until then the invitation is refused with a message. | Owner. |
+| B813 | Push: the app registers no device, and a push carries no message id or link. | Pending the owner's FCM keys; messages are in the app inbox. `Message.short` is stored and checked but sent nowhere. | Owner. |
+| B814 | Specificity of messages (change orders 12 and 15): see docs/review/subscription_templates/simulation.md. | Met (stripped mr 7.7 / hi 7.5 / en 13.7, limit 15, unchanged): each composed sentence joins two or more facts of the chart. The joined reading of those facts is labelled ours, beside the BPHS / Phaladeepika citation for the facts. Clause by clause (not limited, B383) is mr 16.4 / hi 16.0 / en 13.6. The pass rests on the 12 fixed house-theme phrases, which the masking leaves in; masking them too gives about mr 60 / hi 53 / en 75%. Owner and astrologer: accept this or ask for a larger written library, and review the new sentences. | Owner and astrologer. |
+| B815 | Our own advice is labelled "our suggestion, not a classical statement"; S2.1 asks a classical citation on every interpretive sentence. | Only what a source says is cited to it. | Owner and astrologer. |
+| B816 | No message is planned in the last 6 days of a month (it goes early), so the next digest stays 7 days away. A day-of notice can thus come up to 6 days before the day; its text names the date. | As built. | Owner. |
+| B817 | Every WhatsApp template ends with the disclaimer, the utility notices too; Meta's sign-in code text is fixed. Meta may re-class a utility template for it. | As built. | Owner: watch Meta's review. |
+
 ## Change order 18: complete patrika (engine part)
 
 | # | Question | Default | Who |

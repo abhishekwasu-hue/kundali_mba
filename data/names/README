@@ -1,0 +1,2 @@
+Baby names (PROMPT 17 B3): one YAML list per file, only the team's own curated names or a source whose licence allows
+reuse. Each entry: name {mr, hi, en}, meaning {mr, hi}, syllable, gender (girl | boy | any), source.

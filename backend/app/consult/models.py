@@ -5,10 +5,13 @@ payout it is the astrologer's account."""
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, Index, Integer, String, Text, UniqueConstraint, event, text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from backend.app.db import PERSONAL, Base, now
 from backend.app.money.models import APPEND_ONLY, _id, _install, _user, _when
+from backend.app.partners.models import PartnerRole, ServicePartner
+from backend.app.partners.proxy import IDENTITY, PER_ROLE, ROLE, identity, per_role
+from backend.app.security import new_id
 
 OPEN_STATES = ("requested", "accepted", "active", "paused")
 
@@ -18,29 +21,65 @@ def _money() -> Mapped[int]:
 
 
 class Astrologer(Base):
+    """The astrologer role of a service partner. Identity, payout details, status and rating are stored on
+    `ServicePartner` / `PartnerRole` (partners.proxy); the rest is here."""
+
     __tablename__ = "astrologers"
     id: Mapped[str] = _id()
     user_id: Mapped[str] = mapped_column(String(32), unique=True)
-    status: Mapped[str] = mapped_column(String(12), default="applied", info=PERSONAL)
-    display_name: Mapped[str] = mapped_column(String(80), info=PERSONAL)
-    bio_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # {"mr": ..., "hi": ..., "en": ...}
-    photo_url: Mapped[str] = mapped_column(String(300), default="", info=PERSONAL)
-    languages: Mapped[str] = mapped_column(String(64), info=PERSONAL)  # ",mr,hi,"
+    partner_id: Mapped[str] = mapped_column(String(32), unique=True)
     skills: Mapped[str] = mapped_column(String(200), info=PERSONAL)  # ",vedic,kp,"
-    experience_years: Mapped[int] = mapped_column(Integer, default=0, info=PERSONAL)
-    verified_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
-    linked_account_id: Mapped[str | None] = mapped_column(String(64), info=PERSONAL)
-    kyc_status: Mapped[str] = mapped_column(String(12), default="none", info=PERSONAL)  # none|pending|verified
-    # for payouts by bank transfer (no Aadhaar): what `BankIn` holds, and the PAN
-    bank_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
-    pan_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     online: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
-    # the astrologer's own yes to being named on the public website
-    public_listing: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
-    commission_bps: Mapped[int | None] = mapped_column(Integer, info=PERSONAL)
-    rating_sum: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
-    rating_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # PROMPT 17: AI-answered chats are labelled; the astrologer's opt-in to intro sessions and in-person visits
+    is_ai: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    intro_opt_in: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
+    inperson_paise: Mapped[int | None] = mapped_column(Integer, info=PERSONAL)  # null = not offered
+    office_address_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # shown only after a booking
     created_at: Mapped[datetime] = _when()
+
+    partner: Mapped[ServicePartner] = relationship(
+        primaryjoin="foreign(Astrologer.partner_id) == ServicePartner.id",
+        lazy="selectin",
+        cascade="save-update, merge",
+    )
+    display_name = identity("display_name")
+    photo_url = identity("photo_url")
+    languages = identity("languages")
+    experience_years = identity("experience_years")
+    bio_enc = identity("bio_enc")
+    kyc_status = identity("kyc_status")
+    linked_account_id = identity("linked_account_id")
+    bank_enc = identity("bank_enc")
+    pan_enc = identity("pan_enc")
+    public_listing = identity("public_listing")
+    status = per_role("status")
+    verified_at = per_role("verified_at")
+    commission_bps = per_role("commission_bps")
+    rating_sum = per_role("rating_sum")
+    rating_count = per_role("rating_count")
+
+    def __init__(self, partner: ServicePartner | None = None, **values):
+        """`partner`: the account's existing partner row; without it a new one is made."""
+        later = {name: values.pop(name) for name in (*IDENTITY, *PER_ROLE) if name in values}
+        for name, value in values.items():
+            setattr(self, name, value)
+        if partner is None:
+            partner = ServicePartner(id=new_id(), user_id=self.user_id, display_name="", photo_url="", languages="",
+                                     experience_years=0, kyc_status="none", public_listing=False)  # fmt: skip
+        if partner.role(ROLE) is None:
+            partner.roles.append(PartnerRole(partner_id=partner.id, role=ROLE, user_id=partner.user_id,
+                                             status="applied", rating_sum=0, rating_count=0))  # fmt: skip
+        self.partner, self.partner_id = partner, partner.id
+        for name, value in later.items():
+            setattr(self, name, value)
+
+    @validates("user_id")
+    def _same_account(self, _, value):
+        if self.partner is not None:
+            self.partner.user_id = value
+            for row in self.partner.roles:
+                row.user_id = value
+        return value
 
 
 class AstrologerApplication(Base):
@@ -108,6 +147,8 @@ class ConsultSession(Base):
     end_reason: Mapped[str] = mapped_column(String(20), default="", info=PERSONAL)
     heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime)
     user_present: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    intro: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # a paise-priced first session
+    wellbeing_at: Mapped[datetime | None] = mapped_column(DateTime)  # a distress phrase: no remedy suggestions
     astrologer_present: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     user_seen_at: Mapped[datetime | None] = mapped_column(DateTime)
     astrologer_seen_at: Mapped[datetime | None] = mapped_column(DateTime)
@@ -170,6 +211,7 @@ class Message(Base):
     sender: Mapped[str] = mapped_column(String(12), info=PERSONAL)  # user|astrologer
     client_id: Mapped[str] = mapped_column(String(40))
     body_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    held: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # for moderation, not delivered
     created_at: Mapped[datetime] = _when()
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime)
     read_at: Mapped[datetime | None] = mapped_column(DateTime)

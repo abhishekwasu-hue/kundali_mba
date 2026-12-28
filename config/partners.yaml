@@ -1,0 +1,23 @@
+# Service partners (PROMPT 17). Amounts are paise; commissions are basis points.
+# A per-role override on the partner (partner_roles.commission_bps) wins over the booking type's value.
+commission_bps:
+  session: 3000          # chat / voice / video
+  appointment: 3000
+  in_person: 3000
+  rite: 3000             # on dakshina; samagri and travel: docs/OPEN_QUESTIONS.md B900
+platform_fee_bps: 0      # platform service fee added for the customer (carries GST); owner sets it (B901)
+payout_cycle: weekly
+accept_hours: 12         # a purohit's time to accept before the booking goes to the next one
+proof_hours: 48          # online-sankalp and NRI bookings
+cancellation:            # shown before payment; the platform pays the same charge when it cancels
+  free_hours: 48
+  late_fee_bps: 0        # owner sets it (B902)
+  credit_cap_paise: 50000  # most promo credit the platform adds when the partner cancels late (B992)
+intro:
+  price_paise: 100
+  minutes: 5
+  sessions_per_customer: 1
+references_required: 2
+positive_references_needed: 1
+traditions: [rigvedi, yajurvedi, samavedi, atharvavedi, other]
+benefits: [web_benefitCustomers, web_benefitPayout, web_benefitFixedRates, web_benefitNoPressure]   # /join (string keys)

@@ -8,10 +8,11 @@ from backend.app.db import Consent, User, now
 # Published versions of each notice, oldest first; the last one is current. A new text gets a new version here.
 NOTICES: dict[str, tuple[str, ...]] = {
     "age": ("1",), "terms": ("1",), "privacy": ("1",), "storage": ("1",), "improve": ("1",), "marketing": ("1",),
-    "ai_assistant": ("1",), "whatsapp": ("1",),
+    "ai_assistant": ("1",), "whatsapp": ("1",), "email_updates": ("1",), "whatsapp_updates": ("1",),
 }  # fmt: skip
 # offered only while the module is on
-NOTICE_FLAG = {"ai_assistant": "assistant", "whatsapp": "whatsapp"}
+NOTICE_FLAG = {"ai_assistant": "assistant", "whatsapp": "whatsapp", "whatsapp_updates": "whatsapp",
+               "email_updates": "email_notices"}
 MAX_RECORDS = 100  # per account; the oldest withdrawn records go first
 
 

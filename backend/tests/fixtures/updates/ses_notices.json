@@ -1,0 +1,9 @@
+{
+ "bounce": {"notificationType": "Bounce", "mail": {"messageId": "REF"},
+   "bounce": {"bounceType": "Permanent", "bouncedRecipients": [{"emailAddress": "ADDRESS"}]}},
+ "transient": {"notificationType": "Bounce", "mail": {"messageId": "REF"},
+   "bounce": {"bounceType": "Transient", "bouncedRecipients": [{"emailAddress": "ADDRESS"}]}},
+ "complaint": {"notificationType": "Complaint", "mail": {"messageId": "REF"},
+   "complaint": {"complainedRecipients": [{"emailAddress": "ADDRESS"}]}},
+ "delivery": {"notificationType": "Delivery", "mail": {"messageId": "REF"}, "delivery": {}}
+}

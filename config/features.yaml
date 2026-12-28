@@ -50,3 +50,14 @@ report_complete: false
 # Detailed patrika: its KP and Lal Kitab sections (each order can also leave them out).
 detailed_kp: true
 detailed_lalkitab: true
+# Service partners, family services and trust (PROMPT 17). wellbeing_referral goes on once a counsellor has
+# approved config/wellbeing_phrases.yaml.
+partner_signup: false
+purohit_booking: false
+area_marketplace: false
+family_tithi: false
+family_board: false
+baby_names: false
+second_opinion: false
+prediction_diary: false
+wellbeing_referral: false

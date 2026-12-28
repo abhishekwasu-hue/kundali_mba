@@ -28,6 +28,25 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = ""
 
+    # subscription updates (change order 16, docs/OPS_EMAIL.md, docs/OPS_WHATSAPP.md). All empty = nothing is sent.
+    updates_file: str = ""  # empty = config/updates.yaml
+    email_provider: str = "smtp"  # "smtp" (the SMTP_* relay), "ses", or "fake" (tests only)
+    ses_region: str = ""
+    ses_smtp_user: str = ""
+    ses_smtp_password: str = ""
+    ses_from: str = ""
+    ses_configuration_set: str = ""
+    ses_sns_topic_arn: str = ""  # the only topic whose bounce and complaint notices are accepted
+    whatsapp_provider: str = "log"  # "log" (nothing is sent), "meta", or "fake" (tests only)
+    whatsapp_access_token: str = ""
+    whatsapp_phone_number_id: str = ""
+    whatsapp_business_account_id: str = ""
+    whatsapp_app_secret: str = ""  # signs Meta's webhooks
+    whatsapp_verify_token: str = ""  # the webhook's verification handshake
+    whatsapp_api_version: str = "v21.0"
+    fcm_project_id: str = ""
+    fcm_service_account_b64: str = ""  # the service account's JSON key file, base64
+
     # "rules": the report is composed from the interpretation library (the product's main path).
     # "llm": Claude rewords that same text; without a key, or when the call fails, the rules text is used.
     narrator_mode: str = "rules"

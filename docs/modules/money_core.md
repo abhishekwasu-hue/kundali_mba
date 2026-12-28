@@ -33,6 +33,9 @@ Each credit creates a lot (`path`, payment, remaining, promo flag). Spend order:
 | gateway on iOS | yes | no |
 | play | yes | yes, Android and web |
 | promo or referral | yes | no |
+| `session_credit` (PROMPT 17) | yes, human only | no |
+
+An AI-answered chat counts as digital goods (`ai_session`). `session_credit` policy: `docs/STORE_BILLING.md`.
 
 Refunds to source go to the lot's payment and cannot exceed what remains in it. A refund or chargeback made by the
 provider while that credit is held or spent is owed: whatever later returns to the lot goes to `suspense` (ledger kind

@@ -10,9 +10,10 @@ import math
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
+from backend.app.booking.models import IntroUse
 from backend.app.consult import earnings
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
@@ -28,6 +29,7 @@ from backend.app.money import billing as money_billing
 from backend.app.money import ledger
 from backend.app.money.models import LedgerEntry
 from backend.app.notify import notify
+from backend.app.partners.config import partners_config
 
 log = logging.getLogger(__name__)
 SIDES = ("user", "astrologer")
@@ -90,9 +92,15 @@ def elapsed_ms(s: ConsultSession, at: datetime) -> int:
     return s.active_ms + max(0, int((at - s.active_since) / timedelta(milliseconds=1)))
 
 
+def priced(s: ConsultSession, ms: int) -> tuple[int, int]:
+    """(billed seconds, paise) of `ms` of connected time."""
+    if s.intro:
+        return math.ceil(ms / 1000), s.rate_paise if ms > 0 else 0
+    return cost_of(s.rate_paise, s.billing_unit, ms)
+
+
 def running_cost(s: ConsultSession, at: datetime) -> tuple[int, int]:
-    return cost_of(s.rate_paise, s.billing_unit, min(elapsed_ms(s, at), cover_ms(
-        s.rate_paise, s.billing_unit, s.hold_paise)))  # fmt: skip
+    return priced(s, min(elapsed_ms(s, at), covered(s)))
 
 
 def _server_away(s: ConsultSession, cfg: dict, at: datetime) -> bool:
@@ -119,9 +127,51 @@ def require_route(db: Session, platform: str) -> None:
         raise HTTPException(409, "paymentPathBlocked")
 
 
-def balance(db: Session, user_id: str) -> int:
-    """Credit that may pay for a consultation: every lot may (money_core.md)."""
-    return sum(lot.remaining_paise for lot in ledger.open_lots(db, user_id))
+def balance(db: Session, user_id: str, product: str = "realtime_session", platform: str = "web") -> int:
+    """Credit that may pay for a consultation: every lot may, except that an AI-answered one is a digital item."""
+    return sum(lot.remaining_paise for lot in ledger.open_lots(db, user_id)
+               if ledger.may_buy(lot.funding_path, product, platform))  # fmt: skip
+
+
+def product_of(db: Session, astrologer_id: str) -> str:
+    ai = db.scalar(select(Astrologer.is_ai).where(Astrologer.id == astrologer_id))
+    return "ai_session" if ai else "realtime_session"
+
+
+# -- intro sessions: one fixed price for a few minutes; the astrologer earns nothing --------------------------
+
+
+def intros_left(db: Session, user_id: str) -> int:
+    """Intro sessions this customer may still open, across the platform. One that never billed does not count."""
+    used = select(func.count()).select_from(IntroUse).join(
+        ConsultSession, ConsultSession.id == IntroUse.session_id).where(
+        IntroUse.user_id == user_id,
+        or_(ConsultSession.state.in_(OPEN_STATES), ConsultSession.cost_paise > 0))  # fmt: skip
+    return max(0, partners_config()["intro"]["sessions_per_customer"] - db.scalar(used))
+
+
+def take_intro(db: Session, s: ConsultSession, at: datetime) -> None:
+    """Makes `s` (not yet added) an intro session, or refuses. The wallet lock makes this one at a time."""
+    ledger.lock_wallet(db, s.user_id)
+    a = db.get(Astrologer, s.astrologer_id)
+    if not a.intro_opt_in or a.is_ai:  # an AI-answered chat is a digital item and has no intro
+        raise HTTPException(409, "introNotOffered")
+    if not intros_left(db, s.user_id):
+        raise HTTPException(409, "introUsed")
+    s.intro, s.rate_paise = True, partners_config()["intro"]["price_paise"]
+    db.add(IntroUse(user_id=s.user_id, session_id=s.id, astrologer_id=s.astrologer_id, used_at=at))
+
+
+def minimum(db: Session, s: ConsultSession) -> int:
+    """What must be held to start."""
+    return s.rate_paise if s.intro else s.rate_paise * consult(db)["min_minutes"]
+
+
+def covered(s: ConsultSession, paise: int | None = None) -> int:
+    """How much connected time the hold (or `paise`) pays for."""
+    if s.intro:
+        return partners_config()["intro"]["minutes"] * 60000
+    return cover_ms(s.rate_paise, s.billing_unit, s.hold_paise if paise is None else paise)
 
 
 # -- request, accept, decline ---------------------------------------------------------------------------------
@@ -131,7 +181,7 @@ def request(db: Session, s: ConsultSession, at: datetime, hold: int | None = Non
     """A new row in `requested`. Nothing is held yet, but the person must be able to pay the minimum (`hold`: the
     amount an appointment already reserved, which stands even if the minimum was raised since)."""
     cfg = consult(db)
-    if balance(db, s.user_id) < (hold or s.rate_paise * cfg["min_minutes"]):
+    if balance(db, s.user_id, product_of(db, s.astrologer_id), s.platform) < (hold or minimum(db, s)):
         raise HTTPException(409, "walletBalanceLow")
     s.state, s.created_at, s.billing_unit = "requested", at, cfg["billing_unit"]
     db.add(s)
@@ -147,10 +197,10 @@ def accept(db: Session, s: ConsultSession, at: datetime, hold: int | None = None
     cfg = consult(db)
     if s.state != "requested" or at - s.created_at > timedelta(seconds=cfg["request_timeout_seconds"]):
         raise HTTPException(409, "sessionNotRequested")
-    hold = hold or s.rate_paise * cfg["min_minutes"]
+    hold = hold or minimum(db, s)
     try:
-        ledger.spend(db, s.user_id, hold, "realtime_session", s.platform, txn_id=s.id, other="session_hold",
-                     kind="hold")  # fmt: skip
+        ledger.spend(db, s.user_id, hold, product_of(db, s.astrologer_id), s.platform, txn_id=s.id,
+                     other="session_hold", kind="hold")  # fmt: skip
     except ledger.LedgerError as error:
         raise HTTPException(409, str(error)) from error
     s.hold_paise, s.accepted_at, s.heartbeat_at = hold, at, at
@@ -297,26 +347,29 @@ def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datet
 def _extend(db: Session, s: ConsultSession, needed_ms: int) -> int:
     """Grow the hold from the balance until it pays for `needed_ms`, as far as the balance goes. Returns the time
     the hold now pays for."""
-    covered = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise)
+    if s.intro:  # a fixed price for a fixed time: the hold never grows
+        return covered(s)
+    have = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise)
     if s.cap_paise:
         needed_ms = min(needed_ms, cover_ms(s.rate_paise, s.billing_unit, s.cap_paise))
-    if covered >= needed_ms:
-        return covered
+    if have >= needed_ms:
+        return have
     ledger.lock_wallet(db, s.user_id)
+    product = product_of(db, s.astrologer_id)
     step = s.rate_paise * consult(db)["extend_minutes"]
-    while covered < needed_ms:
-        part = min(balance(db, s.user_id), step)
+    while have < needed_ms:
+        part = min(balance(db, s.user_id, product, s.platform), step)
         if s.cap_paise:
             part = min(part, s.cap_paise - s.hold_paise)
         longer = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise + part)
-        if longer <= covered:
+        if longer <= have:
             break
-        ledger.spend(db, s.user_id, part, "realtime_session", s.platform, txn_id=s.id, other="session_hold",
+        ledger.spend(db, s.user_id, part, product, s.platform, txn_id=s.id, other="session_hold",
                      kind="hold")  # fmt: skip
         s.hold_paise += part
-        covered = longer
+        have = longer
     db.flush()
-    return covered
+    return have
 
 
 def release(db: Session, user_id: str, txn_id: str, amount: int) -> None:
@@ -352,7 +405,7 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime, by: str | Non
         elapsed = elapsed_ms(s, until)
         elapsed = min(elapsed, _extend(db, s, elapsed))
     s.active_ms, s.active_since, s.paused_at = elapsed, None, None
-    s.billed_seconds, s.cost_paise = cost_of(s.rate_paise, s.billing_unit, elapsed)
+    s.billed_seconds, s.cost_paise = priced(s, elapsed)
     ledger.lock_wallet(db, s.user_id)
     release(db, s.user_id, s.id, s.hold_paise - s.cost_paise)
     s.ended_at, s.end_reason = at, reason
@@ -397,7 +450,7 @@ def due(s: ConsultSession, cfg: dict, at: datetime) -> bool:
         return at - s.accepted_at > grace and not _awaited(s, at)
     if s.state == "paused":
         return at - s.paused_at > grace
-    left = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise) - elapsed_ms(s, at)
+    left = covered(s) - elapsed_ms(s, at)
     if s.end_by:
         left = min(left, int((s.end_by - at) / timedelta(milliseconds=1)))
     return left < cfg["low_balance_seconds"] * 1000
@@ -428,11 +481,12 @@ def tick(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
     else:
         used = elapsed_ms(s, at)
         wanted = used + cfg["low_balance_seconds"] * 1000
-        covered = _extend(db, s, wanted)
-        reserved = bool(s.cap_paise) and covered >= cover_ms(s.rate_paise, s.billing_unit, s.cap_paise)
-        if used >= covered:
-            return end(db, s, "reservedUsed" if reserved else "balanceExhausted", at)
-        left = covered - used
+        paid_for = _extend(db, s, wanted)
+        reserved = bool(s.cap_paise) and paid_for >= cover_ms(s.rate_paise, s.billing_unit, s.cap_paise)
+        if used >= paid_for:
+            reason = "introEnded" if s.intro else "reservedUsed" if reserved else "balanceExhausted"
+            return end(db, s, reason, at)
+        left = paid_for - used
         if s.end_by and (slot := int((s.end_by - at) / timedelta(milliseconds=1))) < left:
             left, reserved = slot, True
         low = left < cfg["low_balance_seconds"] * 1000

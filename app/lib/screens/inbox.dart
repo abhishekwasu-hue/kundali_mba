@@ -6,6 +6,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import 'money/common.dart';
 import 'account.dart';
 import 'pages.dart';
 
@@ -32,6 +33,29 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
     final l = context.l;
     final params = (n['params'] as Map?) ?? const {};
     if (n['code'] == 'deletionScheduled') return l.deletionScheduled(day(params['delete_after'], lang));
+    // payment notices say the amount, the date and the plan (change order 16, S4.2)
+    final plan = lookup(l, '${params['plan']}');
+    final amount = params['amount_paise'];
+    if (amount is int && n['code'] == 'preDebitNotice') {
+      return l.upd_in_preDebit(money(amount, lang), plan, day(params['at'], lang));
+    }
+    if (amount is int && n['code'] == 'paymentReceipt') {
+      return l.upd_in_receipt(money(amount, lang), '${params['invoice_number']}');
+    }
+    if (params['at'] != null && n['code'] == 'renewalReminder') {
+      return l.upd_in_renewal(plan, day(params['at'], lang));
+    }
+    String on() => formatDate('${params['on']}', lang);
+    switch (n['code']) {
+      case 'shraddhaReminder':
+        return l.p17NoteShraddha(on());
+      case 'sarvaPitruReminder':
+        return l.p17NoteSarvaPitru(on());
+      case 'familyReminder':
+        return l.p17NoteFamily(on());
+      case 'predictionDue':
+        return l.p17NotePrediction;
+    }
     final text = lookup(l, '${n['code']}');
     return text == l.somethingWrong ? l.otherMessage : text;
   }
@@ -42,6 +66,22 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
       setState(() => n['read_at'] = DateTime.now().toUtc().toIso8601String());
     }
     if (!mounted) return;
+    final messageId = (n['params'] as Map?)?['message_id'];
+    if (n['code'] == 'updateMessage' && messageId != null) context.push('/updates/$messageId');
+    if (n['code'] == 'questionAnswered') context.push('/updates/questions');
+    if (n['code'] == 'paymentReceipt') context.push('/invoices');
+    // the invitation link keeps its route after "#"
+    final invite = Uri.tryParse('${(n['params'] as Map?)?['invite_url']}')?.fragment ?? '';
+    if (n['code'] == 'memberInvite' && invite.startsWith('/updates/invite/')) context.push(invite);
+    if (const [
+      'preDebitNotice',
+      'renewalReminder',
+      'renewalSkipped',
+      'sampleEnding',
+      'dataDeletionNotice',
+    ].contains(n['code'])) {
+      context.push('/updates');
+    }
     final sessionId = (n['params'] as Map?)?['session_id'];
     if (sessionId != null) context.push('/consult/session/$sessionId');
     if (n['code'] == 'astrologerStatus' || n['code'] == 'interviewScheduled') context.push('/astrologer');
@@ -52,6 +92,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
     if (n['code'] == 'ticketAnswered') context.push('/help/tickets/${(n['params'] as Map?)?['ticket_id']}');
     if (n['code'] == 'deletionCancelledByStaff') context.push('/privacy-centre');
     if (n['code'] == 'storageWithdrawn') context.push('/consents');
+    if (n['code'] == 'shraddhaReminder' || n['code'] == 'sarvaPitruReminder') context.push('/family/ancestors');
+    if (n['code'] == 'familyReminder') context.push('/family/board');
+    if (n['code'] == 'predictionDue') context.push('/diary');
   }
 
   @override
@@ -90,7 +133,18 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
                           _words(n, lang),
                           style: n['read_at'] == null ? context.text.titleSmall : context.text.bodyMedium,
                         ),
-                        subtitle: Text(day(n['created_at'], lang)),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(day(n['created_at'], lang)),
+                            if (n['params'] case {'rite_key': final String rite}
+                                when n['code'] == 'shraddhaReminder' || n['code'] == 'sarvaPitruReminder')
+                              TextButton(
+                                onPressed: () => context.push('/rites/$rite/book'),
+                                child: Text(l.p17BookShraddha),
+                              ),
+                          ],
+                        ),
                         onTap: () => _open(n),
                       ),
                     ),

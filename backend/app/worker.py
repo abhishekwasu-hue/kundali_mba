@@ -1,10 +1,13 @@
 """Job loop: narrate queued kundlis and remove expired guest data. Runs as a thread inside the API, or alone."""
 
+import importlib
+import importlib.util
 import logging
 import threading
 import time
 
 from backend.app import alerts, db, notify, privacy, service
+from backend.app.booking import service as bookings
 from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, calls, earnings, retention
 from backend.app.consult.privacy import delete_blocker
@@ -12,6 +15,7 @@ from backend.app.money import core, reconcile, reports
 from backend.app.store import orders as store_orders
 from backend.app.vastu import privacy as vastu_privacy
 from backend.realtime.bus import publish_events
+from backend.updates import contract as updates
 
 log = logging.getLogger(__name__)
 privacy.DELETE_BLOCKERS.append(delete_blocker)
@@ -38,10 +42,20 @@ def _rooms(session) -> None:
         publish_events(calls.sync(session))
 
 
+def _reminders(session) -> None:
+    """Family tithi and prediction diary reminders (PROMPT 17 part 3)."""
+    for module, name in (("backend.app.family.service", "run_reminders"),
+                         ("backend.app.trust.service", "run_diary_reminders")):  # fmt: skip
+        if importlib.util.find_spec(module):
+            job = getattr(importlib.import_module(module), name)
+            _step(session, lambda s, job=job: (job(s, billing.clock()), s.commit()))
+
+
 def _purge(session) -> None:
     for job in (service.purge_expired, privacy.purge, lambda s: retention.purge(s, billing.clock()),
                 lambda s: earnings.scheduled(s, billing.clock()), store_orders.clear_addresses,
-                lambda s: vastu_privacy.purge(s, billing.clock()), reconcile.daily):  # fmt: skip
+                lambda s: vastu_privacy.purge(s, billing.clock()), bookings.purge, _reminders,
+                reconcile.daily):  # fmt: skip
         _step(session, job)
 
 
@@ -50,7 +64,7 @@ def send_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
     while not stop.is_set():
         try:
             with db.session() as session:
-                if _step(session, notify.run_one):
+                if any(_step(session, step) for step in (notify.run_one, updates.run_send_one)):
                     continue
         except Exception as error:
             log.error("outbox loop error: %s", type(error).__name__)
@@ -65,9 +79,11 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                 if time.monotonic() - last_purge > 3600:
                     last_purge = time.monotonic()  # first, so that a failing purge does not run in a loop
                     _step(session, _purge)
-                for job in (_rooms, _bill, appointments.run_due, store_orders.expire, store_orders.sweep_live):
+                for job in (_rooms, _bill, appointments.run_due, store_orders.expire, store_orders.sweep_live,
+                            bookings.run_due):
                     _step(session, job)
-                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
+                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one,
+                         updates.run_billing_one, updates.run_plan_one)
                 if any(_step(session, step) for step in steps):
                     continue
         except Exception:

@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, or_, select
 
 from backend.app import heavy as load
+from backend.app.config import get_settings
 from backend.app.db import Profile, User, now
 from backend.app.deps import DB, Me, client_of, require, write_limit
 from backend.app.flags import enabled, feature
@@ -20,6 +21,7 @@ from backend.app.money.models import (
     Entitlement,
     Invoice,
     Payment,
+    Quote,
     Refund,
     ReportOrder,
     Subscription,
@@ -27,8 +29,10 @@ from backend.app.money.models import (
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.trust import guard
 from backend.app.vastu import report as vastu_report
 from backend.narrator.schema import Lang
+from backend.updates import subscription
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["money"])
@@ -47,9 +51,9 @@ class Purchase(BaseModel):
 
 
 class QuoteIn(Purchase):
-    product: Literal["report", "subscription", "wallet_recharge"]
+    product: Literal["report", "subscription", "wallet_recharge", "session_credit"]
     product_id: str = Field("", max_length=32)
-    amount_paise: int | None = Field(None, gt=0, le=10_000_000)  # wallet recharge only
+    amount_paise: int | None = Field(None, gt=0, le=10_000_000)  # wallet recharge and session credit only
 
 
 class OrderIn(Purchase):
@@ -124,7 +128,7 @@ def selling(db, product: str, product_id: str = "") -> None:
     elif product == "report" and billing.catalogue(db).get(product_id, {}).get("format") == "complete":
         on = enabled(db, "paid_reports") and enabled(db, "report_complete")
     else:
-        on = any(enabled(db, name) for name in names[product])
+        on = any(enabled(db, name) for name in names["wallet_recharge" if product == "session_credit" else product])
     if not on:
         raise HTTPException(404, "featureOff")
 
@@ -156,7 +160,7 @@ def page(db, model, me: User, column, cursor: str | None, limit: int, view) -> d
 @router.post("/quotes", status_code=201, dependencies=[write_limit])
 def create_quote(db: DB, me: Me, body: QuoteIn):
     selling(db, body.product, body.product_id)
-    product_id = "" if body.product == "wallet_recharge" else body.product_id
+    product_id = "" if body.product in core.CREDIT else body.product_id
     quote = _quote(db, buyer(me), body.product, product_id, body, body.amount_paise)
     db.commit()
     view = billing.quote_view(quote)
@@ -176,7 +180,9 @@ def recharge(db: DB, me: Me, body: RechargeIn, key: Key = None):
     buyer(me)
 
     def work() -> dict:
-        quote = billing.take_quote(db, me.id, body.quote_id, "wallet_recharge", "")
+        found = db.get(Quote, body.quote_id)
+        product = "session_credit" if found and found.product_type == "session_credit" else "wallet_recharge"
+        quote = billing.take_quote(db, me.id, body.quote_id, product, "")
         return core.create_intent(db, me, quote)[1]
 
     return core.idempotent(db, me.id, "recharge", key, body.model_dump(), work)
@@ -385,6 +391,7 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
             raise HTTPException(422, "questionNeeded")
         data = decrypt(profile.data_enc)
         data["questions"] = [q.model_dump() for q in body.questions]
+        guard.screen_questions(db, me.id, [q.text for q in body.questions])
         made_from = {"profile": data, "as_of": str(now().date())}
         if item.get("format") in ("detailed", "complete"):
             made_from["detailed"] = {"chart_style": body.chart_style, "kp": body.kp, "lalkitab": body.lalkitab}
@@ -489,9 +496,15 @@ def order_pdf(
 
 @router.get("/plans", dependencies=[feature("subscriptions")])
 def list_plans(db: DB):
+    s = get_settings()
+    rate, _, _ = billing.tax_setup("subscription", s)
+    # config/billing.yaml lists the yearly plan of each tier first (change order 16, S4.6); `total_paise` has the GST
     return {"items": [
         {"id": key, "name": plan["name_key"], "price_paise": plan["price_paise"], "currency": "INR",
-         "period_days": plan["period_days"], "on_sale": bool(plan["price_paise"])}
+         "period_days": plan["period_days"], "on_sale": bool(plan["price_paise"]), "tier": plan.get("tier"),
+         "period": plan.get("period"), "grants": plan.get("grants", []), "max_profiles": plan.get("max_profiles", 1),
+         "questions_per_year": plan.get("questions_per_year", 0), "tax_rate_bps": rate,
+         "total_paise": billing.tax_of(plan["price_paise"], rate, s.tax_inclusive)[2] if plan["price_paise"] else None}
         for key, plan in billing.plans(db).items()
     ]}  # fmt: skip
 
@@ -499,6 +512,8 @@ def list_plans(db: DB):
 @router.post("/subscriptions", status_code=201, dependencies=[feature("subscriptions"), write_limit])
 def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
     buyer(me)
+    if "updates" in billing.plans(db).get(body.plan_id, {}).get("grants", []) and subscription.minor_self(db, me.id):
+        raise HTTPException(403, "ageNeeded")
 
     def work() -> dict:
         ledger.lock_wallet(db, me.id)  # one pending or live subscription per person
@@ -673,7 +688,8 @@ def reconciliation(db: DB, staff: Annotated[User, require("finance", "money.view
 @router.get("/admin/billing", dependencies=[require("admin", "money.config")])
 def billing_table(db: DB):
     config = billing.billing_config(db)
-    return {"routes": config["routes"], "play_user_choice": config["play_user_choice"]}
+    return {"routes": config["routes"], "play_user_choice": config["play_user_choice"],
+            "session_credit_gateway": config["session_credit_gateway"]}
 
 
 @router.put("/admin/billing/routes")
@@ -699,6 +715,19 @@ class ChoiceIn(BaseModel):
 @router.put("/admin/billing/user-choice")
 def put_user_choice(db: DB, staff: Owner, body: ChoiceIn):
     billing.set_setting(db, staff.id, "flag:play_user_choice", body.play_user_choice)
+    db.commit()
+    return billing_table(db)
+
+
+class SwitchIn(BaseModel):
+    platform: Literal["android", "ios"]
+    gateway: bool
+
+
+@router.put("/admin/billing/session-credit")
+def put_session_credit(db: DB, staff: Owner, body: SwitchIn):
+    """Off at once if a store asks (docs/STORE_BILLING.md)."""
+    billing.set_setting(db, staff.id, f"flag:session_credit_gateway_{body.platform}", body.gateway)
     db.commit()
     return billing_table(db)
 

@@ -5,7 +5,7 @@ import json
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Header, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select, update
 
@@ -14,7 +14,7 @@ from backend.app.consult import providers
 from backend.app.consult.common import adult
 from backend.app.consult.models import Astrologer
 from backend.app.db import User, now
-from backend.app.deps import DB, Me, require, write_limit
+from backend.app.deps import DB, Me, require, token_user, write_limit
 from backend.app.flags import any_feature, enabled, feature
 from backend.app.money import billing, core
 from backend.app.money.gateway import NotConfigured, get_gateway
@@ -22,6 +22,7 @@ from backend.app.money.routes import Platform, buyer, page
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store import content, orders, payouts, shipping
 from backend.app.store.models import LiveSession, PujaPartner, PujaSlot, StoreItem, StoreOrder
+from backend.app.trust import guard
 
 router = APIRouter(prefix="/api/v1", tags=["G"])
 Key = Annotated[str | None, Header(alias="Idempotency-Key")]
@@ -111,9 +112,12 @@ def item_view(db, row: StoreItem, lang: str) -> dict:
 
 
 @router.get("/store/items", dependencies=[any_feature("store", "puja")])
-def items(db: DB, lang: Lang = "mr", kind: Literal["physical", "puja"] = "physical"):
+def items(request: Request, db: DB, lang: Lang = "mr", kind: Literal["physical", "puja"] = "physical"):
     if not enabled(db, SWITCH[kind]):
         raise HTTPException(404, "featureOff")
+    found = token_user(db, request.headers.get("authorization", ""))
+    if found and guard.remedies_suppressed(db, found[0].id):  # a quiet period: nothing is offered for sale
+        return {"items": []}
     rows = db.scalars(select(StoreItem).where(StoreItem.kind == kind, StoreItem.active).order_by(StoreItem.created_at))
     return {"items": [item_view(db, row, lang) for row in rows]}
 

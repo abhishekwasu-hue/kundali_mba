@@ -84,6 +84,35 @@ en) with factor cards in the existing report, the answers, the detailed patrika 
 "Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
 Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.
 
+## Service partners, family services, trust (PROMPT_17, 2026-12-27)
+
+Built (contract: `docs/owner/PROMPT_17_PARTNERS_FAMILY_TRUST.md`; migration 0022):
+- Partners (A1-A4, A5A, A6, F1, F2): one `ServicePartner` with astrologer and purohit roles, registration that
+  resumes, references, temple authorisation, per-role approval and suspension, AI label, intro opt-in, marketplace,
+  district pages, `/join` in mr/hi/en, partner dashboard, rites catalogue.
+- Bookings and money (A5, E3): purohit and in-person bookings with offers, proof, confirmation, rating, refunds and
+  payouts; intro sessions; `session_credit` with an owner switch; TDS/TCS defaults (`docs/STORE_BILLING.md`).
+- Family (B1-B3): shraddha tithi by the Aparahna rule with an answer key, family board and calendar, baby names.
+- Trust (C, D, E): wellbeing card and quiet period, held partner messages with moderator release, second opinion,
+  prediction diary.
+- App and admin pages; review pack in `docs/review/` (rites, names, phrase lists, reminder texts, `/join`
+  screenshots). Every entry is hidden while its flag is off, and all nine flags are off.
+
+Not done: the paid astrologer review of a second opinion (B990); nothing was run on a real phone or against a real
+payment provider; the app screens were checked by widget tests with invented replies; no purohit, counsellor, lawyer,
+CA or native reader has checked the catalogue, names, phrase lists, `session_credit` routing or tax defaults.
+
+## Change order 16: subscription updates (PROMPT_16, 2026-12-27)
+
+Built (flags off): dated events per profile with an importance score; messages in mr, hi and en with a monthly digest
+and a birthday PDF, held until the owner approves each template; delivery by inbox, push (FCM), email (SES) and
+WhatsApp (Meta Cloud API) with consents, STOP, unsubscribe, limits and fallback; plans, free month, pre-debit notices,
+receipts and skip; written questions; settings, family consent and deletion; admin dashboard, template review, send
+history and kill switches; app screens. Simulation: `docs/review/subscription_templates/simulation.md`. Module note:
+`docs/modules/D_subscriptions.md`. Open: B800-B894.
+
+Not done: no live call to Razorpay, SES, Meta, FCM or the stores; no astrologer, lawyer or native-speaker review.
+
 ## Change order 18: complete patrika (PROMPT_18, 2026-12-27)
 
 Built: the complete patrika (95-105 A4 pages, flag `report_complete` off, not on sale until a price is set): chapter

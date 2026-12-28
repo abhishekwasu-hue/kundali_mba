@@ -20,9 +20,12 @@ class WalletScreen extends ConsumerStatefulWidget {
 }
 
 class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
-  static const _funding = {'promo': 'creditPromo', 'play': 'creditPlay'};
+  static const _funding = {'promo': 'creditPromo', 'play': 'creditPlay', 'session_credit': 'session'};
   Map<String, dynamic>? _quote;
   int _version = 0;
+
+  /// Money kept only for one-to-one sessions with a person (phones; a browser needs no such split).
+  bool _sessionsOnly = false;
 
   Future<void> _choose(int paise) async {
     final api = ref.read(apiProvider);
@@ -30,7 +33,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
       if (!await confirmAdult(context, api)) return;
       final quote = await api.write('/quotes', {
         'platform': ref.read(platformProvider),
-        'product': 'wallet_recharge',
+        'product': _sessionsOnly ? 'session_credit' : 'wallet_recharge',
         'amount_paise': paise,
       });
       if (mounted) setState(() => _quote = quote);
@@ -86,6 +89,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
                               '${switch (_funding[lot['funding']]) {
                                 'creditPromo' => l.creditPromo,
                                 'creditPlay' => l.creditPlay,
+                                'session' => l.p17SessionCredit,
                                 _ => l.creditAdded,
                               }}: ${money(lot['remaining_paise'], lang)}',
                             ),
@@ -97,12 +101,29 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
                 if (open)
                   Panel(
                     title: l.addMoney,
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final p in rechargePacks)
-                          OutlinedButton(onPressed: busy ? null : () => _choose(p), child: Text(money(p, lang))),
+                        if (ref.watch(platformProvider) != 'web')
+                          SwitchListTile(
+                            key: const ValueKey('sessionCredit'),
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(l.p17SessionCredit),
+                            subtitle: Text(l.p17SessionCreditHelp),
+                            value: _sessionsOnly,
+                            onChanged: (v) => setState(() {
+                              _sessionsOnly = v;
+                              _quote = null;
+                            }),
+                          ),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final p in rechargePacks)
+                              OutlinedButton(onPressed: busy ? null : () => _choose(p), child: Text(money(p, lang))),
+                          ],
+                        ),
                       ],
                     ),
                   ),

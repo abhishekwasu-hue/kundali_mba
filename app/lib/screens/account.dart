@@ -466,6 +466,9 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> with Busy {
                   children: [
                     for (final p in [
                       ..._purposes,
+                      // offered while the module is on; one already given can always be withdrawn
+                      if (ref.watch(flagProvider('email_notices')) || given.contains('email_updates')) 'email_updates',
+                      if (ref.watch(flagProvider('whatsapp')) || given.contains('whatsapp_updates')) 'whatsapp_updates',
                       if (ref.watch(flagProvider('assistant'))) 'ai_assistant',
                       if (ref.watch(flagProvider('whatsapp'))) 'whatsapp',
                     ])

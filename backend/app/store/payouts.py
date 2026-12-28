@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from backend.app.booking.models import ServiceBooking
 from backend.app.config import get_settings
 from backend.app.consult.config import consult
 from backend.app.consult.models import Payout
@@ -60,6 +61,11 @@ def accrue(db: Session, payment: Payment | None, row: StoreOrder) -> PartnerEarn
 def sync(db: Session, payment: Payment) -> None:
     """The partner's share of the refunds made is taken back, or given again when a refund turns out not to have
     happened. Safe to run any number of times. The caller has locked the payment."""
+    if db.scalar(select(StoreOrder.kind).where(StoreOrder.id == payment.target_id)) == "booking":
+        from backend.app.booking import service  # it uses this module
+
+        service.sync(db, payment, payment.target_id)
+        return
     earning = db.scalars(select(PartnerEarning).where(PartnerEarning.order_id == payment.target_id)
                          .with_for_update().execution_options(populate_existing=True)).first()  # fmt: skip
     if earning is None:
@@ -115,24 +121,37 @@ def _set_status(db: Session, payout: PartnerPayout, status: str) -> None:
     db.flush()
 
 
+def _tds(db: Session, partner_id: str, total: int, cfg: dict, at: datetime) -> int:
+    """A partner who registered themselves is taxed as the individual they are (threshold with a PAN, higher rate
+    without); a partner staff added keeps the flat rate."""
+    owner = db.get(PujaPartner, partner_id).service_partner_id
+    if not owner:
+        return total * cfg["tds_bps"] // 10000
+    from backend.app.consult import earnings  # it uses this module
+
+    return earnings.tds_for(db, owner, True, total, cfg, at)
+
+
 def create_payouts(db: Session, at: datetime) -> list[PartnerPayout]:
     """One pending payout per partner with bank details and enough money past the window. TDS and TCS are the
     rates of the astrologer payout settings. The caller commits."""
     accrue_due(db)
     cfg = consult(db)["payout"]
     made = []
+    disputed = set(db.scalars(select(ServiceBooking.order_id).where(ServiceBooking.status == "disputed")))
     for partner_id in db.scalars(select(PujaPartner.id).where(PujaPartner.bank_enc != "").order_by(PujaPartner.id)):
         db.get(PujaPartner, partner_id, with_for_update=True, populate_existing=True)
         query = select(PartnerEarning).where(
             PartnerEarning.partner_id == partner_id,
             PartnerEarning.net_paise - PartnerEarning.reversed_paise != PartnerEarning.paid_paise)  # fmt: skip
         rows = [e for e in db.scalars(query.with_for_update().execution_options(populate_existing=True))
-                if outstanding(e) < 0 or (e.available_at <= at and not refund_pending(db, e.order_id))]  # fmt: skip
+                if outstanding(e) < 0 or (e.available_at <= at and e.order_id not in disputed
+                                          and not refund_pending(db, e.order_id))]  # fmt: skip
         total = sum(outstanding(e) for e in rows)
         if total <= 0 or total < cfg["min_paise"]:
             continue
         payout = PartnerPayout(id=new_id(), partner_id=partner_id, amount_paise=total,
-                               tds_paise=total * cfg["tds_bps"] // 10000,
+                               tds_paise=_tds(db, partner_id, total, cfg, at),
                                tcs_paise=total * cfg["tcs_bps"] // 10000, status="pending")  # fmt: skip
         db.add(payout)
         for earning in rows:

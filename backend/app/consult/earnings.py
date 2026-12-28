@@ -9,6 +9,7 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from backend.app.booking.models import ServiceBooking
 from backend.app.config import get_settings
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
@@ -27,6 +28,7 @@ from backend.app.money import ledger
 from backend.app.money.gateway import NotConfigured, Rejected, get_gateway
 from backend.app.money.models import CreditLot, LedgerEntry, PaymentEvent, ReconciliationAlert
 from backend.app.notify import notify
+from backend.app.partners.models import ServicePartner
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store.payouts import claim_reference, normalised
 
@@ -59,12 +61,14 @@ def commission_bps(db: Session, astrologer: Astrologer) -> int:
 def settle(db: Session, s: ConsultSession) -> None:
     """Held money of an ended session becomes the platform's commission and the astrologer's earning."""
     if s.cost_paise:
-        earn(db, db.get(Astrologer, s.astrologer_id), s.id, s.cost_paise, s.ended_at)
+        earn(db, db.get(Astrologer, s.astrologer_id), s.id, s.cost_paise, s.ended_at,
+             0 if not s.intro else 10000)
 
 
-def earn(db: Session, astrologer: Astrologer, ref: str, gross: int, at: datetime) -> None:
+def earn(db: Session, astrologer: Astrologer, ref: str, gross: int, at: datetime, all_bps: int = 0) -> None:
     """`gross` held under `ref` (a session, or an appointment with a fee) is split and recorded."""
-    commission = (gross * commission_bps(db, astrologer) + 5000) // 10000
+    # `all_bps`: an intro session, where the astrologer earns nothing
+    commission = (gross * (all_bps or commission_bps(db, astrologer)) + 5000) // 10000
     net = gross - commission
     _post(db, [("session_hold", -gross), ("astro_payable", net), ("revenue", commission)], "session_settle", ref)
     window = timedelta(days=consult(db)["dispute_window_days"])
@@ -188,19 +192,27 @@ def financial_year_start(at: datetime) -> datetime:
 
 
 def _tds(db: Session, astrologer: Astrologer, method: str, total: int, cfg: dict, at: datetime) -> int:
-    """TDS to withhold from a payout of `total`. The higher rate applies to a bank payout without a PAN (with Route
-    the gateway holds the PAN). With a yearly threshold, nothing is withheld until the year's payouts pass it, then
-    what was not withheld on the earlier ones is caught up (`astrologer` is locked)."""
+    """TDS to withhold from an astrologer's payout of `total` (`astrologer` is locked). With Route the gateway holds
+    the PAN."""
+    return tds_for(db, astrologer.partner_id, method == "bank", total, cfg, at, astrologer.pan_enc)
+
+
+def tds_for(db: Session, service_partner_id: str, by_bank: bool, total: int, cfg: dict, at: datetime,
+            pan: str | None = None) -> int:  # fmt: skip
+    """TDS of one person's payout. A bank payout without a PAN is taxed at the higher rate from the first rupee. With
+    a PAN, nothing is withheld until the year's payouts (of both kinds) pass the threshold, then what was not withheld
+    on the earlier ones is caught up."""
     rate = cfg["tds_bps"]
-    if method == "bank" and not astrologer.pan_enc:
+    pan = pan or db.scalar(select(ServicePartner.pan_enc).where(ServicePartner.id == service_partner_id))
+    no_pan = by_bank and not pan
+    if no_pan:
         rate = max(rate, cfg.get("tds_no_pan_bps", 0))
     threshold = cfg.get("tds_threshold_paise", 0)
-    if not threshold:
+    if not threshold or (no_pan and cfg.get("tds_no_pan_bps", 0)):
         return total * rate // 10000
-    query = select(func.coalesce(func.sum(Payout.amount_paise), 0), func.coalesce(func.sum(Payout.tds_paise), 0))
-    before, withheld = db.execute(query.where(
-        Payout.astrologer_id == astrologer.id, Payout.created_at >= financial_year_start(at),
-        Payout.status.in_(("pending", "processing", "paid")))).one()  # fmt: skip
+    from backend.app.booking.service import payout_total  # it uses this module
+
+    before, withheld = payout_total(db, service_partner_id, financial_year_start(at))
     if before + total <= threshold:
         return 0
     return max(0, (before + total) * rate // 10000 - withheld)
@@ -258,7 +270,8 @@ def create_payouts(db: Session, at: datetime) -> list[Payout]:
         if astrologer.kyc_status != "verified":  # the bank details changed just now
             continue
         disputed = select(Dispute.session_id).where(Dispute.status == "open")
-        rows = _owed(db, astrologer.id, Earning.session_id.not_in(disputed),
+        bookings = select(ServiceBooking.id).where(ServiceBooking.status == "disputed")  # in-person consultations
+        rows = _owed(db, astrologer.id, Earning.session_id.not_in(disputed), Earning.session_id.not_in(bookings),
                      or_(Earning.available_at <= at, Earning.net_paise - Earning.reversed_paise < Earning.paid_paise))
         total = sum(outstanding(e) for e in rows)
         if total > 0 and total >= cfg["min_paise"]:

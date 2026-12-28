@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../trust/trust.dart' show quietProvider;
 import '../../api.dart';
 import '../../generated/strings.g.dart';
 import '../consult/common.dart';
@@ -37,9 +38,10 @@ final holdingsProvider = FutureProvider.autoDispose<Set<String>>((ref) async {
     has('/me/wallet', (r) => (r['balance_paise'] as int? ?? 0) > 0),
     has('/sessions', items),
     has('/store/orders', items),
+    has('/bookings?as=user', items),
   ]);
   return {
-    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet', 'consults', 'orders'].indexed)
+    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet', 'consults', 'orders', 'bookings'].indexed)
       if (held[i]) name,
   };
 });
@@ -71,10 +73,12 @@ class MoneyLinks extends ConsumerWidget {
     final consult = consultOpen(ref);
     final store = ref.watch(flagProvider('store'));
     final puja = ref.watch(flagProvider('puja'));
+    // after words of distress nothing is offered for sale; the orders already placed stay reachable
+    final quiet = ref.watch(quietProvider).value ?? false;
     final live = ref.watch(flagProvider('live_sessions'));
     final entries = [
-      if (store) (Icons.storefront_outlined, l.storeTitle, '/store'),
-      if (puja) (Icons.temple_hindu_outlined, l.pujaTitle, '/puja'),
+      if (store && !quiet) (Icons.storefront_outlined, l.storeTitle, '/store'),
+      if (puja && !quiet) (Icons.temple_hindu_outlined, l.pujaTitle, '/puja'),
       if (live) (Icons.live_tv_outlined, l.liveTitle, '/live'),
       if (store || puja || held.contains('orders')) (Icons.shopping_bag_outlined, l.storeOrders, '/store/orders'),
       if (consult) (Icons.forum_outlined, l.consultTitle, '/consult'),
@@ -83,7 +87,9 @@ class MoneyLinks extends ConsumerWidget {
       if (reports || held.contains('reports')) (Icons.library_books_outlined, l.myReports, '/reports/library'),
       if (plans) (Icons.workspace_premium_outlined, l.plans, '/plans'),
       if (held.contains('subscription')) (Icons.autorenew, l.mySubscription, '/subscription'),
+      if (plans || held.contains('subscription')) (Icons.notifications_active_outlined, l.upd_title, '/updates'),
       if (recharge || held.contains('wallet')) (Icons.account_balance_wallet_outlined, l.wallet, '/wallet'),
+      if (held.contains('bookings')) (Icons.event_note_outlined, l.p17MyBookings, '/bookings'),
       if (held.contains('invoices')) (Icons.receipt_long_outlined, l.invoices, '/invoices'),
     ];
     if (entries.isEmpty) return const SizedBox.shrink();

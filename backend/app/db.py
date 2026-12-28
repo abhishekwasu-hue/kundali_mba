@@ -336,7 +336,12 @@ def session() -> Session:
     return (_factory or init_engine())()
 
 
+from backend.app.booking import models as _booking  # noqa: E402, F401 - purohit and in-person bookings
 from backend.app.consult import models as _consult  # noqa: E402, F401 - the consultation tables too
+from backend.app.family import models as _family  # noqa: E402, F401 - family services
 from backend.app.money import models as _money  # noqa: E402, F401 - the money tables share this metadata
+from backend.app.partners import models as _partners  # noqa: E402, F401 - service partners
 from backend.app.staff import models as _staff  # noqa: E402, F401 - support and staff tables too
 from backend.app.store import models as _store  # noqa: E402, F401 - store, puja and live-session tables
+from backend.app.trust import models as _trust  # noqa: E402, F401 - wellbeing, second opinion, diary
+from backend.updates import models as _updates  # noqa: E402, F401 - the subscription service's tables
