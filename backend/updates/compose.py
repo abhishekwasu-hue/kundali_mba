@@ -141,7 +141,8 @@ def _claim(db: Session, profile_id: str, user_id: str, today: date, eligible: bo
     return taken == 1
 
 
-def _plan(db: Session, profile_id: str, user_id: str, data_enc: str, today: date, at: datetime) -> None:
+def _plan(db: Session, profile_id: str, user_id: str, relation: str, data_enc: str, today: date,
+          at: datetime) -> None:  # fmt: skip
     state = db.get(UpdateState, profile_id, populate_existing=True)
     user = db.get(User, user_id)
     prefs = contract.preferences(db, user_id)
@@ -160,7 +161,9 @@ def _plan(db: Session, profile_id: str, user_id: str, data_enc: str, today: date
                              mercury=prefs.mercury_station)  # fmt: skip
     if "birthday" not in contract.grants(db, user_id, at):  # the annual chart is part of the higher plans
         events = [e for e in events if e.kind != "birthday"]
-    writer = Writer(chart, prefs.lang, str(profile.get("name", "")), seed=profile_id)
+    name = str(profile.get("name", ""))
+    named = relation != "self" or "family" in contract.grants(db, user_id, at)
+    writer = Writer(chart, prefs.lang, name, seed=profile_id, person=name if named else "")
     month = (UpdateMessage.profile_id == profile_id, UpdateMessage.send_on >= today.replace(day=1),
              UpdateMessage.send_on <= month_end(today))  # fmt: skip
     used = set(memory["used"])
@@ -168,15 +171,17 @@ def _plan(db: Session, profile_id: str, user_id: str, data_enc: str, today: date
     for slot in plan_month(events, start, prefs.max_per_month):
         if not today - timedelta(days=CATCH_UP_DAYS) <= slot.send_on <= today:
             continue
-        keys = [f"{e.key}@{slot.send_on:%Y-%m}" for e in slot.events]
-        keys += [f"digest@{slot.send_on:%Y-%m}"] if slot.digest else []
-        if set(keys) <= used:
+        fresh = [(k, d) for k, d in slot.dues if f"{k}@{d.isoformat()}" not in used]
+        slot.events = [e for e in slot.events if any(k == e.key for k, _ in fresh)]
+        digest_key = f"digest@{slot.send_on:%Y-%m}"
+        slot.digest = slot.digest and digest_key not in used
+        if not (slot.events or slot.digest):
             continue
-        slot.events = [e for e in slot.events if f"{e.key}@{slot.send_on:%Y-%m}" not in used]
-        slot.digest = slot.digest and f"digest@{slot.send_on:%Y-%m}" not in used
-        count, last = db.execute(select(func.count(), func.max(UpdateMessage.send_on)).where(*month)).one()
+        keys = [f"{k}@{d.isoformat()}" for k, d in fresh] + ([digest_key] if slot.digest else [])
+        count = db.scalar(select(func.count()).where(*month))
+        last = db.scalar(select(func.max(UpdateMessage.send_on)).where(UpdateMessage.profile_id == profile_id))
         if count >= prefs.max_per_month or (last is not None and slot.send_on < last + merge):
-            continue  # the cap, and no two messages of a month closer than the merge window
+            continue  # the cap, and no two messages closer than the merge window, across months too
         message_id = uuid.uuid4().hex
         message = writer.message(slot, events, message_id)
         if problems := validate(message):
@@ -195,7 +200,7 @@ def _plan(db: Session, profile_id: str, user_id: str, data_enc: str, today: date
             _send(db, row, at)
         used.update(keys)
     # keys of past months are of no more use
-    memory["used"] = sorted(k for k in used if k.rsplit("@", 1)[1] >= f"{today:%Y-%m}")
+    memory["used"] = sorted(k for k in used if k.rsplit("@", 1)[1][:7] >= f"{today:%Y-%m}")
     state.data_enc = encrypt(memory)
 
 
@@ -212,11 +217,12 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     if profile is None:
         return False
     profile_id, user_id, data_enc = profile.id, profile.user_id, profile.data_enc
+    relation = profile.relation
     eligible = profile_id in contract.eligible_profiles(db, user_id, at)
     if not _claim(db, profile_id, user_id, today, eligible) or not eligible:
         return True
     try:
-        _plan(db, profile_id, user_id, data_enc, today, at)
+        _plan(db, profile_id, user_id, relation, data_enc, today, at)
         db.commit()
     except Exception as error:  # one bad profile must not stop the others
         db.rollback()
@@ -237,7 +243,7 @@ def forget_unsent(db: Session, profile_id: str) -> None:
     for message in unsent:
         data = decrypt(message.data_enc)
         month = f"{message.send_on:%Y-%m}"
-        freed |= {f"{Event(**e).key}@{month}" for e in data.get("events", [])}
+        freed |= {f"{Event(**e).key}@{month}" for e in data.get("events", [])}  # every lead day of the month
         if message.send_on.day == contract.config()["messages"]["digest_day"]:
             freed.add(f"digest@{month}")
         db.execute(update(UpdateSend).where(UpdateSend.message_id == message.id, UpdateSend.status == "queued")
@@ -245,7 +251,7 @@ def forget_unsent(db: Session, profile_id: str) -> None:
         db.delete(message)
     if state:
         memory = decrypt(state.data_enc)
-        memory["used"] = [k for k in memory["used"] if k not in freed]
+        memory["used"] = [k for k in memory["used"] if not any(k.startswith(f) for f in freed)]
         state.data_enc = encrypt(memory)
 
 

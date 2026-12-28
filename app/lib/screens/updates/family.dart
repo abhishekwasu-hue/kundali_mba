@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +21,6 @@ class UpdateFamilyScreen extends ConsumerStatefulWidget {
 
 class _FamilyState extends ConsumerState<UpdateFamilyScreen> with Busy {
   int _version = 0;
-  String? _invite;
 
   Future<(List<Map<String, dynamic>>, Map<String, Map>)> _load() async {
     final api = ref.read(apiProvider);
@@ -39,16 +37,10 @@ class _FamilyState extends ConsumerState<UpdateFamilyScreen> with Busy {
       context: context,
       builder: (_) => _MemberDialog('${profile['name']}'),
     );
-    if (body == null) return;
-    await run(() async {
-      final reply = await ref.read(apiProvider).put('/updates/family/${profile['id']}', body);
-      if (mounted) {
-        setState(() {
-          _invite = reply['invite_url'] as String?;
-          _version++;
-        });
-      }
-    });
+    if (body == null || !mounted) return;
+    final done = body['is_minor'] == true ? null : context.l.upd_inviteSent;
+    final sent = await run(() => ref.read(apiProvider).put('/updates/family/${profile['id']}', body), done: done);
+    if (sent && mounted) setState(() => _version++);
   }
 
   @override
@@ -66,24 +58,6 @@ class _FamilyState extends ConsumerState<UpdateFamilyScreen> with Busy {
       child: PageBody(
         maxWidth: 700,
         children: [
-          if (_invite != null)
-            Panel(
-              title: l.upd_inviteLink,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SelectableText(_invite!),
-                  TextButton.icon(
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: _invite!));
-                      if (mounted) toast(l.upd_copied);
-                    },
-                    icon: const Icon(Icons.copy),
-                    label: Text(l.upd_copy),
-                  ),
-                ],
-              ),
-            ),
           AccountGate(
             builder: (context) => Loader<(List<Map<String, dynamic>>, Map<String, Map>)>(
               id: '$_version',
@@ -154,7 +128,9 @@ class _MemberDialogState extends State<_MemberDialog> {
     super.dispose();
   }
 
-  bool get _ready => _permission && (!_minor || (_parent.text.trim().isNotEmpty && _relation.text.trim().isNotEmpty));
+  bool get _ready =>
+      _permission &&
+      (_minor ? _parent.text.trim().isNotEmpty && _relation.text.trim().isNotEmpty : _contact.text.trim().isNotEmpty);
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +179,7 @@ class _MemberDialogState extends State<_MemberDialog> {
               : () => Navigator.pop(context, <String, dynamic>{
                   'permission': true,
                   'is_minor': _minor,
-                  if (!_minor && _contact.text.trim().isNotEmpty) 'contact': _contact.text.trim(),
+                  if (!_minor) 'contact': _contact.text.trim(),
                   if (_minor) 'parent_name': _parent.text.trim(),
                   if (_minor) 'parent_relation': _relation.text.trim(),
                 }),
@@ -225,7 +201,21 @@ class InviteScreen extends ConsumerStatefulWidget {
 }
 
 class _InviteState extends ConsumerState<InviteScreen> with Busy {
-  bool _agreed = false, _done = false, _withdrawn = false;
+  bool _agreed = false, _done = false, _withdrawn = false, _codeSent = false;
+  final _code = TextEditingController();
+
+  String get _path => '/updates/invites/${Uri.encodeComponent(widget.token)}';
+
+  Future<(Map<String, dynamic>, Map<String, dynamic>)> _load(String lang) async {
+    final api = ref.read(apiProvider);
+    return (await api.read('/updates/notice', query: {'lang': lang}, auth: true), await api.read(_path, auth: true));
+  }
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -247,50 +237,71 @@ class _InviteState extends ConsumerState<InviteScreen> with Busy {
               ],
             )
           else
-            Loader<Map<String, dynamic>>(
+            Loader<(Map<String, dynamic>, Map<String, dynamic>)>(
               id: lang,
-              load: () => ref.read(apiProvider).read('/updates/notice', query: {'lang': lang}, auth: true),
-              builder: (context, notice) => Panel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    NoticeSections(notice),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(l.upd_inviteAgree),
-                      value: _agreed,
-                      onChanged: (v) => setState(() => _agreed = v ?? false),
-                    ),
-                    FilledButton(
-                      onPressed: !_agreed || busy
-                          ? null
-                          : () async {
-                              final sent = await run(
-                                () => ref.read(apiProvider).write(
-                                  '/updates/invites/${Uri.encodeComponent(widget.token)}',
-                                  {'consent': true, 'version': notice['version']},
-                                ),
-                              );
-                              if (sent && mounted) setState(() => _done = true);
-                            },
-                      child: Text(l.agree),
-                    ),
-                  ],
-                ),
-              ),
+              load: () => _load(lang),
+              builder: (context, data) {
+                final (notice, invite) = data;
+                return Panel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(l.upd_inviteBy('${invite['invited_by']}', '${invite['about']}')),
+                      NoticeSections(notice),
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(l.upd_inviteAgree('${invite['invited_by']}')),
+                        value: _agreed,
+                        onChanged: (v) => setState(() => _agreed = v ?? false),
+                      ),
+                      OutlinedButton(
+                        onPressed: busy
+                            ? null
+                            : () async {
+                                final sent = await run(
+                                  () => ref.read(apiProvider).write('$_path/code', const {}),
+                                  done: l.upd_codeSent,
+                                );
+                                if (sent && mounted) setState(() => _codeSent = true);
+                              },
+                        child: Text(l.upd_sendCode),
+                      ),
+                      if (_codeSent)
+                        TextField(
+                          key: const ValueKey('code'),
+                          controller: _code,
+                          keyboardType: TextInputType.number,
+                          maxLength: 6,
+                          decoration: InputDecoration(labelText: l.upd_inviteCode),
+                          onChanged: (_) => setState(() {}),
+                        ),
+                      FilledButton(
+                        onPressed: !_agreed || _code.text.trim().length != 6 || busy
+                            ? null
+                            : () async {
+                                final sent = await run(
+                                  () => ref.read(apiProvider).write(_path, {
+                                    'consent': true,
+                                    'version': notice['version'],
+                                    'code': _code.text.trim(),
+                                  }),
+                                );
+                                if (sent && mounted) setState(() => _done = true);
+                              },
+                        child: Text(l.agree),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           if (!_withdrawn)
             TextButton(
               onPressed: busy
                   ? null
                   : () async {
-                      final sent = await run(
-                        () => ref.read(apiProvider).write(
-                          '/updates/invites/${Uri.encodeComponent(widget.token)}',
-                          const {'consent': false},
-                        ),
-                      );
+                      final sent = await run(() => ref.read(apiProvider).write(_path, const {'consent': false}));
                       if (sent && mounted) setState(() => _withdrawn = true);
                     },
               child: Text(l.upd_inviteWithdraw),

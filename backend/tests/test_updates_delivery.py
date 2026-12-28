@@ -98,7 +98,8 @@ def message(uid="u1", mid="m1", *, private=False, pdf=False, template="update_ad
     data = contract.Message(
         kind="ad_change", lang="en", send_on=AT.date(), events=[], templates=["t1"], title="A new sub-period",
         short="A new sub-period begins.", blocks=blocks, whatsapp_template=template, pdf=pdf,
-        whatsapp_vars={"name": "Asha", "dates": "2027", "lord": "Jupiter", "meaning": "Study\nwell."},
+        whatsapp_vars={"name": "Asha", "dates": "2027", "lord": "Jupiter", "meaning": "Study\nwell.",
+                       "action": "Plan.", "note": "Lagna."},
         link_path=f"/updates/{mid}",
     )  # fmt: skip
     with db.session() as s:
@@ -154,10 +155,10 @@ def meta(client, payload: dict, secret="app-secret"):
     return client.post("/api/v1/webhooks/whatsapp", content=raw, headers={"x-hub-signature-256": signature})
 
 
-def inbound(client, body: str, mid="wamid.in1", sender=PHONE.lstrip("+")):
+def inbound(client, body: str, mid="wamid.in1", sender: str = ""):
     payload = fixture("meta_webhooks.json")["text"]
     sent = payload["entry"][0]["changes"][0]["value"]["messages"][0]
-    sent["id"], sent["text"]["body"], sent["from"] = mid, body, sender
+    sent["id"], sent["text"]["body"], sent["from"] = mid, body, sender or PHONE.lstrip("+")
     assert meta(client, payload).status_code == 200
 
 
@@ -185,7 +186,7 @@ def test_a_message_goes_once_on_each_chosen_channel(client):
     assert "SECRET" not in sent["subject"] + sent["text"] + sent["html"] and "BPHS 1" in sent["text"]
     [posted] = whatsapp.FAKE.posted
     values = [p["text"] for p in posted["template"]["components"][0]["parameters"]]
-    assert values == ["Asha", "2027", "Jupiter", "Study well.", "https://example.com/#/updates/m1"]
+    assert values == ["Asha", "2027", "Jupiter", "Study well.", "Plan.", "Lagna.", "https://example.com/#/updates/m1"]
     assert "SECRET" not in json.dumps(posted)
 
 

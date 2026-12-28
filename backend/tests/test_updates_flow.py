@@ -92,7 +92,7 @@ def test_from_an_event_to_the_app_page(client, user, admin, monkeypatch):
     assert all(sum(m["send_on"][:7] == month for m in stored.values()) <= config()["messages"]["max_per_month"]
                for month in {m["send_on"][:7] for m in stored.values()})  # fmt: skip
     templates = [p for p in whatsapp.FAKE.posted if p["type"] == "template"]
-    link = templates[0]["template"]["components"][0]["parameters"][4]["text"]
+    link = templates[0]["template"]["components"][0]["parameters"][6]["text"]
     assert link.startswith("https://app.example.com/#/updates/") and link.rsplit("/", 1)[1] in stored
     assert "https://app.example.com/#/updates/" in email_providers.FAKE.sent[0]["text"]
 

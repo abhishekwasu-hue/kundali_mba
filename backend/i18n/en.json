@@ -2087,11 +2087,13 @@
  "upd_memberDeclined": "The member declined.",
  "upd_memberWithdrawn": "Consent was withdrawn.",
  "upd_noMembers": "Save a family member's kundli first.",
- "upd_inviteLink": "Give the member this invitation link:",
- "upd_copy": "Copy the link",
- "upd_copied": "Link copied.",
+ "upd_inviteSent": "The invitation was sent to the member's email or phone.",
+ "upd_inviteBy": "{inviter} invited you, for the chart of {about}.",
+ "upd_sendCode": "Send me a code",
+ "upd_codeSent": "The code was sent.",
+ "upd_inviteCode": "6-digit code",
  "upd_inviteTitle": "Family invitation",
- "upd_inviteAgree": "I consent to receive updates based on my chart.",
+ "upd_inviteAgree": "I consent to messages based on my chart being prepared and sent to {inviter}.",
  "upd_inviteDone": "Thank you. Your consent is recorded.",
  "upd_ask": "Ask",
  "upd_askHint": "Your question",
@@ -2159,5 +2161,9 @@
  "adm_f_collected_paise": "Collected",
  "adm_f_refunded_paise": "Refunded",
  "adm_f_est_fee_paise": "Estimated fee",
- "adm_f_est_net_paise": "Estimated net"
+ "adm_f_est_net_paise": "Estimated net",
+ "contactNeeded": "Enter the member's email address or phone number.",
+ "ownContact": "That is your own email or phone; enter the member's own.",
+ "contactUnreachable": "We could not send a message to that address now.",
+ "codeNeeded": "Enter the code that was sent to you."
 }

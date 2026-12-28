@@ -14,6 +14,7 @@ class Slot:
     send_on: date
     events: list[Event] = field(default_factory=list)
     digest: bool = False
+    dues: list[tuple[str, date]] = field(default_factory=list)  # (event key, the lead day it was due), for dedup
 
     @property
     def kind(self) -> str:
@@ -33,7 +34,8 @@ def month_end(day: date) -> date:
 
 def plan_month(events: list[Event], since: date, cap: int) -> list[Slot]:
     """The messages from `since` to the end of its month. Send days closer than merge_within_days to the first day of a
-    message join it; at most `cap` messages (the digest included) are kept, the most important ones."""
+    message join it; at most `cap` messages (the digest included) are kept, the most important ones. No message is
+    planned in the last days of a month (it goes early), so that the next month's digest keeps its distance."""
     cfg = config()["messages"]
     last, merge = month_end(since), timedelta(days=cfg["merge_within_days"])
     items: list[tuple[date, float, str, Event | None]] = []
@@ -41,14 +43,18 @@ def plan_month(events: list[Event], since: date, cap: int) -> list[Slot]:
     if since <= digest_on:
         items.append((digest_on, -1e9, "", None))
     items += [(d, -e.importance, e.key, e) for e in events for d in send_dates(e) if since <= d <= last]
+    cutoff = max(since, last - merge + timedelta(days=1))
     slots: list[Slot] = []
-    for day, _, _, event in sorted(items, key=lambda i: i[:3]):
+    for due, _, _, event in sorted(items, key=lambda i: i[:3]):
+        day = min(due, cutoff)
         if not slots or day >= slots[-1].send_on + merge:
             slots.append(Slot(day))
         slot = slots[-1]
         if event is None:
             slot.digest = True
-        elif all(e.key != event.key for e in slot.events):
+            continue
+        slot.dues.append((event.key, due))
+        if all(e.key != event.key for e in slot.events):
             slot.events.append(event)
     for slot in slots:
         slot.events.sort(key=lambda e: (e.kind != "birthday", -e.importance, e.date, e.key))

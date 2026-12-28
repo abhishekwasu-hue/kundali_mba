@@ -1245,6 +1245,44 @@
    }
   },
   "/api/v1/updates/invites/{token}": {
+   "get": {
+    "operationId": "get_invite_api_v1_updates_invites__token__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "token",
+      "required": true,
+      "schema": {
+       "title": "Token",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Invite",
+    "tags": [
+     "updates"
+    ]
+   },
    "post": {
     "description": "No sign-in: the member need not have an account. The link, and for consent a code sent to them, is the\nproof.",
     "operationId": "answer_invite_api_v1_updates_invites__token__post",

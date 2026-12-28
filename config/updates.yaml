@@ -43,6 +43,7 @@ messages:
   max_per_month: 4  # per profile; the user may choose 1..4
   merge_within_days: 7
   short_max_chars: 600
+  short_part_max_chars: 220  # one sentence of meaning or action in a WhatsApp template
   digest_day: 1
   horizon_days: 400  # how far ahead events are detected
 

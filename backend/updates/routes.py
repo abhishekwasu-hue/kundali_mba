@@ -143,6 +143,12 @@ def answer_invite(token: str, request: Request, db: DB, body: InviteIn):
     return {"status": result["status"]}
 
 
+@router.get("/updates/invites/{token}")
+def get_invite(token: str, request: Request, db: DB):
+    throttle(request, "invite", 30)
+    return subscription.invitation(db, token)
+
+
 @router.post("/updates/invites/{token}/code", status_code=202)
 def invite_code(token: str, request: Request, db: DB):
     throttle(request, "invite-code", 10)

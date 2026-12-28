@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `2f9e28563b2f`
+hash `c487dd739c88`
 
 ```text
 ad_change.title: The {lord} antardasha begins on {date}
@@ -28,29 +28,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_pd_change
 
-hash `f509a2a550e1`
+hash `99d5caef08a4`
 
 ```text
 pd_change.title: The {lord} sub-period begins on {date}
@@ -72,29 +65,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_slow_ingress
 
-hash `8144cdafa8cc`
+hash `1d7ec95e7c28`
 
 ```text
 slow_ingress.title: {lord} moves into {sign} on {date}
@@ -117,29 +103,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_natal_hit
 
-hash `a40bf2bb122e`
+hash `cc441eff0952`
 
 ```text
 natal_hit.title: {lord} crosses a birth point of yours around {date}
@@ -163,29 +142,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_sade_sati_phase
 
-hash `eb923d35176f`
+hash `a5815dc3d114`
 
 ```text
 sade_sati_phase.title: A phase of Sade Sati changes on {date}
@@ -211,29 +183,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_ashtama_shani
 
-hash `625a61d8edfe`
+hash `98d56aea9e7f`
 
 ```text
 ashtama_shani.title: The Ashtama Shani period changes on {date}
@@ -256,29 +221,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_station
 
-hash `a4f5d9ca5fba`
+hash `1ae8e03b0a57`
 
 ```text
 station.title_retrograde: {lord} turns retrograde on {date}
@@ -302,36 +260,29 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_birthday
 
-hash `da04d2d18415`
+hash `9c3661789fa0`
 
 ```text
 birthday.title: A look at your new astrological year
 birthday.change: On {date} the Sun returns to its birth place, and your new astrological year runs until {end}.
 birthday.outline_heading: Month by month outline
-birthday.outline: {month}: the Mudda period of {planet} runs, so give your attention to {gift}.
-birthday.outline_more: The main change of this month falls on {date} and touches {area}.
+birthday.outline: {month}: the Mudda period of {planet} runs; at birth it sits in house {house}, so give your attention to {gift}.
+birthday.outline_more: The main change of this month falls on {date}: {what}.
 birthday.no_time: As the birth time is not certain, treat the annual lagna, muntha, year lord and Mudda dasha as provisional.
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
@@ -350,29 +301,22 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_monthly_digest
 
-hash `7679fb251a82`
+hash `3cc53e364197`
 
 ```text
 monthly_digest.title: Your summary for {month}
@@ -397,150 +341,143 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.area_1: self-confidence and your own routine
-shared.area_2: savings and the way you speak at home
-shared.area_3: courage, effort and communication
-shared.area_4: home, land and peace of mind
-shared.area_5: study and new ideas
-shared.area_6: daily work, service and dues
-shared.area_7: trade and agreements
-shared.area_8: research and shared money
-shared.area_9: faith, teachers and long journeys
-shared.area_10: career and public standing
-shared.area_11: income and friendships
-shared.area_12: spending, rest and quiet time
-shared.tie_meaning_1: {sentence}; in your birth chart {planet} links this with {area}.
-shared.tie_meaning_2: {sentence}; through {planet} this also reaches {area}.
-shared.tie_action_1: {sentence}; begin with {area}.
-shared.tie_action_2: {sentence}; keep {area} first in mind as you do this.
-shared.tie_action_3: {sentence}; this helps {area} first, the matter {planet} speaks for in your chart.
-disclaimer: Guidance for self-reflection and action; not medical, legal or financial advice.
+shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
+shared.fact_rules: In your birth chart {planet} also rules {houses}.
+shared.ruled_house: house {house} ({theme})
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.ours: our suggestion, not a classical statement
+shared.ours_after: {source}; the suggestion is ours
+shared.lagna_note: Houses here are counted from the lagna of your birth chart.
+shared.whose: This message is about the birth chart of {name}.
+shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_ad_change
 
-hash `d7467dba5dac`
+hash `528e71561a41`
 
 ```text
-Hello {{1}}. A new sub-period begins in your chart ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. A new sub-period begins ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_pd_change
 
-hash `74a19b30aa08`
+hash `dccebfc73d7c`
 
 ```text
-Hello {{1}}. A new short period begins in your chart ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. A new short period begins ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_slow_ingress
 
-hash `c44d10a90acf`
+hash `775f998581fc`
 
 ```text
-Hello {{1}}. A slow planet is changing sign ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. A slow planet is changing sign ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_natal_hit
 
-hash `a16dae47ba66`
+hash `c0e3505f0e26`
 
 ```text
-Hello {{1}}. A transiting planet is crossing a point of your birth chart ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. A transiting planet is crossing a point of your birth chart ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_sade_sati_phase
 
-hash `ca1866d7d25b`
+hash `c64eabab19fe`
 
 ```text
-Hello {{1}}. A phase of Sade Sati is changing ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. A phase of Sade Sati is changing ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_ashtama_shani
 
-hash `9f061e392acd`
+hash `d913586bca3e`
 
 ```text
-Hello {{1}}. The period of Saturn in the eighth sign is changing ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. The period of Saturn in the eighth sign is changing ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:update_station
 
-hash `89312f46868f`
+hash `c5d9a20fe952`
 
 ```text
-Hello {{1}}. A planet is changing its motion ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}} . Reply STOP to stop these messages.
+Hello. This message is about the chart of {{1}}. A planet is changing its motion ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_preDebitNotice
 
-hash `ec9ca7300512`
+hash `830022ccd0f9`
 
 ```text
-The next payment of your plan will be taken soon. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+The next payment of your plan will be taken soon. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_renewalReminder
 
-hash `da9f1d820535`
+hash `f92ceb1e663d`
 
 ```text
-Your yearly plan ends soon. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+Your yearly plan ends soon. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_paymentReceipt
 
-hash `3c79d0201147`
+hash `b4a83e6e7111`
 
 ```text
-The receipt for your payment is ready. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+The receipt for your payment is ready. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_renewalSkipped
 
-hash `11724b2b5cb4`
+hash `15345782b5fe`
 
 ```text
-As you asked, the next renewal will be skipped. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+As you asked, the next renewal will be skipped. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_sampleEnding
 
-hash `c6367951a16f`
+hash `dea07454f718`
 
 ```text
-Your free month ends soon. Nothing will be charged by itself. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+Your free month ends soon. Nothing will be charged by itself. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_questionAnswered
 
-hash `ea2521f461e7`
+hash `9ce9b0499d3c`
 
 ```text
-The answer to your question is ready. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+The answer to your question is ready. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_memberInvite
 
-hash `caae3c408d34`
+hash `023535da5909`
 
 ```text
-You are invited to join a family plan. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+You are invited to join a family plan. With your consent, messages about your chart go to the account holder who invited you. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:notice_dataDeletionNotice
 
-hash `eb5c074cd873`
+hash `fe0b978dea1a`
 
 ```text
-As you asked, your data will be deleted after 48 hours. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+As you asked, your data will be deleted after 48 hours. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## wa:account_notice
 
-hash `4ea29b518a8f`
+hash `f93985a44094`
 
 ```text
-A notice about your account: {{1}} See the app for more. Reply STOP to stop these messages.
+A notice about your account: {{1}} See the app for more. Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```

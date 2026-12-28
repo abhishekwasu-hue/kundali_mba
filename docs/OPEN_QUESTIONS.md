@@ -556,10 +556,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B860 | How is one renewal skipped at Razorpay? | The mandate is paused and resumed a day after the skipped date; no access is added for the skipped period. Not tried against the live gateway. | Owner: try in Razorpay test mode. |
 | B861 | Until when may a renewal be skipped? | Until the debit time; a charge the gateway already started is granted as usual. | Owner. |
 | B862 | What does "delete my data" after a subscription remove? | Profiles, kundlis (paid reports included), update messages, settings and the WhatsApp contact; the account, invoices and send logs stay. Account deletion is separate. | Lawyer. |
-| B863 | The free month is once per account; a deleted account can be made again and take it again. | Accepted. | Owner. |
+| B863 | The free month and a deleted account. | A keyed hash of each sign-in address that took it is kept (B809). | Owner and lawyer. |
 | B864 | When does a plan year of written questions start? | Every 365 days from the account's first paid subscription charge, so cancelling and buying again brings no new quota. | Owner. |
 | B865 | Who is the astrologer "assigned" to review written answers? | One astrologer, set by an admin (`PUT /api/v1/admin/updates/reviewer`). Without one, answers are engine-written. The user sees the engine answer, marked as such, while review is pending. | Owner. |
-| B866 | The invitation link is shared by the account holder; we send nothing to a member without an account. | Link returned to the holder; a member with an account also gets an inbox notice. | Owner. |
+| B866 | How does the invitation reach the member? | Only to the member's own email or phone, with a one-time code to it before consent; the holder never sees the link (B807). | Owner. |
 | B867 | A member under 18: how is the parent verified (DPDP verifiable consent, from mid-2027)? | The signed-in adult account holder states name and relation; recorded with time and notice version. | Lawyer. |
 | B868 | The under-18 account gate. | An account that did not confirm 18+, or whose own profile has a minor's birth date, cannot take a plan, the free month or settings. Profile creation is not blocked. | Lawyer. |
 | B869 | A minor member turns 18. | The parent's consent ends at the next hourly purge; the holder invites them again. | Lawyer. |
@@ -587,6 +587,22 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 |---|---|---|---|
 | B890 | A change that falls in the month's digest or in the birthday message: does it reach WhatsApp, which gets neither? | Yes: the WhatsApp template of the most important change in it is sent. A digest or birthday message with no change goes by email and in the app only. | Owner. |
 | B891 | The birthday annual chart and the `seva` plan. | Birthday events are composed only for plans that grant `birthday` (seva plus, family). | Owner. |
-| B892 | Private blocks (health, partnership; also any event of the 1st or 6th house) are left out of the email body but are in the birthday PDF. The order limits only WhatsApp, push and the subject. | Kept as it is. | Owner and lawyer. |
+| B892 | Private blocks (health, partnership; also any event of the 1st or 6th house). | Left out of the email body and of the emailed birthday PDF; they are on the app page only. | Owner and lawyer. |
 | B893 | The `muhurta` grant of seva plus: muhurta search is free today. | The grant is recorded; nothing is gated by it. | Owner. |
 | B894 | WhatsApp template wording exists once per event kind and language (`config/whatsapp_templates.yaml`); the owner approves those texts as `wa:<name>` beside the message templates. | As built. Both approvals are needed for a WhatsApp send. | Owner. |
+
+## Change order 16: review fixes (B807-B817)
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B807 | Can the account holder still consent for a member by giving a second address of their own? | The holder's sign-in addresses are refused as a member's contact, and consent needs a code sent to the contact. Another address of the holder cannot be told apart. | Lawyer. |
+| B808 | After a skipped renewal, when is the next debit? The gateway is not asked. | One calendar month (or year) after the skipped date; the pre-debit notice goes against that. | Owner: confirm in Razorpay test mode. |
+| B809 | How long is the keyed hash kept that stops a second free month? | Without limit, after account deletion too. | Lawyer. |
+| B810 | A WhatsApp text is not counted as a question until the person replies YES. | As built; 5 replies an hour to one number. | Owner. |
+| B811 | Editing birth details: messages already sent stay, with what they said of the old details. | Kept, so that the month's cap and the once-only rule hold; unsent ones are composed again. Deleting a profile and adding it again still starts a new cap. | Owner. |
+| B812 | Invitations by WhatsApp need the approved `notice_memberInvite` template, and by email the `email_notices` flag. | Until then the invitation is refused with a message. | Owner. |
+| B813 | Push: the app registers no device, and a push carries no message id or link. | Pending the owner's FCM keys; messages are in the app inbox. `Message.short` is stored and checked but sent nowhere. | Owner. |
+| B814 | Specificity of messages (change orders 12 and 15) without appended filler: see docs/review/subscription_templates/simulation.md. | The 15% limit is NOT met without appended filler: stripped / clause by clause are mr 77.4 / 80.9, hi 75.3 / 79.3, en 79.5 / 80.1, and `backend/tools/simulate_updates.py` exits 1 for it. Sentences are built from chart facts and the library; meeting the limit needs a far larger written library. Owner: accept, fund the text, or set another limit for these short messages. | Owner and astrologer. |
+| B815 | Our own advice is labelled "our suggestion, not a classical statement"; S2.1 asks a classical citation on every interpretive sentence. | Only what a source says is cited to it. | Owner and astrologer. |
+| B816 | No message is planned in the last 6 days of a month (it goes early), so the next digest stays 7 days away. A day-of notice can thus come up to 6 days before the day; its text names the date. | As built. | Owner. |
+| B817 | Every WhatsApp template ends with the disclaimer, the utility notices too; Meta's sign-in code text is fixed. Meta may re-class a utility template for it. | As built. | Owner: watch Meta's review. |

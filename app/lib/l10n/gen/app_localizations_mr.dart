@@ -5400,19 +5400,29 @@ class AppLocalizationsMr extends AppLocalizations {
   String get upd_noMembers => 'आधी कुटुंबातील व्यक्तीची कुंडली जतन करा.';
 
   @override
-  String get upd_inviteLink => 'हा आमंत्रण दुवा सदस्याला द्या:';
+  String get upd_inviteSent => 'आमंत्रण सदस्याच्या ईमेलवर किंवा फोनवर पाठवले आहे.';
 
   @override
-  String get upd_copy => 'दुवा कॉपी करा';
+  String upd_inviteBy(String inviter, String about) {
+    return '$inviter यांनी $about यांच्या कुंडलीसाठी तुम्हाला आमंत्रित केले आहे.';
+  }
 
   @override
-  String get upd_copied => 'दुवा कॉपी झाला.';
+  String get upd_sendCode => 'मला सांकेतांक पाठवा';
+
+  @override
+  String get upd_codeSent => 'सांकेतांक पाठवला आहे.';
+
+  @override
+  String get upd_inviteCode => '६ अंकी सांकेतांक';
 
   @override
   String get upd_inviteTitle => 'कुटुंब आमंत्रण';
 
   @override
-  String get upd_inviteAgree => 'माझ्या कुंडलीवर आधारित संदेश पाठवण्यास मी संमती देतो/देते.';
+  String upd_inviteAgree(String inviter) {
+    return 'माझ्या कुंडलीवर आधारित संदेश तयार होऊन $inviter यांना पाठवले जातील, याला मी संमती देतो/देते.';
+  }
 
   @override
   String get upd_inviteDone => 'धन्यवाद. तुमची संमती नोंदवली.';
@@ -5446,4 +5456,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get upd_planFamily_about => 'एकाच खात्यात ४ व्यक्तींपर्यंत सेवा प्लस.';
+
+  @override
+  String get contactNeeded => 'सदस्याचा ईमेल पत्ता किंवा फोन क्रमांक द्या.';
+
+  @override
+  String get ownContact => 'हा तुमचाच ईमेल किंवा फोन आहे; सदस्याचा स्वतःचा द्या.';
+
+  @override
+  String get contactUnreachable => 'या पत्त्यावर आता संदेश पाठवता आला नाही.';
+
+  @override
+  String get codeNeeded => 'तुम्हाला पाठवलेला सांकेतांक भरा.';
 }

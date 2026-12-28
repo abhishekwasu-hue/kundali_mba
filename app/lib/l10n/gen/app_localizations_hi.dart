@@ -5400,19 +5400,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_noMembers => 'पहले परिवार के व्यक्ति की कुंडली सहेजें।';
 
   @override
-  String get upd_inviteLink => 'यह निमंत्रण लिंक सदस्य को दें:';
+  String get upd_inviteSent => 'निमंत्रण सदस्य के ईमेल या फ़ोन पर भेज दिया गया है।';
 
   @override
-  String get upd_copy => 'लिंक कॉपी करें';
+  String upd_inviteBy(String inviter, String about) {
+    return '$inviter ने $about की कुंडली के लिए आपको आमंत्रित किया है।';
+  }
 
   @override
-  String get upd_copied => 'लिंक कॉपी हो गया।';
+  String get upd_sendCode => 'मुझे कोड भेजें';
+
+  @override
+  String get upd_codeSent => 'कोड भेज दिया गया है।';
+
+  @override
+  String get upd_inviteCode => '6 अंकों का कोड';
 
   @override
   String get upd_inviteTitle => 'पारिवारिक निमंत्रण';
 
   @override
-  String get upd_inviteAgree => 'मेरी कुंडली पर आधारित संदेश भेजने की मैं सहमति देता/देती हूँ।';
+  String upd_inviteAgree(String inviter) {
+    return 'मेरी कुंडली पर आधारित संदेश बनकर $inviter को भेजे जाएँ, इसकी मैं सहमति देता/देती हूँ।';
+  }
 
   @override
   String get upd_inviteDone => 'धन्यवाद। आपकी सहमति दर्ज हो गई।';
@@ -5446,4 +5456,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get upd_planFamily_about => 'एक ही खाते में ४ लोगों तक सेवा प्लस।';
+
+  @override
+  String get contactNeeded => 'सदस्य का ईमेल पता या फ़ोन नंबर दें।';
+
+  @override
+  String get ownContact => 'यह आपका ही ईमेल या फ़ोन है; सदस्य का अपना दें।';
+
+  @override
+  String get contactUnreachable => 'इस पते पर अभी संदेश नहीं भेजा जा सका।';
+
+  @override
+  String get codeNeeded => 'आपको भेजा गया कोड भरें।';
 }

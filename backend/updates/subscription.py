@@ -210,7 +210,8 @@ def view(db: Session, user: User) -> dict:
         "plan_id": plan_id, "tier": _plan(db, plan_id).get("tier") if plan_id else None, "status": status,
         "period_end": _iso(end), "cancel_at_period_end": cancels, "grants": sorted(contract.grants(db, user.id, at)),
         "next_debit": next_debit,
-        "sample": {"available": sample is None and sub is None and not _claimed(db, user), "ends_at": _iso(sample.ends_at) if sample else None},
+        "sample": {"available": sample is None and sub is None and not _claimed(db, user),
+                   "ends_at": _iso(sample.ends_at) if sample else None},
         "questions": {"quota": quota_of(db, user.id), "used": used_questions(db, user.id)},
         "delete_after": _iso(asked.delete_after) if (asked := db.get(DeletionRequest, user.id)) else None,
     }  # fmt: skip
@@ -646,7 +647,8 @@ def set_member(db: Session, user: User, profile_id: str, *, permission: bool, is
     db.flush()
     link = invite_url(token)
     lang = contract.preferences(db, user.id).lang
-    _deliver_to_member(db, lambda: delivery.send_invite(db, contact, link, lang))
+    inviter = holder_name(db, user.id)
+    _deliver_to_member(db, lambda: delivery.send_invite(db, contact, link, lang, inviter))
     if "@" in contact:  # a member who already has an account also sees it in their inbox
         invited = db.scalar(select(User.id).where(User.email_hash == keyed_hash("email:" + contact)))
         if invited and invited != user.id:
@@ -677,6 +679,25 @@ def _deliver_to_member(db: Session, send) -> None:
     except contract.ProviderError as error:
         log.warning("a member could not be reached: %s", error.code)
         raise HTTPException(503, "contactUnreachable") from error
+
+
+def holder_name(db: Session, user_id: str) -> str:
+    """Who invites: the name on the holder's own profile, else their sign-in address."""
+    own = db.scalars(select(Profile).where(Profile.user_id == user_id, Profile.relation == "self")
+                     .order_by(Profile.created_at, Profile.id)).first()  # fmt: skip
+    if own and (name := str(decrypt(own.data_enc).get("name", ""))):
+        return name
+    user = db.get(User, user_id)
+    address = user.email_enc or user.phone_enc
+    return decrypt(address) if address else "-"
+
+
+def invitation(db: Session, token: str) -> dict:
+    """What the member is told before answering: who invited them, and whose chart is meant."""
+    row = _invitation(db, token)
+    profile = db.get(Profile, row.profile_id)
+    return {"invited_by": holder_name(db, row.user_id), "about": decrypt(profile.data_enc).get("name", ""),
+            "status": row.status}  # fmt: skip
 
 
 def invite_url(token: str) -> str:

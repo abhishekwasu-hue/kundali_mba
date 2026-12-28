@@ -329,6 +329,37 @@ def test_skip_pauses_once_and_resumes_after_the_date(client, buyer, notices, mon
     assert sub_row(sub).mandate_live and sub_row(sub).period_end == end  # the paid period is as it was
 
 
+def test_a_later_skip_keeps_the_mandate_paused(client, buyer, notices, monkeypatch):
+    sub = buy(client, buyer)
+    end = sub_row(sub).period_end
+    drain()
+    seen = calls(monkeypatch)
+    skip(client, buyer)
+    with db.session() as s:
+        first = s.scalars(select(RenewalCycle).where(RenewalCycle.skip_requested_at.is_not(None))).one()
+        s.add(RenewalCycle(id=new_id(), subscription_id=sub, user_id=first.user_id, plan_id=first.plan_id,
+                           debit_at=end + timedelta(days=31), amount_paise=first.amount_paise,
+                           skip_requested_at=db.now(), skipped_at=db.now()))  # fmt: skip
+        s.commit()
+    assert step(end + timedelta(days=2))  # the first date has passed
+    assert seen == ["POST pause"]  # not resumed: the later skip does that itself
+    assert row(RenewalCycle, RenewalCycle.debit_at == end).receipt_at
+
+
+def test_no_next_debit_is_stored_when_the_date_was_charged_all_the_same(client, buyer, notices, monkeypatch):
+    sub = buy(client, buyer)
+    end = sub_row(sub).period_end
+    drain()
+    calls(monkeypatch)
+    skip(client, buyer)
+    with db.session() as s:
+        s.get(m.Subscription, sub).period_end = end + timedelta(days=31)
+        s.commit()
+    assert step(end + timedelta(days=2))
+    with db.session() as s:
+        assert [c.debit_at for c in s.scalars(select(RenewalCycle).where(RenewalCycle.debit_at > end))] == []
+
+
 def test_skip_is_refused_where_it_cannot_be_done(client, buyer, notices, monkeypatch):
     skip(client, buyer, 404)
     sub = buy(client, buyer)
@@ -714,6 +745,36 @@ def test_invitations_expire_and_can_be_declined(client, buyer, notices, reach):
     assert client.delete(f"{API}/family/{new_id()}", headers=buyer).status_code == 404
 
 
+def test_the_invitation_names_who_invites_and_where_messages_go(client, buyer, notices, reach):
+    buy(client, buyer, "family_monthly")
+    pid = member(client, buyer)
+    put_member(client, buyer, pid, contact="m@example.com")
+    with db.session() as s:
+        holder = subscription.holder_name(s, row(db.Profile).user_id)
+    letter = email_providers.FAKE.sent[-1]["text"]  # in the holder's language: who invites, and who gets them
+    assert holder != "-" and letter.count(holder) == 2
+    seen = client.get(f"{API}/invites/{sent_link().rsplit('/', 1)[-1]}").json()
+    assert seen["invited_by"] == holder and seen["status"] == "invited" and seen["about"]
+    assert client.get(f"{API}/invites/nothing").status_code == 404
+
+
+def test_an_unreachable_member_is_told_to_the_holder(client, buyer, monkeypatch, notices, reach):
+    buy(client, buyer, "family_monthly")
+    pid = member(client, buyer)
+
+    def refused(*args, **kwargs):
+        raise contract.ProviderError("bounced", permanent=True)
+
+    monkeypatch.setattr(delivery, "send_invite", refused)
+    assert put_member(client, buyer, pid, 503, contact="m@example.com")["detail"] == "contactUnreachable"
+
+
+def test_a_holder_without_a_name_is_named_by_the_sign_in_address(client, buyer, monkeypatch, notices, reach):
+    other = sign_in(client, monkeypatch, "noname@example.com")
+    with db.session() as s:
+        assert subscription.holder_name(s, uid(client, other)) == "noname@example.com"
+
+
 def test_the_holder_cannot_be_the_members_contact(client, buyer, monkeypatch, notices, reach):
     buy(client, buyer, "family_monthly")
     pid = member(client, buyer)
@@ -1046,7 +1107,7 @@ def test_editing_birth_details_keeps_what_was_sent(client, buyer, notices):
             body = {"events": [event(f"2027-03-{on:02d}")]}
             s.add(UpdateMessage(id=mid, user_id=me, profile_id=pid, kind="pd_change", dedup_key=mid, lang="mr",
                                 send_on=month.replace(day=on), status=status, data_enc=encrypt(body)))  # fmt: skip
-        used = [f"{contract.Event(**event(f'2027-03-{d:02d}')).key}@2027-03" for d in (1, 15, 22)]
+        used = [f"{contract.Event(**event(f'2027-03-{d:02d}')).key}@2027-03-{d:02d}" for d in (1, 15, 22)]
         s.add(UpdateState(profile_id=pid, user_id=me, checked_on=month, data_enc=encrypt(
             {"since": "2027-01-01", "used": [*used, "digest@2027-03"]})))  # fmt: skip
         s.add(UpdateSend(user_id=me, message_id="wait", channel="app", category="marketing"))

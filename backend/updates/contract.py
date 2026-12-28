@@ -117,6 +117,7 @@ class Message(BaseModel):
     lang: Literal["mr", "hi", "en"]
     send_on: date
     events: list[Event]
+    person: str = ""  # whose chart, when the account has more than one (family plan)
     templates: list[str]  # template ids used; all must be approved in `lang` or nothing is sent
     title: str  # in-app and email subject: no health or relationship detail
     short: str = Field(max_length=600)  # WhatsApp and push

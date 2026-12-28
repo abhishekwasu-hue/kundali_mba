@@ -1552,18 +1552,18 @@
   rule_ids:
   - pd.mercury.saturn
   topic: wellbeing
-  meaning_en: Aches, bilious upsets and money loss may bother you for some weeks.
+  meaning_en: Aches, bilious upsets and some pressure on money may come for some weeks.
   alt:
     mr:
-    - अंगदुखी, पित्ताचा त्रास आणि पैशाची घट काही आठवडे सतावू शकते.
+    - अंगदुखी, पित्ताचा त्रास आणि पैशाचा ताण काही आठवडे जाणवू शकतो.
     - शरीर आणि खिसा दोन्ही थोडे कमजोर वाटतील.
     - अतिश्रम टाळा आणि पैसा कुठे जातो ते पाहा.
     hi:
-    - बदन-दर्द, पित्त की तकलीफ़ और पैसों की कमी कुछ हफ़्ते सता सकती है।
+    - कुछ हफ़्ते बदन-दर्द, पित्त की तकलीफ़ और पैसों का दबाव महसूस हो सकता है।
     - शरीर और जेब दोनों कुछ कमज़ोर लगेंगे।
     - ज़्यादा मेहनत टालें और देखें पैसा कहाँ जाता है।
     en:
-    - Aches, bilious upsets and money loss may bother you for some weeks.
+    - Aches, bilious upsets and some pressure on money may come for some weeks.
     - Both body and purse can feel a bit weak.
     - Avoid overexertion and watch where the money goes.
   actions:
@@ -1582,15 +1582,15 @@
     mr:
     - 'अचानक उलथापालथ, दूरचे स्थलांतर आणि पैशाची गळती: शांत नियोजन हवे.'
     - अनपेक्षित घटना घडू शकतात; राखीव तयारी ठेवा.
-    - स्थैर्य हलल्यासारखे वाटेल, घाबरू नका.
+    - स्थैर्य हलल्यासारखे वाटेल, म्हणून साधा दिनक्रम ठेवा.
     hi:
     - 'अचानक उथल-पुथल, दूर का स्थानांतरण और पैसों का रिसाव: शांत योजना चाहिए।'
     - अनपेक्षित घटनाएँ हो सकती हैं; बैकअप तैयार रखें।
-    - स्थिरता हिलती लगेगी, घबराएँ नहीं।
+    - स्थिरता हिलती लगेगी, इसलिए सादी दिनचर्या रखें।
     en:
     - Sudden upsets, distant moves and leaking money call for calm planning.
     - Surprises may occur, so keep a fallback ready.
-    - Things may feel unsteady; do not panic.
+    - Things may feel unsteady, so keep to a simple routine.
   actions:
     mr:
     - राखीव रक्कम ठेवा आणि प्रवासाआधी आरक्षण पक्के करा.

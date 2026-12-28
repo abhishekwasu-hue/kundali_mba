@@ -2613,11 +2613,30 @@
  "upd_memberDeclined": "सदस्य ने मना किया।",
  "upd_memberWithdrawn": "सहमति वापस ली गई।",
  "upd_noMembers": "पहले परिवार के व्यक्ति की कुंडली सहेजें।",
- "upd_inviteLink": "यह निमंत्रण लिंक सदस्य को दें:",
- "upd_copy": "लिंक कॉपी करें",
- "upd_copied": "लिंक कॉपी हो गया।",
+ "upd_inviteSent": "निमंत्रण सदस्य के ईमेल या फ़ोन पर भेज दिया गया है।",
+ "upd_inviteBy": "{inviter} ने {about} की कुंडली के लिए आपको आमंत्रित किया है।",
+ "@upd_inviteBy": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   },
+   "about": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sendCode": "मुझे कोड भेजें",
+ "upd_codeSent": "कोड भेज दिया गया है।",
+ "upd_inviteCode": "6 अंकों का कोड",
  "upd_inviteTitle": "पारिवारिक निमंत्रण",
- "upd_inviteAgree": "मेरी कुंडली पर आधारित संदेश भेजने की मैं सहमति देता/देती हूँ।",
+ "upd_inviteAgree": "मेरी कुंडली पर आधारित संदेश बनकर {inviter} को भेजे जाएँ, इसकी मैं सहमति देता/देती हूँ।",
+ "@upd_inviteAgree": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   }
+  }
+ },
  "upd_inviteDone": "धन्यवाद। आपकी सहमति दर्ज हो गई।",
  "upd_ask": "प्रश्न पूछें",
  "upd_askHint": "आपका प्रश्न",
@@ -2628,5 +2647,9 @@
  "upd_gst": "दिखाई गई कीमत में GST शामिल है।",
  "upd_planSeva_about": "ऐप और ईमेल पर मार्गदर्शन, मासिक सारांश।",
  "upd_planSevaPlus_about": "सेवा के साथ WhatsApp, जन्मदिन वर्षफल, साल में ६ लिखित प्रश्न और मुहूर्त।",
- "upd_planFamily_about": "एक ही खाते में ४ लोगों तक सेवा प्लस।"
+ "upd_planFamily_about": "एक ही खाते में ४ लोगों तक सेवा प्लस।",
+ "contactNeeded": "सदस्य का ईमेल पता या फ़ोन नंबर दें।",
+ "ownContact": "यह आपका ही ईमेल या फ़ोन है; सदस्य का अपना दें।",
+ "contactUnreachable": "इस पते पर अभी संदेश नहीं भेजा जा सका।",
+ "codeNeeded": "आपको भेजा गया कोड भरें।"
 }

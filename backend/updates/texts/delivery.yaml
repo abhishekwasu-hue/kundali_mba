@@ -16,9 +16,9 @@ inviteSubject:
   hi: पारिवारिक योजना का निमंत्रण
   en: Family plan invitation
 inviteBody:
-  mr: तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे. तपशील पाहून संमती द्यायची की नाही ते ठरवा.
-  hi: आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है। विवरण देखकर तय करें कि सहमति देनी है या नहीं।
-  en: You are invited to join a family plan. Read the details and decide whether to give your consent.
+  mr: "{inviter} यांनी तुम्हाला त्यांच्या कुटुंब योजनेत आमंत्रित केले आहे. तुम्ही संमती दिल्यास तुमच्या कुंडलीवर आधारित संदेश तयार होऊन {inviter} यांना पाठवले जातील, तुम्हाला नाही."
+  hi: "{inviter} ने आपको अपनी पारिवारिक योजना में आमंत्रित किया है। आपकी सहमति से आपकी कुंडली पर आधारित संदेश बनकर {inviter} को भेजे जाएँगे, आपको नहीं।"
+  en: "{inviter} has invited you to join their family plan. With your consent, messages based on your chart are prepared and sent to {inviter}, not to you."
 inviteCode:
   mr: "संमतीसाठी तुमचा सांकेतांक (१० मिनिटे वैध):"
   hi: "सहमति के लिए आपका कोड (10 मिनट तक मान्य):"

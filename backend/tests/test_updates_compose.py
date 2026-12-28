@@ -1,6 +1,7 @@
 """Change order 16, S2 and S8: composition, merge and cap, privacy, review gate, birthday PDF. Fictional births."""
 
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select
@@ -92,7 +93,7 @@ def test_every_kind_in_three_languages_passes_the_checks(day):
                 assert not m.whatsapp_template and not m.whatsapp_vars
             else:  # a change merged into a digest or a birthday message still reaches WhatsApp
                 assert m.whatsapp_template == f"update_{told.kind}"
-                assert set(m.whatsapp_vars) == {"name", "dates", "lord", "meaning", "link"}
+                assert set(m.whatsapp_vars) == {"name", "dates", "lord", "meaning", "action", "note", "link"}
                 assert all(m.whatsapp_vars.values())
             assert m.pdf == (slot.kind == "birthday")
 
@@ -289,3 +290,99 @@ def test_old_held_messages_are_dropped_and_a_bad_profile_does_not_stop_others(wo
     drain(session, AT + timedelta(days=40))
     session.expire_all()
     assert stored(session)[0].status == "skipped" and not sent
+
+
+# -- second review of PR 34 -------------------------------------------------------------------------------------
+
+
+def test_no_message_is_planned_in_the_last_days_of_a_month():
+    found = [event("station", date(2027, 3, 31), planet="saturn"), event("station", date(2027, 4, 1))]
+    march = plan_month(found, date(2027, 3, 1), 4)
+    april = plan_month(found, date(2027, 4, 1), 4)
+    assert march[-1].send_on <= date(2027, 3, 25)
+    assert april[0].send_on - march[-1].send_on >= timedelta(days=7)
+
+
+def test_an_event_on_the_31st_keeps_both_its_notices(world, monkeypatch):
+    session, _ = world
+    ad = event("ad_change", date(2027, 3, 31), level="antardasha", maha="venus", antar="jupiter")
+    monkeypatch.setattr(compose.alerts, "upcoming", lambda *a, **k: [ad])
+    for day in range(90):
+        drain(session, AT + timedelta(days=day))
+    told = [r for r in stored(session) if decrypt(r.data_enc)["events"]]
+    assert len(told) == 2  # thirty days before and on the day
+    used = decrypt(session.get(UpdateState, "p1").data_enc)["used"]
+    assert {k.rsplit("@", 1)[1] for k in used if k.startswith("ad_change|")} == {"2027-03-01", "2027-03-31"}
+    assert all(b.send_on - a.send_on >= timedelta(days=7) for a, b in zip(told, told[1:], strict=False))
+
+
+def test_whatsapp_carries_disclaimer_action_note_and_the_whole_span():
+    c = chart()
+    for name, t in whatsapp.templates().items():
+        if t["category"] != "authentication":
+            for lang in contract.LANGS:
+                assert t["body"][lang].endswith(messages.say("shared.disclaimer", lang)), (name, lang)
+    e = event(end=date(2027, 4, 20), level="pratyantar", antar="venus")
+    for lang in contract.LANGS:
+        m = messages.Writer(c, lang, "Sample").message(Slot(e.date, [e]), [e], "abc")
+        v = m.whatsapp_vars
+        assert messages._day(e.date, lang) in v["dates"] and messages._day(e.end, lang) in v["dates"]
+        assert v["action"] and v["note"] == messages.say("shared.lagna_note", lang)
+        # what is said comes from this period or this chart, not from one general line on the topic
+        assert v["meaning"].rsplit(" (", 1)[0] in [b.text for b in m.blocks if b.part == "meaning"]
+    loose = messages.Writer(chart(accuracy="approximate_15min"), "en").message(Slot(e.date, [e]), [e], "abc")
+    assert loose.whatsapp_vars["note"] == messages.say("shared.moon_note", "en")
+
+
+def test_only_what_a_source_says_is_put_to_its_name():
+    c = chart()
+    found, sample = every_kind(c)
+    writer = messages.Writer(c, "en", seed="s")
+    ours = messages.say("shared.ours", "en")
+    for e in sample:
+        if e.kind == "birthday":
+            continue
+        for b in writer.event_blocks(e):
+            if b.part == "action":
+                assert b.source == ours, b
+            if "Phaladeepika" in b.source:  # the one thing it is cited for: the place counted from the Moon
+                assert b.text.startswith("Counted from your Moon sign"), b
+            if "BPHS ch. 11" in b.source:  # what the houses speak for
+                assert "house" in b.text, b
+
+
+def test_text_is_built_from_the_chart_without_appended_lines():
+    assert not [k for k in contract._texts("compose") if k.startswith(("shared.tie_", "shared.area_"))]
+    c = chart()
+    writer = messages.Writer(c, "en")
+    said = " ".join(b.text for b in writer.facts("jupiter"))
+    assert all(f"house {h}" in said for h in writer.frame.occupied("jupiter")[:1])
+
+
+def test_a_family_message_names_whose_chart_it_is():
+    c = chart()
+    e = event(level="pratyantar", antar="venus")
+    for lang in contract.LANGS:
+        m = messages.Writer(c, lang, "Anil", person="Anil").message(Slot(e.date, [e]), [e], "abc")
+        assert m.title.startswith("Anil: ") and m.person == "Anil" and "Anil" in m.short
+        assert m.blocks[0].text == messages.say("shared.whose", lang, name="Anil")
+        assert messages.validate(m) == []
+
+
+def test_the_worker_names_the_person_for_another_profile(world):
+    session, _ = world
+    session.get(db.Profile, "p2").relation = "other"
+    session.get(db.Profile, "p1").relation = "other"
+    session.commit()
+    drain(session, AT)
+    assert all(contract.Message.model_validate(decrypt(r.data_enc)).title.startswith("Sample: ")
+               for r in stored(session))  # fmt: skip
+
+
+def test_the_disclaimer_says_no_guarantee_and_no_line_alarms():
+    for lang, word in (("en", "guarantee"), ("mr", "हमी"), ("hi", "गारंटी")):
+        assert word in messages.disclaimer(lang)
+    root = Path(__file__).resolve().parents[2]
+    for path in (root / "content").rglob("*.yaml"):
+        text = path.read_text(encoding="utf-8").lower()
+        assert "do not panic" not in text and "money loss may" not in text, path

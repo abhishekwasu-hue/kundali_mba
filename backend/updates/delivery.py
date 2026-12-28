@@ -217,7 +217,9 @@ def ref_key(ref: str) -> str | None:
 
 
 def owner_of(db: Session, ref: str) -> str | None:
-    return db.scalar(select(UpdateSend.user_id).where(UpdateSend.provider_ref == ref_key(ref)).limit(1)) if ref else None
+    if not ref:
+        return None
+    return db.scalar(select(UpdateSend.user_id).where(UpdateSend.provider_ref == ref_key(ref)).limit(1))
 
 
 def user_of(db: Session, sender: str) -> str | None:
@@ -264,6 +266,8 @@ def _app(db: Session, row: UpdateSend, user: User, stored: UpdateMessage, messag
 
 
 def _push(db: Session, user: User, stored: UpdateMessage, message: Message, at: datetime) -> None:
+    # Pending FCM keys (B813): the app does not register devices yet, and a push carries a general line only, without
+    # Message.short, the message id or a link.
     settings = db.get(NotificationSettings, user.id)
     devices = list(db.scalars(select(Device).where(Device.user_id == user.id)))
     if not devices or not contract.channel_open(db, "push") or _row(db, stored.id, "push") is not None:
@@ -633,9 +637,9 @@ def _to_contact(db: Session, contact: str, subject: str, text: str, name: str, l
     provider.send_template(contact, name, lang, [value])
 
 
-def send_invite(db: Session, contact: str, link: str, lang: str) -> None:
+def send_invite(db: Session, contact: str, link: str, lang: str, inviter: str) -> None:
     subject = contract.text("delivery", "inviteSubject", lang)
-    text = f"{contract.text('delivery', 'inviteBody', lang)}\n\n{link}"
+    text = f"{contract.text('delivery', 'inviteBody', lang).format(inviter=inviter)}\n\n{link}"
     _to_contact(db, contact, subject, text, "notice_memberInvite", lang, link)
 
 

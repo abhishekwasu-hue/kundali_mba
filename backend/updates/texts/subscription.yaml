@@ -69,9 +69,9 @@ notice_family_h:
   hi: "परिवार के सदस्य और बच्चे"
   en: "Family members and children"
 notice_family:
-  mr: "प्रत्येक प्रौढ सदस्याची स्वतंत्र संमती घेतली जाते. १८ वर्षांखालील व्यक्ती खाते ठेवू शकत नाही; त्यांचा तपशील आई-वडील किंवा पालकांच्या खात्यात, त्यांच्या संमतीनेच ठेवला जातो."
-  hi: "हर वयस्क सदस्य की अपनी अलग सहमति ली जाती है। १८ वर्ष से कम आयु का व्यक्ति खाता नहीं रख सकता; उसका विवरण माता-पिता या अभिभावक के खाते में, उनकी सहमति से ही रखा जाता है।"
-  en: "Each adult member gives their own consent. A person under 18 cannot hold an account; their details are kept in a parent's or guardian's account, only with that person's consent."
+  mr: "प्रत्येक प्रौढ सदस्याची स्वतंत्र संमती घेतली जाते. सदस्याच्या कुंडलीचे संदेश योजना घेणाऱ्या खातेधारकाला पाठवले जातात. १८ वर्षांखालील व्यक्ती खाते ठेवू शकत नाही; त्यांचा तपशील आई-वडील किंवा पालकांच्या खात्यात, त्यांच्या संमतीनेच ठेवला जातो."
+  hi: "हर वयस्क सदस्य की अपनी अलग सहमति ली जाती है। सदस्य की कुंडली के संदेश प्लान लेने वाले खाताधारक को भेजे जाते हैं। १८ वर्ष से कम आयु का व्यक्ति खाता नहीं रख सकता; उसका विवरण माता-पिता या अभिभावक के खाते में, उनकी सहमति से ही रखा जाता है।"
+  en: "Each adult member gives their own consent. Messages about a member's chart are sent to the account holder who bought the plan. A person under 18 cannot hold an account; their details are kept in a parent's or guardian's account, only with that person's consent."
 notice_rights_h:
   mr: "तुमचे हक्क आणि तक्रार निवारण"
   hi: "आपके अधिकार और शिकायत निवारण"

@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
+import 'package:kundli/screens/account.dart' show SignInForm;
 import 'package:kundli/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,6 +47,8 @@ class Server {
     headers: {'content-type': 'application/json; charset=utf-8'},
   );
 
+  bool stale = false;
+
   Future<http.Response> handle(http.Request r) async {
     final path = r.url.path.replaceFirst('/api/v1', '');
     final call = '${r.method} $path';
@@ -63,6 +66,7 @@ class Server {
         subscription['cancel_at_period_end'] = true;
         return _json({});
       case 'POST /updates/delete-data':
+        if (stale) return _json({'detail': 'recentSignInNeeded'}, 403);
         return _json({'delete_after': '2027-01-03T00:00:00Z'});
       case 'DELETE /updates/delete-data':
         return _json({});
@@ -124,7 +128,11 @@ class Server {
       case 'GET /updates/family':
         return _json({'items': []});
       case 'PUT /updates/family/p1':
-        return _json({'status': 'invited', 'invite_url': 'https://example.test/#/updates/invite/abc'});
+        return _json({'status': 'invited'});
+      case 'GET /updates/invites/abc':
+        return _json({'invited_by': 'Holder One', 'about': 'Mother One', 'status': 'invited'});
+      case 'POST /updates/invites/abc/code':
+        return _json({'sent': true});
       case 'GET /updates/questions':
         return _json({
           'quota': 6,
@@ -225,6 +233,22 @@ void main() {
     expect(server.calls, containsAll(['POST /updates/delete-data', 'DELETE /updates/delete-data']));
   });
 
+  testWidgets('cancel stays while a debit is coming after a skipped renewal', (tester) async {
+    final server = Server()..subscription['status'] = 'cancelled';
+    await start(tester, server, '/updates');
+    expect(find.text('Cancel subscription'), findsOneWidget);
+  });
+
+  testWidgets('deleting data after an old sign-in asks to sign in again', (tester) async {
+    final server = Server()
+      ..stale = true
+      ..subscription['cancel_at_period_end'] = true;
+    await start(tester, server, '/updates');
+    await tap(tester, find.text('Delete my data after my plan ends'));
+    await tap(tester, find.widgetWithText(FilledButton, 'Remove'));
+    expect(find.byType(SignInForm), findsOneWidget);
+  });
+
   testWidgets('a message opens from the list and from the inbox, with its source and disclaimer', (tester) async {
     final server = Server();
     await start(tester, server, '/updates');
@@ -289,7 +313,25 @@ void main() {
       'parent_name': 'Parent One',
       'parent_relation': 'mother',
     });
-    expect(find.text('https://example.test/#/updates/invite/abc'), findsOneWidget);
+    expect(find.byKey(const ValueKey('contact')), findsNothing);
+  });
+
+  testWidgets('an adult member needs a contact, and no link is shown to the holder', (tester) async {
+    final server = Server();
+    await start(tester, server, '/updates/family');
+    await tap(tester, find.text('Start updates for this member'));
+    await tap(tester, find.byKey(const ValueKey('permission')));
+    final save = find.widgetWithText(FilledButton, 'Save');
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+    await tester.enterText(find.byKey(const ValueKey('contact')), 'mother@example.com');
+    await settle(tester);
+    await tap(tester, save);
+    expect(server.bodies['PUT /updates/family/p1'], {
+      'permission': true,
+      'is_minor': false,
+      'contact': 'mother@example.com',
+    });
+    expect(find.textContaining('invite/'), findsNothing);
   });
 
   testWidgets('the invitation starts unticked and sends the notice version', (tester) async {
@@ -298,9 +340,14 @@ void main() {
     expect(find.text('What we keep'), findsOneWidget);
     expect(tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value, isFalse);
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'I agree')).onPressed, isNull);
+    expect(find.textContaining('Holder One invited you'), findsOneWidget);
     await tap(tester, find.byType(CheckboxListTile));
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'I agree')).onPressed, isNull);
+    await tap(tester, find.widgetWithText(OutlinedButton, 'Send me a code'));
+    await tester.enterText(find.byKey(const ValueKey('code')), '123456');
+    await settle(tester);
     await tap(tester, find.widgetWithText(FilledButton, 'I agree'));
-    expect(server.bodies['POST /updates/invites/abc'], {'consent': true, 'version': '1'});
+    expect(server.bodies['POST /updates/invites/abc'], {'consent': true, 'version': '1', 'code': '123456'});
     expect(find.text('Thank you. Your consent is recorded.'), findsOneWidget);
   });
 

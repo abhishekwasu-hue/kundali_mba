@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../api.dart';
 import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
@@ -82,7 +83,13 @@ class _PlanPanel extends ConsumerStatefulWidget {
 
 class _PlanPanelState extends ConsumerState<_PlanPanel> with Busy {
   String? _deleteAfter;
-  bool _deletionCancelled = false;
+  bool _deletionCancelled = false, _signInAgain = false;
+
+  @override
+  void onFailure(Object error) {
+    if (error is ApiException && error.code == 'recentSignInNeeded') setState(() => _signInAgain = true);
+    super.onFailure(error);
+  }
 
   /// [ask] is shown first: nothing that changes a payment happens on one tap.
   Future<void> _post(String path, {String? title, String? ask, String? done}) async {
@@ -143,7 +150,7 @@ class _PlanPanelState extends ConsumerState<_PlanPanel> with Busy {
           ],
           if ((questions['quota'] as int? ?? 0) > 0)
             Text(l.upd_questionsLeft(digits(questions['used'] as int, lang), digits(questions['quota'] as int, lang))),
-          if (running && !stopping) ...[
+          if ((running || debit != null) && !stopping) ...[
             const SizedBox(height: 8),
             OutlinedButton(
               onPressed: busy
@@ -159,6 +166,7 @@ class _PlanPanelState extends ConsumerState<_PlanPanel> with Busy {
           ],
           if (ref.watch(flagProvider('subscriptions')))
             TextButton(onPressed: () => context.push('/plans'), child: Text(l.plans)),
+          if (_signInAgain) SignInForm(askConsent: false, onDone: () => setState(() => _signInAgain = false)),
           if (deleteAfter != null) ...[
             Text(l.upd_deleteOn(day(deleteAfter, lang))),
             OutlinedButton(

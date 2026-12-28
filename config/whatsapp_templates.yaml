@@ -13,20 +13,27 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. तुमच्या कुंडलीत नवी अंतर्दशा सुरू होत आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन येथे
-        वाचा: {{5}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। आपकी कुंडली में नई अंतर्दशा शुरू हो रही है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन यहाँ पढ़ें:
-        {{5}} . ये संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. A new sub-period begins in your chart ({{2}}). {{3}}: {{4}} Read the full guidance here:
-        {{5}} . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. नवी अंतर्दशा सुरू होत आहे ({{2}}). {{3}}: {{4}} काय
+        करावे: {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.
+        आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। नई अंतर्दशा शुरू हो रही है ({{2}}). {{3}}: {{4}} क्या
+        करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन
+        और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. A new sub-period begins ({{2}}). {{3}}: {{4}} What to
+        do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance for
+        self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   update_pd_change:
     category: marketing
     variables:
@@ -34,20 +41,27 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. तुमच्या कुंडलीत नवी प्रत्यंतर दशा सुरू होत आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन
-        येथे वाचा: {{5}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। आपकी कुंडली में नई प्रत्यंतर दशा शुरू हो रही है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन यहाँ
-        पढ़ें: {{5}} . ये संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. A new short period begins in your chart ({{2}}). {{3}}: {{4}} Read the full guidance here:
-        {{5}} . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. नवी प्रत्यंतर दशा सुरू होत आहे ({{2}}). {{3}}: {{4}}
+        काय करावे: {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर
+        द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। नई प्रत्यंतर दशा शुरू हो रही है ({{2}}). {{3}}: {{4}}
+        क्या करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने के लिए रोको लिखकर भेजें।
+        आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. A new short period begins ({{2}}). {{3}}: {{4}} What
+        to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance
+        for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   update_slow_ingress:
     category: marketing
     variables:
@@ -55,20 +69,27 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. एक मोठा ग्रह राशी बदलत आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन येथे वाचा: {{5}} .
-        हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। एक बड़ा ग्रह राशि बदल रहा है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन यहाँ पढ़ें: {{5}} .
-        ये संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. A slow planet is changing sign ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}}
-        . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. एक मोठा ग्रह राशी बदलत आहे ({{2}}). {{3}}: {{4}} काय
+        करावे: {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.
+        आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। एक बड़ा ग्रह राशि बदल रहा है ({{2}}). {{3}}: {{4}} क्या
+        करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन
+        और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. A slow planet is changing sign ({{2}}). {{3}}: {{4}}
+        What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance
+        for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   update_natal_hit:
     category: marketing
     variables:
@@ -76,20 +97,30 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. गोचर ग्रह तुमच्या जन्मकुंडलीतील एका बिंदूवरून जात आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन
-        येथे वाचा: {{5}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। गोचर ग्रह आपकी जन्म कुंडली के एक बिंदु से गुज़र रहा है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन
-        यहाँ पढ़ें: {{5}} . ये संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. A transiting planet is crossing a point of your birth chart ({{2}}). {{3}}: {{4}} Read the
-        full guidance here: {{5}} . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. गोचर ग्रह तुमच्या जन्मकुंडलीतील एका बिंदूवरून जात आहे
+        ({{2}}). {{3}}: {{4}} काय करावे: {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी
+        थांबवा असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक
+        सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। गोचर ग्रह आपकी जन्म कुंडली के एक बिंदु से गुज़र रहा
+        है ({{2}}). {{3}}: {{4}} क्या करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने
+        के लिए रोको लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी
+        या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. A transiting planet is crossing a point of your birth
+        chart ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP
+        to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or
+        financial advice.'
   update_sade_sati_phase:
     category: marketing
     variables:
@@ -97,20 +128,27 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. साडेसातीचा टप्पा बदलत आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन येथे वाचा: {{5}} .
-        हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। साढ़े साती का चरण बदल रहा है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन यहाँ पढ़ें: {{5}} .
-        ये संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. A phase of Sade Sati is changing ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}}
-        . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. साडेसातीचा टप्पा बदलत आहे ({{2}}). {{3}}: {{4}} काय
+        करावे: {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.
+        आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। साढ़े साती का चरण बदल रहा है ({{2}}). {{3}}: {{4}} क्या
+        करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन
+        और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. A phase of Sade Sati is changing ({{2}}). {{3}}: {{4}}
+        What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance
+        for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   update_ashtama_shani:
     category: marketing
     variables:
@@ -118,20 +156,28 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. अष्टम शनीचा काळ बदलत आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन येथे वाचा: {{5}} . हे
-        संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। अष्टम शनि का समय बदल रहा है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन यहाँ पढ़ें: {{5}} . ये
-        संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. The period of Saturn in the eighth sign is changing ({{2}}). {{3}}: {{4}} Read the full
-        guidance here: {{5}} . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. अष्टम शनीचा काळ बदलत आहे ({{2}}). {{3}}: {{4}} काय करावे:
+        {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या. आत्मचिंतन
+        आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। अष्टम शनि का समय बदल रहा है ({{2}}). {{3}}: {{4}} क्या
+        करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन
+        और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. The period of Saturn in the eighth sign is changing
+        ({{2}}). {{3}}: {{4}} What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop
+        these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial
+        advice.'
   update_station:
     category: marketing
     variables:
@@ -139,20 +185,27 @@ templates:
     - dates
     - lord
     - meaning
+    - action
+    - note
     - link
     examples:
     - Asha
-    - 2027-01-05 to 2028-02-10
+    - 2027-01-05 – 2028-02-10
     - Jupiter
-    - This period supports steady study and saving.
+    - This period supports steady study and saving. (BPHS 61, 1)
+    - Plan one study hour a day. (our suggestion, not a classical statement)
+    - Houses here are counted from the lagna of your birth chart.
     - https://example.com/updates/abc
     body:
-      mr: 'नमस्कार {{1}}. एका ग्रहाची गती बदलत आहे ({{2}}). {{3}}: {{4}} सविस्तर मार्गदर्शन येथे वाचा: {{5}} . हे
-        संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
-      hi: 'नमस्ते {{1}}। एक ग्रह की गति बदल रही है ({{2}}). {{3}}: {{4}} पूरा मार्गदर्शन यहाँ पढ़ें: {{5}} . ये
-        संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'Hello {{1}}. A planet is changing its motion ({{2}}). {{3}}: {{4}} Read the full guidance here: {{5}}
-        . Reply STOP to stop these messages.'
+      mr: 'नमस्कार. हा संदेश {{1}} यांच्या कुंडलीबद्दल आहे. एका ग्रहाची गती बदलत आहे ({{2}}). {{3}}: {{4}} काय करावे:
+        {{5}} टीप: {{6}} सविस्तर मार्गदर्शन येथे वाचा: {{7}} . हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या. आत्मचिंतन
+        आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'नमस्ते। यह संदेश {{1}} की कुंडली के बारे में है। एक ग्रह की गति बदल रही है ({{2}}). {{3}}: {{4}} क्या
+        करें: {{5}} नोट: {{6}} पूरा मार्गदर्शन यहाँ पढ़ें: {{7}} . ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन
+        और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'Hello. This message is about the chart of {{1}}. A planet is changing its motion ({{2}}). {{3}}: {{4}}
+        What to do: {{5}} Note: {{6}} Read the full guidance here: {{7}} . Reply STOP to stop these messages. Guidance
+        for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   notice_preDebitNotice:
     category: utility
     variables:
@@ -161,11 +214,14 @@ templates:
     - https://example.com/app
     body:
       mr: 'तुमच्या सदस्यतेची पुढील रक्कम लवकरच घेतली जाणार आहे. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी
-        थांबवा असे उत्तर द्या.'
+        थांबवा असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक
+        सल्ला नाही.'
       hi: 'आपकी सदस्यता की अगली राशि जल्द ली जाएगी। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए रोको
-        लिखकर भेजें।'
+        लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय
+        सलाह।'
       en: 'The next payment of your plan will be taken soon. See the details here: {{1}} . Thank you. Reply STOP
-        to stop these messages.'
+        to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or
+        financial advice.'
   notice_renewalReminder:
     category: utility
     variables:
@@ -173,10 +229,13 @@ templates:
     examples: *id001
     body:
       mr: 'तुमची वार्षिक सदस्यता लवकरच संपणार आहे. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी थांबवा
-        असे उत्तर द्या.'
+        असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला
+        नाही.'
       hi: 'आपकी वार्षिक सदस्यता जल्द पूरी होने वाली है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए
-        रोको लिखकर भेजें।'
-      en: 'Your yearly plan ends soon. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.'
+        रोको लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय
+        सलाह।'
+      en: 'Your yearly plan ends soon. See the details here: {{1}} . Thank you. Reply STOP to stop these messages.
+        Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   notice_paymentReceipt:
     category: utility
     variables:
@@ -184,10 +243,11 @@ templates:
     examples: *id001
     body:
       mr: 'तुमच्या पेमेंटची पावती तयार आहे. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी थांबवा असे
-        उत्तर द्या.'
-      hi: 'आपके भुगतान की रसीद तैयार है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए रोको लिखकर भेजें।'
+        उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'आपके भुगतान की रसीद तैयार है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए रोको लिखकर भेजें।
+        आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
       en: 'The receipt for your payment is ready. See the details here: {{1}} . Thank you. Reply STOP to stop these
-        messages.'
+        messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   notice_renewalSkipped:
     category: utility
     variables:
@@ -195,11 +255,14 @@ templates:
     examples: *id001
     body:
       mr: 'तुमच्या सांगण्यानुसार पुढील नूतनीकरण वगळले आहे. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी
-        थांबवा असे उत्तर द्या.'
+        थांबवा असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक
+        सल्ला नाही.'
       hi: 'आपके कहने पर अगला नवीनीकरण छोड़ दिया गया है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए
-        रोको लिखकर भेजें।'
+        रोको लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय
+        सलाह।'
       en: 'As you asked, the next renewal will be skipped. See the details here: {{1}} . Thank you. Reply STOP to
-        stop these messages.'
+        stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial
+        advice.'
   notice_sampleEnding:
     category: utility
     variables:
@@ -207,11 +270,14 @@ templates:
     examples: *id001
     body:
       mr: 'तुमचा मोफत महिना लवकरच संपतो. आपोआप कोणतीही रक्कम घेतली जाणार नाही. तपशील येथे पाहा: {{1}} . धन्यवाद.
-        हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.'
+        हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय,
+        कायदेशीर किंवा आर्थिक सल्ला नाही.'
       hi: 'आपका मुफ़्त महीना जल्द पूरा होगा। अपने आप कोई राशि नहीं ली जाएगी। विवरण यहाँ देखें: {{1}} . धन्यवाद।
-        ये संदेश रोकने के लिए रोको लिखकर भेजें।'
+        ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही
+        चिकित्सा, कानूनी या वित्तीय सलाह।'
       en: 'Your free month ends soon. Nothing will be charged by itself. See the details here: {{1}} . Thank you.
-        Reply STOP to stop these messages.'
+        Reply STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical,
+        legal or financial advice.'
   notice_questionAnswered:
     category: utility
     variables:
@@ -219,22 +285,26 @@ templates:
     examples: *id001
     body:
       mr: 'तुमच्या प्रश्नाचे उत्तर तयार आहे. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी थांबवा असे
-        उत्तर द्या.'
-      hi: 'आपके प्रश्न का उत्तर तैयार है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए रोको लिखकर भेजें।'
+        उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'आपके प्रश्न का उत्तर तैयार है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए रोको लिखकर भेजें।
+        आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
       en: 'The answer to your question is ready. See the details here: {{1}} . Thank you. Reply STOP to stop these
-        messages.'
+        messages. Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   notice_memberInvite:
     category: utility
     variables:
     - link
     examples: *id001
     body:
-      mr: 'तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी
-        थांबवा असे उत्तर द्या.'
-      hi: 'आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश
-        रोकने के लिए रोको लिखकर भेजें।'
-      en: 'You are invited to join a family plan. See the details here: {{1}} . Thank you. Reply STOP to stop these
-        messages.'
+      mr: 'तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे. संमती दिल्यास तुमच्या कुंडलीचे संदेश आमंत्रण
+        देणाऱ्या खातेधारकाला जातात. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश थांबवण्यासाठी थांबवा असे उत्तर द्या.
+        आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है। सहमति देने पर आपकी कुंडली के संदेश निमंत्रण
+        देने वाले खाताधारक को जाते हैं। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने के लिए रोको लिखकर भेजें।
+        आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'You are invited to join a family plan. With your consent, messages about your chart go to the account
+        holder who invited you. See the details here: {{1}} . Thank you. Reply STOP to stop these messages. Guidance
+        for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   notice_dataDeletionNotice:
     category: utility
     variables:
@@ -242,11 +312,14 @@ templates:
     examples: *id001
     body:
       mr: 'तुम्ही सांगितल्यानुसार तुमची माहिती ४८ तासांनंतर हटवली जाईल. तपशील येथे पाहा: {{1}} . धन्यवाद. हे संदेश
-        थांबवण्यासाठी थांबवा असे उत्तर द्या.'
+        थांबवण्यासाठी थांबवा असे उत्तर द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर
+        किंवा आर्थिक सल्ला नाही.'
       hi: 'आपके कहने पर आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी। विवरण यहाँ देखें: {{1}} . धन्यवाद। ये संदेश रोकने
-        के लिए रोको लिखकर भेजें।'
+        के लिए रोको लिखकर भेजें। आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी
+        या वित्तीय सलाह।'
       en: 'As you asked, your data will be deleted after 48 hours. See the details here: {{1}} . Thank you. Reply
-        STOP to stop these messages.'
+        STOP to stop these messages. Guidance for self-reflection and action, not a guarantee; not medical, legal
+        or financial advice.'
   account_notice:
     category: utility
     variables:
@@ -255,9 +328,11 @@ templates:
     - The receipt for your payment is ready.
     body:
       mr: 'तुमच्या खात्यासंबंधी सूचना: {{1}} अधिक माहिती अ‍ॅपमध्ये पाहा. हे संदेश थांबवण्यासाठी थांबवा असे उत्तर
-        द्या.'
-      hi: 'आपके खाते से जुड़ी सूचना: {{1}} अधिक जानकारी ऐप में देखें। ये संदेश रोकने के लिए रोको लिखकर भेजें।'
-      en: 'A notice about your account: {{1}} See the app for more. Reply STOP to stop these messages.'
+        द्या. आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.'
+      hi: 'आपके खाते से जुड़ी सूचना: {{1}} अधिक जानकारी ऐप में देखें। ये संदेश रोकने के लिए रोको लिखकर भेजें। आत्मचिंतन
+        और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।'
+      en: 'A notice about your account: {{1}} See the app for more. Reply STOP to stop these messages. Guidance
+        for self-reflection and action, not a guarantee; not medical, legal or financial advice.'
   sign_in_code:
     category: authentication
     variables:

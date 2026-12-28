@@ -2613,11 +2613,30 @@
  "upd_memberDeclined": "The member declined.",
  "upd_memberWithdrawn": "Consent was withdrawn.",
  "upd_noMembers": "Save a family member's kundli first.",
- "upd_inviteLink": "Give the member this invitation link:",
- "upd_copy": "Copy the link",
- "upd_copied": "Link copied.",
+ "upd_inviteSent": "The invitation was sent to the member's email or phone.",
+ "upd_inviteBy": "{inviter} invited you, for the chart of {about}.",
+ "@upd_inviteBy": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   },
+   "about": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sendCode": "Send me a code",
+ "upd_codeSent": "The code was sent.",
+ "upd_inviteCode": "6-digit code",
  "upd_inviteTitle": "Family invitation",
- "upd_inviteAgree": "I consent to receive updates based on my chart.",
+ "upd_inviteAgree": "I consent to messages based on my chart being prepared and sent to {inviter}.",
+ "@upd_inviteAgree": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   }
+  }
+ },
  "upd_inviteDone": "Thank you. Your consent is recorded.",
  "upd_ask": "Ask",
  "upd_askHint": "Your question",
@@ -2628,5 +2647,9 @@
  "upd_gst": "Prices shown include GST.",
  "upd_planSeva_about": "Updates in the app and by email, and a monthly digest.",
  "upd_planSevaPlus_about": "Seva plus WhatsApp, birthday varshaphal, 6 written questions a year and muhurta.",
- "upd_planFamily_about": "Seva Plus for up to 4 people in one account."
+ "upd_planFamily_about": "Seva Plus for up to 4 people in one account.",
+ "contactNeeded": "Enter the member's email address or phone number.",
+ "ownContact": "That is your own email or phone; enter the member's own.",
+ "contactUnreachable": "We could not send a message to that address now.",
+ "codeNeeded": "Enter the code that was sent to you."
 }

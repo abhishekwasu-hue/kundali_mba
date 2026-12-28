@@ -5411,19 +5411,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get upd_noMembers => 'Save a family member\'s kundli first.';
 
   @override
-  String get upd_inviteLink => 'Give the member this invitation link:';
+  String get upd_inviteSent => 'The invitation was sent to the member\'s email or phone.';
 
   @override
-  String get upd_copy => 'Copy the link';
+  String upd_inviteBy(String inviter, String about) {
+    return '$inviter invited you, for the chart of $about.';
+  }
 
   @override
-  String get upd_copied => 'Link copied.';
+  String get upd_sendCode => 'Send me a code';
+
+  @override
+  String get upd_codeSent => 'The code was sent.';
+
+  @override
+  String get upd_inviteCode => '6-digit code';
 
   @override
   String get upd_inviteTitle => 'Family invitation';
 
   @override
-  String get upd_inviteAgree => 'I consent to receive updates based on my chart.';
+  String upd_inviteAgree(String inviter) {
+    return 'I consent to messages based on my chart being prepared and sent to $inviter.';
+  }
 
   @override
   String get upd_inviteDone => 'Thank you. Your consent is recorded.';
@@ -5458,4 +5468,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upd_planFamily_about => 'Seva Plus for up to 4 people in one account.';
+
+  @override
+  String get contactNeeded => 'Enter the member\'s email address or phone number.';
+
+  @override
+  String get ownContact => 'That is your own email or phone; enter the member\'s own.';
+
+  @override
+  String get contactUnreachable => 'We could not send a message to that address now.';
+
+  @override
+  String get codeNeeded => 'Enter the code that was sent to you.';
 }

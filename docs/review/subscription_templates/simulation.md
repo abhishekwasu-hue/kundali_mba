@@ -4,14 +4,14 @@
 
 ## Messages per profile per month
 
-average 1.96, minimum 1, maximum 4; months over the cap: 0.
+average 1.94, minimum 1, maximum 4; months over the cap: 0.
 
 | messages in a month | profile-months |
 |---|---|
 | 1 | 147 |
-| 2 | 338 |
-| 3 | 106 |
-| 4 | 9 |
+| 2 | 348 |
+| 3 | 102 |
+| 4 | 3 |
 
 ## Pratyantar changes filtered out (S1.3)
 
@@ -19,7 +19,7 @@ average 1.96, minimum 1, maximum 4; months over the cap: 0.
 
 ## Validators (S8.4)
 
-Messages checked in three languages: 3531; problems: 0.
+Messages checked in three languages: 3483; problems: 0.
 
 ## Specificity (interchangeability of interpretive sentences)
 
@@ -27,6 +27,6 @@ The validator of change orders 12 and 15 (tools/interchangeability.py): the shar
 
 | language | raw % | stripped % | clause by clause % |
 |---|---|---|---|
-| mr | 0.0 | 8.96 | 85.25 |
-| hi | 0.0 | 8.16 | 84.5 |
-| en | 0.0 | 8.07 | 85.51 |
+| mr | 45.22 | 77.4 | 80.87 |
+| hi | 44.48 | 75.3 | 79.34 |
+| en | 45.13 | 79.45 | 80.12 |

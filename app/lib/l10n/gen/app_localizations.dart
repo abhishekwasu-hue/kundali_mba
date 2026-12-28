@@ -10338,23 +10338,35 @@ abstract class AppLocalizations {
   /// **'Save a family member\'s kundli first.'**
   String get upd_noMembers;
 
-  /// No description provided for @upd_inviteLink.
+  /// No description provided for @upd_inviteSent.
   ///
   /// In en, this message translates to:
-  /// **'Give the member this invitation link:'**
-  String get upd_inviteLink;
+  /// **'The invitation was sent to the member\'s email or phone.'**
+  String get upd_inviteSent;
 
-  /// No description provided for @upd_copy.
+  /// No description provided for @upd_inviteBy.
   ///
   /// In en, this message translates to:
-  /// **'Copy the link'**
-  String get upd_copy;
+  /// **'{inviter} invited you, for the chart of {about}.'**
+  String upd_inviteBy(String inviter, String about);
 
-  /// No description provided for @upd_copied.
+  /// No description provided for @upd_sendCode.
   ///
   /// In en, this message translates to:
-  /// **'Link copied.'**
-  String get upd_copied;
+  /// **'Send me a code'**
+  String get upd_sendCode;
+
+  /// No description provided for @upd_codeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The code was sent.'**
+  String get upd_codeSent;
+
+  /// No description provided for @upd_inviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get upd_inviteCode;
 
   /// No description provided for @upd_inviteTitle.
   ///
@@ -10365,8 +10377,8 @@ abstract class AppLocalizations {
   /// No description provided for @upd_inviteAgree.
   ///
   /// In en, this message translates to:
-  /// **'I consent to receive updates based on my chart.'**
-  String get upd_inviteAgree;
+  /// **'I consent to messages based on my chart being prepared and sent to {inviter}.'**
+  String upd_inviteAgree(String inviter);
 
   /// No description provided for @upd_inviteDone.
   ///
@@ -10433,6 +10445,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seva Plus for up to 4 people in one account.'**
   String get upd_planFamily_about;
+
+  /// No description provided for @contactNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the member\'s email address or phone number.'**
+  String get contactNeeded;
+
+  /// No description provided for @ownContact.
+  ///
+  /// In en, this message translates to:
+  /// **'That is your own email or phone; enter the member\'s own.'**
+  String get ownContact;
+
+  /// No description provided for @contactUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not send a message to that address now.'**
+  String get contactUnreachable;
+
+  /// No description provided for @codeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code that was sent to you.'**
+  String get codeNeeded;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
