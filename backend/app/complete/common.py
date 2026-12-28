@@ -8,6 +8,8 @@ import yaml
 from backend import i18n
 from backend.app.detailed import cards
 from backend.app.detailed.contract import Heading, Note, Rule, Section, Table
+from engine.constants import PLANETS, SIGN_LORDS
+from engine.positions import aspected_signs
 
 from . import phrases
 
@@ -100,8 +102,9 @@ def reasons(ctx, found: list[dict], most: int | None = None, seen: set | None = 
     return out
 
 
-def windows(ctx, found: list[dict], title: str) -> list:
-    """A heading and the table of one purpose's dated windows (C4.5: the date and the period or transit)."""
+def windows(ctx, found: list[dict], title: str, headed: bool = True) -> list:
+    """A heading and the table of one purpose's dated windows (C4.5: the date and the period or transit). The same
+    spans are printed once: a second purpose with the very same rows points to the first table."""
     lang = ctx.lang
     rows = []
     for w in found[: limit(ctx, "windows")]:
@@ -109,8 +112,35 @@ def windows(ctx, found: list[dict], title: str) -> list:
         rows.append([day(w["start"], ctx), day(w["end"], ctx), phrases.period_text(w, lang),
                      mark_cell(w["mark"], lang), label("source", source, lang)])  # fmt: skip
     head = [col(k, lang) for k in ("from", "to", "period", "mark", "source")]
-    body = table(title, head, rows) or [Note(text=common("no_window", lang))]
-    return [heading(title, 3, keep=True), *body]
+    body: list = table(title, head, rows) or [Note(text=common("no_window", lang))]
+    if rows:
+        printed = ctx.cache.setdefault("printed_windows", {})
+        first = printed.setdefault(tuple((r[0], r[1], r[2]) for r in rows), title)
+        if first != title:
+            body = [Note(text=common("same_spans", lang, title=first))]
+    return [heading(title, 3, keep=True), *body] if headed else body
+
+
+def given(ctx, lines: list[str]) -> list:
+    """What the person told the order form, used where it bears."""
+    if not lines:
+        return []
+    return [heading(own("detail_given", ctx.lang), 3, keep=True), *(Note(text=t) for t in lines)]
+
+
+def places(ctx, found: list[tuple[str, int]], title: str) -> list:
+    """(label key, sign) rows: each sign with its lord, who sits in it and who looks at it."""
+    lang, chart = ctx.lang, ctx.chart
+    signs = {p: chart.planets[p].sign for p in PLANETS}
+    none = common("label_none", lang)
+    rows = []
+    for key, sign in found:
+        inside = [p for p, s in signs.items() if s == sign]
+        seeing = [p for p, s in signs.items() if sign in aspected_signs(p, s)]
+        rows.append([own(f"place_{key}", lang), i18n.sign(sign, lang), i18n.planet(SIGN_LORDS[sign], lang),
+                     phrases.planets(inside, lang) or none, phrases.planets(seeing, lang) or none])  # fmt: skip
+    head = [own(k, lang) for k in ("col_place", "col_sign", "col_lord", "col_inside", "col_seeing")]
+    return [heading(title, 3, keep=True), *table(title, head, rows)]
 
 
 def actions(ctx, found: list[dict]) -> list:

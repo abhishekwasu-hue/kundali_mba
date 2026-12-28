@@ -135,3 +135,9 @@ intro_wealth: {mr: "कोणत्या प्रकारची मालम�
 intro_health: {mr: "रोजची दिनचर्या, योग आणि श्वासाचा सराव यांविषयी साध्या सूचना येथे आहेत.", hi: "रोज़ की दिनचर्या, योग और श्वास के अभ्यास के सरल सुझाव यहाँ हैं।", en: "Simple suggestions on daily routine, yoga and breathing practice are given here."}
 intro_questions: {mr: "तुम्ही विचारलेल्या प्रत्येक प्रश्नाचे आधी थेट उत्तर आणि नंतर त्याची कारणे येथे आहेत.", hi: "आपके हर प्रश्न का पहले सीधा उत्तर और फिर उसके कारण यहाँ हैं।", en: "Each of your questions gets a direct answer first, and then its reasons."}
 intro_timeline: {mr: "पुढील पंधरा वर्षांतील तारखांचे सर्व टप्पे येथे क्रमाने एकत्र ठेवले आहेत.", hi: "अगले पंद्रह वर्षों के सभी तारीख वाले पड़ाव यहाँ क्रम से रखे गए हैं।", en: "Every dated stage of the next fifteen years is set out here in order."}
+running_until: {mr: "चालू काळ, {end} पर्यंत ({period})", hi: "चल रहा समय, {end} तक ({period})", en: "running now, until {end} ({period})"}
+label_glance_health: {mr: "दिनचर्या जपा", hi: "दिनचर्या बनाए रखें", en: "keep a routine"}
+label_glance_every_day: {mr: "रोज, वर्षभर", hi: "हर दिन, पूरे साल", en: "every day, all year"}
+label_none: {mr: "कोणी नाही", hi: "कोई नहीं", en: "none"}
+label_verdict_growth: {mr: "व्यवसायातील वाढ", hi: "व्यवसाय में बढ़त", en: "Growth of the business"}
+same_spans: {mr: "या विषयाचे तारखांचे टप्पे \"{title}\" या तक्त्यातील टप्प्यांसारखेच आहेत.", hi: "इस विषय के तारीखों वाले पड़ाव \"{title}\" तालिका के पड़ावों जैसे ही हैं।", en: "The dated spans for this matter are the same as in the table \"{title}\"."}

@@ -90,7 +90,17 @@
      "balance_lord": {
       "anyOf": [
        {
-        "maxLength": 10,
+        "enum": [
+         "sun",
+         "moon",
+         "mars",
+         "mercury",
+         "jupiter",
+         "venus",
+         "saturn",
+         "rahu",
+         "ketu"
+        ],
         "type": "string"
        },
        {

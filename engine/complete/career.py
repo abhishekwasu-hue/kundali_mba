@@ -21,6 +21,8 @@ def tenth_and_d10(cx: ChapterContext) -> tuple[list[dict], dict]:
     d10_lord = SIGN_LORDS[d10["lagna"]]
     standing = dignity(lord, d10[lord])
     polarity = {"exalted": "supporting", "own": "supporting", "debilitated": "weakening"}.get(standing, "neutral")
+    if "D10" in cx.sensitivity["low"]:  # C4.3: a D10 near its boundary does not tip the reading
+        polarity = "neutral"
     reasons.append(reason("d10_tenth_lord", polarity, [f"c.complete.d10.{lord}.{standing}"], planet=lord,
                           sign=d10[lord], dignity=standing))  # fmt: skip
     data = {"d10": {"lagna": d10["lagna"], "lagna_lord": d10_lord, "tenth_lord_sign": d10[lord],
@@ -116,7 +118,9 @@ def career_chapter(cx: ChapterContext) -> dict:
         factors += cx.facts.weaknesses(lord)
         factors += [{"condition_id": c, "rule_ids": []} for d in cx.career["damage"] if d["house"] == 10
                     for c in d["condition_ids"]]  # fmt: skip
-        windows = {k: for_purpose(cx, k) for k in windows}
+        # a person who already lives abroad is not told when to go
+        windows = {k: [] if k == "go_abroad" and cx.inputs.abroad == "living" else for_purpose(cx, k)
+                   for k in windows}  # fmt: skip
         verdicts["promotion"] = cx.verdict([10, 11], [lord])
         rows = foreign_factors(cx)
         score = sum(r["points"] for r in rows)
@@ -127,6 +131,8 @@ def career_chapter(cx: ChapterContext) -> dict:
         first = next((w["start"] for w in windows["go_abroad"]), None)
         living = cx.inputs.abroad == "living"
         data["stay"] = stay_tendency(cx, cx.as_of if living or first is None else first)
-        actions += [action("career.prepare_before_window", purpose="promotion"), action("career.foreign_prepare")]
+        actions += [action("career.prepare_before_window", purpose="promotion"),
+                    action("career.abroad_settle" if living else "career.foreign_prepare")]
     return chapter(cx, "career", verdicts=verdicts, reasons=reasons, windows=windows, actions=actions,
-                   factors=factors, data=data)  # fmt: skip
+                   factors=factors, data=data,
+                   notes=["already_abroad"] if cx.inputs.abroad == "living" else [])  # fmt: skip

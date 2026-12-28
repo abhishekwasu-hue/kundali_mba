@@ -10211,6 +10211,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days'**
   String get cpDays;
+
+  /// No description provided for @creditBuysRealtime.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit pays for live consultations only; it cannot buy reports or subscriptions.'**
+  String get creditBuysRealtime;
+
+  /// No description provided for @creditBuysWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit pays for live consultations, and for reports and other digital items on the website only.'**
+  String get creditBuysWeb;
+
+  /// No description provided for @creditBuysPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit pays for live consultations, and for reports and other digital items on Android and the website, not on iPhone.'**
+  String get creditBuysPlay;
+
+  /// No description provided for @sharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to share, without private answers'**
+  String get sharePdf;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -28,7 +28,8 @@ def build(ctx) -> Section:
     facts = SimpleNamespace(panchang=birth_panchang(chart))
     block = partb_section._Writer(chart, SimpleNamespace(as_of=ctx.as_of), lang, facts).panchang()
     blocks = [Heading(text=t("panchang")), *(Note(text=x) for x in block["lines"])]
-    blocks.append(KV(rows=[tuple(row) for row in block["tables"][0]["rows"]]))
+    if block["tables"]:  # none when the unknown time leaves every row of the table open
+        blocks.append(KV(rows=[tuple(row) for row in block["tables"][0]["rows"]]))
     rows = []
     if ctx.birth.time_accuracy != "unknown":
         lmt = chart.time.utc + timedelta(minutes=4 * ctx.birth.longitude)

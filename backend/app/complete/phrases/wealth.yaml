@@ -13,3 +13,4 @@ consolidation_period: {mr: "{start} ते {end} या {period} काळात
 action_save_first: {mr: "खर्चाआधी ठरावीक रक्कम बाजूला काढून {asset} वाढवा.", hi: "खर्च से पहले एक तय हिस्सा अलग रखकर {asset} बढ़ाएँ।", en: "Set a fixed share aside before spending, and build up {asset}."}
 action_match_asset: {mr: "कुंडलीशी अधिक जुळणाऱ्या {asset} या प्रकाराचा आधी अभ्यास करा.", hi: "कुंडली से अधिक मेल खाने वाले {asset} का पहले अध्ययन करें।", en: "Study {asset} first, since it matches the chart best."}
 action_adviser: {mr: "महत्त्वाच्या गुंतवणुकीआधी परवानाधारक आर्थिक सल्लागाराशी बोला.", hi: "अहम निवेश से पहले लाइसेंस वाले वित्तीय सलाहकार से बात करें।", en: "Speak with a licensed financial adviser before an important investment."}
+card_saving: {mr: "दर महिन्याची बचत खर्चाआधी वेगळ्या खात्यात ठेवा.", hi: "हर महीने की बचत खर्च से पहले अलग खाते में रखें।", en: "Set each month's saving aside in a separate account before you spend."}

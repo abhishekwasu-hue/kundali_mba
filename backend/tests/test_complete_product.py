@@ -14,6 +14,7 @@ from backend.tests.test_money import (  # noqa: F401 - fixtures
     admin,
     captured,
     client,
+    coupons,
     order,
     profile,
     user,
@@ -88,6 +89,8 @@ def test_written_within_the_page_budget_and_served(client, admin, user):
     assert [s["id"] for s in document["sections"]][:2] == ["cover", "glance"]
     reply = client.get(f"{url}/pdf", headers=user)
     assert reply.status_code == 200 and reply.content.startswith(b"%PDF")
+    shared = client.get(f"{url}/pdf?share=true", headers=user)
+    assert shared.status_code == 200 and shared.content.startswith(b"%PDF")
 
 
 @pytest.mark.parametrize(("tier", "off"), [("seva_plus", 5980), ("seva", 0)])
@@ -109,3 +112,20 @@ def test_subscriber_discount(client, admin, user, monkeypatch, tier, off):
         s.commit()
         item = billing.catalogue(s)["complete"]
         assert billing.subscriber_discount(s, owner, item, 29900) == off
+    coupons({"SMALL": {"percent_off": 1}})  # one discount only: the larger of the two
+    body = {"product": "report", "product_id": "complete", "platform": "web", "coupon": "SMALL"}
+    quote = client.post(f"{API}/quotes", json=body, headers=user).json()
+    assert quote["discount_paise"] == max(off, 299) and quote["coupon"] == (None if off else "SMALL")
+
+
+def test_a_report_that_fails_its_checks_is_never_delivered(client, admin, user, monkeypatch):
+    switch()
+    price(client, admin)
+    monkeypatch.setattr(reports, "validate_complete", lambda *a, **k: ["made to fail"])
+    made = order(client, user, profile(client, user), report="complete")
+    captured(client, made["payment"])
+    with db.session() as s:
+        while reports.run_one(s, db.now() + timedelta(minutes=1)):
+            pass
+    got = client.get(f"{API}/reports/orders/{made['order']['id']}", headers=user).json()
+    assert got["status"] != "ready"

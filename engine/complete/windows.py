@@ -85,8 +85,20 @@ def windows(cx: ChapterContext, houses, transit_houses=(), planets=(), start: da
     return sorted(keep, key=lambda w: w["start"])
 
 
+def marked(cx: ChapterContext, found: list[dict]) -> list[dict]:
+    """The mark is decided here, once, for every chapter and the timeline: a window inside an antardasha read with
+    care is "plan_ahead"."""
+    care = [(p["start"], p["end"]) for p in cx.career["dasha"] if p["verdict"] == "care"]
+    return [w | {"mark": "plan_ahead"} if any(a < w["end"] and b > w["start"] for a, b in care) else w
+            for w in found]  # fmt: skip
+
+
 def for_purpose(cx: ChapterContext, purpose: str, **over) -> list[dict]:
     """The windows of a named purpose in config/report_complete.yaml."""
     spec = cx.cfg["purposes"][purpose]
+    if required := spec.get("require"):
+        asked = {*over.get("factors", cx.factors), *required}
+        over["factors"] = [f for f in (*LEVELS, "double_transit") if f in asked]
     found = windows(cx, spec["houses"], spec["transit"], spec.get("planets", ()), **over)
-    return [w | {"purpose": purpose} for w in found]
+    fixed = {"mark": spec["mark"]} if "mark" in spec else {}
+    return [w | fixed | {"purpose": purpose} for w in marked(cx, found)]

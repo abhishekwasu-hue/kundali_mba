@@ -5,7 +5,7 @@ detail_actions: {mr: "काय करावे", hi: "क्या करें
 detail_cards: {mr: "लक्ष देण्याचे घटक", hi: "ध्यान देने के घटक", en: "Points to tend"}
 detail_foreign: {mr: "परदेशासंबंधी घटक", hi: "विदेश से जुड़े घटक", en: "Factors about living abroad"}
 detail_business: {mr: "व्यवसाय", hi: "व्यवसाय", en: "Business"}
-detail_trading: {mr: "व्यापार", hi: "व्यापार", en: "Trading"}
+detail_trading: {mr: "व्यापाराचा तपशील", hi: "व्यापार का विवरण", en: "Trading in detail"}
 detail_timeline: {mr: "उत्पन्नाचा कालपट", hi: "आय की समय-रेखा", en: "Income timeline"}
 detail_events: {mr: "तुमच्या आयुष्यातील घटना", hi: "आपके जीवन की घटनाएँ", en: "Your life events"}
 detail_compare: {mr: "दुसऱ्या गणनेशी तुलना", hi: "दूसरी गणना से तुलना", en: "Comparison with another report"}
@@ -52,3 +52,21 @@ detail_health_mind: {mr: "मन सांभाळण्यासाठी", hi
 col_time: {mr: "वेळ", hi: "समय", en: "Time"}
 col_do: {mr: "काय करावे", hi: "क्या करें", en: "What to do"}
 col_sign: {mr: "राशी", hi: "राशि", en: "Sign"}
+detail_career_places: {mr: "करिअरसाठी पाहिलेली स्थाने", hi: "करियर के लिए देखे गए स्थान", en: "Places read for work"}
+detail_career_chart: {mr: "दशमांश कुंडली", hi: "दशमांश कुंडली", en: "Tenth divisional chart"}
+detail_phases: {mr: "व्यवसायाचे टप्पे आणि तारखा", hi: "व्यवसाय के चरण और तारीखें", en: "Phases of the business and their dates"}
+detail_trading_phases: {mr: "व्यापाराचे टप्पे", hi: "व्यापार के चरण", en: "Phases of trading"}
+detail_given: {mr: "तुम्ही दिलेल्या माहितीनुसार", hi: "आपकी दी हुई जानकारी के अनुसार", en: "From the details you gave"}
+place_c10: {mr: "दहावा भाव (कर्म)", hi: "दसवाँ भाव (कर्म)", en: "Tenth house (work)"}
+place_c6: {mr: "सहावा भाव (सेवा)", hi: "छठा भाव (सेवा)", en: "Sixth house (service)"}
+place_c2: {mr: "दुसरा भाव (धन)", hi: "दूसरा भाव (धन)", en: "Second house (money)"}
+place_c11: {mr: "अकरावा भाव (लाभ)", hi: "ग्यारहवाँ भाव (लाभ)", en: "Eleventh house (gain)"}
+place_c9: {mr: "नववा भाव (दूरचा प्रदेश)", hi: "नौवाँ भाव (दूर देश)", en: "Ninth house (far places)"}
+place_c12: {mr: "बारावा भाव (परदेश)", hi: "बारहवाँ भाव (विदेश)", en: "Twelfth house (abroad)"}
+detail_income_places: {mr: "उत्पन्नासाठी पाहिलेली स्थाने", hi: "आय के लिए देखे गए स्थान", en: "Places read for earnings"}
+place_c7: {mr: "सातवा भाव (व्यापार)", hi: "सातवाँ भाव (व्यापार)", en: "Seventh house (trade)"}
+place_c3: {mr: "तिसरा भाव (पराक्रम)", hi: "तीसरा भाव (पराक्रम)", en: "Third house (effort)"}
+place_c5: {mr: "पाचवा भाव (बुद्धी)", hi: "पाँचवाँ भाव (बुद्धि)", en: "Fifth house (judgement)"}
+detail_question_places: {mr: "या प्रश्नासाठी पाहिलेली स्थाने", hi: "इस प्रश्न के लिए देखे गए स्थान", en: "Places read for this question"}
+place_c4: {mr: "चौथा भाव (घर)", hi: "चौथा भाव (घर)", en: "Fourth house (home)"}
+place_c1: {mr: "पहिला भाव (स्वतः)", hi: "पहला भाव (स्वयं)", en: "First house (self)"}

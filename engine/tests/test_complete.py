@@ -207,7 +207,9 @@ def test_compare_names_the_reason():
 def test_timeline():
     out = result()
     rows = out["timeline"]
-    assert 0 < len(rows) <= load()["timeline_max_rows"] or all(r["mark"] != "opportunity" for r in rows)
+    # the cap leaves out dasha phala rows only; a dated window of a chapter is never dropped (PROMPT 18 review)
+    spare = [r for r in rows if r["chapter"] == "dasha" and r["mark"] == "opportunity"]
+    assert rows and (len(rows) <= load()["timeline_max_rows"] or not spare)
     assert [r["start"] for r in rows] == sorted(r["start"] for r in rows)
     assert {r["mark"] for r in rows} <= set(ORDER)
     assert {r["source"] for r in rows} <= {"dasha_transit", "dasha", "transit"}

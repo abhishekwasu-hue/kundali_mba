@@ -1587,5 +1587,9 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'cpYears' => l.cpYears,
       'cpMonths' => l.cpMonths,
       'cpDays' => l.cpDays,
+      'creditBuysRealtime' => l.creditBuysRealtime,
+      'creditBuysWeb' => l.creditBuysWeb,
+      'creditBuysPlay' => l.creditBuysPlay,
+      'sharePdf' => l.sharePdf,
       _ => l.somethingWrong,
     };

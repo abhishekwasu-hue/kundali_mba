@@ -10,29 +10,35 @@ from pypdf import PdfReader
 
 from backend import i18n
 from backend.app.detailed import builder as detailed
-from backend.app.detailed import cards, render, rules
+from backend.app.detailed import cards, rules
 from backend.app.detailed.contract import Claim, Collapse, Document, Factor, Grid, Heading, Note, Section, Table, dump
+from backend.app.detailed.render import render_pdf
 from engine.complete import CompleteInputs, compute_complete
 from engine.complete.config import load
+from engine.detailed.saturn import saturn_table
 
 from . import common as c
+from . import phrases
+from .validator import section_page_problems, section_pages
 
 log = logging.getLogger(__name__)
 OWN = ("glance", "dasha_phala", "career", "income", "family", "wealth", "health", "questions", "timeline")
-MAX_RENDERS = 3
+MAX_RENDERS = 4
 # The list lengths of each fit level, from the longest (-3) to the shortest (3). Level 0 is printed first; the page
 # count moves it. `house_size`: sections printed in the body size instead of the small print. The body font itself
 # never changes.
 _SHORT = ("nature", "planets", "remedies")
+# sections fitted to their own budget, apart from the document's level: the level each starts at
+_ADAPTIVE = {"dasha_phala": 0, "income": -2, "career": 0}
 # `phala_years`: antardashas starting within this many years are written out; the rest (past and far) are one table
 _BASE = {"phala_years": 8, "reasons": 10, "stream_reasons": 3, "windows": 6, "cards": 12, "phala_rules": 2,
          "phala_dense": 1, "timeline_dense": 1, "house_rules": 6, "house_size": _SHORT}  # fmt: skip
 FIT = {
     -3: _BASE | dict(reasons=30, stream_reasons=8, phala_years=99, phala_rules=5, phala_dense=0,
-                     timeline_dense=0, house_rules=20,
-                     house_size=(*_SHORT, "houses", "yogas", "saturn", "dashas", "jaimini", "varshaphal", "transits")),
-    -2: _BASE | dict(phala_years=15, reasons=20, stream_reasons=5, phala_rules=3, timeline_dense=0, house_rules=10,
-                     house_size=(*_SHORT, "houses", "yogas", "saturn")),
+                     house_rules=20,
+                     house_size=(*_SHORT, "houses", "yogas", "dashas", "jaimini", "varshaphal", "transits")),
+    -2: _BASE | dict(phala_years=15, reasons=20, stream_reasons=5, phala_rules=3, house_rules=10,
+                     house_size=(*_SHORT, "houses", "yogas")),
     -1: _BASE | dict(phala_years=12, reasons=15, stream_reasons=4, house_rules=8),
     0: _BASE,
     1: _BASE | dict(phala_years=6, phala_rules=1, house_rules=4),
@@ -137,13 +143,6 @@ def _practice(ctx, section: Section) -> None:
         section.blocks += c.table(c.own("detail_practice", lang), head, rows)
 
 
-ADJUST = {
-    "nature": _practice,
-    "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped, "planets": _capped,
-    "vargas": _sensitivity, "basic": _compare,
-}  # fmt: skip
-
-
 def build_section(section_id: str, ctx) -> Section | None:
     if section_id in OWN:
         module = importlib.import_module(f".sections.{section_id}", __package__)
@@ -152,6 +151,66 @@ def build_section(section_id: str, ctx) -> Section | None:
     if section is not None and section_id in ADJUST:
         ADJUST[section_id](ctx, section)
     return section
+
+
+def _drop_repeats(blocks: list, seen: set) -> None:
+    kept = []
+    for block in blocks:
+        if isinstance(block, Factor):
+            key = (block.factor_id, block.what)
+            if block.compact:
+                block.closing = ""
+                if key in seen:
+                    continue
+            seen.add(key)
+        elif isinstance(block, Claim):
+            _drop_repeats(block.against, seen)
+        elif isinstance(block, Collapse):
+            _drop_repeats(block.blocks, seen)
+        kept.append(block)
+    blocks[:] = kept
+
+
+def _once(sections: list[Section], lang: str) -> None:
+    """A repeated card carries no pointer sentence, and the same card is not printed twice in one section."""
+    for section in sections:
+        _drop_repeats(section.blocks, set())
+
+
+# the work advice of the guidance entries; under wealth it gives way to a money habit
+_WORK_SKILL = ("तुमच्या कामातील एक कौशल्य", "अपने काम का एक कौशल", "one work skill")
+
+
+def _money_habits(sections: list[Section], lang: str) -> None:
+    saving = phrases.say("wealth", "card_saving", lang)
+    for section in sections:
+        for block in _walk(section.blocks) if section.id == "wealth" else ():
+            cards_here = [r for r in block.against if isinstance(r, Factor)] if isinstance(block, Claim) else [block]
+            for card in cards_here:
+                if isinstance(card, Factor):
+                    card.actions = list(dict.fromkeys(saving if any(w in a for w in _WORK_SKILL) else a
+                                                      for a in card.actions))  # fmt: skip
+
+
+def _houses(ctx, section: Section) -> None:
+    """The houses run on from each other: a page each left most second pages blank."""
+    _capped(ctx, section)
+    if not c.result(ctx)["provisional"]:  # without a birth time a house is short and keeps its own page
+        for block in _walk(section.blocks):
+            block.page_break = False
+
+
+def _saturn(ctx, section: Section) -> None:
+    """C4.5: the episodes of the reused section by full date."""
+    lang = ctx.lang
+    spans = [x for e in saturn_table(ctx.chart)["episodes"] for x in (e, *e["stays"])]
+    words = {i18n.month_year(x[k], lang): phrases.date_text(x[k], lang) for x in spans for k in ("start", "end")}
+    for block in _walk(section.blocks):
+        for name in ("text", "title", "summary", "caption"):
+            if isinstance(value := getattr(block, name, None), str):
+                for old, new in words.items():
+                    value = value.replace(old, new)
+                setattr(block, name, value)
 
 
 def _house_size(section: Section) -> None:
@@ -191,40 +250,68 @@ def _computed(ctx) -> None:
                                                  ctx.settings.get("gender"))  # fmt: skip
 
 
+ADJUST = {
+    "nature": _practice,
+    "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _houses, "saturn": _saturn, "planets": _capped,
+    "vargas": _sensitivity, "basic": _compare,
+}  # fmt: skip
+
+
 def compose(ctx, level: int = 0) -> Document:
     """The document at one fit level. A required section that returns nothing is an error; only Lal Kitab may."""
     _computed(ctx)
+    ctx.cache.pop("printed_windows", None)
     ctx.settings["fit"] = FIT[level]
     on = detailed.modules(ctx)
     sections = []
     for section_id in section_ids():
         if not on.get(section_id, True):
             continue
+        ctx.settings["fit"] = FIT[ctx.cache.get("own_levels", _ADAPTIVE).get(section_id, level)]
         section = build_section(section_id, ctx)
         if section is not None:
             sections.append(section)
         elif section_id != "lalkitab":
             raise detailed.MissingSection(section_id)
+    ctx.settings["fit"] = FIT[level]
     for section in sections:
         detailed._localise(section.blocks, ctx.lang)
     cards.attach(sections, ctx.lang)
+    # without a birth time the document is short: the Saturn table is printed in the body size too
+    short = ("saturn",) if ctx.cache["complete"]["provisional"] else ()
     for section in sections:
-        if section.id in ctx.settings["fit"]["house_size"]:
+        if section.id in (*ctx.settings["fit"]["house_size"], *short):
             _house_size(section)
     cards.compact_repeats(sections, ctx.lang)
+    _once(sections, ctx.lang)
+    _money_habits(sections, ctx.lang)
     document = Document(kind="complete", name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(),
                         chart_style=ctx.chart_style, modules=on, sections=sections)  # fmt: skip
     return _numeric_dates(document)
 
 
-def pages(document: Document) -> int:
-    return len(PdfReader(io.BytesIO(render.render_pdf(dump(document)))).pages)
+def _refit(levels: dict[str, int], sections: dict[str, int]) -> tuple[dict[str, int], int]:
+    """One step shorter for a section over its budget, one longer for one under it; and the pages they are off by."""
+    out, off = dict(levels), 0
+    for problem in section_page_problems({k: v for k, v in sections.items() if k in levels}):
+        sid = problem.split(":")[0]
+        spec = next(x for x in load()["sections"] if x["id"] == sid)
+        off += abs(sections[sid] - spec["pages"])
+        out[sid] = max(min(FIT), min(max(FIT), levels[sid] + (1 if sections[sid] > spec["pages"] else -1)))
+    return out, off
+
+
+def render(document: Document) -> tuple[int, dict[str, int]]:
+    """(pages, pages of each section) of the printed document."""
+    data = render_pdf(dump(document))
+    return len(PdfReader(io.BytesIO(data)).pages), section_pages(data)
 
 
 def build(ctx, fit: bool = True) -> Document:
     """`ctx` is the detailed builder's Ctx; its settings also take `complete` (CompleteInputs), `gender` and `track`.
-    With `fit` the PDF is rendered and counted, and the lists are shortened or lengthened until it is within the
-    budget (at most MAX_RENDERS renders; the closest is kept). ctx.cache["fit"] records (level, pages) tried."""
+    With `fit` the PDF is rendered and counted, and the lists are shortened or lengthened until the document and its
+    sections are within their budgets (at most MAX_RENDERS renders; the closest is kept). ctx.cache["fit"] records
+    (level, pages) tried."""
     if not fit:
         return compose(ctx)
     _computed(ctx)
@@ -232,20 +319,26 @@ def build(ctx, fit: bool = True) -> Document:
     low = load()["min_pages_unknown_time"] if unknown else load()["pages"]["min"]
     high = load()["pages"]["max"]
     level, tried = min(FIT) if unknown else 0, ctx.cache.setdefault("fit", [])
+    ctx.cache["own_levels"] = dict(_ADAPTIVE)
     best = None
     for _ in range(MAX_RENDERS):
         document = compose(ctx, level)
-        count = pages(document)
+        count, sections = render(document)
         tried.append((level, count))
         off = max(low - count, count - high, 0)
-        if best is None or off < best[0]:
-            best = (off, document)
-        if not off:
+        levels, sections_off = _refit(ctx.cache["own_levels"], sections)
+        if unknown:  # the sections that rest on houses are short then
+            levels, sections_off = ctx.cache["own_levels"], 0
+        if best is None or (off, sections_off) < best[0]:
+            best = ((off, sections_off), document)
+        if not off and not sections_off:
             break
         step = 2 if off > 8 else 1
-        level = max(min(FIT), min(max(FIT), level + (step if count > high else -step)))
-        if level in {x for x, _ in tried}:
+        moved = max(min(FIT), min(max(FIT), level + (step if count > high else -step))) if off else level
+        if moved == level and levels == ctx.cache["own_levels"]:
             break
-    if best[0]:
-        log.warning("complete patrika outside the page budget by %s pages", best[0])
+        level, ctx.cache["own_levels"] = moved, levels
+    ctx.cache.pop("own_levels", None)
+    if best[0][0]:
+        log.warning("complete patrika outside the page budget by %s pages", best[0][0])
     return best[1]

@@ -8,6 +8,7 @@ from engine.career import settings as career_settings
 from engine.career.verdict import base_score, name_of
 from engine.complete.config import load
 from engine.complete.inputs import CompleteInputs
+from engine.complete.sensitivity import varga_sensitivity
 from engine.constants import SIGN_LORDS
 from engine.depth import houses
 from engine.depth.config import load_settings
@@ -27,11 +28,16 @@ class ChapterContext:
         self.inputs = inputs or CompleteInputs()
         self.cfg = cfg or load()
         self.timed = not chart.time_dependent
-        self.depth = Context(chart, self.as_of, load_settings())
+        # C4.3 first: a division whose lagna is near a boundary counts for less in every verdict
+        self.sensitivity = varga_sensitivity(self)
+        low = {"low_vargas": self.sensitivity["low"] if self.timed else [],
+               "low_weight": self.cfg["sensitivity"]["low_weight"]}  # fmt: skip
+        self.depth = Context(chart, self.as_of, load_settings({"strength": low}))
         self.facts = Facts(chart, self.as_of)
         self.horizon = self.depth.add_years(self.as_of, self.cfg["horizon_years"])
         self.career = compute_career(chart, self.as_of, self.inputs.experience_years or None,
-                                     horizon_years=self.cfg["horizon_years"])  # fmt: skip
+                                     horizon_years=self.cfg["horizon_years"],
+                                     depth_settings={"strength": low})  # fmt: skip
         self.house_scores = {h["house"]: h["score"] for h in houses.analyse(self.depth)} if self.timed else {}
         # C4.2 narrows or widens this after the past events are read
         self.factors: tuple[str, ...] = tuple(self.cfg["windows"]["factors"])

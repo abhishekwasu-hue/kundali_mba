@@ -343,12 +343,16 @@ def failed(db: Session, provider: str, order_ref: str) -> None:
 
 
 def funding_path(db: Session, payment: Payment) -> str:
+    return funding_of(db, payment.path, payment.platform)
+
+
+def funding_of(db: Session, path: str, platform: str) -> str:
     """The client names its platform, so a gateway recharge may buy digital goods on web only if the owner says
     the claim is to be trusted (`trust_web_platform`, off by default)."""
-    if payment.path == "play":
+    if path == "play":
         return "play"
     trusted = billing.billing_config(db).get("trust_web_platform") is True
-    return "gateway_web" if trusted and payment.path == "gateway" and payment.platform == "web" else "gateway_app"
+    return "gateway_web" if trusted and path == "gateway" and platform == "web" else "gateway_app"
 
 
 def _grant(db: Session, payment: Payment, period_end: datetime | None = None) -> str | None:

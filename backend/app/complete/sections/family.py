@@ -3,8 +3,6 @@
 from backend import i18n
 from backend.app.detailed.contract import Grid, Note
 from backend.app.detailed.sections.charts import chart_block
-from engine.constants import PLANETS, SIGN_LORDS
-from engine.positions import aspected_signs
 
 from .. import common as c
 from .. import phrases
@@ -28,22 +26,28 @@ def _facts(ctx, data: dict) -> list:
 
 def _places(ctx, data: dict) -> list:
     """The signs the chapter reads, with who sits in each and who looks at it."""
-    lang, chart = ctx.lang, ctx.chart
-    signs = {p: chart.planets[p].sign for p in PLANETS}
+    chart = ctx.chart
     found = [("seventh", data["seventh"]["sign"]), ("upapada", data["upapada"]["sign"]),
              ("second_from_ul", data["second_from_ul"]["sign"]), ("fifth", chart.houses[4].sign),
              ("fourth", chart.houses[3].sign)]  # fmt: skip
-    none = c.common("label_no", lang)
-    rows = []
-    for key, sign in found:
-        inside = [p for p, s in signs.items() if s == sign]
-        seeing = [p for p, s in signs.items() if sign in aspected_signs(p, s)]
-        rows.append([c.own(f"place_{key}", lang), i18n.sign(sign, lang), i18n.planet(SIGN_LORDS[sign], lang),
-                     phrases.planets(inside, lang) or none, phrases.planets(seeing, lang) or none])  # fmt: skip
-    head = [c.own("col_place", lang), c.own("col_sign", lang),
-            c.own("col_lord", lang), c.own("col_inside", lang), c.own("col_seeing", lang)]  # fmt: skip
-    title = c.own("detail_places", lang)
-    return [c.heading(title, 3, keep=True), *c.table(title, head, rows)]
+    return c.places(ctx, found, c.own("detail_places", ctx.lang))
+
+
+def _given(ctx, notes: list[str]) -> list:
+    """The spouse's work and the children, as the order form gave them."""
+    lang, inputs = ctx.lang, ctx.settings["complete"]
+    lines = []
+    if work := inputs.spouse_profession.strip():
+        lines.append(phrases.say("family", "given_spouse_profession", lang, work=work))
+    if "children_given" in notes:
+        count = inputs.children_count or len(inputs.children_birth_years)
+        lines.append(phrases.say("family", "given_children", lang, count=i18n.num(count, lang)))
+        if years := inputs.children_birth_years:
+            text = ", ".join(i18n.num(y, lang) for y in sorted(years))
+            lines.append(phrases.say("family", "given_birth_years", lang, years=text))
+    if "children_age" in notes:
+        lines.append(phrases.say("family", "children_age", lang))
+    return c.given(ctx, lines)
 
 
 def _charts(ctx) -> list:
@@ -70,13 +74,13 @@ def build(ctx):
     blocks = [*c.provisional(ctx), Note(text=say("spouse_judged_from_native_chart")),
               *(c.verdict_table(ctx, chapter["verdicts"]) if chapter["verdicts"] else []),
               c.heading(c.own("detail_reasons", lang), 3), *c.reasons(ctx, chapter["reasons"]),
-              *_facts(ctx, chapter["data"])]  # fmt: skip
+              *_facts(ctx, chapter["data"]), *_given(ctx, chapter["notes"])]  # fmt: skip
     if not c.result(ctx)["provisional"]:
         blocks += [*_places(ctx, chapter["data"]), *_charts(ctx), Note(text=say("window_note"))]
         for purpose in PURPOSES:
             if purpose == "marriage" and married:
                 blocks.append(Note(text=say("married_no_window")))
-            else:
+            elif purpose != "children" or not {"children_given", "children_age"} & set(chapter["notes"]):
                 blocks += c.windows(ctx, chapter["windows"][purpose], c.label("subject", purpose, lang))
     blocks += [*c.actions(ctx, chapter["actions"]), *_habits(ctx), *c.factor_cards(ctx, chapter["factors"])]
     return c.section(ctx, "family", blocks)

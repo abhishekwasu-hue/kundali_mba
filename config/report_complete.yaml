@@ -3,6 +3,8 @@
 pages:
   min: 95
   max: 105
+# each section may differ from its budget by this share, at least one page
+section_tolerance: 0.25
 # without a birth time there are no houses or windows to print (B1021)
 min_pages_unknown_time: 80
 # Fixed order (C2). `pages`: budget of the section. `trim`: order in which lists are shortened when the document is
@@ -12,15 +14,16 @@ sections:
   - {id: glance, pages: 2, trim: 0}
   - {id: basic, pages: 2, trim: 0}
   - {id: charts, pages: 2, trim: 0}
-  - {id: vargas, pages: 3, trim: 6}
+  # `min` / `max`: a side of the budget the content cannot meet (docs/OPEN_QUESTIONS.md B1100 on)
+  - {id: vargas, pages: 3, trim: 6, max: 5}
   - {id: relations, pages: 2, trim: 0}
   - {id: strength, pages: 2, trim: 0}
-  - {id: ashtakavarga, pages: 3, trim: 7}
+  - {id: ashtakavarga, pages: 3, trim: 7, max: 5}
   - {id: yogas, pages: 3, trim: 3}
   - {id: dashas, pages: 4, trim: 4}
   - {id: dasha_phala, pages: 4, trim: 2}
   - {id: jaimini, pages: 1, trim: 0}
-  - {id: saturn, pages: 1, trim: 8}
+  - {id: saturn, pages: 1, trim: 8, max: 3}
   - {id: transits, pages: 2, trim: 0}
   - {id: varshaphal, pages: 1, trim: 0}
   - {id: nature, pages: 11, trim: 0}
@@ -31,9 +34,9 @@ sections:
   - {id: health, pages: 2, trim: 0}
   - {id: houses, pages: 10, trim: 1}
   - {id: planets, pages: 8, trim: 1}
-  - {id: questions, pages: 4, trim: 0}
-  - {id: timeline, pages: 2, trim: 5}
-  - {id: remedies, pages: 3, trim: 0}
+  - {id: questions, pages: 4, trim: 0, min: 1}
+  - {id: timeline, pages: 2, trim: 5, max: 4}
+  - {id: remedies, pages: 3, trim: 0, min: 1}
   - {id: kp, pages: 2, trim: 0, optional: true}
   - {id: lalkitab, pages: 2, trim: 0, optional: true}
   - {id: glossary, pages: 1, trim: 0}
@@ -56,7 +59,8 @@ windows:                  # C5.3, the one window engine
   max_per_purpose: 6      # the strongest are kept
 # `houses`: what the period lords signify; `transit`: the houses (and their lords' signs) under the double transit
 purposes:
-  promotion: {houses: [10, 11, 6, 2], transit: [10]}
+  # `require`: factors a window always needs, whatever the past events kept; `mark`: how it is printed
+  promotion: {houses: [10, 11, 6, 2], transit: [10], require: [ad, pd, double_transit]}
   go_abroad: {houses: [12, 9, 3, 7], transit: [12, 9], planets: [rahu]}
   settle_abroad: {houses: [12, 9, 10, 11], transit: [12, 4]}
   return_home: {houses: [4, 2], transit: [4]}
@@ -68,8 +72,8 @@ purposes:
   teaching_writing: {houses: [3, 5, 9, 2], transit: [5, 9]}
   business_start: {houses: [7, 10, 11, 3], transit: [7, 10]}
   marriage: {houses: [7, 2, 11], transit: [7]}
-  children: {houses: [5, 9, 2, 11], transit: [5]}
-  home_move: {houses: [4, 3, 12], transit: [4]}
+  children: {houses: [5, 9, 2, 11], transit: [5], mark: plan_ahead}
+  home_move: {houses: [4, 3, 12], transit: [4], mark: plan_ahead}
   property_purchase: {houses: [4, 11, 2], transit: [4]}
   investment: {houses: [2, 11, 5], transit: [2, 11]}
 # past life events (C1.6, C4.2)
@@ -105,6 +109,6 @@ assets:
   business_capital: {houses: [7, 11], karakas: [mercury]}
   market_as_trade: {houses: [7, 11], karakas: [mercury]}
 children_windows_max_age: 45
-sensitivity: {vargas: [9, 10, 7, 24, 60], low_weight_minutes: 5, search_minutes: 120}
+sensitivity: {vargas: [9, 10, 7, 24, 60], low_weight_minutes: 5, low_weight: 0.5, search_minutes: 120}
 compare: {lagna_degrees: 0.5, balance_days: 3}
 timeline_max_rows: 40

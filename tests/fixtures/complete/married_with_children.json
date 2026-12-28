@@ -44,13 +44,13 @@
       "foreign": "mixed"
     },
     "income": {
-      "income": "mixed",
+      "income": "care",
       "trading": "mixed",
       "business": "favourable"
     },
     "family": {
       "marriage": "favourable",
-      "children": "mixed"
+      "children": "care"
     },
     "wealth": {
       "wealth": "care",
@@ -61,7 +61,7 @@
         "chapter": "career",
         "purpose": "promotion",
         "start": "2028-05-19",
-        "end": "2029-07-02",
+        "end": "2028-07-24",
         "tolerance_days": 139
       },
       {
@@ -94,13 +94,6 @@
       },
       {
         "chapter": "family",
-        "purpose": "children",
-        "start": "2031-01-27",
-        "end": "2031-05-18",
-        "tolerance_days": 23
-      },
-      {
-        "chapter": "family",
         "purpose": "home_move",
         "start": "2028-05-19",
         "end": "2028-10-05",
@@ -120,6 +113,12 @@
         "end": "2031-05-18",
         "tolerance_days": 23
       }
+    ],
+    "no_windows": [
+      [
+        "family",
+        "children"
+      ]
     ]
   }
 }

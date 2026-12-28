@@ -5317,4 +5317,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cpDays => 'दिन';
+
+  @override
+  String get creditBuysRealtime => 'यह राशि केवल सीधे परामर्श में लगती है; इससे रिपोर्ट या सदस्यता नहीं खरीदी जा सकती।';
+
+  @override
+  String get creditBuysWeb => 'यह राशि सीधे परामर्श में, और रिपोर्ट जैसी डिजिटल चीज़ों के लिए केवल वेबसाइट पर लगती है।';
+
+  @override
+  String get creditBuysPlay =>
+      'यह राशि सीधे परामर्श में, और रिपोर्ट जैसी डिजिटल चीज़ों के लिए एंड्रॉइड व वेबसाइट पर लगती है; आईफ़ोन पर नहीं।';
+
+  @override
+  String get sharePdf => 'निजी उत्तरों के बिना साझा करने वाली PDF';
 }

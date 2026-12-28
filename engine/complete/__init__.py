@@ -19,7 +19,6 @@ from engine.complete.dasha_phala import dasha_phala
 from engine.complete.family import family_chapter
 from engine.complete.income import income_chapter
 from engine.complete.inputs import CompleteInputs
-from engine.complete.sensitivity import varga_sensitivity
 from engine.complete.timeline import rows as timeline_rows
 from engine.complete.validation import check_events
 from engine.complete.wealth import wealth_chapter
@@ -39,6 +38,6 @@ def compute_complete(chart: Chart, as_of: date | None = None, inputs: CompleteIn
     chapters = [make(cx) for make in CHAPTERS]
     return {
         "as_of": cx.as_of, "provisional": not cx.timed, "validation": validation,
-        "sensitivity": varga_sensitivity(cx), "compare": compare(cx), "chapters": {c["id"]: c for c in chapters},
+        "sensitivity": cx.sensitivity, "compare": compare(cx), "chapters": {c["id"]: c for c in chapters},
         "timeline": timeline_rows(cx, chapters), "career_engine": cx.career, "dasha_phala": dasha_phala(cx),
     }  # fmt: skip

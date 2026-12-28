@@ -17,15 +17,17 @@ The document has the detailed patrika's block contract (`backend/app/detailed/co
 same PDF template and app screen draw it.
 
 ## Page budget
-`build` renders the PDF and counts pages; outside the range it lists more or less (`builder.FIT`, at most three
-renders). The font never changes. Without a birth time the lower limit is `min_pages_unknown_time`.
+`build` renders the PDF and counts pages; outside the range it lists more or less (`builder.FIT`, at most four
+renders). `dasha_phala`, `income` and `career` also move to their own budgets (`builder._ADAPTIVE`). Every section
+is checked with `validator.section_page_problems` (B1100, B1101). The font never changes. Without a birth time the lower limit is `min_pages_unknown_time`.
 
 ## Validators (C4)
 Detailed-patrika checks over this section list; scale-neutral words; a card under every weakening rule; personality
 before every verdict chapter; the sensitivity note once; dated rows as DD-MM-YYYY with a period or transit; words about
 relationships outside the marriage only in `questions`. Page count: `page_problems`.
 
-A private answer's blocks carry `id: "private"`. Any shared or family view must drop them.
+A private answer's blocks carry `id: "private"`. `GET /reports/orders/{id}/pdf?share=true` leaves them out (the
+app's "PDF to share" button); any later shared or family view must drop them too.
 
 ## Answer keys and review pack
 `tests/fixtures/complete/*.json`: a fictional birth, the form details, the report date, the expected direction of each

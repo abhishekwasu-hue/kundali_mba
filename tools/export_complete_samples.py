@@ -48,10 +48,8 @@ def build(fixture: dict, lang: str) -> tuple[detailed.Ctx, dict, list[str]]:
     """(context, document, problems of every validator, the page count among them)."""
     ctx = context(fixture, lang)
     document = dump(builder.build(ctx))
-    own = (ctx.name, *ctx.settings["complete"].questions)
-    problems = validator.validate(document, private=own)
-    problems += validator.page_problems(ctx.cache["fit"][-1][1] if ctx.cache["fit"] else 0,
-                                        not ctx.chart.time_dependent)  # fmt: skip
+    own = (ctx.name, *ctx.settings["complete"].own_words())
+    problems = validator.validate(document, private=own, computed=ctx.cache["complete"])
     return ctx, document, problems
 
 
@@ -59,9 +57,12 @@ def check() -> int:
     bad = 0
     for name, fixture in fixtures().items():
         _, document, problems = build(fixture, "mr")
-        pages = len(PdfReader(io.BytesIO(render.render_pdf(document))).pages)
-        problems += validator.page_problems(pages)
+        data = render.render_pdf(document)
+        pages = len(PdfReader(io.BytesIO(data)).pages)
+        sections = validator.section_pages(data)
+        problems += validator.page_problems(pages, sections=sections)
         print(f"{name}: {pages} pages, {len(problems)} problems")
+        print("  " + " ".join(f"{k}={v}" for k, v in sections.items()))
         for problem in dict.fromkeys(problems):
             print(f"  {problem}")
         bad += bool(problems)
@@ -83,6 +84,9 @@ def export() -> int:
         if problems:
             raise SystemExit(f"{lang} {name}: {problems[:5]}")
         product, html = render.render_pdf(document), render.render_html(document)
+        count = len(PdfReader(io.BytesIO(product)).pages)
+        if problems := validator.page_problems(count, sections=validator.section_pages(product)):
+            raise SystemExit(f"{lang} {name}: {problems}")
         with sync_playwright() as play:  # not around render_pdf, which starts its own
             browser = play.chromium.launch(**options)
             data = small_pdf(html, product, faces, browser)

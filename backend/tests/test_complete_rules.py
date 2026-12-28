@@ -40,6 +40,8 @@ def test_verdicts_and_windows_match_the_answer_key(name):
             and abs(w["end"] - date.fromisoformat(want["end"])) <= near
             for w in got["chapters"][want["chapter"]]["windows"][want["purpose"]]
         ), want
+    for chapter, purpose in expect.get("no_windows", ()):
+        assert got["chapters"][chapter]["windows"][purpose] == [], purpose
     if "low_vargas" in expect:
         assert got["sensitivity"]["low"] == expect["low_vargas"]
 

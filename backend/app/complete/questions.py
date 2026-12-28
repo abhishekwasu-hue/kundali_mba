@@ -3,34 +3,49 @@ reasons with their verses, the dated spans and what to do.
 
 `answer(ctx, text)` -> {question, topic, private, direct, reasons: [{text, source, polarity, rule_ids}],
 windows: [{start, end, md, ad, pd, mark, text}], actions: [str], factors: [{condition_id, rule_ids}], limit_note}.
-`private` blocks are dropped from shared and family views and never reach the glance table or the timeline.
+`private` blocks are left out of the copy made for sharing (GET .../pdf?share=true) and never reach the glance
+table or the timeline.
 """
 
 import re
 
 from backend.app.complete import phrases
 from backend.narrator.questions import classify
-from backend.narrator.validator import contains
 from engine.complete import ChapterContext, CompleteInputs, compute_complete
 from engine.complete.questions import OTHER, TOPICS, facts
 
 LANGS = ("mr", "hi", "en")
-# found anywhere in the word, so Marathi case endings do not hide them
-OUTSIDE_MARRIAGE = ("affair", "extramarital", "extra marital", "extra-marital", "outside marriage",
-                    "outside the marriage", "outside the home", "another woman", "another man", "other woman",
-                    "other man", "विवाहबाह्य", "विवाहेतर", "अनैतिक संबंध", "बाहेरचे संबंध", "बाहेर संबंध",
-                    "बाहेरख्याली", "अफेअर", "अफेयर", "परस्त्री", "परपुरुष", "दुसऱ्या स्त्री", "दुसरी स्त्री",
-                    "दुसऱ्या पुरुष", "बाहर संबंध", "बाहरी संबंध", "दूसरी औरत", "पराई स्त्री", "पराये मर्द")  # fmt: skip
+# The one list of words about a relationship outside the marriage; the validators use it too. Found anywhere in a
+# word, so Marathi case endings do not hide them.
+PRIVATE_WORDS = re.compile(
+    r"\baffair\b|\b(two|three|second|another|secret|love|\d+)\s+affairs?\b|\baffairs? (outside|with)\b|"
+    r"\b(extra[- ]?marital\w*|adulter\w*|unfaithful\w*|infidelity|illicit|paramour)\b|"
+    r"\boutside (the |my |his |her )?marriage\b|\b(another|other) (wo)?man\b(?!['’]s)|"
+    r"विवाहबाह्य|विवाहेतर|व्यभिचार|परस्त्री|परपुरुष|अनैतिक संबंध|नाजायज|लफड|बाहेरख्याली|"
+    r"(?<!घराच्या )(?<![\u0900-\u097f])बाहेर(चे)? संबंध|(?<!घर के )(?<!घर से )(?<![\u0900-\u097f])बाहर(ी)? संबंध|"
+    r"बाहेर\S*\s+(\S+\s+){0,2}प्रेम\s?(संबंध|प्रकरण)|प्रेम\s?(संबंध|प्रकरण)\S*\s+बाहेर|"
+    r"बाहर\S*\s+(\S+\s+){0,2}प्रेम\s?(संबंध|प्रसंग)|(दोन|दो)\s+(अफेअर|अफेयर|प्रेम\s?प्रकरण|प्रेम\s?प्रसंग)|"
+    r"दुसऱ्या (स्त्री|पुरुष)|दुसरी स्त्री|दूसरी औरत|पराई स्त्री|पराये मर्द|अफेअर|अफेयर",
+    re.I,
+)
+# words with an innocent meaning too (a business partner may cheat, चक्कर is also giddiness): they count only where
+# the same text speaks of a marriage or a partner in it
+_AMBIGUOUS = re.compile(
+    r"\b(cheat\w*|girlfriend|boyfriend|affairs)\b|प्रेमप्रकरण|प्रेम प्रकरण|धोखा|चक्कर|फसवणूक|फसवत", re.I
+)
+_MARRIED = re.compile(
+    r"\b(marriage|married|wife|husband|spouse)\b|विवाह|लग्न|पत्नी|पती|पतीच|नवरा|नवऱ्य|बायको|शादी|पति|बीवी", re.I
+)
 BUSINESS = re.compile(r"\b(business|startup|partnership|shop)\b|व्यवसाय|भागीदार|दुकान|साझेदार|कारोबार|धंद")
-LAW = re.compile(r"\b(visa|immigration|green card|citizenship|court|lawsuit|legal|law|government rules?|tax)\b"
+LAW = re.compile(r"\b(visa|immigration|green card|citizenship|court|lawsuit|legal|(?<!in-)(?<!in )law|government rules?"
+                 r"|tax)\b"
                  r"|व्हिसा|वीज़ा|वीजा|कायद|कानून|न्यायालय|कोर्ट|अदालत|नागरिकत्व|नागरिकता|सरकारी नियम", re.I)  # fmt: skip
 CHANCE = re.compile(r"\b(lottery|jackpot|betting)\b|लॉटरी|मटका", re.I)
 
 
 def outside_marriage(text: str) -> bool:
     """Whether words are about a relationship outside the marriage (also the test the validators use)."""
-    low = text.lower()
-    return any(contains(low, w) if w.isascii() else w in low for w in OUTSIDE_MARRIAGE)
+    return bool(PRIVATE_WORDS.search(text) or (_AMBIGUOUS.search(text) and _MARRIED.search(text)))
 
 
 def topic_of(text: str, lang: str) -> str | None:

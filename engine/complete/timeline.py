@@ -8,9 +8,9 @@ ORDER = {"care": 0, "plan_ahead": 1, "opportunity": 2}
 
 def rows(cx: ChapterContext, chapters: list[dict]) -> list[dict]:
     """{start, end, subject, chapter, mark, md, ad, pd, source: "dasha_transit" | "dasha" | "transit"}, in date
-    order. The same span of the same subject is listed once. Over `timeline_max_rows`, the weakest and farthest
-    opportunity rows go first."""
-    care = [p for p in cx.career["dasha"] if p["verdict"] == "care"]
+    order. The same span of the same subject is listed once. The mark is the one the window engine gave. Over
+    `timeline_max_rows` only dasha phala rows are left out (the farthest favourable first): a dated window of a
+    chapter is never dropped."""
     out: dict[tuple, dict] = {}
 
     def add(subject: str, chapter_id: str, w: dict, mark: str, source: str) -> None:
@@ -23,8 +23,6 @@ def rows(cx: ChapterContext, chapters: list[dict]) -> list[dict]:
         for subject, found in c["windows"].items():
             for w in found:
                 mark = w["mark"]
-                if mark == "opportunity" and any(p["start"] < w["end"] and p["end"] > w["start"] for p in care):
-                    mark = "plan_ahead"
                 if subject == "consolidation":
                     subject_name = "saturn" if w["kind"] != "period" else "dasha_phala"
                     add(subject_name, c["id"], w, mark, "transit" if w["kind"] != "period" else "dasha")
@@ -38,8 +36,8 @@ def rows(cx: ChapterContext, chapters: list[dict]) -> list[dict]:
     found = list(out.values())
     excess = len(found) - cx.cfg["timeline_max_rows"]
     if excess > 0:
-        spare = sorted((r for r in found if r["mark"] == "opportunity"),
-                       key=lambda r: (r["strength"], -r["start"].toordinal()))  # fmt: skip
+        spare = sorted((r for r in found if r["chapter"] == "dasha" and r["mark"] == "opportunity"),
+                       key=lambda r: r["start"], reverse=True)  # fmt: skip
         dropped = {id(r) for r in spare[:excess]}
         found = [r for r in found if id(r) not in dropped]
     return sorted(found, key=lambda r: (r["start"], ORDER[r["mark"]], r["subject"]))

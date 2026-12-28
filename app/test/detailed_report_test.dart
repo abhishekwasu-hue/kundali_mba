@@ -20,6 +20,7 @@ Map<String, dynamic> fixture() =>
     jsonDecode(File('../backend/tests/fixtures/detailed_document.json').readAsStringSync()) as Map<String, dynamic>;
 
 final saved = <String>[];
+final pdfQueries = <String>[];
 
 Future<void> open(
   WidgetTester tester,
@@ -42,7 +43,10 @@ Future<void> open(
   final client = MockClient((r) async {
     final path = r.url.path.replaceFirst('/api/v1', '');
     if (path == '/reports/orders/o1/document') return json({...document, 'chart_style': style});
-    if (path == '/reports/orders/o1/pdf') return http.Response.bytes([37, 80, 68, 70], 200);
+    if (path == '/reports/orders/o1/pdf') {
+      pdfQueries.add(r.url.query);
+      return http.Response.bytes([37, 80, 68, 70], 200);
+    }
     if (path == '/meta') return json({'max_questions': 5, 'free_sections': '*', 'features': <String>[]});
     if (path == '/me') return json({'age_confirmed': true});
     if (path == '/me/wallet') return json({'balance_paise': 100000, 'lots': <Object>[]});
@@ -105,6 +109,19 @@ Future<void> open(
 }
 
 void main() {
+  testWidgets('a report with private answers can be shared without them', (tester) async {
+    final document = fixture();
+    final blocks = (document['sections'] as List).first as Map<String, dynamic>;
+    (blocks['blocks'] as List).add({'type': 'note', 'id': 'private', 'text': 'x', 'rule_ids': <Object>[]});
+    await open(tester, document, 'north', 390);
+    final share = find.byIcon(Icons.share_outlined);
+    await tester.ensureVisible(share);
+    pdfQueries.clear();
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(pdfQueries, ['share=true']);
+  });
+
   for (final style in chartStyles) {
     testWidgets('every block of a section shows on a narrow phone ($style)', (tester) async {
       await open(tester, fixture(), style, 320);

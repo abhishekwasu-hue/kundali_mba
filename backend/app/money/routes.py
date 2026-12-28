@@ -159,7 +159,11 @@ def create_quote(db: DB, me: Me, body: QuoteIn):
     product_id = "" if body.product == "wallet_recharge" else body.product_id
     quote = _quote(db, buyer(me), body.product, product_id, body, body.amount_paise)
     db.commit()
-    return billing.quote_view(quote)
+    view = billing.quote_view(quote)
+    if body.product == "wallet_recharge":
+        path = core.funding_of(db, quote.path, body.platform)
+        view["credit_buys"] = ledger.credit_buys(path)
+    return view
 
 
 class RechargeIn(BaseModel):
@@ -182,7 +186,7 @@ def recharge(db: DB, me: Me, body: RechargeIn, key: Key = None):
 def wallet(db: DB, me: Me):
     lots = ledger.open_lots(db, me.id)
     return {
-        "currency": "INR", "balance_paise": sum(lot.remaining_paise for lot in lots),
+        "currency": "INR", "balance_paise": sum(lot.remaining_paise for lot in lots), "usable": ledger.usable(lots),
         "lots": [{"funding": lot.funding_path, "remaining_paise": lot.remaining_paise, "promo": lot.promo}
                  for lot in lots],
     }  # fmt: skip
@@ -442,6 +446,13 @@ def order_document(order_id: str, db: DB, me: Me):
 PATRIKAS = ("detailed", "complete")  # the documents drawn from typed blocks
 
 
+def without_private(document: dict) -> dict:
+    def kept(blocks: list) -> list:
+        return [b | {"blocks": kept(b["blocks"])} if "blocks" in b else b for b in blocks if b.get("id") != "private"]
+
+    return document | {"sections": [s | {"blocks": kept(s["blocks"])} for s in document["sections"]]}
+
+
 def _detailed_pdf():
     """The detailed patrika's PDF writer. Guarded until the template is merged."""
     try:
@@ -453,8 +464,14 @@ def _detailed_pdf():
 
 
 @router.get("/reports/orders/{order_id}/pdf")
-def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
+def order_pdf(
+    request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$"),
+    share: bool = False,
+):  # fmt: skip
+    """`share`: a patrika to hand to others, without the blocks marked private (answers to private questions)."""
     row, document = _document(db, me, order_id)
+    if share and document.get("kind") in PATRIKAS:
+        document = without_private(document)
     vastu = document.get("kind") == "vastu"
     filename = (vastu_report.filename if vastu else pdf_filename)(document["name"], row.lang)
     detailed = _detailed_pdf() if document.get("kind") in PATRIKAS else None

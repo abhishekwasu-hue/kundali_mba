@@ -5329,4 +5329,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cpDays => 'Days';
+
+  @override
+  String get creditBuysRealtime =>
+      'This credit pays for live consultations only; it cannot buy reports or subscriptions.';
+
+  @override
+  String get creditBuysWeb =>
+      'This credit pays for live consultations, and for reports and other digital items on the website only.';
+
+  @override
+  String get creditBuysPlay =>
+      'This credit pays for live consultations, and for reports and other digital items on Android and the website, not on iPhone.';
+
+  @override
+  String get sharePdf => 'PDF to share, without private answers';
 }

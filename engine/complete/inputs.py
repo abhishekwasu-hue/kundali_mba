@@ -9,6 +9,9 @@ from pydantic import BaseModel, ConfigDict, Field
 EventKind = Literal["first_job", "job_change", "marriage", "move_abroad", "child_birth", "business_start", "property"]
 
 
+Planet = Literal["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"]
+
+
 class _Base(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -35,7 +38,7 @@ class Compare(_Base):
     lagna_sign: int | None = Field(None, ge=0, le=11)
     lagna_degree: float | None = Field(None, ge=0, lt=30)
     moon_nakshatra: int | None = Field(None, ge=0, le=26)
-    balance_lord: str | None = Field(None, max_length=10)
+    balance_lord: Planet | None = None
     balance_years: int = Field(0, ge=0, le=20)
     balance_months: int = Field(0, ge=0, le=11)
     balance_days: int = Field(0, ge=0, le=31)
@@ -59,3 +62,14 @@ class CompleteInputs(_Base):
     events: list[LifeEvent] = Field([], max_length=5)
     questions: list[Annotated[str, Field(max_length=300)]] = Field([], max_length=5)
     compare: Compare | None = None
+
+    @property
+    def has_children(self) -> bool:
+        return bool(self.children_count or self.children_birth_years)
+
+    def own_words(self) -> list[str]:
+        """What the person typed, which the wording checks do not read."""
+        business = self.family_business
+        typed = [self.education, self.profession, self.current_role, self.country, self.spouse_profession,
+                 business.kind if business else "", business.run_by if business else "", *self.questions]  # fmt: skip
+        return [t.strip() for t in typed if len(t.strip()) > 2]

@@ -1892,6 +1892,7 @@
   },
   "/api/v1/reports/orders/{order_id}/pdf": {
    "get": {
+    "description": "`share`: a patrika to hand to others, without the blocks marked private (answers to private questions).",
     "operationId": "order_pdf_api_v1_reports_orders__order_id__pdf_get",
     "parameters": [
      {
@@ -1912,6 +1913,16 @@
        "pattern": "^(light|dark)$",
        "title": "Theme",
        "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "share",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Share",
+       "type": "boolean"
       }
      },
      {

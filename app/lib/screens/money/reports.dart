@@ -109,7 +109,7 @@ class OrderScreen extends ConsumerWidget {
                   orElse: () => throw ApiException('featureOff'),
                 );
                 final wallet = await api.read('/me/wallet', auth: true);
-                return (item, await api.profiles(), wallet['balance_paise'] as int? ?? 0);
+                return (item, await api.profiles(), reportCredit(wallet, ref.read(platformProvider)));
               },
               builder: (context, data) => _OrderForm(item: data.$1, profiles: data.$2, balance: data.$3),
             ),

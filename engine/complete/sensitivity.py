@@ -1,6 +1,5 @@
 """C4.3: minutes to the next change of the lagna of D9, D10, D7, D24 and D60, before and after the stated time."""
 
-from engine.complete.context import ChapterContext
 from engine.ephemeris import get_ephemeris
 from engine.vargas import varga_sign
 
@@ -8,7 +7,7 @@ STEP = 0.25  # minutes: the shortest shashtiamsa lasts about half a minute at th
 DAY = 1440
 
 
-def varga_sensitivity(cx: ChapterContext) -> dict:
+def varga_sensitivity(cx) -> dict:
     """{applicable, limit, vargas: {"D9": {before, after, minutes, low_weight}}, low: ["D60", ...]}. `before` and
     `after` are None when nothing changes within the search span."""
     cfg = cx.cfg["sensitivity"]

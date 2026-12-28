@@ -87,8 +87,9 @@ def compose_complete(db: Session, order: ReportOrder, item: dict | None = None) 
     ctx, profile = _patrika_ctx(db, order, item)
     ctx.settings |= {"complete": profile.complete, "gender": profile.gender}
     document = dump(complete_builder.build(ctx))
-    own = profile.complete.questions if profile.complete else []
-    if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own)):
+    own = profile.complete.own_words() if profile.complete else []
+    if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own),
+                                     computed=ctx.cache["complete"]):
         log.error("a complete report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document

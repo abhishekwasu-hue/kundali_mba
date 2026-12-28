@@ -5,7 +5,7 @@ backend/app/complete/phrases/questions.yaml.
 actions: [...], factors: [...], limits: [ids]}. `computed` is compute_complete's result for the same context."""
 
 from engine.complete.context import ChapterContext, action, planet_reason
-from engine.complete.windows import for_purpose, windows
+from engine.complete.windows import for_purpose, marked, windows
 
 # topic: (chapter, verdict names, window purposes, action prefix)
 TOPICS = {
@@ -20,7 +20,7 @@ TOPICS = {
 }
 # topics without a chapter: (houses, karakas, transit houses)
 OTHER = {"education": ((4, 5), ("mercury", "jupiter"), (4, 5)), "spiritual": ((9, 12), ("jupiter", "ketu"), (9,))}
-MOST_WINDOWS, MOST_REASONS = 3, 4
+MOST_WINDOWS, MOST_REASONS = 6, 8
 
 
 def _upcoming(cx: ChapterContext, found: list[dict]) -> list[dict]:
@@ -66,14 +66,20 @@ def facts(cx: ChapterContext, computed: dict, topic: str | None) -> dict:
         houses, karakas, transit = OTHER[topic]
         planets = [cx.lord(n) for n in houses] if cx.timed else []
         reasons = [planet_reason(cx, "strongest", p) for p in dict.fromkeys([*planets, *karakas])]
-        found = [w | {"purpose": topic} for w in windows(cx, houses, transit)]
+        found = [w | {"purpose": topic} for w in marked(cx, windows(cx, houses, transit))]
         out |= {"verdicts": {topic: cx.verdict(list(houses), list(karakas))["level"]}, "reasons": _pick(reasons),
                 "windows": _upcoming(cx, found), "actions": [action(f"questions.{topic}")]}  # fmt: skip
     elif topic in TOPICS:
         chapter_id, names, purposes, prefix = TOPICS[topic]
         chapter = chapters[chapter_id]
         reasons, factors = _roles(topic, chapter["reasons"]), chapter["factors"]
-        found = [w for p in purposes for w in (chapter["windows"].get(p) or for_purpose(cx, p))]
+        # an empty list in a chapter is its answer (already abroad, children given): never worked out again here
+        found = [w for p in purposes
+                 for w in (chapter["windows"][p] if p in chapter["windows"] else for_purpose(cx, p))]  # fmt: skip
+        if topic == "travel" and cx.inputs.abroad == "living":
+            out["limits"].append("already_abroad")
+        if topic == "children" and cx.inputs.has_children:
+            out["limits"].append("children_given")
         if topic == "marriage" and cx.inputs.marital_status == "married":
             found = []
         if topic == "travel":

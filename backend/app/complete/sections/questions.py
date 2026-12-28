@@ -1,11 +1,16 @@
 """C3.5: the person's own questions, the direct answer first. An answer the module marks private carries the block
-id "private": shared and family views drop those blocks."""
+id "private": the copy made for sharing leaves those blocks out."""
 
 from backend import i18n
 from backend.app.detailed.contract import Note, Rule
 
 from .. import common as c
 from .. import questions as answers
+
+# the houses read for each topic of a question
+HOUSES = {"career": (10, 6, 2, 11), "travel": (12, 9, 3, 7), "business": (7, 10, 11, 3), "money": (2, 11, 5, 9),
+          "trading": (7, 11, 2, 5), "marriage": (7, 2, 11), "children": (5, 9, 2), "home": (4, 11, 2),
+          "education": (4, 5, 9), "spiritual": (9, 12, 5), "general": (10, 2, 11)}  # fmt: skip
 
 
 def build(ctx):
@@ -23,6 +28,10 @@ def build(ctx):
                 part.append(Rule(text=r["text"], source=r["source"], rule_ids=r["rule_ids"], polarity=polarity))
             else:
                 part.append(Note(text=r["text"], rule_ids=r["rule_ids"]))
+        if houses := HOUSES.get(found["topic"]):
+            signs = [(f"c{n}", ctx.chart.houses[n - 1].sign) for n in houses]
+            if not ctx.chart.time_dependent:
+                part += c.places(ctx, signs, c.own("detail_question_places", lang))
         part += [Note(text=w["text"]) for w in found["windows"]]
         part += [Note(text=t) for t in found["actions"]]
         part += c.factor_cards(ctx, found["factors"])

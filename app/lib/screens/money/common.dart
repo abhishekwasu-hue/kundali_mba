@@ -211,3 +211,10 @@ class PayStep extends ConsumerWidget {
     );
   }
 }
+
+/// The credit of `/me/wallet` that may pay for a report on this platform (the server's money rules); an older
+/// server says only the whole balance.
+int reportCredit(Map<String, dynamic> wallet, String platform) {
+  final usable = (wallet['usable'] as Map<String, dynamic>?)?['report'] as Map<String, dynamic>?;
+  return (usable == null ? wallet['balance_paise'] : usable[platform]) as int? ?? 0;
+}

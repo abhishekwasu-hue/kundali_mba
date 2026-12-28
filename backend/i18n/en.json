@@ -2055,5 +2055,9 @@
  "cpNeedLord": "Choose the planet of the dasha balance.",
  "cpYears": "Years",
  "cpMonths": "Months",
- "cpDays": "Days"
+ "cpDays": "Days",
+ "creditBuysRealtime": "This credit pays for live consultations only; it cannot buy reports or subscriptions.",
+ "creditBuysWeb": "This credit pays for live consultations, and for reports and other digital items on the website only.",
+ "creditBuysPlay": "This credit pays for live consultations, and for reports and other digital items on Android and the website, not on iPhone.",
+ "sharePdf": "PDF to share, without private answers"
 }

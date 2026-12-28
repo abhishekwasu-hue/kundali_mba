@@ -6,7 +6,7 @@ from engine.depth.config import load_settings
 from engine.models import Chart
 from engine.positions import dignity
 from engine.shadbala import ishta_kashta, sputa_drishti
-from engine.vimshopaka import vimshopaka
+from engine.vimshopaka import SCHEMES, vimshopaka
 
 
 def band(table: list, value: float) -> float:
@@ -88,11 +88,16 @@ def weigh(chart: Chart, planet: str, settings: dict | None = None) -> dict:
         ishta, kashta = ishta_kashta(planet, bala.parts, longitudes, chart.ayanamsa_degrees)
         add("ishta", round(ishta, 1), w["ishta"] * (ishta - kashta) / 60)
         points = vimshopaka(planet, chart.vargas, cfg["vimshopaka_scheme"])
-        add("vimshopaka", round(points, 2), w["vimshopaka"] * clip((points - 10) / 5))
+        # change order 18 C4.3: the divisions whose lagna is near a boundary count for less
+        scheme = SCHEMES[cfg["vimshopaka_scheme"]]
+        doubtful = sum(full for name, full in scheme.items() if name in cfg.get("low_vargas", ())) / 20
+        weight = w["vimshopaka"] * (1 - doubtful * (1 - cfg.get("low_weight", 1)))
+        add("vimshopaka", round(points, 2), weight * clip((points - 10) / 5))
     else:
         add("dignity_d1", p.dignity, cfg["node_dignity"][p.dignity])
         d9 = dignity(planet, chart.vargas["D9"][planet])
-        add("dignity_d9", d9, cfg["node_dignity"][d9] / 2)
+        half = cfg.get("low_weight", 1) if "D9" in cfg.get("low_vargas", ()) else 1
+        add("dignity_d9", d9, cfg["node_dignity"][d9] / 2 * half)
     add("avastha", p.baladi, w["avastha"] * (2 * cfg["avastha_share"][p.baladi] - 1))
     if p.combust:
         add("combust", True, -w["combust"])

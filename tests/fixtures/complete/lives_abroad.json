@@ -52,15 +52,8 @@
         "chapter": "career",
         "purpose": "promotion",
         "start": "2026-12-27",
-        "end": "2027-09-02",
+        "end": "2027-01-25",
         "tolerance_days": 78
-      },
-      {
-        "chapter": "career",
-        "purpose": "go_abroad",
-        "start": "2027-04-17",
-        "end": "2028-01-04",
-        "tolerance_days": 138
       },
       {
         "chapter": "career",
@@ -118,6 +111,12 @@
         "end": "2029-08-12",
         "tolerance_days": 117
       }
+    ],
+    "no_windows": [
+      [
+        "career",
+        "go_abroad"
+      ]
     ]
   }
 }

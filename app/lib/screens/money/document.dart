@@ -65,8 +65,14 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<void> _download() => run(() async {
-    final bytes = await ref.read(apiProvider).download('/reports/orders/${widget.orderId}/pdf');
+  bool get _hasPrivate => (widget.document['sections'] as List).any(
+    (s) => ((s as Map)['blocks'] as List).any((b) => (b as Map)['id'] == 'private'),
+  );
+
+  Future<void> _download({bool share = false}) => run(() async {
+    final bytes = await ref
+        .read(apiProvider)
+        .download('/reports/orders/${widget.orderId}/pdf', query: share ? {'share': 'true'} : null);
     await ref.read(savePdfProvider)(bytes, 'report-${widget.document['kind'] ?? 'detailed'}.pdf');
   });
 
@@ -89,6 +95,14 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
           icon: const Icon(Icons.picture_as_pdf_outlined),
           label: Text(l.downloadPdf),
         ),
+        if (_hasPrivate) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: busy ? null : () => _download(share: true),
+            icon: const Icon(Icons.share_outlined),
+            label: Text(l.sharePdf),
+          ),
+        ],
         const SizedBox(height: 12),
         DropdownButtonFormField<int>(
           key: ValueKey('contents_$_section'),
