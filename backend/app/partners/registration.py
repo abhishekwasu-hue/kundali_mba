@@ -366,7 +366,7 @@ def demand(db: DB, me: Me):
                                      None).windows:  # fmt: skip
             days.setdefault(window.date, set()).update(keys)
     asked = select(ServiceBooking.start_at).where(
-        ServiceBooking.kind == "rite", ServiceBooking.status != "awaiting_payment",
+        ServiceBooking.kind == "rite", ServiceBooking.status.in_(("offered", "accepted")),
         ServiceBooking.district.in_({a.district for a in areas}), ServiceBooking.start_at >= now())  # fmt: skip
     counts = Counter((at + IST).date() for at in db.scalars(asked))
     return {"items": [{"date": day.isoformat(), "rites": sorted(keys), "bookings": counts[day]}

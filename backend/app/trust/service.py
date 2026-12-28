@@ -11,6 +11,7 @@ from backend.app.consult.models import Astrologer, ConsultSession
 from backend.app.db import User
 from backend.app.flags import enabled
 from backend.app.notify import notify
+from backend.app.partners.marketplace import listed_partners
 from backend.app.security import decrypt
 from backend.app.trust import guard
 from backend.app.trust.models import Prediction
@@ -22,6 +23,9 @@ def wellbeing_card(db: Session, user_id: str, session_id: str | None, lang: str)
     """The card for the customer; for the astrologer of the session only the note to reply with care."""
     config = guard.wellbeing_config()
     partner = config.get("counsellor_partner_id") or ""
+    # offered only while the profile it leads to can be opened
+    if not (enabled(db, "area_marketplace") and partner in {p.id for p in listed_partners(db)}):
+        partner = ""
     out = {"show": False, "title": i18n.t("p17CareTitle", lang), "text": i18n.t("p17CareText", lang),
            "helpline": config["helpline"], "emergency": config["emergency"],
            "counsellor": {"partner_id": partner} if partner else None, "astrologer_note": None}  # fmt: skip

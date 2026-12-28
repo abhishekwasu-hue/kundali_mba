@@ -478,6 +478,16 @@ void main() {
     expect(find.textContaining('Pratyantar dasha: Budh'), findsOneWidget);
   });
 
+  for (final (quiet, shown) in [(true, findsNothing), (false, findsOneWidget)]) {
+    testWidgets('the store is not offered in a quiet period (quiet: $quiet)', (tester) async {
+      final server = Server(features: const [...allFlags, 'store'])
+        ..extra['GET /trust/wellbeing-card'] = {'show': quiet};
+      await open(tester, '/', server: server);
+      expect(find.widgetWithIcon(ListTile, Icons.storefront_outlined), shown);
+      expect(find.widgetWithIcon(ListTile, Icons.shopping_bag_outlined), findsOneWidget);
+    });
+  }
+
   test('session credit may go through the gateway on Android, digital goods may not', () {
     final providers = {'gateway': FakePay()};
     expect(providerFor(providers, {'path': 'gateway', 'product': 'session_credit'}, 'android'), isNotNull);

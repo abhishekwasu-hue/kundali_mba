@@ -72,11 +72,13 @@ class MoneyLinks extends ConsumerWidget {
     final recharge = ref.watch(rechargeOpenProvider);
     final consult = consultOpen(ref);
     final store = ref.watch(flagProvider('store'));
-    final puja = ref.watch(flagProvider('puja')) && !(ref.watch(quietProvider).value ?? false);
+    final puja = ref.watch(flagProvider('puja'));
+    // after words of distress nothing is offered for sale; the orders already placed stay reachable
+    final quiet = ref.watch(quietProvider).value ?? false;
     final live = ref.watch(flagProvider('live_sessions'));
     final entries = [
-      if (store) (Icons.storefront_outlined, l.storeTitle, '/store'),
-      if (puja) (Icons.temple_hindu_outlined, l.pujaTitle, '/puja'),
+      if (store && !quiet) (Icons.storefront_outlined, l.storeTitle, '/store'),
+      if (puja && !quiet) (Icons.temple_hindu_outlined, l.pujaTitle, '/puja'),
       if (live) (Icons.live_tv_outlined, l.liveTitle, '/live'),
       if (store || puja || held.contains('orders')) (Icons.shopping_bag_outlined, l.storeOrders, '/store/orders'),
       if (consult) (Icons.forum_outlined, l.consultTitle, '/consult'),

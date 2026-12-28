@@ -400,6 +400,9 @@ def test_a_purohit_sees_the_demand_on_muhurta_days(client, pandit, monkeypatch):
                           user_id=person.user_id))  # fmt: skip
         s.add(ServiceBooking(id="b1", user_id="u1", partner_id="other", mode="home", lang="mr", status="offered",
                              district="Pune", start_at=datetime.combine(day, datetime.min.time())))  # fmt: skip
+        for i, gone in enumerate(("cancelled", "refunded", "awaiting_payment")):
+            s.add(ServiceBooking(id=f"gone{i}", user_id="u1", partner_id="other", mode="home", lang="mr", status=gone,
+                                 district="Pune", start_at=datetime.combine(day, datetime.min.time())))  # fmt: skip
         s.commit()
     found = client.get("/api/v1/partners/me/demand", headers=headers).json()
     assert found["items"] == [{"date": day.isoformat(), "rites": [RITE], "bookings": 1}]
@@ -431,3 +434,74 @@ def test_the_edges_of_a_booking_that_nothing_must_happen_to(client, user, pandit
         service.moderate_rating(s, rating, "pending")
         service.moderate_rating(s, rating, "published")
         assert rating.status == "published"
+
+
+@pytest.mark.parametrize("text", [
+    "Nothing bad will happen if you do the puja but without it you will die",
+    "Don't buy it in the market I will arrange the sapphire for ₹5000",
+    "बाहेर रत्न घेऊ नका मी ५००० रुपयांत पाठवतो",
+    "महंगा रत्न बाजार से मत खरीदें मैं 5000 रुपये में भेज दूंगा",
+    "Nothing bad will happen if you wear the sapphire, it costs 5000",
+    "उपाय केला नाही तर काही चांगलं होणार नाही, अपघात होईल",
+])  # fmt: skip
+def test_a_negation_does_not_hide_the_offer_or_threat_beside_it(client, user, text):
+    with db.session() as s:
+        assert guard.screen_partner_text(s, "none", text).hold
+
+
+@pytest.mark.parametrize("text,distress", [
+    ("जीने की कोई इच्छा नहीं", True), ("mujhe jeene ki iccha nahi", True), ("life is not worth living", True),
+    ("there is no point living anymore", True), ("मला जगायची इच्छा नाही असे नाही", False),
+    ("is this property not worth living in?", False),
+    ("there is no point living in Pune if the job is in Mumbai", False),
+])  # fmt: skip
+def test_distress_is_neither_missed_nor_seen_where_it_is_not(text, distress):
+    assert guard.is_distress(text) is distress
+
+
+def test_a_quiet_search_is_not_counted_as_an_unserved_district(client, user):
+    flag("area_marketplace")
+    with db.session() as s:
+        s.add(db.Place(id=1, name="Pune", district="Pune", state="Maharashtra", country="IN", latitude=18.5,
+                       longitude=73.8, population=1))  # fmt: skip
+        s.add(WellbeingHold(user_id=uid(client, user), quiet_until=now() + timedelta(days=1)))
+        s.commit()
+    assert client.get("/api/v1/marketplace", params={"district": "Pune"}, headers=user).status_code == 200
+    with db.session() as s:
+        assert s.scalars(select(MarketplaceEvent)).all() == []
+
+
+def test_the_counsellor_is_offered_only_where_the_profile_opens(client, user, pandit, monkeypatch):
+    _, partner_id = pandit()
+    flag("wellbeing_referral")
+    monkeypatch.setitem(guard.wellbeing_config(), "counsellor_partner_id", partner_id)
+
+    def offered():
+        return client.get("/api/v1/trust/wellbeing-card", headers=user).json()["counsellor"]
+
+    with db.session() as s:
+        s.get(ServicePartner, partner_id).public_listing = True
+        s.commit()
+    assert offered() is None  # the marketplace is off
+    flag("area_marketplace")
+    assert offered() == {"partner_id": partner_id}
+    assert client.get(f"/api/v1/marketplace/{partner_id}", headers=user).status_code == 200
+
+
+def test_the_store_offers_nothing_in_a_quiet_period(client, user):
+    from backend.app.store.models import StoreItem
+
+    flag("store")
+    with db.session() as s:
+        s.add(StoreItem(id="i1", kind="physical", names=json.dumps({"mr": "रत्न"}), about="{}", price_paise=100,
+                        stock=5, active=True))  # fmt: skip
+        s.commit()
+
+    def listed(headers):
+        return client.get("/api/v1/store/items?lang=mr", headers=headers).json()["items"]
+
+    assert len(listed(user)) == 1
+    with db.session() as s:
+        s.add(WellbeingHold(user_id=uid(client, user), quiet_until=now() + timedelta(days=1)))
+        s.commit()
+    assert listed(user) == [] and len(listed({})) == 1

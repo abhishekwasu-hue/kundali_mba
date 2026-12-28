@@ -22,6 +22,9 @@ from backend.narrator.redact import plain
 ROOT = Path(__file__).resolve().parents[3]
 LANGS = ("mr", "hi", "en")
 OUTSIDE = {"phone", "email", "payment", "link", "contact"}
+# where one statement ends: punctuation, or a word that turns it around
+BREAK = re.compile("([.!?\u0964;,\n]|\\b(?:but|however|otherwise|lekin|magar|varna)\\b"
+                   "|(?<!\\S)(?:पण|परंतु|लेकिन|मगर|किंतु|अन्यथा|वरना|नाहीतर)(?!\\S))")  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -91,17 +94,23 @@ def _customer_asked(db: Session, session_id: str) -> bool:
     return any(_lists("customer_asked").search(normal(decrypt(body))) for body in rows)
 
 
+def _without(text: str, name: str) -> str:
+    """The text with the matches of one list cut out, each within its own statement."""
+    return "".join(part if i % 2 else _lists(name).sub(" ", part) for i, part in enumerate(BREAK.split(text)))
+
+
 def screen_partner_text(db: Session, session_id: str, text: str) -> Screen:
     """Call on an astrologer's or purohit's message before it is delivered."""
-    # a clause that says nothing need be paid or done is left out before looking for offers and threats
-    clauses = re.split(r"[.!?\u0964;,\n]+", normal(text))
-    said = ". ".join(c for c in clauses if not _lists("no_need").search(c))
+    full = normal(text)
+    # Only the negating words themselves are set aside. A price or a "I will arrange it" is an offer whatever
+    # else is said; and reassurance ("nothing bad will happen") cancels a threat only, never an offer.
+    said = full if _lists("offer").search(full) else _without(full, "no_need")
     hold = []
     if _lists("remedy_selling").search(said):
         outside = OUTSIDE & set(moderation.flags(text)) or _lists("outside_app").search(said)
         if outside or not _customer_asked(db, session_id):
             hold.append("remedy_selling")
-    if _lists("fear").search(said):
+    if _lists("fear").search(_without(full, "no_harm")):
         hold.append("fear")
     return Screen(hold=tuple(hold))
 

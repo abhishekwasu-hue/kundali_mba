@@ -216,7 +216,8 @@ def search(
     }
     found.sort(key=lambda r: (*keys[sort](r), r[0]["id"]))
     page = [item for item, _ in found[cursor : cursor + limit]]
-    if cursor == 0 and may_record(db, request, state, district):
+    # a quiet viewer's search hides purohits, so it says nothing about where they are missing
+    if cursor == 0 and not quiet and may_record(db, request, state, district):
         kind_role = role or ""
         record(db, "search", state, district, kind_role)
         if not found:
