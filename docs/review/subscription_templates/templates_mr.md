@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `122ce8e9be05`
+hash `9f84df0eeb73`
 
 ```text
 ad_change.title: {lord} अंतर्दशा {date} पासून सुरू होते
@@ -14,9 +14,6 @@ ad_change.change_maha: {date} पासून तुमची नवी {lord} �
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -28,11 +25,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -43,7 +63,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_pd_change
 
-hash `9022e084f420`
+hash `c623a75665a8`
 
 ```text
 pd_change.title: {lord} प्रत्यंतर दशा {date} पासून सुरू होते
@@ -51,9 +71,6 @@ pd_change.change: {date} ते {end} या काळात {antar} अंत�
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -65,11 +82,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -80,7 +120,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_slow_ingress
 
-hash `d1022c8483b0`
+hash `5d1eed2e1a4b`
 
 ```text
 slow_ingress.title: {lord} राशी बदल: {date} पासून {sign} राशी
@@ -89,9 +129,6 @@ slow_ingress.change_open: {date} रोजी {lord} {sign} राशीत प�
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -103,11 +140,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -118,7 +178,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_natal_hit
 
-hash `04a20671f88b`
+hash `672d4270bc84`
 
 ```text
 natal_hit.title: {lord} तुमच्या जन्मबिंदूवरून {date} च्या सुमारास जातो
@@ -128,9 +188,6 @@ natal_hit.point_planet: तुमच्या जन्मकुंडलीत�
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -142,11 +199,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -157,7 +237,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_sade_sati_phase
 
-hash `702c3d459b88`
+hash `16e4c989fc39`
 
 ```text
 sade_sati_phase.title: साडेसातीचा टप्पा {date} पासून बदलतो
@@ -169,9 +249,6 @@ sade_sati_phase.phase_3: तिसरा टप्पा
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -183,11 +260,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -198,7 +298,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_ashtama_shani
 
-hash `c4dfd8f4b889`
+hash `cb31f6fcb8a1`
 
 ```text
 ashtama_shani.title: अष्टम शनीचा काळ {date} पासून बदलतो
@@ -207,9 +307,6 @@ ashtama_shani.change_end: {date} रोजी तुमच्या चंद्
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -221,11 +318,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -236,7 +356,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_station
 
-hash `4e5f83ff4cf9`
+hash `e4d3ee34189f`
 
 ```text
 station.title_retrograde: {lord} {date} पासून वक्री होतो
@@ -246,9 +366,6 @@ station.direct: {date} रोजी {lord} {sign} राशीत पुन्�
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -260,11 +377,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -275,21 +415,18 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_birthday
 
-hash `4845b73f57aa`
+hash `fc87af15f48b`
 
 ```text
 birthday.title: तुमच्या नव्या ज्योतिषीय वर्षाचा आढावा
 birthday.change: {date} रोजी सूर्य जन्माच्या अंशावर परत येतो आणि तुमचे नवे ज्योतिषीय वर्ष {end} पर्यंत चालते.
 birthday.outline_heading: महिनावार रूपरेषा
-birthday.outline: {month}: या महिन्यात {planet} या ग्रहाची मुद्दा दशा चालते; जन्मकुंडलीत हा ग्रह {house}व्या स्थानात आहे, म्हणून {gift} यांकडे लक्ष द्या.
-birthday.outline_more: या महिन्यातील मुख्य बदल {date} रोजी आहे: {what}.
+birthday.outline: {month}: या महिन्यात {planet} याची मुद्दा दशा चालते; जन्मकुंडलीत हा ग्रह {house}व्या स्थानात आहे, म्हणून {theme} यांत {gift} वापरा आणि त्याचा संबंध {other} यांच्याशी जोडा.
+birthday.outline_more: आणि {date} रोजी {planet} याच्याशी संबंधित मुख्य बदल आहे.
 birthday.no_time: जन्मवेळ निश्चित नसल्याने वर्ष लग्न, मुंथा, वर्षेश आणि मुद्दा दशा तात्पुरते समजावेत.
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -301,11 +438,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
@@ -316,7 +476,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_monthly_digest
 
-hash `be55032d2aab`
+hash `bd10d4c508b8`
 
 ```text
 monthly_digest.title: {month} महिन्याचा तुमचा आढावा
@@ -327,9 +487,6 @@ monthly_digest.focus_heading: या महिन्यात कशावर �
 shared.change_heading: काय बदलते आणि केव्हा
 shared.meaning_heading: तुमच्या कुंडलीसाठी अर्थ
 shared.action_heading: काय करावे
-shared.house: तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.
-shared.focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.plain_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.topic_career: काम आणि करिअर
 shared.topic_business: व्यापार आणि करार
 shared.topic_money: पैसा आणि बचत
@@ -341,11 +498,34 @@ shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
-shared.fact_sits: तुमच्या जन्मकुंडलीत {planet} {house}व्या स्थानात आहे; या स्थानात {theme} येतात.
-shared.fact_rules: जन्मकुंडलीत {planet} याच्याकडे {houses} यांचे स्वामित्व आहे.
-shared.ruled_house: {house}वे स्थान ({theme})
-shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमानुसार या ग्रहासाठी हे अनुकूल स्थान मानले जाते.
-shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे; गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत हे येत नाही.
+shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
+shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
+shared.also_rules_two: आणि त्याच्याकडे {houses}व्या स्थानांचेही स्वामित्व आहे, ज्यांत {themes} येतात
+shared.rules_same: आणि तो त्या स्थानाचा स्वामीही आहे
+shared.sign_lord: आणि त्या राशीचा स्वामी {lord} {house}व्या स्थानात आहे, ज्यात {theme} येतात
+shared.in_sign: {sign} राशीत,
+shared.as_well: तसेच
+shared.dignity_exalted: उच्च राशीत असून
+shared.dignity_moolatrikona: मूलत्रिकोण राशीत असून
+shared.dignity_own: स्वराशीत असून
+shared.dignity_friend: मित्र राशीत असून
+shared.dignity_neutral: सम राशीत असून
+shared.dignity_enemy: शत्रू राशीत असून
+shared.dignity_debilitated: नीच राशीत असून
+shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
+shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
+shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
+shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
+shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
+shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
+shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
+shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
+shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
+shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
+shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
+shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.

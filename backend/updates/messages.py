@@ -22,6 +22,7 @@ from backend.updates import contract, whatsapp
 from backend.updates.contract import Block, Event, Message
 from backend.updates.events import Frame, birthdays, moon_based
 from backend.updates.planner import Slot, month_end
+from engine.constants import SIGN_LORDS
 from engine.depth import rules as classical
 from engine.depth.config import load_settings
 from engine.depth.context import Context
@@ -31,20 +32,43 @@ from engine.detailed.gochara import SOURCE as GOCHARA_SOURCE
 from engine.models import Chart
 from engine.varshaphal import varshaphal
 
-HOUSE_SOURCE = "BPHS ch. 11"  # what each house speaks for
+NATAL_SOURCE = "BPHS ch. 3, 11"  # dignity of a planet and what each house speaks for; the joining of them is ours
 OURS = "ours"  # our own advice: it is never put in a classical text's mouth
 INTERPRETIVE = ("meaning", "action", "focus", "outline")
-# never on WhatsApp, push or in a subject (S2.3): the topic that is left out, and words that mark a private block
+# never on WhatsApp, push or in a subject (S2.3): health of body or mind, partnership and children. A library sentence
+# is private when its subject says so (record themes, transit topic) or when any of its three languages names one.
 PRIVATE_TOPICS = ("health_routine",)
-PRIVATE_THEMES = {"health", "marriage", "relationships", "children", "body", "digestion", "love", "recovery"}
+PRIVATE_THEMES = {"health", "marriage", "relationships", "children", "body", "digestion", "love", "recovery", "mind",
+                  "emotions", "wellbeing", "heart", "eyes", "joints", "food"}  # fmt: skip
+PRIVATE_SUBJECTS = {"marriage_partners", "relationship", "romance", "intimacy_shared", "partner_friction",
+                    "partner_distance", "unusual_partners", "partnership", "bond_test", "wisdom_children",
+                    "health_debt", "balance_health", "accident_care", "mood", "sensitivity",
+                    "home_tension"}  # fmt: skip
+_B, _E = "(?<![\u0900-\u097f])", "(?![\u0900-\u097f])"  # a whole Devanagari word
 PRIVATE = {
-    "en": re.compile(r"\b(health|body|sleep|illness|disease|medical|partner\w*|spouse|marri\w+|relationship\w*|love|"
-                     r"romance|children|pregnan\w+|husband|wife|check-?ups?|doctor|aches?|bilious|diet|exercise|anxiety|"
-                     r"stress|surgery|injur\w+)\b", re.I),
-    "mr": re.compile("अंगदुखी|पित्त|डॉक्टर|व्यायाम|वैद्यकीय तपासणी|आरोग्य|तब्येत|आजार|शरीर|झोप|विवाह"
-                     "|जोडीदार|नाते|नात्या|नातेसंबंध|प्रेम|वैवाहिक|गर्भ|पती|पत्नी|मुलां"),
-    "hi": re.compile("बदन-दर्द|पित्त|डॉक्टर|व्यायाम|स्वास्थ्य|सेहत|बीमारी|रोग|शरीर|नींद"
-                     "|विवाह|शादी|जीवनसाथी|रिश्त|प्रेम|वैवाहिक|गर्भ|पत्नी|बच्चों"),
+    "en": re.compile(r"\b(health\w*|body|bodily|sleep\w*|illness\w*|disease\w*|medical\w*|medicine\w*|treatment\w*|"
+                     r"hospital\w*|doctors?|check-?ups?|recover\w*|aches?|pain\w*|injur\w*|wounds?|accidents?|fever\w*|"
+                     r"bile|bilious\w*|phlegm|digesti\w*|stomach\w*|skin|blood|teeth|tooth|eyesight|diet\w*|food|meals?|"
+                     r"exercis\w*|yoga|eat|eats|eating|hydrat\w*|breath\w*|drink\w*|alcohol|addict\w*|smoking|fatigue\w*|tired\w*|exhaust\w*|"
+                     r"weakness|stamina|vitality|hazards?|surger\w*|death|longevity|stress\w*|strain\w*|tension\w*|"
+                     r"worry|worries|worried|worrying|anxi\w+|fears?|fearful|mental\w*|moods?|moody|sadness|grief|"
+                     r"gloom\w*|restless\w*|"
+                     r"partner\w*|spouse\w*|husbands?|wife|wives|marri\w+|wedding\w*|divorce\w*|separat\w*|widow\w*|"
+                     r"relationship\w*|love|loved|romance|romantic|affection\w*|intima\w*|companion\w*|quarrel\w*|"
+                     r"child|childless\w*|childbirth|children\w*|sons?|daughters?|kids?|offspring|progeny|pregnan\w+|"
+                     r"womb)\b", re.I),
+    "mr": re.compile("अंगदुखी|पित्त|कफ|डॉक्टर|व्यायाम|वैद्यकीय|औषध|उपचार|रुग्ण|आरोग्य|तब्येत|प्रकृती|आजार|शरीर|झोप|आहार"
+                     "|पाणी प्या|श्वास|व्यसन|थकवा|थकव|थकून|दमछाक|अशक्त|ताण|तणाव|चिंता|भीती|मानसिक|दुःख|उदास|अस्वस्थ|इजा|जखम"
+                     "|अपघात|दुखापत|वेदना|डोळ्|त्वचा|रक्त|हृदय|मृत्यू"
+                     f"|{_B}(?:ताप|वात|दात|पोट){_E}|पोटा(?:च|ला|त|वर)"
+                     "|विवाह|लग्नाच|लग्नाची|जोडीदार|नाते|नाती|नात्या|नातेसंबंध|प्रेम|वैवाहिक|घटस्फोट|दुरावा|भांडण|गर्भ"
+                     f"|पती|पत्नी|मुलां|मुलगा|मुलगी|अपत्य|संतती|संतान|{_B}(?:मूल|मुले|बाळ){_E}"),
+    "hi": re.compile("बदन-दर्द|पित्त|कफ|डॉक्टर|व्यायाम|चिकित्स|दवा|इलाज|रोगी|स्वास्थ्य|सेहत|तबीयत|बीमारी|रोग|शरीर|नींद|भोजन"
+                     "|खान-पान|पानी पि|साँस|थकान|थकावट|थका|थकने|थकाने|तनाव|चिंता|मानसिक|उदास|बेचैन|चोट|घाव|दुर्घटना|दर्द|आँख|आंख"
+                     "|दाँत|त्वचा|रक्त|हृदय|मृत्यु|बुखार"
+                     f"|{_B}(?:लत|डर|भय|दुख|पेट|खून|वात){_E}"
+                     "|विवाह|शादी|जीवनसाथी|रिश्त|प्रेम|वैवाहिक|तलाक|अलगाव|झगड़|गर्भ|पत्नी|बच्च|संतान|पुत्र|बेटे|बेटा"
+                     f"|बेटी|{_B}पति{_E}"),
 }  # fmt: skip
 # the facts of a sub-period that do not depend on the lagna, for an uncertain birth time
 MOON_SAFE = {"md", "ad", "md_dignity", "ad_dignity", "ad_house_from_md", "ad_combust"}
@@ -56,6 +80,11 @@ def say(key: str, lang: str, /, **values) -> str:
 
 def is_private(text: str, lang: str) -> bool:
     return bool(PRIVATE[lang].search(text))
+
+
+def any_private(*texts: dict) -> bool:
+    """Whether one of the languages of these library sentences names a private subject."""
+    return any(is_private(str(t), lang) for by_lang in texts for lang, t in by_lang.items() if lang in PRIVATE)
 
 
 def usable(text: str, lang: str) -> bool:
@@ -102,27 +131,80 @@ class Writer:
         hidden = part != "disclaimer" and (bool(private) or named or is_private(text, self.lang))
         if source == OURS:
             source = say("shared.ours", self.lang)
-        elif source:
+        elif source == NATAL_SOURCE:
+            source = say("shared.reading_after", self.lang, source=cite(source, self.lang))
+        elif source and part != "outline" and not source.endswith(say("shared.reading_after", self.lang, source="")):
             source = cite(source, self.lang)
         return Block(part=part, text=text, source=source, topics=list(topics), private=hidden, heading=heading)
 
+    def _houses(self, houses: list[int]) -> tuple[str, str]:
+        """("5 and 8", "thinking ... as well as change ...") in the message's language."""
+        lang = self.lang
+        joiner = f" {say('shared.and', lang)} "
+        return (joiner.join(i18n.num(h, lang) for h in houses),
+                f" {say('shared.as_well', lang)} ".join(themes()["houses"][h][lang] for h in houses))  # fmt: skip
+
+    def _theme(self, house: int) -> str:
+        return themes()["houses"][house][self.lang]
+
+    def _home(self, planet: str) -> int:
+        return self.frame.occupied(planet)[0]
+
+    def _linked(self, planet: str) -> int:
+        """The second house the planet brings in: one it rules, else where the lord of its sign sits."""
+        home = self._home(planet)
+        lord = SIGN_LORDS[self.chart.planets[planet].sign]
+        return next((h for h in [*self.frame.ruled(planet), self._home(lord)] if h != home), home)
+
+    def _public_house(self, planet: str) -> int | None:
+        """A house of the planet whose subject may be named on WhatsApp and push (S2.3)."""
+        found = [self._home(planet), *self.frame.ruled(planet), self._linked(planet)]
+        return next((h for h in found if not is_private(self._theme(h), self.lang)), None)
+
     def facts(self, planet: str, topics=()) -> list[Block]:
-        """Where the planet sits and what it rules at birth, with what those houses speak for."""
+        """Where the planet sits at birth, how it is placed there, and what else it brings with it: the houses it rules,
+        or (for the nodes) where the lord of its sign sits."""
         lang = self.lang
         planet = planet or lord_of(self.chart, 1)
-        name = i18n.planet(planet, lang)
-
-        def house(h: int) -> dict:
-            return {"house": i18n.num(h, lang), "theme": themes()["houses"][h][lang]}
-
-        out = [textcheck.ordinals(say("shared.fact_sits", lang, planet=name, **house(h)), lang)
-               for h in self.frame.occupied(planet)[:1]]  # fmt: skip
-        ruled = [textcheck.ordinals(say("shared.ruled_house", lang, **house(h)), lang)
-                 for h in self.frame.ruled(planet)]  # fmt: skip
+        natal = self.chart.planets[planet]
+        lord = SIGN_LORDS[natal.sign]
+        name, home = i18n.planet(planet, lang), self._home(planet)
+        ruled = self.frame.ruled(planet)
+        others = [h for h in ruled if h != home]  # a house is not named twice
         if ruled:
-            joined = f" {say('shared.and', lang)} ".join(ruled)
-            out.append(say("shared.fact_rules", lang, planet=name, houses=joined))
-        return [self.block("meaning", t, HOUSE_SOURCE, topics) for t in out]
+            if others:
+                numbers, covered = self._houses(others)
+                key = "shared.also_rules" if len(others) == 1 else "shared.also_rules_two"
+                second = say(key, lang, houses=numbers, themes=covered)
+            else:
+                second = say("shared.rules_same", lang)
+            placed = say(f"shared.dignity_{natal.dignity}", lang)
+        else:  # Rahu and Ketu rule no house, and no dignity is claimed for them
+            second = say("shared.sign_lord", lang, lord=i18n.planet(lord, lang), house=i18n.num(self._home(lord), lang),
+                         theme=self._theme(self._home(lord)))  # fmt: skip
+            placed = say("shared.in_sign", lang, sign=i18n.sign(natal.sign, lang))
+        text = say("shared.fact", lang, planet=name, placed=placed, house=i18n.num(home, lang), theme=self._theme(home),
+                   second=second)  # fmt: skip
+        return [self.block("meaning", textcheck.ordinals(text, lang), NATAL_SOURCE, topics)]
+
+    def plain_action(self, planet: str, day: date, public: bool = False) -> str:
+        """What to do before the change: one task from the house the planet sits in, one from the house it links.
+        `public`: for WhatsApp and push, so no private subject is named."""
+        planet = planet or lord_of(self.chart, 1)
+        if public:
+            house = self._public_house(planet)
+            if house is None:
+                return say("shared.general_action", self.lang)
+            return say("shared.plain_action_one", self.lang, date=_day(day, self.lang), theme=self._theme(house))
+        home, other = self._home(planet), self._linked(planet)
+        key = "shared.plain_action" if home != other else "shared.plain_action_one"
+        return say(key, self.lang, date=_day(day, self.lang), theme=self._theme(home), other=self._theme(other))
+
+    def _support(self, actions: list[tuple[str, bool]], planet: str,
+                 key: str = "shared.why_dasha") -> list[tuple[str, bool]]:  # fmt: skip
+        """The first action of a weakening factor's card, with the reason it applies to this chart."""
+        return [(say(key, self.lang, action=t.rstrip(" .।"), planet=i18n.planet(planet, self.lang),
+                     theme=self._theme(self._home(planet))), hidden) for t, hidden in actions[:1]]  # fmt: skip
 
     def title(self, e: Event) -> str:
         lang = self.lang
@@ -164,27 +246,35 @@ class Writer:
             values["end"] = _day(_year_after(e.date), lang)
         return say(key, lang, **values)
 
-    def _card(self, ids: list[str]) -> list[str]:
-        """The guidance of a weakening factor (PROMPT 15): two actions and what improves it."""
-        try:
-            card = karma.card(ids, self.lang, {"source": ""})
-        except karma.MissingGuidance:
-            return []
-        return [t for t in (*card.actions[:2], card.improves) if usable(t, self.lang)]
+    def _card(self, ids: list[str]) -> list[tuple[str, bool]]:
+        """The guidance of a weakening factor (PROMPT 15): two actions and what improves it, each with whether it is
+        private in any language."""
+        cards = {}
+        for lang in contract.LANGS:
+            try:
+                card = karma.card(ids, lang, {"source": ""})
+            except karma.MissingGuidance:
+                return []
+            cards[lang] = [*card.actions[:2], card.improves]
+        return [(t, any_private({lang: rows[n] for lang, rows in cards.items() if n < len(rows)}))
+                for n, t in enumerate(cards[self.lang]) if usable(t, self.lang)]  # fmt: skip
 
-    def _record(self, record: dict, topics) -> list[Block]:
+    def _record(self, record: dict, topics, planet: str) -> list[Block]:
         """A classical record: what it means, then what to do; guidance directly under a weakening one."""
         lang = self.lang
-        source, themed = detailed.source_line(record), bool(set(record.get("themes") or ()) & PRIVATE_THEMES)
+        source = detailed.source_line(record)
+        themed = bool(set(record.get("themes") or ()) & PRIVATE_THEMES)
+        themed = themed or any_private(record["text"], record.get("action") or {})
         text = textcheck.standalone(record["text"][lang], lang)
         out = [self.block("meaning", text, source, topics, themed)] if usable(text, lang) else []
         if not out:
             return []
-        actions = self._card([record["id"]]) if record.get("polarity") != "good" else []
+        card = self._card([record["id"]]) if record.get("polarity") != "good" else []
+        actions = self._support(card, planet)
         own = (record.get("action") or {}).get(lang, "")
         if not actions and usable(own, lang):
-            actions = [own]
-        return out + [self.block("action", a, OURS, topics, themed) for a in actions]
+            actions = [(own, False)]
+        return out + [self.block("action", a, OURS, topics, themed or hidden) for a, hidden in actions]
 
     def _dasha(self, e: Event) -> list[Block]:
         if e.kind == "pd_change":
@@ -200,27 +290,36 @@ class Writer:
         out = []
         for record in (good, other):
             if record:
-                out += self._record(record, e.topics)
+                out += self._record(record, e.topics, e.planet)
         return out
 
     def _transit(self, e: Event) -> list[Block]:
+        """The place from the Moon by the transit rule, joined with what the sign is for this lagna (or, without a sure
+        lagna, with where the planet sits at birth); then the library's text for that place."""
         lang, planet, house = self.lang, e.planet, e.house_from_moon
         record = guidance.record(f"tr.{planet}.h{house}")
         if record is None:
             return []
         places = NODE_PLACES if planet in ("rahu", "ketu") else VEDHA.get(planet, {})
-        key = "shared.gochara_good" if house in places else "shared.gochara_hard"
-        fact = say(key, lang, planet=i18n.planet(planet, lang), house=i18n.num(house, lang))
-        out = [self.block("meaning", textcheck.ordinals(fact, lang), GOCHARA_SOURCE, e.topics)]
-        text = guidance.choose(record, "alt", lang, self.seed)
-        if usable(text, lang):
-            out.append(self.block("meaning", text, OURS, e.topics))
-        action = guidance.choose(record, "actions", lang, self.seed)
-        if usable(action, lang):
-            out.append(self.block("action", action, OURS, e.topics))
+        good = "good" if house in places else "hard"
+        other = self._home(planet) if e.moon_based else e.house_from_lagna
+        second = say("shared.from_birth" if e.moon_based else "shared.from_lagna", lang,
+                     house=i18n.num(other, lang), theme=self._theme(other))  # fmt: skip
+        fact = say(f"shared.gochara_{good}", lang, planet=i18n.planet(planet, lang), house=i18n.num(house, lang),
+                   second=second)  # fmt: skip
+        out = [self.block("meaning", textcheck.ordinals(fact, lang), say("shared.reading_after", lang,
+               source=cite(GOCHARA_SOURCE, lang)), e.topics)]  # fmt: skip
+        themed = record.get("topic") in PRIVATE_SUBJECTS
+        chosen = {}
+        for part, field in (("meaning", "alt"), ("action", "actions")):
+            text = chosen[field] = guidance.choose(record, field, lang, self.seed)
+            if usable(text, lang):
+                hidden = themed or any_private(_in_all(record, field, text, lang))
+                out.append(self.block(part, text, OURS, e.topics, hidden))
         if house not in places:
-            out += [self.block("action", t, OURS, e.topics)
-                    for t in self._card([f"c.transit.{planet}.unfavourable"]) if t != action]  # fmt: skip
+            card = [c for c in self._card([f"c.transit.{planet}.unfavourable"]) if c[0] != chosen["actions"]]
+            out += [self.block("action", t, OURS, e.topics, themed or hidden)
+                    for t, hidden in self._support(card, planet, "shared.why_transit")]  # fmt: skip
         return out
 
     def _saturn(self, e: Event) -> list[Block]:
@@ -230,29 +329,23 @@ class Writer:
             out.insert(0, self.block("meaning", found["text"][self.lang], found["source"], e.topics))
         return out
 
-    def _house(self, e: Event) -> list[Block]:
-        house = e.house_from_moon if e.moon_based else e.house_from_lagna
-        if not house:
-            return []
-        text = say("shared.house", self.lang, house=i18n.num(house, self.lang),
-                   theme=themes()["houses"][house][self.lang])  # fmt: skip
-        return [self.block("meaning", textcheck.ordinals(text, self.lang), HOUSE_SOURCE, e.topics)]
-
-    def event_blocks(self, e: Event) -> list[Block]:
+    def event_blocks(self, e: Event, plain: bool = True) -> list[Block]:
+        """`plain`: False when the message already holds the to-do line of this planet's houses."""
         lang = self.lang
         out = [self.block("change", self.change(e), heading=say("shared.change_heading", lang))]
         if e.kind in ("ad_change", "pd_change"):
             found = self.facts(e.planet, e.topics) + self._dasha(e)
         else:
             moving = self._saturn(e) if e.kind in ("sade_sati_phase", "ashtama_shani") else self._transit(e)
-            found = self._house(e) + moving + self.facts(e.planet, e.topics)
-        if not any(b.part == "action" for b in found):
-            found.append(self.block("action", say("shared.plain_action", lang), OURS, e.topics))
-        if not any(b.part == "meaning" for b in found):
-            found.insert(0, self.block("meaning", self._focus(e.topics), OURS, e.topics))
+            found = moving + self.facts(e.planet, e.topics)
+        if plain or not any(b.part == "action" for b in found):
+            first_action = next((i for i, b in enumerate(found) if b.part == "action"), len(found))
+            found.insert(first_action, self.block("action", self.plain_action(e.planet, e.date), OURS, e.topics))
         found.sort(key=lambda b: b.part != "meaning")  # stable: meaning first, then what to do
         for part in ("meaning", "action"):
-            first = next(b for b in found if b.part == part)
+            first = next((b for b in found if b.part == part), None)
+            if first is None:
+                continue
             first.heading = say(f"shared.{part}_heading", lang)
         return out + found
 
@@ -266,7 +359,7 @@ class Writer:
         out = [self.block("change", self.change(e), heading=say("shared.change_heading", lang))]
         if v.time_dependent or self.moon:
             out.append(self.block("note", say("birthday.no_time", lang)))
-        actions: list[str] = []
+        actions: list[tuple[str, bool]] = []
         if not v.time_dependent and not self.moon:
             key = "muntha_good" if v.muntha_house in (1, 2, 3, 5, 9, 10, 11) else "muntha_care"
             found = said["rules"][key]
@@ -282,8 +375,11 @@ class Writer:
         out.append(self.block("meaning", text, found["source"]))
         out += self.facts(v.year_lord)
         own = planets.get(v.year_lord, {}).get("action", {}).get(lang, "")
-        actions.insert(0, own if usable(own, lang) else say("shared.plain_action", lang))
-        out += [self.block("action", t, OURS) for t in actions]
+        actions = self._support(actions, v.year_lord, "shared.why_year")
+        actions.insert(0, (self.plain_action(v.year_lord, e.date), False))
+        if usable(own, lang):
+            actions.insert(1, (own, False))
+        out += [self.block("action", t, OURS, private=hidden) for t, hidden in actions]
         out[-len(actions)].heading = say("shared.action_heading", lang)
         first = e.date.replace(day=1)
         for k in range(12):
@@ -291,22 +387,38 @@ class Writer:
             middle = max(month + timedelta(days=14), e.date)
             period = next((d for d in v.mudda if d.start <= middle < d.end), v.mudda[-1])
             gift = planets.get(period.lord, {}).get("gift", said["moon_gift"])[lang]
-            house = (self.frame.occupied(period.lord) or [1])[0]
+            house = self._home(period.lord)
+            other = self._linked(period.lord)
             text = say("birthday.outline", lang, month=i18n.month_year(month, lang),
-                       planet=i18n.planet(period.lord, lang), gift=gift, house=i18n.num(house, lang))  # fmt: skip
-            text = textcheck.ordinals(text, lang)
+                       planet=i18n.planet(period.lord, lang), gift=gift, house=i18n.num(house, lang),
+                       theme=self._theme(house), other=self._theme(other))  # fmt: skip
             if changes := [x for x in later if month <= x.date <= month_end(month) and x.kind != "birthday"]:
                 top = max(changes, key=lambda x: x.importance)
-                text += " " + say("birthday.outline_more", lang, date=_day(top.date, lang), what=self.title(top))
+                what = i18n.planet(top.planet or period.lord, lang)
+                more = say("birthday.outline_more", lang, date=_day(top.date, lang), planet=what)
+                text = f"{text.rstrip(' .।')}, {more}"
+            text = textcheck.ordinals(text, lang)
             source = say("shared.ours_after", lang, source=cite("Tajika Neelakanthi (year lord)", lang))
             out.append(Block(part="outline", text=text, source=source, private=is_private(text, lang),
                              heading="" if k else say("birthday.outline_heading", lang)))  # fmt: skip
         return out
 
-    def _focus(self, topics) -> str:
-        names = [say(f"shared.topic_{t}", self.lang) for t in topics if t not in PRIVATE_TOPICS][:2]
-        joined = f" {say('shared.and', self.lang)} ".join(names) or say("shared.topic_none", self.lang)
-        return say("shared.focus", self.lang, topics=joined)
+    def _focus(self, planet: str, topics, public: bool = False) -> str:
+        lang = self.lang
+        planet = planet or lord_of(self.chart, 1)
+        home, other = self._home(planet), self._linked(planet)
+        names = [say(f"shared.topic_{t}", lang) for t in topics if t not in PRIVATE_TOPICS][:2]
+        joined = f" {say('shared.and', lang)} ".join(names) or say("shared.topic_none", lang)
+        if public:
+            home = self._public_house(planet)
+            if home is None:
+                return say("shared.general_focus", lang, topics=joined)
+            key, other = "shared.focus_one", home
+        else:
+            key = "shared.focus"
+        text = say(key, lang, planet=i18n.planet(planet, lang), house=i18n.num(home, lang), topics=joined,
+                   theme=self._theme(other))  # fmt: skip
+        return textcheck.ordinals(text, lang)
 
     def digest_blocks(self, month: date, events: list[Event]) -> list[Block]:
         """S2.5: the month's sub-periods and transits, and what to focus on."""
@@ -324,13 +436,14 @@ class Writer:
         out += [self.block("change", self.change(e), topics=e.topics) for e in inside]
         top = max(inside, key=lambda e: e.importance, default=None)
         topics = top.topics if top else []
-        out.append(self.block("focus", self._focus(topics), OURS, topics,
+        planet = top.planet if top and top.planet else (running[1].lord if running else "")
+        out.append(self.block("focus", self._focus(planet, topics), OURS, topics,
                               heading=say("monthly_digest.focus_heading", lang)))  # fmt: skip
         actions = [b for b in self.event_blocks(top) if b.part == "action"] if top else []
         if actions:
             out.append(actions[0].model_copy(update={"heading": say("shared.action_heading", lang)}))
         else:
-            out.append(self.block("action", say("shared.plain_action", lang), OURS))
+            out.append(self.block("action", self.plain_action(planet, month_end(month)), OURS))
         return out
 
     # -- the message -------------------------------------------------------------------------------------------
@@ -344,10 +457,12 @@ class Writer:
         def pick(part: str, fallback: str) -> str:
             rows = [f"{b.text} ({b.source})" for b in found if b.part == part]
             # what the library says of the event comes before the facts of the chart
-            rows.sort(key=lambda t: t.endswith(f"({cite(HOUSE_SOURCE, self.lang)})"))
+            natal = say("shared.reading_after", self.lang, source=cite(NATAL_SOURCE, self.lang))
+            rows.sort(key=lambda t: t.endswith(f"({natal})"))
             return next((t for t in rows if len(t) <= limit), f"{fallback} ({say('shared.ours', self.lang)})")
 
-        return pick("meaning", self._focus(e.topics)), pick("action", say("shared.plain_action", self.lang))
+        return (pick("meaning", self._focus(e.planet, e.topics, public=True)),
+                pick("action", self.plain_action(e.planet, e.date, public=True)))  # fmt: skip
 
     def message(self, slot: Slot, events: list[Event], message_id: str) -> Message:
         """`events`: every event detected for the profile, for the digest and the birthday outline."""
@@ -362,9 +477,11 @@ class Writer:
             blocks += self.birthday_blocks(birthday, events)
         if slot.digest:
             blocks += self.digest_blocks(month, events)
+        planned: set[str] = set()  # planets whose to-do line is in the message
         for e in slot.events:
             if e.kind != "birthday":
-                blocks += self.event_blocks(e)
+                blocks += self.event_blocks(e, plain=e.planet not in planned)
+                planned.add(e.planet)
         lead = slot.events[0] if slot.events else None
         moon = self.moon or any(e.moon_based for e in slot.events)
         note = say("shared.moon_note" if moon else "shared.lagna_note", lang)
@@ -385,8 +502,8 @@ class Writer:
             meaning, action = self.said(lead)
         else:
             ours = say("shared.ours", lang)
-            meaning = f"{self._focus(lead.topics if lead else [])} ({ours})"
-            action = f"{say('shared.plain_action', lang)} ({ours})"
+            meaning = f"{self._focus('', lead.topics if lead else [], public=True)} ({ours})"
+            action = f"{self.plain_action('', slot.send_on, public=True)} ({ours})"
         if kind == "monthly_digest":
             first = say("monthly_digest.change", lang, month=i18n.month_year(month, lang))
         else:
@@ -423,6 +540,13 @@ class Writer:
             whatsapp_template=f"update_{told.kind}" if told else "", whatsapp_vars=whatsapp, pdf=kind == "birthday",
             importance=max((e.importance for e in slot.events), default=0.0), link_path=link_path,
         )  # fmt: skip
+
+
+def _in_all(record: dict, field: str, text: str, lang: str) -> dict:
+    """The library sentence `text` in every language it is written in (the lists run in step)."""
+    table = record.get(field) or {}
+    n = next((i for i, t in enumerate(table.get(lang) or []) if str(t).strip() == text), None)
+    return {x: rows[n] for x, rows in table.items() if n is not None and n < len(rows)}
 
 
 def _year_after(day: date) -> date:

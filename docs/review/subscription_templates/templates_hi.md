@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `03f1c5c5095f`
+hash `2b7130cf3f8a`
 
 ```text
 ad_change.title: {lord} अंतर्दशा {date} से शुरू होती है
@@ -14,9 +14,6 @@ ad_change.change_maha: {date} से आपकी नई {lord} महादश�
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -28,11 +25,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -43,7 +63,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_pd_change
 
-hash `a724e2127537`
+hash `34d1471f22bf`
 
 ```text
 pd_change.title: {lord} प्रत्यंतर दशा {date} से शुरू होती है
@@ -51,9 +71,6 @@ pd_change.change: {date} से {end} तक {antar} अंतर्दशा �
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -65,11 +82,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -80,7 +120,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_slow_ingress
 
-hash `17760ca554d9`
+hash `6165926b5ad5`
 
 ```text
 slow_ingress.title: {lord} का राशि परिवर्तन: {date} से {sign} राशि
@@ -89,9 +129,6 @@ slow_ingress.change_open: {date} को {lord} {sign} राशि में प
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -103,11 +140,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -118,7 +178,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_natal_hit
 
-hash `708a02ef21e5`
+hash `3c122655d4d4`
 
 ```text
 natal_hit.title: {lord} आपके जन्म बिंदु से {date} के आसपास गुज़रता है
@@ -128,9 +188,6 @@ natal_hit.point_planet: आपके जन्मकालीन {planet} बि
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -142,11 +199,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -157,7 +237,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_sade_sati_phase
 
-hash `2e2a9ce528fd`
+hash `0ed5a2987354`
 
 ```text
 sade_sati_phase.title: साढ़ेसाती का चरण {date} से बदलता है
@@ -169,9 +249,6 @@ sade_sati_phase.phase_3: तीसरा चरण
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -183,11 +260,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -198,7 +298,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_ashtama_shani
 
-hash `cf25532fb999`
+hash `35b93eced8a6`
 
 ```text
 ashtama_shani.title: अष्टम शनि का समय {date} से बदलता है
@@ -207,9 +307,6 @@ ashtama_shani.change_end: {date} को आपकी चंद्र राश�
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -221,11 +318,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -236,7 +356,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_station
 
-hash `be43e6f93bbb`
+hash `eec49f15e283`
 
 ```text
 station.title_retrograde: {lord} {date} से वक्री होता है
@@ -246,9 +366,6 @@ station.direct: {date} को {lord} {sign} राशि में फिर स
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -260,11 +377,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -275,21 +415,18 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_birthday
 
-hash `fc0e189f8138`
+hash `bca590a4d907`
 
 ```text
 birthday.title: आपके नए ज्योतिषीय वर्ष की झलक
 birthday.change: {date} को सूर्य जन्म के अंश पर लौटता है और आपका नया ज्योतिषीय वर्ष {end} तक चलता है।
 birthday.outline_heading: महीनेवार रूपरेखा
-birthday.outline: {month}: इस महीने {planet} की मुद्दा दशा चलती है; जन्मकुंडली में यह ग्रह {house}वें भाव में है, इसलिए {gift} पर ध्यान दें।
-birthday.outline_more: इस महीने का मुख्य बदलाव {date} को है: {what}।
+birthday.outline: {month}: इस महीने {planet} की मुद्दा दशा चलती है; जन्मकुंडली में यह ग्रह {house}वें भाव में है, इसलिए {gift} को इन विषयों में लगाएँ, {theme}, और इन्हें भी साथ रखें, {other}।
+birthday.outline_more: और {date} को {planet} से जुड़ा मुख्य बदलाव है।
 birthday.no_time: जन्म समय निश्चित न होने से वर्ष लग्न, मुंथा, वर्षेश और मुद्दा दशा को अस्थायी मानें।
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -301,11 +438,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
@@ -316,7 +476,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_monthly_digest
 
-hash `23d6688c47e4`
+hash `8d4340ece1d3`
 
 ```text
 monthly_digest.title: {month} महीने का आपका सार
@@ -327,9 +487,6 @@ monthly_digest.focus_heading: इस महीने किस पर ध्य�
 shared.change_heading: क्या बदलता है और कब
 shared.meaning_heading: आपकी कुंडली के लिए अर्थ
 shared.action_heading: क्या करें
-shared.house: आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।
-shared.focus: आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।
-shared.plain_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.topic_career: काम और करियर
 shared.topic_business: व्यापार और समझौते
 shared.topic_money: पैसा और बचत
@@ -341,11 +498,34 @@ shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
-shared.fact_sits: आपकी जन्मकुंडली में {planet} {house}वें भाव में है; इस भाव में {theme} आते हैं।
-shared.fact_rules: जन्मकुंडली में {planet} के पास {houses} का स्वामित्व है।
-shared.ruled_house: {house}वाँ भाव ({theme})
-shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम के अनुसार इस ग्रह के लिए इसे अनुकूल माना जाता है।
-shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है; गोचर नियम में इस ग्रह के अनुकूल भावों में यह शामिल नहीं है।
+shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
+shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
+shared.also_rules_two: और इसके पास {houses}वें भावों का स्वामित्व भी है, जिनमें {themes} आते हैं
+shared.rules_same: और वही इस भाव का स्वामी भी है
+shared.sign_lord: और उस राशि के स्वामी {lord} {house}वें भाव में हैं, जिसमें {theme} आते हैं
+shared.in_sign: {sign} राशि में
+shared.as_well: तथा
+shared.dignity_exalted: उच्च राशि में होकर
+shared.dignity_moolatrikona: मूलत्रिकोण राशि में होकर
+shared.dignity_own: अपनी राशि में होकर
+shared.dignity_friend: मित्र राशि में होकर
+shared.dignity_neutral: सम राशि में होकर
+shared.dignity_enemy: शत्रु राशि में होकर
+shared.dignity_debilitated: नीच राशि में होकर
+shared.gochara_good: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जिसे गोचर नियम इस ग्रह के लिए अनुकूल मानता है, {second}।
+shared.gochara_hard: चंद्र राशि से गिनने पर {planet} अभी {house}वें भाव में है, जो गोचर नियम में इस ग्रह के अनुकूल भावों में नहीं है, {second}।
+shared.from_lagna: और लग्न से वह {house}वें भाव से गुज़र रहा है, जिसमें {theme} आते हैं
+shared.from_birth: और जन्म के समय वह {house}वें भाव में था, जिसमें {theme} आते हैं
+shared.why_dasha: {action}, क्योंकि {planet} का यह समय जिन विषयों पर काम करता है वे हैं {theme}।
+shared.why_transit: {action}, क्योंकि इस गोचर में {planet} को सहारे की ज़रूरत है और जन्मकुंडली में उससे जुड़े विषय हैं {theme}।
+shared.why_year: {action}, क्योंकि इस वर्ष के स्वामी {planet} से जन्मकुंडली में जुड़े विषय हैं {theme}।
+shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
+shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
+shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
+shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
+shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
+shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।

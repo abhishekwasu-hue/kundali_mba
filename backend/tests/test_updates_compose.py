@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pytest
+import yaml
 from sqlalchemy import select
 
 from backend.app import config, db
@@ -386,3 +387,49 @@ def test_the_disclaimer_says_no_guarantee_and_no_line_alarms():
     for path in (root / "content").rglob("*.yaml"):
         text = path.read_text(encoding="utf-8").lower()
         assert "do not panic" not in text and "money loss may" not in text, path
+
+
+# -- private subjects in library text (S2.3) -------------------------------------------------------------------------
+
+# words that must never pass, listed here on their own so that the list in messages.py cannot lose one unseen
+MUST_HIDE = {"en": r"\b(child|children|bile|fatigue|stress|tension|worry|spouse|fever)\b",
+             "mr": "मुलांची|पित्त|थकवा|ताण|तणाव|आजार", "hi": "बच्चे|पित्त|थकान|तनाव|बीमारी"}  # fmt: skip
+
+
+def library():
+    root = Path(__file__).resolve().parents[2] / "content"
+    for name in ("antardasha", "pratyantar"):
+        for r in yaml.safe_load((root / "rules_classical" / f"{name}.yaml").read_text(encoding="utf-8")):
+            yield r["id"], r["text"]
+            yield r["id"], r.get("action") or {}
+    for r in yaml.safe_load((root / "guidance" / "transit.yaml").read_text(encoding="utf-8")):
+        for field in ("alt", "actions"):
+            table = r.get(field) or {}
+            for n in range(len(table.get("en", []))):
+                yield r["key"], {lang: rows[n] for lang, rows in table.items() if n < len(rows)}
+    for path in (root / "karma" / "guidance").glob("*.yaml"):
+        for r in yaml.safe_load(path.read_text(encoding="utf-8")):
+            if isinstance(r, dict):
+                for t in [*r.get("actions", []), r.get("improves") or {}]:
+                    yield r.get("id"), t
+
+
+def test_no_library_sentence_about_health_or_children_is_public():
+    import re
+
+    seen = 0
+    for where, texts in library():
+        if any(re.search(MUST_HIDE[lang], texts.get(lang, ""), re.I) for lang in MUST_HIDE):
+            seen += 1
+            assert messages.any_private(texts), (where, texts)
+    assert seen > 50
+
+
+def test_the_reported_sentence_stays_off_whatsapp():
+    c = chart()
+    root = Path(__file__).resolve().parents[2] / "content" / "rules_classical" / "pratyantar.yaml"
+    record = next(r for r in yaml.safe_load(root.read_text(encoding="utf-8")) if r["id"] == "pd.saturn.mars")
+    for lang in contract.LANGS:
+        writer = messages.Writer(c, lang, seed="s")
+        blocks = writer._record(record, [], "mars")
+        assert blocks and all(b.private for b in blocks), lang

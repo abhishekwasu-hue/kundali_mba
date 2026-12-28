@@ -488,18 +488,34 @@ def delivery_status(db: Session, ref: str, status: str, error: str = "", at: dat
 # -- WhatsApp: inbound -----------------------------------------------------------------------------------------------
 
 
-def _first_word(text: str) -> str:
-    words = [w for w in re.split(r"[\s.!,?।:;\"'“”*_()-]+", text) if w]
-    return words[0].casefold() if words else ""
+SHORT_STOP = 4  # words
+
+
+def _words(text: str) -> list[str]:
+    return [w.casefold() for w in re.split(r"[\s.!,?।:;\"'“”*_()-]+", text) if w]
 
 
 def _is_stop(text: str) -> bool:
-    """A message that opens with a stop word: "STOP", "stop please", "STOP marriage messages"."""
-    return _first_word(text) in config()["whatsapp"]["stop_words"]
+    """A message that opens with a stop word ("STOP marriage messages"), or a short one that holds it ("please
+    stop"). A short question ("will this stop?") is not one."""
+    words, stop = _words(text), config()["whatsapp"]["stop_words"]
+    if not words:
+        return False
+    return words[0] in stop or (len(words) <= SHORT_STOP and "?" not in text and any(w in stop for w in words))
 
 
 def _is_confirm(text: str) -> bool:
-    return text.strip(" \t\r\n.!,?।\"'“”*_").casefold() in config()["whatsapp"]["confirm_words"]
+    """ "yes", "yes please", "हाँ जी": a yes word, followed by nothing but polite words."""
+    words, cfg = _words(text), config()["whatsapp"]
+    return bool(words) and words[0] in cfg["confirm_words"] and all(
+        w in cfg["confirm_words"] or w in cfg["polite_words"] for w in words[1:])  # fmt: skip
+
+
+def _is_small_talk(text: str) -> bool:
+    """Thanks, "ok", greetings, a refusal or a lone emoji: not a question."""
+    cfg = config()["whatsapp"]
+    known = {*cfg["small_talk_words"], *cfg["polite_words"], *cfg["decline_words"]}
+    return all(w in known or not any(c.isalnum() for c in w) for w in _words(text))
 
 
 def _send_text(db: Session, row: UpdateSend, phone: str, text: str) -> None:
@@ -580,6 +596,10 @@ def _reply_to(db: Session, user: User, contact: WhatsAppContact, message_id: str
         asked = decrypt(contact.pending_enc)
         contact.pending_enc = contact.pending_at = None
         return contract.ask_question(db, user.id, asked["text"], key=asked["key"], channel="whatsapp")
+    if _is_small_talk(text):  # the waiting question stays; a "no" drops it
+        if set(_words(text)) & set(config()["whatsapp"]["decline_words"]):
+            contact.pending_enc = contact.pending_at = None
+        return ""
     questions = contract._part("subscription")
     if questions.in_distress(text):  # never held back, never counted
         return contract.ask_question(db, user.id, text, key=message_id, channel="whatsapp")

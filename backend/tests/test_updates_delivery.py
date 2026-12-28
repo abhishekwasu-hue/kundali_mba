@@ -390,8 +390,10 @@ def test_meta_status_webhooks(client):
 
 def test_webhooks_are_checked(client):
     assert meta(client, {}, secret="wrong").status_code == 400
-    ok = client.get("/api/v1/webhooks/whatsapp",
-                    params={"hub.mode": "subscribe", "hub.verify_token": "verify-me", "hub.challenge": "42"})
+    ok = client.get(
+        "/api/v1/webhooks/whatsapp",
+        params={"hub.mode": "subscribe", "hub.verify_token": "verify-me", "hub.challenge": "42"},
+    )
     assert ok.text == "42"
     assert client.get("/api/v1/webhooks/whatsapp", params={"hub.mode": "subscribe"}).status_code == 403
 
@@ -431,8 +433,11 @@ def test_stop_turns_whatsapp_off_at_once(client, word):
 def test_a_question_in_the_window_is_answered_and_counted(client, monkeypatch):
     person()
     asked = []
-    monkeypatch.setattr(contract, "ask_question",
-                        lambda s, uid, text, *, key, channel, profile_id=None: asked.append((uid, key)) or "Answer")
+    monkeypatch.setattr(
+        contract,
+        "ask_question",
+        lambda s, uid, text, *, key, channel, profile_id=None: asked.append((uid, key)) or "Answer",
+    )
     monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
     free = contract.config()["whatsapp"]["service_free_replies_per_month"]
     key = (keyed_hash("phone:" + PHONE), AT.strftime("%Y-%m"))
@@ -737,3 +742,44 @@ def test_templates_in_three_languages_and_the_submit_script(client, monkeypatch,
     assert submit_whatsapp_templates.main(["--send", "--only", "sign_in_code"],
                                           call=lambda *a: sent.append(a) or {"status": "PENDING"}) == 0  # fmt: skip
     assert len(sent) == 3
+
+
+@pytest.mark.parametrize("text", ["please stop", "कृपया थांबवा", "अब रोको।", "please stop these messages"])
+def test_a_short_message_holding_a_stop_word_is_stop(client, text):
+    person()
+    inbound(client, text)
+    with db.session() as s:
+        assert not contract.has_consent(s, "u1", "whatsapp_updates")
+
+
+def test_a_short_question_about_stopping_is_not_stop(client, monkeypatch):
+    person()
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
+    inbound(client, "will this stop?")
+    with db.session() as s:
+        assert contract.has_consent(s, "u1", "whatsapp_updates")
+
+
+@pytest.mark.parametrize("yes", ["yes please", "Yes, please!", "हाँ जी", "होय कृपया"])
+def test_thanks_and_ok_keep_the_question_and_a_polite_yes_confirms_it(client, monkeypatch, yes):
+    person()
+    asked = []
+    monkeypatch.setattr(
+        contract, "ask_question", lambda s, uid, text, *, key, channel, profile_id=None: asked.append(text) or "Answer"
+    )
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
+    inbound(client, "When will my marriage happen?")
+    for n, small in enumerate(("thank you", "ok", "👍", "धन्यवाद")):
+        inbound(client, small, mid=f"wamid.small{n}")
+    assert len(whatsapp.FAKE.posted) == 1 and not asked
+    inbound(client, yes, mid="wamid.yes")
+    assert asked == ["When will my marriage happen?"]
+
+
+def test_a_no_drops_the_waiting_question(client, monkeypatch):
+    person()
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
+    inbound(client, "When will work settle?")
+    inbound(client, "no thanks", mid="wamid.no")
+    inbound(client, "yes", mid="wamid.yes")
+    assert len(whatsapp.FAKE.posted) == 1

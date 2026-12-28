@@ -27,6 +27,6 @@ The validator of change orders 12 and 15 (tools/interchangeability.py): the shar
 
 | language | raw % | stripped % | clause by clause % |
 |---|---|---|---|
-| mr | 45.22 | 77.4 | 80.87 |
-| hi | 44.48 | 75.3 | 79.34 |
-| en | 45.13 | 79.45 | 80.12 |
+| mr | 5.07 | 7.7 | 16.39 |
+| hi | 4.99 | 7.5 | 16.06 |
+| en | 5.04 | 13.78 | 13.62 |

@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `c487dd739c88`
+hash `e9158669aa39`
 
 ```text
 ad_change.title: The {lord} antardasha begins on {date}
@@ -14,9 +14,6 @@ ad_change.change_maha: From {date} your new {lord} mahadasha begins, and its fir
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -28,11 +25,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -43,7 +63,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_pd_change
 
-hash `99d5caef08a4`
+hash `39b06a864783`
 
 ```text
 pd_change.title: The {lord} sub-period begins on {date}
@@ -51,9 +71,6 @@ pd_change.change: From {date} to {end}, the {lord} pratyantar period runs inside
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -65,11 +82,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -80,7 +120,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_slow_ingress
 
-hash `1d7ec95e7c28`
+hash `502016862715`
 
 ```text
 slow_ingress.title: {lord} moves into {sign} on {date}
@@ -89,9 +129,6 @@ slow_ingress.change_open: On {date}, {lord} moves into the sign {sign} and stays
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -103,11 +140,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -118,7 +178,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_natal_hit
 
-hash `cc441eff0952`
+hash `39f5963fbc04`
 
 ```text
 natal_hit.title: {lord} crosses a birth point of yours around {date}
@@ -128,9 +188,6 @@ natal_hit.point_planet: your birth {planet} point
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -142,11 +199,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -157,7 +237,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_sade_sati_phase
 
-hash `a5815dc3d114`
+hash `f1937e8f9838`
 
 ```text
 sade_sati_phase.title: A phase of Sade Sati changes on {date}
@@ -169,9 +249,6 @@ sade_sati_phase.phase_3: third phase
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -183,11 +260,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -198,7 +298,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_ashtama_shani
 
-hash `98d56aea9e7f`
+hash `55cfdf77c891`
 
 ```text
 ashtama_shani.title: The Ashtama Shani period changes on {date}
@@ -207,9 +307,6 @@ ashtama_shani.change_end: On {date}, the Ashtama Shani period comes to its close
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -221,11 +318,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -236,7 +356,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_station
 
-hash `1ae8e03b0a57`
+hash `b2b4d7487c89`
 
 ```text
 station.title_retrograde: {lord} turns retrograde on {date}
@@ -246,9 +366,6 @@ station.direct: On {date}, {lord} moves direct again in the sign {sign}.
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -260,11 +377,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -275,21 +415,18 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_birthday
 
-hash `9c3661789fa0`
+hash `adb3479e2a1a`
 
 ```text
 birthday.title: A look at your new astrological year
 birthday.change: On {date} the Sun returns to its birth place, and your new astrological year runs until {end}.
 birthday.outline_heading: Month by month outline
-birthday.outline: {month}: the Mudda period of {planet} runs; at birth it sits in house {house}, so give your attention to {gift}.
-birthday.outline_more: The main change of this month falls on {date}: {what}.
+birthday.outline: {month}: the Mudda period of {planet} runs, and as it sits in house {house} at birth, bring {gift} to {theme} and link it with {other}.
+birthday.outline_more: and the main change, on {date}, concerns {planet}.
 birthday.no_time: As the birth time is not certain, treat the annual lagna, muntha, year lord and Mudda dasha as provisional.
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -301,11 +438,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
@@ -316,7 +476,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_monthly_digest
 
-hash `3cc53e364197`
+hash `c168f55aa520`
 
 ```text
 monthly_digest.title: Your summary for {month}
@@ -327,9 +487,6 @@ monthly_digest.focus_heading: What to focus on this month
 shared.change_heading: What changes and when
 shared.meaning_heading: What it means for your chart
 shared.action_heading: What to do
-shared.house: In your chart this touches house {house}, which covers {theme}.
-shared.focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.plain_action: Before this change, list your important tasks and decide the first step of each.
 shared.topic_career: your work and career
 shared.topic_business: trade and agreements
 shared.topic_money: money and savings
@@ -341,11 +498,34 @@ shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 shared.link: Read the full page here: {link}
-shared.fact_sits: At birth {planet} sits in house {house} of your chart, which covers {theme}.
-shared.fact_rules: In your birth chart {planet} also rules {houses}.
-shared.ruled_house: house {house} ({theme})
-shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, which the transit rule lists as a favourable place for it.
-shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, which the transit rule does not list among its favourable places.
+shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
+shared.also_rules: and it also rules house {houses}, which covers {themes}
+shared.also_rules_two: and it also rules houses {houses}, which cover {themes}
+shared.rules_same: and it rules that house itself
+shared.sign_lord: and the lord of that sign, {lord}, sits in house {house}, which covers {theme}
+shared.in_sign: in {sign}
+shared.as_well: as well as
+shared.dignity_exalted: exalted
+shared.dignity_moolatrikona: in its moolatrikona sign,
+shared.dignity_own: in its own sign,
+shared.dignity_friend: in a friendly sign,
+shared.dignity_neutral: in a neutral sign,
+shared.dignity_enemy: in an unfriendly sign,
+shared.dignity_debilitated: debilitated
+shared.gochara_good: Counted from your Moon sign, {planet} is in house {house}, a favourable place for it in the transit rule, {second}.
+shared.gochara_hard: Counted from your Moon sign, {planet} is in house {house}, not a favourable place for it in the transit rule, {second}.
+shared.from_lagna: and from your lagna it crosses house {house}, so its effect shows in {theme}
+shared.from_birth: and it stood in house {house} at birth, so its effect also reaches {theme}
+shared.why_dasha: {action}, because this period of {planet} works through {theme}.
+shared.why_transit: {action}, because {planet} needs support in this transit and is tied to {theme} in your birth chart.
+shared.why_year: {action}, because the lord of this year, {planet}, is tied to {theme} in your birth chart.
+shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
+shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
+shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
+shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
+shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
+shared.general_action: Before this change, list your important tasks and decide the first step of each.
+shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.

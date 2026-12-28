@@ -368,21 +368,35 @@ def _pre_debit(db: Session, at: datetime) -> bool:
 
 def _reminder(db: Session, at: datetime) -> bool:
     days = contract.config()["billing"]["renewal_reminder_days"]
+    until = at + timedelta(days=days)
     yearly = [k for k, p in billing.plans(db).items() if p.get("period_days", 0) >= 365]
     done = select(RenewalCycle.id).where(
         RenewalCycle.subscription_id == Subscription.id, RenewalCycle.debit_at == Subscription.period_end,
         RenewalCycle.reminder_at.is_not(None))  # fmt: skip
     sub = db.scalars(select(Subscription).where(
         Subscription.status == "active", Subscription.plan_id.in_(yearly), Subscription.period_end > at,
-        Subscription.period_end <= at + timedelta(days=days), ~done.exists())
+        Subscription.period_end <= until, ~done.exists())
         .order_by(Subscription.period_end).limit(1).with_for_update(skip_locked=True)
         .execution_options(populate_existing=True)).first()  # fmt: skip
-    if sub is None:
-        return False
-    cycle = _cycle(db, sub, sub.period_end, sub.plan_id, debit_amount(db, sub))
+    if sub is not None:
+        debit_at = sub.period_end
+    else:  # the debit after a skipped one: `period_end` lies in the past, the stored cycle has the date
+        found = db.scalars(select(RenewalCycle).join(
+            Subscription, Subscription.id == RenewalCycle.subscription_id).where(
+            Subscription.status == "active", Subscription.plan_id.in_(yearly), Subscription.path == "gateway",
+            Subscription.mandate_live, Subscription.mandate_cancel == "", Subscription.cancel_at_period_end.is_(False),
+            RenewalCycle.debit_at > Subscription.period_end, RenewalCycle.debit_at > at,
+            RenewalCycle.debit_at <= until, RenewalCycle.reminder_at.is_(None),
+            RenewalCycle.skip_requested_at.is_(None), RenewalCycle.payment_id.is_(None))
+            .order_by(RenewalCycle.debit_at).limit(1).with_for_update(skip_locked=True, of=RenewalCycle)
+            .execution_options(populate_existing=True)).first()  # fmt: skip
+        if found is None:
+            return False
+        sub, debit_at = db.get(Subscription, found.subscription_id), found.debit_at
+    cycle = _cycle(db, sub, debit_at, sub.plan_id, debit_amount(db, sub))
     if cycle.reminder_at is None:
         contract.service_notice(db, sub.user_id, "renewalReminder", {
-            "at": _iso(sub.period_end), "plan_id": sub.plan_id, "plan": _plan(db, sub.plan_id).get("name_key", ""),
+            "at": _iso(debit_at), "plan_id": sub.plan_id, "plan": _plan(db, sub.plan_id).get("name_key", ""),
             "renews": not sub.cancel_at_period_end})  # fmt: skip
         cycle.reminder_at = at
     db.commit()

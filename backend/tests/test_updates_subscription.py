@@ -67,8 +67,9 @@ def notices(monkeypatch):
 def plans(client, monkeypatch, tmp_path):
     def patch(data):
         for name, price in PRICES.items():
-            data["plans"][name].update(gateway_plan_id=f"plan_{price}", play_product_id=f"p.{name}",
-                                       play_base_plan_id="base")
+            data["plans"][name].update(
+                gateway_plan_id=f"plan_{price}", play_product_id=f"p.{name}", play_base_plan_id="base"
+            )
 
     use_files(monkeypatch, tmp_path, patch)
 
@@ -231,7 +232,7 @@ def test_pre_debit_notice_goes_once_in_time(client, buyer, notices):
     notices.clear()
     assert drain(end - timedelta(hours=49)) == 0
     assert drain(end - timedelta(hours=47)) == 1 and drain(end - timedelta(hours=30)) == 0
-    (_, code, params), = notices
+    ((_, code, params),) = notices
     assert code == "preDebitNotice" and params["amount_paise"] == 9900 and params["plan"] == "planSevaPlus"
     assert params["at"].startswith(end.isoformat()[:19])
     assert not row(m.ReconciliationAlert, m.ReconciliationAlert.code == "latePreDebitNotice")
@@ -420,8 +421,11 @@ def test_cancel_after_a_skip_ends_the_mandate_at_once(client, buyer, notices, mo
     skip(client, buyer)
     bodies = []
     original = gateway.Razorpay.cancel_subscription
-    monkeypatch.setattr(gateway.Razorpay, "cancel_subscription",
-                        lambda self, ref, cycle=True: (bodies.append(cycle), original(self, ref, cycle)))
+    monkeypatch.setattr(
+        gateway.Razorpay,
+        "cancel_subscription",
+        lambda self, ref, cycle=True: (bodies.append(cycle), original(self, ref, cycle)),
+    )
     assert client.post("/api/v1/me/subscription/cancel", headers=buyer).status_code == 200
     assert bodies == [False] and not sub_row(sub).mandate_live and sub_row(sub).period_end == end
     seen = calls(monkeypatch)
@@ -947,7 +951,6 @@ def test_deleting_the_data_ends_the_free_month(client, buyer, notices):
     assert view(client, buyer)["grants"] == [] and count(FreeSample) == 1 and count(UpdateState) == 0
 
 
-
 def test_what_another_worker_or_request_did_meanwhile_is_not_done_again(client, buyer, notices, monkeypatch):
     """The second look under the lock, after another worker or request got there first."""
     end = sub_row(buy(client, buyer, "seva_yearly", days=365)).period_end
@@ -1118,3 +1121,21 @@ def test_editing_birth_details_keeps_what_was_sent(client, buyer, notices):
         assert [r.id for r in s.scalars(select(UpdateMessage))] == ["sent"]
         assert decrypt(s.get(UpdateState, pid).data_enc)["used"] == [used[0], "digest@2027-03"]  # the sent ones
         assert s.scalars(select(UpdateSend)).one().status == "skipped"
+
+
+def test_the_reminder_still_comes_after_a_skipped_yearly_renewal(client, buyer, notices, monkeypatch):
+    sub = buy(client, buyer, "seva_yearly", days=365)
+    end = sub_row(sub).period_end
+    calls(monkeypatch)
+    drain()
+    skip(client, buyer)
+    drain(end + timedelta(days=2))  # the mandate is resumed and the next debit stored
+    later = row(RenewalCycle, RenewalCycle.debit_at > end).debit_at
+    notices.clear()
+    drain(later - timedelta(days=30))
+    assert "renewalReminder" not in codes(notices)
+    drain(later - timedelta(days=6))
+    drain(later - timedelta(days=5))
+    assert codes(notices).count("renewalReminder") == 1
+    [params] = [p for _, c, p in notices if c == "renewalReminder"]
+    assert params["at"].startswith(f"{later:%Y-%m-%d}") and params["renews"]
