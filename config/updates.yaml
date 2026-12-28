@@ -43,7 +43,6 @@ messages:
   max_per_month: 4  # per profile; the user may choose 1..4
   merge_within_days: 7
   short_max_chars: 600
-  short_part_max_chars: 220  # one sentence of meaning or action in a WhatsApp template
   digest_day: 1
   horizon_days: 400  # how far ahead events are detected
 
@@ -55,13 +54,19 @@ whatsapp:
   service_free_replies_per_month: 1000  # per number; counted in admin, confirm Meta's current rule
   window_hours: 24
   stop_words: ["stop", "unsubscribe", "थांबवा", "रोको"]  # as the first word of a message
-  confirm_words: ["yes", "y", "yeah", "yep", "yup", "हो", "होय", "हाँ", "हां"]  # without one, a question is not counted
-  polite_words: ["please", "pls", "plz", "sir", "madam", "ji", "कृपया", "जी", "सर"]  # may follow a yes
-  # a message of these words only (or polite ones) is no question and does not replace the one waiting for a yes
-  small_talk_words: ["ok", "okay", "k", "thanks", "thank", "you", "thankyou", "fine", "great", "good", "nice", "hi",
-                     "hello", "namaste", "so", "much", "very", "धन्यवाद", "आभार", "ठीक", "आहे", "बरं", "बरे", "चालेल",
-                     "छान", "नमस्कार", "शुक्रिया", "है", "अच्छा", "नमस्ते", "बढ़िया"]
-  decline_words: ["no", "nope", "नको", "नाही", "नहीं", "ना"]  # drops the waiting question
+  # While a question waits for a yes, a short message with no question word never replaces it.
+  short_reply_words: 4
+  confirm_words: ["yes", "y", "yeah", "yep", "yup", "sure", "haan", "han", "हो", "होय", "हाँ", "हां"]
+  polite_words: ["ok", "okay", "please", "pls", "plz", "sir", "madam", "ji", "कृपया", "जी", "सर"]  # beside a yes
+  decline_words: ["no", "nope", "nahi", "नको", "नाही", "नहीं"]  # drops the waiting question
+  # with no question waiting, a message of these (or of the words above) gets no reply
+  small_talk_words: ["k", "thanks", "thank", "you", "thankyou", "fine", "great", "good", "nice", "hi", "hello",
+                     "namaste", "so", "much", "very", "धन्यवाद", "आभार", "ठीक", "आहे", "बरं", "बरे", "चालेल", "छान",
+                     "नमस्कार", "शुक्रिया", "है", "ना", "अच्छा", "नमस्ते", "बढ़िया"]
+  question_words: ["when", "what", "why", "how", "which", "who", "where", "कधी", "केव्हा", "काय", "का", "कसा", "कशी",
+                   "कसे", "कोण", "कोणता", "कोणती", "कुठे", "किती", "कब", "क्या", "क्यों", "कैसे", "कैसा", "कौन",
+                   "कौनसा", "किस", "कहाँ", "कितना", "कितने"]
+  question_openers: ["will", "should", "can", "could", "would", "shall", "is", "am", "are", "do", "does"]
   replies_per_hour: 5  # to one person
 
 send:

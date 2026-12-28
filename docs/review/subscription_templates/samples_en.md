@@ -4,7 +4,7 @@
 
 `ad_change` | 2027-01-22 | templates: update_ad_change
 
-**Short (560):** From 22 January 2027 to 1 October 2029, the Mercury antardasha runs inside your Saturn mahadasha. Good name, charitable works, devotion, comfortable travel and a lift in the family can follow sharp planning. (BPHS 57, 8-15) Turn experience into a simple checklist that others can use. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002012 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (565):** From 22 January 2027 to 1 October 2029, the Mercury antardasha runs inside your Saturn mahadasha. In your birth chart Mercury sits in the house for income and goals. (BPHS ch. 3, 11; the joined reading is ours) Before 22 January 2027, write the first step of one task for income and goals. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002012 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -30,7 +30,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `ashtama_shani` | 2027-09-20 | templates: update_ashtama_shani
 
-**Short (545):** From 20 October 2027 to 23 February 2028, Saturn stands eighth from your Moon sign (Ashtama Shani). Sudden costs and duties may arrive; a small reserve helps. (our suggestion, not a classical statement) Before 20 October 2027, pick one task from spending, rest and quiet time and one from faith, teachers and long journeys, and write the first step of each. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (534):** From 20 October 2027 to 23 February 2028, Saturn stands eighth from your Moon sign (Ashtama Shani). Counted from your Moon sign, Saturn is not in a favourable place of the transit rule, touching income and goals. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) Before 20 October 2027, write the first step of one task for spending plans. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -58,7 +58,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-12-21 | templates: update_birthday, update_station
 
-**Short (589):** On 3 January 2028 the Sun returns to its birth place, and your new astrological year runs until 2 January 2029. In your chart Saturn is tied to career, responsibility and public standing, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002122 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (523):** On 3 January 2028 the Sun returns to its birth place, and your new astrological year runs until 2 January 2029. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) The full page also explains the further changes, 1 in number. As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002122 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -130,7 +130,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-01-01 | templates: update_monthly_digest
 
-**Short (492):** In January 2027, keep these dasha and transit changes of your chart in view. In your chart Saturn is tied to career, responsibility and public standing, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002010 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (554):** In January 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 January 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002010 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -160,7 +160,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `natal_hit` | 2027-08-09 | templates: update_natal_hit
 
-**Short (482):** Around 12 August 2027, Mars passes over your birth Ketu point in the sign Virgo. In your chart Mars is tied to money, savings and family talk, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002081 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (489):** Around 12 August 2027, Mars passes over your birth Ketu point in the sign Virgo. Counted from your Moon sign, Mars is not in a favourable place of the transit rule, touching research and close review. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002081 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -190,7 +190,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `pd_change` | 2027-07-25 | templates: update_pd_change
 
-**Short (426):** From 6 August 2027 to 17 January 2028, the Venus pratyantar period runs inside the Mercury antardasha. Authority or gains from a northern side may come, with a small loss to watch. (BPHS 61, 58) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002071 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (578):** From 6 August 2027 to 17 January 2028, the Venus pratyantar period runs inside the Mercury antardasha. In your birth chart Venus sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 6 August 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002071 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -216,7 +216,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `sade_sati_phase` | 2027-09-20 | templates: update_sade_sati_phase
 
-**Short (502):** From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for your Moon sign. Sade Sati is not bad by itself. Saturn's bindus in the sign and the running dasha decide what the period asks of you. (Phaladeepika ch. 26; BPHS ch. 66 and 72 (ashtakavarga)) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (498):** From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for your Moon sign. Counted from your Moon sign, Saturn is not in a favourable place of the transit rule, touching money and savings. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -248,7 +248,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `slow_ingress` | 2027-01-10 | templates: update_slow_ingress
 
-**Short (498):** On 25 January 2027, Jupiter moves into the sign Cancer and stays there until 26 June 2027. In your chart Jupiter is tied to your energy, confidence and way of being, so give your work and career one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002011 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (498):** On 25 January 2027, Jupiter moves into the sign Cancer and stays there until 26 June 2027. Counted from your Moon sign, Jupiter is not in a favourable place of the transit rule, touching daily work and duties. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002011 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -278,7 +278,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `station` | 2027-04-10 | templates: update_station
 
-**Short (472):** On 13 April 2027, Jupiter moves direct again in the sign Cancer. In your chart Jupiter is tied to your energy, confidence and way of being, so give your work and career one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002041 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (590):** On 13 April 2027, Jupiter moves direct again in the sign Cancer. Counted from your Moon sign, Jupiter is not in a favourable place of the transit rule, touching daily work and duties. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) Before 13 April 2027, write the first step of one task for your own aims. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002041 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -308,7 +308,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `ad_change` | 2027-10-25 | templates: update_ad_change
 
-**Short (590):** From 31 October 2027 your new Jupiter mahadasha begins, and its first antardasha runs until 18 December 2029. In your chart Jupiter is tied to daily work, service and routine, so give your work and career and trade and agreements one planned step at a time. (our suggestion, not a classical statement) Before 31 October 2027, pick one task from daily work, service and routine and write its first step. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011101 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (499):** From 31 October 2027 your new Jupiter mahadasha begins, and its first antardasha runs until 18 December 2029. In your birth chart Jupiter sits in the house for daily work and duties. (BPHS ch. 3, 11; the joined reading is ours) Before 31 October 2027, write the first step of one task for daily work and duties. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011101 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -336,7 +336,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-07-10 | templates: update_birthday, update_pd_change
 
-**Short (489):** On 18 July 2027 the Sun returns to its birth place, and your new astrological year runs until 17 July 2028. In your chart Jupiter is tied to change, research and shared money, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. Read the full page here: /#/updates/sim005071 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (564):** On 18 July 2027 the Sun returns to its birth place, and your new astrological year runs until 17 July 2028. In your birth chart Jupiter sits in the house for research and close review. (BPHS ch. 3, 11; the joined reading is ours) Before 10 July 2027, write the first step of one task for research and close review. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. Read the full page here: /#/updates/sim005071 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -402,7 +402,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-02-01 | templates: update_monthly_digest
 
-**Short (493):** In February 2027, keep these dasha and transit changes of your chart in view. In your chart Saturn is tied to career, responsibility and public standing, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002020 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (556):** In February 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 February 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002020 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -424,7 +424,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `natal_hit` | 2027-10-08 | templates: update_natal_hit
 
-**Short (504):** Around 11 October 2027, Mars passes over your birth Venus point in the sign Scorpio. In your chart Mars is tied to money, savings and family talk, so give your work and career and trade and agreements one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002101 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (490):** Around 11 October 2027, Mars passes over your birth Venus point in the sign Scorpio. Counted from your Moon sign, Mars is not in a favourable place of the transit rule, touching career and public work. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002101 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -454,7 +454,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `pd_change` | 2027-01-19 | templates: update_pd_change
 
-**Short (513):** From 26 January 2027 to 15 March 2027, the Mars pratyantar period runs inside the Mercury antardasha. Religious feeling and wealth grow, but fire and rivals need watching. (BPHS 61, 61) Make your offering or gift and check your electrical fittings, because this period of Mars works through change, research and shared money. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005012 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (496):** From 26 January 2027 to 15 March 2027, the Mars pratyantar period runs inside the Mercury antardasha. In your birth chart Mars sits in the house for research and close review. (BPHS ch. 3, 11; the joined reading is ours) Before 26 January 2027, write the first step of one task for research and close review. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005012 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -478,7 +478,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `sade_sati_phase` | 2027-09-20 | templates: update_sade_sati_phase
 
-**Short (415):** From 20 October 2027 to 23 February 2028, the second phase of Sade Sati runs for your Moon sign. Sade Sati is not bad by itself. Saturn's bindus in the sign and the running dasha decide what the period asks of you. (Phaladeepika ch. 26; BPHS ch. 66 and 72 (ashtakavarga)) Read the full page here: /#/updates/sim029091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (543):** From 20 October 2027 to 23 February 2028, the second phase of Sade Sati runs for your Moon sign. Counted from your Moon sign, Saturn is not in a favourable place of the transit rule, touching income and goals. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) Before 20 October 2027, write the first step of one task for teachers and long journeys. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim029091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -506,7 +506,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `slow_ingress` | 2027-05-19 | templates: update_slow_ingress
 
-**Short (400):** On 3 June 2027, Saturn moves into the sign Aries and stays there until 20 October 2027. Siblings may need your shoulder too. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002051 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (497):** On 3 June 2027, Saturn moves into the sign Aries and stays there until 20 October 2027. Counted from your Moon sign, Saturn is in a favourable place of the transit rule, touching your own effort and contacts. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002051 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -532,7 +532,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `station` | 2027-04-10 | templates: update_station
 
-**Short (504):** On 13 April 2027, Jupiter moves direct again in the sign Cancer. Your scope widens and balance must be kept. (our suggestion, not a classical statement) Before 13 April 2027, pick one task from change, research and shared money and one from your energy, confidence and way of being, and write the first step of each. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005041 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (518):** On 13 April 2027, Jupiter moves direct again in the sign Cancer. Counted from your Moon sign, Jupiter is not in a favourable place of the transit rule, touching research and close review. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) Before 13 April 2027, write the first step of one task for research and close review. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005041 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -560,7 +560,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `ad_change` | 2027-08-13 | templates: update_ad_change
 
-**Short (572):** From 12 September 2027 your new Jupiter mahadasha begins, and its first antardasha runs until 30 October 2029. In your chart Jupiter is tied to faith, teachers and long journeys, so give your work and career one planned step at a time. (our suggestion, not a classical statement) Before 12 September 2027, pick one task from faith, teachers and long journeys and write its first step. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim017081 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (512):** From 12 September 2027 your new Jupiter mahadasha begins, and its first antardasha runs until 30 October 2029. In your birth chart Jupiter sits in the house for teachers and long journeys. (BPHS ch. 3, 11; the joined reading is ours) Before 12 September 2027, write the first step of one task for teachers and long journeys. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim017081 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -584,7 +584,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-03-13 | templates: update_birthday
 
-**Short (523):** On 20 March 2027 the Sun returns to its birth place, and your new astrological year runs until 19 March 2028. In your chart Saturn is tied to your energy, confidence and way of being, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim008031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (578):** On 20 March 2027 the Sun returns to its birth place, and your new astrological year runs until 19 March 2028. In your birth chart Saturn sits in the house for study and learning. (BPHS ch. 3, 11; the joined reading is ours) Before 13 March 2027, write the first step of one task for study and learning. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim008031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -636,7 +636,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-03-01 | templates: update_monthly_digest
 
-**Short (490):** In March 2027, keep these dasha and transit changes of your chart in view. In your chart Saturn is tied to career, responsibility and public standing, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002030 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (550):** In March 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 March 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002030 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -658,7 +658,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `natal_hit` | 2027-12-09 | templates: update_natal_hit
 
-**Short (423):** Around 12 December 2027, Mars passes over your birth Sun point in the sign Sagittarius. Boldness can bring gains, though skip rivalry with friends. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002121 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (483):** Around 12 December 2027, Mars passes over your birth Sun point in the sign Sagittarius. Counted from your Moon sign, Mars is in a favourable place of the transit rule, touching income and goals. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002121 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -686,7 +686,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `pd_change` | 2027-10-25 | templates: update_pd_change
 
-**Short (580):** From 4 November 2027 to 14 March 2028, the Saturn pratyantar period runs inside the Mercury antardasha. In your chart Saturn is tied to daily work, service and routine, so give your work and career and money and savings one planned step at a time. (our suggestion, not a classical statement) Before 4 November 2027, pick one task from daily work, service and routine and write its first step. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005101 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (492):** From 4 November 2027 to 14 March 2028, the Saturn pratyantar period runs inside the Mercury antardasha. In your birth chart Saturn sits in the house for daily work and duties. (BPHS ch. 3, 11; the joined reading is ours) Before 4 November 2027, write the first step of one task for daily work and duties. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005101 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -710,7 +710,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `sade_sati_phase` | 2027-09-15 | templates: update_pd_change, update_sade_sati_phase
 
-**Short (564):** From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for your Moon sign. Sade Sati is not bad by itself. Saturn's bindus in the sign and the running dasha decide what the period asks of you. (Phaladeepika ch. 26; BPHS ch. 66 and 72 (ashtakavarga)) The full page also explains the further changes, 1 in number. As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim038091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (560):** From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for your Moon sign. Counted from your Moon sign, Saturn is not in a favourable place of the transit rule, touching money and savings. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) The full page also explains the further changes, 1 in number. As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim038091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -758,7 +758,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `slow_ingress` | 2027-06-11 | templates: update_slow_ingress
 
-**Short (496):** On 26 June 2027, Jupiter moves into the sign Leo and stays there until 26 November 2027. In your chart Jupiter is tied to your energy, confidence and way of being, so give trade and agreements one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002061 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (494):** On 26 June 2027, Jupiter moves into the sign Leo and stays there until 26 November 2027. Counted from your Moon sign, Jupiter is in a favourable place of the transit rule, touching agreements and dealings. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002061 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -786,7 +786,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `station` | 2027-12-21 | templates: update_station
 
-**Short (593):** On 24 December 2027, Saturn moves direct again in the sign Pisces. In your chart Saturn is tied to daily work, service and routine, so give home and family and study and learning one planned step at a time. (our suggestion, not a classical statement) Before 24 December 2027, pick one task from daily work, service and routine and one from money, savings and family talk, and write the first step of each. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005122 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (505):** On 24 December 2027, Saturn moves direct again in the sign Pisces. Counted from your Moon sign, Saturn is in a favourable place of the transit rule, touching property matters. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) Before 24 December 2027, write the first step of one task for daily work and duties. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005122 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -810,7 +810,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `ad_change` | 2027-09-09 | templates: update_ad_change, update_natal_hit
 
-**Short (485):** From 12 September 2027 your new Jupiter mahadasha begins, and its first antardasha runs until 30 October 2029. In your chart Jupiter is tied to faith, teachers and long journeys, so give your work and career one planned step at a time. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. Read the full page here: /#/updates/sim017091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (574):** From 12 September 2027 your new Jupiter mahadasha begins, and its first antardasha runs until 30 October 2029. In your birth chart Jupiter sits in the house for teachers and long journeys. (BPHS ch. 3, 11; the joined reading is ours) Before 12 September 2027, write the first step of one task for teachers and long journeys. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. Read the full page here: /#/updates/sim017091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -852,7 +852,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-03-15 | templates: update_birthday
 
-**Short (578):** On 22 March 2027 the Sun returns to its birth place, and your new astrological year runs until 21 March 2028. In your chart Venus is tied to income, friends and wishes fulfilled, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) Before 15 March 2027, pick one task from income, friends and wishes fulfilled and write its first step. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (485):** On 22 March 2027 the Sun returns to its birth place, and your new astrological year runs until 21 March 2028. In your birth chart Venus sits in the house for income and goals. (BPHS ch. 3, 11; the joined reading is ours) Before 15 March 2027, write the first step of one task for income and goals. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -904,7 +904,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-04-01 | templates: update_monthly_digest
 
-**Short (490):** In April 2027, keep these dasha and transit changes of your chart in view. In your chart Saturn is tied to career, responsibility and public standing, so give your daily plans and duties one planned step at a time. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002040 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (550):** In April 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 April 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002040 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -930,7 +930,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `natal_hit` | 2027-08-25 | templates: update_natal_hit
 
-**Short (539):** Around 1 September 2027, Mars passes over your birth Moon point in the sign Libra. Patience runs short and small things can set you off. (our suggestion, not a classical statement) When anger rises, you can pause a while before you reply, because Mars needs support in this transit and is tied to change, research and shared money in your birth chart. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005081 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (527):** Around 1 September 2027, Mars passes over your birth Moon point in the sign Libra. Counted from your Moon sign, Mars is not in a favourable place of the transit rule, touching income and goals. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) Before 1 September 2027, write the first step of one task for research and close review. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim005081 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -956,7 +956,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `pd_change` | 2027-02-14 | templates: update_pd_change
 
-**Short (434):** From 21 February 2027 to 22 April 2027, the Saturn pratyantar period runs inside the Mars antardasha. In your chart Saturn is tied to spending, rest and quiet time, so give your work and career and trade and agreements one planned step at a time. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011021 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (477):** From 21 February 2027 to 22 April 2027, the Saturn pratyantar period runs inside the Mars antardasha. In your birth chart Saturn sits in the house for spending plans. (BPHS ch. 3, 11; the joined reading is ours) Before 21 February 2027, write the first step of one task for spending plans. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011021 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 

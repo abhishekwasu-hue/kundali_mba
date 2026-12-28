@@ -505,17 +505,31 @@ def _is_stop(text: str) -> bool:
 
 
 def _is_confirm(text: str) -> bool:
-    """ "yes", "yes please", "हाँ जी": a yes word, followed by nothing but polite words."""
+    """"yes", "जी हाँ", "ok yes", "sure": a yes word, with nothing but polite words beside it."""
     words, cfg = _words(text), config()["whatsapp"]
-    return bool(words) and words[0] in cfg["confirm_words"] and all(
-        w in cfg["confirm_words"] or w in cfg["polite_words"] for w in words[1:])  # fmt: skip
+    return any(w in cfg["confirm_words"] for w in words) and all(
+        w in cfg["confirm_words"] or w in cfg["polite_words"] for w in words)  # fmt: skip
+
+
+def _is_short_reply(text: str) -> bool:
+    """A few words that ask nothing: never taken as a new question while one is waiting."""
+    words, cfg = _words(text), config()["whatsapp"]
+    if len(words) > cfg["short_reply_words"]:
+        return False
+    if not words:
+        return True
+    return "?" not in text and words[0] not in cfg["question_openers"] and not set(words) & set(cfg["question_words"])
 
 
 def _is_small_talk(text: str) -> bool:
-    """Thanks, "ok", greetings, a refusal or a lone emoji: not a question."""
+    """Thanks, "ok", greetings, a yes or no, a lone emoji: not a question."""
     cfg = config()["whatsapp"]
-    known = {*cfg["small_talk_words"], *cfg["polite_words"], *cfg["decline_words"]}
+    known = {w for key in ("confirm_words", "polite_words", "decline_words", "small_talk_words") for w in cfg[key]}
     return all(w in known or not any(c.isalnum() for c in w) for w in _words(text))
+
+
+def _is_decline(text: str) -> bool:
+    return bool(set(_words(text)) & set(config()["whatsapp"]["decline_words"])) and _is_small_talk(text)
 
 
 def _send_text(db: Session, row: UpdateSend, phone: str, text: str) -> None:
@@ -589,26 +603,31 @@ def _throttled(db: Session, user_id: str, at: datetime) -> bool:
 def _reply_to(db: Session, user: User, contact: WhatsAppContact, message_id: str, text: str,
               at: datetime) -> str:  # fmt: skip
     """The answer to one message; "" = none. A written question is counted only after the person says yes."""
+    window = timedelta(hours=config()["whatsapp"]["window_hours"])
+    waiting = bool(contact.pending_enc) and contact.pending_at > at - window
     if _is_confirm(text):
-        window = timedelta(hours=config()["whatsapp"]["window_hours"])
-        if not contact.pending_enc or contact.pending_at <= at - window:
+        if not waiting:
             return ""
         asked = decrypt(contact.pending_enc)
         contact.pending_enc = contact.pending_at = None
         return contract.ask_question(db, user.id, asked["text"], key=asked["key"], channel="whatsapp")
-    if _is_small_talk(text):  # the waiting question stays; a "no" drops it
-        if set(_words(text)) & set(config()["whatsapp"]["decline_words"]):
-            contact.pending_enc = contact.pending_at = None
-        return ""
     questions = contract._part("subscription")
     if questions.in_distress(text):  # never held back, never counted
         return contract.ask_question(db, user.id, text, key=message_id, channel="whatsapp")
+    if waiting and _is_decline(text):
+        contact.pending_enc = contact.pending_at = None
+        return ""
+    again = waiting and _is_short_reply(text)  # ask for the yes again; the question stays
+    if not again and _is_small_talk(text):
+        return ""
     if _throttled(db, user.id, at):
         return ""
     left = questions.quota_of(db, user.id) - questions.used_questions(db, user.id)
     if left <= 0:  # nothing can be counted: the reply says why
-        return contract.ask_question(db, user.id, text, key=message_id, channel="whatsapp")
-    contact.pending_enc, contact.pending_at = encrypt({"text": text, "key": message_id}), at
+        asked = decrypt(contact.pending_enc)["text"] if again else text
+        return contract.ask_question(db, user.id, asked, key=message_id, channel="whatsapp")
+    if not again:
+        contact.pending_enc, contact.pending_at = encrypt({"text": text, "key": message_id}), at
     lang = contract.preferences(db, user.id).lang
     return contract.text("delivery", "confirmQuestion", lang).format(left=left)
 

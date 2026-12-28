@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `e9158669aa39`
+hash `436c7ff6298e`
 
 ```text
 ad_change.title: The {lord} antardasha begins on {date}
@@ -49,21 +49,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_pd_change
 
-hash `39b06a864783`
+hash `9740e4dda8ab`
 
 ```text
 pd_change.title: The {lord} sub-period begins on {date}
@@ -106,21 +119,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_slow_ingress
 
-hash `502016862715`
+hash `6c8cb7e2429f`
 
 ```text
 slow_ingress.title: {lord} moves into {sign} on {date}
@@ -164,21 +190,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_natal_hit
 
-hash `39f5963fbc04`
+hash `00f94929b93b`
 
 ```text
 natal_hit.title: {lord} crosses a birth point of yours around {date}
@@ -223,21 +262,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_sade_sati_phase
 
-hash `f1937e8f9838`
+hash `797b630ecb5a`
 
 ```text
 sade_sati_phase.title: A phase of Sade Sati changes on {date}
@@ -284,21 +336,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_ashtama_shani
 
-hash `55cfdf77c891`
+hash `55ad64419980`
 
 ```text
 ashtama_shani.title: The Ashtama Shani period changes on {date}
@@ -342,21 +407,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_station
 
-hash `b2b4d7487c89`
+hash `6445bf7db3ca`
 
 ```text
 station.title_retrograde: {lord} turns retrograde on {date}
@@ -401,21 +479,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_birthday
 
-hash `adb3479e2a1a`
+hash `58aa115cda8c`
 
 ```text
 birthday.title: A look at your new astrological year
@@ -462,21 +553,34 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 
 ## update_monthly_digest
 
-hash `c168f55aa520`
+hash `d44ea2fdbe8d`
 
 ```text
 monthly_digest.title: Your summary for {month}
@@ -522,15 +626,28 @@ shared.why_year: {action}, because the lord of this year, {planet}, is tied to {
 shared.plain_action: Before {date}, pick one task from {theme} and one from {other}, and write the first step of each.
 shared.plain_action_one: Before {date}, pick one task from {theme} and write its first step.
 shared.focus: With {planet} in house {house} of your chart, give {topics} one planned step at a time and keep {theme} in view.
-shared.focus_one: In your chart {planet} is tied to {theme}, so give {topics} one planned step at a time.
-shared.general_focus: For your chart, give this period to {topics}, one planned step at a time.
-shared.general_action: Before this change, list your important tasks and decide the first step of each.
 shared.reading_after: {source}; the joined reading is ours
 shared.ours: our suggestion, not a classical statement
 shared.ours_after: {source}; the suggestion is ours
 shared.lagna_note: Houses here are counted from the lagna of your birth chart.
 shared.whose: This message is about the birth chart of {name}.
 shared.disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+short.theme_1: your own aims
+short.theme_2: money and savings
+short.theme_3: your own effort and contacts
+short.theme_4: property matters
+short.theme_5: study and learning
+short.theme_6: daily work and duties
+short.theme_7: agreements and dealings
+short.theme_8: research and close review
+short.theme_9: teachers and long journeys
+short.theme_10: career and public work
+short.theme_11: income and goals
+short.theme_12: spending plans
+short.natal: In your birth chart {planet} sits in the house for {theme}.
+short.transit_good: Counted from your Moon sign, {planet} is in a favourable place of the transit rule, touching {theme}.
+short.transit_hard: Counted from your Moon sign, {planet} is not in a favourable place of the transit rule, touching {theme}.
+short.action: Before {date}, write the first step of one task for {theme}.
 disclaimer: Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 ```
 

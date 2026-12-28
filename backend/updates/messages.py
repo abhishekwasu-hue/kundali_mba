@@ -156,11 +156,6 @@ class Writer:
         lord = SIGN_LORDS[self.chart.planets[planet].sign]
         return next((h for h in [*self.frame.ruled(planet), self._home(lord)] if h != home), home)
 
-    def _public_house(self, planet: str) -> int | None:
-        """A house of the planet whose subject may be named on WhatsApp and push (S2.3)."""
-        found = [self._home(planet), *self.frame.ruled(planet), self._linked(planet)]
-        return next((h for h in found if not is_private(self._theme(h), self.lang)), None)
-
     def facts(self, planet: str, topics=()) -> list[Block]:
         """Where the planet sits at birth, how it is placed there, and what else it brings with it: the houses it rules,
         or (for the nodes) where the lord of its sign sits."""
@@ -187,15 +182,9 @@ class Writer:
                    second=second)  # fmt: skip
         return [self.block("meaning", textcheck.ordinals(text, lang), NATAL_SOURCE, topics)]
 
-    def plain_action(self, planet: str, day: date, public: bool = False) -> str:
-        """What to do before the change: one task from the house the planet sits in, one from the house it links.
-        `public`: for WhatsApp and push, so no private subject is named."""
+    def plain_action(self, planet: str, day: date) -> str:
+        """What to do before the change: one task from the house the planet sits in, one from the house it links."""
         planet = planet or lord_of(self.chart, 1)
-        if public:
-            house = self._public_house(planet)
-            if house is None:
-                return say("shared.general_action", self.lang)
-            return say("shared.plain_action_one", self.lang, date=_day(day, self.lang), theme=self._theme(house))
         home, other = self._home(planet), self._linked(planet)
         key = "shared.plain_action" if home != other else "shared.plain_action_one"
         return say(key, self.lang, date=_day(day, self.lang), theme=self._theme(home), other=self._theme(other))
@@ -403,20 +392,13 @@ class Writer:
                              heading="" if k else say("birthday.outline_heading", lang)))  # fmt: skip
         return out
 
-    def _focus(self, planet: str, topics, public: bool = False) -> str:
+    def _focus(self, planet: str, topics) -> str:
         lang = self.lang
         planet = planet or lord_of(self.chart, 1)
         home, other = self._home(planet), self._linked(planet)
         names = [say(f"shared.topic_{t}", lang) for t in topics if t not in PRIVATE_TOPICS][:2]
         joined = f" {say('shared.and', lang)} ".join(names) or say("shared.topic_none", lang)
-        if public:
-            home = self._public_house(planet)
-            if home is None:
-                return say("shared.general_focus", lang, topics=joined)
-            key, other = "shared.focus_one", home
-        else:
-            key = "shared.focus"
-        text = say(key, lang, planet=i18n.planet(planet, lang), house=i18n.num(home, lang), topics=joined,
+        text = say("shared.focus", lang, planet=i18n.planet(planet, lang), house=i18n.num(home, lang), topics=joined,
                    theme=self._theme(other))  # fmt: skip
         return textcheck.ordinals(text, lang)
 
@@ -448,21 +430,28 @@ class Writer:
 
     # -- the message -------------------------------------------------------------------------------------------
 
-    def said(self, e: Event) -> tuple[str, str]:
-        """The meaning and the action of one event that may go to WhatsApp and push: nothing private (S2.3). Each
-        carries its source."""
-        found = [b for b in self.event_blocks(e) if not b.private and b.part in ("meaning", "action")]
-        limit = contract.config()["messages"]["short_part_max_chars"]
+    def said(self, planet: str, day: date, e: Event | None = None) -> tuple[str, str]:
+        """The meaning and the action that may go to WhatsApp and push (S2.3), each with its source. They come from a
+        closed set only, the "short.*" lines of texts/compose.yaml filled with a planet, a date and one of its twelve
+        neutral house phrases: never a library sentence, nor a house's full subject."""
+        lang = self.lang
+        planet = planet or lord_of(self.chart, 1)
+        name = i18n.planet(planet, lang)
 
-        def pick(part: str, fallback: str) -> str:
-            rows = [f"{b.text} ({b.source})" for b in found if b.part == part]
-            # what the library says of the event comes before the facts of the chart
-            natal = say("shared.reading_after", self.lang, source=cite(NATAL_SOURCE, self.lang))
-            rows.sort(key=lambda t: t.endswith(f"({natal})"))
-            return next((t for t in rows if len(t) <= limit), f"{fallback} ({say('shared.ours', self.lang)})")
+        def theme(house: int) -> str:
+            return say(f"short.theme_{house}", lang)
 
-        return (pick("meaning", self._focus(e.planet, e.topics, public=True)),
-                pick("action", self.plain_action(e.planet, e.date, public=True)))  # fmt: skip
+        if e is not None and e.sign is not None:  # a transit: the place from the Moon by the transit rule
+            places = NODE_PLACES if planet in ("rahu", "ketu") else VEDHA.get(planet, {})
+            key = "short.transit_good" if e.house_from_moon in places else "short.transit_hard"
+            touched = e.house_from_moon if e.moon_based else e.house_from_lagna
+            source = cite(GOCHARA_SOURCE, lang)
+        else:
+            key, touched, source = "short.natal", self._home(planet), cite(NATAL_SOURCE, lang)
+        meaning = say(key, lang, planet=name, theme=theme(touched))
+        action = say("short.action", lang, date=_day(day, lang), theme=theme(self._home(planet)))
+        return (f"{meaning} ({say('shared.reading_after', lang, source=source)})",
+                f"{action} ({say('shared.ours', lang)})")  # fmt: skip
 
     def message(self, slot: Slot, events: list[Event], message_id: str) -> Message:
         """`events`: every event detected for the profile, for the digest and the birthday outline."""
@@ -499,11 +488,9 @@ class Writer:
         link_path = f"/updates/{message_id}"
         link = contract.app_link(link_path)
         if lead and lead.kind != "birthday":
-            meaning, action = self.said(lead)
+            meaning, action = self.said(lead.planet, lead.date, lead)
         else:
-            ours = say("shared.ours", lang)
-            meaning = f"{self._focus('', lead.topics if lead else [], public=True)} ({ours})"
-            action = f"{self.plain_action('', slot.send_on, public=True)} ({ours})"
+            meaning, action = self.said("", slot.send_on)
         if kind == "monthly_digest":
             first = say("monthly_digest.change", lang, month=i18n.month_year(month, lang))
         else:
@@ -528,7 +515,7 @@ class Writer:
         told = next((e for e in slot.events if e.kind != "birthday"), None)
         whatsapp: dict[str, str] = {}
         if told:
-            meant, todo = self.said(told)
+            meant, todo = self.said(told.planet, told.date, told)
             whatsapp = {"name": self.person or self.name or "-", "dates": _span(told, lang),
                         "lord": i18n.planet(told.planet, lang), "meaning": meant, "action": todo,
                         "note": say("shared.moon_note" if self.moon or told.moon_based else "shared.lagna_note", lang),

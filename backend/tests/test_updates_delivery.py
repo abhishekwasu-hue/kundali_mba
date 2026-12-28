@@ -760,20 +760,41 @@ def test_a_short_question_about_stopping_is_not_stop(client, monkeypatch):
         assert contract.has_consent(s, "u1", "whatsapp_updates")
 
 
-@pytest.mark.parametrize("yes", ["yes please", "Yes, please!", "हाँ जी", "होय कृपया"])
-def test_thanks_and_ok_keep_the_question_and_a_polite_yes_confirms_it(client, monkeypatch, yes):
+def waiting_question(client, monkeypatch) -> list[str]:
     person()
-    asked = []
-    monkeypatch.setattr(
-        contract, "ask_question", lambda s, uid, text, *, key, channel, profile_id=None: asked.append(text) or "Answer"
-    )
+    asked: list[str] = []
+    monkeypatch.setattr(contract, "ask_question",
+                        lambda s, uid, text, *, key, channel, profile_id=None: asked.append(text) or "Answer")
     monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
     inbound(client, "When will my marriage happen?")
-    for n, small in enumerate(("thank you", "ok", "👍", "धन्यवाद")):
-        inbound(client, small, mid=f"wamid.small{n}")
-    assert len(whatsapp.FAKE.posted) == 1 and not asked
+    return asked
+
+
+@pytest.mark.parametrize("yes", ["yes please", "Yes, please!", "जी हाँ", "जी हां", "ji haan", "haan", "sure", "ok yes",
+                                 "हो जी", "हाँ जी", "होय कृपया"])  # fmt: skip
+def test_a_polite_yes_confirms(client, monkeypatch, yes):
+    asked = waiting_question(client, monkeypatch)
     inbound(client, yes, mid="wamid.yes")
     assert asked == ["When will my marriage happen?"]
+
+
+@pytest.mark.parametrize("short", ["thank you", "ok", "👍", "धन्यवाद", "ठीक है ना", "हाँ बिल्कुल पूछिए", "my job too"])
+def test_a_short_reply_asks_for_the_yes_again_and_keeps_the_question(client, monkeypatch, short):
+    asked = waiting_question(client, monkeypatch)
+    inbound(client, short, mid="wamid.short")
+    assert not asked and len(whatsapp.FAKE.posted) == 2 and "YES" in whatsapp.FAKE.posted[1]["text"]["body"]
+    inbound(client, "जी हाँ", mid="wamid.yes")
+    assert asked == ["When will my marriage happen?"]
+
+
+@pytest.mark.parametrize("new", ["job kab", "नोकरी कधी", "will it settle", "tell me about my work this year"])
+def test_a_new_question_replaces_the_waiting_one(client, monkeypatch, new):
+    asked = waiting_question(client, monkeypatch)
+    if new == "job kab":
+        new = "नौकरी कब"
+    inbound(client, new, mid="wamid.new")
+    inbound(client, "yes", mid="wamid.yes")
+    assert asked == [new]
 
 
 def test_a_no_drops_the_waiting_question(client, monkeypatch):

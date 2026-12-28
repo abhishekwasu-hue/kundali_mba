@@ -7,6 +7,7 @@ import pytest
 import yaml
 from sqlalchemy import select
 
+from backend import i18n
 from backend.app import config, db
 from backend.app.money.models import Entitlement
 from backend.app.security import decrypt, encrypt
@@ -329,8 +330,8 @@ def test_whatsapp_carries_disclaimer_action_note_and_the_whole_span():
         v = m.whatsapp_vars
         assert messages._day(e.date, lang) in v["dates"] and messages._day(e.end, lang) in v["dates"]
         assert v["action"] and v["note"] == messages.say("shared.lagna_note", lang)
-        # what is said comes from this period or this chart, not from one general line on the topic
-        assert v["meaning"].rsplit(" (", 1)[0] in [b.text for b in m.blocks if b.part == "meaning"]
+        # what is said names the planet of this period
+        assert i18n.planet(e.planet, lang) in v["meaning"]
     loose = messages.Writer(chart(accuracy="approximate_15min"), "en").message(Slot(e.date, [e]), [e], "abc")
     assert loose.whatsapp_vars["note"] == messages.say("shared.moon_note", "en")
 
@@ -433,3 +434,68 @@ def test_the_reported_sentence_stays_off_whatsapp():
         writer = messages.Writer(c, lang, seed="s")
         blocks = writer._record(record, [], "mars")
         assert blocks and all(b.private for b in blocks), lang
+
+
+# -- what can reach WhatsApp and push (S2.3) --------------------------------------------------------------------------
+
+PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
+# stricter than the list of messages.py: no family, mind or birth word either in the closed set
+NEVER = {"en": r"health|mind|mood|energy|birth of|child|family|mother|father|partner|spouse|marri|relationship|friend",
+         "mr": "आरोग्य|मन|ऊर्जा|मुल|कुटुंब|घर|आई|वडील|जोडीदार|विवाह|नाते|नाती|मित्र",
+         "hi": "स्वास्थ्य|मन |ऊर्जा|बच्च|परिवार|घर|माँ|पिता|जीवनसाथी|विवाह|रिश्त|मित्र"}  # fmt: skip
+
+
+def closed_set(lang: str, days: list[date]) -> tuple[set[str], set[str]]:
+    """Every meaning and every action the short form can hold."""
+    say = messages.say
+    themes = [say(f"short.theme_{h}", lang) for h in range(1, 13)]
+    natal = say("shared.reading_after", lang, source=messages.cite(messages.NATAL_SOURCE, lang))
+    gochara = say("shared.reading_after", lang, source=messages.cite(messages.GOCHARA_SOURCE, lang))
+    meanings = {f"{say(key, lang, planet=i18n.planet(p, lang), theme=t)} ({source})"
+                for key, source in (("short.natal", natal), ("short.transit_good", gochara),
+                                    ("short.transit_hard", gochara))
+                for p in PLANETS for t in themes}  # fmt: skip
+    actions = {f"{say('short.action', lang, date=messages._day(d, lang), theme=t)} ({say('shared.ours', lang)})"
+               for d in days for t in themes}  # fmt: skip
+    return meanings, actions
+
+
+def test_the_closed_set_names_nothing_private():
+    import re
+
+    for lang in contract.LANGS:
+        lines = [v[lang] for k, v in contract._texts("compose").items() if k.startswith("short.")]
+        assert len(lines) == 16
+        for line in lines:
+            assert not messages.is_private(line, lang) and not re.search(NEVER[lang], line, re.I), line
+
+
+@pytest.mark.parametrize("day", ["1996-11-02", "1974-05-18", "1989-03-23"])
+def test_every_word_of_the_short_form_comes_from_the_closed_set(day):
+    c = chart(day)
+    found, sample = every_kind(c)
+    slots = [Slot(e.date, [e]) for e in sample] + [Slot(date(2027, 3, 1), found[:3], digest=True),
+                                                   Slot(date(2027, 3, 1), [], digest=True)]  # fmt: skip
+    for lang in contract.LANGS:
+        writer = messages.Writer(c, lang, "Sample", seed="s")
+        notes = {messages.say("shared.moon_note", lang), messages.say("shared.lagna_note", lang)}
+        for slot in slots:
+            m = writer.message(slot, found, "abc")
+            lead = slot.events[0] if slot.events else None
+            meanings, actions = closed_set(lang, [slot.send_on, *(e.date for e in slot.events)])
+            if slot.digest:
+                change = messages.say("monthly_digest.change", lang, month=i18n.month_year(slot.send_on, lang))
+            else:
+                change = writer.change(lead)
+            rest = m.short
+            fixed = [change, *notes, messages.say("shared.link", lang, link=contract.app_link("/updates/abc")),
+                     messages.disclaimer(lang),
+                     messages.say("shared.more", lang, n=i18n.num(len(slot.events) - 1, lang))]  # fmt: skip
+            for part in [*fixed, *sorted(meanings | actions, key=len, reverse=True)]:
+                rest = rest.replace(part, "")
+            assert not rest.strip(), (lang, slot.kind, rest)
+            if v := m.whatsapp_vars:
+                meanings, actions = closed_set(lang, [e.date for e in slot.events])
+                assert v["meaning"] in meanings and v["action"] in actions and v["note"] in notes
+                assert v["name"] == "Sample" and v["link"].endswith("/updates/abc")
+                assert v["lord"] in {i18n.planet(p, lang) for p in PLANETS}

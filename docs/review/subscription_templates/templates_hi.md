@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `2b7130cf3f8a`
+hash `e9eeb2a8a77c`
 
 ```text
 ad_change.title: {lord} अंतर्दशा {date} से शुरू होती है
@@ -49,21 +49,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_pd_change
 
-hash `34d1471f22bf`
+hash `9b511d9e6780`
 
 ```text
 pd_change.title: {lord} प्रत्यंतर दशा {date} से शुरू होती है
@@ -106,21 +119,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_slow_ingress
 
-hash `6165926b5ad5`
+hash `c023de9ec83b`
 
 ```text
 slow_ingress.title: {lord} का राशि परिवर्तन: {date} से {sign} राशि
@@ -164,21 +190,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_natal_hit
 
-hash `3c122655d4d4`
+hash `626c1cb8d742`
 
 ```text
 natal_hit.title: {lord} आपके जन्म बिंदु से {date} के आसपास गुज़रता है
@@ -223,21 +262,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_sade_sati_phase
 
-hash `0ed5a2987354`
+hash `fd87d5d36040`
 
 ```text
 sade_sati_phase.title: साढ़ेसाती का चरण {date} से बदलता है
@@ -284,21 +336,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_ashtama_shani
 
-hash `35b93eced8a6`
+hash `5bbcb6ffa5fb`
 
 ```text
 ashtama_shani.title: अष्टम शनि का समय {date} से बदलता है
@@ -342,21 +407,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_station
 
-hash `eec49f15e283`
+hash `42ee96055be1`
 
 ```text
 station.title_retrograde: {lord} {date} से वक्री होता है
@@ -401,21 +479,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_birthday
 
-hash `bca590a4d907`
+hash `dfe3bb66b4a7`
 
 ```text
 birthday.title: आपके नए ज्योतिषीय वर्ष की झलक
@@ -462,21 +553,34 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 
 ## update_monthly_digest
 
-hash `8d4340ece1d3`
+hash `acbbbd72f221`
 
 ```text
 monthly_digest.title: {month} महीने का आपका सार
@@ -522,15 +626,28 @@ shared.why_year: {action}, क्योंकि इस वर्ष के स�
 shared.plain_action: {date} से पहले दो काम चुनकर उनका पहला कदम लिखें, एक इन विषयों से, {theme}, और दूसरा इनसे, {other}।
 shared.plain_action_one: {date} से पहले इन विषयों से एक काम चुनकर उसका पहला कदम लिखें, {theme}।
 shared.focus: आपकी कुंडली में {planet} {house}वें भाव में है, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}, और साथ में इन विषयों को भी देखें, {theme}।
-shared.focus_one: आपकी कुंडली में {planet} से जुड़े विषय हैं {theme}, इसलिए एक-एक कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_focus: आपकी कुंडली के अनुसार इस समय एक-एक योजनाबद्ध कदम से ये काम आगे बढ़ाएँ, {topics}।
-shared.general_action: इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।
 shared.reading_after: {source}; जोड़कर बताया अर्थ हमारा है
 shared.ours: हमारा सुझाव; शास्त्र-ग्रंथ का कथन नहीं
 shared.ours_after: {source}; सुझाव हमारा है
 shared.lagna_note: यहाँ भाव आपके जन्म लग्न से गिने गए हैं।
 shared.whose: यह संदेश {name} की जन्मकुंडली के बारे में है।
 shared.disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
+short.theme_1: अपने लक्ष्य
+short.theme_2: पैसा और बचत
+short.theme_3: अपनी मेहनत और संपर्क
+short.theme_4: संपत्ति के काम
+short.theme_5: पढ़ाई और सीखना
+short.theme_6: रोज़ के काम और ज़िम्मेदारियाँ
+short.theme_7: समझौते और लेन-देन
+short.theme_8: खोज और बारीकी से जाँच
+short.theme_9: गुरुजन और दूर की यात्रा
+short.theme_10: करियर और सार्वजनिक काम
+short.theme_11: कमाई और लक्ष्य
+short.theme_12: खर्च की योजना
+short.natal: जन्मकुंडली में {planet} जिस भाव में है उसका विषय है {theme}।
+short.transit_good: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में है; विषय है {theme}।
+short.transit_hard: चंद्र राशि से गिनने पर {planet} अभी गोचर नियम के अनुकूल भाव में नहीं है; विषय है {theme}।
+short.action: {date} से पहले एक काम का पहला कदम लिखें; विषय है {theme}।
 disclaimer: आत्मचिंतन और कर्म के लिए मार्गदर्शन; यह कोई गारंटी नहीं है, न ही चिकित्सा, कानूनी या वित्तीय सलाह।
 ```
 

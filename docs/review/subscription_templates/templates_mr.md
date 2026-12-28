@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `9f84df0eeb73`
+hash `9efe53544636`
 
 ```text
 ad_change.title: {lord} अंतर्दशा {date} पासून सुरू होते
@@ -49,21 +49,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_pd_change
 
-hash `c623a75665a8`
+hash `9bb746dea89e`
 
 ```text
 pd_change.title: {lord} प्रत्यंतर दशा {date} पासून सुरू होते
@@ -106,21 +119,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_slow_ingress
 
-hash `5d1eed2e1a4b`
+hash `bb2d375c483c`
 
 ```text
 slow_ingress.title: {lord} राशी बदल: {date} पासून {sign} राशी
@@ -164,21 +190,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_natal_hit
 
-hash `672d4270bc84`
+hash `1c2bada3c631`
 
 ```text
 natal_hit.title: {lord} तुमच्या जन्मबिंदूवरून {date} च्या सुमारास जातो
@@ -223,21 +262,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_sade_sati_phase
 
-hash `16e4c989fc39`
+hash `d845c1f39857`
 
 ```text
 sade_sati_phase.title: साडेसातीचा टप्पा {date} पासून बदलतो
@@ -284,21 +336,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_ashtama_shani
 
-hash `cb31f6fcb8a1`
+hash `efd9eeb5a4d3`
 
 ```text
 ashtama_shani.title: अष्टम शनीचा काळ {date} पासून बदलतो
@@ -342,21 +407,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_station
 
-hash `e4d3ee34189f`
+hash `4381a3debfe9`
 
 ```text
 station.title_retrograde: {lord} {date} पासून वक्री होतो
@@ -401,21 +479,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_birthday
 
-hash `fc87af15f48b`
+hash `c3b59caf9b9e`
 
 ```text
 birthday.title: तुमच्या नव्या ज्योतिषीय वर्षाचा आढावा
@@ -462,21 +553,34 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 
 ## update_monthly_digest
 
-hash `bd10d4c508b8`
+hash `1caae4a5330e`
 
 ```text
 monthly_digest.title: {month} महिन्याचा तुमचा आढावा
@@ -522,15 +626,28 @@ shared.why_year: {action}, कारण या वर्षाचा स्व�
 shared.plain_action: {date} पूर्वी {theme} यांतील एक आणि {other} यांतील एक काम निवडून प्रत्येकाचे पहिले पाऊल लिहा.
 shared.plain_action_one: {date} पूर्वी {theme} यांतील एक काम निवडून त्याचे पहिले पाऊल लिहा.
 shared.focus: तुमच्या कुंडलीत {planet} {house}व्या स्थानात असल्याने {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या आणि {theme} या बाबीही विचारात घ्या.
-shared.focus_one: तुमच्या कुंडलीत {planet} याचा संबंध {theme} यांच्याशी आहे, म्हणून {topics} यांकडे एकेक पाऊल टाकत लक्ष द्या.
-shared.general_focus: तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.
-shared.general_action: या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.
 shared.reading_after: {source}; जोडून सांगितलेला अर्थ आमचा आहे
 shared.ours: आमची सूचना; शास्त्रग्रंथातील विधान नाही
 shared.ours_after: {source}; सूचना आमची आहे
 shared.lagna_note: येथे स्थाने तुमच्या जन्मलग्नापासून मोजली आहेत.
 shared.whose: हा संदेश {name} यांच्या जन्मकुंडलीबद्दल आहे.
 shared.disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
+short.theme_1: स्वतःची उद्दिष्टे
+short.theme_2: पैसा आणि बचत
+short.theme_3: स्वतःचे प्रयत्न आणि संपर्क
+short.theme_4: मालमत्तेची कामे
+short.theme_5: अभ्यास आणि शिकणे
+short.theme_6: रोजची कामे आणि जबाबदाऱ्या
+short.theme_7: करार आणि व्यवहार
+short.theme_8: संशोधन आणि बारकाईने तपासणी
+short.theme_9: गुरुजन आणि दूरचे प्रवास
+short.theme_10: करिअर आणि सार्वजनिक काम
+short.theme_11: कमाई आणि उद्दिष्टे
+short.theme_12: खर्चाचे नियोजन
+short.natal: जन्मकुंडलीत {planet} ज्या स्थानात आहे त्याचा विषय आहे {theme}.
+short.transit_good: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात आहे; विषय आहे {theme}.
+short.transit_hard: चंद्र राशीपासून मोजता {planet} आता गोचर नियमातील अनुकूल स्थानात नाही; विषय आहे {theme}.
+short.action: {date} पूर्वी एका कामाचे पहिले पाऊल लिहा; विषय आहे {theme}.
 disclaimer: आत्मचिंतन आणि कृतीसाठी मार्गदर्शन; ही हमी नाही, तसेच वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.
 ```
 

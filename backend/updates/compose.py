@@ -40,7 +40,7 @@ def _templates() -> tuple[dict, ...]:
     out = []
     for kind in MESSAGE_KINDS:
         for lang in LANGS:
-            keys = [k for k in table if k.startswith((f"{kind}.", "shared."))]
+            keys = [k for k in table if k.startswith((f"{kind}.", "shared.", "short."))]
             body = "\n".join(f"{k}: {table[k][lang]}" for k in keys) + f"\ndisclaimer: {disclaimer(lang)}"
             out.append({"id": f"update_{kind}", "lang": lang, "body": body, "hash": contract.text_hash(body)})
     return tuple(out)
