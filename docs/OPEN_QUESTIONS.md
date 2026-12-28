@@ -523,3 +523,86 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B711 | At 390 px the report HTML is wider than the screen (446 px mr, 629 px en) because of its wide tables. The same widths come from the code before change order 15. | Not changed here. | Owner: a separate change for the report's tables. |
 | B712 | When the model rewrites a report section, that section's factor cards are all placed on its first paragraph. | Kept: no card is lost. | Owner, when the model narrator is switched on. |
 | B713 | The free-text note about hard times is collected and saved, but no rule reads it and it is not sent to the model. | Kept as an optional field (change order 15, K3.1). | Owner: keep the field, or remove it from the form. |
+
+## Change order 16: subscription updates (step 0 and S1)
+
+| No. | Question | Provisional default | Who answers |
+|---|---|---|---|
+| B800 | The unpriced `monthly` and `yearly` premium plans from module D are still in `config/billing.yaml`. | Kept beside the six new plans; they are not on sale. | Owner: remove them when the new plans go on sale. |
+| B801 | S1.3 sends a Pratyantar change when its lord is lagna or Moon-sign lord, or rules or occupies one of houses 1, 2, 5, 7, 9, 10, 11 or a chosen topic's house. Most lords meet this. | `importance.pd_threshold` 0.3 in `config/updates.yaml`, the rule as written. 0.5 would need rulership, not only occupation. | Owner and astrologer. |
+| B802 | No lead time is given for a transit over a natal point (`natal_hit`). | 3 days. | Owner. |
+| B803 | What do the new plans give of the older `premium` entitlement? | All three grant it. | Owner. |
+| B804 | Meta's starting messaging tier and the free service-reply allowance. | 250 users a day and 1000 replies per number per month, both in `config/updates.yaml`. | Owner: confirm with Meta's current terms. |
+| B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
+| B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
+
+
+## Change order 16: delivery (agent C)
+
+| id | Question | Provisional default |
+|---|---|---|
+| B840 | Legacy notices on WhatsApp once Meta is the provider | One utility template `account_notice` for account, report and consultation notices; horoscope, alert and offer notices are not sent on WhatsApp (they would be marketing) |
+| B841 | What does "unsubscribe" turn off? | Update mails: the consent `email_updates`. Other mails: that notice category (offers also withdraws `marketing`) |
+| B842 | A message held back (kill switch, template not approved, limits) | Kept 7 days, then dropped from that channel |
+| B843 | Who may use the WhatsApp number for questions | Accounts with `whatsapp_updates`; unknown numbers get no reply (STOP is still confirmed) |
+| B844 | Language of the sign-in code template | Marathi (the sender interface carries no language) |
+| B845 | Does the WhatsApp kill switch stop the sign-in code? | No: the flag `signin_phone` governs sign-in |
+| B846 | STOP confirmation while the WhatsApp flag is off | Sent unless the kill switch is on |
+
+## Change order 16: plans, consents, questions and deletion (S4-S6)
+
+| No. | Question | Provisional default | Who answers |
+|---|---|---|---|
+| B860 | How is one renewal skipped at Razorpay? | The mandate is paused and resumed a day after the skipped date; no access is added for the skipped period. Not tried against the live gateway. | Owner: try in Razorpay test mode. |
+| B861 | Until when may a renewal be skipped? | Until the debit time; a charge the gateway already started is granted as usual. | Owner. |
+| B862 | What does "delete my data" after a subscription remove? | Profiles, kundlis (paid reports included), update messages, settings and the WhatsApp contact; the account, invoices and send logs stay. Account deletion is separate. | Lawyer. |
+| B863 | The free month and a deleted account. | A keyed hash of each sign-in address that took it is kept (B809). | Owner and lawyer. |
+| B864 | When does a plan year of written questions start? | Every 365 days from the account's first paid subscription charge, so cancelling and buying again brings no new quota. | Owner. |
+| B865 | Who is the astrologer "assigned" to review written answers? | One astrologer, set by an admin (`PUT /api/v1/admin/updates/reviewer`). Without one, answers are engine-written. The user sees the engine answer, marked as such, while review is pending. | Owner. |
+| B866 | How does the invitation reach the member? | Only to the member's own email or phone, with a one-time code to it before consent; the holder never sees the link (B807). | Owner. |
+| B867 | A member under 18: how is the parent verified (DPDP verifiable consent, from mid-2027)? | The signed-in adult account holder states name and relation; recorded with time and notice version. | Lawyer. |
+| B868 | The under-18 account gate. | An account that did not confirm 18+, or whose own profile has a minor's birth date, cannot take a plan, the free month or settings. Profile creation is not blocked. | Lawyer. |
+| B869 | A minor member turns 18. | The parent's consent ends at the next hourly purge; the holder invites them again. | Lawyer. |
+
+## PROMPT 16, admin and app (agent E)
+
+- B880. The dashboard's "net revenue per channel" needs the fee each channel takes, which the code cannot know.
+  Default: collected minus done refunds, less an estimate (gateway 2%, Play 15%, Apple 30% until the Small Business
+  Program is enrolled; `FEE_BPS` in `backend/updates/admin.py`). GST is not deducted. Store invoices are the truth.
+
+## Change order 16: composition (B820-B839)
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B820 | Do the monthly digest and the birthday message count toward the cap of messages a month? | Yes. The birthday is kept first, then the digest, then events by importance; with a cap of 1 a quiet month is the digest only. | Owner. |
+| B821 | Messages closer than 7 days apart merge. Does that reach across a month end? | No: a message late in a month and the digest of the 1st may be closer. | Owner. |
+| B822 | What may the short form (WhatsApp, push) say about meaning? | Only the change, a fixed topic vocabulary without health or partnership, the matter of one house of the chart, and one general action; library texts stay on the app page and in email. | Owner. |
+| B823 | Which classical basis do the transit guidance sentences cite? | Phaladeepika ch. 26 v. 2-8 (gochara from the Moon); house themes BPHS ch. 11. | Astrologer. |
+| B824 | How are the messages kept specific to the chart (PROMPT 15 validator, limit 15%)? | Every interpretive sentence is tied, in the same sentence, to a house the planet rules or occupies at birth, in words without health or partnership. Part by part the fixed wording still repeats (last column of simulation.md, not limited, as B383). | Owner and astrologer: read the samples for tone. |
+| B825 | Owner task: approve every template in three languages (admin panel; texts in docs/review/subscription_templates/). Nothing is sent until then. | Held messages older than 14 days are dropped. | Owner, with a Marathi and a Hindi reader. |
+
+## Change order 16: integration
+
+| id | Question | Provisional default | Who |
+|---|---|---|---|
+| B890 | A change that falls in the month's digest or in the birthday message: does it reach WhatsApp, which gets neither? | Yes: the WhatsApp template of the most important change in it is sent. A digest or birthday message with no change goes by email and in the app only. | Owner. |
+| B891 | The birthday annual chart and the `seva` plan. | Birthday events are composed only for plans that grant `birthday` (seva plus, family). | Owner. |
+| B892 | Private blocks (health, partnership; also any event of the 1st or 6th house). | Left out of the email body and of the emailed birthday PDF; they are on the app page only. | Owner and lawyer. |
+| B893 | The `muhurta` grant of seva plus: muhurta search is free today. | The grant is recorded; nothing is gated by it. | Owner. |
+| B894 | WhatsApp template wording exists once per event kind and language (`config/whatsapp_templates.yaml`); the owner approves those texts as `wa:<name>` beside the message templates. | As built. Both approvals are needed for a WhatsApp send. | Owner. |
+
+## Change order 16: review fixes (B807-B817)
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B807 | Can the account holder still consent for a member by giving a second address of their own? | The holder's sign-in addresses are refused as a member's contact, and consent needs a code sent to the contact. Another address of the holder cannot be told apart. | Lawyer. |
+| B808 | After a skipped renewal, when is the next debit? The gateway is not asked. | One calendar month (or year) after the skipped date; the pre-debit notice goes against that. | Owner: confirm in Razorpay test mode. |
+| B809 | How long is the keyed hash kept that stops a second free month? | Without limit, after account deletion too. | Lawyer. |
+| B810 | A WhatsApp text is not counted as a question until the person replies YES. | As built; 5 replies an hour to one number. | Owner. |
+| B811 | Editing birth details: messages already sent stay, with what they said of the old details. | Kept, so that the month's cap and the once-only rule hold; unsent ones are composed again. Deleting a profile and adding it again still starts a new cap. | Owner. |
+| B812 | Invitations by WhatsApp need the approved `notice_memberInvite` template, and by email the `email_notices` flag. | Until then the invitation is refused with a message. | Owner. |
+| B813 | Push: the app registers no device, and a push carries no message id or link. | Pending the owner's FCM keys; messages are in the app inbox. `Message.short` is stored and checked but sent nowhere. | Owner. |
+| B814 | Specificity of messages (change orders 12 and 15): see docs/review/subscription_templates/simulation.md. | Met (stripped mr 7.7 / hi 7.5 / en 13.7, limit 15, unchanged): each composed sentence joins two or more facts of the chart. The joined reading of those facts is labelled ours, beside the BPHS / Phaladeepika citation for the facts. Clause by clause (not limited, B383) is mr 16.4 / hi 16.0 / en 13.6. The pass rests on the 12 fixed house-theme phrases, which the masking leaves in; masking them too gives about mr 60 / hi 53 / en 75%. Owner and astrologer: accept this or ask for a larger written library, and review the new sentences. | Owner and astrologer. |
+| B815 | Our own advice is labelled "our suggestion, not a classical statement"; S2.1 asks a classical citation on every interpretive sentence. | Only what a source says is cited to it. | Owner and astrologer. |
+| B816 | No message is planned in the last 6 days of a month (it goes early), so the next digest stays 7 days away. A day-of notice can thus come up to 6 days before the day; its text names the date. | As built. | Owner. |
+| B817 | Every WhatsApp template ends with the disclaimer, the utility notices too; Meta's sign-in code text is fixed. Meta may re-class a utility template for it. | As built. | Owner: watch Meta's review. |

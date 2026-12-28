@@ -74,6 +74,19 @@ from backend.app.store.models import StoreOrder
 from backend.app.upload.files import EXTENSIONS
 from backend.app.upload.models import KundliUpload
 from backend.app.vastu import privacy as vastu
+from backend.updates.contract import config as updates_config
+from backend.updates.models import (
+    FreeSample,
+    ProfileMember,
+    ProviderEvent,
+    RenewalCycle,
+    UpdateMessage,
+    UpdateSend,
+    UpdateState,
+    WhatsAppContact,
+    WhatsAppUsage,
+    WrittenQuestion,
+)
 
 log = logging.getLogger(__name__)
 ORPHAN_SECONDS = 3600
@@ -97,6 +110,8 @@ ANONYMISE: dict[type, dict] = {
     SessionConsent: {"profile_id": ""}, SessionPreviewConsent: {"profile_id": None},
     Ticket: {}, TicketMessage: {}, Grievance: {},
     StoreOrder: {"address_enc": None, "tracking": "", "return_reason_enc": None},
+    # the send log is kept a year and the debit records like the money rows, both without content
+    UpdateSend: {"params_enc": None, "provider_ref": None}, RenewalCycle: {},
 }  # fmt: skip
 
 
@@ -249,6 +264,13 @@ def erase_stored(db: Session, user: User) -> None:
     _drop_reports(db, user.id)
     vastu.erase(db, user.id)
     saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
+    saved += (UpdateState, UpdateMessage, ProfileMember)  # made from the stored birth details
+    # the words of written questions go; the rows stay, so that the plan year's quota does not start again
+    db.execute(update(WrittenQuestion).where(WrittenQuestion.user_id == user.id)
+               .values(data_enc=None, profile_id=None))  # fmt: skip
+    db.execute(update(UpdateSend).where(UpdateSend.user_id == user.id, UpdateSend.status == "queued")
+               .values(status="skipped", error="erased"))  # fmt: skip
+    db.execute(update(UpdateSend).where(UpdateSend.user_id == user.id).values(params_enc=None))
     for model in (*saved, ProfileHistory, Profile, PastPeriodAnswers, Kundli, KundliUpload, Export):
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
@@ -265,6 +287,18 @@ def wipe_report_orders(db: Session, *where) -> None:
     drop_report_orders(db, *where)
 
 
+def _forget_updates(db: Session, user: User) -> None:
+    """Phone hashes and provider message ids go. What stays, as a keyed hash, is that the free month was taken."""
+    from backend.updates.subscription import claim_sample  # it uses this module
+
+    if db.get(FreeSample, user.id):
+        claim_sample(db, user)
+    numbers = set(db.scalars(select(WhatsAppContact.phone_hash).where(WhatsAppContact.user_id == user.id)))
+    numbers |= {user.phone_hash} - {None}
+    db.execute(delete(WhatsAppUsage).where(WhatsAppUsage.phone_hash.in_(numbers)))
+    db.execute(delete(ProviderEvent).where(ProviderEvent.user_id == user.id))
+
+
 def delete_account(db: Session, user: User) -> int:
     """Delete everything now. Consents stay under a random key for the legal period; costs lose their link."""
     user_id = user.id
@@ -276,6 +310,7 @@ def delete_account(db: Session, user: User) -> int:
     from backend.app.consult.privacy import forget  # it reads the money models through this module
 
     forget(db, user_id)
+    _forget_updates(db, user)
     from backend.app.staff.support import close_all_of
 
     close_all_of(db, user_id)
@@ -342,10 +377,16 @@ def purge(db: Session, at: datetime | None = None) -> None:
         func.coalesce(User.last_seen_at, User.created_at) < current - timedelta(days=settings.guest_retention_days),
     )).all()  # fmt: skip
     _delete_each(db, [*due, *idle])
+    from backend.updates.subscription import lapse_minors  # it uses this module
+
+    lapse_minors(db, current)
     for export in db.scalars(select(Export).where(Export.expires_at < current)).all():
         _remove_file(export.path)
         db.delete(export)
     db.execute(delete(HoroscopeCache).where(HoroscopeCache.expires_at < current))
+    log_limit = current - timedelta(days=updates_config()["retention"]["send_log_days"])
+    db.execute(delete(UpdateSend).where(UpdateSend.created_at < log_limit, UpdateSend.status != "queued"))
+    db.execute(delete(ProviderEvent).where(ProviderEvent.received_at < log_limit))
     db.execute(delete(KundliUpload).where(KundliUpload.expires_at < current))  # guests
     old = current.date() - timedelta(days=settings.horoscope_seen_keep_days)
     db.execute(delete(SentenceSeen).where(SentenceSeen.seen_on < old))

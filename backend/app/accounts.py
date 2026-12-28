@@ -41,6 +41,9 @@ from backend.app.security import (
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
 from backend.app.vastu import privacy as vastu_privacy
+from backend.updates.compose import forget_unsent
+from backend.updates.contract import ProviderError
+from backend.updates.models import ProfileMember, UpdateMessage, UpdateState, WrittenQuestion
 from engine import compute_chart
 from engine.ephemeris import EphemerisRangeError
 from engine.timezones import TimeZoneError
@@ -65,7 +68,10 @@ def phone_request(request: Request, db: DB, body: PhoneRequest):
         raise HTTPException(503, "somethingWrong") from error
     if not limiter.allow("sms-day", get_settings().sms_daily_cap, 86400):
         raise HTTPException(429, "rateLimited")
-    sender.send(body.phone, otp.issue(db, digest))
+    try:
+        sender.send(body.phone, otp.issue(db, digest))
+    except ProviderError as error:  # the provider refused; no number or code is in it
+        raise HTTPException(503, "somethingWrong") from error
     return {"sent": True}
 
 
@@ -227,9 +233,14 @@ def create_profile(db: DB, me: Me, body: ProfileIn):
     return {"id": row.id}
 
 
-def _drop_derived(db: DB, profile_id: str) -> None:
+def _drop_derived(db: DB, profile_id: str, edited: bool = False) -> None:
     """What was made from a profile's birth details."""
-    for model in (HoroscopeCache, SentenceSeen, AlertState):
+    models = (HoroscopeCache, SentenceSeen, AlertState, ProfileMember)
+    if edited:  # the sent messages and the planner's memory stay: the month's cap holds
+        forget_unsent(db, profile_id)
+    else:
+        models += (UpdateState, UpdateMessage)
+    for model in models:
         db.execute(delete(model).where(model.profile_id == profile_id))
 
 
@@ -240,7 +251,7 @@ def update_profile(profile_id: str, db: DB, me: Me, body: ProfileIn):
     before = decrypt(row.data_enc)["birth"]
     _apply(row, body)
     if before != body.birth.model_dump(mode="json"):
-        _drop_derived(db, row.id)
+        _drop_derived(db, row.id, edited=True)
         db.add(ProfileHistory(profile_id=row.id, user_id=me.id, birth_enc=encrypt(before)))
         db.flush()
         old = db.scalars(select(ProfileHistory.id).where(ProfileHistory.profile_id == row.id)
@@ -257,6 +268,8 @@ def delete_profile(profile_id: str, db: DB, me: Me):
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
     _drop_derived(db, row.id)
     privacy.wipe_report_orders(db, ReportOrder.profile_id == row.id)
+    db.execute(update(WrittenQuestion).where(WrittenQuestion.profile_id == row.id)
+               .values(data_enc=None, profile_id=None))
     db.execute(update(AssistantQuestion).where(AssistantQuestion.profile_id == row.id)
                .values(data_enc=None, profile_id=None))
     db.execute(delete(Matching).where((Matching.a_profile_id == row.id) | (Matching.b_profile_id == row.id)))

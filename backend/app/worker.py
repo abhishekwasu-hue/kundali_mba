@@ -12,6 +12,7 @@ from backend.app.money import core, reconcile, reports
 from backend.app.store import orders as store_orders
 from backend.app.vastu import privacy as vastu_privacy
 from backend.realtime.bus import publish_events
+from backend.updates import contract as updates
 
 log = logging.getLogger(__name__)
 privacy.DELETE_BLOCKERS.append(delete_blocker)
@@ -50,7 +51,7 @@ def send_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
     while not stop.is_set():
         try:
             with db.session() as session:
-                if _step(session, notify.run_one):
+                if any(_step(session, step) for step in (notify.run_one, updates.run_send_one)):
                     continue
         except Exception as error:
             log.error("outbox loop error: %s", type(error).__name__)
@@ -67,7 +68,8 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     _step(session, _purge)
                 for job in (_rooms, _bill, appointments.run_due, store_orders.expire, store_orders.sweep_live):
                     _step(session, job)
-                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
+                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one,
+                         updates.run_billing_one, updates.run_plan_one)
                 if any(_step(session, step) for step in steps):
                     continue
         except Exception:

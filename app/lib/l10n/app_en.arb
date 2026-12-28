@@ -2445,5 +2445,211 @@
  "karmaTrackRecovered": "Recovered",
  "karmaTrackRecovering": "Still recovering",
  "karmaTrackNoneYet": "Not faced one yet",
- "karmaTrackNote": "Tell us briefly (optional)"
+ "karmaTrackNote": "Tell us briefly (optional)",
+ "planSeva": "Seva",
+ "planSevaPlus": "Seva Plus",
+ "planFamily": "Family",
+ "updateMessage": "New guidance for your chart is ready.",
+ "preDebitNotice": "The next payment of your plan will be taken soon.",
+ "renewalReminder": "Your yearly plan ends soon.",
+ "paymentReceipt": "The receipt for your payment is ready.",
+ "renewalSkipped": "The next renewal will be skipped.",
+ "sampleEnding": "Your free month ends soon. Choose a plan if you want to continue.",
+ "questionAnswered": "The answer to your question is ready.",
+ "memberInvite": "You are invited to join a family plan.",
+ "dataDeletionNotice": "Your data will be deleted after 48 hours.",
+ "upd_in_preDebit": "{amount} will be taken for the {plan} plan on {date}.",
+ "@upd_in_preDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_renewal": "The yearly {plan} plan ends on {date}.",
+ "@upd_in_renewal": {
+  "placeholders": {
+   "plan": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_in_receipt": "The receipt for {amount} is ready (invoice {number}).",
+ "@upd_in_receipt": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_inviteWithdraw": "Withdraw my consent",
+ "upd_inviteWithdrawn": "Your consent is withdrawn. No more messages will be made for this chart.",
+ "upd_inviteKeep": "To withdraw your consent at any time, open this same link again.",
+ "whatsappQualityLow": "WhatsApp quality is low; marketing messages are paused.",
+ "sampleUsed": "This account has already used its free month.",
+ "skipInStore": "This plan was bought in the Play Store or App Store; change it there.",
+ "nothingToSkip": "There is no coming renewal to skip.",
+ "skipRefused": "The payment service did not accept the skip. You can cancel the plan instead.",
+ "noPlan": "A running plan is needed for this.",
+ "questionQuota": "The written questions of this plan year are used up.",
+ "noFamilyPlan": "The family plan is needed for this.",
+ "ownProfile": "This is your own chart.",
+ "ageMismatch": "The age choice does not match the birth date of the chart.",
+ "parentNeeded": "For a member under 18, give the parent's name and relation.",
+ "familyFull": "The family plan covers at most 4 people.",
+ "inviteExpired": "This invitation link has expired. Ask for a new one.",
+ "con_email_updates": "Guidance by email",
+ "con_email_updates_help": "Email me about the dasha and transit changes in my chart.",
+ "con_whatsapp_updates": "Guidance on WhatsApp",
+ "con_whatsapp_updates_help": "Send WhatsApp messages about dasha and transit changes to my number. Reply STOP to end them at any time.",
+ "upd_title": "My updates",
+ "upd_plan": "My plan",
+ "upd_noPlan": "No plan is running.",
+ "upd_sampleRunning": "Your free month runs until {date}. Nothing is charged by itself.",
+ "@upd_sampleRunning": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sampleStart": "Try one month free",
+ "upd_sampleNote": "No payment method is needed. At the end we ask; nothing converts by itself.",
+ "upd_nextDebit": "Next payment {amount} on {date}, GST included.",
+ "@upd_nextDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_skip": "Skip the next renewal",
+ "upd_skipAsk": "The next payment will not be taken.",
+ "upd_skipDone": "The next renewal will be skipped.",
+ "upd_questionsLeft": "Written questions: {used} of {quota} used.",
+ "@upd_questionsLeft": {
+  "placeholders": {
+   "used": {
+    "type": "String"
+   },
+   "quota": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_settings": "Update settings",
+ "upd_family": "Family members",
+ "upd_questions": "Written questions",
+ "upd_notice": "Notice about your data",
+ "upd_messages": "Messages",
+ "upd_noMessages": "No messages yet.",
+ "upd_source": "Source: {source}",
+ "@upd_source": {
+  "placeholders": {
+   "source": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_topics": "Topics",
+ "upd_channels": "Where to send",
+ "upd_ch_app": "App",
+ "upd_ch_email": "Email",
+ "upd_ch_whatsapp": "WhatsApp",
+ "upd_t_career": "Career and job",
+ "upd_t_business": "Trade and business",
+ "upd_t_money": "Money",
+ "upd_t_family": "Family",
+ "upd_t_health_routine": "Health routine",
+ "upd_t_education": "Education",
+ "upd_t_property": "Property",
+ "upd_maxPerMonth": "Most messages in a month",
+ "upd_mercury": "Mercury retrograde notices",
+ "upd_pause": "Pause for 30 days",
+ "upd_pausedUntil": "Messages are paused until {date}.",
+ "@upd_pausedUntil": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_resume": "Resume",
+ "upd_deleteData": "Delete my data after my plan ends",
+ "upd_deleteAsk": "Your data will be deleted after a 48-hour notice.",
+ "upd_deleteOn": "Your data will be deleted on {date}.",
+ "@upd_deleteOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_keepMine": "Cancel the deletion",
+ "upd_memberAdd": "Start updates for this member",
+ "upd_memberPermission": "I have this person's permission to use their details.",
+ "upd_memberMinor": "The member is under 18",
+ "upd_memberContact": "Member's email or phone",
+ "upd_parentName": "Parent's name",
+ "upd_parentRelation": "Relation to the member",
+ "upd_parentNote": "As the parent, I consent for this child.",
+ "upd_memberInvited": "Invited; waiting for the member's consent.",
+ "upd_memberActive": "Updates are on.",
+ "upd_memberDeclined": "The member declined.",
+ "upd_memberWithdrawn": "Consent was withdrawn.",
+ "upd_noMembers": "Save a family member's kundli first.",
+ "upd_inviteSent": "The invitation was sent to the member's email or phone.",
+ "upd_inviteBy": "{inviter} invited you, for the chart of {about}.",
+ "@upd_inviteBy": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   },
+   "about": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sendCode": "Send me a code",
+ "upd_codeSent": "The code was sent.",
+ "upd_inviteCode": "6-digit code",
+ "upd_inviteTitle": "Family invitation",
+ "upd_inviteAgree": "I consent to messages based on my chart being prepared and sent to {inviter}.",
+ "@upd_inviteAgree": {
+  "placeholders": {
+   "inviter": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_inviteDone": "Thank you. Your consent is recorded.",
+ "upd_ask": "Ask",
+ "upd_askHint": "Your question",
+ "upd_answerEngine": "Written by the system",
+ "upd_answerAstrologer": "Reviewed by an astrologer",
+ "upd_answerWaiting": "The answer is being reviewed.",
+ "upd_answerFailed": "It could not be answered.",
+ "upd_gst": "Prices shown include GST.",
+ "upd_planSeva_about": "Updates in the app and by email, and a monthly digest.",
+ "upd_planSevaPlus_about": "Seva plus WhatsApp, birthday varshaphal, 6 written questions a year and muhurta.",
+ "upd_planFamily_about": "Seva Plus for up to 4 people in one account.",
+ "contactNeeded": "Enter the member's email address or phone number.",
+ "ownContact": "That is your own email or phone; enter the member's own.",
+ "contactUnreachable": "We could not send a message to that address now.",
+ "codeNeeded": "Enter the code that was sent to you."
 }

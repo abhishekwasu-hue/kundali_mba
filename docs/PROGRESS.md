@@ -83,3 +83,14 @@ Built: engine `capacity`, verdict tempering and `personality`; optional track-re
 en) with factor cards in the existing report, the answers, the detailed patrika and the app; the personality chapter
 "Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
 Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.
+
+## Change order 16: subscription updates (PROMPT_16, 2026-12-27)
+
+Built (flags off): dated events per profile with an importance score; messages in mr, hi and en with a monthly digest
+and a birthday PDF, held until the owner approves each template; delivery by inbox, push (FCM), email (SES) and
+WhatsApp (Meta Cloud API) with consents, STOP, unsubscribe, limits and fallback; plans, free month, pre-debit notices,
+receipts and skip; written questions; settings, family consent and deletion; admin dashboard, template review, send
+history and kill switches; app screens. Simulation: `docs/review/subscription_templates/simulation.md`. Module note:
+`docs/modules/D_subscriptions.md`. Open: B800-B894.
+
+Not done: no live call to Razorpay, SES, Meta, FCM or the stores; no astrologer, lawyer or native-speaker review.

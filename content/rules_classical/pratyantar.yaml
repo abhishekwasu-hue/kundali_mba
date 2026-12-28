@@ -500,7 +500,7 @@
   polarity: care
   themes: [body, finance]
   part: null
-  text: {en: 'Aches, bilious upsets and money loss may disturb a few weeks.', mr: 'काही आठवडे अंगदुखी, पित्त आणि पैशाचे नुकसान त्रास देऊ शकते.', hi: 'कुछ हफ़्ते बदन-दर्द, पित्त और धन-हानि सता सकती है।'}
+  text: {en: 'Aches, bilious upsets and some pressure on money may come for a few weeks.', mr: 'काही आठवडे अंगदुखी, पित्त आणि पैशाचा ताण जाणवू शकतो.', hi: 'कुछ हफ़्ते बदन-दर्द, पित्त और पैसों का दबाव महसूस हो सकता है।'}
   action: {en: Warm up before exertion and track your spending., mr: श्रमाआधी अंग गरम करा आणि खर्च नोंदवा., hi: मेहनत से पहले अंग गर्म करें और खर्च लिखें।}
   source: {work: BPHS, chapter: 61, verses: '64', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.ketu.ketu

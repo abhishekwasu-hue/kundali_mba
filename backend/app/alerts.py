@@ -14,6 +14,7 @@ from backend.app.flags import enabled
 from backend.app.notify import notify
 from backend.app.schemas import BirthData
 from backend.app.security import decrypt, encrypt
+from backend.updates.events import detect as events_of
 from engine import BirthInput, compute_chart
 from engine.transits import compute_transits
 
@@ -23,8 +24,14 @@ NOTICE_DAYS = 3  # how early the inbox is told
 SLOW = ("mars", "jupiter", "saturn", "rahu", "ketu")
 
 
-def upcoming(chart, today: date, days: int) -> list[dict]:
-    """Changes of the slow planets, Saturn's phases over the Moon and new sub-periods within `days`."""
+def upcoming(chart, today: date, days: int, *, detailed: bool = False, topics: tuple[str, ...] = (),
+             mercury: bool = False) -> list:  # fmt: skip
+    """Changes of the slow planets, Saturn's phases over the Moon and new sub-periods within `days`.
+
+    With `detailed`, the events of the subscription service instead (change order 16, S1): a list of
+    backend.updates.contract.Event, with houses, topics and importance for the chosen `topics`."""
+    if detailed:
+        return events_of(chart, today, days, topics, mercury=mercury)
     until = today + timedelta(days=days)
     transits = compute_transits(chart, today, years_ahead=2)
     events = [
