@@ -1,12 +1,11 @@
-"""C3.5: the person's own questions, the direct answer first. An answer the module marks private, and one about
-health, marriage or children, carries the block id "private": the copy made for sharing leaves those blocks out."""
+"""C3.5: the person's own questions, the direct answer first. An answer the module marks private carries the block
+id "private": the copy made for sharing leaves those blocks out."""
 
 from backend import i18n
 from backend.app.detailed.contract import Note, Rule
 
 from .. import common as c
 from .. import questions as answers
-from .. import share
 
 # the houses read for each topic of a question
 HOUSES = {"career": (10, 6, 2, 11), "travel": (12, 9, 3, 7), "business": (7, 10, 11, 3), "money": (2, 11, 5, 9),
@@ -38,7 +37,7 @@ def build(ctx):
         part += c.factor_cards(ctx, found["factors"])
         if found["limit_note"]:
             part.append(Note(text=found["limit_note"]))
-        if found["private"] or found["topic"] in share.QUESTION_TOPICS:
+        if found["private"]:
             for block in part:
                 block.id = "private"
         blocks += part

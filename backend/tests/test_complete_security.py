@@ -62,7 +62,7 @@ def test_the_validator_uses_the_same_list():
 
 
 def test_the_copy_to_share_has_no_private_block():
-    document = {"kind": "complete", "sections": [{"id": "questions", "blocks": [
+    document = {"kind": "detailed", "sections": [{"id": "houses", "blocks": [
         {"id": None, "text": "open"}, {"id": "private", "text": "secret"},
         {"id": None, "blocks": [{"id": "private", "text": "nested"}]}]}]}  # fmt: skip
     before = copy.deepcopy(document)

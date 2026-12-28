@@ -122,10 +122,14 @@ def windows(ctx, found: list[dict], title: str, headed: bool = True) -> list:
 
 
 def given(ctx, lines: list[str]) -> list:
-    """What the person told the order form, used where it bears."""
+    """What the person told the order form, used where it bears. Marked "typed": it never goes into the copy to
+    share (share.py)."""
     if not lines:
         return []
-    return [heading(own("detail_given", ctx.lang), 3, keep=True), *(Note(text=t) for t in lines)]
+    return [
+        heading(own("detail_given", ctx.lang), 3, keep=True, id="typed"),
+        *(Note(text=t, id="typed") for t in lines),
+    ]
 
 
 def places(ctx, found: list[tuple[str, int]], title: str) -> list:

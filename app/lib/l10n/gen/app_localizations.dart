@@ -10881,7 +10881,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharePdf.
   ///
   /// In en, this message translates to:
-  /// **'PDF to share, without health, marriage, children and private answers'**
+  /// **'Short copy to share (without health, marriage, children and your questions)'**
   String get sharePdf;
 
   /// No description provided for @p17Ai.

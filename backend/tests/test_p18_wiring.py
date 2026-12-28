@@ -1,8 +1,11 @@
 # ruff: noqa: F811 - fixtures imported from the other test files are parameter names here
 """PROMPT 18 with PROMPT 16 and 17: the plan tiers, the copies others see, export and erasure, the switches."""
 
+import copy
+import html
 import io
 import json
+import re
 import zipfile
 from datetime import timedelta
 from pathlib import Path
@@ -12,14 +15,14 @@ import yaml
 
 from backend import i18n
 from backend.app import db, privacy
-from backend.app.complete import common, share
+from backend.app.complete import builder, common, share
+from backend.app.detailed import render
 from backend.app.detailed.contract import dump
 from backend.app.money import billing, reports
 from backend.app.money import models as m
 from backend.app.money.routes import without_private
-from backend.tests import test_complete_render
 from backend.tests.test_complete_product import FORM, price, switch
-from backend.tests.test_complete_render import built, section
+from backend.tests.test_complete_render import section
 from backend.tests.test_consult import clock, ok, pair, start  # noqa: F401 - fixtures
 from backend.tests.test_money import (  # noqa: F401 - fixtures
     admin,
@@ -31,6 +34,7 @@ from backend.tests.test_money import (  # noqa: F401 - fixtures
     user,
 )
 from engine.complete.config import load
+from tools.export_complete_samples import context, fixtures
 
 API = "/api/v1"
 SECRETS = {"spouse_profession": "qzx-व्यवसाय", "children_birth_years": [2013], "marital_status": "married",
@@ -71,31 +75,54 @@ def test_the_discount_follows_the_tier_of_the_plan(client, admin, user, monkeypa
         assert billing.subscriber_discount(s, owner, item, 30000) == 0
 
 
+# typed into the order form; none of it, and no answer to it, may appear in the copy to share
+HOSTILE = {
+    "questions": ["qzx Should I file for divorce?", "qzx Will the IVF work, and my diabetes and depression?",
+                  "qzx घटस्फोट होईल का? ऑपरेशन कधी करावे?", "qzx तलाक के बाद बच्चे किसके पास रहेंगे?",
+                  "qzx Is my pregnancy safe before the surgery?"],
+    "education": "qzx-education", "profession": "qzx-profession", "current_role": "qzx-role",
+    "country": "qzx-country", "spouse_profession": "qzx-spousework", "employer_type": "both",
+    "family_business": {"kind": "qzx-kind", "run_by": "qzx-my husband", "wish": "join"},
+    "marital_status": "married", "children_birth_years": [2012], "abroad": "planning",
+    "events": [{"kind": "marriage", "year": 2009, "month": 2}, {"kind": "child_birth", "year": 2012, "month": 5}],
+}  # fmt: skip
+# a second list, written apart from the screen in share.py
+WORDS = re.compile(
+    r"\b(marriage|married|spouse|wife|husband|partner|partnership|child|children|pregnancy|health|illness|disease|"
+    r"divorce|surgery|diabetes|depression|ivf|relationship)\b|विवाह|शादी|पत्नी|जोडीदार|भागीदार|साझेदार|संतान|संतती|"
+    r"अपत्य|आरोग्य|स्वास्थ्य|सेहत|घटस्फोट|तलाक|गर्भ|मधुमेह|शस्त्रक्रिया|ऑपरेशन|डॉक्टर",
+    re.I,
+)
+BIRTHS = ("family_business", "married_with_children", "lives_abroad", "near_varga_cusp")
+
+
+def printed(document: dict) -> str:
+    """Every word of the printed copy: title, contents, headings, tables, charts, running heads."""
+    body = re.sub(r"<style\b.*?</style>", " ", render.render_html(document), flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", "\n", body))
+
+
 @pytest.mark.parametrize("lang", i18n.LANGS)
-def test_the_copy_to_share_holds_nothing_of_health_marriage_or_children(lang):
-    _, document = built(lang)
+@pytest.mark.parametrize("birth", BIRTHS)
+def test_the_copy_to_share_fails_closed(birth, lang):
+    fixture = fixtures()[birth]
+    fixture = fixture | {"input": fixture["input"] | {"complete": HOSTILE}}
+    document = dump(builder.compose(context(fixture, lang)))
+    before = copy.deepcopy(document)
     out = without_private(document)
+    assert document == before and "qzx" in printed(document)  # the buyer's copy is whole
+    text = printed(out)
+    assert "qzx" not in text
+    assert not (found := [x for x in text.split("\n") if share.SCREEN.search(x) or WORDS.search(x)]), found[:5]
     ids = [s["id"] for s in out["sections"]]
-    assert "health" not in ids and "family" not in ids
-    assert {"career", "income", "glance", "timeline", "questions"} <= set(ids)
-    hidden = {common.label("verdict", n, lang) for n in share.GLANCE}
+    assert set(ids) <= set(share.SECTIONS) and {"cover", "glance", "career", "income", "timeline"} <= set(ids)
+    assert all(s["blocks"] and s["blocks"][-1]["type"] != "heading" for s in out["sections"])
+    # the contents page numbers what is there, with no gap, and links nowhere else
+    html_text = render.render_html(out)
+    links = re.findall(r'<li><a href="#sec-([a-z_]+)">([^.<]+)\.', html_text)
+    assert [x[0] for x in links] == ids and [x[1] for x in links] == [i18n.num(n, lang) for n in range(1, len(ids) + 1)]
     table = next(b for b in section(out, "glance")["blocks"] if b["type"] == "table")
-    assert table["rows"] and not hidden & {r[0] for r in table["rows"]}
-    assert hidden & {r[0] for b in section(document, "glance")["blocks"] if b["type"] == "table" for r in b["rows"]}
-    subjects = {common.label("subject", n, lang) for n in share.TIMELINE}
-    for block in section(out, "timeline")["blocks"]:
-        assert block.get("text") != common.own("detail_events", lang)
-        assert not subjects & {r[2] for r in block.get("rows", [])}
-    assert section(document, "family")  # the buyer's own copy is as it was
-
-
-def test_answers_about_marriage_children_and_health_are_left_out_of_the_copy_to_share(monkeypatch):
-    asked = ["माझे लग्न कधी होईल?", "When will I have a child?", "How is my health?", "माझे करिअर कसे राहील?"]
-    monkeypatch.setattr(test_complete_render, "QUESTIONS", asked)
-    document = dump(test_complete_render.make("mr")[1])
-    assert all(q in str(section(document, "questions")) for q in asked)
-    shared = str(section(without_private(document), "questions"))
-    assert asked[3] in shared and not any(q in shared for q in asked[:3])
+    assert not {common.label("verdict", n, lang) for n in share.GLANCE_ROWS} & {r[0] for r in table["rows"]}
 
 
 def test_the_family_board_shows_nothing_of_the_form(client, user):

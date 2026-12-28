@@ -477,8 +477,8 @@ def order_pdf(
     request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$"),
     share: bool = False,
 ):  # fmt: skip
-    """`share`: a patrika to hand to others: without the blocks marked private and, for the complete patrika, without
-    what it says of health, marriage and children (backend/app/complete/share.py)."""
+    """`share`: a patrika to hand to others, without the blocks marked private. Of the complete patrika it is a short
+    copy without health, marriage, children and the person's questions (backend/app/complete/share.py)."""
     row, document = _document(db, me, order_id)
     if share and document.get("kind") in PATRIKAS:
         document = without_private(document)

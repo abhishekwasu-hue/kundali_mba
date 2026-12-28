@@ -1977,7 +1977,7 @@
   },
   "/api/v1/reports/orders/{order_id}/pdf": {
    "get": {
-    "description": "`share`: a patrika to hand to others: without the blocks marked private and, for the complete patrika, without\nwhat it says of health, marriage and children (backend/app/complete/share.py).",
+    "description": "`share`: a patrika to hand to others, without the blocks marked private. Of the complete patrika it is a short\ncopy without health, marriage, children and the person's questions (backend/app/complete/share.py).",
     "operationId": "order_pdf_api_v1_reports_orders__order_id__pdf_get",
     "parameters": [
      {
