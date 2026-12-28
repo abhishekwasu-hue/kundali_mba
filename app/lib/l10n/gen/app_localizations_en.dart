@@ -5691,7 +5691,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This credit pays for live consultations, and for reports and other digital items on Android and the website, not on iPhone.';
 
   @override
-  String get sharePdf => 'PDF to share, without private answers';
+  String get sharePdf => 'PDF to share, without health, marriage, children and private answers';
 
   @override
   String get p17Ai => 'AI';

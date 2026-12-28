@@ -5677,7 +5677,7 @@ class AppLocalizationsMr extends AppLocalizations {
       'ही रक्कम थेट सल्लामसलतीसाठी, आणि अहवालासारख्या डिजिटल गोष्टींसाठी अँड्रॉइड व वेबसाइटवर वापरता येते; आयफोनवर नाही.';
 
   @override
-  String get sharePdf => 'खाजगी उत्तरे वगळून शेअर करण्याची PDF';
+  String get sharePdf => 'आरोग्य, विवाह, संतती व खाजगी उत्तरे वगळून शेअर करण्याची PDF';
 
   @override
   String get p17Ai => 'AI';

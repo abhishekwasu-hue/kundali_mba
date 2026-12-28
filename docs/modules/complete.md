@@ -26,8 +26,9 @@ Detailed-patrika checks over this section list; scale-neutral words; a card unde
 before every verdict chapter; the sensitivity note once; dated rows as DD-MM-YYYY with a period or transit; words about
 relationships outside the marriage only in `questions`. Page count: `page_problems`.
 
-A private answer's blocks carry `id: "private"`. `GET /reports/orders/{id}/pdf?share=true` leaves them out (the
-app's "PDF to share" button); any later shared or family view must drop them too.
+Answers about health, marriage, children and outside the marriage carry `id: "private"`.
+`GET /reports/orders/{id}/pdf?share=true` (the app's "PDF to share" button) leaves them out, with the health and family
+chapters (`backend/app/complete/share.py`). Family views read no report; any later one must use `without_private`.
 
 ## Answer keys and review pack
 `tests/fixtures/complete/*.json`: a fictional birth, the form details, the report date, the expected direction of each

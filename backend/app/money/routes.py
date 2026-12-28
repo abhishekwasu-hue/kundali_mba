@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, or_, select
 
 from backend.app import heavy as load
+from backend.app.complete.share import shareable
 from backend.app.config import get_settings
 from backend.app.db import Profile, User, now
 from backend.app.deps import DB, Me, client_of, require, write_limit
@@ -457,7 +458,8 @@ def without_private(document: dict) -> dict:
     def kept(blocks: list) -> list:
         return [b | {"blocks": kept(b["blocks"])} if "blocks" in b else b for b in blocks if b.get("id") != "private"]
 
-    return document | {"sections": [s | {"blocks": kept(s["blocks"])} for s in document["sections"]]}
+    document = document | {"sections": [s | {"blocks": kept(s["blocks"])} for s in document["sections"]]}
+    return shareable(document) if document.get("kind") == "complete" else document
 
 
 def _detailed_pdf():
@@ -475,7 +477,8 @@ def order_pdf(
     request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$"),
     share: bool = False,
 ):  # fmt: skip
-    """`share`: a patrika to hand to others, without the blocks marked private (answers to private questions)."""
+    """`share`: a patrika to hand to others: without the blocks marked private and, for the complete patrika, without
+    what it says of health, marriage and children (backend/app/complete/share.py)."""
     row, document = _document(db, me, order_id)
     if share and document.get("kind") in PATRIKAS:
         document = without_private(document)

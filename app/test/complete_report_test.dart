@@ -306,5 +306,7 @@ void main() {
     await tap(tester, find.byKey(const ValueKey('read_o1')));
     expect(find.text('संपूर्ण महापत्रिका'), findsOneWidget);
     expect(find.text('करिअर: चांगले.'), findsOneWidget);
+    // a copy to share is always offered: it leaves out health, marriage and children
+    expect(find.byIcon(Icons.share_outlined), findsOneWidget);
   });
 }

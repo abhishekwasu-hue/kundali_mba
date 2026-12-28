@@ -5676,7 +5676,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह राशि सीधे परामर्श में, और रिपोर्ट जैसी डिजिटल चीज़ों के लिए एंड्रॉइड व वेबसाइट पर लगती है; आईफ़ोन पर नहीं।';
 
   @override
-  String get sharePdf => 'निजी उत्तरों के बिना साझा करने वाली PDF';
+  String get sharePdf => 'स्वास्थ्य, विवाह, संतान और निजी उत्तरों के बिना साझा करने वाली PDF';
 
   @override
   String get p17Ai => 'AI';

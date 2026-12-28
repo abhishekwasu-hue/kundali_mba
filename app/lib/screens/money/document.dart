@@ -65,9 +65,12 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  bool get _hasPrivate => (widget.document['sections'] as List).any(
-    (s) => ((s as Map)['blocks'] as List).any((b) => (b as Map)['id'] == 'private'),
-  );
+  // the complete patrika always has health and family chapters, which the copy to share leaves out
+  bool get _hasPrivate =>
+      widget.document['kind'] == 'complete' ||
+      (widget.document['sections'] as List).any(
+        (s) => ((s as Map)['blocks'] as List).any((b) => (b as Map)['id'] == 'private'),
+      );
 
   Future<void> _download({bool share = false}) => run(() async {
     final bytes = await ref
