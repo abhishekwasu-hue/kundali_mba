@@ -33,3 +33,12 @@ Reviewers were fresh agents that did not write the code: one for the report cont
 - Age limits are our own defaults (B1105) and need the owner's confirmation.
 - The private detector and validators are word based and will miss some wordings.
 - The common ashtakavarga table is missing (B1020). Fixture expected values come from the engine, not from an astrologer. No native-speaker review.
+
+## Integration review (merge with change orders 16 and 17)
+| Finding | Fix |
+|---|---|
+| Questions about health, marriage and children that the topic check missed were printed in the copy to share | The copy to share holds no question, answer or typed text |
+| Dasha, house, transit, yoga and planet chapters still spoke of marriage, children and health | Only listed sections are kept, and each remaining line is screened in mr, hi and en |
+| The order-form comparison table stayed in the copy | Marked as typed and dropped |
+
+Re-review: mergeable. Open (B1052): a word list cannot catch every indirect wording, and the copy to share is much shorter than the buyer's.

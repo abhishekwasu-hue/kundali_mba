@@ -2457,6 +2457,7 @@
  "paymentReceipt": "The receipt for your payment is ready.",
  "renewalSkipped": "The next renewal will be skipped.",
  "sampleEnding": "Your free month ends soon. Choose a plan if you want to continue.",
+ "sampleEnded": "Your free month has ended. Choose a plan if you want to continue.",
  "questionAnswered": "The answer to your question is ready.",
  "memberInvite": "You are invited to join a family plan.",
  "dataDeletionNotice": "Your data will be deleted after 48 hours.",

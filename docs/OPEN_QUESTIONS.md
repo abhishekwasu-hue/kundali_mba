@@ -657,6 +657,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B816 | No message is planned in the last 6 days of a month (it goes early), so the next digest stays 7 days away. A day-of notice can thus come up to 6 days before the day; its text names the date. | As built. | Owner. |
 | B817 | Every WhatsApp template ends with the disclaimer, the utility notices too; Meta's sign-in code text is fixed. Meta may re-class a utility template for it. | As built. | Owner: watch Meta's review. |
 
+<<<<<<< HEAD
 ## Change order 18: complete patrika (engine part)
 
 | # | Question | Default | Who |
@@ -695,3 +696,13 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1102 | C4.3 gives no amount for the lower weight; the shashtiamsa lagna changes every few minutes, so it is nearly always near a boundary. | A division near its boundary counts half (`sensitivity.low_weight`) in Vimshopaka and node strengths, and a doubtful D10 does not tip the career reading. | Astrologer |
 | B1103 | C4.2 keeps only the factors that fired on past events, C3.1 says a promotion window needs AD/PD lords and the double transit. | A promotion window always needs AD, PD and double transit, plus any other factor that fired. | Astrologer |
 | B1104 | A person who has children: should birth windows still be printed? | No: with a child count or birth years given, no birth windows are printed; past 45 at the window's date none are printed either. | Owner |
+=======
+## Integration of change order 16 and PROMPT 17
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B1000 | In a distress quiet period, what does a WhatsApp question get? | The care message, for every text that is not small talk; no question is counted or offered. The app still answers a question that shows no distress. | Owner and counsellor. |
+| B1001 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
+| B1002 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
+
+>>>>>>> claude/prompt17

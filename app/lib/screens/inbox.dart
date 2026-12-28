@@ -78,6 +78,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
       'renewalReminder',
       'renewalSkipped',
       'sampleEnding',
+      'sampleEnded',
       'dataDeletionNotice',
     ].contains(n['code'])) {
       context.push('/updates');

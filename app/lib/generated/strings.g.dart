@@ -1533,6 +1533,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'paymentReceipt' => l.paymentReceipt,
       'renewalSkipped' => l.renewalSkipped,
       'sampleEnding' => l.sampleEnding,
+      'sampleEnded' => l.sampleEnded,
       'questionAnswered' => l.questionAnswered,
       'memberInvite' => l.memberInvite,
       'dataDeletionNotice' => l.dataDeletionNotice,

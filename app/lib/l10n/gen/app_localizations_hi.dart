@@ -5157,6 +5157,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sampleEnding => 'आपका मुफ़्त महीना जल्द पूरा होगा। आगे जारी रखना हो तो कोई योजना चुनें।';
 
   @override
+  String get sampleEnded => 'आपका मुफ़्त महीना पूरा हो गया है। आगे जारी रखना हो तो कोई योजना चुनें।';
+
+  @override
   String get questionAnswered => 'आपके प्रश्न का उत्तर तैयार है।';
 
   @override

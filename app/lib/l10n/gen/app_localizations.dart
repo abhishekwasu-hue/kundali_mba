@@ -9888,6 +9888,12 @@ abstract class AppLocalizations {
   /// **'Your free month ends soon. Choose a plan if you want to continue.'**
   String get sampleEnding;
 
+  /// No description provided for @sampleEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free month has ended. Choose a plan if you want to continue.'**
+  String get sampleEnded;
+
   /// No description provided for @questionAnswered.
   ///
   /// In en, this message translates to:

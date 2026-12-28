@@ -645,7 +645,13 @@ def inbound(db: Session, sender: str, message_id: str, text: str, at: datetime |
     # every text of a customer is screened, whatever is open (a STOP too): distress starts the quiet period
     distress = user is not None and guard.screen_user_text(db, user.id, text).distress
     if _is_stop(text):
-        return _stop(db, user, phone, at)
+        _stop(db, user, phone, at)
+        in_care = user is not None and (distress or contract._part("subscription").in_distress(text))
+        if in_care and contract.channel_open(db, "whatsapp"):
+            _count_reply(db, phone, at)
+            care = i18n.t("careMessage", contract.preferences(db, user.id).lang)
+            _send_text(db, _reply_row(user, "care", at), phone, care)
+        return
     if user is None:
         return db.commit()
     contact = contact_of(db, user.id, phone)
