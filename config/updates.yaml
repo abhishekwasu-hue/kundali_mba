@@ -54,8 +54,6 @@ whatsapp:
   service_free_replies_per_month: 1000  # per number; counted in admin, confirm Meta's current rule
   window_hours: 24
   stop_words: ["stop", "unsubscribe", "थांबवा", "रोको"]  # as the first word of a message
-  # While a question waits for a yes, a short message with no question word never replaces it.
-  short_reply_words: 4
   confirm_words: ["yes", "y", "yeah", "yep", "yup", "sure", "haan", "han", "हो", "होय", "हाँ", "हां"]
   polite_words: ["ok", "okay", "please", "pls", "plz", "sir", "madam", "ji", "कृपया", "जी", "सर"]  # beside a yes
   decline_words: ["no", "nope", "nahi", "नको", "नाही", "नहीं"]  # drops the waiting question
@@ -63,10 +61,6 @@ whatsapp:
   small_talk_words: ["k", "thanks", "thank", "you", "thankyou", "fine", "great", "good", "nice", "hi", "hello",
                      "namaste", "so", "much", "very", "धन्यवाद", "आभार", "ठीक", "आहे", "बरं", "बरे", "चालेल", "छान",
                      "नमस्कार", "शुक्रिया", "है", "ना", "अच्छा", "नमस्ते", "बढ़िया"]
-  question_words: ["when", "what", "why", "how", "which", "who", "where", "कधी", "केव्हा", "काय", "का", "कसा", "कशी",
-                   "कसे", "कोण", "कोणता", "कोणती", "कुठे", "किती", "कब", "क्या", "क्यों", "कैसे", "कैसा", "कौन",
-                   "कौनसा", "किस", "कहाँ", "कितना", "कितने"]
-  question_openers: ["will", "should", "can", "could", "would", "shall", "is", "am", "are", "do", "does"]
   replies_per_hour: 5  # to one person
 
 send:

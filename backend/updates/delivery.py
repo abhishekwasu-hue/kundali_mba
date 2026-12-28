@@ -511,16 +511,6 @@ def _is_confirm(text: str) -> bool:
         w in cfg["confirm_words"] or w in cfg["polite_words"] for w in words)  # fmt: skip
 
 
-def _is_short_reply(text: str) -> bool:
-    """A few words that ask nothing: never taken as a new question while one is waiting."""
-    words, cfg = _words(text), config()["whatsapp"]
-    if len(words) > cfg["short_reply_words"]:
-        return False
-    if not words:
-        return True
-    return "?" not in text and words[0] not in cfg["question_openers"] and not set(words) & set(cfg["question_words"])
-
-
 def _is_small_talk(text: str) -> bool:
     """Thanks, "ok", greetings, a yes or no, a lone emoji: not a question."""
     cfg = config()["whatsapp"]
@@ -617,19 +607,20 @@ def _reply_to(db: Session, user: User, contact: WhatsAppContact, message_id: str
     if waiting and _is_decline(text):
         contact.pending_enc = contact.pending_at = None
         return ""
-    again = waiting and _is_short_reply(text)  # ask for the yes again; the question stays
-    if not again and _is_small_talk(text):
+    if not waiting and _is_small_talk(text):
         return ""
     if _throttled(db, user.id, at):
         return ""
+    # A waiting question is never replaced: whatever else arrives, the same question is asked about again. To ask a
+    # different one the person first says no.
+    asked = decrypt(contact.pending_enc) if waiting else {"text": text, "key": message_id}
     left = questions.quota_of(db, user.id) - questions.used_questions(db, user.id)
     if left <= 0:  # nothing can be counted: the reply says why
-        asked = decrypt(contact.pending_enc)["text"] if again else text
-        return contract.ask_question(db, user.id, asked, key=message_id, channel="whatsapp")
-    if not again:
-        contact.pending_enc, contact.pending_at = encrypt({"text": text, "key": message_id}), at
+        return contract.ask_question(db, user.id, asked["text"], key=message_id, channel="whatsapp")
+    if not waiting:
+        contact.pending_enc, contact.pending_at = encrypt(asked), at
     lang = contract.preferences(db, user.id).lang
-    return contract.text("delivery", "confirmQuestion", lang).format(left=left)
+    return contract.text("delivery", "confirmQuestion", lang).format(left=left, question=asked["text"][:200])
 
 
 def inbound(db: Session, sender: str, message_id: str, text: str, at: datetime | None = None) -> None:

@@ -787,14 +787,22 @@ def test_a_short_reply_asks_for_the_yes_again_and_keeps_the_question(client, mon
     assert asked == ["When will my marriage happen?"]
 
 
-@pytest.mark.parametrize("new", ["job kab", "नोकरी कधी", "will it settle", "tell me about my work this year"])
-def test_a_new_question_replaces_the_waiting_one(client, monkeypatch, new):
+@pytest.mark.parametrize("other", ["नौकरी कब", "do it", "will do", "thank you for your reply", "can ask", "is ok",
+                                   "हो का", "tell me about my work this year"])  # fmt: skip
+def test_a_waiting_question_is_never_replaced(client, monkeypatch, other):
     asked = waiting_question(client, monkeypatch)
-    if new == "job kab":
-        new = "नौकरी कब"
-    inbound(client, new, mid="wamid.new")
+    inbound(client, other, mid="wamid.other")
+    assert "When will my marriage happen?" in whatsapp.FAKE.posted[-1]["text"]["body"]
     inbound(client, "yes", mid="wamid.yes")
-    assert asked == [new]
+    assert asked == ["When will my marriage happen?"]
+
+
+def test_after_a_no_another_question_can_be_asked(client, monkeypatch):
+    asked = waiting_question(client, monkeypatch)
+    inbound(client, "no", mid="wamid.no")
+    inbound(client, "When will work settle?", mid="wamid.new")
+    inbound(client, "yes", mid="wamid.yes")
+    assert asked == ["When will work settle?"]
 
 
 def test_a_no_drops_the_waiting_question(client, monkeypatch):
