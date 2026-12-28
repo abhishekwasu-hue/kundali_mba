@@ -410,3 +410,24 @@ def test_a_costly_remedy_note_promises_practices_only_when_there_are_some(client
 
     notes = second_opinion.check(None, "Buy an expensive stone to fix it.", "en", datetime(2027, 1, 1).date())[1]
     assert "free practices" not in notes[0]
+
+
+def test_the_edges_of_a_booking_that_nothing_must_happen_to(client, user, pandit):
+    headers, partner_id, ident = accepted(client, user, pandit)
+    with db.session() as s:
+        found = s.get(ServiceBooking, ident)
+        service.on_unrefunded(s, found.order_id)  # it was never refunded
+        assert found.status == "accepted"
+        # a visit of a partner who is no astrologer any more earns nothing yet
+        found.kind = "in_person"
+        assert service.accrue(s, found, now()) is False
+        # a moderator says the same twice, and a role the partner no longer has is not counted
+        from backend.app.booking.models import BookingRating
+
+        rating = BookingRating(booking_id=ident, partner_id=partner_id, user_id=found.user_id, stars=4,
+                               role="astrologer")  # fmt: skip
+        s.add(rating)
+        s.flush()
+        service.moderate_rating(s, rating, "pending")
+        service.moderate_rating(s, rating, "published")
+        assert rating.status == "published"
