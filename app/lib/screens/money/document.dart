@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../charts/doc_chart.dart';
+import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -10,7 +11,7 @@ import '../pages.dart';
 import 'common.dart';
 import 'reports.dart';
 
-/// A detailed report, one section at a time. Every string of the document is already in the report's language.
+/// A detailed or complete report, one section at a time. Every string of the document is already in the report's language.
 class DocumentScreen extends ConsumerWidget {
   const DocumentScreen({super.key, required this.orderId});
 
@@ -19,13 +20,20 @@ class DocumentScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
-    return Shell(
-      title: l.reportDetailed,
-      child: AccountGate(
-        builder: (context) => Loader<Map<String, dynamic>>(
-          id: orderId,
-          load: () => ref.read(apiProvider).read('/reports/orders/$orderId/document', auth: true),
-          builder: (context, document) => _Reader(orderId: orderId, document: document),
+    String? kind;
+    return StatefulBuilder(
+      builder: (context, setTitle) => Shell(
+        title: kind == null ? l.paidReports : lookup(l, itemKey('report', kind)),
+        child: AccountGate(
+          builder: (context) => Loader<Map<String, dynamic>>(
+            id: orderId,
+            load: () async {
+              final document = await ref.read(apiProvider).read('/reports/orders/$orderId/document', auth: true);
+              if (context.mounted) setTitle(() => kind = '${document['kind'] ?? 'detailed'}');
+              return document;
+            },
+            builder: (context, document) => _Reader(orderId: orderId, document: document),
+          ),
         ),
       ),
     );
@@ -57,9 +65,18 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<void> _download() => run(() async {
-    final bytes = await ref.read(apiProvider).download('/reports/orders/${widget.orderId}/pdf');
-    await ref.read(savePdfProvider)(bytes, 'report-detailed.pdf');
+  // the complete patrika always has health and family chapters, which the copy to share leaves out
+  bool get _hasPrivate =>
+      widget.document['kind'] == 'complete' ||
+      (widget.document['sections'] as List).any(
+        (s) => ((s as Map)['blocks'] as List).any((b) => (b as Map)['id'] == 'private'),
+      );
+
+  Future<void> _download({bool share = false}) => run(() async {
+    final bytes = await ref
+        .read(apiProvider)
+        .download('/reports/orders/${widget.orderId}/pdf', query: share ? {'share': 'true'} : null);
+    await ref.read(savePdfProvider)(bytes, 'report-${widget.document['kind'] ?? 'detailed'}.pdf');
   });
 
   @override
@@ -81,6 +98,14 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
           icon: const Icon(Icons.picture_as_pdf_outlined),
           label: Text(l.downloadPdf),
         ),
+        if (_hasPrivate) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: busy ? null : () => _download(share: true),
+            icon: const Icon(Icons.share_outlined),
+            label: Text(l.sharePdf),
+          ),
+        ],
         const SizedBox(height: 12),
         DropdownButtonFormField<int>(
           key: ValueKey('contents_$_section'),

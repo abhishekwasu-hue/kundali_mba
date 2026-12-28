@@ -118,19 +118,21 @@ def _empty(block: dict) -> bool:
     return False
 
 
-def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None) -> list[str]:
+def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,
+             section_ids: tuple[str, ...] = SECTION_IDS,
+             optional: tuple[str, ...] = ("lalkitab",)) -> list[str]:  # fmt: skip
     """`document` is contract.dump(...). `private` holds the person's own words (name, place), which are not
     scanned."""
     resolves = resolves or resolver()
     lang, problems = document["lang"], []
     present = [s["id"] for s in document["sections"]]
-    for section_id in SECTION_IDS:
+    for section_id in section_ids:
         off = not document["modules"].get(section_id, True)
         if off and section_id in present:
             problems.append(f"switched-off section present: {section_id}")
-        elif not off and section_id not in present and section_id != "lalkitab":
+        elif not off and section_id not in present and section_id not in optional:
             problems.append(f"missing section: {section_id}")
-    if present != sorted(set(present), key=SECTION_IDS.index):
+    if present != sorted(set(present), key=section_ids.index):
         problems.append("sections out of order or repeated")
     for section in document["sections"]:
         where = section["id"]

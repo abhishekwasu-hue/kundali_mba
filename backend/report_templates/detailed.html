@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ t("reportDetailed") }}: {{ doc.name }}</title>
+<title>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}: {{ doc.name }}</title>
 <style>
 {{ font_css }}
 :root { --text: #1D2040; --muted: #555A78; --line: #C9C3B6; --primary: #A9540B; --teal: #00727F;
@@ -32,7 +32,8 @@ section + section { break-before: page; }
 .intro, .system { border: 1.5px solid var(--teal); border-radius: 6px; padding: 6px 10px; margin: 0 0 .8em; break-inside: avoid; }
 .intro strong { color: var(--teal); }
 .system { border-style: dashed; border-color: var(--primary); font-weight: 700; }
-.scroll { overflow-x: auto; margin: .5em 0; }
+.scroll { margin: .5em 0; }
+@media screen { .scroll { overflow-x: auto; } }  /* a scroll box cannot be split across printed pages */
 table { border-collapse: collapse; width: 100%; }
 caption { text-align: left; font-weight: 700; padding: 2px 0; break-after: avoid; }
 thead { display: table-header-group; break-inside: avoid; break-after: avoid; }
@@ -86,7 +87,11 @@ tr.marked td:first-child::before { content: "● "; }
 .factor { border: 1px solid var(--line); border-left: 4px dashed var(--low); border-radius: 4px; padding: 2px 8px; margin: .4em 0 .6em; }
 .factor p { margin: .15em 0; }
 .factor .lbl { font-weight: 700; color: var(--teal); }
-.factor.again { break-inside: avoid; border-left-style: dotted; }
+.factor.again { border-left-style: dotted; }
+.factor { break-inside: avoid; }
+.nw { white-space: nowrap; }
+/* a section does not end with a lone line or card on its last page: the block before it goes along */
+section > div:last-of-type > div:last-child { break-before: avoid; }
 .dense .factor { padding: 0 6px; margin: 1px 0 3px; border-left-width: 3px; font-size: .95em; line-height: 1.25; }
 .dense .factor p { margin: 0; }
 .collapse { font-size: .82em; border-top: 1px dotted var(--line); padding-top: 3px; margin: .6em 0; }
@@ -188,7 +193,7 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 {% if b.type == "heading" %}
   {% if b.level == 2 %}<h3>{{ b.text }}</h3>{% else %}<h4>{{ b.text }}</h4>{% endif %}
 {% elif b.type == "note" %}
-  <p>{{ b.text }}</p>
+  <p>{{ nw(b.text) }}</p>
 {% elif b.type == "rule" %}
   {% if b.dense %}{{ compact(b, []) }}{% else %}{{ rule(b) }}{% endif %}
 {% elif b.type == "factor" %}
@@ -227,19 +232,19 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
     <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
   </div>
 {% elif b.type == "kv" %}
-  <table class="kv"><tbody>{% for k, v in b.rows %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>
+  <table class="kv"><tbody>{% for k, v in b.rows %}<tr><th>{{ k }}</th><td>{{ nw(v) }}</td></tr>{% endfor %}</tbody></table>
 {% elif b.type == "table" %}
   {% set n = b["head"] | length %}
   <div class="scroll">
-  <table class="{{ 'short ' if b.rows | length <= 14 else '' }}{{ 'cols-14' if n >= 14 else 'cols-10' if n >= 10 else 'cols-7' if n >= 7 else '' }}">
+  <table class="{{ 'short ' if short(b.rows) else '' }}{{ 'cols-14' if n >= 14 else 'cols-10' if n >= 10 else 'cols-7' if n >= 7 else '' }}">
     {% if b.caption %}<caption>{{ b.caption }}</caption>{% endif %}
     <thead><tr>{% for h in b["head"] %}<th>{{ h }}</th>{% endfor %}</tr></thead>
     <tbody>
     {% for row in b.rows %}
       <tr{% if loop.index0 in b.marked %} class="marked"{% endif %}>
       {% for cell in row %}
-        {% if cell is mapping %}<td{% if cell.tone %} class="{{ cell.tone }}"{% endif %}>{% if cell.tone %}{{ tones[cell.tone] }} {% endif %}{{ cell.v }}</td>
-        {% else %}<td>{{ cell }}</td>{% endif %}
+        {% if cell is mapping %}<td{% if cell.tone %} class="{{ cell.tone }}"{% endif %}>{% if cell.tone %}{{ tones[cell.tone] }} {% endif %}{{ nw(cell.v) }}</td>
+        {% else %}<td>{{ nw(cell) }}</td>{% endif %}
       {% endfor %}
       </tr>
     {% endfor %}
@@ -284,11 +289,11 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 {% endmacro %}
 
 {% if not doc.sections or doc.sections[0].id != "cover" %}
-<section class="cover"><h1>{{ t("reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{{ toc() }}</section>
+<section class="cover"><h1>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{{ toc() }}</section>
 {% endif %}
 {% for s in doc.sections %}
 <section id="sec-{{ s.id }}"{% if s.id == "cover" %} class="cover"{% endif %}>
-  {% if s.id == "cover" %}<h1>{{ t("reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{% else %}<h2>{{ num(loop.index) }}. {{ s.title }}</h2>{% endif %}
+  {% if s.id == "cover" %}<h1>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{% else %}<h2>{{ num(loop.index) }}. {{ s.title }}</h2>{% endif %}
   {% if s.system %}<p class="system">{{ t("dpSeparateSystem") }}</p>{% endif %}
   {% if s.intro %}<div class="intro"><strong>{{ t("dpWhatTells") }}</strong>{% for line in s.intro %}<p>{{ line }}</p>{% endfor %}</div>{% endif %}
   {% set keyed = [] %}

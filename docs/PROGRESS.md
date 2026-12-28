@@ -112,3 +112,17 @@ history and kill switches; app screens. Simulation: `docs/review/subscription_te
 `docs/modules/D_subscriptions.md`. Open: B800-B894.
 
 Not done: no live call to Razorpay, SES, Meta, FCM or the stores; no astrologer, lawyer or native-speaker review.
+
+## Change order 18: complete patrika (PROMPT_18, 2026-12-27)
+
+Built: the complete patrika (95-105 A4 pages, flag `report_complete` off, not on sale until a price is set): chapter
+generators and one window engine (`engine/complete/`), builder with page budget, question answers, optional order-form
+details in the app, C4 validators, six fictional answer-key charts (`tests/fixtures/complete/`, page count checked in
+CI) and the review pack `docs/review/complete_patrika/`. Contract: `docs/modules/complete.md`.
+
+Owner tasks: set the price, store product ids and subscriber discount (`config/report_complete.yaml`, `product`);
+read the six Marathi PDFs and the Hindi and English one; give the common ashtakavarga table if it is to be printed
+beside the BPHS one (B1020); have an astrologer confirm the answer keys and the B1000-B1006 and B1030 defaults.
+
+Not done: PROMPT 17's shared and family views must drop the blocks marked "private" (B1052). No astrologer has checked
+the rules and no native speaker the Marathi and Hindi.

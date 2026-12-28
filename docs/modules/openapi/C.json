@@ -1926,7 +1926,7 @@
   },
   "/api/v1/reports/orders/{order_id}/document": {
    "get": {
-    "description": "The detailed patrika as data, for the app to draw. Other reports are read as PDF.",
+    "description": "The detailed or complete patrika as data, for the app to draw. Other reports are read as PDF.",
     "operationId": "order_document_api_v1_reports_orders__order_id__document_get",
     "parameters": [
      {
@@ -1977,6 +1977,7 @@
   },
   "/api/v1/reports/orders/{order_id}/pdf": {
    "get": {
+    "description": "`share`: a patrika to hand to others, without the blocks marked private. Of the complete patrika it is a short\ncopy without health, marriage, children and the person's questions (backend/app/complete/share.py).",
     "operationId": "order_pdf_api_v1_reports_orders__order_id__pdf_get",
     "parameters": [
      {
@@ -1997,6 +1998,16 @@
        "pattern": "^(light|dark)$",
        "title": "Theme",
        "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "share",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Share",
+       "type": "boolean"
       }
      },
      {

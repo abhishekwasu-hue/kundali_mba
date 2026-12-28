@@ -1,0 +1,143 @@
+# Change order 18: labels, table words and shared sentences of the complete patrika. label_* are names.
+label_level_strong: {mr: "भक्कम", hi: "मज़बूत", en: "strong"}
+label_level_good: {mr: "चांगला", hi: "अच्छा", en: "good"}
+label_level_moderate: {mr: "मध्यम", hi: "मध्यम", en: "moderate"}
+label_level_weak: {mr: "सांभाळण्याजोगा", hi: "सँभालने योग्य", en: "needs tending"}
+label_mark_opportunity: {mr: "संधी", hi: "अवसर", en: "opportunity"}
+label_mark_plan_ahead: {mr: "आधी नियोजन", hi: "पहले से योजना", en: "plan ahead"}
+label_mark_care: {mr: "काळजीपूर्वक", hi: "सावधानी से", en: "care"}
+label_source_dasha_transit: {mr: "दशा आणि गोचर", hi: "दशा और गोचर", en: "dasha and transit"}
+label_source_dasha: {mr: "दशा", hi: "दशा", en: "dasha"}
+label_source_transit: {mr: "गोचर", hi: "गोचर", en: "transit"}
+label_section_cover: {mr: "अनुक्रमणिका", hi: "अनुक्रमणिका", en: "Contents"}
+label_section_glance: {mr: "एका दृष्टीत", hi: "एक नज़र में", en: "At a glance"}
+label_section_basic: {mr: "मूलभूत माहिती", hi: "मूल जानकारी", en: "Basic details"}
+label_section_charts: {mr: "मुख्य कुंडल्या आणि ग्रहस्थिती", hi: "मुख्य कुंडलियाँ और ग्रह स्थिति", en: "Main charts and planets"}
+label_section_vargas: {mr: "षोडशवर्ग", hi: "षोडशवर्ग", en: "Sixteen divisional charts"}
+label_section_relations: {mr: "ग्रहमैत्री आणि दृष्टी", hi: "ग्रह मैत्री और दृष्टि", en: "Friendships and aspects"}
+label_section_strength: {mr: "ग्रहबळ", hi: "ग्रह बल", en: "Planetary strength"}
+label_section_ashtakavarga: {mr: "अष्टकवर्ग", hi: "अष्टकवर्ग", en: "Ashtakavarga"}
+label_section_yogas: {mr: "योग आणि दोष", hi: "योग और दोष", en: "Yogas and doshas"}
+label_section_dashas: {mr: "दशा", hi: "दशाएँ", en: "Dashas"}
+label_section_dasha_phala: {mr: "दशाफल", hi: "दशाफल", en: "Results of the periods"}
+label_section_jaimini: {mr: "जैमिनी विचार", hi: "जैमिनी विचार", en: "Jaimini"}
+label_section_saturn: {mr: "साडेसाती आणि अष्टम शनी", hi: "साढ़ेसाती और अष्टम शनि", en: "Sade Sati and Ashtama Shani"}
+label_section_transits: {mr: "सध्याचे गोचर", hi: "वर्तमान गोचर", en: "Transits now"}
+label_section_varshaphal: {mr: "वर्षफल", hi: "वर्षफल", en: "Annual chart"}
+label_section_nature: {mr: "स्वभाव आणि घडण", hi: "स्वभाव और बनावट", en: "Your nature"}
+label_section_career: {mr: "करिअर, बढती आणि परदेश", hi: "करियर, पदोन्नति और विदेश", en: "Career, promotion and abroad"}
+label_section_income: {mr: "उत्पन्नाचे मार्ग, व्यवसाय आणि व्यापार", hi: "आय के मार्ग, व्यवसाय और व्यापार", en: "Income, business and trading"}
+label_section_family: {mr: "विवाह आणि कुटुंब", hi: "विवाह और परिवार", en: "Marriage and family"}
+label_section_wealth: {mr: "संपत्ती, मालमत्ता आणि गुंतवणुकीचा काळ", hi: "धन, संपत्ति और निवेश का समय", en: "Wealth, property and timing"}
+label_section_health: {mr: "आरोग्यपूरक दिनचर्या आणि मन", hi: "सेहतमंद दिनचर्या और मन", en: "Health, mind and routine"}
+label_section_houses: {mr: "बारा भावांनुसार जीवन", hi: "बारह भावों से जीवन", en: "Life areas by house"}
+label_section_planets: {mr: "ग्रहांनुसार विचार", hi: "ग्रहों के अनुसार विचार", en: "Planet by planet"}
+label_section_questions: {mr: "तुमचे प्रश्न", hi: "आपके प्रश्न", en: "Your questions"}
+label_section_timeline: {mr: "पंधरा वर्षांचा कालपट", hi: "पंद्रह वर्षों की समय-रेखा", en: "Fifteen year timeline"}
+label_section_remedies: {mr: "उपाय", hi: "उपाय", en: "Remedies"}
+label_section_kp: {mr: "केपी पद्धत", hi: "केपी पद्धति", en: "KP system"}
+label_section_lalkitab: {mr: "लाल किताब", hi: "लाल किताब", en: "Lal Kitab"}
+label_section_glossary: {mr: "पद्धत, आधार आणि शब्दार्थ", hi: "पद्धति, आधार और शब्दार्थ", en: "Method, sources and glossary"}
+label_col_matter: {mr: "विषय", hi: "विषय", en: "Matter"}
+label_col_verdict: {mr: "निष्कर्ष", hi: "निष्कर्ष", en: "Reading"}
+label_col_key_date: {mr: "महत्त्वाची तारीख", hi: "महत्वपूर्ण तारीख", en: "Key date"}
+label_col_period: {mr: "दशा कालावधी", hi: "दशा अवधि", en: "Dasha period"}
+label_col_from: {mr: "पासून", hi: "से", en: "From"}
+label_col_to: {mr: "पर्यंत", hi: "तक", en: "To"}
+label_col_mark: {mr: "खूण", hi: "संकेत", en: "Mark"}
+label_col_source: {mr: "आधार", hi: "आधार", en: "Source"}
+label_col_reason: {mr: "कारण", hi: "कारण", en: "Reason"}
+label_col_action: {mr: "काय करावे", hi: "क्या करें", en: "What to do"}
+label_col_rank: {mr: "क्रम", hi: "क्रम", en: "Rank"}
+label_col_stream: {mr: "उत्पन्नाचा मार्ग", hi: "आय का मार्ग", en: "Income stream"}
+label_col_asset: {mr: "मालमत्तेचा प्रकार", hi: "संपत्ति का प्रकार", en: "Kind of asset"}
+label_col_event: {mr: "घटना", hi: "घटना", en: "Event"}
+label_col_running: {mr: "चालू दशा", hi: "चल रही दशा", en: "Period running"}
+label_col_fired: {mr: "जुळलेले घटक", hi: "मिले हुए घटक", en: "Factors that fired"}
+label_col_field: {mr: "बाब", hi: "विषय", en: "Item"}
+label_col_ours: {mr: "आमची गणना", hi: "हमारी गणना", en: "Our value"}
+label_col_theirs: {mr: "दुसरी गणना", hi: "दूसरी गणना", en: "Other value"}
+label_col_match: {mr: "जुळते का", hi: "मेल खाता है", en: "Match"}
+label_col_minutes: {mr: "मिनिटे", hi: "मिनट", en: "Minutes"}
+label_yes: {mr: "होय", hi: "हाँ", en: "yes"}
+label_no: {mr: "नाही", hi: "नहीं", en: "no"}
+label_factor_md: {mr: "महादशा", hi: "महादशा", en: "mahadasha"}
+label_factor_ad: {mr: "अंतर्दशा", hi: "अंतर्दशा", en: "antardasha"}
+label_factor_pd: {mr: "प्रत्यंतर दशा", hi: "प्रत्यंतर दशा", en: "pratyantar"}
+label_factor_double_transit: {mr: "गुरू आणि शनीचे दुहेरी गोचर", hi: "गुरु और शनि का दोहरा गोचर", en: "double transit of Jupiter and Saturn"}
+label_event_first_job: {mr: "पहिली नोकरी", hi: "पहली नौकरी", en: "First job"}
+label_event_job_change: {mr: "नोकरीतील बदल", hi: "नौकरी में बदलाव", en: "Job change"}
+label_event_marriage: {mr: "विवाह", hi: "विवाह", en: "Marriage"}
+label_event_move_abroad: {mr: "परदेशी स्थलांतर", hi: "विदेश जाना", en: "Move abroad"}
+label_event_child_birth: {mr: "अपत्यजन्म", hi: "संतान का जन्म", en: "Birth of a child"}
+label_event_business_start: {mr: "व्यवसायाची सुरुवात", hi: "व्यवसाय की शुरुआत", en: "Business start"}
+label_event_property: {mr: "घर किंवा मालमत्ता", hi: "घर या संपत्ति", en: "Home or property"}
+label_compare_lagna: {mr: "लग्न", hi: "लग्न", en: "Lagna"}
+label_compare_moon_nakshatra: {mr: "चंद्र नक्षत्र", hi: "चंद्र नक्षत्र", en: "Moon nakshatra"}
+label_compare_dasha_balance: {mr: "जन्मवेळची दशा शिल्लक", hi: "जन्म के समय की दशा शेष", en: "Dasha balance at birth"}
+label_verdict_career: {mr: "करिअर", hi: "करियर", en: "Career"}
+label_verdict_promotion: {mr: "बढती", hi: "पदोन्नति", en: "Promotion"}
+label_verdict_foreign: {mr: "परदेशातील स्थायिकता", hi: "विदेश में बसना", en: "Settling abroad"}
+label_verdict_income: {mr: "उत्पन्न", hi: "आय", en: "Income"}
+label_verdict_business: {mr: "व्यवसाय", hi: "व्यवसाय", en: "Business"}
+label_verdict_trading: {mr: "व्यापार", hi: "व्यापार", en: "Trading"}
+label_verdict_marriage: {mr: "विवाह", hi: "विवाह", en: "Marriage"}
+label_verdict_children: {mr: "अपत्य", hi: "संतान", en: "Children"}
+label_verdict_property: {mr: "मालमत्ता", hi: "संपत्ति", en: "Property"}
+label_verdict_wealth: {mr: "धनसंचय", hi: "धन संचय", en: "Wealth"}
+label_verdict_health: {mr: "दिनचर्या", hi: "दिनचर्या", en: "Health routine"}
+label_verdict_education: {mr: "शिक्षण", hi: "शिक्षा", en: "Education"}
+label_verdict_spiritual: {mr: "अध्यात्म", hi: "अध्यात्म", en: "Spiritual life"}
+label_verdict_current_dasha: {mr: "सध्याची दशा", hi: "वर्तमान दशा", en: "Current dasha"}
+label_verdict_next_dasha: {mr: "पुढची दशा", hi: "अगली दशा", en: "Next dasha"}
+label_subject_promotion: {mr: "बढती", hi: "पदोन्नति", en: "promotion"}
+label_subject_go_abroad: {mr: "परदेशी जाणे", hi: "विदेश जाना", en: "going abroad"}
+label_subject_settle_abroad: {mr: "परदेशात स्थिर होणे", hi: "विदेश में स्थिर होना", en: "settling abroad"}
+label_subject_return_home: {mr: "मायदेशी परतणे", hi: "स्वदेश लौटना", en: "returning home"}
+label_subject_profession: {mr: "नोकरी-पेशातील प्रगती", hi: "पेशे में प्रगति", en: "progress in your profession"}
+label_subject_family_business: {mr: "कौटुंबिक व्यवसाय", hi: "पारिवारिक व्यवसाय", en: "the family business"}
+label_subject_own_practice: {mr: "स्वतःची सेवा किंवा सल्ला व्यवसाय", hi: "अपनी सेवा या परामर्श", en: "your own practice"}
+label_subject_trading: {mr: "व्यापार", hi: "व्यापार", en: "trading"}
+label_subject_property_rent: {mr: "मालमत्ता आणि भाडे", hi: "संपत्ति और किराया", en: "property and rent"}
+label_subject_teaching_writing: {mr: "अध्यापन आणि लेखन", hi: "अध्यापन और लेखन", en: "teaching and writing"}
+label_subject_business_start: {mr: "व्यवसायाची सुरुवात", hi: "व्यवसाय की शुरुआत", en: "starting a business"}
+label_subject_marriage: {mr: "विवाह", hi: "विवाह", en: "marriage"}
+label_subject_children: {mr: "अपत्य", hi: "संतान", en: "children"}
+label_subject_home_move: {mr: "घर बदलणे", hi: "घर बदलना", en: "a change of home"}
+label_subject_property_purchase: {mr: "मालमत्ता खरेदी", hi: "संपत्ति की खरीद", en: "buying property"}
+label_subject_investment: {mr: "गुंतवणूक", hi: "निवेश", en: "investment"}
+label_subject_saturn: {mr: "शनीचे गोचर", hi: "शनि का गोचर", en: "Saturn's transit"}
+label_subject_dasha_phala: {mr: "दशेचे फळ", hi: "दशा का फल", en: "the dasha period"}
+label_subject_education: {mr: "शिक्षण", hi: "शिक्षा", en: "study"}
+label_subject_spiritual: {mr: "साधना", hi: "साधना", en: "spiritual practice"}
+window: {mr: "{subject} या विषयासाठी {start} ते {end} हा काळ पाहावा; तेव्हा {period} चालू असेल.", hi: "{subject} के विषय में {start} से {end} तक का समय देखें; तब {period} चल रही होगी।", en: "For {subject}, watch the span from {start} to {end}, under {period}."}
+window_transit: {mr: "{start} ते {end} या काळात गोचरामुळे नियोजन आणि संयम उपयोगी ठरतील.", hi: "{start} से {end} तक गोचर के कारण योजना और धैर्य काम आएँगे।", en: "From {start} to {end} the transit asks for planning and patience."}
+no_window: {mr: "या विषयासाठी पुढील काळात सर्व अटी पूर्ण करणारा ठरावीक कालावधी दिसत नाही.", hi: "इस विषय के लिए आगे सभी शर्तें पूरी करने वाली कोई तय अवधि नहीं दिखती।", en: "No single span ahead meets every condition of the method for this matter."}
+provisional: {mr: "जन्मवेळ नसल्यामुळे भाव आणि तारखांवर आधारित निष्कर्ष येथे दिलेले नाहीत.", hi: "जन्म समय न होने से भाव और तारीखों पर आधारित निष्कर्ष यहाँ नहीं दिए गए।", en: "Without a birth time, readings that rest on houses and dates are not given here."}
+confidence_not_checked: {mr: "तुम्ही आधीच्या घटना दिलेल्या नाहीत, त्यामुळे पद्धत तुमच्या आयुष्यावर पडताळलेली नाही.", hi: "आपने पिछली घटनाएँ नहीं दीं, इसलिए पद्धति आपके जीवन पर परखी नहीं गई।", en: "You gave no past events, so the method has not been tried against your own life."}
+confidence_checked: {mr: "तुम्ही दिलेल्या घटनांवर जे घटक जुळले तेच पुढील तारखांसाठी वापरले आहेत.", hi: "आपकी दी हुई घटनाओं पर जो घटक मिले, वही आगे की तारीखों में लगाए गए हैं।", en: "Only the factors that fired on your past events are applied to the dates ahead."}
+confidence_low: {mr: "दिलेल्या घटनांवर कोणताही घटक जुळला नाही, म्हणून पुढील तारखा कमी खात्रीच्या माना.", hi: "दी हुई घटनाओं पर कोई घटक नहीं मिला, इसलिए आगे की तारीखों पर भरोसा कम रखें।", en: "No factor fired on the events you gave, so hold the dates ahead with less confidence."}
+events_intro: {mr: "तुमच्या आयुष्यातील घटना आणि त्या वेळची दशा खालील तक्त्यात दिली आहे.", hi: "आपके जीवन की घटनाएँ और उस समय की दशा नीचे तालिका में दी गई है।", en: "The table below shows your life events and the period that was running at each."}
+events_applied: {mr: "पुढील तारखा ठरवताना हे घटक धरले आहेत: {factors}.", hi: "आगे की तारीखें तय करते समय ये घटक लिए गए हैं: {factors}।", en: "The dates ahead are worked out with these factors: {factors}."}
+sensitivity_low: {mr: "जन्मवेळेत काही मिनिटांचा फरक झाला तरी {vargas} बदलू शकतात, म्हणून त्यांना कमी वजन दिले आहे.", hi: "जन्म समय में कुछ मिनट के अंतर से भी {vargas} बदल सकते हैं, इसलिए उन्हें कम महत्व दिया है।", en: "A few minutes in the birth time can change {vargas}, so they are given less weight."}
+sensitivity_ok: {mr: "जन्मवेळेत थोडा फरक झाला तरी तपासलेल्या वर्ग कुंडल्या बदलत नाहीत.", hi: "जन्म समय में थोड़े अंतर से भी जाँची गई वर्ग कुंडलियाँ नहीं बदलतीं।", en: "A small difference in the birth time does not change the divisional charts checked here."}
+compare_match: {mr: "ही बाब दोन्ही गणनांमध्ये जुळते.", hi: "यह बात दोनों गणनाओं में मेल खाती है।", en: "This item agrees between the two calculations."}
+compare_ayanamsa: {mr: "हा फरक वेगळ्या अयनांशामुळे येतो, असे गणितावरून दिसते.", hi: "यह अंतर अलग अयनांश के कारण आता है, ऐसा गणना से दिखता है।", en: "The difference comes from a different ayanamsa, as the calculation shows."}
+compare_year: {mr: "हा फरक दशेच्या वर्षाची लांबी वेगळी धरल्यामुळे येतो.", hi: "यह अंतर दशा वर्ष की अलग लंबाई लेने से आता है।", en: "The difference comes from a different length taken for the dasha year."}
+compare_unexplained: {mr: "या फरकाचे कारण सापडले नाही; जन्मवेळ आणि जन्मस्थान पुन्हा तपासा.", hi: "इस अंतर का कारण नहीं मिला; जन्म का समय और शहर दोबारा जाँचें।", en: "No cause was found for the difference; please check the birth time and place again."}
+intro_cover: {mr: "या पत्रिकेतील विभागांची यादी येथे आहे; नावावर स्पर्श करून तो विभाग उघडता येतो.", hi: "इस पत्रिका के भागों की सूची यहाँ है; नाम छूकर वह भाग खोला जा सकता है।", en: "This is the list of the parts of the report; tap a name to open that part."}
+intro_glance: {mr: "मुख्य विषयांचा निष्कर्ष आणि महत्त्वाच्या तारखा येथे एकाच तक्त्यात आहेत.", hi: "मुख्य विषयों का निष्कर्ष और महत्वपूर्ण तारीखें यहाँ एक ही तालिका में हैं।", en: "The reading of each main matter and its key date are gathered here in one table."}
+intro_dasha_phala: {mr: "मागील काही वर्षांपासून पुढच्या आयुष्यापर्यंतच्या प्रत्येक अंतर्दशेचे ग्रंथातील फळ येथे आहे.", hi: "पिछले कुछ वर्षों से आगे के जीवन तक हर अंतर्दशा का ग्रंथ वाला फल यहाँ है।", en: "Each sub-period, from some years back to later life, is read here with the classical text."}
+intro_career: {mr: "कामाचा पाया, बढतीचे काळ आणि परदेशासंबंधी कुंडलीचे संकेत येथे वाचा.", hi: "काम की नींव, पदोन्नति के समय और विदेश से जुड़े संकेत यहाँ पढ़ें।", en: "Read here the base of your work, the times for promotion and what the chart says of living abroad."}
+intro_income: {mr: "कुंडली कोणत्या मार्गांनी उत्पन्नाला आधार देते आणि कधी, ते या विभागात आहे.", hi: "कुंडली किन मार्गों से आय को सहारा देती है और कब, यह इस भाग में है।", en: "This part shows which ways of earning the chart supports, and when."}
+intro_family: {mr: "विवाह, अपत्य आणि घर यांविषयी काय जपावे आणि कधी नियोजन करावे ते येथे आहे.", hi: "विवाह, संतान और घर के बारे में क्या सँभालें और कब योजना बनाएँ, यह यहाँ है।", en: "This part shows what to look after in marriage, children and home, and when to plan."}
+intro_wealth: {mr: "कोणत्या प्रकारची मालमत्ता जुळते आणि कोणता काळ थांबण्याचा आहे ते येथे पाहा.", hi: "किस प्रकार की संपत्ति अनुकूल है और कौन-सा समय ठहरने का है, यह यहाँ देखें।", en: "See here which kinds of assets suit the chart and which times are for holding back."}
+intro_health: {mr: "रोजची दिनचर्या, योग आणि श्वासाचा सराव यांविषयी साध्या सूचना येथे आहेत.", hi: "रोज़ की दिनचर्या, योग और श्वास के अभ्यास के सरल सुझाव यहाँ हैं।", en: "Simple suggestions on daily routine, yoga and breathing practice are given here."}
+intro_questions: {mr: "तुम्ही विचारलेल्या प्रत्येक प्रश्नाचे आधी थेट उत्तर आणि नंतर त्याची कारणे येथे आहेत.", hi: "आपके हर प्रश्न का पहले सीधा उत्तर और फिर उसके कारण यहाँ हैं।", en: "Each of your questions gets a direct answer first, and then its reasons."}
+intro_timeline: {mr: "पुढील पंधरा वर्षांतील तारखांचे सर्व टप्पे येथे क्रमाने एकत्र ठेवले आहेत.", hi: "अगले पंद्रह वर्षों के सभी तारीख वाले पड़ाव यहाँ क्रम से रखे गए हैं।", en: "Every dated stage of the next fifteen years is set out here in order."}
+running_until: {mr: "चालू काळ, {end} पर्यंत ({period})", hi: "चल रहा समय, {end} तक ({period})", en: "running now, until {end} ({period})"}
+label_glance_health: {mr: "दिनचर्या जपा", hi: "दिनचर्या बनाए रखें", en: "keep a routine"}
+label_glance_every_day: {mr: "रोज, वर्षभर", hi: "हर दिन, पूरे साल", en: "every day, all year"}
+label_none: {mr: "कोणी नाही", hi: "कोई नहीं", en: "none"}
+label_verdict_growth: {mr: "व्यवसायातील वाढ", hi: "व्यवसाय में बढ़त", en: "Growth of the business"}
+same_spans: {mr: "या विषयाचे तारखांचे टप्पे \"{title}\" या तक्त्यातील टप्प्यांसारखेच आहेत.", hi: "इस विषय के तारीखों वाले पड़ाव \"{title}\" तालिका के पड़ावों जैसे ही हैं।", en: "The dated spans for this matter are the same as in the table \"{title}\"."}

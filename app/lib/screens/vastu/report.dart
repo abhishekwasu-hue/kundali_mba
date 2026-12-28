@@ -179,7 +179,7 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
     });
     var balance = 0;
     try {
-      balance = (await api.read('/me/wallet', auth: true))['balance_paise'] as int? ?? 0;
+      balance = reportCredit(await api.read('/me/wallet', auth: true), ref.read(platformProvider));
     } on ApiException {
       // the wallet button stays away
     }

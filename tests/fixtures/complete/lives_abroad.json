@@ -1,0 +1,122 @@
+{
+  "input": {
+    "name": "नमुना दोन",
+    "gender": "male",
+    "birth": {
+      "birth_date": "1988-06-13",
+      "birth_time": "02:40",
+      "time_accuracy": "exact",
+      "latitude": 22.72,
+      "longitude": 75.86,
+      "utc_offset_minutes": 330
+    },
+    "complete": {
+      "employer_type": "job",
+      "country": "Germany",
+      "abroad": "living",
+      "events": [
+        {
+          "kind": "move_abroad",
+          "year": 2018,
+          "month": 9
+        }
+      ],
+      "questions": [
+        "Will I settle abroad?",
+        "मी मायदेशी कधी परत येईन?"
+      ]
+    }
+  },
+  "as_of": "2026-12-27",
+  "expect": {
+    "career": {
+      "career": "favourable",
+      "promotion": "favourable",
+      "foreign": "favourable"
+    },
+    "income": {
+      "income": "favourable",
+      "trading": "care",
+      "business": "mixed"
+    },
+    "family": {
+      "marriage": "care",
+      "children": "care"
+    },
+    "wealth": {
+      "wealth": "care",
+      "property": "favourable"
+    },
+    "windows": [
+      {
+        "chapter": "career",
+        "purpose": "promotion",
+        "start": "2026-12-27",
+        "end": "2027-01-25",
+        "tolerance_days": 78
+      },
+      {
+        "chapter": "career",
+        "purpose": "settle_abroad",
+        "start": "2027-02-22",
+        "end": "2028-01-04",
+        "tolerance_days": 54
+      },
+      {
+        "chapter": "income",
+        "purpose": "business_start",
+        "start": "2027-02-22",
+        "end": "2027-09-02",
+        "tolerance_days": 54
+      },
+      {
+        "chapter": "income",
+        "purpose": "trading",
+        "start": "2028-06-17",
+        "end": "2029-08-12",
+        "tolerance_days": 138
+      },
+      {
+        "chapter": "family",
+        "purpose": "marriage",
+        "start": "2028-06-17",
+        "end": "2029-08-12",
+        "tolerance_days": 138
+      },
+      {
+        "chapter": "family",
+        "purpose": "children",
+        "start": "2026-12-27",
+        "end": "2028-01-04",
+        "tolerance_days": 78
+      },
+      {
+        "chapter": "family",
+        "purpose": "home_move",
+        "start": "2028-01-04",
+        "end": "2028-04-30",
+        "tolerance_days": 117
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "property_purchase",
+        "start": "2026-12-27",
+        "end": "2027-09-02",
+        "tolerance_days": 78
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "investment",
+        "start": "2028-01-04",
+        "end": "2029-08-12",
+        "tolerance_days": 117
+      }
+    ],
+    "no_windows": [
+      [
+        "career",
+        "go_abroad"
+      ]
+    ]
+  }
+}

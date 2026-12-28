@@ -4888,6 +4888,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportDetailedAbout => 'संपूर्ण पत्रिका: सर्व वर्ग कुंडल्या, बल, दशा, जैमिनी आणि घरनिहाय वाचन, संदर्भासह.';
 
   @override
+  String get reportComplete => 'संपूर्ण महापत्रिका';
+
+  @override
+  String get reportCompleteAbout =>
+      'विस्तृत पत्रिकेसोबत करिअर, उत्पन्न, विवाह, संपत्ती, तुमचे प्रश्न आणि पंधरा वर्षांचा कालपट; सुमारे शंभर पाने.';
+
+  @override
   String get dpContents => 'अनुक्रमणिका';
 
   @override
@@ -5471,6 +5478,209 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get codeNeeded => 'तुम्हाला पाठवलेला सांकेतांक भरा.';
+
+  @override
+  String get cpTitle => 'अधिक माहिती (ऐच्छिक)';
+
+  @override
+  String get cpHelp => 'दिलेली माहिती प्रोफाइलमध्ये जतन होते आणि महापत्रिका तुमच्या परिस्थितीनुसार लिहिली जाते.';
+
+  @override
+  String get cpBadValue => 'ही नोंद तपासा';
+
+  @override
+  String get cpNotGiven => 'दिलेले नाही';
+
+  @override
+  String get cpFix => 'अधिक माहितीतील चिन्हांकित नोंदी दुरुस्त करा.';
+
+  @override
+  String get cpWork => 'शिक्षण आणि काम';
+
+  @override
+  String get cpEducation => 'शिक्षण';
+
+  @override
+  String get cpProfession => 'व्यवसाय';
+
+  @override
+  String get cpExperience => 'अनुभव (वर्षे)';
+
+  @override
+  String get cpRole => 'सध्याची भूमिका';
+
+  @override
+  String get cpEmployer => 'नोकरी, व्यवसाय की दोन्ही?';
+
+  @override
+  String get cpEmployer_job => 'नोकरी';
+
+  @override
+  String get cpEmployer_business => 'व्यवसाय';
+
+  @override
+  String get cpEmployer_both => 'दोन्ही';
+
+  @override
+  String get cpFamilyBusiness => 'कौटुंबिक व्यवसाय (असल्यास)';
+
+  @override
+  String get cpBusinessKind => 'व्यवसायाचा प्रकार';
+
+  @override
+  String get cpBusinessRunBy => 'तो कोण चालवतो?';
+
+  @override
+  String get cpBusinessWish => 'त्यात तुमची इच्छा';
+
+  @override
+  String get cpWish_join => 'सहभागी होणे';
+
+  @override
+  String get cpWish_expand => 'विस्तार करणे';
+
+  @override
+  String get cpWish_no => 'सहभागी व्हायचे नाही';
+
+  @override
+  String get cpResidence => 'निवास';
+
+  @override
+  String get cpCountry => 'राहत असलेला देश';
+
+  @override
+  String get cpAbroad => 'परदेशात राहणे';
+
+  @override
+  String get cpAbroad_living => 'परदेशात राहतो/राहते';
+
+  @override
+  String get cpAbroad_planning => 'जाण्याचा विचार आहे';
+
+  @override
+  String get cpAbroad_no => 'विचार नाही';
+
+  @override
+  String get cpMarital => 'वैवाहिक स्थिती आणि कुटुंब';
+
+  @override
+  String get cpMarital_single => 'अविवाहित';
+
+  @override
+  String get cpMarital_married => 'विवाहित';
+
+  @override
+  String get cpMarital_separated => 'विभक्त';
+
+  @override
+  String get cpMarital_widowed => 'विधवा / विधुर';
+
+  @override
+  String get cpSpouseProfession => 'जोडीदाराचा व्यवसाय';
+
+  @override
+  String get cpChildren => 'अपत्यांची संख्या';
+
+  @override
+  String get cpChildYears => 'अपत्यांची जन्मवर्षे (स्वल्पविरामाने वेगळी)';
+
+  @override
+  String get cpTrading => 'ट्रेडिंग किंवा गुंतवणुकीचा अनुभव';
+
+  @override
+  String get cpTrading_none => 'नाही';
+
+  @override
+  String get cpTrading_learning => 'शिकत आहे';
+
+  @override
+  String get cpTrading_practising => 'सराव करत आहे';
+
+  @override
+  String get cpTrading_active => 'सक्रिय';
+
+  @override
+  String get cpTradingYears => 'ट्रेडिंग अनुभव (वर्षे)';
+
+  @override
+  String get cpEvents => 'जीवनातील मागील घटना (जास्तीत जास्त ५)';
+
+  @override
+  String get cpEventsHelp => 'महिना आणि वर्ष द्या; कालगणनेची पद्धत या घटनांवर पडताळली जाते.';
+
+  @override
+  String get cpAddEvent => 'घटना जोडा';
+
+  @override
+  String get cpBadEvent => 'प्रत्येक घटनेचा महिना आणि वर्ष द्या, किंवा ओळ काढून टाका.';
+
+  @override
+  String get cpEvent_first_job => 'पहिली नोकरी';
+
+  @override
+  String get cpEvent_job_change => 'नोकरी बदल';
+
+  @override
+  String get cpEvent_marriage => 'विवाह';
+
+  @override
+  String get cpEvent_move_abroad => 'परदेशगमन';
+
+  @override
+  String get cpEvent_child_birth => 'अपत्यजन्म';
+
+  @override
+  String get cpEvent_business_start => 'व्यवसायाची सुरुवात';
+
+  @override
+  String get cpEvent_property => 'मालमत्ता खरेदी';
+
+  @override
+  String get cpQuestions => 'महापत्रिकेसाठी तुमचे प्रश्न (जास्तीत जास्त ५)';
+
+  @override
+  String get cpCompare => 'दुसऱ्या अहवालाशी तुलना';
+
+  @override
+  String get cpCompareHelp => 'दुसरीकडे मिळालेली मूल्ये द्या; जुळणी आणि फरकाचे कारण अहवालात दाखवले जाते.';
+
+  @override
+  String get cpLagnaSign => 'लग्न राशी';
+
+  @override
+  String get cpLagnaDegree => 'लग्न अंश (० ते ३० च्या आत)';
+
+  @override
+  String get cpNakshatra => 'चंद्र नक्षत्र';
+
+  @override
+  String get cpBalanceLord => 'जन्मवेळची महादशा';
+
+  @override
+  String get cpNeedLord => 'शिल्लक दशेसाठी ग्रह निवडा.';
+
+  @override
+  String get cpYears => 'वर्षे';
+
+  @override
+  String get cpMonths => 'महिने';
+
+  @override
+  String get cpDays => 'दिवस';
+
+  @override
+  String get creditBuysRealtime => 'ही रक्कम फक्त थेट सल्लामसलतीसाठी वापरता येते; अहवाल किंवा सदस्यत्व घेता येत नाही.';
+
+  @override
+  String get creditBuysWeb =>
+      'ही रक्कम थेट सल्लामसलतीसाठी, आणि अहवालासारख्या डिजिटल गोष्टींसाठी फक्त वेबसाइटवर वापरता येते.';
+
+  @override
+  String get creditBuysPlay =>
+      'ही रक्कम थेट सल्लामसलतीसाठी, आणि अहवालासारख्या डिजिटल गोष्टींसाठी अँड्रॉइड व वेबसाइटवर वापरता येते; आयफोनवर नाही.';
+
+  @override
+  String get sharePdf => 'शेअर करण्यासाठी संक्षिप्त प्रत (आरोग्य, विवाह, संतती व तुमचे प्रश्न वगळून)';
 
   @override
   String get p17Ai => 'AI';

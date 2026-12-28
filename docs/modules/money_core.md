@@ -45,7 +45,8 @@ provider while that credit is held or spent is owed: whatever later returns to t
 
 - Payment paths also include `wallet` (digital goods paid with credit; no second tax invoice, it was issued at
   recharge). Funding paths: `gateway_web`, `gateway_app` (real-time only), `play`, `promo`.
-- `POST /me/wallet/recharges {quote_id}` (Idempotency-Key), `GET /me/wallet`,
+- `POST /me/wallet/recharges {quote_id}` (Idempotency-Key), `GET /me/wallet` (with `usable`: the credit that may pay for each product on each platform; a recharge quote says
+  `credit_buys`),
   `PUT /admin/billing/routes|user-choice|prices` (role admin, audit-logged).
 - A store purchase is sold at the store's price, so a quote with a coupon is refused on Play and StoreKit.
 - Play (`money/play.py`) answers `paymentsUnavailable` until every `PLAY_*` setting is there; Apple always does

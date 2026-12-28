@@ -1,7 +1,9 @@
 """HTML and PDF of a detailed patrika document (the JSON of contract.py). The strings in it are already in its
 language; only the template's own headings and marks come from i18n."""
 
-from markupsafe import Markup
+import re
+
+from markupsafe import Markup, escape
 
 from backend import i18n
 from backend.app import charts_svg, pdf
@@ -22,6 +24,21 @@ def _has_tones(rows: list[list]) -> bool:
 
 # the claim status whose usual closing sentence is printed once, in the key, not under every small-print claim
 STANDARD_NET = {"met": "net_good", "partly": "net_both", "not_met": "net_care"}
+
+
+_DATE = re.compile(r"[0-9०-९]{2}-[0-9०-९]{2}-[0-9०-९]{4}")
+SHORT_TABLE_ROWS, SHORT_TABLE_CHARS = 14, 900
+
+
+def _nowrap(value) -> Markup:
+    """A date is never broken at its hyphens."""
+    return Markup(_DATE.sub(lambda m: f'<span class="nw">{m.group()}</span>', str(escape(value))))  # noqa: S704
+
+
+def _short(rows: list[list]) -> bool:
+    """A table kept on one page: few rows and little text. A wordy one must be free to start under its heading."""
+    text = sum(len(str(c["v"] if isinstance(c, dict) else c)) for row in rows for c in row)
+    return len(rows) <= SHORT_TABLE_ROWS and text <= SHORT_TABLE_CHARS
 
 
 def _runs(blocks: list[dict]) -> list[tuple[int, bool, list[dict]]]:
@@ -55,7 +72,7 @@ def render_html(document: dict) -> str:
 
     html = pdf._environment().get_template("detailed.html").render(
         doc=doc, lang=lang, t=t, chart=chart, font_css=Markup(pdf._font_css()), css=pdf.css_text,  # noqa: S704
-        key=charts_svg.chart_key(lang), has_tones=_has_tones, per_page=VARGAS_PER_PAGE,
+        key=charts_svg.chart_key(lang), has_tones=_has_tones, nw=_nowrap, short=_short, per_page=VARGAS_PER_PAGE,
         tones=TONE_MARKS, statuses={k: (m, t(_STATUS_KEYS[k])) for k, m in STATUS_MARKS.items()},
         polarity={k: (m, t(label)) for k, (m, label) in _POLARITY.items()},
         num=lambda v: i18n.num(v, lang), runs=_runs,

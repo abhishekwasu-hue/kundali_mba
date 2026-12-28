@@ -133,7 +133,7 @@ class Section(_Base):
 
 
 class Document(_Base):
-    kind: Literal["detailed"] = "detailed"
+    kind: Literal["detailed", "complete"] = "detailed"
     version: int = 1
     name: str
     lang: Literal["mr", "hi", "en"]

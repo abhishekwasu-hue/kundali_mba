@@ -16,6 +16,7 @@ REALTIME = {"realtime_session"}  # one-to-one, with a human
 DIGITAL = {"report", "subscription", "async_consultation", "live_session", "ai_session"}
 
 
+PLATFORMS = ("web", "android", "ios")
 CHARGEBACK = "dispute:"  # a refund row with this provider id is the gateway's dispute: the money is taken or at stake
 
 
@@ -96,6 +97,22 @@ def may_buy(funding_path: str, product_type: str, platform: str) -> bool:
     if funding_path == "gateway_web":
         return platform == "web"
     return funding_path == "play" and platform in ("android", "web")
+
+
+def usable(lots: list[CreditLot]) -> dict[str, dict[str, int]]:
+    """{product_type: {platform: paise}} of the credit that may pay for it (may_buy), for the client to show."""
+    return {
+        product: {platform: sum(x.remaining_paise for x in lots if may_buy(x.funding_path, product, platform))
+                  for platform in PLATFORMS}
+        for product in sorted(REALTIME | DIGITAL)
+    }  # fmt: skip
+
+
+def credit_buys(funding_path: str) -> str:
+    """Which sentence says what new credit of this kind pays for: "play", "web" or "realtime" (only)."""
+    if may_buy(funding_path, "report", "android"):
+        return "play"
+    return "web" if may_buy(funding_path, "report", "web") else "realtime"
 
 
 def open_lots(db: Session, user_id: str) -> list[CreditLot]:

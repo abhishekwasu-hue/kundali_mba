@@ -657,11 +657,49 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B816 | No message is planned in the last 6 days of a month (it goes early), so the next digest stays 7 days away. A day-of notice can thus come up to 6 days before the day; its text names the date. | As built. | Owner. |
 | B817 | Every WhatsApp template ends with the disclaimer, the utility notices too; Meta's sign-in code text is fixed. Meta may re-class a utility template for it. | As built. | Owner: watch Meta's review. |
 
+## Change order 18: complete patrika (engine part)
+
+| # | Question | Default | Who |
+|---|---|---|---|
+| B1000 | No classical text gives points or limits for a "foreign settlement" level (C3.1). | Our own points per factor and floors for strong/good/moderate in `config/report_complete.yaml`; every factor is printed, found or not. | Astrologer |
+| B1001 | Which houses the dasha lords signify for each kind of window (go abroad, settle, return, marriage, property and the others), and which house the double transit is read on. | The table `purposes` in `config/report_complete.yaml`; promotion is as the change order states it. A house is signified by standing in it or ruling it; a node also by its sign lord's houses. | Astrologer |
+| B1002 | C4.2 "apply forward only the factors that fired": fired on one past event or on all, and may a Mahadasha become a new demand? | Fired on at least one. Of AD, PD and double transit only those that fired are required forward; MD is required only when nothing else fired. If nothing fired, the default stays and confidence is "low". | Astrologer |
+| B1003 | C4.3 says ±5 minutes; an approximate birth time is doubtful by ±15. | A varga is low weight when its lagna changes within 5 minutes for an exact time and within 15 for an approximate one. D60 (about 2 minutes) is nearly always low. | Owner |
+| B1004 | The engine's six windows per purpose: more exist over 15 years. | The six with the most signified target houses are kept (`windows.max_per_purpose`); the timeline is capped at 40 rows, opportunity rows dropped first. | Owner |
+| B1005 | Lists of income streams, asset types and their houses and karakas (C3.2, C3.4) are not given by one classical list. | `streams` and `assets` in `config/report_complete.yaml`; a stream or asset is scored like the change order 13 domains. | Astrologer |
+| B1006 | "Possible return" and "duration of stay" (C3.1). | Return windows: lords of 4 or 2 with the transit on the 4th. Stay: years of antardashas of the 9th or 12th within 15 years, printed as a tendency (short under 2, long from 5). | Astrologer |
+
+## PROMPT 18, builder and product (B1020 on)
+
+- **B1020** C2.8 asks for the BPHS-text ashtakavarga beside the common table where they differ. The repository holds only the BPHS table and no record of the cells the common table changes. Default: the BPHS table alone.
+- **B1021** C2's 95-105 pages assume houses and windows. Without a birth time there are none, and the patrika comes to 72-82 pages (measured over charts of several ages). Default: nothing is padded; its own lower limit is `min_pages_unknown_time` (70) in config/report_complete.yaml.
+- **B1022** A subscriber's discount applies on gateway and wallet purchases only (a store sells at its own price). With a coupon, the larger of the two applies and the coupon is then not used up.
+- **B1023** A profile saved by an app that does not send the complete-patrika form keeps the form already stored; sending `complete: null` erases it.
+
+| B1030 | C3.5 extramarital question: "a tendency with verses", but the rule library holds no verse cited for it. | The answer is private, gives no verdict, date or count, says no classical verse is on record, and speaks only of the marriage houses and what to look after. | Astrologer |
+| B1031 | C3.5 questions outside astrology (law, government rules, lottery, health). | The chart part is answered where there is one and the limit is stated in one sentence; health gets routine lines only, no verdict or dates. | Owner |
+| B1032 | C2.21: routine, yoga and breathing sentences of the health section cite no verse. | General, non-medical routine lines in `phrases/health.yaml`, with "ask a doctor"; no claim of effect on a condition. | Owner |
+| B1040 | Where the optional C1 and C4.7 details are typed: the order screen, the profile editor, or both? | Both, as one collapsible section. It is saved into the profile before the price is shown; the profile editor shows it while `report_complete` is on or when details are already saved, so they can be cleared. | Owner |
+
+## PROMPT 18, validators, fixtures and review pack (B1050 on)
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B1050 | C6.1 wants expected verdicts and windows per answer-key chart. | The births were found by searching random charts for each situation, and the expected values are what the engine computes by the general rules; they guard against change until an astrologer confirms them. | Astrologer |
+| B1051 | Some chapters hold less than their page budget (career about 4 of 6, family 3 to 4 of 5); personality runs 8 to 12 of 11. | Nothing is padded: the document as a whole is kept within 95-105 pages. | Owner |
+| B1052 | What do copies for others hold back, now that PROMPT 17 is merged? | No family view reads a report (orders are the buyer's only; the family board and the astrologer's workspace show nothing of the order form). The copy to share (`?share=true`) is a short one that fails closed (`backend/app/complete/share.py`): only the cover, at a glance, basic details, main charts, friendships and aspects, strength, ashtakavarga, dashas, sade sati, career, income, wealth, timeline and glossary; nothing typed on the order form and no question or answer; every remaining line, list item, row and card with a word of marriage, partners (also business partnership), children, health, illness, daily-health habits or relationships in mr, hi or en is dropped, doubtful words included. A word list cannot catch every indirect wording; house numbers (5, 6, 7) stay as chart facts. The app's plain PDF holds everything. | Owner may widen the list of sections or relax the words. |
+| B1053 | C2.11 asks for every antardasha with its BPHS conditions, in 4 pages. | The running and next 8 to 15 years are written out; earlier and later ones are one table with the count of supporting and caution conditions and the first verse. | Owner |
+| B1105 | C3 gives no ages for dated windows. | `ages` in `config/report_complete.yaml` sets, for each purpose and question topic, the ages at which a window is given (for example promotion 18-65, marriage 21-60, children 21-45); windows are cut to them. A short tail of a list or table can still end a section on a mostly blank page, since each section starts on a new page. | Owner |
+| B1100 | Sections that cannot reach their budget from real content: divisional charts and ashtakavarga run to 5 pages (budget 3), remedies to 1 (budget 3), questions to 1-3 (budget 4, it depends on how many were asked); in English the Sade Sati table runs to 3 pages (budget 1) and the timeline, which keeps every window, to 4 (budget 2). | `config/report_complete.yaml` gives these a `max` or `min` of their own; nothing is padded and the font is unchanged. | Owner |
+| B1101 | Each section is checked within a quarter of its budget, at least one page. | `section_tolerance: 0.25`. | Owner |
+| B1102 | C4.3 gives no amount for the lower weight; the shashtiamsa lagna changes every few minutes, so it is nearly always near a boundary. | A division near its boundary counts half (`sensitivity.low_weight`) in Vimshopaka and node strengths, and a doubtful D10 does not tip the career reading. | Astrologer |
+| B1103 | C4.2 keeps only the factors that fired on past events, C3.1 says a promotion window needs AD/PD lords and the double transit. | A promotion window always needs AD, PD and double transit, plus any other factor that fired. | Astrologer |
+| B1104 | A person who has children: should birth windows still be printed? | No: with a child count or birth years given, no birth windows are printed; past 45 at the window's date none are printed either. | Owner |
 ## Integration of change order 16 and PROMPT 17
 
 | Id | Question | Provisional default | Who |
 |---|---|---|---|
-| B1000 | In a distress quiet period, what does a WhatsApp question get? | The care message, for every text that is not small talk; no question is counted or offered. The app still answers a question that shows no distress. | Owner and counsellor. |
-| B1001 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
-| B1002 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
+| B1200 | In a distress quiet period, what does a WhatsApp question get? | The care message, for every text that is not small talk; no question is counted or offered. The app still answers a question that shows no distress. | Owner and counsellor. |
+| B1201 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
+| B1202 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
 

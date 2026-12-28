@@ -7,6 +7,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app import flags, service
+from backend.app.complete import builder as complete_builder
+from backend.app.complete.validator import validate as validate_complete
 from backend.app.db import User, now
 from backend.app.detailed import builder as detailed_builder
 from backend.app.detailed.contract import dump
@@ -51,8 +53,8 @@ class DetailedInvalid(RuntimeError):
     """The finished detailed patrika failed its checks: it is retried, then reported to staff, never delivered."""
 
 
-def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
-    """The stored document of a detailed patrika: rules only, no language model."""
+def _patrika_ctx(db: Session, order: ReportOrder, item: dict | None) -> tuple[detailed_builder.Ctx, ProfileData]:
+    """What the detailed and the complete patrika are written from: the order's profile and options."""
     data = decrypt(order.data_enc)
     profile = ProfileData(**data["profile"])
     birth, options = profile.birth, data.get("detailed") or {}
@@ -67,9 +69,28 @@ def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) 
             "kp_ayanamsa": (item or {}).get("kp_ayanamsa", "kp"),
         },
     )  # fmt: skip
+    return ctx, profile
+
+
+def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
+    """The stored document of a detailed patrika: rules only, no language model."""
+    ctx, profile = _patrika_ctx(db, order, item)
     document = dump(detailed_builder.build(ctx))
-    if problems := validate_detailed(document, private=(profile.name, birth.place_name)):
+    if problems := validate_detailed(document, private=(profile.name, ctx.birth.place_name)):
         log.error("a detailed report failed validation: %s", problems[:10])  # no personal words in these
+        raise DetailedInvalid()
+    return document
+
+
+def compose_complete(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
+    """The stored document of a complete patrika (PROMPT 18): rules only, fitted to its page budget."""
+    ctx, profile = _patrika_ctx(db, order, item)
+    ctx.settings |= {"complete": profile.complete, "gender": profile.gender}
+    document = dump(complete_builder.build(ctx))
+    own = profile.complete.own_words() if profile.complete else []
+    if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own),
+                                     computed=ctx.cache["complete"]):
+        log.error("a complete report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document
 
@@ -98,6 +119,8 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
             document = vastu_report.compose(db, order)
         elif item.get("format") == "detailed":
             document = compose_detailed(db, order, item)
+        elif item.get("format") == "complete":
+            document = compose_complete(db, order, item)
         else:
             document = compose(decrypt(order.data_enc), order.lang, item["sections"], flags.enabled(db, "vastu"))
         order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)

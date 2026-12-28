@@ -76,6 +76,286 @@
     "title": "BirthData",
     "type": "object"
    },
+   "Compare": {
+    "additionalProperties": false,
+    "description": "C4.7: values from the person's report of another provider.",
+    "properties": {
+     "balance_days": {
+      "default": 0,
+      "maximum": 31.0,
+      "minimum": 0.0,
+      "title": "Balance Days",
+      "type": "integer"
+     },
+     "balance_lord": {
+      "anyOf": [
+       {
+        "enum": [
+         "sun",
+         "moon",
+         "mars",
+         "mercury",
+         "jupiter",
+         "venus",
+         "saturn",
+         "rahu",
+         "ketu"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Balance Lord"
+     },
+     "balance_months": {
+      "default": 0,
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Balance Months",
+      "type": "integer"
+     },
+     "balance_years": {
+      "default": 0,
+      "maximum": 20.0,
+      "minimum": 0.0,
+      "title": "Balance Years",
+      "type": "integer"
+     },
+     "lagna_degree": {
+      "anyOf": [
+       {
+        "exclusiveMaximum": 30.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lagna Degree"
+     },
+     "lagna_sign": {
+      "anyOf": [
+       {
+        "maximum": 11.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lagna Sign"
+     },
+     "moon_nakshatra": {
+      "anyOf": [
+       {
+        "maximum": 26.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Moon Nakshatra"
+     }
+    },
+    "title": "Compare",
+    "type": "object"
+   },
+   "CompleteInputs": {
+    "additionalProperties": false,
+    "properties": {
+     "abroad": {
+      "anyOf": [
+       {
+        "enum": [
+         "living",
+         "planning",
+         "no"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Abroad"
+     },
+     "children_birth_years": {
+      "default": [],
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 15,
+      "title": "Children Birth Years",
+      "type": "array"
+     },
+     "children_count": {
+      "anyOf": [
+       {
+        "maximum": 15.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Children Count"
+     },
+     "compare": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Compare"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "country": {
+      "default": "",
+      "maxLength": 60,
+      "title": "Country",
+      "type": "string"
+     },
+     "current_role": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Current Role",
+      "type": "string"
+     },
+     "education": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Education",
+      "type": "string"
+     },
+     "employer_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "job",
+         "business",
+         "both"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Employer Type"
+     },
+     "events": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/LifeEvent"
+      },
+      "maxItems": 5,
+      "title": "Events",
+      "type": "array"
+     },
+     "experience_years": {
+      "anyOf": [
+       {
+        "maximum": 60.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience Years"
+     },
+     "family_business": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FamilyBusiness"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "marital_status": {
+      "anyOf": [
+       {
+        "enum": [
+         "single",
+         "married",
+         "separated",
+         "widowed"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Marital Status"
+     },
+     "profession": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Profession",
+      "type": "string"
+     },
+     "questions": {
+      "default": [],
+      "items": {
+       "maxLength": 300,
+       "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Questions",
+      "type": "array"
+     },
+     "spouse_profession": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Spouse Profession",
+      "type": "string"
+     },
+     "trading": {
+      "anyOf": [
+       {
+        "enum": [
+         "none",
+         "learning",
+         "practising",
+         "active"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trading"
+     },
+     "trading_years": {
+      "anyOf": [
+       {
+        "maximum": 60.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trading Years"
+     }
+    },
+    "title": "CompleteInputs",
+    "type": "object"
+   },
    "ConsentIn": {
     "properties": {
      "purpose": {
@@ -130,6 +410,41 @@
      "platform"
     ],
     "title": "DeviceIn",
+    "type": "object"
+   },
+   "FamilyBusiness": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Kind",
+      "type": "string"
+     },
+     "run_by": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Run By",
+      "type": "string"
+     },
+     "wish": {
+      "anyOf": [
+       {
+        "enum": [
+         "join",
+         "expand",
+         "no"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wish"
+     }
+    },
+    "title": "FamilyBusiness",
     "type": "object"
    },
    "HTTPValidationError": {
@@ -290,6 +605,43 @@
     "title": "Karma",
     "type": "object"
    },
+   "LifeEvent": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "first_job",
+       "job_change",
+       "marriage",
+       "move_abroad",
+       "child_birth",
+       "business_start",
+       "property"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "month": {
+      "maximum": 12.0,
+      "minimum": 1.0,
+      "title": "Month",
+      "type": "integer"
+     },
+     "year": {
+      "maximum": 2149.0,
+      "minimum": 1850.0,
+      "title": "Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kind",
+     "year",
+     "month"
+    ],
+    "title": "LifeEvent",
+    "type": "object"
+   },
    "MePatch": {
     "properties": {
      "age_confirmed": {
@@ -419,6 +771,16 @@
     "properties": {
      "birth": {
       "$ref": "#/components/schemas/BirthData"
+     },
+     "complete": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CompleteInputs"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "daily_horoscope": {
       "default": false,

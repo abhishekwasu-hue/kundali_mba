@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api.dart';
+import '../complete_model.dart';
 import '../form_model.dart';
 import '../generated/strings.g.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/complete_form.dart';
 import 'account.dart';
 import 'free/entry.dart';
 import 'pages.dart';
@@ -227,6 +229,12 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
   late bool _horoscope = widget.profile?['daily_horoscope'] == true;
   bool _showErrors = false;
 
+  /// The optional details of the complete patrika.
+  late final Map<String, dynamic> _details = completeForm(widget.profile?['complete']);
+
+  /// Shown while that report is sold, and afterwards to whoever still has details saved, to change or clear them.
+  bool get _withDetails => ref.read(flagProvider('report_complete')) || widget.profile?['complete'] != null;
+
   @override
   void initState() {
     super.initState();
@@ -243,6 +251,10 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
   Future<void> _save() async {
     final use24h = ref.read(settingsProvider).use24h;
     final birth = birthOf(d, use24h: use24h);
+    if (_withDetails && completeProblems(_details).isNotEmpty) {
+      toast(context.l.cpFix);
+      return;
+    }
     if ('${d['name']}'.trim().isEmpty || birth == null || (_relation != 'self' && !_permission)) {
       setState(() => _showErrors = true);
       return;
@@ -264,6 +276,8 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
       'relation': _relation,
       'permission_confirmed': _relation != 'self' && _permission,
       'daily_horoscope': _horoscope,
+      // left out, the server keeps what is saved
+      if (_withDetails) 'complete': completeOf(_details),
     };
     var saved = false;
     final prefs = ref.read(prefsProvider);
@@ -439,6 +453,8 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
                 value: _horoscope,
                 onChanged: (v) => setState(() => _horoscope = v),
               ),
+              if (ref.watch(flagProvider('report_complete')) || widget.profile?['complete'] != null)
+                CompleteDetails(form: _details, lang: lang),
             ],
           ),
         ),

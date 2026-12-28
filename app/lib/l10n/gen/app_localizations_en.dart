@@ -4899,6 +4899,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The full chart: all divisional charts, strengths, dashas, Jaimini and house-by-house reading, with sources.';
 
   @override
+  String get reportComplete => 'Complete Birth Chart Report';
+
+  @override
+  String get reportCompleteAbout =>
+      'The detailed chart with career, income, marriage, wealth, your questions and a fifteen year timeline; about a hundred pages.';
+
+  @override
   String get dpContents => 'Contents';
 
   @override
@@ -5483,6 +5490,211 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeNeeded => 'Enter the code that was sent to you.';
+
+  @override
+  String get cpTitle => 'More about you (optional)';
+
+  @override
+  String get cpHelp => 'What you give is saved in the profile, and the complete report is written for your situation.';
+
+  @override
+  String get cpBadValue => 'Check this value';
+
+  @override
+  String get cpNotGiven => 'Not given';
+
+  @override
+  String get cpFix => 'Correct the marked entries under More about you.';
+
+  @override
+  String get cpWork => 'Education and work';
+
+  @override
+  String get cpEducation => 'Education';
+
+  @override
+  String get cpProfession => 'Profession';
+
+  @override
+  String get cpExperience => 'Experience (years)';
+
+  @override
+  String get cpRole => 'Current role';
+
+  @override
+  String get cpEmployer => 'Job, business or both?';
+
+  @override
+  String get cpEmployer_job => 'Job';
+
+  @override
+  String get cpEmployer_business => 'Business';
+
+  @override
+  String get cpEmployer_both => 'Both';
+
+  @override
+  String get cpFamilyBusiness => 'Family business (if any)';
+
+  @override
+  String get cpBusinessKind => 'Type of business';
+
+  @override
+  String get cpBusinessRunBy => 'Who runs it?';
+
+  @override
+  String get cpBusinessWish => 'Your wish for it';
+
+  @override
+  String get cpWish_join => 'Join it';
+
+  @override
+  String get cpWish_expand => 'Expand it';
+
+  @override
+  String get cpWish_no => 'Not to join';
+
+  @override
+  String get cpResidence => 'Residence';
+
+  @override
+  String get cpCountry => 'Country of residence';
+
+  @override
+  String get cpAbroad => 'Living abroad';
+
+  @override
+  String get cpAbroad_living => 'Living abroad now';
+
+  @override
+  String get cpAbroad_planning => 'Planning to';
+
+  @override
+  String get cpAbroad_no => 'No plan';
+
+  @override
+  String get cpMarital => 'Marital status and family';
+
+  @override
+  String get cpMarital_single => 'Single';
+
+  @override
+  String get cpMarital_married => 'Married';
+
+  @override
+  String get cpMarital_separated => 'Separated';
+
+  @override
+  String get cpMarital_widowed => 'Widowed';
+
+  @override
+  String get cpSpouseProfession => 'Spouse\'s profession';
+
+  @override
+  String get cpChildren => 'Number of children';
+
+  @override
+  String get cpChildYears => 'Children\'s birth years (separated by commas)';
+
+  @override
+  String get cpTrading => 'Trading or investing experience';
+
+  @override
+  String get cpTrading_none => 'None';
+
+  @override
+  String get cpTrading_learning => 'Learning';
+
+  @override
+  String get cpTrading_practising => 'Practising';
+
+  @override
+  String get cpTrading_active => 'Active';
+
+  @override
+  String get cpTradingYears => 'Trading experience (years)';
+
+  @override
+  String get cpEvents => 'Past life events (up to 5)';
+
+  @override
+  String get cpEventsHelp => 'Give the month and year; the timing method is checked against these events.';
+
+  @override
+  String get cpAddEvent => 'Add an event';
+
+  @override
+  String get cpBadEvent => 'Give the month and year of each event, or remove the row.';
+
+  @override
+  String get cpEvent_first_job => 'First job';
+
+  @override
+  String get cpEvent_job_change => 'Job change';
+
+  @override
+  String get cpEvent_marriage => 'Marriage';
+
+  @override
+  String get cpEvent_move_abroad => 'Move abroad';
+
+  @override
+  String get cpEvent_child_birth => 'Birth of a child';
+
+  @override
+  String get cpEvent_business_start => 'Business start';
+
+  @override
+  String get cpEvent_property => 'Property purchase';
+
+  @override
+  String get cpQuestions => 'Your questions for the report (up to 5)';
+
+  @override
+  String get cpCompare => 'Compare with another report';
+
+  @override
+  String get cpCompareHelp =>
+      'Give the values you got elsewhere; the report shows what matches and why anything differs.';
+
+  @override
+  String get cpLagnaSign => 'Lagna sign';
+
+  @override
+  String get cpLagnaDegree => 'Lagna degree (0 to under 30)';
+
+  @override
+  String get cpNakshatra => 'Moon nakshatra';
+
+  @override
+  String get cpBalanceLord => 'Mahadasha at birth';
+
+  @override
+  String get cpNeedLord => 'Choose the planet of the dasha balance.';
+
+  @override
+  String get cpYears => 'Years';
+
+  @override
+  String get cpMonths => 'Months';
+
+  @override
+  String get cpDays => 'Days';
+
+  @override
+  String get creditBuysRealtime =>
+      'This credit pays for live consultations only; it cannot buy reports or subscriptions.';
+
+  @override
+  String get creditBuysWeb =>
+      'This credit pays for live consultations, and for reports and other digital items on the website only.';
+
+  @override
+  String get creditBuysPlay =>
+      'This credit pays for live consultations, and for reports and other digital items on Android and the website, not on iPhone.';
+
+  @override
+  String get sharePdf => 'Short copy to share (without health, marriage, children and your questions)';
 
   @override
   String get p17Ai => 'AI';

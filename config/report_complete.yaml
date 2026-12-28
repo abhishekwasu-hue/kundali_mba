@@ -1,0 +1,134 @@
+# Complete patrika (change order 18). The classical texts give no page budget, score limits or event tables: every
+# number here is our own default and the owner may tune it (docs/OPEN_QUESTIONS.md B1000 on).
+pages:
+  min: 95
+  max: 105
+# each section may differ from its budget by this share, at least one page
+section_tolerance: 0.25
+# without a birth time there are no houses or windows to print (B1021)
+min_pages_unknown_time: 70
+# Fixed order (C2). `pages`: budget of the section. `trim`: order in which lists are shortened when the document is
+# too long, 1 first; 0 is never shortened.
+sections:
+  - {id: cover, pages: 2, trim: 0}
+  - {id: glance, pages: 2, trim: 0}
+  - {id: basic, pages: 2, trim: 0}
+  - {id: charts, pages: 2, trim: 0}
+  # `min` / `max`: a side of the budget the content cannot meet (docs/OPEN_QUESTIONS.md B1100 on)
+  - {id: vargas, pages: 3, trim: 6, max: 5}
+  - {id: relations, pages: 2, trim: 0}
+  - {id: strength, pages: 2, trim: 0}
+  - {id: ashtakavarga, pages: 3, trim: 7, max: 5}
+  - {id: yogas, pages: 3, trim: 3}
+  - {id: dashas, pages: 4, trim: 4}
+  - {id: dasha_phala, pages: 4, trim: 2}
+  - {id: jaimini, pages: 1, trim: 0}
+  - {id: saturn, pages: 1, trim: 8, max: 3}
+  - {id: transits, pages: 2, trim: 0}
+  - {id: varshaphal, pages: 1, trim: 0}
+  - {id: nature, pages: 11, trim: 0}
+  - {id: career, pages: 6, trim: 9}
+  - {id: income, pages: 8, trim: 9}
+  - {id: family, pages: 5, trim: 9}
+  - {id: wealth, pages: 3, trim: 9}
+  - {id: health, pages: 2, trim: 0}
+  - {id: houses, pages: 10, trim: 1}
+  - {id: planets, pages: 8, trim: 1}
+  - {id: questions, pages: 4, trim: 0, min: 1}
+  - {id: timeline, pages: 2, trim: 5, max: 4}
+  - {id: remedies, pages: 3, trim: 0, min: 1}
+  - {id: kp, pages: 2, trim: 0, optional: true}
+  - {id: lalkitab, pages: 2, trim: 0, optional: true}
+  - {id: glossary, pages: 1, trim: 0}
+
+# Sale (C5.5). null = not on sale; the owner sets the price and the plan mapping.
+product:
+  price_paise: null
+  discount_percent: {seva_plus: 0, family: 0}
+  play_product_id: ""
+  apple_product_id: ""
+
+horizon_years: 15         # C3.2 income timeline and C3.6
+past_years: 20            # C2.11: antardashas from this many years before today ...
+last_age: 85              # ... to this age
+
+windows:                  # C5.3, the one window engine
+  factors: [ad, pd, double_transit]   # what a window needs when the person gave no past events
+  merge_gap_days: 31      # pieces of one antardasha this close are one window
+  min_days: 14
+  max_per_purpose: 6      # the strongest are kept
+# `houses`: what the period lords signify; `transit`: the houses (and their lords' signs) under the double transit
+purposes:
+  # `require`: factors a window always needs, whatever the past events kept; `mark`: how it is printed
+  promotion: {houses: [10, 11, 6, 2], transit: [10], require: [ad, pd, double_transit]}
+  go_abroad: {houses: [12, 9, 3, 7], transit: [12, 9], planets: [rahu]}
+  settle_abroad: {houses: [12, 9, 10, 11], transit: [12, 4]}
+  return_home: {houses: [4, 2], transit: [4]}
+  profession: {houses: [10, 6, 2, 11], transit: [10]}
+  family_business: {houses: [2, 7, 10, 11], transit: [2, 10]}
+  own_practice: {houses: [1, 3, 10, 11], transit: [10]}
+  trading: {houses: [7, 11, 2], transit: [7, 11]}
+  property_rent: {houses: [4, 2, 11], transit: [4]}
+  teaching_writing: {houses: [3, 5, 9, 2], transit: [5, 9]}
+  business_start: {houses: [7, 10, 11, 3], transit: [7, 10]}
+  marriage: {houses: [7, 2, 11], transit: [7]}
+  children: {houses: [5, 9, 2, 11], transit: [5], mark: plan_ahead}
+  home_move: {houses: [4, 3, 12], transit: [4], mark: plan_ahead}
+  property_purchase: {houses: [4, 11, 2], transit: [4]}
+  investment: {houses: [2, 11, 5], transit: [2, 11]}
+# the ages (completed years, both ends included) at which a window of a purpose or question topic is given at all:
+# judged at the window's own dates, so a window is cut to them
+ages:
+  promotion: [18, 65]
+  go_abroad: [18, 70]
+  settle_abroad: [18, 70]
+  return_home: [18, 75]
+  profession: [18, 70]
+  family_business: [18, 75]
+  own_practice: [21, 75]
+  trading: [18, 75]
+  property_rent: [21, 80]
+  teaching_writing: [18, 80]
+  business_start: [18, 65]
+  marriage: [21, 60]
+  children: [21, 45]
+  home_move: [18, 85]
+  property_purchase: [21, 75]
+  investment: [18, 80]
+  education: [5, 60]
+  spiritual: [18, 100]
+# past life events (C1.6, C4.2)
+events:
+  first_job: {houses: [10, 6, 2, 11], transit: [10]}
+  job_change: {houses: [10, 6, 9, 12], transit: [10]}
+  marriage: {houses: [7, 2, 11], transit: [7]}
+  move_abroad: {houses: [12, 9, 3, 7], transit: [12, 9]}
+  child_birth: {houses: [5, 9, 2, 11], transit: [5]}
+  business_start: {houses: [7, 10, 11, 3], transit: [7, 10]}
+  property: {houses: [4, 11, 2], transit: [4]}
+
+foreign:                  # C3.1, points per factor found; level = the first floor reached
+  points: {lord12_in_1_9_10: 2, lord4_afflicted: 1, house4_afflicted: 1, rahu_in_house: 1, rahu_dispositor: 1,
+           link_9_12: 2, dasha_sequence: 2}
+  rahu_houses: [1, 4, 7, 9, 10, 12]
+  levels: {strong: 7, good: 5, moderate: 3}
+  stay_years: {long: 5, medium: 2}      # years of antardashas signifying 9 or 12 within the horizon
+  money_margin: 2                       # points by which one side must lead
+# C3.2 income streams and C3.4 asset types: houses and natural karakas averaged as in engine.career.verdict
+streams:
+  profession: {houses: [10, 6], karakas: [saturn, sun], domains: [job, profession_field]}
+  family_business: {houses: [2, 7, 10], karakas: [saturn], domains: [trade]}
+  own_practice: {houses: [1, 3, 10], karakas: [mercury, jupiter], domains: [profession_field]}
+  trading: {houses: [7, 11], karakas: [mercury], domains: [trade]}
+  property_rent: {houses: [4, 11], karakas: [mars], domains: []}
+  teaching_writing: {houses: [3, 5, 9], karakas: [jupiter, mercury], domains: []}
+assets:
+  own_skill: {houses: [1, 3], karakas: [mercury]}
+  long_term_saving: {houses: [2], karakas: [jupiter, saturn]}
+  property_land: {houses: [4], karakas: [mars]}
+  gold: {houses: [2], karakas: [jupiter, sun]}
+  business_capital: {houses: [7, 11], karakas: [mercury]}
+  market_as_trade: {houses: [7, 11], karakas: [mercury]}
+sensitivity: {vargas: [9, 10, 7, 24, 60], low_weight_minutes: 5, low_weight: 0.5, search_minutes: 120}
+compare: {lagna_degrees: 0.5, balance_days: 3}
+timeline_max_rows: 40

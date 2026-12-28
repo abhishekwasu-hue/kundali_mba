@@ -1,0 +1,67 @@
+# Guidance for the two weakening factors only the complete patrika emits (change order 18, C3.2).
+- id: g.complete.moon_with_rahu
+  domain: mind
+  applies_to:
+    conditions: [c.complete.moon.with_rahu]
+  term:
+    mr: "चंद्राचा राहूशी संबंध आहे, त्यामुळे घाई किंवा उत्सुकता निर्णयावर परिणाम करू शकते."
+    hi: "चंद्र का राहु से संबंध है, इसलिए जल्दबाज़ी या उत्सुकता निर्णय पर असर डाल सकती है।"
+    en: "The Moon is connected with Rahu, so haste or restlessness can colour a decision."
+  daily:
+    mr: "उदाहरणार्थ, इतरांचे बोलणे ऐकून ठरवलेली योजना काही मिनिटांत बदलावीशी वाटू शकते."
+    hi: "उदाहरण के लिए, दूसरों की बात सुनकर तय योजना कुछ ही मिनटों में बदलने का मन हो सकता है।"
+    en: "For example, after hearing others talk, you may want to change a settled plan within minutes."
+  reduces:
+    mr: "यामुळे व्यापारातील संयम आणि ठरवलेल्या नियमांचे पालन कधी कधी कमी होऊ शकते."
+    hi: "इससे व्यापार में धैर्य और तय नियमों का पालन कभी-कभी कम हो सकता है।"
+    en: "This can at times weaken patience in trade and the keeping of your own rules."
+  actions:
+    - mr: "निर्णय घेण्याआधी तुम्ही दहा श्वास सावकाश घ्या आणि लिहिलेला नियम पुन्हा वाचा."
+      hi: "निर्णय से पहले आप दस साँसें धीरे लें और अपना लिखा हुआ नियम फिर पढ़ें।"
+      en: "Before you act, you can take ten slow breaths and read your written rule again."
+    - mr: "बातमी किंवा सल्ला ऐकल्यावर त्याच दिवशी कृती न करता तुम्ही तो आधी तपासा."
+      hi: "कोई खबर या सलाह सुनकर उसी दिन कदम न उठाएँ, पहले आप उसे जाँचें।"
+      en: "After news or a tip, you can check it first instead of acting on the same day."
+  improves:
+    mr: "नियमित झोप, श्वासाचा सराव आणि लेखी नियम यांमुळे मनाची चंचलता कमी होत जाते."
+    hi: "नियमित नींद, साँस का अभ्यास और लिखे नियमों से मन की चंचलता घटती जाती है।"
+    en: "Regular sleep, breathing practice and written rules steadily calm this restlessness."
+  closing:
+    mr: "थांबून विचार करण्याची सवय तुमच्या कल्पनाशक्तीला उपयोगी दिशा देते."
+    hi: "रुककर सोचने की आदत आपकी कल्पना-शक्ति को उपयोगी दिशा देती है।"
+    en: "The habit of pausing gives your lively imagination a useful direction."
+  practice_ref: rm.moon
+  rationale: "A pause and a written rule make up for the restlessness read from the Moon's link with Rahu."
+
+- id: g.complete.trading_inconsistent
+  domain: money
+  applies_to:
+    conditions: [c.complete.trading.inconsistent]
+  term:
+    mr: "कुंडलीनुसार व्यापारातील कमाई टिकवण्यासाठी सातत्याकडे विशेष लक्ष द्यावे लागेल."
+    hi: "कुंडली के अनुसार व्यापार की कमाई टिकाने के लिए निरंतरता पर ख़ास ध्यान देना होगा।"
+    en: "The chart asks for special attention to consistency, so that trading gains are kept."
+  daily:
+    mr: "उदाहरणार्थ, काही चांगल्या व्यवहारांनंतर नियम सैल होऊन मिळालेले परत जाऊ शकते."
+    hi: "उदाहरण के लिए, कुछ अच्छे सौदों के बाद नियम ढीले पड़कर कमाया हुआ लौट सकता है।"
+    en: "For example, after a few good trades the rules may loosen and the gain may slip back."
+  reduces:
+    mr: "यामुळे कमाई टिकणे आणि स्वतःच्या पद्धतीवरील विश्वास कधी कधी कमी होऊ शकतो."
+    hi: "इससे कमाई का टिकना और अपनी पद्धति पर भरोसा कभी-कभी कम हो सकता है।"
+    en: "This can at times reduce what you keep and your trust in your own method."
+  actions:
+    - mr: "प्रत्येक व्यवहाराचे कारण आणि निकाल तुम्ही त्याच दिवशी नोंदवहीत लिहा."
+      hi: "हर सौदे का कारण और नतीजा आप उसी दिन अपनी लेखा-पुस्तिका में लिखें।"
+      en: "You can note the reason and the result of every trade in a journal the same day."
+    - mr: "तुमच्या सध्याच्या मर्यादेपेक्षा व्यवहाराचे प्रमाण अचानक वाढवू नका."
+      hi: "अपनी मौजूदा सीमा से सौदे का आकार अचानक न बढ़ाएँ।"
+      en: "Avoid a sudden increase in position size beyond your current level."
+  improves:
+    mr: "नोंदी आणि आठवड्याच्या आढाव्यामुळे सातत्य अनुभवाने हळूहळू वाढते."
+    hi: "लेखे और साप्ताहिक समीक्षा से निरंतरता अनुभव के साथ धीरे-धीरे बढ़ती है।"
+    en: "With records and a weekly review, consistency grows steadily with experience."
+  closing:
+    mr: "शिस्तीने केलेला सराव तुमच्या कौशल्याला टिकाऊ पाया देतो."
+    hi: "अनुशासन से किया गया अभ्यास आपके कौशल को टिकाऊ नींव देता है।"
+    en: "Practice kept with discipline gives your skill a lasting base."
+  rationale: "A journal and a fixed size answer the pattern of gains that are not kept."

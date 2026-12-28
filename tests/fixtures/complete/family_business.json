@@ -1,0 +1,118 @@
+{
+  "input": {
+    "name": "नमुना तीन",
+    "gender": "male",
+    "birth": {
+      "birth_date": "1975-06-22",
+      "birth_time": "01:27",
+      "time_accuracy": "exact",
+      "latitude": 22.72,
+      "longitude": 75.86,
+      "utc_offset_minutes": 330
+    },
+    "complete": {
+      "employer_type": "business",
+      "family_business": {
+        "kind": "कापड दुकान",
+        "run_by": "वडील",
+        "wish": "expand"
+      },
+      "events": [
+        {
+          "kind": "business_start",
+          "year": 2015,
+          "month": 4
+        }
+      ],
+      "questions": [
+        "माझा कौटुंबिक व्यवसाय वाढेल का?"
+      ]
+    }
+  },
+  "as_of": "2026-12-27",
+  "expect": {
+    "career": {
+      "career": "favourable",
+      "promotion": "favourable",
+      "foreign": "favourable"
+    },
+    "income": {
+      "income": "favourable",
+      "trading": "favourable",
+      "business": "favourable"
+    },
+    "family": {
+      "marriage": "favourable",
+      "children": "mixed"
+    },
+    "wealth": {
+      "wealth": "favourable",
+      "property": "favourable"
+    },
+    "windows": [
+      {
+        "chapter": "career",
+        "purpose": "promotion",
+        "start": "2026-12-27",
+        "end": "2027-02-11",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "career",
+        "purpose": "go_abroad",
+        "start": "2027-11-30",
+        "end": "2028-07-07",
+        "tolerance_days": 44
+      },
+      {
+        "chapter": "career",
+        "purpose": "settle_abroad",
+        "start": "2026-12-27",
+        "end": "2027-02-11",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "income",
+        "purpose": "business_start",
+        "start": "2026-12-27",
+        "end": "2027-06-18",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "income",
+        "purpose": "trading",
+        "start": "2026-12-27",
+        "end": "2027-04-01",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "family",
+        "purpose": "marriage",
+        "start": "2026-12-27",
+        "end": "2027-04-01",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "family",
+        "purpose": "home_move",
+        "start": "2026-12-27",
+        "end": "2027-07-05",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "property_purchase",
+        "start": "2026-12-27",
+        "end": "2027-04-01",
+        "tolerance_days": 55
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "investment",
+        "start": "2030-02-10",
+        "end": "2030-05-10",
+        "tolerance_days": 26
+      }
+    ]
+  }
+}

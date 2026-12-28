@@ -1,0 +1,123 @@
+{
+  "input": {
+    "name": "नमुना एक",
+    "gender": "female",
+    "birth": {
+      "birth_date": "1989-03-15",
+      "birth_time": "20:18",
+      "time_accuracy": "exact",
+      "latitude": 18.52,
+      "longitude": 73.86,
+      "utc_offset_minutes": 330
+    },
+    "complete": {
+      "employer_type": "job",
+      "profession": "लेखापाल",
+      "abroad": "no",
+      "events": [
+        {
+          "kind": "first_job",
+          "year": 2012,
+          "month": 7
+        }
+      ],
+      "questions": [
+        "माझी बढती कधी होईल?",
+        "माझे घर कधी होईल?"
+      ]
+    }
+  },
+  "as_of": "2026-12-27",
+  "expect": {
+    "career": {
+      "career": "favourable",
+      "promotion": "favourable",
+      "foreign": "care"
+    },
+    "income": {
+      "income": "favourable",
+      "trading": "mixed",
+      "business": "mixed"
+    },
+    "family": {
+      "marriage": "care",
+      "children": "favourable"
+    },
+    "wealth": {
+      "wealth": "care",
+      "property": "mixed"
+    },
+    "windows": [
+      {
+        "chapter": "career",
+        "purpose": "promotion",
+        "start": "2030-01-28",
+        "end": "2030-06-01",
+        "tolerance_days": 124
+      },
+      {
+        "chapter": "career",
+        "purpose": "go_abroad",
+        "start": "2027-07-18",
+        "end": "2027-11-18",
+        "tolerance_days": 123
+      },
+      {
+        "chapter": "career",
+        "purpose": "settle_abroad",
+        "start": "2030-01-28",
+        "end": "2031-06-03",
+        "tolerance_days": 124
+      },
+      {
+        "chapter": "income",
+        "purpose": "business_start",
+        "start": "2030-12-16",
+        "end": "2031-06-03",
+        "tolerance_days": 44
+      },
+      {
+        "chapter": "income",
+        "purpose": "trading",
+        "start": "2027-07-18",
+        "end": "2027-11-18",
+        "tolerance_days": 123
+      },
+      {
+        "chapter": "family",
+        "purpose": "marriage",
+        "start": "2027-07-18",
+        "end": "2027-11-18",
+        "tolerance_days": 123
+      },
+      {
+        "chapter": "family",
+        "purpose": "children",
+        "start": "2027-02-20",
+        "end": "2027-07-18",
+        "tolerance_days": 87
+      },
+      {
+        "chapter": "family",
+        "purpose": "home_move",
+        "start": "2027-07-18",
+        "end": "2028-04-12",
+        "tolerance_days": 123
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "property_purchase",
+        "start": "2027-07-18",
+        "end": "2028-04-12",
+        "tolerance_days": 123
+      },
+      {
+        "chapter": "wealth",
+        "purpose": "investment",
+        "start": "2027-02-20",
+        "end": "2027-05-18",
+        "tolerance_days": 87
+      }
+    ]
+  }
+}

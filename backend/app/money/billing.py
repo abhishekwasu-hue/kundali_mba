@@ -14,9 +14,10 @@ from sqlalchemy.orm import Session
 from backend.app.config import get_settings
 from backend.app.db import now
 from backend.app.flags import enabled
-from backend.app.money.models import AuditLog, Coupon, MoneySetting, Payment, Quote
+from backend.app.money.models import AuditLog, Coupon, Entitlement, MoneySetting, Payment, Quote, Subscription
 from backend.app.security import new_id
 from backend.app.store.models import LiveSession, StoreOrder
+from engine.complete.config import load as complete_config
 
 CONFIG = Path(__file__).resolve().parents[3] / "config"
 PLATFORMS = ("web", "android", "ios")
@@ -68,8 +69,22 @@ def _priced(db: Session, items: dict, prefix: str) -> dict[str, dict]:
 
 
 def catalogue(db: Session) -> dict[str, dict]:
-    return _priced(db, _load(get_settings().reports_file or str(CONFIG / "reports.yaml")).get("reports", {}),
-                   "report_price:")  # fmt: skip
+    items = _load(get_settings().reports_file or str(CONFIG / "reports.yaml")).get("reports", {})
+    # the complete patrika keeps its price, store ids and subscriber discount in config/report_complete.yaml
+    items = {k: {**v, **complete_config()["product"]} if v.get("format") == "complete" else v for k, v in items.items()}
+    return _priced(db, items, "report_price:")
+
+
+def subscriber_discount(db: Session, user_id: str, item: dict, price: int) -> int:
+    """Paise off a report for a subscriber, by the tier of a plan now running (`discount_percent` of the item)."""
+    percent = item.get("discount_percent") or {}
+    if not any(percent.values()):
+        return 0
+    query = select(Subscription.plan_id).join(Entitlement, Entitlement.subscription_id == Subscription.id).where(
+        Subscription.user_id == user_id, Entitlement.revoked_at.is_(None), Entitlement.expires_at > now())  # fmt: skip
+    listed = plans(db)
+    best = max((percent.get((listed.get(x) or {}).get("tier"), 0) for x in db.scalars(query)), default=0)
+    return max(0, min(price * best // 100, price - 100))  # a payment is at least one rupee
 
 
 def plans(db: Session) -> dict[str, dict]:
@@ -219,11 +234,15 @@ def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "
     rate, _, ready = tax_setup(product_type, s)
     if s.production and not ready:
         raise HTTPException(503, "paymentsUnavailable")  # a tax invoice could not be issued
-    price, _ = product(db, product_type, product_id, amount)
+    price, item = product(db, product_type, product_id, amount)
     chosen = route(platform, country, product_type, billing_config(db))
     path = "gateway" if chosen.user_choice and alternative_billing else chosen.path
     coupon = coupon.strip().upper()
     discount = _discount(db, user_id, coupon, product_type, path, price) if coupon else 0
+    if product_type == "report" and path not in ("play", "storekit"):  # a store sells at its own price
+        own = subscriber_discount(db, user_id, item, price)
+        if own > discount:  # one discount: the larger; the coupon is then not used up
+            discount, coupon = own, ""
     # a wallet is credited with exactly what was asked for, so its tax is always inside the amount
     inclusive = s.tax_inclusive or product_type in ("wallet_recharge", "session_credit")
     taxable, tax, total = tax_of(price - discount, rate, inclusive)
