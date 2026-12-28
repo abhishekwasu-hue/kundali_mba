@@ -8,6 +8,7 @@ import pytest
 import yaml
 from sqlalchemy import select
 
+from backend import i18n
 from backend.app import db
 from backend.app.family import names, service
 from backend.app.family.models import FamilyReminder
@@ -33,6 +34,8 @@ def family(client, user):
 
 
 def test_the_answer_key_has_the_cases_asked_for():
+    """The key is a second calculation of ours (tests/fixtures/shraddha_key.py, the same DE440 ephemeris), NOT an
+    independent or printed panchang: the owner comparison B1.5 asks for is still open (docs/OPEN_QUESTIONS.md B993)."""
     kinds = [c["kind"] for c in KEY]
     assert len(KEY) >= 30 and {"two_days", "no_day", "adhik", "plain"} <= set(kinds)
     assert {"new_york", "london", "sydney"} <= {c["city"] for c in KEY}
@@ -143,3 +146,9 @@ def test_names_by_profile_and_shared_shortlist(client, family):
 def test_flags_off_hide_the_routes(client, user):
     for path in ("ancestors", "board", "names"):
         assert client.get(f"{API}/{path}", headers=user).status_code == 404
+
+
+def test_a_pada_without_a_name_says_so(client, family):
+    # 20 of the 108 syllables begin no common name: the list says so instead of looking broken
+    found = client.get(f"{API}/names?syllable=ङ&lang=en", headers=family).json()
+    assert found["items"] == [] and i18n.t("p17NamesNone", "en") in found["notes"]

@@ -4,12 +4,15 @@
 import io
 import json
 import zipfile
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy import select
+import pytest
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import MetaData, create_engine, select, text
 
-from backend.app import db, privacy
+from backend.app import config, db, notify, privacy
 from backend.app.booking import service
 from backend.app.booking.models import BookingProof, ServiceBooking
 from backend.app.consult import models as c
@@ -18,6 +21,7 @@ from backend.app.money import models as m
 from backend.app.partners.models import MarketplaceEvent, ServicePartner
 from backend.app.security import encrypt, new_id
 from backend.app.store.models import StoreOrder
+from backend.app.trust import guard
 from backend.app.trust.models import WellbeingHold
 from backend.tests.test_money import admin, client, key, profile, sign_in, uid, user  # noqa: F401
 from backend.tests.test_p17_booking import (  # noqa: F401
@@ -44,6 +48,7 @@ from backend.tests.test_p17_booking import (  # noqa: F401
     setup,
     started,
 )
+from engine import namakshar
 
 
 def finance_refund(client, admin, ident, amount=None):
@@ -187,10 +192,10 @@ def test_a_held_message_of_the_astrologer_is_not_in_the_customers_export(client,
         s.add(a)
         session = c.ConsultSession(id=new_id(), user_id=me, astrologer_id=a.id, state="ended")
         s.add(session)
-        for seq, (sender, held, text) in enumerate([("astrologer", True, "HIDDEN"), ("astrologer", False, "SHOWN"),
+        for seq, (sender, held, said) in enumerate([("astrologer", True, "HIDDEN"), ("astrologer", False, "SHOWN"),
                                                     ("user", True, "MINE")], 1):  # fmt: skip
             s.add(c.Message(id=new_id(), user_id=me, session_id=session.id, seq=seq, sender=sender,
-                            client_id=new_id(), body_enc=encrypt(text), held=held))  # fmt: skip
+                            client_id=new_id(), body_enc=encrypt(said), held=held))  # fmt: skip
         s.commit()
         data = zipfile.ZipFile(io.BytesIO(privacy.build_zip(s, me))).read("data.json").decode()
     assert "SHOWN" in data and "MINE" in data and "HIDDEN" not in data
@@ -266,3 +271,142 @@ def test_summaries_and_replies_pass_the_partner_screen(client, user, admin, monk
     for path in (f"sessions/{ids[0]}/summary", f"reviews/{ids[1]}/reply"):
         reply = client.post(f"/api/v1/{path}", json=threat, headers=astro)
         assert (reply.status_code, reply.json()["detail"]) == (422, "contentNotAllowed"), reply.text
+
+
+@pytest.mark.parametrize("text", [
+    "पूजेवर पैसे खर्च करण्याची गरज नाही", "रत्न विकत घेऊ नका, पैसे घालवू नका", "पूजा केली नाही तरी काही वाईट होणार नाही",
+    "पूजा पर पैसे खर्च करने की ज़रूरत नहीं", "पूजा न करने पर कुछ भी बुरा नहीं होगा",
+    "There is no need to pay for a puja.", "Nothing terrible will happen if you don't do the ritual.",
+    "You don't need to spend money; a gemstone is not necessary.",
+])  # fmt: skip
+def test_honest_advice_against_spending_is_delivered(client, user, text):
+    with db.session() as s:
+        assert guard.screen_partner_text(s, "none", text).hold == ()
+
+
+@pytest.mark.parametrize("text", [
+    "पूजा केली नाही तर अनर्थ होईल", "something terrible will happen if you don't",
+    "इस रत्न के बिना आपका नुकसान होगा", "घाबरायची गरज नाही, मी पूजा करून देतो",
+    "No need to worry, I can arrange the puja",
+])  # fmt: skip
+def test_threats_and_offers_are_still_held(client, user, text):
+    with db.session() as s:
+        assert guard.screen_partner_text(s, "none", text).hold
+
+
+@pytest.mark.parametrize("text", [
+    "मुझे मर जाना है", "mala jagaychi iccha nahi", "life is not worth living", "मला जगण्याची इच्छा नाही",
+])  # fmt: skip
+def test_more_words_of_distress(text):
+    assert guard.is_distress(text)
+
+
+def test_migration_0022_turns_every_astrologer_into_a_partner_with_a_role(tmp_path, monkeypatch):
+    url = f"sqlite:///{tmp_path}/migrated.db"
+    monkeypatch.setenv("DATABASE_URL", url)
+    config.get_settings.cache_clear()
+    alembic = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
+    command.upgrade(alembic, "0021")
+    engine = create_engine(url)
+    meta = MetaData()
+    meta.reflect(engine)
+
+    def put(table: str, **values) -> None:
+        columns = meta.tables[table].columns
+        filler = {str: "", int: 0, bool: False, datetime: datetime(2026, 1, 1)}
+        for column in columns:
+            if column.name not in values and not column.nullable and column.server_default is None:
+                values[column.name] = filler[column.type.python_type]
+        with engine.begin() as connection:
+            connection.execute(meta.tables[table].insert().values(**values))
+
+    put("astrologers", id="a1", user_id="u1", display_name="Joshi", languages=",mr,", experience_years=12,
+        kyc_status="verified", status="approved", commission_bps=2500, rating_sum=9, rating_count=2,
+        public_listing=True, skills=",vedic,")  # fmt: skip
+    put("astrologer_applications", id="x1", astrologer_id="a1", user_id="u1", agreement_version="1",
+        agreed_at=datetime(2026, 2, 3))  # fmt: skip
+    command.upgrade(alembic, "head")
+    with engine.connect() as connection:
+        partner = connection.execute(text("SELECT * FROM service_partners")).mappings().one()
+        role = connection.execute(text("SELECT * FROM partner_roles")).mappings().one()
+        astro = connection.execute(text("SELECT partner_id, skills FROM astrologers")).mappings().one()
+    engine.dispose()
+    config.get_settings.cache_clear()
+    assert (partner["id"], partner["user_id"], partner["display_name"], partner["experience_years"],
+            partner["kyc_status"], partner["agreement_version"]) == ("a1", "u1", "Joshi", 12, "verified", "1")
+    assert (role["partner_id"], role["role"], role["status"], role["commission_bps"], role["rating_sum"],
+            role["rating_count"]) == ("a1", "astrologer", "approved", 2500, 9, 2)
+    assert (astro["partner_id"], astro["skills"]) == ("a1", ",vedic,")
+
+
+# the avakahada chakra as printed: four syllables for each of the 27 nakshatras, Ashwini first
+CHAKRA = [
+    "चू चे चो ला", "ली लू ले लो", "अ ई उ ए", "ओ वा वी वू", "वे वो का की", "कू घ ङ छ", "के को हा ही", "हू हे हो डा",
+    "डी डू डे डो", "मा मी मू मे", "मो टा टी टू", "टे टो पा पी", "पू ष ण ठ", "पे पो रा री", "रू रे रो ता",
+    "ती तू ते तो", "ना नी नू ने", "नो या यी यू", "ये यो भा भी", "भू धा फा ढा", "भे भो जा जी", "खी खू खे खो",
+    "गा गी गू गे", "गो सा सी सू", "से सो दा दी", "दू थ झ ञ", "दे दो चा ची",
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("nakshatra,pada", [(n, p) for n in range(27) for p in range(1, 5)])
+def test_every_pada_has_its_syllable(nakshatra, pada):
+    assert namakshar.syllable(nakshatra, pada) == CHAKRA[nakshatra].split()[pada - 1]
+
+
+def test_the_shraddha_mail_has_a_link_to_book(client, monkeypatch):
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://example.test/")
+    config.get_settings.cache_clear()
+    params = {"on": "2027-02-01", "rite_key": "shraddha"}
+    text = notify.body_of("alerts", "shraddhaReminder", params, "en")
+    assert "https://example.test/#/rites/shraddha/book" in text
+    assert "rites" not in notify.body_of("alerts", "shraddhaReminder", params | {"rite_key": None}, "en")
+    config.get_settings.cache_clear()
+
+
+def test_the_public_site_lists_the_districts_with_partners(client, pandit):
+    from backend.app.partners.models import PartnerArea
+
+    _, partner_id = pandit()
+    for name in ("public_site", "area_marketplace"):
+        flag(name)
+    with db.session() as s:
+        person = s.get(ServicePartner, partner_id)
+        person.public_listing = True
+        s.add(PartnerArea(partner_id=partner_id, role="purohit", state="Maharashtra", district="Pune",
+                          user_id=person.user_id))  # fmt: skip
+        s.commit()
+    page = client.get("/en/nearby")
+    assert page.status_code == 200 and '/en/purohits/pune"' in page.text and "Nobody yet." in page.text
+    assert '/en/nearby"' in client.get("/en/join").text or '/en/nearby"' in page.text
+
+
+def test_a_purohit_sees_the_demand_on_muhurta_days(client, pandit, monkeypatch):
+    from types import SimpleNamespace
+
+    from backend.app.partners import registration
+    from backend.app.partners.models import PartnerArea, PurohitProfile
+
+    headers, partner_id = pandit()
+    flag("partner_signup")
+    day = (now() + timedelta(days=5)).date()
+    monkeypatch.setattr(registration.rites, "catalogue", lambda db: [
+        {"key": RITE, "needs_muhurta": True, "muhurta_activity": "griha_pravesh"}])
+    monkeypatch.setattr(registration, "muhurta_search",
+                        lambda *a: SimpleNamespace(windows=[SimpleNamespace(date=day)]))  # fmt: skip
+    with db.session() as s:
+        person = s.get(ServicePartner, partner_id)
+        s.add(PurohitProfile(partner_id=partner_id, user_id=person.user_id, latitude=18.5, longitude=73.8))
+        s.add(PartnerArea(partner_id=partner_id, role="purohit", state="Maharashtra", district="Pune",
+                          user_id=person.user_id))  # fmt: skip
+        s.add(ServiceBooking(id="b1", user_id="u1", partner_id="other", mode="home", lang="mr", status="offered",
+                             district="Pune", start_at=datetime.combine(day, datetime.min.time())))  # fmt: skip
+        s.commit()
+    found = client.get("/api/v1/partners/me/demand", headers=headers).json()
+    assert found["items"] == [{"date": day.isoformat(), "rites": [RITE], "bookings": 1}]
+
+
+def test_a_costly_remedy_note_promises_practices_only_when_there_are_some(client):
+    from backend.app.trust import second_opinion
+
+    notes = second_opinion.check(None, "Buy an expensive stone to fix it.", "en", datetime(2027, 1, 1).date())[1]
+    assert "free practices" not in notes[0]

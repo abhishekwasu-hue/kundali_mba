@@ -2,7 +2,8 @@
 interview, rates and availability stay in consult/onboarding.py."""
 
 import json
-from datetime import date
+from collections import Counter
+from datetime import date, timedelta
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -10,6 +11,7 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import delete, func, select
 
+from backend.app.booking.models import ServiceBooking
 from backend.app.config import get_settings
 from backend.app.consult.common import adult, iso
 from backend.app.consult.config import consult
@@ -27,6 +29,7 @@ from backend.app.consult.onboarding import (
 from backend.app.db import Place, User, now
 from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import feature
+from backend.app.free import muhurta_search
 from backend.app.money import billing as money_billing
 from backend.app.partners import rites
 from backend.app.partners.config import partners_config
@@ -42,6 +45,8 @@ from backend.app.partners.models import (
     TempleAuthorisation,
 )
 from backend.app.partners.service import (
+    IST,
+    area_point,
     commission_bps,
     documents_dir,
     ensure_partner,
@@ -58,6 +63,7 @@ from backend.app.upload import files
 
 router = APIRouter(prefix="/api/v1/partners", tags=["P17"])
 SIGNUP = [feature("partner_signup")]
+DEMAND_DAYS = 30
 WRITE = [feature("partner_signup"), write_limit]
 MAX_PROGRESS = 8000
 MAX_AREAS = 60
@@ -331,6 +337,40 @@ def put_hours(db: DB, me: Me, body: HoursIn):
     db.add_all([PartnerHours(id=new_id(), partner_id=p.id, user_id=me.id, **s.model_dump()) for s in body.hours])
     db.add_all([PartnerBlockedDate(partner_id=p.id, user_id=me.id, day=d) for d in set(body.blocked_dates)])
     return _saved(db, p)
+
+
+@router.get("/me/demand", dependencies=SIGNUP)
+def demand(db: DB, me: Me):
+    """The coming muhurta days of the purohit's rites, at their own place, and how many bookings their districts
+    have on each day (without who)."""
+    p = _purohit(db, me)
+    catalogue = {r["key"]: r for r in rites.catalogue(db)}
+    offered = db.scalars(select(PartnerRite.rite_key).where(PartnerRite.partner_id == p.id, PartnerRite.active))
+    activities: dict[str, list[str]] = {}
+    for key in offered:
+        found = catalogue.get(key)
+        if found and found["needs_muhurta"] and found["muhurta_activity"]:
+            activities.setdefault(found["muhurta_activity"], []).append(key)
+    areas = db.scalars(select(PartnerArea).where(PartnerArea.partner_id == p.id, PartnerArea.role == "purohit")
+                       .order_by(PartnerArea.state, PartnerArea.district, PartnerArea.taluka)).all()  # fmt: skip
+    profile = db.get(PurohitProfile, p.id)
+    here = (profile.latitude, profile.longitude) if profile and profile.latitude is not None else None
+    if here is None and areas:
+        here = area_point(db, areas[0].state, areas[0].district, areas[0].taluka)
+    if here is None or not activities:
+        return {"items": []}
+    start = (now() + timedelta(hours=29, minutes=30)).date()  # tomorrow in India
+    days: dict[date, set[str]] = {}
+    for activity, keys in activities.items():
+        for window in muhurta_search(me, activity, start, start + timedelta(days=DEMAND_DAYS - 1), *here, [],
+                                     None).windows:  # fmt: skip
+            days.setdefault(window.date, set()).update(keys)
+    asked = select(ServiceBooking.start_at).where(
+        ServiceBooking.kind == "rite", ServiceBooking.status != "awaiting_payment",
+        ServiceBooking.district.in_({a.district for a in areas}), ServiceBooking.start_at >= now())  # fmt: skip
+    counts = Counter((at + IST).date() for at in db.scalars(asked))
+    return {"items": [{"date": day.isoformat(), "rites": sorted(keys), "bookings": counts[day]}
+                      for day, keys in sorted(days.items())]}  # fmt: skip
 
 
 @router.put("/me/references", dependencies=WRITE)

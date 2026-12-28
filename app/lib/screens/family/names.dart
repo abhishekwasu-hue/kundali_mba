@@ -127,8 +127,13 @@ class _NamesState extends ConsumerState<NamesScreen> with Busy {
                           CheckboxListTile(
                             value: _chosen.contains('${item['id']}'),
                             title: Text('${item['name']}'),
-                            subtitle: Text('${item['meaning']}\n${l.p17Source}: ${item['source']}'),
-                            isThreeLine: true,
+                            // the list's source notes are written in English only
+                            subtitle: Text(
+                              lang == 'en'
+                                  ? '${item['meaning']}\n${l.p17Source}: ${item['source']}'
+                                  : '${item['meaning']}',
+                            ),
+                            isThreeLine: lang == 'en',
                             onChanged: (v) => setState(
                               () => v == true ? _chosen.add('${item['id']}') : _chosen.remove('${item['id']}'),
                             ),

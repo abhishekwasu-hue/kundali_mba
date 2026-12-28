@@ -9,7 +9,7 @@ import '../../widgets/common.dart';
 import '../consult/appointments.dart' show typeName, when;
 import '../money/common.dart';
 import '../pages.dart';
-import 'booking.dart' show bookingTitle;
+import 'booking.dart' show bookingTitle, riteNamesProvider;
 import 'common.dart';
 
 /// One dashboard for both roles: bookings, sessions, appointments, earnings, ratings and documents.
@@ -78,6 +78,21 @@ class _DashboardState extends ConsumerState<PartnerDashboardScreen> {
           if (roles.containsKey('astrologer'))
             OutlinedButton(onPressed: () => context.push('/astrologer'), child: Text(l.dashboard)),
         ]),
+        if (roles.containsKey('purohit'))
+          Loader<Json>(
+            id: 'demand$_version',
+            load: () => ref.read(apiProvider).read('/partners/me/demand', auth: true),
+            builder: (context, reply) => section(l.p17Demand, [
+              for (final day in jsonList(reply['items']))
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '${formatDate('${day['date']}', lang)} · ${textList(day['rites']).map((k) => ref.watch(riteNamesProvider(lang)).value?[k] ?? k).join(', ')}',
+                  ),
+                  subtitle: Text(l.p17DemandLine(digits(day['bookings'] as int? ?? 0, lang))),
+                ),
+            ]),
+          ),
         section(l.p17CommissionTitle, [
           for (final e in commission.entries) Text('${lookup(l, 'p17Kind_${e.key}')}: ${percent(e.value)}'),
         ]),

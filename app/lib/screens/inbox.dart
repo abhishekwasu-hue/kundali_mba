@@ -104,7 +104,18 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
                           _words(n, lang),
                           style: n['read_at'] == null ? context.text.titleSmall : context.text.bodyMedium,
                         ),
-                        subtitle: Text(day(n['created_at'], lang)),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(day(n['created_at'], lang)),
+                            if (n['params'] case {'rite_key': final String rite}
+                                when n['code'] == 'shraddhaReminder' || n['code'] == 'sarvaPitruReminder')
+                              TextButton(
+                                onPressed: () => context.push('/rites/$rite/book'),
+                                child: Text(l.p17BookShraddha),
+                              ),
+                          ],
+                        ),
                         onTap: () => _open(n),
                       ),
                     ),

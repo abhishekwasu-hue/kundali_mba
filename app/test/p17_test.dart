@@ -40,6 +40,9 @@ class Server {
   final bodies = <String, Map<String, dynamic>>{};
   Map<String, dynamic> partner = {'exists': false};
 
+  /// Replies that one test sets, looked at first.
+  final extra = <String, Object>{};
+
   static const card = {
     'id': 'sp1',
     'name': 'Govind Kulkarni',
@@ -86,6 +89,7 @@ class Server {
       status,
       headers: {'content-type': 'application/json; charset=utf-8'},
     );
+    if (extra[call] case final Object body) return json(body);
     switch (call) {
       case 'POST /auth/guest':
         return json({'token': 't'});
@@ -194,11 +198,12 @@ Future<(Server, FakePay, List<String>)> open(
   String path, {
   Server? server,
   Size size = const Size(420, 2600),
+  String lang = 'en',
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'lang': 'en', 'signedIn': true, 'token': 't'});
+  SharedPreferences.setMockInitialValues({'lang': lang, 'signedIn': true, 'token': 't'});
   final prefs = await SharedPreferences.getInstance();
   final fake = server ?? Server();
   final pay = FakePay();
@@ -289,6 +294,188 @@ void main() {
     await tester.tap(find.text('Call Tele-MANAS 14416'));
     await tester.tap(find.text('Call emergency 112'));
     expect(dialled, ['14416', '112']);
+  });
+
+  testWidgets('an astrologer is not asked for rite hours, and the areas reach the application', (tester) async {
+    const pune = {'state': 'Maharashtra', 'district': 'Pune', 'taluka': ''};
+    final server = Server()
+      ..partner = {
+        'exists': true,
+        'roles': <String, Object>{},
+        'progress': {
+          'step': 'areas',
+          'roles': ['astrologer'],
+          'areas': [pune],
+        },
+      };
+    await open(tester, '/partner/join', server: server);
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await settle(tester);
+    expect(server.bodies['PUT /partners/me'], {
+      'progress': {
+        'step': 'astrologer',
+        'roles': ['astrologer'],
+        'areas': [pune],
+      },
+    });
+    server.extra['POST /partners/me/roles/astrologer'] = {...server.partner, 'exists': true};
+    server.extra['PUT /partners/me/areas/astrologer'] = {...server.partner, 'exists': true};
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await settle(tester);
+    expect(server.bodies['PUT /partners/me/areas/astrologer'], {
+      'items': [pune],
+    });
+    expect(server.calls.where((c) => c.contains('hours')), isEmpty);
+    expect(((server.bodies['PUT /partners/me']!['progress']) as Map).containsKey('areas'), isFalse);
+  });
+
+  testWidgets('the wellbeing card leads to the counsellor', (tester) async {
+    final server = Server()
+      ..extra['GET /trust/wellbeing-card'] = {
+        'show': true,
+        'title': 'You are not alone',
+        'text': 'Talking to someone can help.',
+        'helpline': '14416',
+        'emergency': '112',
+        'counsellor': {'partner_id': 'sp1'},
+      };
+    await open(tester, '/second-opinion', server: server);
+    await tester.tap(find.byKey(const ValueKey('counsellor')));
+    await settle(tester);
+    expect(find.text('Govind Kulkarni'), findsOneWidget);
+  });
+
+  testWidgets('after words of distress the way to book a rite is not offered', (tester) async {
+    await open(tester, '/nearby');
+    expect(find.text('Book a puja or rite'), findsNothing);
+    await open(tester, '/', server: Server());
+    expect(find.text('Book a puja or rite'), findsNothing);
+  });
+
+  testWidgets('without distress the way to book a rite is there', (tester) async {
+    await open(tester, '/nearby', server: Server()..extra['GET /trust/wellbeing-card'] = {'show': false});
+    expect(find.text('Book a puja or rite'), findsOneWidget);
+  });
+
+  testWidgets('a visit that has started is reported, not cancelled, and names the astrologer', (tester) async {
+    final server = Server()
+      ..extra['GET /bookings/b1'] = {
+        'id': 'b1',
+        'as': 'user',
+        'kind': 'in_person',
+        'status': 'accepted',
+        'start_at': '2020-01-05T04:30:00Z',
+        'partner_name': 'Govind Kulkarni',
+        'price': {'dakshina_paise': 150000, 'total_paise': 150000},
+        'proofs': <Object>[],
+      };
+    await open(tester, '/bookings/b1', server: server);
+    expect(find.textContaining('Astrologer'), findsWidgets);
+    expect(find.textContaining('Purohit'), findsNothing);
+    expect(find.text('Cancel booking'), findsNothing);
+    await tester.tap(find.text('No, there is a problem'));
+    await settle(tester);
+    expect(server.bodies['POST /bookings/b1/confirm'], {'ok': false});
+  });
+
+  testWidgets('a diary answer can carry a note', (tester) async {
+    final server = Server()
+      ..extra['GET /trust/predictions'] = {
+        'app_record': <String, int>{},
+        'items': [
+          {
+            'id': 'd1',
+            'source': 'app',
+            'topic': 'career',
+            'text': 'A new job.',
+            'window_from': '2026-01-01',
+            'window_to': '2026-02-01',
+            'outcome': null,
+            'due': true,
+          },
+        ],
+      }
+      ..extra['PUT /trust/predictions/d1'] = <String, Object>{};
+    await open(tester, '/diary', server: server);
+    await tester.enterText(find.byKey(const ValueKey('note_d1')), 'Came in March.');
+    await tester.tap(find.text('Partly'));
+    await settle(tester);
+    expect(server.bodies['PUT /trust/predictions/d1'], {'outcome': 'partly', 'note': 'Came in March.'});
+  });
+
+  testWidgets('a shraddha reminder books in one tap', (tester) async {
+    final server = Server()
+      ..extra['GET /notifications'] = {
+        'items': [
+          {
+            'id': 'n1',
+            'code': 'shraddhaReminder',
+            'created_at': '2027-01-01T00:00:00Z',
+            'read_at': '2027-01-01T00:00:00Z',
+            'params': {'on': '2027-02-01', 'rite_key': 'shraddha'},
+          },
+        ],
+        'next_cursor': null,
+      };
+    await open(tester, '/inbox', server: server);
+    await tester.tap(find.text('Book a purohit for shraddha'));
+    await settle(tester);
+    expect(GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri.path, '/rites/shraddha/book');
+  });
+
+  testWidgets('a purohit sees the coming muhurta days', (tester) async {
+    final server = Server()
+      ..extra['GET /partners/me/dashboard'] = {
+        'partner': {'display_name': 'Govind'},
+        'roles': {
+          'purohit': {'status': 'approved'},
+        },
+      }
+      ..extra['GET /partners/me/demand'] = {
+        'items': [
+          {
+            'date': '2027-01-09',
+            'rites': ['shraddha'],
+            'bookings': 3,
+          },
+        ],
+      };
+    await open(tester, '/partner', server: server);
+    expect(find.textContaining('Shraddha'), findsOneWidget);
+    expect(find.text('Bookings in your districts: 3'), findsOneWidget);
+  });
+
+  for (final (lang, shown) in [('en', findsOneWidget), ('mr', findsNothing)]) {
+    testWidgets('the English source note of a name is shown only in English ($lang)', (tester) async {
+      final server = Server()
+        ..extra['GET /family/names'] = {
+          'syllables': <String>[],
+          'notes': <String>[],
+          'items': [
+            {'id': '1', 'name': 'Anil', 'meaning': 'wind', 'source': 'Sanskrit dictionary'},
+          ],
+        };
+      await open(tester, '/family/names', server: server, lang: lang);
+      expect(find.textContaining('Sanskrit dictionary'), shown);
+    });
+  }
+
+  testWidgets('the family board says which dasha level is which', (tester) async {
+    Map<String, String> period(String name) => {'name': name, 'start': '2026-01-01', 'end': '2028-01-01'};
+    final server = Server()
+      ..extra['GET /family/board'] = {
+        'items': [
+          {
+            'profile_id': 'p1',
+            'name': 'Asha',
+            'dasha': {'maha': period('Guru'), 'antar': period('Shani'), 'pratyantar': period('Budh')},
+          },
+        ],
+      };
+    await open(tester, '/family/board', server: server);
+    expect(find.textContaining('Mahadasha: Guru'), findsOneWidget);
+    expect(find.textContaining('Antardasha: Shani'), findsOneWidget);
+    expect(find.textContaining('Pratyantar dasha: Budh'), findsOneWidget);
   });
 
   test('session credit may go through the gateway on Android, digital goods may not', () {

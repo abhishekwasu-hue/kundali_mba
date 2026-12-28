@@ -58,6 +58,7 @@ def sections(on: dict[str, bool]) -> list[tuple[str, str]]:
            ("panchang", "panchang", on.get("panchang")), ("horoscope", "web_horoscope", on.get("horoscope")),
            ("astrologers", "web_astrologers", any(on.get(f) for f in CONSULT_FLAGS)),
            ("learn", "web_learn", on.get("learn")),
+           ("nearby", "web_nearby", on.get("area_marketplace")),
            ("join", "web_join", on.get("partner_signup"))]  # fmt: skip
     return [(path, key) for path, key, shown in out if shown]
 
@@ -237,6 +238,14 @@ def _pages(lang: str) -> APIRouter:
              "rates": rates_of(db, a.id)} for a in rows
         ]  # fmt: skip
         return render(request, db, lang, "astrologers", i18n.t("web_astrologers", lang), "astrologers", people=people)
+
+    @pages.get("/nearby")
+    def nearby(request: Request, db: DB):
+        _need(db, "area_marketplace")
+        districts = {kind: sorted({(district_slug(d), d) for _, served in _listed(db, role) for d in served})
+                     for kind, (role, _) in DISTRICT_PAGES.items()}  # fmt: skip
+        return render(request, db, lang, "nearby", i18n.t("web_nearby", lang), "nearby", districts=districts,
+                      join=flags(db).get("partner_signup"))  # fmt: skip
 
     @pages.get("/astrologers/{district}")
     def district_astrologers(request: Request, db: DB, district: str):

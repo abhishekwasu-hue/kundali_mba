@@ -5743,7 +5743,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Status_awaiting_payment => 'भुगतान बाकी';
 
   @override
-  String get p17Status_offered => 'पुरोहित की स्वीकृति की प्रतीक्षा';
+  String get p17Status_offered => 'स्वीकृति की प्रतीक्षा';
 
   @override
   String get p17Status_accepted => 'स्वीकार हो गई';
@@ -6265,6 +6265,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String get endedBy_introEnded => 'परिचय सत्र का समय पूरा होने से सत्र समाप्त हुआ।';
 
   @override
+  String get p17Counsellor => 'परामर्शदाता से बात करें';
+
+  @override
+  String get p17AnswerNote => 'टिप्पणी (वैकल्पिक)';
+
+  @override
+  String p17Dasha_maha(String planet) {
+    return 'महादशा: $planet';
+  }
+
+  @override
+  String p17Dasha_antar(String planet) {
+    return 'अंतर्दशा: $planet';
+  }
+
+  @override
+  String p17Dasha_pratyantar(String planet) {
+    return 'प्रत्यंतर दशा: $planet';
+  }
+
+  @override
+  String get p17Demand => 'आने वाले मुहूर्त के दिन';
+
+  @override
+  String p17DemandLine(String count) {
+    return 'आपके ज़िलों की बुकिंग: $count';
+  }
+
+  @override
+  String get p17SaveVideo => 'वीडियो सहेजें';
+
+  @override
+  String p17TermsAcceptAstrologer(String hours) {
+    return 'ज्योतिषी $hours घंटे में भेंट स्वीकार करेंगे; नहीं तो पैसे लौटाए जाएँगे।';
+  }
+
+  @override
   String get bookingInPerson => 'आमने-सामने परामर्श';
 
   @override
@@ -6452,6 +6489,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String web_districtPurohits(String district) {
     return '$district ज़िले के पुरोहित';
   }
+
+  @override
+  String get web_nearby => 'आपके इलाके के ज्योतिषी और पुरोहित';
+
+  @override
+  String get web_nearbyIntro =>
+      'ज़िला चुनें। यहाँ केवल सार्वजनिक सूची के लिए सहमति देने वाले और जाँचे गए साझेदार दिखते हैं; उनका फ़ोन नंबर या पता नहीं दिखता।';
+
+  @override
+  String get web_nearbyNone => 'अभी कोई नहीं है।';
 
   @override
   String get web_comingSoon => 'इस ज़िले में यह सेवा जल्द शुरू होगी।';
@@ -6662,6 +6709,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get p17So_remedy =>
       'महँगा उपाय करना ज़रूरी नहीं है। हर घटक के नीचे दी गई निःशुल्क आदतें आप पहले आज़मा सकते हैं।';
+
+  @override
+  String get p17So_remedy_plain => 'महँगा उपाय करना ज़रूरी नहीं है।';
 
   @override
   String get p17So_method =>

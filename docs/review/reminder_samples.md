@@ -1,7 +1,7 @@
 # Reminder and card texts for review (PROMPT 17)
 
 The dates are examples. Please also compare a few shraddha dates of `tests/fixtures/shraddha_key.yaml` with a
-printed panchang: the key is an independent calculation, not a published almanac.
+printed panchang: the key is our own second calculation from the same ephemeris, not an independent or published almanac.
 
 ## mr
 
@@ -18,7 +18,7 @@ printed panchang: the key is an independent calculation, not a published almanac
 - p17Note_adhik_month: या वर्षी अधिक महिना आहे. श्राद्ध निज महिन्यात धरले आहे.
 - p17So_remedy: खर्चिक उपाय करणे आवश्यक नाही. प्रत्येक घटकाखाली दिलेल्या मोफत सवयी तुम्ही आधी करून पाहू शकता.
 - p17So_method: हे तुमच्या पत्रिकेच्या गणनेवर आधारित आहे. पद्धतीनुसार मतभेद असू शकतात, आणि कोणतेही फळ निश्चित नसते.
-- p17So_not_checked: हा भाग आम्ही तपासला नाही: त्यातील घटक अभियांत्रिकीला ओळखता आला नाही. अंदाज लावलेला नाही.
+- p17So_not_checked: हा भाग आम्ही तपासला नाही: त्यात गणनेने तपासता येईल असा कोणताही घटक ओळखता आला नाही. अंदाज लावलेला नाही.
 
 ## hi
 

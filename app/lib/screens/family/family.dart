@@ -400,7 +400,11 @@ class _BoardState extends ConsumerState<FamilyBoardScreen> {
               for (final level in ['maha', 'antar', 'pratyantar'])
                 if (dasha[level] != null)
                   Text(
-                    '${dasha[level]['name']} (${formatDate('${dasha[level]['start']}', lang)} - '
+                    '${switch (level) {
+                      'maha' => l.p17Dasha_maha('${dasha[level]['name']}'),
+                      'antar' => l.p17Dasha_antar('${dasha[level]['name']}'),
+                      _ => l.p17Dasha_pratyantar('${dasha[level]['name']}'),
+                    }} (${formatDate('${dasha[level]['start']}', lang)} - '
                     '${formatDate('${dasha[level]['end']}', lang)})',
                   ),
             if (saturn != null && saturn['kind'] != null)

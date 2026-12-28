@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../widgets/common.dart';
 import '../free/entry.dart';
+import '../trust/trust.dart' show quietProvider;
 
 /// Home page entry points of the services, family pages and trust pages; a module that is off has none.
 class ServiceLinks extends ConsumerWidget {
@@ -13,9 +14,10 @@ class ServiceLinks extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     bool on(String flag) => ref.watch(flagProvider(flag));
+    final quiet = ref.watch(quietProvider).value ?? false;
     final entries = [
       if (on('area_marketplace')) (Icons.near_me_outlined, l.p17Nearby, '/nearby'),
-      if (on('purohit_booking')) (Icons.temple_hindu_outlined, l.p17BookPuja, '/rites'),
+      if (on('purohit_booking') && !quiet) (Icons.temple_hindu_outlined, l.p17BookPuja, '/rites'),
       if (on('family_tithi')) (Icons.local_florist_outlined, l.p17Ancestors, '/family/ancestors'),
       if (on('family_board')) (Icons.group_outlined, l.p17Board, '/family/board'),
       if (on('baby_names')) (Icons.child_care_outlined, l.p17Names, '/family/names'),

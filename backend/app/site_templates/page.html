@@ -32,6 +32,11 @@
 {% for s in document.sections %}<h2>{{ s.heading }}</h2>{% for item in s['items'] %}<p>{{ item }}</p>{% endfor %}{% endfor %}
 {% elif body == 'astrologers' %}
 {% for a in people %}<section class="card"><h2>{{ a.name }}</h2><p>{{ t('web_years', count=num(a.years)) }}</p><p>{{ a.skills | join(', ') }}</p></section>{% endfor %}
+{% elif body == 'nearby' %}
+<p>{{ t('web_nearbyIntro') }}</p>
+{% for kind, heading in (('astrologers', 'web_roleAstrologer'), ('purohits', 'web_rolePurohit')) %}<h2>{{ t(heading) }}</h2>
+{% if districts[kind] %}<ul>{% for slug, name in districts[kind] %}<li><a href="/{{ lang }}/{{ kind }}/{{ slug }}">{{ name }}</a></li>{% endfor %}</ul>{% else %}<p>{{ t('web_nearbyNone') }}</p>{% endif %}{% endfor %}
+{% if join %}<p><a href="/{{ lang }}/join">{{ t('web_join') }}</a></p>{% endif %}
 {% elif body == 'district' %}
 {% if not people %}<p>{{ t('web_comingSoon') }}</p>{% endif %}
 {% for a in people %}<section class="card"><h2>{{ a.name }}{% if a.ai %} <span class="tag">{{ t('web_aiLabel') }}</span>{% endif %}</h2>

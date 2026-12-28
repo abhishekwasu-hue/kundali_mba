@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -17,6 +18,17 @@ final dialProvider = Provider<Future<void> Function(String number)>(
     await launchUrl(Uri(scheme: 'tel', path: number));
   },
 );
+
+/// Whether no puja or paid remedy may be suggested now (words of distress within the last days).
+final quietProvider = FutureProvider.autoDispose<bool>((ref) async {
+  final api = ref.watch(apiProvider);
+  if (!ref.watch(flagProvider('wellbeing_referral')) || api.token == null) return false;
+  try {
+    return (await api.read('/trust/wellbeing-card', auth: true))['show'] == true;
+  } catch (_) {
+    return false;
+  }
+});
 
 /// A calm card with the help numbers, shown after words of acute distress. It diagnoses nothing.
 class WellbeingCard extends ConsumerWidget {
@@ -62,6 +74,13 @@ class WellbeingCard extends ConsumerWidget {
                   icon: const Icon(Icons.emergency_outlined),
                   label: Text(l.p17Emergency(emergency)),
                 ),
+                if (card['counsellor'] case {'partner_id': final String partner})
+                  OutlinedButton.icon(
+                    key: const ValueKey('counsellor'),
+                    onPressed: () => context.push('/nearby/$partner'),
+                    icon: const Icon(Icons.support_agent_outlined),
+                    label: Text(l.p17Counsellor),
+                  ),
               ],
             ),
           ),
@@ -249,6 +268,15 @@ class DiaryScreen extends ConsumerStatefulWidget {
 
 class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
   int _version = 0;
+  final _notes = <String, TextEditingController>{};
+
+  @override
+  void dispose() {
+    for (final c in _notes.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
 
   Future<void> _add() async {
     final api = ref.read(apiProvider);
@@ -261,7 +289,11 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
   }
 
   Future<void> _answer(Json p, String outcome) => run(() async {
-    await ref.read(apiProvider).put('/trust/predictions/${p['id']}', {'outcome': outcome});
+    final note = _notes['${p['id']}']?.text.trim() ?? '';
+    await ref.read(apiProvider).put('/trust/predictions/${p['id']}', {
+      'outcome': outcome,
+      if (note.isNotEmpty) 'note': note,
+    });
     if (mounted) setState(() => _version++);
   });
 
@@ -314,10 +346,17 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
                                   Text(
                                     '${formatDate('${p['window_from']}', lang)} - ${formatDate('${p['window_to']}', lang)}',
                                   ),
-                                  if (p['outcome'] != null)
-                                    Text('${l.p17DidItHappen} ${lookup(l, 'p17Outcome_${p['outcome']}')}')
-                                  else if (p['due'] == true) ...[
+                                  if (p['outcome'] != null) ...[
+                                    Text('${l.p17DidItHappen} ${lookup(l, 'p17Outcome_${p['outcome']}')}'),
+                                    if ('${p['note'] ?? ''}'.isNotEmpty) Text('${p['note']}'),
+                                  ] else if (p['due'] == true) ...[
                                     Text(l.p17DidItHappen),
+                                    TextField(
+                                      key: ValueKey('note_${p['id']}'),
+                                      controller: _notes.putIfAbsent('${p['id']}', TextEditingController.new),
+                                      maxLength: 500,
+                                      decoration: InputDecoration(labelText: l.p17AnswerNote),
+                                    ),
                                     Wrap(
                                       spacing: 8,
                                       children: [

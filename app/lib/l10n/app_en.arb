@@ -3047,6 +3047,50 @@
  "notAvailable": "This is not available just now.",
  "tooMany": "No more can be added. Please remove one first.",
  "endedBy_introEnded": "Ended because the intro session time was over.",
+ "p17Counsellor": "Talk to a counsellor",
+ "p17AnswerNote": "Note (optional)",
+ "p17Dasha_maha": "Mahadasha: {planet}",
+ "@p17Dasha_maha": {
+  "placeholders": {
+   "planet": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Dasha_antar": "Antardasha: {planet}",
+ "@p17Dasha_antar": {
+  "placeholders": {
+   "planet": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Dasha_pratyantar": "Pratyantar dasha: {planet}",
+ "@p17Dasha_pratyantar": {
+  "placeholders": {
+   "planet": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Demand": "Coming muhurta days",
+ "p17DemandLine": "Bookings in your districts: {count}",
+ "@p17DemandLine": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "p17SaveVideo": "Save the video",
+ "p17TermsAcceptAstrologer": "The astrologer accepts within {hours} hours; otherwise you are refunded.",
+ "@p17TermsAcceptAstrologer": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   }
+  }
+ },
  "bookingInPerson": "In-person consultation",
  "serviceBooking": "Service booking",
  "sessionCredit": "Credit for one-to-one sessions with an astrologer",
@@ -3122,6 +3166,9 @@
    }
   }
  },
+ "web_nearby": "Astrologers and purohits in your area",
+ "web_nearbyIntro": "Choose a district. Only checked partners who agreed to a public listing appear here; no phone number or address is shown.",
+ "web_nearbyNone": "Nobody yet.",
  "web_comingSoon": "This service is coming soon to this district.",
  "web_badgeKyc": "Identity checked",
  "web_badgeReferences": "References checked",
@@ -3298,6 +3345,7 @@
  },
  "p17So_not_checked": "This part was not checked: it names nothing the calculation can test. We have not guessed.",
  "p17So_remedy": "A costly remedy is not necessary. You can first try the free practices given under each factor.",
+ "p17So_remedy_plain": "A costly remedy is not necessary.",
  "p17So_method": "This rests on the calculation of your chart. Methods can differ, and no result is certain.",
  "p17So_practice1": "Each day, sit quietly for a while, then choose one small task and finish it.",
  "p17So_practice2": "Once a week, help someone with your time or effort.",

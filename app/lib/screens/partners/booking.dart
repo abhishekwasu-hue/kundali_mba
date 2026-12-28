@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../api.dart';
 import '../../generated/strings.g.dart';
@@ -117,11 +120,24 @@ class PriceLines extends ConsumerWidget {
   }
 }
 
+/// Hands a proof video to the device, which can play or keep it.
+final saveVideoProvider = Provider<Future<void> Function(Uint8List)>(
+  (ref) => (bytes) async {
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile.fromData(bytes, mimeType: 'video/mp4')],
+        fileNameOverrides: ['proof.mp4'],
+      ),
+    );
+  },
+);
+
 /// The cancellation and acceptance rules, before anything is paid.
 class TermsText extends ConsumerWidget {
-  const TermsText(this.terms, {super.key});
+  const TermsText(this.terms, {super.key, this.inPerson = false});
 
   final Json terms;
+  final bool inPerson;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -133,7 +149,9 @@ class TermsText extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l.p17TermsTitle, style: context.text.titleSmall),
-        Text(l.p17TermsAccept(n(terms['accept_hours']))),
+        Text(
+          inPerson ? l.p17TermsAcceptAstrologer(n(terms['accept_hours'])) : l.p17TermsAccept(n(terms['accept_hours'])),
+        ),
         Text(
           late == 0
               ? l.p17TermsFreeCancel
@@ -604,7 +622,7 @@ class _InPersonState extends ConsumerState<InPersonScreen> with Busy {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         PriceLines(price, inPerson: true),
-                        TermsText((reply['terms'] as Json?) ?? const {}),
+                        TermsText((reply['terms'] as Json?) ?? const {}, inPerson: true),
                         Text(l.p17AddressAfterPay, style: context.text.bodySmall),
                         const SizedBox(height: 8),
                         OutlinedButton.icon(
@@ -787,6 +805,7 @@ class _BookingState extends ConsumerState<BookingScreen> with Busy {
     final proofs = jsonList(b['proofs']);
     final rating = b['rating'] as Map?;
     final provider = _serviceProvider(ref);
+    final started = DateTime.tryParse('${b['start_at']}')?.isBefore(DateTime.now()) ?? false;
     Widget line(String label, String value) =>
         Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text('$label: $value'));
     return Column(
@@ -798,7 +817,8 @@ class _BookingState extends ConsumerState<BookingScreen> with Busy {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Semantics(liveRegion: true, child: Text(lookup(l, 'p17Status_$status'), style: context.text.titleMedium)),
-              if ('${b['partner_name'] ?? ''}'.isNotEmpty && !partner) line(l.p17Role_purohit, '${b['partner_name']}'),
+              if ('${b['partner_name'] ?? ''}'.isNotEmpty && !partner)
+                line(b['kind'] == 'in_person' ? l.p17Role_astrologer : l.p17Role_purohit, '${b['partner_name']}'),
               if (b['mode'] != null && b['kind'] != 'in_person') line(l.p17Place, lookup(l, 'p17Mode_${b['mode']}')),
               // both clocks when the payer and the family are apart
               if (b['start_family'] != null && b['payer_tz'] != b['family_tz']) ...[
@@ -852,7 +872,20 @@ class _BookingState extends ConsumerState<BookingScreen> with Busy {
                         context: context,
                         builder: (_) => Dialog(
                           child: p['kind'] == 'video'
-                              ? Padding(padding: const EdgeInsets.all(16), child: Text(l.p17Video))
+                              ? Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(l.p17Video),
+                                      FilledButton.icon(
+                                        onPressed: () => ref.read(saveVideoProvider)(bytes),
+                                        icon: const Icon(Icons.download_outlined),
+                                        label: Text(l.p17SaveVideo),
+                                      ),
+                                    ],
+                                  ),
+                                )
                               : Image.memory(bytes),
                         ),
                       );
@@ -891,7 +924,10 @@ class _BookingState extends ConsumerState<BookingScreen> with Busy {
                   }, done: l.paymentConfirming),
             child: Text(l.payAmount(money(price['total_paise'], lang))),
           ),
-        if (const {'awaiting_payment', 'offered', 'accepted'}.contains(status))
+        // once it has started, the customer reports a problem instead of cancelling
+        if (!partner && started && status == 'accepted')
+          OutlinedButton(onPressed: busy ? null : () => _post('confirm', {'ok': false}), child: Text(l.p17ConfirmNo)),
+        if (const {'awaiting_payment', 'offered', 'accepted'}.contains(status) && (partner || !started))
           TextButton(onPressed: busy ? null : () => _cancel(b), child: Text(l.p17CancelBooking)),
         if (!partner && status == 'completed')
           Panel(

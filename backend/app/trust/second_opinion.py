@@ -258,5 +258,6 @@ def check(chart: Chart, claim: str, lang: str, today: date) -> tuple[list[dict],
                 results.append(getattr(one, kind)(*args))
     notes = [_say("method", lang)]
     if re.search(_REMEDY, normal(claim)):
-        notes.insert(0, _say("remedy", lang))
+        # practices are promised only when a factor above has some
+        notes.insert(0, _say("remedy" if any(r["practices"] for r in results) else "remedy_plain", lang))
     return results, notes

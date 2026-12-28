@@ -1516,7 +1516,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get tryAgain => 'थोड्या वेळाने पुन्हा प्रयत्न करा.';
 
   @override
-  String get idempotencyKeyNeeded => 'विनंती अपूर्ण आहे. कृपया अॅप अद्ययावत करा.';
+  String get idempotencyKeyNeeded => 'विनंती अपूर्ण आहे. कृपया अ‍ॅप अद्ययावत करा.';
 
   @override
   String get idempotencyKeyReused => 'ही विनंती आधीच वेगळ्या तपशिलांसह पाठवली होती.';
@@ -1531,7 +1531,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get refundTooLarge => 'परताव्याची रक्कम शिल्लक रकमेपेक्षा जास्त आहे.';
 
   @override
-  String get storeRefundOnly => 'या खरेदीचा परतावा अॅप स्टोअरमधूनच मिळतो.';
+  String get storeRefundOnly => 'या खरेदीचा परतावा अ‍ॅप स्टोअरमधूनच मिळतो.';
 
   @override
   String get refundPending => 'एक परतावा अजून प्रक्रियेत आहे.';
@@ -1552,7 +1552,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get planUnavailable => 'ही योजना सध्या उपलब्ध नाही.';
 
   @override
-  String get cancelInStore => 'ही सदस्यता अॅप स्टोअरमधून रद्द करा.';
+  String get cancelInStore => 'ही सदस्यता अ‍ॅप स्टोअरमधून रद्द करा.';
 
   @override
   String get reportNotReady => 'अहवाल अजून तयार होत आहे.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get p17Status_awaiting_payment => 'पैसे भरणे बाकी';
 
   @override
-  String get p17Status_offered => 'पुरोहितांच्या स्वीकृतीची वाट';
+  String get p17Status_offered => 'स्वीकृतीची वाट';
 
   @override
   String get p17Status_accepted => 'स्वीकारली';
@@ -6264,6 +6264,43 @@ class AppLocalizationsMr extends AppLocalizations {
   String get endedBy_introEnded => 'परिचय सत्राची वेळ संपल्याने सत्र संपले.';
 
   @override
+  String get p17Counsellor => 'समुपदेशकांशी बोला';
+
+  @override
+  String get p17AnswerNote => 'टीप (ऐच्छिक)';
+
+  @override
+  String p17Dasha_maha(String planet) {
+    return 'महादशा: $planet';
+  }
+
+  @override
+  String p17Dasha_antar(String planet) {
+    return 'अंतर्दशा: $planet';
+  }
+
+  @override
+  String p17Dasha_pratyantar(String planet) {
+    return 'प्रत्यंतर दशा: $planet';
+  }
+
+  @override
+  String get p17Demand => 'येणारे मुहूर्त दिवस';
+
+  @override
+  String p17DemandLine(String count) {
+    return 'तुमच्या जिल्ह्यांतील बुकिंग: $count';
+  }
+
+  @override
+  String get p17SaveVideo => 'व्हिडिओ जतन करा';
+
+  @override
+  String p17TermsAcceptAstrologer(String hours) {
+    return 'ज्योतिषी $hours तासांत भेट स्वीकारतील; नाहीतर पैसे परत मिळतील.';
+  }
+
+  @override
   String get bookingInPerson => 'प्रत्यक्ष भेटीतील सल्ला';
 
   @override
@@ -6341,7 +6378,7 @@ class AppLocalizationsMr extends AppLocalizations {
       'ज्योतिषी, पुरोहित किंवा दोन्ही म्हणून नोंदणी करा. भारतातील कोणत्याही जिल्ह्यातून अर्ज करता येतो; एकच व्यक्ती दोन्ही भूमिका घेऊ शकते.';
 
   @override
-  String get web_joinWho => 'कोण जोडू शकतो';
+  String get web_joinWho => 'कोण सामील होऊ शकतो';
 
   @override
   String get web_roleAstrologer => 'ज्योतिषी';
@@ -6359,7 +6396,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get web_joinBenefits => 'तुम्हाला काय मिळेल';
 
   @override
-  String get web_benefitCustomers => 'तुमच्या परिसरातील ग्राहक अॅपमधून तुमच्यापर्यंत येतात.';
+  String get web_benefitCustomers => 'तुमच्या परिसरातील ग्राहक अ‍ॅपमधून तुमच्यापर्यंत येतात.';
 
   @override
   String get web_benefitPayout => 'कमाई दर आठवड्याला बँक खात्यात दिली जाते.';
@@ -6423,7 +6460,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get web_joinAgreementText =>
-      'सेवा अॅपमधूनच दिली जाते. ग्राहकाचा फोन क्रमांक आणि पत्ता फक्त बुकिंग निश्चित झाल्यावर आणि गरजेपुरताच मिळतो. भीती दाखवणे, हमी देणे किंवा अॅपबाहेर पैसे मागणे चालत नाही.';
+      'सेवा अ‍ॅपमधूनच दिली जाते. ग्राहकाचा फोन क्रमांक आणि पत्ता फक्त बुकिंग निश्चित झाल्यावर आणि गरजेपुरताच मिळतो. भीती दाखवणे, हमी देणे किंवा अ‍ॅपबाहेर पैसे मागणे चालत नाही.';
 
   @override
   String get web_joinFaq => 'नेहमीचे प्रश्न';
@@ -6441,7 +6478,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get web_faqResumeA => 'भरलेली माहिती जतन होते; नंतर तिथूनच पुढे सुरू करता येते.';
 
   @override
-  String get web_joinApply => 'अर्ज अॅपमध्ये भरा: मेनूमधील “सेवा भागीदार व्हा” निवडा.';
+  String get web_joinApply => 'अर्ज अ‍ॅपमध्ये भरा: मेनूमधील “सेवा भागीदार व्हा” निवडा.';
 
   @override
   String web_districtAstrologers(String district) {
@@ -6452,6 +6489,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String web_districtPurohits(String district) {
     return '$district जिल्ह्यातील पुरोहित';
   }
+
+  @override
+  String get web_nearby => 'तुमच्या परिसरातील ज्योतिषी आणि पुरोहित';
+
+  @override
+  String get web_nearbyIntro =>
+      'जिल्हा निवडा. येथे फक्त सार्वजनिक यादीस संमती दिलेले आणि तपासलेले भागीदार दिसतात; त्यांचा फोन क्रमांक किंवा पत्ता दिसत नाही.';
+
+  @override
+  String get web_nearbyNone => 'अजून कोणीही नाही.';
 
   @override
   String get web_comingSoon => 'या जिल्ह्यात ही सेवा लवकरच सुरू होईल.';
@@ -6656,11 +6703,14 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get p17So_not_checked =>
-      'हा भाग आम्ही तपासला नाही: त्यातील घटक अभियांत्रिकीला ओळखता आला नाही. अंदाज लावलेला नाही.';
+      'हा भाग आम्ही तपासला नाही: त्यात गणनेने तपासता येईल असा कोणताही घटक ओळखता आला नाही. अंदाज लावलेला नाही.';
 
   @override
   String get p17So_remedy =>
       'खर्चिक उपाय करणे आवश्यक नाही. प्रत्येक घटकाखाली दिलेल्या मोफत सवयी तुम्ही आधी करून पाहू शकता.';
+
+  @override
+  String get p17So_remedy_plain => 'खर्चिक उपाय करणे आवश्यक नाही.';
 
   @override
   String get p17So_method =>

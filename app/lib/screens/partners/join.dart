@@ -70,16 +70,26 @@ class _WizardState extends ConsumerState<_Wizard> with Busy {
     'documents',
     if (_roles.contains('purohit')) ...['purohit', 'rites', 'references', 'temple'],
     'areas',
-    'hours',
+    if (_roles.contains('purohit')) 'hours', // the hours of rites; an astrologer sets theirs after applying
     if (_roles.contains('astrologer')) 'astrologer',
     'done',
   ];
 
-  Json _progress(String step) => {'step': step, 'roles': _roles.toList()..sort()};
+  Json _progress(String step) => {
+    'step': step,
+    'roles': _roles.toList()..sort(),
+    // the astrologer's areas wait here until the application that they belong to is in
+    'areas': ?_pendingAreas,
+  };
+
+  late Object? _pendingAreas = (widget.partner['progress'] as Map?)?['areas'];
 
   /// Saves where the applicant is; the step's own data was saved by the step.
   Future<void> _go(String step, [Json? updated]) async {
-    if (updated != null) _partner = updated;
+    if (updated != null) {
+      _partner = updated;
+      if (updated.containsKey('pending_areas')) _pendingAreas = updated['pending_areas'];
+    }
     final api = ref.read(apiProvider);
     await run(() async {
       if (!await confirmAdult(context, api)) return;
@@ -678,6 +688,7 @@ class _AreasState extends ConsumerState<_AreasStep> with Busy, _Saves {
   late final List<Json> _areas = [
     for (final role in partnerRoles)
       if (step.roles.contains(role)) ...jsonList((step.partner['areas'] as Map?)?[role]),
+    ...jsonList((step.partner['progress'] as Map?)?['areas']),
   ];
   Json? _adding;
   int _version = 0;
@@ -718,15 +729,20 @@ class _AreasState extends ConsumerState<_AreasStep> with Busy, _Saves {
         }
         final api = ref.read(apiProvider);
         var saved = step.partner;
+        var waiting = false;
         for (final role in partnerRoles) {
           // the astrologer role exists only once the application is in: its areas are saved on the astrologer step
           if (!step.roles.contains(role)) continue;
-          if (((step.partner['roles'] as Map?) ?? const {})[role] == null && role == 'astrologer') continue;
+          if (((step.partner['roles'] as Map?) ?? const {})[role] == null && role == 'astrologer') {
+            waiting = true;
+            continue;
+          }
           saved = await api.put('/partners/me/areas/$role', {'items': items});
         }
         return {
           ...saved,
           'areas': {for (final role in step.roles) role: items},
+          'pending_areas': waiting ? items : null,
         };
       }),
     ]);
@@ -859,9 +875,10 @@ class _AstrologerState extends ConsumerState<_AstrologerStep> with Busy, _Saves 
         final api = ref.read(apiProvider);
         var saved = step.partner;
         if (!added) saved = await api.write('/partners/me/roles/astrologer', const {});
-        final areas = jsonList((step.partner['areas'] as Map?)?['astrologer']);
+        final waiting = jsonList((step.partner['progress'] as Map?)?['areas']);
+        final areas = waiting.isNotEmpty ? waiting : jsonList((step.partner['areas'] as Map?)?['astrologer']);
         if (areas.isNotEmpty) saved = await api.put('/partners/me/areas/astrologer', {'items': areas});
-        return saved;
+        return {...saved, 'pending_areas': null}; // they are saved on the role now
       }),
     ]);
   }

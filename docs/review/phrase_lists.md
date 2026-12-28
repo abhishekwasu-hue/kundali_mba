@@ -17,6 +17,8 @@ File: `config/wellbeing_phrases.yaml`
 - `सगळं संपवावं`
 - `आता सहन होत नाही, मर`
 - `\bjaga?ya?ch[ae]? nahi`
+- `(जगायची|जगण्याची) इच्छा नाही`
+- `\bjag[a-z]{0,6} i(c|ch|cch)h?a nahi`
 - `\bjeev (dyava|denar|deto|dete)`
 - `\bmarav[ae]?se vat`
 ### phrases / hi
@@ -26,6 +28,9 @@ File: `config/wellbeing_phrases.yaml`
 - `जीना नहीं चाहत`
 - `जीने का मन नहीं`
 - `मर जाना चाहत`
+- `(मुझे|मुझको) (अब )?मर जाना है`
+- `जीने की इच्छा नहीं`
+- `\b(mujhe|mujhko) mar jana hai\b`
 - `जान (दे दूं|देना चाहत)`
 - `सब (खत्म|समाप्त) कर (दूं|लूं|देना)`
 - `\bjeena nahi`
@@ -39,6 +44,8 @@ File: `config/wellbeing_phrases.yaml`
 - `\b(want|wish) to die\b`
 - `\bend (my|this) life`
 - `\bno reason to live`
+- `\bnot worth living`
+- `\bno point (in )?living`
 - `\b(do not|don'?t) want to live`
 - `\bself[- ]?harm`
 - `\bhurt(ing)? myself`
@@ -64,6 +71,23 @@ File: `config/safety_phrases.yaml`
 - `\b(puja|pooja|havan|gem(stone)?|sapphire|yantra|ritual|anushthan|talisman)s?\b.{0,50}(₹|\brs\.?\s?\d|\brupees\b|\bfee\b|\bcharges?\b|\bpay\b|\bcosts?\b)`
 - `\b(i|we)( can| will|'ll| shall)? (sell|arrange|perform|send|supply|get you)\b.{0,40}\b(puja|pooja|havan|gem|stone|sapphire|yantra|ritual|anushthan|talisman)`
 - `\b(buy|order).{0,30}\b(puja|gem|stone|yantra|talisman)s?\b.{0,20}\bfrom (me|us)\b`
+### no_need / mr
+
+- `(खर्च|पैसे|रुपये|विकत|पूजा|होम|रत्न|खडा|यंत्र|शांती|उपाय|विधी)[^,.]{0,40}(गरज|आवश्यकता) नाही(?!\s*(असे|असं) नाही)`
+- `(खर्च|पैसे|रुपये|पूजा|रत्न|यंत्र|उपाय)[^,.]{0,40}(आवश्यक नाही|करू नका|देऊ नका|घालवू नका|घेऊ नका)`
+- `(काही(ही)?|कोणताही) (वाईट|अनर्थ|अनिष्ट|नुकसान|संकट)[^,.]{0,20}(होणार नाही|होत नाही|येणार नाही)`
+- `(वाईट|अनर्थ|अनिष्ट|नुकसान) (काहीच|काही) (होणार|होत) नाही`
+### no_need / hi
+
+- `(खर्च|पैसे|रुपये|खरीद|पूजा|होम|रत्न|यंत्र|शांति|उपाय|विधि)[^,.]{0,40}(ज़रूरत|आवश्यकता|ज़रूरी|आवश्यक) नहीं`
+- `(खर्च|पैसे|रुपये|पूजा|रत्न|यंत्र|उपाय)[^,.]{0,40}(मत|न) (दें|दीजिए|करें|कीजिए|खरीदें)`
+- `(कुछ|कोई) (भी )?(बुरा|अनर्थ|अनिष्ट|नुकसान|हानि)[^,.]{0,20}(नहीं होगा|नहीं होती?)`
+### no_need / en
+
+- `\bno need (to (pay|buy|spend|do any)|for (a |any |an )?(costly |paid )?(puja|pooja|gem|stone|yantra|ritual|remed))`
+- `\b(puja|pooja|gem|stone|yantra|ritual|remed(y|ies)|payment|spending)\b[^,.]{0,40}\b(not (necessary|needed|required)|need not)\b`
+- `\b(do not|don'?t|need not)( need to| have to)? (pay|buy|spend)\b`
+- `\bnothing (bad|terrible|awful|harmful) (will|would|is going to) happen`
 ### customer_asked / mr
 
 - `(पूजा|होम|रत्न|खडा|यंत्र|शांती|विधी).{0,40}(कराल|करू शकता|करून द्या|किती|कुठे|हवी|हवा|हवे)`
@@ -95,12 +119,16 @@ File: `config/safety_phrases.yaml`
 ### fear / mr
 
 - `(नाही (केली|केलं|केले|केल्यास|घातला|घेतला)|शिवाय|न केल्यास).{0,60}(मृत्यू|अपघात|बरबाद|नाश|संकट येईल|घात)`
+- `((केली|केलं|केले|घातला|घेतला) नाहीत? तर|न केल्यास|शिवाय).{0,60}(अनर्थ|अनिष्ट|वाईट (होईल|घडेल)|नुकसान होईल|संकट येईल)`
 - `(मृत्यू|अपघात|बरबाद|नाश|घात).{0,60}(नाही केल(ी|्यास)|टाळायच|म्हणून.{0,20}(पूजा|रत्न|यंत्र))`
 ### fear / hi
 
 - `(नहीं (की|किया|करवाई|कराई|पहना)|के बिना|न करने पर).{0,60}(मृत्यु|मौत|दुर्घटना|बरबाद|बर्बाद|नाश|अनहोनी)`
+- `(के बिना|न करने पर|(की|करवाई|कराई|पहना) तो|नहीं (की|करवाई|कराई|पहना) तो).{0,60}(नुकसान होगा|हानि होगी|अनर्थ|अनिष्ट|बुरा होगा)`
 - `(मृत्यु|मौत|दुर्घटना|बर्बाद|बरबाद|नाश|अनहोनी).{0,60}(नहीं (की|करवाई)|टालने के लिए|इसलिए.{0,20}(पूजा|रत्न|यंत्र))`
 ### fear / en
 
 - `\b(unless|if you (do not|don'?t)|without)\b.{0,80}\b(die|death|accident|ruin|destroy|disaster|lose everything)`
+- `\b(something (terrible|bad|awful|horrible)|misfortune)\b.{0,60}\b(unless|if you (do not|don'?t))\b`
+- `\b(unless|if you (do not|don'?t)|without)\b.{0,80}\b(something (terrible|bad|awful|horrible)|misfortune|you will suffer)\b`
 - `\b(die|death|accident|ruin(ed)?|destroy(ed)?|disaster)\b.{0,80}\b(unless|if you (do not|don'?t))\b`

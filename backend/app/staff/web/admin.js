@@ -75,6 +75,9 @@ function cell(key, value) {
   if (value === null || value === undefined || value === '') return '—';
   if (key.endsWith('_paise')) return '₹' + (value / 100).toFixed(2);
   if (typeof value === 'boolean') return t(value ? 'yes' : 'no');
+  if (key === 'status' && S['adm_s_' + value]) return t('s_' + value);
+  if (key === 'kind' && S['adm_v_' + value]) return t('v_' + value);
+  if (key === 'offers') return String(value).split(', ').map((v) => S['adm_v_' + v] ? t('v_' + v) : v).join(', ');
   if (/(^at|_at|_by|_after)$/.test(key) && /^\d{4}-/.test(value)) return new Date(value).toLocaleString();
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }

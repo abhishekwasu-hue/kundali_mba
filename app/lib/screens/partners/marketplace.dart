@@ -12,6 +12,7 @@ import '../consult/user.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
 import '../pages.dart';
+import '../trust/trust.dart' show quietProvider;
 import 'common.dart';
 import 'join.dart' show partnerRoles;
 
@@ -136,7 +137,8 @@ class _MarketplaceState extends ConsumerState<MarketplaceScreen> {
                     ),
                   ),
                   if (ref.watch(flagProvider('purohit_booking')))
-                    FilledButton.tonal(onPressed: () => context.push('/rites'), child: Text(l.p17BookPuja)),
+                    if (!(ref.watch(quietProvider).value ?? false))
+                      FilledButton.tonal(onPressed: () => context.push('/rites'), child: Text(l.p17BookPuja)),
                   _Results(key: ValueKey('$query'), query: query),
                 ],
               ),

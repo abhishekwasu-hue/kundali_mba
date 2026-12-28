@@ -6279,6 +6279,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endedBy_introEnded => 'Ended because the intro session time was over.';
 
   @override
+  String get p17Counsellor => 'Talk to a counsellor';
+
+  @override
+  String get p17AnswerNote => 'Note (optional)';
+
+  @override
+  String p17Dasha_maha(String planet) {
+    return 'Mahadasha: $planet';
+  }
+
+  @override
+  String p17Dasha_antar(String planet) {
+    return 'Antardasha: $planet';
+  }
+
+  @override
+  String p17Dasha_pratyantar(String planet) {
+    return 'Pratyantar dasha: $planet';
+  }
+
+  @override
+  String get p17Demand => 'Coming muhurta days';
+
+  @override
+  String p17DemandLine(String count) {
+    return 'Bookings in your districts: $count';
+  }
+
+  @override
+  String get p17SaveVideo => 'Save the video';
+
+  @override
+  String p17TermsAcceptAstrologer(String hours) {
+    return 'The astrologer accepts within $hours hours; otherwise you are refunded.';
+  }
+
+  @override
   String get bookingInPerson => 'In-person consultation';
 
   @override
@@ -6468,6 +6505,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String web_districtPurohits(String district) {
     return 'Purohits in $district district';
   }
+
+  @override
+  String get web_nearby => 'Astrologers and purohits in your area';
+
+  @override
+  String get web_nearbyIntro =>
+      'Choose a district. Only checked partners who agreed to a public listing appear here; no phone number or address is shown.';
+
+  @override
+  String get web_nearbyNone => 'Nobody yet.';
 
   @override
   String get web_comingSoon => 'This service is coming soon to this district.';
@@ -6682,6 +6729,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get p17So_remedy =>
       'A costly remedy is not necessary. You can first try the free practices given under each factor.';
+
+  @override
+  String get p17So_remedy_plain => 'A costly remedy is not necessary.';
 
   @override
   String get p17So_method =>

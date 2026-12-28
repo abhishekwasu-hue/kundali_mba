@@ -93,7 +93,9 @@ def _customer_asked(db: Session, session_id: str) -> bool:
 
 def screen_partner_text(db: Session, session_id: str, text: str) -> Screen:
     """Call on an astrologer's or purohit's message before it is delivered."""
-    said = normal(text)
+    # a clause that says nothing need be paid or done is left out before looking for offers and threats
+    clauses = re.split(r"[.!?\u0964;,\n]+", normal(text))
+    said = ". ".join(c for c in clauses if not _lists("no_need").search(c))
     hold = []
     if _lists("remedy_selling").search(said):
         outside = OUTSIDE & set(moderation.flags(text)) or _lists("outside_app").search(said)

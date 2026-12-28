@@ -74,7 +74,11 @@ def _local(value: str, offset_minutes: int) -> datetime:
 
 def body_of(category: str, code: str, params: dict, lang: str, offset_minutes: int = 330) -> str:
     footer = "mail_footerAccount" if category == "account" else "mail_footer"
-    return f"{message(code, params, lang, offset_minutes)}\n\n{i18n.t(footer, lang)}"
+    text = message(code, params, lang, offset_minutes)
+    base = get_settings().public_base_url.rstrip("/")
+    if base and (rite := params.get("rite_key")):  # one tap to book; absent in a quiet period
+        text += "\n" + i18n.t("mail_bookLink", lang).replace("{link}", f"{base}/#/rites/{rite}/book")
+    return f"{text}\n\n{i18n.t(footer, lang)}"
 
 
 RETRIES = 3  # more tries for an account message that could not be sent

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../trust/trust.dart' show quietProvider;
 import '../../api.dart';
 import '../../generated/strings.g.dart';
 import '../consult/common.dart';
@@ -71,7 +72,7 @@ class MoneyLinks extends ConsumerWidget {
     final recharge = ref.watch(rechargeOpenProvider);
     final consult = consultOpen(ref);
     final store = ref.watch(flagProvider('store'));
-    final puja = ref.watch(flagProvider('puja'));
+    final puja = ref.watch(flagProvider('puja')) && !(ref.watch(quietProvider).value ?? false);
     final live = ref.watch(flagProvider('live_sessions'));
     final entries = [
       if (store) (Icons.storefront_outlined, l.storeTitle, '/store'),

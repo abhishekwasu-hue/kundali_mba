@@ -11970,6 +11970,60 @@ abstract class AppLocalizations {
   /// **'Ended because the intro session time was over.'**
   String get endedBy_introEnded;
 
+  /// No description provided for @p17Counsellor.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a counsellor'**
+  String get p17Counsellor;
+
+  /// No description provided for @p17AnswerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get p17AnswerNote;
+
+  /// No description provided for @p17Dasha_maha.
+  ///
+  /// In en, this message translates to:
+  /// **'Mahadasha: {planet}'**
+  String p17Dasha_maha(String planet);
+
+  /// No description provided for @p17Dasha_antar.
+  ///
+  /// In en, this message translates to:
+  /// **'Antardasha: {planet}'**
+  String p17Dasha_antar(String planet);
+
+  /// No description provided for @p17Dasha_pratyantar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pratyantar dasha: {planet}'**
+  String p17Dasha_pratyantar(String planet);
+
+  /// No description provided for @p17Demand.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming muhurta days'**
+  String get p17Demand;
+
+  /// No description provided for @p17DemandLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings in your districts: {count}'**
+  String p17DemandLine(String count);
+
+  /// No description provided for @p17SaveVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the video'**
+  String get p17SaveVideo;
+
+  /// No description provided for @p17TermsAcceptAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer accepts within {hours} hours; otherwise you are refunded.'**
+  String p17TermsAcceptAstrologer(String hours);
+
   /// No description provided for @bookingInPerson.
   ///
   /// In en, this message translates to:
@@ -12336,6 +12390,24 @@ abstract class AppLocalizations {
   /// **'Purohits in {district} district'**
   String web_districtPurohits(String district);
 
+  /// No description provided for @web_nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologers and purohits in your area'**
+  String get web_nearby;
+
+  /// No description provided for @web_nearbyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a district. Only checked partners who agreed to a public listing appear here; no phone number or address is shown.'**
+  String get web_nearbyIntro;
+
+  /// No description provided for @web_nearbyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet.'**
+  String get web_nearbyNone;
+
   /// No description provided for @web_comingSoon.
   ///
   /// In en, this message translates to:
@@ -12683,6 +12755,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A costly remedy is not necessary. You can first try the free practices given under each factor.'**
   String get p17So_remedy;
+
+  /// No description provided for @p17So_remedy_plain.
+  ///
+  /// In en, this message translates to:
+  /// **'A costly remedy is not necessary.'**
+  String get p17So_remedy_plain;
 
   /// No description provided for @p17So_method.
   ///
