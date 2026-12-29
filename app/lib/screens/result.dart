@@ -149,15 +149,18 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
               );
               return Column(
                 children: [
-                  TabBar(
-                    isScrollable: true,
-                    tabAlignment: TabAlignment.center,
-                    labelColor: context.tokens.primaryInk,
-                    unselectedLabelColor: context.tokens.textMuted,
-                    indicatorColor: context.tokens.primary,
-                    labelStyle: context.text.titleSmall,
-                    unselectedLabelStyle: context.text.bodyMedium,
-                    tabs: [for (final t in titles) Tab(text: t)],
+                  MoreAside(
+                    child: TabBar(
+                      isScrollable: true,
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+                      tabAlignment: TabAlignment.center,
+                      labelColor: context.tokens.primaryInk,
+                      unselectedLabelColor: context.tokens.textMuted,
+                      indicatorColor: context.tokens.primary,
+                      labelStyle: context.text.titleSmall,
+                      unselectedLabelStyle: context.text.bodyMedium,
+                      tabs: [for (final t in titles) Tab(text: t)],
+                    ),
                   ),
                   Expanded(
                     child: TabBarView(

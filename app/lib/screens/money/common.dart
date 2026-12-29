@@ -155,14 +155,14 @@ class QuotePanel extends ConsumerWidget {
           if (item != null) Text(item!, key: const ValueKey('quoteItem'), style: context.text.titleMedium),
           if (period != null) Text(period!),
           if (item != null) const Divider(),
-          row(l.price, money(quote['price_paise'], lang)),
-          if (discount > 0) row(l.discount, money(-discount, lang)),
+          row(l.price, money(quote['price_paise'], lang, whole: true)),
+          if (discount > 0) row(l.discount, money(-discount, lang, whole: true)),
           row(
             quote['tax_inclusive'] == true ? l.taxIncluded(percent) : l.taxAdded(percent),
-            money(quote['tax_paise'], lang),
+            money(quote['tax_paise'], lang, whole: true),
           ),
           const Divider(),
-          row(l.total, money(quote['total_paise'], lang), bold: true),
+          row(l.total, money(quote['total_paise'], lang, whole: true), bold: true),
           const SizedBox(height: 8),
           Text(l.refundTerms, style: context.text.titleSmall),
           Text(lookup(l, '${quote['refund_terms']}')),
@@ -202,7 +202,7 @@ class PayStep extends ConsumerWidget {
     }
     return FilledButton(
       onPressed: onPay == null ? null : () => onPay!(provider),
-      child: Text(l.payAmount(money(quote['total_paise'], lang))),
+      child: Text(l.payAmount(money(quote['total_paise'], lang, whole: true))),
     );
   }
 }

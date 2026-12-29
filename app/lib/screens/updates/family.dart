@@ -280,6 +280,7 @@ class _InviteState extends ConsumerState<InviteScreen> with Busy {
                       ),
                       if (_codeSent)
                         TextField(
+                          buildCounter: localCounter,
                           key: const ValueKey('code'),
                           controller: _code,
                           keyboardType: TextInputType.number,
@@ -392,6 +393,7 @@ class _QuestionsState extends ConsumerState<UpdateQuestionsScreen> with Busy {
                           if (used < quota) ...[
                             const SizedBox(height: 8),
                             TextField(
+                              buildCounter: localCounter,
                               controller: _text,
                               maxLength: 500,
                               minLines: 2,

@@ -37,29 +37,36 @@ class TileGrid extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final columns = box.maxWidth >= 700 ? 3 : 2;
-      final width = (box.maxWidth - 8 * (columns - 1)) / columns;
-      return Wrap(
+      Widget tile((IconData, String, String) t) => OutlinedButton(
+        onPressed: () => context.push(t.$3),
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.all(12),
+          minimumSize: const Size(48, 72),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(t.$1),
+            const SizedBox(height: 4),
+            Text(t.$2, textAlign: TextAlign.center),
+          ],
+        ),
+      );
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
-        runSpacing: 8,
         children: [
-          for (final (icon, label, path) in tiles)
-            SizedBox(
-              width: width,
-              child: OutlinedButton(
-                onPressed: () => context.push(path),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.all(12),
-                  minimumSize: const Size(48, 72),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(icon),
-                    const SizedBox(height: 4),
-                    Text(label, textAlign: TextAlign.center),
-                  ],
-                ),
+          for (var row = 0; row < tiles.length; row += columns)
+            // the tiles of a row are as high as its highest
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  for (var i = row; i < row + columns; i++)
+                    Expanded(child: i < tiles.length ? tile(tiles[i]) : const SizedBox.shrink()),
+                ],
               ),
             ),
         ],
@@ -93,7 +100,7 @@ class ProfileTools extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TileGrid(tiles: tiles),
-          if (share) ShareChart(id: id),
+          if (share) ...[if (tiles.isNotEmpty) const SizedBox(height: 8), ShareChart(id: id)],
         ],
       ),
     );

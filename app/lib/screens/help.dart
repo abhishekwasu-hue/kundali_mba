@@ -223,6 +223,7 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> with Busy {
                 ),
                 const SizedBox(height: 12),
                 TextField(
+                  buildCounter: localCounter,
                   controller: _subject,
                   maxLength: 120,
                   textInputAction: TextInputAction.next,
@@ -236,6 +237,7 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> with Busy {
                 ),
                 const SizedBox(height: 12),
                 TextField(
+                  buildCounter: localCounter,
                   controller: _body,
                   maxLength: 2000,
                   minLines: 4,
@@ -323,6 +325,7 @@ class _TicketScreenState extends ConsumerState<TicketScreen> with Busy {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TextField(
+                  buildCounter: localCounter,
                   controller: _body,
                   maxLength: 2000,
                   minLines: 2,

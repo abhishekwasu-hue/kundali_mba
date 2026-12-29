@@ -64,7 +64,7 @@ class CatalogueScreen extends ConsumerWidget {
                             children: [
                               Text(lookup(l, '${item['about']}')),
                               const SizedBox(height: 12),
-                              Text(money(item['price_paise'], lang), style: context.text.titleMedium),
+                              Text(money(item['price_paise'], lang, whole: true), style: context.text.titleMedium),
                               Text(l.taxAtCheckout, style: context.text.bodySmall),
                               const SizedBox(height: 8),
                               FilledButton(
@@ -283,6 +283,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
                     child: TextField(
+                      buildCounter: localCounter,
                       controller: _questions[i],
                       maxLength: 300,
                       minLines: 1,
@@ -341,6 +342,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
               const SizedBox(height: 12),
               if (ref.watch(flagProvider('coupons')))
                 TextField(
+                  buildCounter: localCounter,
                   controller: _coupon,
                   maxLength: 32,
                   decoration: InputDecoration(labelText: l.couponOptional),

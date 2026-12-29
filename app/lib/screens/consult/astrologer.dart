@@ -239,7 +239,7 @@ class _ApplicationFormState extends ConsumerState<ApplicationForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(controller: _name, maxLength: 80, decoration: _label(l.displayName)),
+          TextField(buildCounter: localCounter, controller: _name, maxLength: 80, decoration: _label(l.displayName)),
           TextField(controller: _years, keyboardType: TextInputType.number, decoration: _label(l.experienceYears)),
           const SizedBox(height: 12),
           ChipPicker(
@@ -263,7 +263,14 @@ class _ApplicationFormState extends ConsumerState<ApplicationForm> {
             name: (s) => skillName(context, s),
             onChanged: redraw,
           ),
-          TextField(controller: _sample, minLines: 3, maxLines: 8, maxLength: 4000, decoration: _label(l.sampleWork)),
+          TextField(
+            buildCounter: localCounter,
+            controller: _sample,
+            minLines: 3,
+            maxLines: 8,
+            maxLength: 4000,
+            decoration: _label(l.sampleWork),
+          ),
           FilledButton(onPressed: _submit, child: Text(l.submitApplication)),
         ],
       ),
@@ -356,7 +363,13 @@ class _SkillsTestState extends ConsumerState<SkillsTest> {
             Text(chart(c), style: context.text.titleSmall),
             Semantics(
               label: '${l.skillsTest}: ${chart(c)}',
-              child: TextField(controller: _answers['${c['id']}'], minLines: 3, maxLines: 10, maxLength: 2500),
+              child: TextField(
+                buildCounter: localCounter,
+                controller: _answers['${c['id']}'],
+                minLines: 3,
+                maxLines: 10,
+                maxLength: 2500,
+              ),
             ),
           ],
           FilledButton(onPressed: _submit, child: Text(l.submitTest)),
@@ -479,7 +492,12 @@ class _BankFormState extends ConsumerState<BankForm> {
           Text(l.bankHelp),
           Text(l.bankChangeNote),
           if (widget.saved) Text(l.bankSavedAlready),
-          TextField(controller: _holder, maxLength: 120, decoration: _label(l.accountHolder)),
+          TextField(
+            buildCounter: localCounter,
+            controller: _holder,
+            maxLength: 120,
+            decoration: _label(l.accountHolder),
+          ),
           TextField(controller: _account, keyboardType: TextInputType.number, decoration: _label(l.accountNumber)),
           TextField(controller: _ifsc, decoration: _label(l.ifscCode)),
           TextField(controller: _upi, decoration: _label(l.upiId)),
@@ -595,9 +613,10 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         childrenPadding: const EdgeInsets.all(16),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(controller: _name, maxLength: 80, decoration: _label(l.displayName)),
+          TextField(buildCounter: localCounter, controller: _name, maxLength: 80, decoration: _label(l.displayName)),
           for (final e in _bio.entries)
             TextField(
+              buildCounter: localCounter,
               controller: e.value,
               minLines: 2,
               maxLines: 6,

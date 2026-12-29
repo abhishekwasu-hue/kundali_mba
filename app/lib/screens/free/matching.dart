@@ -190,14 +190,20 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
                 children: [
                   field('hour', l.hour, 90),
                   field('minute', l.minute, 90),
+                  // one piece, so that the two do not go to separate lines
                   if (!use24h)
-                    for (final pm in [false, true])
-                      ChoiceChip(
-                        key: pm ? null : side.at['half'],
-                        label: Text(pm ? l.pm : l.am),
-                        selected: d['pm'] == pm,
-                        onSelected: (_) => setState(() => d['pm'] = pm),
-                      ),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final pm in [false, true])
+                          ChoiceChip(
+                            key: pm ? null : side.at['half'],
+                            label: Text(pm ? l.pm : l.am),
+                            selected: d['pm'] == pm,
+                            onSelected: (_) => setState(() => d['pm'] = pm),
+                          ),
+                      ],
+                    ),
                 ],
               ),
             if (wrong.contains('time')) error(l.badTime),

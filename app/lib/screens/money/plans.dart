@@ -95,7 +95,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
           for (final plan in plans) ...[
             const SizedBox(height: 12),
             Text(
-              '${money(plan['price_paise'], lang)} · ${l.everyDays(digits(plan['period_days'] as int, lang))}',
+              '${money(plan['price_paise'], lang, whole: true)} · ${l.everyDays(digits(plan['period_days'] as int, lang))}',
               style: context.text.titleMedium,
             ),
             if (signedIn) ...[
@@ -170,6 +170,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
           ),
           if (signedIn && ref.watch(flagProvider('coupons')))
             TextField(
+              buildCounter: localCounter,
               controller: _coupon,
               maxLength: 32,
               decoration: InputDecoration(labelText: l.couponOptional),
@@ -193,8 +194,8 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
                 renewal: days == null
                     ? null
                     : (quote['discount_paise'] as int? ?? 0) > 0
-                    ? l.renewsRegular(days, money(regular, lang))
-                    : l.renewsAt(days, money(regular, lang)),
+                    ? l.renewsRegular(days, money(regular, lang, whole: true))
+                    : l.renewsAt(days, money(regular, lang, whole: true)),
                 child: PayStep(quote: quote, onPay: busy ? null : _pay),
               ),
             ),

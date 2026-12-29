@@ -242,7 +242,7 @@ void main() {
     final server = Server();
     await server.open(tester, '/reports/order/questions');
     await fillOrder(tester);
-    for (final text in ['₹499.00', 'Tax 18%', '₹89.82', '₹588.82']) {
+    for (final text in ['₹499', 'Tax 18%', '₹89.82', '₹588.82']) {
       expect(find.text(text), findsOneWidget);
     }
     expect(find.textContaining('A full refund is given'), findsOneWidget);
@@ -330,7 +330,7 @@ void main() {
     expect(tester.widget<Text>(find.byKey(const ValueKey('quoteItem'))).data, 'Monthly plan');
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('quoteRenewal'))).data,
-      'Renews every 30 days at ₹99.00 until you cancel.',
+      'Renews every 30 days at ₹99 until you cancel.',
     );
   });
 

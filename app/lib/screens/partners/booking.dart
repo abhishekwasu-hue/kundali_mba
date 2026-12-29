@@ -1045,7 +1045,7 @@ class _BookingState extends ConsumerState<BookingScreen> with Busy {
                             ),
                         ],
                       ),
-                      TextField(controller: _review, maxLength: 500, maxLines: 3),
+                      TextField(buildCounter: localCounter, controller: _review, maxLength: 500, maxLines: 3),
                       FilledButton(
                         onPressed: busy ? null : () => _post('rating', {'stars': _stars, 'text': _review.text.trim()}),
                         child: Text(l.p17SendRating),

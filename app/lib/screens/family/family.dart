@@ -273,11 +273,13 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
         maxWidth: 700,
         children: [
           TextField(
+            buildCounter: localCounter,
             controller: _name,
             maxLength: 80,
             decoration: InputDecoration(labelText: l.fullName, errorText: missing(_name)),
           ),
           TextField(
+            buildCounter: localCounter,
             controller: _relation,
             maxLength: 40,
             decoration: InputDecoration(labelText: l.p17Relation, errorText: missing(_relation)),

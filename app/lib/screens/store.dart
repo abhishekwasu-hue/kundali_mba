@@ -361,6 +361,7 @@ class _StoreOrdersState extends ConsumerState<StoreOrdersScreen> with Busy {
       builder: (dialog) => AlertDialog(
         title: Text(l.storeReturn),
         content: TextField(
+          buildCounter: localCounter,
           key: const ValueKey('returnReason'),
           controller: reason,
           maxLength: 300,

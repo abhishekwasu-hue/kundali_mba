@@ -98,6 +98,7 @@ class _SharedState extends ConsumerState<SharedScreen> with Busy {
                           ),
                         if (data['as'] == 'astrologer') ...[
                           TextField(
+                            buildCounter: localCounter,
                             controller: _note,
                             minLines: 2,
                             maxLines: 6,

@@ -321,34 +321,41 @@ class _FormScreenState extends ConsumerState<FormScreen> {
             keyboard: TextInputType.number,
             raised: true,
           ),
-          _field(
-            'year',
-            l.year,
-            width: MediaQuery.textScalerOf(context).scale(100),
-            maxLength: 4,
-            keyboard: TextInputType.number,
-            raised: true,
-          ),
-          IconButton(
-            tooltip: l.pickDate,
-            icon: const Icon(Icons.calendar_month),
-            onPressed: () async {
-              final picked = await showDatePicker(
-                context: context,
-                initialDate: date == null ? DateTime(1990) : DateTime.parse(date),
-                firstDate: DateTime(1850),
-                lastDate: DateTime.now(),
-                initialDatePickerMode: DatePickerMode.year,
-              );
-              if (picked != null) {
-                _set(() {
-                  d['day'] = digits(picked.day, lang);
-                  d['month'] = digits(picked.month, lang);
-                  d['year'] = digits(picked.year, lang);
-                  _version++;
-                }, birth: true);
-              }
-            },
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: _field(
+                  'year',
+                  l.year,
+                  width: MediaQuery.textScalerOf(context).scale(100),
+                  maxLength: 4,
+                  keyboard: TextInputType.number,
+                  raised: true,
+                ),
+              ),
+              IconButton(
+                tooltip: l.pickDate,
+                icon: const Icon(Icons.calendar_month),
+                onPressed: () async {
+                  final picked = await showDatePicker(
+                    context: context,
+                    initialDate: date == null ? DateTime(1990) : DateTime.parse(date),
+                    firstDate: DateTime(1850),
+                    lastDate: DateTime.now(),
+                    initialDatePickerMode: DatePickerMode.year,
+                  );
+                  if (picked != null) {
+                    _set(() {
+                      d['day'] = digits(picked.day, lang);
+                      d['month'] = digits(picked.month, lang);
+                      d['year'] = digits(picked.year, lang);
+                      _version++;
+                    }, birth: true);
+                  }
+                },
+              ),
+            ],
           ),
         ],
       ),
@@ -617,6 +624,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
+                  buildCounter: localCounter,
                   initialValue: (questions[i] as Map)['text'] as String,
                   maxLength: 300,
                   minLines: 2,

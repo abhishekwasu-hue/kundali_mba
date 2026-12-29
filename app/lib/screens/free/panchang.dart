@@ -455,7 +455,10 @@ class _Festivals extends StatelessWidget {
                 child: Column(children: [for (final f in items) row(f)]),
               );
               // January needs no scrolling
-              return current && month == now.month && month > 1 ? _Today(scroll: true, child: panel) : panel;
+              // with no festival left this year the top stays, where the way to the next year is
+              return current && next != null && month == now.month && month > 1
+                  ? _Today(scroll: true, child: panel)
+                  : panel;
             },
           ),
       ],

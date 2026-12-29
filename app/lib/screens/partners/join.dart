@@ -210,6 +210,7 @@ mixin _Saves<T extends StatefulWidget> on State<T>, Busy<T> {
   Widget field(TextEditingController c, String label, {int? max, int lines = 1, TextInputType? keyboard}) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 4),
     child: TextField(
+      buildCounter: localCounter,
       controller: c,
       maxLength: max,
       maxLines: lines,
@@ -950,6 +951,7 @@ class _IntroSettingsState extends ConsumerState<IntroSettings> with Busy {
           decoration: InputDecoration(labelText: l.p17InPersonFee, helperText: l.p17InPersonFeeHelp),
         ),
         TextField(
+          buildCounter: localCounter,
           controller: _address,
           maxLines: 3,
           maxLength: 300,

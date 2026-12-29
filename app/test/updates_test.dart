@@ -373,8 +373,8 @@ void main() {
   testWidgets('the yearly plan is shown first, with GST and what it gives', (tester) async {
     await start(tester, Server(), '/plans');
     expect(
-      tester.getTopLeft(find.textContaining('₹499.00')).dy,
-      lessThan(tester.getTopLeft(find.textContaining('₹49.00')).dy),
+      tester.getTopLeft(find.textContaining('₹499 ·')).dy,
+      lessThan(tester.getTopLeft(find.textContaining('₹49 ·')).dy),
     );
     expect(find.text('Prices shown include GST.'), findsOneWidget); // one card for the plan's two prices
   });

@@ -197,166 +197,121 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
       ('muhurta', Icons.event_available_outlined, l.muhurta, MuhurtaTab(propertyId: widget.id)),
       if (report || experts) ('report', Icons.description_outlined, l.vastuReport, ReportTab(plan: plan)),
     ];
-    return DefaultTabController(
-      key: ValueKey(tabs.length),
-      length: tabs.length,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${_property['name']}',
-                    style: context.text.titleMedium,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Flexible(
-                  child: PopupMenuButton<int>(
-                    key: const ValueKey('floor'),
-                    tooltip: l.vastuFloor,
-                    onSelected: (f) {
-                      plan
-                        ..closeDraft()
-                        ..flush();
-                      setState(() => _floor = f);
-                    },
-                    itemBuilder: (_) => [
-                      for (var f = 0; f < 6; f++)
-                        CheckedPopupMenuItem(value: f, checked: f == _floor, child: Text(_floorName(context, f, lang))),
-                    ],
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.layers_outlined, size: 20),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              _floorName(context, _floor, lang),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
+    // as wide as the app bar above on a desktop
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: Shell.maxWidth),
+        child: DefaultTabController(
+          key: ValueKey(tabs.length),
+          length: tabs.length,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${_property['name']}',
+                        style: context.text.titleMedium,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l.vastuEditProperty,
-                  onPressed: _editProperty,
-                  icon: const Icon(Icons.edit_outlined),
-                ),
-              ],
-            ),
-          ),
-          ListenableBuilder(
-            listenable: Listenable.merge(_plans.values.toList()),
-            // no more than a third of the screen, however many floors wait
-            builder: (context, _) => ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 3),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    for (final p in _plans.values)
-                      if (p.state == SaveState.conflict || (p.state == SaveState.failed && p.ready))
-                        _unsavedBanner(context, p, lang),
+                    Flexible(
+                      child: PopupMenuButton<int>(
+                        key: const ValueKey('floor'),
+                        tooltip: l.vastuFloor,
+                        onSelected: (f) {
+                          plan
+                            ..closeDraft()
+                            ..flush();
+                          setState(() => _floor = f);
+                        },
+                        itemBuilder: (_) => [
+                          for (var f = 0; f < 6; f++)
+                            CheckedPopupMenuItem(
+                              value: f,
+                              checked: f == _floor,
+                              child: Text(_floorName(context, f, lang)),
+                            ),
+                        ],
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.layers_outlined, size: 20),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  _floorName(context, _floor, lang),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: l.vastuEditProperty,
+                      onPressed: _editProperty,
+                      icon: const Icon(Icons.edit_outlined),
+                    ),
                   ],
                 ),
               ),
-            ),
-          ),
-          _MoreAside(
-            child: TabBar(
-              // an outline left half drawn is closed before another tab reads the plan
-              onTap: (i) {
-                if (i != 0) plan.closeDraft();
-              },
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: [
-                for (final t in tabs)
-                  Tab(
-                    key: ValueKey('tab_${t.$1}'),
-                    child: Row(children: [Icon(t.$2, size: 18), const SizedBox(width: 6), Text(t.$3)]),
+              ListenableBuilder(
+                listenable: Listenable.merge(_plans.values.toList()),
+                // no more than a third of the screen, however many floors wait
+                builder: (context, _) => ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 3),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        for (final p in _plans.values)
+                          if (p.state == SaveState.conflict || (p.state == SaveState.failed && p.ready))
+                            _unsavedBanner(context, p, lang),
+                      ],
+                    ),
                   ),
-              ],
-            ),
+                ),
+              ),
+              MoreAside(
+                child: TabBar(
+                  // an outline left half drawn is closed before another tab reads the plan
+                  onTap: (i) {
+                    if (i != 0) plan.closeDraft();
+                  },
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
+                  tabs: [
+                    for (final t in tabs)
+                      Tab(
+                        key: ValueKey('tab_${t.$1}'),
+                        child: Row(children: [Icon(t.$2, size: 18), const SizedBox(width: 6), Text(t.$3)]),
+                      ),
+                  ],
+                ),
+              ),
+              // swiping is off: a finger moving on the plan draws, it does not change the tab
+              Expanded(
+                child: TabBarView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [for (final t in tabs) t.$4],
+                ),
+              ),
+            ],
           ),
-          // swiping is off: a finger moving on the plan draws, it does not change the tab
-          Expanded(
-            child: TabBarView(physics: const NeverScrollableScrollPhysics(), children: [for (final t in tabs) t.$4]),
-          ),
-        ],
+        ),
       ),
     );
   }
 
   String _floorName(BuildContext context, int f, String lang) =>
       f == 0 ? context.l.vastuGroundFloor : context.l.vastuFloorN(digits(f, lang));
-}
-
-/// A chevron over the edge of a row that scrolls sideways, on the side where more is out of sight.
-class _MoreAside extends StatefulWidget {
-  const _MoreAside({required this.child});
-
-  final Widget child;
-
-  @override
-  State<_MoreAside> createState() => _MoreAsideState();
-}
-
-class _MoreAsideState extends State<_MoreAside> {
-  bool _before = false, _after = false;
-
-  bool _look(ScrollMetrics m) {
-    final before = m.extentBefore > 1, after = m.extentAfter > 1;
-    if (before != _before || after != _after) {
-      // the first report comes while the row is being laid out
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          setState(() {
-            _before = before;
-            _after = after;
-          });
-        }
-      });
-    }
-    return false;
-  }
-
-  Widget _edge(IconData icon, AlignmentDirectional side) => Positioned.directional(
-    textDirection: Directionality.of(context),
-    start: side == AlignmentDirectional.centerStart ? 0 : null,
-    end: side == AlignmentDirectional.centerEnd ? 0 : null,
-    top: 0,
-    bottom: 0,
-    child: IgnorePointer(
-      child: ColoredBox(
-        color: Theme.of(context).colorScheme.surface.withValues(alpha: .85),
-        child: Icon(icon, size: 20),
-      ),
-    ),
-  );
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    children: [
-      NotificationListener<ScrollMetricsNotification>(
-        onNotification: (n) => _look(n.metrics),
-        child: NotificationListener<ScrollUpdateNotification>(
-          onNotification: (n) => _look(n.metrics),
-          child: widget.child,
-        ),
-      ),
-      if (_before) _edge(Icons.chevron_left, AlignmentDirectional.centerStart),
-      if (_after) _edge(Icons.chevron_right, AlignmentDirectional.centerEnd),
-    ],
-  );
 }

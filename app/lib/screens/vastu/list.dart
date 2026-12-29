@@ -235,6 +235,7 @@ class _FormState extends ConsumerState<_Form> with Busy {
         KeyedSubtree(
           key: _nameKey,
           child: TextField(
+            buildCounter: localCounter,
             key: const ValueKey('vastuName'),
             controller: _name,
             maxLength: 60,

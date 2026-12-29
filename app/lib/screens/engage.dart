@@ -206,6 +206,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
                 onChanged: busy ? null : _consent,
               ),
             TextField(
+              buildCounter: localCounter,
               controller: _text,
               maxLength: 300,
               minLines: 2,
@@ -341,6 +342,7 @@ class _ReferralState extends ConsumerState<ReferralScreen> with Busy {
                   ),
                   if (data['used_a_code'] != true) ...[
                     TextField(
+                      buildCounter: localCounter,
                       controller: _code,
                       maxLength: 12,
                       textCapitalization: TextCapitalization.characters,

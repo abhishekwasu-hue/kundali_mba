@@ -200,6 +200,7 @@ class _SecondOpinionState extends ConsumerState<SecondOpinionScreen> with Busy {
                           ),
                   ),
                   TextField(
+                    buildCounter: localCounter,
                     key: const ValueKey('claim'),
                     controller: _claim,
                     maxLength: 600,
@@ -373,6 +374,7 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
                                   ] else if (p['due'] == true) ...[
                                     Text(l.p17DidItHappen),
                                     TextField(
+                                      buildCounter: localCounter,
                                       key: ValueKey('note_${p['id']}'),
                                       controller: _notes.putIfAbsent('${p['id']}', TextEditingController.new),
                                       maxLength: 500,
@@ -471,6 +473,7 @@ class _PredictionFormState extends State<_PredictionForm> {
                 onChanged: (v) => _topic = v!,
               ),
               TextField(
+                buildCounter: localCounter,
                 key: const ValueKey('predictionText'),
                 controller: _text,
                 maxLength: 500,

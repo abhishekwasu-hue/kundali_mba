@@ -226,6 +226,7 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                 avatar: Icon(e.value.$1, size: 18),
                 label: Text(e.value.$2),
                 selected: _tool == e.key,
+                showCheckmark: false, // it would lie over the picture of the tool
                 onSelected: (_) => _choose(e.key),
               ),
           ],
@@ -268,7 +269,10 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
         Widget column(double width) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (width < _narrow) toolGrid(width) else toolStrip(),
+            if (width < _narrow)
+              toolGrid(width)
+            else
+              Padding(padding: const EdgeInsets.only(top: 8), child: toolStrip()),
             // one fixed height for every tool, so that the drawing below does not move
             SizedBox(
               height: 56 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14),
@@ -377,7 +381,7 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
             physics: const ClampingScrollPhysics(),
             child: SizedBox(
               // the grid of tools is taller than the single row of a wide screen
-              height: max(box.maxHeight, (box.maxWidth < _narrow ? 440.0 : 380.0) * scale),
+              height: max(box.maxHeight, (box.maxWidth < _narrow ? 360.0 : 380.0) * scale),
               child: column(box.maxWidth),
             ),
           ),

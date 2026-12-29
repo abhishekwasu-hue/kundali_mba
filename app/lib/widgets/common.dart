@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../api.dart';
 import '../generated/strings.g.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../names.dart';
 import '../screens/free/entry.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -581,3 +582,71 @@ class MandalaPainter extends CustomPainter {
   @override
   bool shouldRepaint(MandalaPainter old) => old.color != color;
 }
+
+/// A row that scrolls sideways (tabs), with a chevron beside it on the side where more is out of sight. The chevrons
+/// have places of their own, so that they cover no label.
+class MoreAside extends StatefulWidget {
+  const MoreAside({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<MoreAside> createState() => _MoreAsideState();
+}
+
+class _MoreAsideState extends State<MoreAside> {
+  static const _place = 24.0;
+  bool _scrolls = false, _before = false, _after = false;
+
+  bool _look(ScrollMetrics m) {
+    // judged by the width without the chevrons, or their places alone could keep them there
+    final scrolls = m.extentBefore + m.extentAfter - (_scrolls ? 2 * _place : 0) > 1;
+    final before = m.extentBefore > 1, after = m.extentAfter > 1;
+    if (scrolls != _scrolls || before != _before || after != _after) {
+      // the first report comes while the row is being laid out
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            _scrolls = scrolls;
+            _before = before;
+            _after = after;
+          });
+        }
+      });
+    }
+    return false;
+  }
+
+  Widget _edge(IconData icon, bool shown) =>
+      SizedBox(width: _scrolls ? _place : 0, child: _scrolls && shown ? Icon(icon, size: 20) : null);
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      _edge(Icons.chevron_left, _before),
+      Expanded(
+        child: NotificationListener<ScrollMetricsNotification>(
+          onNotification: (n) => _look(n.metrics),
+          child: NotificationListener<ScrollUpdateNotification>(
+            onNotification: (n) => _look(n.metrics),
+            child: widget.child,
+          ),
+        ),
+      ),
+      _edge(Icons.chevron_right, _after),
+    ],
+  );
+}
+
+/// `buildCounter` of a text field: the length typed and the most allowed, in the reader's digits.
+Widget? localCounter(
+  BuildContext context, {
+  required int currentLength,
+  required bool isFocused,
+  required int? maxLength,
+}) => maxLength == null
+    ? null
+    : Text(
+        digits('$currentLength/$maxLength', Localizations.localeOf(context).languageCode),
+        style: Theme.of(context).textTheme.bodySmall,
+      );

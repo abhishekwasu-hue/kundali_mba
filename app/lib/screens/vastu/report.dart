@@ -285,6 +285,7 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
                     const SizedBox(height: 8),
                     if (ref.watch(flagProvider('coupons')))
                       TextField(
+                        buildCounter: localCounter,
                         controller: _coupon,
                         maxLength: 32,
                         decoration: InputDecoration(labelText: l.couponOptional),

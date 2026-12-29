@@ -623,6 +623,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                             ),
                           const SizedBox(height: 8),
                           TextField(
+                            buildCounter: localCounter,
                             controller: _question,
                             maxLength: 500,
                             maxLines: 3,

@@ -478,26 +478,31 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
               children: [
                 _field('day', l.day, width: 80, maxLength: 2),
                 _field('month', l.month, width: 100, maxLength: 2),
-                _field('year', l.year, width: 100, maxLength: 4),
-                IconButton(
-                  tooltip: l.pickDate,
-                  icon: const Icon(Icons.calendar_month),
-                  onPressed: () async {
-                    final picked = await showDatePicker(
-                      context: context,
-                      initialDate: date == null ? DateTime(1990) : DateTime.parse(date),
-                      firstDate: DateTime(1850),
-                      lastDate: DateTime.now(),
-                      initialDatePickerMode: DatePickerMode.year,
-                    );
-                    if (picked == null || !mounted) return;
-                    setState(() {
-                      d['day'] = digits(picked.day, lang);
-                      d['month'] = digits(picked.month, lang);
-                      d['year'] = digits(picked.year, lang);
-                      _version++;
-                    });
-                  },
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(child: _field('year', l.year, width: 100, maxLength: 4)),
+                    IconButton(
+                      tooltip: l.pickDate,
+                      icon: const Icon(Icons.calendar_month),
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: date == null ? DateTime(1990) : DateTime.parse(date),
+                          firstDate: DateTime(1850),
+                          lastDate: DateTime.now(),
+                          initialDatePickerMode: DatePickerMode.year,
+                        );
+                        if (picked == null || !mounted) return;
+                        setState(() {
+                          d['day'] = digits(picked.day, lang);
+                          d['month'] = digits(picked.month, lang);
+                          d['year'] = digits(picked.year, lang);
+                          _version++;
+                        });
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),
