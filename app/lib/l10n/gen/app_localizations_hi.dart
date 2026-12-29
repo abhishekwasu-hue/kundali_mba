@@ -285,10 +285,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get incomeAddSpan => 'अवधि जोड़ें';
 
   @override
-  String get incomeFrom => 'से (YYYY-MM)';
+  String get incomeFrom => 'किस महीने से';
 
   @override
-  String get incomeTo => 'तक (YYYY-MM)';
+  String get incomeTo => 'किस महीने तक';
 
   @override
   String get incomeCalculate => 'हिसाब करें';
@@ -7263,4 +7263,83 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get p17Cite_house => 'बृहत् पाराशर होराशास्त्र, भावविचार (अ. ७)';
+
+  @override
+  String get tabSummary => 'सारांश';
+
+  @override
+  String get tabChart => 'कुंडली व ग्रह';
+
+  @override
+  String get tabDasha => 'दशा और गोचर';
+
+  @override
+  String get tabGuidance => 'मार्गदर्शन';
+
+  @override
+  String get cardMore => 'विस्तृत मार्गदर्शन';
+
+  @override
+  String get cardLess => 'कम दिखाएँ';
+
+  @override
+  String get fixHighlighted => 'कृपया चिह्नित जानकारी जाँचें।';
+
+  @override
+  String get discardTitle => 'बदलाव छोड़ दें?';
+
+  @override
+  String get discardMessage => 'आपके किए बदलाव सहेजे नहीं गए हैं।';
+
+  @override
+  String get discard => 'छोड़ दें';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'चरण $step / $total';
+  }
+
+  @override
+  String stepOptional(String step, String total) {
+    return 'चरण $step / $total · सारी जानकारी वैकल्पिक';
+  }
+
+  @override
+  String get pickTime => 'समय चुनें';
+
+  @override
+  String get questionTooShort => 'कम से कम 3 अक्षर लिखें।';
+
+  @override
+  String get enterName => 'नाम लिखें।';
+
+  @override
+  String get incomeErrAmount => '0 या उससे बड़ी रकम लिखें।';
+
+  @override
+  String get incomeErrReturn => '-100 से 100 के बीच की संख्या लिखें।';
+
+  @override
+  String get incomeErrShare => '0 से 100 के बीच की संख्या लिखें।';
+
+  @override
+  String get incomeErrMonths => '1 से 120 महीने लिखें।';
+
+  @override
+  String get incomeErrMonth => 'महीना चुनें।';
+
+  @override
+  String get incomeErrEnd => 'शुरुआत के बाद का महीना चुनें।';
+
+  @override
+  String get progressSafeToLeave => 'यह पेज बंद कर सकते हैं। कुंडली “मेरी कुंडलियाँ” में दिखेगी।';
+
+  @override
+  String get progressSlow => 'सामान्य से अधिक समय लग रहा है।';
+
+  @override
+  String get homeFamily => 'परिवार और सेवाएँ';
+
+  @override
+  String get homeBuy => 'बुकिंग और ख़रीदारी';
 }

@@ -113,6 +113,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
   Map<String, dynamic>? _status;
   List<Map<String, dynamic>> _items = [];
   Object? _error;
+  bool _short = false;
 
   String get _path => '/profiles/${widget.id}/ask';
 
@@ -144,7 +145,10 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
 
   Future<void> _ask([String? topic]) async {
     final text = _text.text.trim();
-    if (text.length < 3) return;
+    if (text.length < 3) {
+      setState(() => _short = true);
+      return;
+    }
     final api = ref.read(apiProvider);
     final lang = ref.read(settingsProvider).lang;
     await run(() async {
@@ -180,6 +184,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
     final status = _status;
     return Shell(
       title: l.askTitle,
+      back: '/profiles/${widget.id}',
       child: PageBody(
         maxWidth: 700,
         children: [
@@ -203,12 +208,20 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
               maxLength: 300,
               minLines: 2,
               maxLines: 4,
-              decoration: InputDecoration(labelText: l.askHint),
+              decoration: InputDecoration(labelText: l.askHint, errorText: _short ? l.questionTooShort : null),
               onChanged: (_) {
-                if (_choices.isNotEmpty) setState(() => _choices = const []);
+                if (_choices.isNotEmpty || _short) {
+                  setState(() {
+                    _choices = const [];
+                    _short = false;
+                  });
+                }
               },
             ),
-            Text(l.askRemaining('${status['remaining']}'), style: context.text.bodySmall),
+            Text(
+              l.askRemaining(digits('${status['remaining']}', ref.watch(settingsProvider).lang)),
+              style: context.text.bodySmall,
+            ),
             const SizedBox(height: 8),
             FilledButton(onPressed: busy ? null : _ask, child: Text(l.askSend)),
             if (_choices.isNotEmpty) ...[

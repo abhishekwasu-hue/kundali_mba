@@ -119,7 +119,9 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
       _birth = true,
       _form = false,
       _alsoSigns = false,
-      _unknownTime = false;
+      _unknownTime = false,
+      _tried = false;
+  final _nameKey = GlobalKey(), _dateKey = GlobalKey(), _timeKey = GlobalKey(), _placeKey = GlobalKey();
   String _name = '', _day = '', _month = '', _year = '', _hour = '', _minute = '';
   String? _placeQuery, _problem;
 
@@ -221,14 +223,32 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
     return birthOf(draft, use24h: true);
   }
 
+  String? get _nameError => _tried && _name.trim().isEmpty ? context.l.enterName : null;
+  String? get _dateError => _tried && parseDate(_day, _month, _year) == null ? context.l.badDate : null;
+  String? get _timeError => _tried && !_unknownTime && parseTime(_hour, _minute) == null ? context.l.badTime : null;
+  String? get _placeError => _tried && _place == null ? context.l.needLagna : null;
+
+  /// Marks the fields that stop the reading and shows the first; false when there is nothing to mark.
+  bool _missing({required bool birth}) {
+    setState(() {
+      _tried = true;
+      _problem = null;
+    });
+    final first = [
+      (_nameError, _nameKey),
+      if (birth) ...[(_dateError, _dateKey), (_timeError, _timeKey), (_placeError, _placeKey)],
+    ].where((p) => p.$1 != null).firstOrNull;
+    if (first == null) return false;
+    setState(() => _problem = first.$1);
+    showProblem(first.$2);
+    return true;
+  }
+
   Future<void> _make({bool confirmed = false}) async {
     if (!_consented()) return;
     final l = context.l;
-    final birth = _birthData();
-    if (_name.trim().isEmpty || birth == null) {
-      setState(() => _problem = _name.trim().isEmpty ? l.fullName : (_place == null ? l.needLagna : l.badDate));
-      return;
-    }
+    if (_missing(birth: true)) return;
+    final birth = _birthData()!;
     final positions = _alsoSigns ? positionsOf(_signs) : null;
     if (_alsoSigns && positions == null) {
       setState(() => _problem = l.uploadAllSigns);
@@ -262,8 +282,9 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
     if (!_consented()) return;
     final l = context.l;
     final positions = positionsOf(_signs);
-    if (_name.trim().isEmpty || positions == null) {
-      setState(() => _problem = _name.trim().isEmpty ? l.fullName : l.uploadAllSigns);
+    if (_missing(birth: false)) return;
+    if (positions == null) {
+      setState(() => _problem = l.uploadAllSigns);
       return;
     }
     setState(() => _problem = null);
@@ -309,6 +330,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
     double? width,
     int max = 100,
     bool number = false,
+    String? error,
   }) => SizedBox(
     width: width,
     child: TextFormField(
@@ -318,6 +340,8 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
       keyboardType: number ? TextInputType.number : null,
       decoration: InputDecoration(
         labelText: label,
+        errorText: error,
+        errorMaxLines: 3,
         counterText: '',
         floatingLabelBehavior: width == null ? null : FloatingLabelBehavior.always,
       ),
@@ -432,12 +456,16 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
         }),
       ),
       const SizedBox(height: 12),
-      _text('name', l.fullName, _name, (v) => _name = v),
+      KeyedSubtree(
+        key: _nameKey,
+        child: _text('name', l.fullName, _name, (v) => _name = v, error: _nameError),
+      ),
       const SizedBox(height: 12),
       if (_birth) ...[
         Text(_filled ? l.uploadPrefilled : (_file == null ? l.uploadBirthIntro : l.uploadNoPrefill)),
         const SizedBox(height: 16),
         Wrap(
+          key: _dateKey,
           spacing: 8,
           runSpacing: 12,
           children: [
@@ -446,6 +474,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
             _text('year', l.year, _year, (v) => _year = v, width: 100, max: 4, number: true),
           ],
         ),
+        if (_dateError case final error?) Text(error, style: TextStyle(color: context.tokens.attention)),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
@@ -459,6 +488,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
         if (!_unknownTime) ...[
           const SizedBox(height: 8),
           Wrap(
+            key: _timeKey,
             spacing: 8,
             runSpacing: 12,
             children: [
@@ -466,16 +496,21 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
               _text('minute', l.minute, _minute, (v) => _minute = v, width: 100, max: 2, number: true),
             ],
           ),
+          if (_timeError case final error?) Text(error, style: TextStyle(color: context.tokens.attention)),
         ],
         const SizedBox(height: 12),
-        PlaceField(
-          key: ValueKey('place$_version'),
-          initial: _place,
-          query: _placeQuery,
-          onSelected: (p) => setState(() {
-            _place = p;
-            _differences = null;
-          }),
+        KeyedSubtree(
+          key: _placeKey,
+          child: PlaceField(
+            key: ValueKey('place$_version'),
+            initial: _place,
+            query: _placeQuery,
+            errorText: _placeError,
+            onSelected: (p) => setState(() {
+              _place = p;
+              _differences = null;
+            }),
+          ),
         ),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
@@ -531,7 +566,9 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
     final form = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _form ? _formFields() : const []);
     return Shell(
       tab: 0,
+      back: '/',
       child: PageBody(
+        maxWidth: 900,
         children: [
           Semantics(header: true, child: Text(l.uploadTitle, style: context.text.headlineSmall)),
           const SizedBox(height: 8),

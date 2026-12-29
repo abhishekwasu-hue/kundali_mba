@@ -346,6 +346,41 @@ class Panel extends StatelessWidget {
   );
 }
 
+/// A titled card that opens and closes: the parts of a long page. It stays as it was left while the page lives.
+class Fold extends StatelessWidget {
+  const Fold({super.key, required this.title, required this.child, this.initiallyExpanded = false});
+
+  final String title;
+  final Widget child;
+  final bool initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: ExpansionTile(
+      key: PageStorageKey('fold-$title'),
+      shape: const Border(),
+      collapsedShape: const Border(),
+      initiallyExpanded: initiallyExpanded,
+      title: Text(title, style: context.text.titleMedium),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [child],
+    ),
+  );
+}
+
+/// Brings the field under [key] to the middle of the screen: the first one that stopped a save.
+void showProblem(GlobalKey key) => WidgetsBinding.instance.addPostFrameCallback((_) {
+  final target = key.currentContext;
+  if (target == null || !target.mounted) return;
+  Scrollable.ensureVisible(
+    target,
+    alignment: .2,
+    duration: target.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+  );
+});
+
 /// Designed empty / error / offline state.
 class Notice extends StatelessWidget {
   const Notice({super.key, required this.icon, required this.message, this.action, this.onAction});

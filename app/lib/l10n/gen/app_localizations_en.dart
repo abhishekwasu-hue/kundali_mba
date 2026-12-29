@@ -286,10 +286,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get incomeAddSpan => 'Add a period';
 
   @override
-  String get incomeFrom => 'From (YYYY-MM)';
+  String get incomeFrom => 'From month';
 
   @override
-  String get incomeTo => 'Up to (YYYY-MM)';
+  String get incomeTo => 'Up to month';
 
   @override
   String get incomeCalculate => 'Calculate';
@@ -7287,4 +7287,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get p17Cite_house => 'Brihat Parashara Hora Shastra, the houses (ch. 7)';
+
+  @override
+  String get tabSummary => 'Summary';
+
+  @override
+  String get tabChart => 'Chart and planets';
+
+  @override
+  String get tabDasha => 'Dasha and transits';
+
+  @override
+  String get tabGuidance => 'Guidance';
+
+  @override
+  String get cardMore => 'Full guidance';
+
+  @override
+  String get cardLess => 'Show less';
+
+  @override
+  String get fixHighlighted => 'Please check the highlighted details.';
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardMessage => 'Your changes have not been saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String stepOptional(String step, String total) {
+    return 'Step $step of $total · everything here is optional';
+  }
+
+  @override
+  String get pickTime => 'Pick a time';
+
+  @override
+  String get questionTooShort => 'Write at least 3 letters.';
+
+  @override
+  String get enterName => 'Enter the name.';
+
+  @override
+  String get incomeErrAmount => 'Enter an amount of 0 or more.';
+
+  @override
+  String get incomeErrReturn => 'Enter a number from -100 to 100.';
+
+  @override
+  String get incomeErrShare => 'Enter a number from 0 to 100.';
+
+  @override
+  String get incomeErrMonths => 'Enter 1 to 120 months.';
+
+  @override
+  String get incomeErrMonth => 'Choose a month.';
+
+  @override
+  String get incomeErrEnd => 'Choose a month after the start.';
+
+  @override
+  String get progressSafeToLeave => 'You can leave this page. The kundli will be in My kundlis.';
+
+  @override
+  String get progressSlow => 'This is taking longer than usual.';
+
+  @override
+  String get homeFamily => 'Family and services';
+
+  @override
+  String get homeBuy => 'Booking and buying';
 }

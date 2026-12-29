@@ -48,3 +48,25 @@ String periodName(String lord, int level, String lang) => '$lord ${_dashaLevels[
 /// A period by its full chain, starting at the Mahadasha: "Saturn Mahadasha – Mercury Antardasha".
 String dashaLabel(List<dynamic> lords, String lang) =>
     [for (final (i, l) in lords.indexed) periodName(planetName(l as String, lang), i, lang)].join(' – ');
+
+const _vargaNames = {
+  1: {'mr': 'लग्न', 'hi': 'लग्न', 'en': 'Rashi'},
+  2: {'mr': 'होरा', 'hi': 'होरा', 'en': 'Hora'},
+  3: {'mr': 'द्रेष्काण', 'hi': 'द्रेष्काण', 'en': 'Drekkana'},
+  4: {'mr': 'चतुर्थांश', 'hi': 'चतुर्थांश', 'en': 'Chaturthamsha'},
+  7: {'mr': 'सप्तमांश', 'hi': 'सप्तमांश', 'en': 'Saptamsha'},
+  9: {'mr': 'नवमांश', 'hi': 'नवमांश', 'en': 'Navamsha'},
+  10: {'mr': 'दशमांश', 'hi': 'दशमांश', 'en': 'Dashamsha'},
+  12: {'mr': 'द्वादशांश', 'hi': 'द्वादशांश', 'en': 'Dwadashamsha'},
+  16: {'mr': 'षोडशांश', 'hi': 'षोडशांश', 'en': 'Shodashamsha'},
+  20: {'mr': 'विंशांश', 'hi': 'विंशांश', 'en': 'Vimshamsha'},
+  24: {'mr': 'चतुर्विंशांश', 'hi': 'चतुर्विंशांश', 'en': 'Chaturvimshamsha'},
+  27: {'mr': 'सप्तविंशांश', 'hi': 'सप्तविंशांश', 'en': 'Saptavimshamsha'},
+  30: {'mr': 'त्रिंशांश', 'hi': 'त्रिंशांश', 'en': 'Trimshamsha'},
+  40: {'mr': 'खवेदांश', 'hi': 'खवेदांश', 'en': 'Khavedamsha'},
+  45: {'mr': 'अक्षवेदांश', 'hi': 'अक्षवेदांश', 'en': 'Akshavedamsha'},
+  60: {'mr': 'षष्ट्यंश', 'hi': 'षष्ट्यंश', 'en': 'Shashtiamsha'},
+};
+
+/// A divisional chart by its name and number: "Navamsha (D9)".
+String vargaName(int division, String lang) => '${_vargaNames[division]![lang]} (D${digits(division, lang)})';

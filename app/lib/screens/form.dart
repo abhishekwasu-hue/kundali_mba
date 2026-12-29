@@ -68,6 +68,9 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   String? _serverError;
   int _version = 0;
   final _scroll = ScrollController();
+  final _nameKey = GlobalKey(), _dateKey = GlobalKey(), _timeKey = GlobalKey();
+  final _placeKey = GlobalKey(), _questionKey = GlobalKey(), _consentKey = GlobalKey();
+  final _nameFocus = FocusNode();
 
   @override
   void initState() {
@@ -106,6 +109,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   @override
   void dispose() {
     _scroll.dispose();
+    _nameFocus.dispose();
     super.dispose();
   }
 
@@ -141,13 +145,34 @@ class _FormScreenState extends ConsumerState<FormScreen> {
 
   bool _valid(int s) => switch (s) {
     0 => '${d['name']}'.trim().isNotEmpty && birthOf(d, use24h: use24h) != null,
+    2 => !questions.any((q) => _tooShort((q as Map)['text'])),
     3 => d['consent_age'] == true && d['consent_storage'] == true,
     _ => true,
   };
 
+  /// A question that was started but is too short to be sent: it would be dropped without a word.
+  bool _tooShort(Object? text) => '$text'.trim().isNotEmpty && '$text'.trim().length < 3;
+
+  /// Scrolls to the first thing that stops this step.
+  void _showFirstProblem() {
+    if (step == 2) return showProblem(_questionKey);
+    if (step == 3) return showProblem(_consentKey);
+    if ('${d['name']}'.trim().isEmpty) {
+      _nameFocus.requestFocus();
+      return showProblem(_nameKey);
+    }
+    if (parseDate('${d['day']}', '${d['month']}', '${d['year']}') == null) return showProblem(_dateKey);
+    final pm = use24h ? null : d['pm'] as bool;
+    if (d['time_accuracy'] != 'unknown' && parseTime('${d['hour']}', '${d['minute']}', pm: pm) == null) {
+      return showProblem(_timeKey);
+    }
+    showProblem(_placeKey);
+  }
+
   Future<void> _forward() async {
     if (!_valid(step)) {
       setState(() => _showErrors = true);
+      _showFirstProblem();
       return;
     }
     if (step < 3) {
@@ -192,16 +217,22 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     TextInputType? keyboard,
     double? width,
     bool raised = false,
+    FocusNode? focus,
+    String? hint,
+    Widget? suffix,
   }) => SizedBox(
     width: width,
     child: TextFormField(
       key: ValueKey('$key$_version'),
       initialValue: '${(target ?? d)[key] ?? ''}',
+      focusNode: focus,
       maxLength: maxLength,
       keyboardType: keyboard,
       decoration: InputDecoration(
         labelText: label,
         errorText: error,
+        hintText: hint,
+        suffixIcon: suffix,
         counterText: '',
         // the small label above the box fits a narrow field; the large one inside it was cut off
         floatingLabelBehavior: raised ? FloatingLabelBehavior.always : null,
@@ -247,11 +278,15 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     final dateTyped = '${d['year']}'.length >= 4;
     final options = (_preview?['options'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
     return [
-      _field(
-        'name',
-        l.fullName,
-        maxLength: 100,
-        error: _showErrors && '${d['name']}'.trim().isEmpty ? l.required : null,
+      KeyedSubtree(
+        key: _nameKey,
+        child: _field(
+          'name',
+          l.fullName,
+          maxLength: 100,
+          focus: _nameFocus,
+          error: _showErrors && '${d['name']}'.trim().isEmpty ? l.required : null,
+        ),
       ),
       _gap(l.gender),
       _choice<String?>(
@@ -264,7 +299,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
             : l.preferNot,
         (g) => d['gender'] = g,
       ),
-      _gap(l.birthDate),
+      KeyedSubtree(key: _dateKey, child: _gap(l.birthDate)),
       Wrap(
         spacing: 8,
         runSpacing: 8,
@@ -331,7 +366,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         (v) => d['time_accuracy'] = v,
       ),
       if (d['time_accuracy'] != 'unknown') ...[
-        _gap(l.birthTime),
+        KeyedSubtree(key: _timeKey, child: _gap(l.birthTime)),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -346,6 +381,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       ],
       _gap(null),
       PlaceField(
+        key: _placeKey,
         initial: d['place'] as Map<String, dynamic>?,
         errorText: _showErrors && d['place'] == null ? l.needLagna : null,
         onSelected: (p) => _set(() {
@@ -436,7 +472,15 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       _gap(null),
       _field('goals_text', l.goalsText, target: karma, maxLength: 300),
       _gap(null),
-      _field('wake_time', l.wakeTime, target: karma, maxLength: 5),
+      _field(
+        'wake_time',
+        l.wakeTime,
+        target: karma,
+        maxLength: 5,
+        hint: digits('06:30', lang),
+        keyboard: TextInputType.datetime,
+        suffix: IconButton(tooltip: l.pickTime, icon: const Icon(Icons.schedule), onPressed: _pickWakeTime),
+      ),
       _gap(l.exercise),
       _choice<String>(_habits, karma['exercise'] as String, (h) => lookup(l, 'habit_$h'), (h) => karma['exercise'] = h),
       _gap(l.meditation),
@@ -448,6 +492,22 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       ),
       ..._trackFields(),
     ];
+  }
+
+  Future<void> _pickWakeTime() async {
+    final typed = parseTime(
+      '${karma['wake_time']}'.split(':').first,
+      '${karma['wake_time']}'.split(':').last,
+    )?.split(':').map(int.parse).toList();
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: typed == null ? const TimeOfDay(hour: 6, minute: 0) : TimeOfDay(hour: typed[0], minute: typed[1]),
+    );
+    if (picked == null || !mounted) return;
+    _set(() {
+      karma['wake_time'] = '${'${picked.hour}'.padLeft(2, '0')}:${'${picked.minute}'.padLeft(2, '0')}';
+      _version++;
+    });
   }
 
   /// The person's track record, all optional: it changes how a demanding period is worded, never the calculation.
@@ -470,8 +530,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       'risk_limit': l.karmaTrackRiskLimit,
       'mentor': l.karmaTrackMentor,
     };
-    return [
-      _gap(l.karmaTrackTitle),
+    final fields = <Widget>[
       TextFormField(
         key: ValueKey('track_years$_version'),
         initialValue: '${track['years_in_field'] ?? ''}',
@@ -515,6 +574,14 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         onChanged: (v) => _set(() => put('hard_times_note', v)),
       ),
     ];
+    return [
+      _gap(null),
+      Fold(
+        title: l.karmaTrackTitle,
+        initiallyExpanded: track.isNotEmpty,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: fields),
+      ),
+    ];
   }
 
   List<Widget> _questionStep() {
@@ -537,6 +604,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         Card(
           key: ValueKey('q$i-$_version'),
           child: Padding(
+            key: _showErrors && i == questions.indexWhere((q) => _tooShort((q as Map)['text'])) ? _questionKey : null,
             padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -553,7 +621,10 @@ class _FormScreenState extends ConsumerState<FormScreen> {
                   maxLength: 300,
                   minLines: 2,
                   maxLines: 4,
-                  decoration: InputDecoration(labelText: l.yourQuestion),
+                  decoration: InputDecoration(
+                    labelText: l.yourQuestion,
+                    errorText: _showErrors && _tooShort((questions[i] as Map)['text']) ? l.questionTooShort : null,
+                  ),
                   onChanged: (v) => _set(() => (questions[i] as Map)['text'] = v),
                 ),
                 Align(
@@ -625,7 +696,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         ],
       ),
       _gap(null),
-      box('consent_age', l.consentAge),
+      KeyedSubtree(key: _consentKey, child: box('consent_age', l.consentAge)),
       box('consent_storage', l.consentStore),
       Align(
         alignment: AlignmentDirectional.centerStart,
@@ -659,6 +730,19 @@ class _FormScreenState extends ConsumerState<FormScreen> {
             label: '${step + 1} / 4',
             child: LinearProgressIndicator(value: (step + 1) / 4, minHeight: 6),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: ExcludeSemantics(
+              child: Text(
+                (step == 1 || step == 2 ? l.stepOptional : l.stepOf)(
+                  digits(step + 1, ref.watch(settingsProvider).lang),
+                  digits(4, ref.watch(settingsProvider).lang),
+                ),
+                style: context.text.bodySmall,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
           Expanded(
             child: PageBody(
               controller: _scroll,
@@ -674,6 +758,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
               ],
             ),
           ),
+          if (_showErrors && !_valid(step) && step != 3)
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _warning(l.fixHighlighted)),
           Padding(
             padding: const EdgeInsets.all(12),
             child: ConstrainedBox(

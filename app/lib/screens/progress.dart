@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../api.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/error_notice.dart';
 
 const _estimateSeconds = 90;
 
@@ -54,7 +56,13 @@ class ProgressScreen extends ConsumerStatefulWidget {
 }
 
 class _ProgressScreenState extends ConsumerState<ProgressScreen> {
+  /// About three minutes of asking every three seconds, then the person is told and decides.
+  static const _maxPolls = 60, _maxFailures = 5;
+
   Timer? _timer;
+  int _polls = 0, _failures = 0;
+  bool _slow = false;
+  Object? _error;
 
   @override
   void initState() {
@@ -67,10 +75,25 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       final document = await ref.read(apiProvider).kundli(widget.id);
       if (!mounted) return;
       if (document['status'] != 'queued') return _open();
-    } catch (_) {
+      _failures = 0;
+    } catch (error) {
       if (!mounted) return;
+      // what is not there, or not this person's, will not appear by asking again
+      final gone = error is ApiException && const {401, 403, 404, 410}.contains(error.status);
+      if (gone || ++_failures >= _maxFailures) return setState(() => _error = error);
     }
+    if (++_polls >= _maxPolls) return setState(() => _slow = true);
     _timer = Timer(const Duration(seconds: 3), _poll);
+  }
+
+  void _again() {
+    setState(() {
+      _polls = 0;
+      _failures = 0;
+      _slow = false;
+      _error = null;
+    });
+    _poll();
   }
 
   /// Takes this page's place in the browser history: Back must not come here only to be sent forward again.
@@ -83,16 +106,29 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Shell(
-    tab: 1,
-    back: '/kundlis',
-    child: PageBody(
-      maxWidth: 600,
-      children: [
-        const Stages(done: 2),
-        const SizedBox(height: 16),
-        OutlinedButton(onPressed: _open, child: Text(context.l.openKundli)),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Shell(
+      tab: 1,
+      back: '/kundlis',
+      child: PageBody(
+        maxWidth: 600,
+        children: [
+          if (_error != null)
+            ErrorNotice(error: _error!, onRetry: _again)
+          else ...[
+            if (_slow)
+              Notice(icon: Icons.hourglass_bottom, message: l.progressSlow, action: l.retry, onAction: _again)
+            else
+              const Stages(done: 2),
+            const SizedBox(height: 12),
+            Text(l.progressSafeToLeave, textAlign: TextAlign.center, style: context.text.bodySmall),
+            const SizedBox(height: 16),
+            OutlinedButton(onPressed: _open, child: Text(l.openKundli)),
+          ],
+          TextButton(onPressed: () => context.go('/kundlis'), child: Text(l.myKundlis)),
+        ],
+      ),
+    );
+  }
 }

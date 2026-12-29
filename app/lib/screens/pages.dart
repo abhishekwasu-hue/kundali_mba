@@ -150,13 +150,25 @@ class KundlisScreen extends ConsumerWidget {
                     onAction: () => context.go('/new'),
                   )
                 : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      FilledButton.icon(
+                        onPressed: () => context.go('/new'),
+                        icon: const Icon(Icons.add),
+                        label: Text(l.createKundli),
+                      ),
+                      const SizedBox(height: 8),
                       for (final k in items)
                         Card(
                           child: ListTile(
                             minTileHeight: 64,
                             title: Text('${k['name']}', style: context.text.titleSmall),
-                            subtitle: Text(lookup(l, 'status_${k['status']}')),
+                            subtitle: Text(
+                              [
+                                lookup(l, 'status_${k['status']}'),
+                                if (k['created'] != null) '${l.generatedOn}: ${formatDate('${k['created']}', lang)}',
+                              ].join(' · '),
+                            ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => context.go('/kundli/${k['id']}'),
                           ),
@@ -207,6 +219,15 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
     }
   }
 
+  /// The date and place of birth, so that one saved person is told from another.
+  String _born(Map<String, dynamic> person) {
+    final date = parseDate('${person['day']}', '${person['month']}', '${person['year']}');
+    return [
+      if (date != null) formatDate(date, ref.read(settingsProvider).lang),
+      if ((person['place'] as Map?)?['name'] case final String place) place,
+    ].join(' · ');
+  }
+
   /// Namesakes are told apart by the date of birth.
   String _label(Map<String, dynamic> person, List<Map<String, dynamic>> people) {
     final name = '${person['name']}';
@@ -231,7 +252,7 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(_label(person, people)),
-                      subtitle: Text(l.newForPerson),
+                      subtitle: Text([_born(person), l.newForPerson].where((v) => v.isNotEmpty).join('\n')),
                       leading: const Icon(Icons.add),
                       trailing: IconButton(
                         tooltip: '${l.deletePerson}: ${_label(person, people)}',

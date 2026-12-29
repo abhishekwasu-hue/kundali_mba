@@ -5,6 +5,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/error_notice.dart';
 
 /// "The chart points to X in this period: did it happen?" The answers only order candidate birth times.
 class PastPeriodsScreen extends ConsumerStatefulWidget {
@@ -49,14 +50,10 @@ class _PastPeriodsScreenState extends ConsumerState<PastPeriodsScreen> with Busy
       return Shell(
         tab: 1,
         back: back,
-        child: _error == null
-            ? const PageBody(children: [Skeleton()])
-            : Notice(
-                icon: Icons.cloud_off_outlined,
-                message: context.message(_error!),
-                action: context.l.retry,
-                onAction: _load,
-              ),
+        child: PageBody(
+          maxWidth: 700,
+          children: [if (_error == null) const Skeleton() else ErrorNotice(error: _error!, onRetry: _load)],
+        ),
       );
     }
     // like the report: everything is written in the report's language

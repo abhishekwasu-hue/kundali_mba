@@ -115,7 +115,8 @@ class _ChartPainter extends CustomPainter {
       ..strokeWidth = 1.5
       ..color = line;
     final lagna = data['lagna_sign'] as int?;
-    final small = TextStyle(fontSize: w * .034, color: muted, fontFamily: family);
+    // house numbers stay readable on a small phone
+    final small = TextStyle(fontSize: (w * .034).clamp(11.5, double.infinity), color: muted, fontFamily: family);
     final big = TextStyle(fontSize: w * .042, color: ink, fontFamily: family, fontWeight: FontWeight.w700);
     canvas.drawRect(Offset.zero & size, stroke);
     if (south || lagna == null) {
