@@ -356,7 +356,10 @@ class Notice extends StatelessWidget {
   final VoidCallback? onAction;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  // across the whole width, also where it is the only thing on the page
+  Widget build(BuildContext context) => Align(alignment: Alignment.topCenter, heightFactor: 1, child: _body(context));
+
+  Widget _body(BuildContext context) => Padding(
     padding: const EdgeInsets.all(32),
     child: Column(
       mainAxisSize: MainAxisSize.min,
