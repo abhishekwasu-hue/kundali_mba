@@ -735,7 +735,7 @@ class _PrivateNotesState extends ConsumerState<PrivateNotes> with Busy, Automati
         children: [
           Semantics(
             label: l.privateNotes,
-            child: TextField(controller: _text, minLines: 4, maxLines: 12, maxLength: 4000),
+            child: TextField(buildCounter: localCounter, controller: _text, minLines: 4, maxLines: 12, maxLength: 4000),
           ),
           FilledButton(
             onPressed: busy
@@ -835,6 +835,7 @@ class _SessionRecordState extends ConsumerState<SessionRecord> with Busy {
                 if (!user) ...[
                   const SizedBox(height: 8),
                   TextField(
+                    buildCounter: localCounter,
                     controller: _summary,
                     minLines: 3,
                     maxLines: 10,
@@ -892,6 +893,7 @@ class _SessionRecordState extends ConsumerState<SessionRecord> with Busy {
                         ],
                       ),
                       TextField(
+                        buildCounter: localCounter,
                         controller: _review,
                         maxLength: 1000,
                         maxLines: 3,

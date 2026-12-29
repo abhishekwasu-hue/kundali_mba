@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../api.dart';
 import '../generated/strings.g.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../names.dart';
 import '../screens/free/entry.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -72,16 +73,67 @@ Future<bool> withStorage(BuildContext context, Api api, Future<void> Function() 
   return true;
 }
 
+/// Where Back leads from a screen that has nothing below it (a link, a reload, `go`).
+String parentOf(String location) {
+  for (final (pattern, parent) in _parents) {
+    if (pattern.hasMatch(location)) return parent;
+  }
+  return '/';
+}
+
+final _parents = [
+  for (final (pattern, parent) in const [
+    (r'^/reports/document/', '/reports/library'),
+    (r'^/reports/', '/reports'),
+    (r'^/invoices/', '/invoices'),
+    (r'^/bookings/', '/bookings'),
+    (r'^/nearby/', '/nearby'),
+    (r'^/rites/', '/rites'),
+    (r'^/family/calendar', '/family/board'),
+    (r'^/help/tickets/', '/help/tickets'),
+    (r'^/help/', '/help'),
+    (r'^/learn/', '/learn'),
+    (r'^/panchang/', '/panchang'),
+    (r'^/matching/', '/matching'),
+    (r'^/upload/', '/upload'),
+    (r'^/profiles/', '/profiles'),
+    (r'^/consult/session/', '/consult/history'),
+    (r'^/consult/', '/consult'),
+    (r'^/astrologer/', '/astrologer'),
+    (r'^/updates/invite/', '/'),
+    (r'^/updates/', '/updates'),
+    (r'^/vastu/', '/vastu'),
+  ])
+    (RegExp(pattern), parent),
+];
+
+/// The address of the screen around [context]; null where there is no router (a widget on its own).
+String? locationOf(BuildContext context) {
+  if (GoRouter.maybeOf(context) == null) return null;
+  try {
+    return GoRouterState.of(context).uri.path;
+  } on GoError {
+    return null;
+  }
+}
+
 /// Page frame: background gradient and stars, app bar with the language switcher, bottom or top navigation.
 class Shell extends ConsumerWidget {
-  const Shell({super.key, required this.child, this.tab, this.title, this.back});
+  const Shell({super.key, required this.child, this.tab, this.title, this.back, this.handlesBack = true});
 
   final Widget child;
   final int? tab;
   final String? title;
 
-  /// Where Back leads when the screen was opened without one below it (`go`, a reload, a link).
+  /// Where Back leads when the screen was opened without one below it (`go`, a reload, a link). Without it, a screen
+  /// that is not one of the tabs leads to its [parentOf].
   final String? back;
+
+  /// False when the screen has a [PopScope] of its own, which then decides what Back does.
+  final bool handlesBack;
+
+  /// The widest a page and the app bar above it grow on a desktop.
+  static const maxWidth = 1100.0;
 
   /// The fifth place is the marketplace; it is there only while that module is on.
   static const _paths = ['/', '/kundlis', '/panchang', '/settings', '/nearby'];
@@ -114,8 +166,31 @@ class Shell extends ConsumerWidget {
         ),
       ),
     );
-    final canPop = Navigator.canPop(context);
-    void goBack() => canPop ? Navigator.pop(context) : context.go(back!);
+    final location = locationOf(context);
+    final below = ModalRoute.of(context)?.canPop ?? Navigator.canPop(context);
+    final fallback = back ?? (tab == null && location != null && location != '/' ? parentOf(location) : null);
+    Future<void> goBack() async {
+      if (!await Navigator.maybePop(context) && fallback != null && context.mounted) context.go(fallback);
+    }
+
+    final width = MediaQuery.sizeOf(context).width;
+    final scheme = Theme.of(context).colorScheme;
+    Widget navButton(int i) {
+      final style = i == tab
+          ? TextButton.styleFrom(backgroundColor: scheme.primaryContainer, foregroundColor: scheme.onPrimaryContainer)
+          : null;
+      void open() => context.go(_paths[i]);
+      final label = Text(items[i].$2);
+      return Semantics(
+        selected: i == tab,
+        // the icons go first when the bar is short of room
+        child: width < 1000
+            ? TextButton(onPressed: open, style: style, child: label)
+            : TextButton.icon(onPressed: open, style: style, icon: Icon(items[i].$1), label: label),
+      );
+    }
+
+    const barHeight = 64.0;
     final page = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -128,27 +203,30 @@ class Shell extends ConsumerWidget {
         children: [
           if (Theme.of(context).brightness == Brightness.dark) const Positioned.fill(child: Stars()),
           Scaffold(
-            appBar: AppBar(
-              leading: back == null ? null : BackButton(onPressed: goBack),
-              // a long title is made smaller on a narrow phone rather than cut off
-              title: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(title ?? l.appName, style: context.text.titleLarge),
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(barHeight),
+              child: Padding(
+                // in line with the page below, not at the edges of a wide window
+                padding: EdgeInsets.symmetric(horizontal: max(0, (width - maxWidth) / 2)),
+                child: AppBar(
+                  toolbarHeight: barHeight,
+                  automaticallyImplyLeading: false,
+                  leading: below || fallback != null ? BackButton(onPressed: goBack) : null,
+                  // a long title takes a second line rather than shrinking until it cannot be read
+                  title: Text(
+                    title ?? l.appName,
+                    key: const ValueKey('appTitle'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.titleLarge!.copyWith(fontSize: 19, height: 1.25),
+                  ),
+                  actions: [
+                    if (wide)
+                      for (var i = 0; i < items.length; i++) navButton(i),
+                    switcher,
+                  ],
+                ),
               ),
-              actions: [
-                if (wide)
-                  for (var i = 0; i < items.length; i++)
-                    TextButton.icon(
-                      onPressed: () => context.go(_paths[i]),
-                      icon: Icon(items[i].$1),
-                      label: Text(
-                        items[i].$2,
-                        style: i == tab ? const TextStyle(decoration: TextDecoration.underline) : null,
-                      ),
-                    ),
-                switcher,
-              ],
             ),
             bottomNavigationBar: wide || tab == null || tab! >= items.length
                 ? null
@@ -162,15 +240,15 @@ class Shell extends ConsumerWidget {
         ],
       ),
     );
-    return back == null
-        ? page
-        : PopScope(
-            canPop: canPop,
-            onPopInvokedWithResult: (popped, _) {
-              if (!popped) context.go(back!);
-            },
-            child: page,
-          );
+    // always there, so that the page keeps its state when what lies below it changes
+    final intercept = handlesBack && !below && fallback != null;
+    return PopScope(
+      canPop: !intercept,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped && intercept) context.go(fallback);
+      },
+      child: page,
+    );
   }
 }
 
@@ -190,7 +268,13 @@ class _BottomBar extends StatelessWidget {
     maxScaleFactor: _maxScale,
     child: NavigationBar(
       height: 96,
-      labelTextStyle: WidgetStatePropertyAll(context.text.labelSmall!.copyWith(height: 1.3)),
+      labelTextStyle: WidgetStatePropertyAll(
+        context.text.labelSmall!.copyWith(
+          height: 1.3,
+          // five labels on a very narrow phone: smaller, so that no word is broken
+          fontSize: MediaQuery.sizeOf(context).width < 360 ? 11 : null,
+        ),
+      ),
       selectedIndex: selected,
       onDestinationSelected: onSelected,
       destinations: destinations,
@@ -220,7 +304,7 @@ class Choices<T> extends StatelessWidget {
 
 /// Centred column of at most 1100 px that scrolls.
 class PageBody extends StatelessWidget {
-  const PageBody({super.key, required this.children, this.maxWidth = 1100, this.controller});
+  const PageBody({super.key, required this.children, this.maxWidth = Shell.maxWidth, this.controller});
 
   final List<Widget> children;
   final double maxWidth;
@@ -263,6 +347,41 @@ class Panel extends StatelessWidget {
   );
 }
 
+/// A titled card that opens and closes: the parts of a long page. It stays as it was left while the page lives.
+class Fold extends StatelessWidget {
+  const Fold({super.key, required this.title, required this.child, this.initiallyExpanded = false});
+
+  final String title;
+  final Widget child;
+  final bool initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: ExpansionTile(
+      key: PageStorageKey('fold-$title'),
+      shape: const Border(),
+      collapsedShape: const Border(),
+      initiallyExpanded: initiallyExpanded,
+      title: Text(title, style: context.text.titleMedium),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [child],
+    ),
+  );
+}
+
+/// Brings the field under [key] to the middle of the screen: the first one that stopped a save.
+void showProblem(GlobalKey key) => WidgetsBinding.instance.addPostFrameCallback((_) {
+  final target = key.currentContext;
+  if (target == null || !target.mounted) return;
+  Scrollable.ensureVisible(
+    target,
+    alignment: .2,
+    duration: target.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+  );
+});
+
 /// Designed empty / error / offline state.
 class Notice extends StatelessWidget {
   const Notice({super.key, required this.icon, required this.message, this.action, this.onAction});
@@ -273,7 +392,10 @@ class Notice extends StatelessWidget {
   final VoidCallback? onAction;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  // across the whole width, also where it is the only thing on the page
+  Widget build(BuildContext context) => Align(alignment: Alignment.topCenter, heightFactor: 1, child: _body(context));
+
+  Widget _body(BuildContext context) => Padding(
     padding: const EdgeInsets.all(32),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -287,6 +409,37 @@ class Notice extends StatelessWidget {
   );
 }
 
+/// Scrolls [child] into view when it appears: a price and its Pay button that are added below what was just tapped.
+/// Give it a key for its content, so that new content is shown again.
+class Reveal extends StatefulWidget {
+  const Reveal({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<Reveal> createState() => _RevealState();
+}
+
+class _RevealState extends State<Reveal> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // the end of the child (the button) comes on screen; nothing moves when it is there already
+      Scrollable.ensureVisible(
+        context,
+        duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// Loading placeholder in the shape of the coming content.
 class Skeleton extends StatelessWidget {
   const Skeleton({super.key, this.rows = 4});
@@ -295,7 +448,7 @@ class Skeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: context.l.appName,
+    label: context.l.loading,
     child: Column(
       children: [
         for (var i = 0; i < rows; i++)
@@ -429,3 +582,71 @@ class MandalaPainter extends CustomPainter {
   @override
   bool shouldRepaint(MandalaPainter old) => old.color != color;
 }
+
+/// A row that scrolls sideways (tabs), with a chevron beside it on the side where more is out of sight. The chevrons
+/// have places of their own, so that they cover no label.
+class MoreAside extends StatefulWidget {
+  const MoreAside({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<MoreAside> createState() => _MoreAsideState();
+}
+
+class _MoreAsideState extends State<MoreAside> {
+  static const _place = 24.0;
+  bool _scrolls = false, _before = false, _after = false;
+
+  bool _look(ScrollMetrics m) {
+    // judged by the width without the chevrons, or their places alone could keep them there
+    final scrolls = m.extentBefore + m.extentAfter - (_scrolls ? 2 * _place : 0) > 1;
+    final before = m.extentBefore > 1, after = m.extentAfter > 1;
+    if (scrolls != _scrolls || before != _before || after != _after) {
+      // the first report comes while the row is being laid out
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            _scrolls = scrolls;
+            _before = before;
+            _after = after;
+          });
+        }
+      });
+    }
+    return false;
+  }
+
+  Widget _edge(IconData icon, bool shown) =>
+      SizedBox(width: _scrolls ? _place : 0, child: _scrolls && shown ? Icon(icon, size: 20) : null);
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      _edge(Icons.chevron_left, _before),
+      Expanded(
+        child: NotificationListener<ScrollMetricsNotification>(
+          onNotification: (n) => _look(n.metrics),
+          child: NotificationListener<ScrollUpdateNotification>(
+            onNotification: (n) => _look(n.metrics),
+            child: widget.child,
+          ),
+        ),
+      ),
+      _edge(Icons.chevron_right, _after),
+    ],
+  );
+}
+
+/// `buildCounter` of a text field: the length typed and the most allowed, in the reader's digits.
+Widget? localCounter(
+  BuildContext context, {
+  required int currentLength,
+  required bool isFocused,
+  required int? maxLength,
+}) => maxLength == null
+    ? null
+    : Text(
+        digits('$currentLength/$maxLength', Localizations.localeOf(context).languageCode),
+        style: Theme.of(context).textTheme.bodySmall,
+      );

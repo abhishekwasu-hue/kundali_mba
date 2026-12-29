@@ -33,6 +33,24 @@ String rupeesOf(Object? paise) {
   return value % 100 == 0 ? '${value ~/ 100}' : (value / 100).toStringAsFixed(2);
 }
 
+/// The clock as a picker, writing 24-hour `HH:MM` into a field that may also be typed.
+Widget clockButton(BuildContext context, TextEditingController c) => IconButton(
+  tooltip: context.l.uiPickTime,
+  icon: const Icon(Icons.schedule),
+  onPressed: () async {
+    final parts = westernDigits(c.text.trim()).split(':');
+    final hour = int.tryParse(parts.first), minute = parts.length > 1 ? int.tryParse(parts[1]) : null;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: (hour ?? 9).clamp(0, 23), minute: (minute ?? 0).clamp(0, 59)),
+      builder: (context, child) =>
+          MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
+    );
+    if (picked == null) return;
+    c.text = '${'${picked.hour}'.padLeft(2, '0')}:${'${picked.minute}'.padLeft(2, '0')}';
+  },
+);
+
 /// Shown instead of a screen whose module is switched off.
 class FlagGate extends ConsumerWidget {
   const FlagGate({super.key, required this.flag, required this.builder});

@@ -8,9 +8,12 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/error_notice.dart';
 import '../widgets/factor_card.dart';
 import 'consult/common.dart';
+import 'money/common.dart' show AccountGate;
 import 'pages.dart';
+import 'share_text.dart';
 import 'trust/trust.dart';
 
 /// Hands a picture to the browser (download) or the phone (share sheet).
@@ -112,6 +115,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
   Map<String, dynamic>? _status;
   List<Map<String, dynamic>> _items = [];
   Object? _error;
+  bool _short = false;
 
   String get _path => '/profiles/${widget.id}/ask';
 
@@ -143,7 +147,10 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
 
   Future<void> _ask([String? topic]) async {
     final text = _text.text.trim();
-    if (text.length < 3) return;
+    if (text.length < 3) {
+      setState(() => _short = true);
+      return;
+    }
     final api = ref.read(apiProvider);
     final lang = ref.read(settingsProvider).lang;
     await run(() async {
@@ -179,13 +186,14 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
     final status = _status;
     return Shell(
       title: l.askTitle,
+      back: '/profiles/${widget.id}',
       child: PageBody(
         maxWidth: 700,
         children: [
           Text(l.askAutomated),
           const SizedBox(height: 12),
           if (_error != null)
-            Notice(icon: Icons.cloud_off_outlined, message: context.message(_error!), action: l.retry, onAction: _load)
+            ErrorNotice(error: _error!, onRetry: _load)
           else if (status == null)
             const Skeleton(rows: 3)
           else ...[
@@ -198,16 +206,25 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
                 onChanged: busy ? null : _consent,
               ),
             TextField(
+              buildCounter: localCounter,
               controller: _text,
               maxLength: 300,
               minLines: 2,
               maxLines: 4,
-              decoration: InputDecoration(labelText: l.askHint),
+              decoration: InputDecoration(labelText: l.askHint, errorText: _short ? l.questionTooShort : null),
               onChanged: (_) {
-                if (_choices.isNotEmpty) setState(() => _choices = const []);
+                if (_choices.isNotEmpty || _short) {
+                  setState(() {
+                    _choices = const [];
+                    _short = false;
+                  });
+                }
               },
             ),
-            Text(l.askRemaining('${status['remaining']}'), style: context.text.bodySmall),
+            Text(
+              l.askRemaining(digits('${status['remaining']}', ref.watch(settingsProvider).lang)),
+              style: context.text.bodySmall,
+            ),
             const SizedBox(height: 8),
             FilledButton(onPressed: busy ? null : _ask, child: Text(l.askSend)),
             if (_choices.isNotEmpty) ...[
@@ -292,44 +309,60 @@ class _ReferralState extends ConsumerState<ReferralScreen> with Busy {
         maxWidth: 700,
         children: [
           Text(l.referHelp),
-          Loader<Map<String, dynamic>>(
-            id: '$_version',
-            load: () => api.read('/me/referral', auth: true),
-            builder: (context, data) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Card(
-                  child: ListTile(
-                    title: SelectableText('${data['code']}', style: context.text.headlineMedium),
-                    subtitle: Text(l.referJoined(digits('${data['joined']}', lang))),
-                    trailing: IconButton(
-                      tooltip: MaterialLocalizations.of(context).copyButtonLabel,
-                      icon: const Icon(Icons.copy),
-                      onPressed: () => Clipboard.setData(ClipboardData(text: '${data['code']}')),
+          AccountGate(
+            builder: (context) => Loader<Map<String, dynamic>>(
+              id: '$_version',
+              load: () => api.read('/me/referral', auth: true),
+              builder: (context, data) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Card(
+                    child: ListTile(
+                      title: SelectableText('${data['code']}', style: context.text.headlineMedium),
+                      subtitle: Text(l.referJoined(digits('${data['joined']}', lang))),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: MaterialLocalizations.of(context).copyButtonLabel,
+                            icon: const Icon(Icons.copy),
+                            onPressed: () async {
+                              await Clipboard.setData(ClipboardData(text: '${data['code']}'));
+                              if (mounted) toast(l.copied);
+                            },
+                          ),
+                          IconButton(
+                            tooltip: l.shareCode,
+                            icon: const Icon(Icons.share_outlined),
+                            onPressed: () => ref.read(shareTextProvider)(l.shareCodeText('${data['code']}')),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                if (data['used_a_code'] != true) ...[
-                  TextField(
-                    controller: _code,
-                    maxLength: 12,
-                    textCapitalization: TextCapitalization.characters,
-                    decoration: InputDecoration(labelText: l.referEnter),
-                  ),
-                  FilledButton(
-                    onPressed: busy
-                        ? null
-                        : () async {
-                            final ok = await run(
-                              () async => api.write('/me/referral/claim', {'code': _code.text.trim()}),
-                              done: l.referDone,
-                            );
-                            if (ok) setState(() => _version++);
-                          },
-                    child: Text(l.referApply),
-                  ),
+                  if (data['used_a_code'] != true) ...[
+                    TextField(
+                      buildCounter: localCounter,
+                      controller: _code,
+                      maxLength: 12,
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: InputDecoration(labelText: l.referEnter),
+                    ),
+                    FilledButton(
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              final ok = await run(
+                                () async => api.write('/me/referral/claim', {'code': _code.text.trim()}),
+                                done: l.referDone,
+                              );
+                              if (ok) setState(() => _version++);
+                            },
+                      child: Text(l.referApply),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],

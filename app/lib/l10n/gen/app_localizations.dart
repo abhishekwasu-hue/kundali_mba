@@ -609,13 +609,13 @@ abstract class AppLocalizations {
   /// No description provided for @incomeFrom.
   ///
   /// In en, this message translates to:
-  /// **'From (YYYY-MM)'**
+  /// **'From month'**
   String get incomeFrom;
 
   /// No description provided for @incomeTo.
   ///
   /// In en, this message translates to:
-  /// **'Up to (YYYY-MM)'**
+  /// **'Up to month'**
   String get incomeTo;
 
   /// No description provided for @incomeCalculate.
@@ -1575,7 +1575,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: {email}'**
+  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again.\n\nIf you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too.\n\nBirth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it.\n\nWhen the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there.\n\nThe privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel.\n\nSome records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days.\n\nA kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too.\n\nContact: {email}'**
   String privacyBody(String email);
 
   /// No description provided for @dataCredits.
@@ -3243,7 +3243,7 @@ abstract class AppLocalizations {
   /// No description provided for @taxAtCheckout.
   ///
   /// In en, this message translates to:
-  /// **'Tax is shown at the next step'**
+  /// **'Tax details are shown at the next step'**
   String get taxAtCheckout;
 
   /// No description provided for @chooseProfile.
@@ -5811,7 +5811,7 @@ abstract class AppLocalizations {
   /// No description provided for @pujaTitle.
   ///
   /// In en, this message translates to:
-  /// **'Puja booking'**
+  /// **'Temple pujas'**
   String get pujaTitle;
 
   /// No description provided for @liveTitle.
@@ -5823,7 +5823,7 @@ abstract class AppLocalizations {
   /// No description provided for @storeOrders.
   ///
   /// In en, this message translates to:
-  /// **'My orders and bookings'**
+  /// **'My shop and temple puja orders'**
   String get storeOrders;
 
   /// No description provided for @storeEmpty.
@@ -8982,6 +8982,12 @@ abstract class AppLocalizations {
   /// **'and'**
   String get book_and;
 
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
   /// No description provided for @web_notFound.
   ///
   /// In en, this message translates to:
@@ -10889,6 +10895,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Short copy to share (without health, marriage, children and your questions)'**
   String get sharePdf;
+
+  /// No description provided for @comingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming later'**
+  String get comingLater;
+
+  /// No description provided for @choosePlanPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose: every {days} days'**
+  String choosePlanPeriod(String days);
+
+  /// No description provided for @renewsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every {days} days at {amount} until you cancel.'**
+  String renewsAt(String days, String amount);
+
+  /// No description provided for @renewsRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every {days} days until you cancel. The regular price of this plan is {amount}.'**
+  String renewsRegular(String days, String amount);
+
+  /// No description provided for @seePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get seePlans;
+
+  /// No description provided for @seeReports.
+  ///
+  /// In en, this message translates to:
+  /// **'See reports'**
+  String get seeReports;
+
+  /// No description provided for @walletUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet credit is used for chat, call and video consultations. Before you pay, the price details say what else it can buy.'**
+  String get walletUse;
+
+  /// No description provided for @walletNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'To continue, add at least {amount}.'**
+  String walletNeeded(String amount);
+
+  /// No description provided for @walletAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount} to wallet'**
+  String walletAddItem(String amount);
+
+  /// No description provided for @walletHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet history'**
+  String get walletHistory;
+
+  /// No description provided for @walletNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallet transactions yet.'**
+  String get walletNoHistory;
+
+  /// No description provided for @txnRecharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Money added'**
+  String get txnRecharge;
+
+  /// No description provided for @txnSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get txnSpend;
+
+  /// No description provided for @txnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside for a consultation'**
+  String get txnHold;
+
+  /// No description provided for @txnRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned after a consultation'**
+  String get txnRelease;
+
+  /// No description provided for @txnRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get txnRefund;
+
+  /// No description provided for @txnTakenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get txnTakenBack;
+
+  /// No description provided for @txnSentForRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for refund'**
+  String get txnSentForRefund;
+
+  /// No description provided for @txnAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get txnAdjustment;
+
+  /// No description provided for @shareInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invoice'**
+  String get shareInvoice;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @shareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Share code'**
+  String get shareCode;
+
+  /// No description provided for @shareCodeText.
+  ///
+  /// In en, this message translates to:
+  /// **'My referral code: {code}'**
+  String shareCodeText(String code);
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearFilters;
+
+  /// No description provided for @notOnlineNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for an instant consultation right now.'**
+  String get notOnlineNow;
+
+  /// No description provided for @walletDeducts.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per minute is taken from your wallet.'**
+  String walletDeducts(String amount);
+
+  /// No description provided for @topUpContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money and continue'**
+  String get topUpContinue;
+
+  /// No description provided for @consentNeededHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the consent above to share the kundli.'**
+  String get consentNeededHint;
+
+  /// No description provided for @findAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an astrologer'**
+  String get findAstrologer;
+
+  /// No description provided for @viewAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'See the astrologer\'s profile'**
+  String get viewAstrologer;
+
+  /// No description provided for @noOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no orders yet.'**
+  String get noOrders;
+
+  /// No description provided for @goToShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the shop'**
+  String get goToShop;
+
+  /// No description provided for @liveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No live sessions are scheduled right now.'**
+  String get liveEmpty;
+
+  /// No description provided for @upd_addKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a kundli'**
+  String get upd_addKundli;
+
+  /// No description provided for @upd_noQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has no written questions now. Some plans include them.'**
+  String get upd_noQuestions;
 
   /// No description provided for @p17Ai.
   ///
@@ -13805,6 +14021,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Brihat Parashara Hora Shastra, the houses (ch. 7)'**
   String get p17Cite_house;
+
+  /// No description provided for @tabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get tabSummary;
+
+  /// No description provided for @tabChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart and planets'**
+  String get tabChart;
+
+  /// No description provided for @tabDasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasha and transits'**
+  String get tabDasha;
+
+  /// No description provided for @tabGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance'**
+  String get tabGuidance;
+
+  /// No description provided for @cardMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Full guidance'**
+  String get cardMore;
+
+  /// No description provided for @cardLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get cardLess;
+
+  /// No description provided for @fixHighlighted.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the highlighted details.'**
+  String get fixHighlighted;
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// No description provided for @discardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes have not been saved.'**
+  String get discardMessage;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOf(String step, String total);
+
+  /// No description provided for @stepOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · everything here is optional'**
+  String stepOptional(String step, String total);
+
+  /// No description provided for @pickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get pickTime;
+
+  /// No description provided for @questionTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 3 letters.'**
+  String get questionTooShort;
+
+  /// No description provided for @enterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name.'**
+  String get enterName;
+
+  /// No description provided for @incomeErrAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount of 0 or more.'**
+  String get incomeErrAmount;
+
+  /// No description provided for @incomeErrReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from -100 to 100.'**
+  String get incomeErrReturn;
+
+  /// No description provided for @incomeErrShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 0 to 100.'**
+  String get incomeErrShare;
+
+  /// No description provided for @incomeErrMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 120 months.'**
+  String get incomeErrMonths;
+
+  /// No description provided for @incomeErrMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month.'**
+  String get incomeErrMonth;
+
+  /// No description provided for @incomeErrEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month after the start.'**
+  String get incomeErrEnd;
+
+  /// No description provided for @progressSafeToLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this page. The kundli will be in My kundlis.'**
+  String get progressSafeToLeave;
+
+  /// No description provided for @progressSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual.'**
+  String get progressSlow;
+
+  /// No description provided for @homeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and services'**
+  String get homeFamily;
+
+  /// No description provided for @homeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking and buying'**
+  String get homeBuy;
+
+  /// No description provided for @menuKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli and matching'**
+  String get menuKundli;
+
+  /// No description provided for @menuDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurta, festivals and home'**
+  String get menuDays;
+
+  /// No description provided for @menuFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get menuFamily;
+
+  /// No description provided for @menuExperts.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja and experts'**
+  String get menuExperts;
+
+  /// No description provided for @menuShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports, plans and shop'**
+  String get menuShop;
+
+  /// No description provided for @menuMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get menuMine;
+
+  /// No description provided for @menuAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get menuAccount;
+
+  /// No description provided for @menuPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get menuPreferences;
+
+  /// No description provided for @menuPartners.
+  ///
+  /// In en, this message translates to:
+  /// **'For astrologers and partners'**
+  String get menuPartners;
+
+  /// No description provided for @menuHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and privacy'**
+  String get menuHelp;
+
+  /// No description provided for @uiChooseRite.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a puja'**
+  String get uiChooseRite;
+
+  /// No description provided for @uiAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a family member'**
+  String get uiAddMember;
+
+  /// No description provided for @uiAddProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile'**
+  String get uiAddProfile;
+
+  /// No description provided for @uiSearchRites.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pujas and rites'**
+  String get uiSearchRites;
+
+  /// No description provided for @uiNoRites.
+  ///
+  /// In en, this message translates to:
+  /// **'No puja or rite matches this search.'**
+  String get uiNoRites;
+
+  /// No description provided for @uiRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill this in.'**
+  String get uiRequired;
+
+  /// No description provided for @uiChooseOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one.'**
+  String get uiChooseOne;
+
+  /// No description provided for @uiStepPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'How and where'**
+  String get uiStepPlace;
+
+  /// No description provided for @uiStepWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Day and time'**
+  String get uiStepWhen;
+
+  /// No description provided for @uiStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get uiStepDetails;
+
+  /// No description provided for @uiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get uiClear;
+
+  /// No description provided for @uiFiltersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String uiFiltersActive(String count);
+
+  /// No description provided for @uiClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get uiClearAll;
+
+  /// No description provided for @uiShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get uiShowResults;
+
+  /// No description provided for @uiSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {count}'**
+  String uiSelected(String count);
+
+  /// No description provided for @uiRemoveShortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this shortlist?'**
+  String get uiRemoveShortlist;
+
+  /// No description provided for @uiRemovePrediction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this prediction from the diary?'**
+  String get uiRemovePrediction;
+
+  /// No description provided for @uiEditAncestor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ancestor\'s details'**
+  String get uiEditAncestor;
+
+  /// No description provided for @uiPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get uiPickTime;
+
+  /// No description provided for @uiCopyToAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the first filled day to all days'**
+  String get uiCopyToAll;
+
+  /// No description provided for @uiNotPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not joined as a service partner yet.'**
+  String get uiNotPartner;
+
+  /// No description provided for @changePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get changePlace;
+
+  /// No description provided for @nextFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'Next festival'**
+  String get nextFestival;
+
+  /// No description provided for @festivalsOfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'See the festivals of {year}'**
+  String festivalsOfYear(String year);
+
+  /// No description provided for @birthPlaceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of birth'**
+  String get birthPlaceShort;
+
+  /// No description provided for @chooseAmPm.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose AM or PM.'**
+  String get chooseAmPm;
+
+  /// No description provided for @matchFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to take the details from'**
+  String get matchFrom;
+
+  /// No description provided for @showAllDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count} days'**
+  String showAllDays(String count);
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'A code was sent to {who}.'**
+  String codeSentTo(String who);
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get changeEmail;
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code again'**
+  String get resendCode;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send the code again in {seconds} s'**
+  String resendCodeIn(String seconds);
+
+  /// No description provided for @tooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 3 characters.'**
+  String get tooShort;
+
+  /// No description provided for @vastuBadYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year from 1700 to 2200, or leave it empty.'**
+  String get vastuBadYear;
+
+  /// No description provided for @vastuBadFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a floor from -5 to 100, or leave it empty.'**
+  String get vastuBadFloor;
+
+  /// No description provided for @vastuMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get vastuMore;
+
+  /// No description provided for @vastuDrawFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the plan first. What we see appears here once the outline is drawn.'**
+  String get vastuDrawFirst;
+
+  /// No description provided for @vastuGoToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the plan'**
+  String get vastuGoToPlan;
+
+  /// No description provided for @vastuPropertyGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This property was not found. It may have been deleted.'**
+  String get vastuPropertyGone;
+
+  /// No description provided for @vastuAllProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'See all properties'**
+  String get vastuAllProperties;
+
+  /// No description provided for @vastuFindExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an astrologer'**
+  String get vastuFindExpert;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

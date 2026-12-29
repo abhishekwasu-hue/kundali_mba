@@ -6,7 +6,6 @@ import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../account.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
 import '../pages.dart';
@@ -156,7 +155,7 @@ class _UpdateSettingsState extends ConsumerState<UpdateSettingsScreen> with Busy
                             child: Text(l.quietHours),
                           ),
                           if (paused) ...[
-                            Text(l.upd_pausedUntil(day(s['paused_until'], lang))),
+                            Text(l.upd_pausedUntil(longDay(s['paused_until'], lang))),
                             OutlinedButton(
                               onPressed: busy ? null : () => _save({...s, 'paused_until': null}),
                               child: Text(l.upd_resume),

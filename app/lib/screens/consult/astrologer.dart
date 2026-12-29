@@ -9,7 +9,6 @@ import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../account.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
 import 'common.dart';
@@ -100,7 +99,8 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(lookup(l, 'appStatus_$state')),
-              if (s['interview_at'] != null) Text(l.interviewAt(day(s['interview_at'], lang))),
+              if (s['interview_at'] != null && state != 'approved')
+                Text(l.interviewAt(longDay(s['interview_at'], lang))),
               if (!open) Text(l.consultOff),
               TextButton.icon(onPressed: _load, icon: const Icon(Icons.refresh), label: Text(l.refresh)),
             ],
@@ -239,7 +239,7 @@ class _ApplicationFormState extends ConsumerState<ApplicationForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(controller: _name, maxLength: 80, decoration: _label(l.displayName)),
+          TextField(buildCounter: localCounter, controller: _name, maxLength: 80, decoration: _label(l.displayName)),
           TextField(controller: _years, keyboardType: TextInputType.number, decoration: _label(l.experienceYears)),
           const SizedBox(height: 12),
           ChipPicker(
@@ -263,7 +263,14 @@ class _ApplicationFormState extends ConsumerState<ApplicationForm> {
             name: (s) => skillName(context, s),
             onChanged: redraw,
           ),
-          TextField(controller: _sample, minLines: 3, maxLines: 8, maxLength: 4000, decoration: _label(l.sampleWork)),
+          TextField(
+            buildCounter: localCounter,
+            controller: _sample,
+            minLines: 3,
+            maxLines: 8,
+            maxLength: 4000,
+            decoration: _label(l.sampleWork),
+          ),
           FilledButton(onPressed: _submit, child: Text(l.submitApplication)),
         ],
       ),
@@ -356,7 +363,13 @@ class _SkillsTestState extends ConsumerState<SkillsTest> {
             Text(chart(c), style: context.text.titleSmall),
             Semantics(
               label: '${l.skillsTest}: ${chart(c)}',
-              child: TextField(controller: _answers['${c['id']}'], minLines: 3, maxLines: 10, maxLength: 2500),
+              child: TextField(
+                buildCounter: localCounter,
+                controller: _answers['${c['id']}'],
+                minLines: 3,
+                maxLines: 10,
+                maxLength: 2500,
+              ),
             ),
           ],
           FilledButton(onPressed: _submit, child: Text(l.submitTest)),
@@ -479,7 +492,12 @@ class _BankFormState extends ConsumerState<BankForm> {
           Text(l.bankHelp),
           Text(l.bankChangeNote),
           if (widget.saved) Text(l.bankSavedAlready),
-          TextField(controller: _holder, maxLength: 120, decoration: _label(l.accountHolder)),
+          TextField(
+            buildCounter: localCounter,
+            controller: _holder,
+            maxLength: 120,
+            decoration: _label(l.accountHolder),
+          ),
           TextField(controller: _account, keyboardType: TextInputType.number, decoration: _label(l.accountNumber)),
           TextField(controller: _ifsc, decoration: _label(l.ifscCode)),
           TextField(controller: _upi, decoration: _label(l.upiId)),
@@ -595,9 +613,10 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         childrenPadding: const EdgeInsets.all(16),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(controller: _name, maxLength: 80, decoration: _label(l.displayName)),
+          TextField(buildCounter: localCounter, controller: _name, maxLength: 80, decoration: _label(l.displayName)),
           for (final e in _bio.entries)
             TextField(
+              buildCounter: localCounter,
               controller: e.value,
               minLines: 2,
               maxLines: 6,
@@ -832,15 +851,30 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
     });
   });
 
+  Widget _amount(String label, Object? paise, String lang, {bool bold = false}) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(
+      children: [
+        Expanded(child: Text(label, style: bold ? context.text.titleSmall : null)),
+        const SizedBox(width: 12),
+        Text(money(paise, lang), style: bold ? context.text.titleSmall : null),
+      ],
+    ),
+  );
+
   Widget _earning(Map<String, dynamic> e, String lang) {
     final l = context.l;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text('${day(e['at'], lang)} · ${l.netAmount}: ${money(e['net_paise'], lang)}'),
-      subtitle: Text(
-        '${l.grossAmount}: ${money(e['gross_paise'], lang)} · ${l.commissionAmount}: '
-        '${money(e['commission_paise'], lang)}'
-        '${(e['reversed_paise'] as int) > 0 ? ' · ${l.reversedAmount}: ${money(e['reversed_paise'], lang)}' : ''}',
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(longDay(e['at'], lang), style: context.text.titleSmall),
+          _amount(l.grossAmount, e['gross_paise'], lang),
+          _amount(l.commissionAmount, e['commission_paise'], lang),
+          if ((e['reversed_paise'] as int) > 0) _amount(l.reversedAmount, e['reversed_paise'], lang),
+          _amount(l.netAmount, e['net_paise'], lang, bold: true),
+        ],
       ),
     );
   }
@@ -848,11 +882,17 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
   Widget _payout(Map<String, dynamic> p, String lang) {
     final l = context.l;
     final utr = '${p['utr'] ?? ''}';
-    return Text(
-      '${day(p['at'], lang)} · ${money(p['amount_paise'], lang)} · '
-      '${lookup(l, 'payoutStatus_${p['status']}')} · '
-      '${l.tdsTcs(money(p['tds_paise'], lang), money(p['tcs_paise'], lang))}'
-      '${utr.isEmpty ? '' : ' · ${l.utrLabel(utr)}'}',
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _amount(longDay(p['at'], lang), p['amount_paise'], lang, bold: true),
+          Text(lookup(l, 'payoutStatus_${p['status']}')),
+          Text(l.tdsTcs(money(p['tds_paise'], lang), money(p['tcs_paise'], lang))),
+          if (utr.isNotEmpty) Text(l.utrLabel(utr)),
+        ],
+      ),
     );
   }
 
@@ -911,7 +951,16 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
                   DropdownButtonFormField<String>(
                     decoration: InputDecoration(labelText: l.chooseMonth),
                     initialValue: _month,
-                    items: [for (final m in months) DropdownMenuItem(value: m, child: Text(digits(m, lang)))],
+                    isExpanded: true,
+                    items: [
+                      for (final m in months)
+                        DropdownMenuItem(
+                          value: m,
+                          child: Text(
+                            '${term('months', int.parse(m.substring(5)), lang)} ${digits(m.substring(0, 4), lang)}',
+                          ),
+                        ),
+                    ],
                     onChanged: (m) => run(() async {
                       final reply = await ref
                           .read(apiProvider)
@@ -923,10 +972,10 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
                     }),
                   ),
                   if (totals != null) ...[
-                    Text('${l.grossAmount}: ${money(totals['gross_paise'], lang)}'),
-                    Text('${l.commissionAmount}: ${money(totals['commission_paise'], lang)}'),
-                    Text('${l.netAmount}: ${money(totals['net_paise'], lang)}'),
-                    Text('${l.reversedAmount}: ${money(totals['reversed_paise'], lang)}'),
+                    _amount(l.grossAmount, totals['gross_paise'], lang),
+                    _amount(l.commissionAmount, totals['commission_paise'], lang),
+                    _amount(l.reversedAmount, totals['reversed_paise'], lang),
+                    _amount(l.netAmount, totals['net_paise'], lang, bold: true),
                     for (final e in (_statement!['items'] as List).cast<Map<String, dynamic>>()) _earning(e, lang),
                     if ((_statement!['payouts'] as List).isNotEmpty)
                       Text(l.payoutsTitle, style: context.text.titleSmall),

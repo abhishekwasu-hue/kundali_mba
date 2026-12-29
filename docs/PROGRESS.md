@@ -126,3 +126,7 @@ beside the BPHS one (B1020); have an astrologer confirm the answer keys and the 
 
 Not done: PROMPT 17's shared and family views must drop the blocks marked "private" (B1052). No astrologer has checked
 the rules and no native speaker the Marathi and Hindi.
+
+## UI quality pass (2026-12-29)
+
+Whole-app audit and fixes; see `docs/review/UI_REVIEW.md`.

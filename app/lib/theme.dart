@@ -47,6 +47,50 @@ class Tokens {
 
 const onPrimary = Color(0xFF1D1300);
 
+/// The navy and saffron scheme. Every container role is set, so that no component falls back to a tone derived from
+/// the saffron (which turns brown).
+ColorScheme buildScheme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final t = dark ? Tokens.dark : Tokens.light;
+  Color pick(int onDark, int onLight) => Color(dark ? onDark : onLight);
+  final indigo = pick(0xFF343B78, 0xFFE4E6F8), onIndigo = t.text;
+  return ColorScheme.fromSeed(seedColor: const Color(0xFF3F4AA8), brightness: brightness).copyWith(
+    primary: t.primary,
+    onPrimary: onPrimary,
+    primaryContainer: pick(0xFF414A94, 0xFFFFE7CC),
+    onPrimaryContainer: pick(0xFFFFE3BC, 0xFF4A2400),
+    secondary: t.teal,
+    onSecondary: pick(0xFF00262B, 0xFFFFFFFF),
+    secondaryContainer: indigo,
+    onSecondaryContainer: onIndigo,
+    tertiary: t.teal,
+    onTertiary: pick(0xFF00262B, 0xFFFFFFFF),
+    tertiaryContainer: pick(0xFF1E4A66, 0xFFD6F0F3),
+    onTertiaryContainer: onIndigo,
+    // validation messages are amber with an icon, never red
+    error: t.attention,
+    onError: pick(0xFF1D1300, 0xFFFFFFFF),
+    errorContainer: pick(0xFF353A6B, 0xFFFFEFC7),
+    onErrorContainer: pick(0xFFFFE3A8, 0xFF4A3000),
+    surface: t.surface,
+    onSurface: t.text,
+    onSurfaceVariant: t.textMuted,
+    surfaceDim: pick(0xFF0F1226, 0xFFE6E3EC),
+    surfaceBright: pick(0xFF343A70, 0xFFFFFFFF),
+    surfaceContainerLowest: pick(0xFF0F1226, 0xFFFFFFFF),
+    surfaceContainerLow: pick(0xFF1B1F42, 0xFFFFFFFF),
+    surfaceContainer: pick(0xFF1C2047, 0xFFF4F3FA),
+    surfaceContainerHigh: pick(0xFF272C57, 0xFFF6F5FC),
+    surfaceContainerHighest: pick(0xFF30366A, 0xFFE9E8F3),
+    outline: pick(0xFF8A8FBA, 0xFF71759A),
+    outlineVariant: pick(0xFF3B4174, 0xFFD8D7E6),
+    inverseSurface: pick(0xFFE9E8F6, 0xFF252A55),
+    onInverseSurface: pick(0xFF1D2040, 0xFFF4F2FA),
+    inversePrimary: pick(0xFF9A4D08, 0xFFFFB74D),
+    surfaceTint: Colors.transparent,
+  );
+}
+
 ThemeData buildTheme(Brightness brightness, String lang) {
   final t = brightness == Brightness.dark ? Tokens.dark : Tokens.light;
   final body = lang == 'en' ? 'Inter' : 'Mukta';
@@ -55,17 +99,7 @@ ThemeData buildTheme(Brightness brightness, String lang) {
     'hi' => 'TiroHi',
     _ => 'Inter',
   };
-  final scheme = ColorScheme.fromSeed(seedColor: t.primary, brightness: brightness).copyWith(
-    primary: t.primary,
-    onPrimary: onPrimary,
-    secondary: t.teal,
-    surface: t.surface,
-    onSurface: t.text,
-    onSurfaceVariant: t.textMuted,
-    // validation messages are amber with an icon, never red
-    error: t.attention,
-    onError: onPrimary,
-  );
+  final scheme = buildScheme(brightness);
   final base = ThemeData(brightness: brightness, colorScheme: scheme, fontFamily: body, useMaterial3: true);
   TextStyle style(double size, {FontWeight? weight, String? family, Color? color}) => TextStyle(
     fontSize: size,
@@ -96,12 +130,43 @@ ThemeData buildTheme(Brightness brightness, String lang) {
     // selected rows and opened tiles write in the primary colour, which in the light theme is too pale for text
     listTileTheme: ListTileThemeData(selectedColor: t.primaryInk),
     expansionTileTheme: ExpansionTileThemeData(textColor: t.primaryInk, iconColor: t.primaryInk),
-    appBarTheme: AppBarTheme(backgroundColor: Colors.transparent, foregroundColor: t.text, elevation: 0),
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      foregroundColor: t.text,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
     cardTheme: CardThemeData(
       color: t.surface,
-      elevation: brightness == Brightness.dark ? 0 : 1,
+      elevation: 0,
       margin: const EdgeInsets.symmetric(vertical: 8),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        // on the light background a white card needs an edge
+        side: brightness == Brightness.dark ? BorderSide.none : BorderSide(color: scheme.outlineVariant),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: scheme.surfaceContainer,
+      indicatorColor: scheme.primaryContainer,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: scheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+    ),
+    popupMenuTheme: PopupMenuThemeData(color: scheme.surfaceContainerHigh),
+    menuTheme: MenuThemeData(style: MenuStyle(backgroundColor: WidgetStatePropertyAll(scheme.surfaceContainerHigh))),
+    bottomSheetTheme: BottomSheetThemeData(backgroundColor: scheme.surfaceContainerHigh),
+    chipTheme: ChipThemeData(
+      side: BorderSide(color: scheme.outlineVariant),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ),
+    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: t.primary,
+      linearTrackColor: scheme.surfaceContainerHighest,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -115,7 +180,12 @@ ThemeData buildTheme(Brightness brightness, String lang) {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: t.primaryInk),
     ),
-    inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      helperMaxLines: 3,
+      errorMaxLines: 3,
+    ),
     materialTapTargetSize: MaterialTapTargetSize.padded,
   );
 }

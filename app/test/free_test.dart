@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
-import 'package:kundli/screens/free/entry.dart';
+import 'package:kundli/screens/menu.dart';
 import 'package:kundli/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -188,7 +188,7 @@ Future<void> settle(WidgetTester tester) async {
 void main() {
   testWidgets('home shows only the modules that are on', (tester) async {
     await start(tester, Server(features: ['horoscope', 'learn']));
-    expect(find.byType(FreeTools), findsOneWidget);
+    expect(find.byType(HomeMenu), findsOneWidget);
     expect(find.text('Horoscope'), findsOneWidget);
     expect(find.text('Learn'), findsOneWidget);
     expect(find.text('Matching'), findsNothing);
@@ -253,7 +253,7 @@ void main() {
     for (final (path, text) in [
       ('/profiles/p1/varshaphal', 'Doc title'),
       ('/profiles/p1/alerts', 'Doc title'),
-      ('/profiles/p1/charts', 'Division D9'),
+      ('/profiles/p1/charts', 'Navamsha (D9)'),
       ('/festivals', 'Doc title'),
       ('/learn', 'Houses'),
       ('/learn/houses', 'Text.'),

@@ -21,6 +21,7 @@ class ChecksTab extends ConsumerWidget {
       maxWidth: 700,
       children: [
         SavedNote(plan),
+        if (hasNoOutline(plan)) const DrawFirst(),
         Loader<Json>(
           id: '$lang/${plan.floor}',
           load: () async {
@@ -226,4 +227,20 @@ class _Result extends StatelessWidget {
       ),
     );
   }
+}
+
+/// True when the floor on screen has no outline yet.
+bool hasNoOutline(PlanController plan) => plan.ready && (plan.data['outline'] as List? ?? const []).isEmpty;
+
+/// What to do first, with the way there (the plan is the first tab).
+class DrawFirst extends StatelessWidget {
+  const DrawFirst({super.key});
+
+  @override
+  Widget build(BuildContext context) => Notice(
+    icon: Icons.architecture,
+    message: context.l.vastuDrawFirst,
+    action: context.l.vastuGoToPlan,
+    onAction: () => DefaultTabController.of(context).animateTo(0),
+  );
 }

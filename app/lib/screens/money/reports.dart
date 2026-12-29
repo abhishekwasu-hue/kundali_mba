@@ -43,40 +43,54 @@ class CatalogueScreen extends ConsumerWidget {
     return Shell(
       title: l.paidReports,
       child: PageBody(
-        maxWidth: 700,
+        maxWidth: 1000,
         children: [
           Loader<Map<String, dynamic>>(
             id: '',
             load: () => ref.read(apiProvider).read('/reports/catalogue'),
-            builder: (context, reply) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final item in (reply['items'] as List).cast<Map<String, dynamic>>())
-                  Panel(
-                    title: lookup(l, '${item['name']}'),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(lookup(l, '${item['about']}')),
-                        const SizedBox(height: 12),
-                        if (item['on_sale'] == true) ...[
-                          Text(
-                            '${money(item['price_paise'], lang)} · ${l.taxAtCheckout}',
-                            style: context.text.titleSmall,
+            builder: (context, reply) {
+              final items = (reply['items'] as List).cast<Map<String, dynamic>>();
+              final later = items.where((i) => i['on_sale'] != true).toList();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  CardGrid(
+                    children: [
+                      for (final item in items.where((i) => i['on_sale'] == true))
+                        Panel(
+                          title: lookup(l, '${item['name']}'),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(lookup(l, '${item['about']}')),
+                              const SizedBox(height: 12),
+                              Text(money(item['price_paise'], lang, whole: true), style: context.text.titleMedium),
+                              Text(l.taxAtCheckout, style: context.text.bodySmall),
+                              const SizedBox(height: 8),
+                              FilledButton(
+                                key: ValueKey('buy_${item['id']}'),
+                                onPressed: () => context.push('/reports/order/${item['id']}'),
+                                child: Text(l.orderReport),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 8),
-                          FilledButton(
-                            key: ValueKey('buy_${item['id']}'),
-                            onPressed: () => context.push('/reports/order/${item['id']}'),
-                            child: Text(l.orderReport),
-                          ),
-                        ] else
-                          Text(l.priceUnavailable),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
-              ],
-            ),
+                  if (later.isNotEmpty)
+                    Panel(
+                      title: l.comingLater,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(l.priceUnavailable),
+                          for (final item in later) Text('• ${lookup(l, '${item['name']}')}'),
+                        ],
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
           TextButton(onPressed: () => context.push('/reports/library'), child: Text(l.myReports)),
         ],
@@ -94,7 +108,9 @@ class OrderScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     return Shell(
-      title: lookup(l, itemKey('report', reportId)),
+      title: lookup(l, itemKey('report', reportId)) == l.somethingWrong
+          ? l.paidReports
+          : lookup(l, itemKey('report', reportId)),
       child: PageBody(
         maxWidth: 700,
         children: [
@@ -106,7 +122,7 @@ class OrderScreen extends ConsumerWidget {
                 final items = ((await api.read('/reports/catalogue'))['items'] as List).cast<Map<String, dynamic>>();
                 final item = items.firstWhere(
                   (i) => i['id'] == reportId,
-                  orElse: () => throw ApiException('featureOff'),
+                  orElse: () => throw ApiException('not found', 404),
                 );
                 final wallet = await api.read('/me/wallet', auth: true);
                 return (item, await api.profiles(), reportCredit(wallet, ref.read(platformProvider)));
@@ -267,6 +283,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
                     child: TextField(
+                      buildCounter: localCounter,
                       controller: _questions[i],
                       maxLength: 300,
                       minLines: 1,
@@ -325,6 +342,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
               const SizedBox(height: 12),
               if (ref.watch(flagProvider('coupons')))
                 TextField(
+                  buildCounter: localCounter,
                   controller: _coupon,
                   maxLength: 32,
                   decoration: InputDecoration(labelText: l.couponOptional),
@@ -338,21 +356,26 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
           ),
         ),
         if (quote != null)
-          QuotePanel(
-            quote: quote,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PayStep(quote: quote, onPay: busy ? null : _order),
-                if (widget.balance >= (quote['total_paise'] as int)) ...[
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: busy ? null : () => _order(null),
-                    icon: const Icon(Icons.account_balance_wallet_outlined),
-                    label: Text(l.payFromWallet(money(widget.balance, lang))),
-                  ),
+          Reveal(
+            key: ObjectKey(quote),
+            child: QuotePanel(
+              quote: quote,
+              item: lookup(l, '${widget.item['name']}'),
+              period: _profile == null ? null : '${_chosen['name']}',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PayStep(quote: quote, onPay: busy ? null : _order),
+                  if (widget.balance >= (quote['total_paise'] as int)) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: busy ? null : () => _order(null),
+                      icon: const Icon(Icons.account_balance_wallet_outlined),
+                      label: Text(l.payFromWallet(money(widget.balance, lang))),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
       ],
@@ -379,10 +402,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with Busy {
   int _version = 0;
 
   Future<void> _pdf(Map<String, dynamic> order) => run(() async {
-    final dark = ref.read(settingsProvider).theme == ThemeMode.dark;
-    final bytes = await ref
-        .read(apiProvider)
-        .download('/reports/orders/${order['id']}/pdf', query: {'theme': dark ? 'dark' : 'light'});
+    // a PDF is for reading on paper too: light, whatever the app's theme
+    final bytes = await ref.read(apiProvider).download('/reports/orders/${order['id']}/pdf', query: {'theme': 'light'});
     await ref.read(savePdfProvider)(bytes, 'report-${order['report_id']}.pdf');
   });
 
@@ -413,12 +434,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with Busy {
               key: ValueKey(_version),
               path: '/reports/orders',
               empty: l.noReports,
+              emptyAction: ref.watch(flagProvider('paid_reports')) ? l.seeReports : null,
+              onEmptyAction: () => context.push('/reports'),
+              pending: (o) => const {'queued', 'awaiting_payment'}.contains(o['status']),
               itemBuilder: (context, o) => Panel(
                 title: lookup(l, itemKey('report', o['report_id'])),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('${day(o['created_at'], lang)} · ${lookup(l, _status[o['status']] ?? 'somethingWrong')}'),
+                    Text('${longDay(o['created_at'], lang)} · ${lookup(l, _status[o['status']] ?? 'somethingWrong')}'),
                     if (o['status'] == 'ready') ...[
                       const SizedBox(height: 8),
                       if (o['report_id'] == 'detailed' || o['report_id'] == 'complete') ...[

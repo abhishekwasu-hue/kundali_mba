@@ -3,9 +3,39 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../api.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+
+typedef _PlaceKey = (String, double?, double?, String);
+
+/// A stored place keeps the name it was chosen with. For a name in Latin letters read in Marathi or Hindi, the
+/// gazetteer is asked for the name of that very place; null when it has none.
+final _localPlaceProvider = FutureProvider.family<String?, _PlaceKey>((ref, key) async {
+  final (name, latitude, longitude, lang) = key;
+  if (lang == 'en' || latitude == null || longitude == null || !RegExp(r'^[ -~]{2,60}$').hasMatch(name)) return null;
+  try {
+    for (final found in await ref.watch(apiProvider).searchPlaces(name, lang)) {
+      if (((found['latitude'] as num) - latitude).abs() < .01 &&
+          ((found['longitude'] as num) - longitude).abs() < .01) {
+        return found['name'] as String?;
+      }
+    }
+  } on ApiException {
+    // the name as saved will do
+  }
+  return null;
+});
+
+/// The name of [place] in the language on screen, where one is known.
+String placeName(WidgetRef ref, Map<String, dynamic> place, String lang) {
+  final name = '${place['name'] ?? place['place_name'] ?? ''}';
+  final own = place['name_$lang'];
+  if (own is String && own.isNotEmpty) return own;
+  final latitude = (place['latitude'] as num?)?.toDouble(), longitude = (place['longitude'] as num?)?.toDouble();
+  return ref.watch(_localPlaceProvider((name, latitude, longitude, lang))).value ?? name;
+}
 
 /// Place search with suggestions; accepts Marathi, Hindi and English names.
 class PlaceField extends ConsumerStatefulWidget {
@@ -85,8 +115,15 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
     }
   });
 
-  String _where(Map<String, dynamic> p) =>
-      [p['district'], p['state'], p['country']].where((v) => v != null && '$v'.isNotEmpty).join(', ');
+  String _where(Map<String, dynamic> p) {
+    // a two-letter country code means nothing to a reader
+    final country = p['country_local'] ?? (RegExp(r'^[A-Z]{2}$').hasMatch('${p['country']}') ? null : p['country']);
+    return [
+      p['district_local'] ?? p['district'],
+      p['state_local'] ?? p['state'],
+      country,
+    ].where((v) => v != null && '$v'.isNotEmpty).join(', ');
+  }
 
   @override
   Widget build(BuildContext context) {

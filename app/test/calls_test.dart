@@ -35,6 +35,7 @@ class FakeMedia extends CallMedia {
 }
 
 class CallServer extends Server {
+  bool noSlots = false;
   CallServer({super.features = const ['consult_chat', 'consult_voice', 'consult_video', 'appointments']});
 
   bool recording = false, consented = false;
@@ -107,7 +108,7 @@ class CallServer extends Server {
           'astrologer_name': 'Meera Joshi',
           'type': r.url.queryParameters['type'],
           'rate_paise': 2000,
-          'slots': ['2026-12-25T10:30:00Z', '2026-12-25T11:00:00Z'],
+          'slots': noSlots ? <String>[] : ['2026-12-25T10:30:00Z', '2026-12-25T11:00:00Z'],
           'pay': {'hold': 10000, 'prepay': 60000},
           'terms': {
             'free_cancel_hours': 24,
@@ -171,6 +172,15 @@ void main() {
     await tap(tester, find.text('Join the call'));
     await tap(tester, find.text('I agree'));
     expect(find.textContaining('The call could not connect'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('with no free time, booking asks for nothing', (tester) async {
+    final server = CallServer()..noSlots = true;
+    await open(tester, server, '/consult/book/a1?type=voice');
+    expect(find.text('No free times right now.'), findsOneWidget);
+    expect(find.textContaining('Hold ₹'), findsNothing);
+    expect(find.text('Confirm booking'), findsNothing);
     await close(tester);
   });
 

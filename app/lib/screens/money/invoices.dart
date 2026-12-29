@@ -6,8 +6,8 @@ import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../account.dart';
 import '../pages.dart';
+import '../share_text.dart';
 import 'common.dart';
 import 'paged.dart';
 
@@ -30,8 +30,8 @@ class InvoicesScreen extends ConsumerWidget {
               itemBuilder: (context, i) => Card(
                 child: ListTile(
                   title: Text(lookup(l, '${i['description']}')),
-                  subtitle: Text('${i['number']} · ${day(i['issued_at'], lang)}'),
-                  trailing: Text(money(i['total_paise'], lang)),
+                  subtitle: Text('${i['number']} · ${longDay(i['issued_at'], lang)}'),
+                  trailing: Text(money(i['total_paise'], lang), style: context.text.titleMedium),
                   onTap: () => context.push('/invoices/${i['id']}'),
                 ),
               ),
@@ -84,7 +84,7 @@ class InvoiceScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       row(l.invoiceNumber, '${i['number']}'),
-                      row(l.date, day(i['issued_at'], lang)),
+                      row(l.date, longDay(i['issued_at'], lang)),
                       if (filled(seller['name']).isNotEmpty) row(l.seller, '${seller['name']}'),
                       if (filled(seller['address']).isNotEmpty) Text('${seller['address']}'),
                       if (filled(i['gstin']).isNotEmpty) row('GSTIN', '${i['gstin']}'),
@@ -98,10 +98,30 @@ class InvoiceScreen extends ConsumerWidget {
                         money(i['tax_paise'], lang),
                       ),
                       row(l.total, money(i['total_paise'], lang)),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: () => ref.read(shareTextProvider)(
+                          [
+                            '${l.invoice}: ${lookup(l, '${i['description']}')}',
+                            '${l.invoiceNumber}: ${i['number']}',
+                            '${l.date}: ${longDay(i['issued_at'], lang)}',
+                            if (filled(seller['name']).isNotEmpty) '${l.seller}: ${seller['name']}',
+                            if (filled(i['gstin']).isNotEmpty) 'GSTIN: ${i['gstin']}',
+                            '${l.taxableValue}: ${money(i['taxable_paise'], lang)}',
+                            '${i['tax_inclusive'] == true ? l.taxIncluded(percent) : l.taxAdded(percent)}: '
+                                '${money(i['tax_paise'], lang)}',
+                            '${l.total}: ${money(i['total_paise'], lang)}',
+                            for (final n in (i['credit_notes'] as List).cast<Map<String, dynamic>>())
+                              '${l.creditNote}: ${n['number']} · ${l.refunded}: ${money(n['total_paise'], lang)}',
+                          ].join('\n'),
+                        ),
+                        icon: const Icon(Icons.share_outlined),
+                        label: Text(l.shareInvoice),
+                      ),
                       for (final n in (i['credit_notes'] as List).cast<Map<String, dynamic>>()) ...[
                         const Divider(),
                         row(l.creditNote, '${n['number']}'),
-                        row(l.date, day(n['issued_at'], lang)),
+                        row(l.date, longDay(n['issued_at'], lang)),
                         row(l.refunded, money(n['total_paise'], lang)),
                       ],
                     ],

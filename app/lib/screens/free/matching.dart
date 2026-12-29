@@ -9,7 +9,10 @@ import '../../state.dart';
 import '../../widgets/common.dart';
 import '../pages.dart';
 import '../place_field.dart';
+import '../vastu/common.dart';
 import 'entry.dart';
+
+const _fields = ['name', 'date', 'time', 'half', 'place', 'permission'];
 
 /// One side of a matching: a saved profile, or details typed for this once.
 class _Side {
@@ -19,12 +22,32 @@ class _Side {
   String? profile;
   bool permission = false;
 
+  /// Where each field is, to bring the first wrong one into view.
+  final at = {for (final k in _fields) k: GlobalKey()};
+
+  /// The fields that still need something, in the order they are on the screen.
+  List<String> wrong({required bool use24h}) {
+    if (profile != null) return const [];
+    final known = draft['time_accuracy'] != 'unknown';
+    final half = use24h ? null : draft['pm'] as bool?;
+    return [
+      if ('${draft['name']}'.trim().isEmpty) 'name',
+      if (parseDate('${draft['day']}', '${draft['month']}', '${draft['year']}') == null) 'date',
+      // without AM or PM yet, only the numbers are judged
+      if (known && parseTime('${draft['hour']}', '${draft['minute']}', pm: use24h ? null : half ?? false) == null)
+        'time',
+      if (known && !use24h && half == null) 'half',
+      if (draft['place'] == null) 'place',
+      if (!permission) 'permission',
+    ];
+  }
+
   Map<String, dynamic>? body({required bool use24h}) {
     if (profile != null) return {'profile_id': profile};
-    final name = '${draft['name']}'.trim();
-    final birth = birthOf(draft, use24h: use24h);
-    if (name.isEmpty || birth == null || !permission) return null;
-    return {'name': name, 'birth': birth, 'permission_confirmed': true};
+    if (wrong(use24h: use24h).isNotEmpty) return null;
+    // AM or PM is not read when the time is not known
+    final birth = birthOf({...draft, 'pm': draft['pm'] ?? false}, use24h: use24h);
+    return {'name': '${draft['name']}'.trim(), 'birth': birth, 'permission_confirmed': true};
   }
 }
 
@@ -36,7 +59,10 @@ class MatchingScreen extends ConsumerStatefulWidget {
 }
 
 class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
-  late final _a = _Side(ref.read(settingsProvider).lang), _b = _Side(ref.read(settingsProvider).lang);
+  late final _a = _side(), _b = _side();
+
+  /// AM or PM is not chosen for the person: a silent AM would change the chart.
+  _Side _side() => _Side(ref.read(settingsProvider).lang)..draft['pm'] = null;
   List<Map<String, dynamic>> _profiles = const [], _saved = const [];
   bool _errors = false;
 
@@ -68,6 +94,15 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
     if (a == null || b == null) {
       setState(() => _errors = true);
       toast(context.l.needBothPeople);
+      for (final side in [_a, _b]) {
+        final wrong = side.wrong(use24h: use24h);
+        if (wrong.isEmpty) continue;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final target = side.at[wrong.first]!.currentContext;
+          if (mounted && target != null) Scrollable.ensureVisible(target, alignment: .1);
+        });
+        break;
+      }
       return;
     }
     final api = ref.read(apiProvider);
@@ -93,14 +128,26 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
     final l = context.l;
     final use24h = ref.watch(settingsProvider).use24h;
     final d = side.draft;
+    final wrong = _errors ? side.wrong(use24h: use24h) : const <String>[];
+    Widget error(String text) => Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Text(text, style: context.text.bodySmall!.copyWith(color: Theme.of(context).colorScheme.error)),
+    );
     Widget field(String key, String label, double width) => SizedBox(
       width: width,
       child: TextFormField(
         initialValue: '${d[key] ?? ''}',
         maxLength: key == 'name' ? 100 : 4,
         keyboardType: key == 'name' ? TextInputType.name : TextInputType.number,
-        decoration: InputDecoration(labelText: label, counterText: ''),
-        onChanged: (v) => d[key] = v,
+        decoration: InputDecoration(
+          labelText: label,
+          counterText: '',
+          errorText: key == 'name' && wrong.contains('name') ? l.required : null,
+        ),
+        onChanged: (v) {
+          d[key] = v;
+          if (_errors) setState(() {});
+        },
       ),
     );
     return Panel(
@@ -108,25 +155,25 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_profiles.isNotEmpty)
-            DropdownButton<String>(
-              isExpanded: true,
+          if (_profiles.isNotEmpty) ...[
+            Pick<String>(
+              label: l.matchFrom,
+              options: {'': l.typeDetails, for (final p in _profiles) '${p['id']}': '${l.useProfile}: ${p['name']}'},
               value: side.profile ?? '',
-              items: [
-                DropdownMenuItem(value: '', child: Text(l.typeDetails)),
-                for (final p in _profiles)
-                  DropdownMenuItem(value: '${p['id']}', child: Text('${l.useProfile}: ${p['name']}')),
-              ],
               onChanged: (v) => setState(() => side.profile = v == '' ? null : v),
             ),
+            const SizedBox(height: 12),
+          ],
           if (side.profile == null) ...[
-            field('name', l.fullName, double.infinity),
+            KeyedSubtree(key: side.at['name'], child: field('name', l.fullName, double.infinity)),
             const SizedBox(height: 8),
             Wrap(
+              key: side.at['date'],
               spacing: 8,
               runSpacing: 8,
               children: [field('day', l.day, 80), field('month', l.month, 100), field('year', l.year, 100)],
             ),
+            if (wrong.contains('date')) error(l.badDate),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
@@ -136,32 +183,47 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
             ),
             if (d['time_accuracy'] != 'unknown')
               Wrap(
+                key: side.at['time'],
                 spacing: 8,
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   field('hour', l.hour, 90),
                   field('minute', l.minute, 90),
+                  // one piece, so that the two do not go to separate lines
                   if (!use24h)
-                    for (final pm in [false, true])
-                      ChoiceChip(
-                        label: Text(pm ? l.pm : l.am),
-                        selected: d['pm'] == pm,
-                        onSelected: (_) => setState(() => d['pm'] = pm),
-                      ),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final pm in [false, true])
+                          ChoiceChip(
+                            key: pm ? null : side.at['half'],
+                            label: Text(pm ? l.pm : l.am),
+                            selected: d['pm'] == pm,
+                            onSelected: (_) => setState(() => d['pm'] = pm),
+                          ),
+                      ],
+                    ),
                 ],
               ),
+            if (wrong.contains('time')) error(l.badTime),
+            if (wrong.contains('half')) error(l.chooseAmPm),
             const SizedBox(height: 8),
-            PlaceField(
-              initial: d['place'] as Map<String, dynamic>?,
-              errorText: _errors && d['place'] == null ? l.placeNeeded : null,
-              onSelected: (p) => setState(() => d['place'] = p),
+            KeyedSubtree(
+              key: side.at['place'],
+              child: PlaceField(
+                label: l.birthPlaceShort,
+                initial: d['place'] as Map<String, dynamic>?,
+                errorText: wrong.contains('place') ? l.placeNeeded : null,
+                onSelected: (p) => setState(() => d['place'] = p),
+              ),
             ),
             CheckboxListTile(
+              key: side.at['permission'],
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               title: Text(l.permission),
-              subtitle: _errors && !side.permission ? Text(l.needPermission) : null,
+              subtitle: wrong.contains('permission') ? error(l.needPermission) : null,
               value: side.permission,
               onChanged: (v) => setState(() => side.permission = v ?? false),
             ),

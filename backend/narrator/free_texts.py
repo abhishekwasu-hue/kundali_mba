@@ -142,7 +142,7 @@ def muhurta(result, lang: str) -> dict:
             return t["reason"][base] + t["person"].format(n=i18n.num(person, lang))
         return t["reason"][id_]
 
-    windows = []
+    windows, parts = [], []
     for w in result.windows:
         good = [reason(r.id) for r in w.reasons if r.points > 0]
         bad = [reason(r.id) for r in w.reasons if r.points < 0]
@@ -155,6 +155,8 @@ def muhurta(result, lang: str) -> dict:
         if bad:
             line += " " + t["caution"].format(reasons=", ".join(bad))
         windows.append(line)
+        times = f"{i18n.num(w.start.strftime('%H:%M'), lang)} – {i18n.num(w.end.strftime('%H:%M'), lang)}"
+        parts.append({"date": w.date.isoformat(), "time": times, "good": good, "bad": bad})
     summary = [t["found"].format(count=i18n.num(len(windows), lang)) if windows else t["none"], t["note"]]
     rejected = [
         t["rejected_line"].format(reason=t["rejected"][id_], count=i18n.num(days, lang))
@@ -167,7 +169,7 @@ def muhurta(result, lang: str) -> dict:
             section("windows", t["head"]["windows"], windows),
             section("rejected", t["head"]["rejected"], rejected),
         ],
-    )
+    ) | {"windows": parts}  # the same windows in pieces, for a screen that shows them as cards
 
 
 def festival_name(id_: str, lang: str) -> str:

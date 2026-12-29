@@ -8,6 +8,7 @@ import '../../state.dart';
 import '../../widgets/common.dart';
 import '../pages.dart';
 import 'common.dart';
+import 'paged.dart';
 
 /// The amounts offered, in paise. The server has no list of packs; it checks the amount against its own limits.
 const rechargePacks = [10000, 20000, 50000, 100000];
@@ -23,6 +24,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
   static const _funding = {'promo': 'creditPromo', 'play': 'creditPlay', 'session_credit': 'session'};
   Map<String, dynamic>? _quote;
   int _version = 0;
+  int? _picked;
 
   /// Money kept only for one-to-one sessions with a person (phones; a browser needs no such split).
   bool _sessionsOnly = false;
@@ -58,12 +60,60 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
     });
   }
 
+  Widget _pack(int paise, bool picked, String lang) {
+    final style = picked
+        ? OutlinedButton.styleFrom(
+            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+            foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
+          )
+        : null;
+    return Semantics(
+      selected: picked,
+      child: OutlinedButton(
+        style: style,
+        onPressed: busy
+            ? null
+            : () {
+                setState(() => _picked = paise);
+                _choose(paise);
+              },
+        child: Text(money(paise, lang, whole: true)),
+      ),
+    );
+  }
+
+  Widget _entry(BuildContext context, Map<String, dynamic> t, String lang) {
+    final l = context.l;
+    final amount = t['amount_paise'] as int;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(switch (t['kind']) {
+        'recharge' => l.txnRecharge,
+        'spend' => l.txnSpend,
+        'hold' => l.txnHold,
+        'release' => l.txnRelease,
+        'refund' || 'refund_release' => l.txnRefund,
+        'refund_hold' => l.txnSentForRefund,
+        'clawback' => l.txnTakenBack,
+        'promo_grant' => l.creditPromo,
+        _ => l.txnAdjustment,
+      }),
+      subtitle: Text(longDay(t['at'], lang)),
+      trailing: Text('${amount > 0 ? '+' : ''}${money(amount, lang)}', style: context.text.titleMedium),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final open = ref.watch(rechargeOpenProvider);
     final quote = _quote;
+    // a screen that needs money for something says how much: /wallet?need=<paise>
+    final needed = GoRouter.maybeOf(context) == null
+        ? 0
+        : int.tryParse(GoRouterState.of(context).uri.queryParameters['need'] ?? '') ?? 0;
+    final suggested = needed > 0 ? rechargePacks.where((p) => p >= needed).firstOrNull : null;
     return Shell(
       title: l.wallet,
       child: PageBody(
@@ -73,6 +123,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
             builder: (context) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Text(l.walletUse),
                 Loader<Map<String, dynamic>>(
                   id: '$_version',
                   load: () => ref.read(apiProvider).read('/me/wallet', auth: true),
@@ -116,36 +167,52 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
                               _quote = null;
                             }),
                           ),
+                        if (needed > 0)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Text(l.walletNeeded(money(needed, lang)), style: context.text.titleSmall),
+                          ),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
-                          children: [
-                            for (final p in rechargePacks)
-                              OutlinedButton(onPressed: busy ? null : () => _choose(p), child: Text(money(p, lang))),
-                          ],
+                          children: [for (final p in rechargePacks) _pack(p, p == (_picked ?? suggested), lang)],
                         ),
                       ],
                     ),
                   ),
                 if (open && quote != null)
-                  QuotePanel(
-                    quote: quote,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (switch (quote['credit_buys']) {
-                              'realtime' => l.creditBuysRealtime,
-                              'web' => l.creditBuysWeb,
-                              'play' => l.creditBuysPlay,
-                              _ => null,
-                            }
-                            case final String buys)
-                          Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(buys)),
-                        PayStep(quote: quote, onPay: busy ? null : _pay),
-                      ],
+                  Reveal(
+                    key: ObjectKey(quote),
+                    child: QuotePanel(
+                      quote: quote,
+                      item: l.walletAddItem(money(quote['price_paise'], lang, whole: true)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (switch (quote['credit_buys']) {
+                                'realtime' => l.creditBuysRealtime,
+                                'web' => l.creditBuysWeb,
+                                'play' => l.creditBuysPlay,
+                                _ => null,
+                              }
+                              case final String buys)
+                            Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(buys)),
+                          PayStep(quote: quote, onPay: busy ? null : _pay),
+                        ],
+                      ),
                     ),
                   ),
                 TextButton(onPressed: () => context.push('/invoices'), child: Text(l.invoices)),
+                Panel(
+                  title: l.walletHistory,
+                  child: PagedList(
+                    key: ValueKey('history_$_version'),
+                    path: '/me/wallet/history',
+                    empty: l.walletNoHistory,
+                    compact: true,
+                    itemBuilder: (context, t) => _entry(context, t, lang),
+                  ),
+                ),
               ],
             ),
           ),

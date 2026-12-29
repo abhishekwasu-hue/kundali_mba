@@ -249,7 +249,7 @@ void main() {
     for (final field in ['name', 'phone', 'line1', 'city', 'state', 'pincode']) {
       await tester.enterText(find.byKey(ValueKey('address_$field')), '411001');
     }
-    await tap(tester, find.textContaining('105.00').last);
+    await tap(tester, find.textContaining('105').last);
     expect(server.calls, contains('GET /store/orders/o0'));
     expect(find.text('The payment was not completed.'), findsOneWidget);
     pay.fails = null;
@@ -266,7 +266,7 @@ void main() {
     await tap(tester, find.byTooltip('More'));
     await tap(tester, find.text('See the price'));
     expect(server.calls, isNot(contains('POST /store/orders')));
-    await tap(tester, find.textContaining('105.00').last);
+    await tap(tester, find.textContaining('105').last);
     expect(find.text('Please fill in the needed details.'), findsOneWidget);
     for (final (field, value) in [
       ('name', 'Test Buyer'),
@@ -278,7 +278,7 @@ void main() {
     ]) {
       await tester.enterText(find.byKey(ValueKey('address_$field')), value);
     }
-    await tap(tester, find.textContaining('105.00').last);
+    await tap(tester, find.textContaining('105').last);
     expect(server.bodies['POST /store/orders']['expected_total_paise'], 10500);
     expect(server.bodies['POST /store/orders']['lines'], [
       {'item_id': 'i1', 'qty': 1},
@@ -325,7 +325,7 @@ void main() {
   testWidgets('with the modules off there is no link to them', (tester) async {
     await start(tester, Server(features: const []), '/');
     expect(find.text('Shop'), findsNothing);
-    expect(find.text('Puja booking'), findsNothing);
+    expect(find.text('Temple pujas'), findsNothing);
     expect(find.text('Live sessions'), findsNothing);
   });
 }

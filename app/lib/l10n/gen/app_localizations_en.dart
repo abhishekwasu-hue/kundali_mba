@@ -286,10 +286,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get incomeAddSpan => 'Add a period';
 
   @override
-  String get incomeFrom => 'From (YYYY-MM)';
+  String get incomeFrom => 'From month';
 
   @override
-  String get incomeTo => 'Up to (YYYY-MM)';
+  String get incomeTo => 'Up to month';
 
   @override
   String get incomeCalculate => 'Calculate';
@@ -779,7 +779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String privacyBody(String email) {
-    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: $email';
+    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again.\n\nIf you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too.\n\nBirth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it.\n\nWhen the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there.\n\nThe privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel.\n\nSome records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days.\n\nA kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too.\n\nContact: $email';
   }
 
   @override
@@ -1640,7 +1640,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderReport => 'Order this report';
 
   @override
-  String get taxAtCheckout => 'Tax is shown at the next step';
+  String get taxAtCheckout => 'Tax details are shown at the next step';
 
   @override
   String get chooseProfile => 'Whose report?';
@@ -2998,13 +2998,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storeTitle => 'Shop';
 
   @override
-  String get pujaTitle => 'Puja booking';
+  String get pujaTitle => 'Temple pujas';
 
   @override
   String get liveTitle => 'Live sessions';
 
   @override
-  String get storeOrders => 'My orders and bookings';
+  String get storeOrders => 'My shop and temple puja orders';
 
   @override
   String get storeEmpty => 'Nothing is available here yet.';
@@ -4684,6 +4684,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get book_and => 'and';
 
   @override
+  String get loading => 'Loading';
+
+  @override
   String get web_notFound => 'This page was not found.';
 
   @override
@@ -5695,6 +5698,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharePdf => 'Short copy to share (without health, marriage, children and your questions)';
+
+  @override
+  String get comingLater => 'Coming later';
+
+  @override
+  String choosePlanPeriod(String days) {
+    return 'Choose: every $days days';
+  }
+
+  @override
+  String renewsAt(String days, String amount) {
+    return 'Renews every $days days at $amount until you cancel.';
+  }
+
+  @override
+  String renewsRegular(String days, String amount) {
+    return 'Renews every $days days until you cancel. The regular price of this plan is $amount.';
+  }
+
+  @override
+  String get seePlans => 'See plans';
+
+  @override
+  String get seeReports => 'See reports';
+
+  @override
+  String get walletUse =>
+      'Wallet credit is used for chat, call and video consultations. Before you pay, the price details say what else it can buy.';
+
+  @override
+  String walletNeeded(String amount) {
+    return 'To continue, add at least $amount.';
+  }
+
+  @override
+  String walletAddItem(String amount) {
+    return 'Add $amount to wallet';
+  }
+
+  @override
+  String get walletHistory => 'Wallet history';
+
+  @override
+  String get walletNoHistory => 'No wallet transactions yet.';
+
+  @override
+  String get txnRecharge => 'Money added';
+
+  @override
+  String get txnSpend => 'Spent';
+
+  @override
+  String get txnHold => 'Set aside for a consultation';
+
+  @override
+  String get txnRelease => 'Returned after a consultation';
+
+  @override
+  String get txnRefund => 'Refund';
+
+  @override
+  String get txnTakenBack => 'Taken back';
+
+  @override
+  String get txnSentForRefund => 'Sent for refund';
+
+  @override
+  String get txnAdjustment => 'Adjustment';
+
+  @override
+  String get shareInvoice => 'Share invoice';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get shareCode => 'Share code';
+
+  @override
+  String shareCodeText(String code) {
+    return 'My referral code: $code';
+  }
+
+  @override
+  String get clearFilters => 'Clear all';
+
+  @override
+  String get notOnlineNow => 'Not available for an instant consultation right now.';
+
+  @override
+  String walletDeducts(String amount) {
+    return '$amount per minute is taken from your wallet.';
+  }
+
+  @override
+  String get topUpContinue => 'Add money and continue';
+
+  @override
+  String get consentNeededHint => 'Tick the consent above to share the kundli.';
+
+  @override
+  String get findAstrologer => 'Find an astrologer';
+
+  @override
+  String get viewAstrologer => 'See the astrologer\'s profile';
+
+  @override
+  String get noOrders => 'You have no orders yet.';
+
+  @override
+  String get goToShop => 'Go to the shop';
+
+  @override
+  String get liveEmpty => 'No live sessions are scheduled right now.';
+
+  @override
+  String get upd_addKundli => 'Add a kundli';
+
+  @override
+  String get upd_noQuestions => 'Your account has no written questions now. Some plans include them.';
 
   @override
   String get p17Ai => 'AI';
@@ -7284,4 +7407,251 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get p17Cite_house => 'Brihat Parashara Hora Shastra, the houses (ch. 7)';
+
+  @override
+  String get tabSummary => 'Summary';
+
+  @override
+  String get tabChart => 'Chart and planets';
+
+  @override
+  String get tabDasha => 'Dasha and transits';
+
+  @override
+  String get tabGuidance => 'Guidance';
+
+  @override
+  String get cardMore => 'Full guidance';
+
+  @override
+  String get cardLess => 'Show less';
+
+  @override
+  String get fixHighlighted => 'Please check the highlighted details.';
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardMessage => 'Your changes have not been saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String stepOptional(String step, String total) {
+    return 'Step $step of $total · everything here is optional';
+  }
+
+  @override
+  String get pickTime => 'Pick a time';
+
+  @override
+  String get questionTooShort => 'Write at least 3 letters.';
+
+  @override
+  String get enterName => 'Enter the name.';
+
+  @override
+  String get incomeErrAmount => 'Enter an amount of 0 or more.';
+
+  @override
+  String get incomeErrReturn => 'Enter a number from -100 to 100.';
+
+  @override
+  String get incomeErrShare => 'Enter a number from 0 to 100.';
+
+  @override
+  String get incomeErrMonths => 'Enter 1 to 120 months.';
+
+  @override
+  String get incomeErrMonth => 'Choose a month.';
+
+  @override
+  String get incomeErrEnd => 'Choose a month after the start.';
+
+  @override
+  String get progressSafeToLeave => 'You can leave this page. The kundli will be in My kundlis.';
+
+  @override
+  String get progressSlow => 'This is taking longer than usual.';
+
+  @override
+  String get homeFamily => 'Family and services';
+
+  @override
+  String get homeBuy => 'Booking and buying';
+
+  @override
+  String get menuKundli => 'Kundli and matching';
+
+  @override
+  String get menuDays => 'Muhurta, festivals and home';
+
+  @override
+  String get menuFamily => 'Family';
+
+  @override
+  String get menuExperts => 'Puja and experts';
+
+  @override
+  String get menuShop => 'Reports, plans and shop';
+
+  @override
+  String get menuMine => 'Mine';
+
+  @override
+  String get menuAccount => 'Account';
+
+  @override
+  String get menuPreferences => 'Preferences';
+
+  @override
+  String get menuPartners => 'For astrologers and partners';
+
+  @override
+  String get menuHelp => 'Help and privacy';
+
+  @override
+  String get uiChooseRite => 'Choose a puja';
+
+  @override
+  String get uiAddMember => 'Add a family member';
+
+  @override
+  String get uiAddProfile => 'Add a profile';
+
+  @override
+  String get uiSearchRites => 'Search pujas and rites';
+
+  @override
+  String get uiNoRites => 'No puja or rite matches this search.';
+
+  @override
+  String get uiRequired => 'Fill this in.';
+
+  @override
+  String get uiChooseOne => 'Choose one.';
+
+  @override
+  String get uiStepPlace => 'How and where';
+
+  @override
+  String get uiStepWhen => 'Day and time';
+
+  @override
+  String get uiStepDetails => 'Your details';
+
+  @override
+  String get uiClear => 'Clear';
+
+  @override
+  String uiFiltersActive(String count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get uiClearAll => 'Clear all';
+
+  @override
+  String get uiShowResults => 'Show results';
+
+  @override
+  String uiSelected(String count) {
+    return 'Selected: $count';
+  }
+
+  @override
+  String get uiRemoveShortlist => 'Remove this shortlist?';
+
+  @override
+  String get uiRemovePrediction => 'Remove this prediction from the diary?';
+
+  @override
+  String get uiEditAncestor => 'Edit ancestor\'s details';
+
+  @override
+  String get uiPickTime => 'Choose a time';
+
+  @override
+  String get uiCopyToAll => 'Copy the first filled day to all days';
+
+  @override
+  String get uiNotPartner => 'You have not joined as a service partner yet.';
+
+  @override
+  String get changePlace => 'Change place';
+
+  @override
+  String get nextFestival => 'Next festival';
+
+  @override
+  String festivalsOfYear(String year) {
+    return 'See the festivals of $year';
+  }
+
+  @override
+  String get birthPlaceShort => 'Place of birth';
+
+  @override
+  String get chooseAmPm => 'Choose AM or PM.';
+
+  @override
+  String get matchFrom => 'Where to take the details from';
+
+  @override
+  String showAllDays(String count) {
+    return 'Show all $count days';
+  }
+
+  @override
+  String codeSentTo(String who) {
+    return 'A code was sent to $who.';
+  }
+
+  @override
+  String get changeEmail => 'Change email';
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get resendCode => 'Send the code again';
+
+  @override
+  String resendCodeIn(String seconds) {
+    return 'You can send the code again in $seconds s';
+  }
+
+  @override
+  String get tooShort => 'Write at least 3 characters.';
+
+  @override
+  String get vastuBadYear => 'Enter a year from 1700 to 2200, or leave it empty.';
+
+  @override
+  String get vastuBadFloor => 'Enter a floor from -5 to 100, or leave it empty.';
+
+  @override
+  String get vastuMore => 'More';
+
+  @override
+  String get vastuDrawFirst => 'Draw the plan first. What we see appears here once the outline is drawn.';
+
+  @override
+  String get vastuGoToPlan => 'Draw the plan';
+
+  @override
+  String get vastuPropertyGone => 'This property was not found. It may have been deleted.';
+
+  @override
+  String get vastuAllProperties => 'See all properties';
+
+  @override
+  String get vastuFindExpert => 'Find an astrologer';
 }

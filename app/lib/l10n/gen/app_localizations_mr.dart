@@ -284,10 +284,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get incomeAddSpan => 'कालावधी जोडा';
 
   @override
-  String get incomeFrom => 'पासून (YYYY-MM)';
+  String get incomeFrom => 'कोणत्या महिन्यापासून';
 
   @override
-  String get incomeTo => 'पर्यंत (YYYY-MM)';
+  String get incomeTo => 'कोणत्या महिन्यापर्यंत';
 
   @override
   String get incomeCalculate => 'हिशेब करा';
@@ -777,7 +777,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String privacyBody(String email) {
-    return 'आम्ही नाव, जन्म तपशील, कामाची माहिती, प्रश्न आणि अहवाल साठवतो. हे फक्त कुंडली तयार करण्यासाठी आणि पुन्हा दाखवण्यासाठी आहे. वास्तू वापरल्यास पत्ता, ठिकाणाचे अक्षांश-रेखांश, नकाशे आणि त्यांची चित्रेही साठवली जातात. जन्म तपशील आणि प्रश्न कूटबद्ध ठेवले जातात. पाहुण्यांची माहिती ७ दिवसांनी काढली जाते. खात्याची माहिती तुम्ही काढेपर्यंत राहते. अहवालाचा मजकूर AI सेवेकडून (Anthropic चे Claude) लिहून घेतला जात असेल, तेव्हा तिला गणना केलेली माहिती, लिंग (दिले असल्यास), तुमचे काम, जबाबदाऱ्या, दिनक्रम, उद्दिष्टे आणि टाइप केलेले प्रश्न पाठवले जातात. नाव पाठवले जात नाही. तुम्ही लिहिलेल्या मजकुरातील नावे, जन्म तारीख, वेळ व ठिकाण, फोन आणि ईमेल पाठवण्यापूर्वी आपोआप काढले जातात; पण हे पूर्णपणे अचूक नसते, म्हणून ते तिथे लिहू नका. सेटिंग्जमधील गोपनीयता केंद्रातून सर्व माहिती काढता येते: पाहुण्याची माहिती लगेच, तर साइन इन केलेले खाते काही दिवसांच्या मुदतीनंतर. त्या मुदतीत तुम्ही रद्द करू शकता. बीजके आणि पैशांची खातेवही यांसारख्या काही नोंदी वैयक्तिक तपशिलांशिवाय ठेवल्या जातात. बॅकअप प्रती १४ दिवसांत संपतात. तुमच्या कुंडलीची अपलोड केलेली फाइल, तिच्यातून तुम्ही भरलेल्या राशी आणि त्यांचे विवेचन कूटबद्ध साठवले जाते. ती फाइल फक्त तुम्हाला दाखवण्यासाठी आणि समजावण्यासाठी वापरली जाते (PDF मधील मजकूर आमच्या सर्व्हरवर वाचून जन्म तपशीलांचा फॉर्म भरला जातो); ती बाहेरच्या कोणत्याही सेवेकडे पाठवली जात नाही. अपलोड पानावरील यादीतून ती कधीही काढता येते; खाते काढल्यावर किंवा साठवलेली माहिती पुसल्यावरही ती काढली जाते. संपर्क: $email';
+    return 'आम्ही नाव, जन्म तपशील, कामाची माहिती, प्रश्न आणि अहवाल साठवतो. हे फक्त कुंडली तयार करण्यासाठी आणि पुन्हा दाखवण्यासाठी आहे.\n\nवास्तू वापरल्यास पत्ता, ठिकाणाचे अक्षांश-रेखांश, नकाशे आणि त्यांची चित्रेही साठवली जातात.\n\nजन्म तपशील आणि प्रश्न कूटबद्ध ठेवले जातात. पाहुण्यांची माहिती ७ दिवसांनी काढली जाते. खात्याची माहिती तुम्ही काढेपर्यंत राहते.\n\nअहवालाचा मजकूर AI सेवेकडून (Anthropic चे Claude) लिहून घेतला जात असेल, तेव्हा तिला गणना केलेली माहिती, लिंग (दिले असल्यास), तुमचे काम, जबाबदाऱ्या, दिनक्रम, उद्दिष्टे आणि टाइप केलेले प्रश्न पाठवले जातात. नाव पाठवले जात नाही. तुम्ही लिहिलेल्या मजकुरातील नावे, जन्म तारीख, वेळ व ठिकाण, फोन आणि ईमेल पाठवण्यापूर्वी आपोआप काढले जातात; पण हे पूर्णपणे अचूक नसते, म्हणून ते तिथे लिहू नका.\n\nसेटिंग्जमधील गोपनीयता केंद्रातून सर्व माहिती काढता येते: पाहुण्याची माहिती लगेच, तर साइन इन केलेले खाते काही दिवसांच्या मुदतीनंतर. त्या मुदतीत तुम्ही रद्द करू शकता.\n\nबीजके आणि पैशांची खातेवही यांसारख्या काही नोंदी वैयक्तिक तपशिलांशिवाय ठेवल्या जातात. बॅकअप प्रती १४ दिवसांत संपतात.\n\nतुमच्या कुंडलीची अपलोड केलेली फाइल, तिच्यातून तुम्ही भरलेल्या राशी आणि त्यांचे विवेचन कूटबद्ध साठवले जाते. ती फाइल फक्त तुम्हाला दाखवण्यासाठी आणि समजावण्यासाठी वापरली जाते (PDF मधील मजकूर आमच्या सर्व्हरवर वाचून जन्म तपशीलांचा फॉर्म भरला जातो); ती बाहेरच्या कोणत्याही सेवेकडे पाठवली जात नाही. अपलोड पानावरील यादीतून ती कधीही काढता येते; खाते काढल्यावर किंवा साठवलेली माहिती पुसल्यावरही ती काढली जाते.\n\nसंपर्क: $email';
   }
 
   @override
@@ -1637,7 +1637,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get orderReport => 'हा अहवाल मागवा';
 
   @override
-  String get taxAtCheckout => 'कर पुढील पायरीवर दिसेल';
+  String get taxAtCheckout => 'कराचा तपशील पुढील पायरीवर दिसेल';
 
   @override
   String get chooseProfile => 'कोणाचा अहवाल?';
@@ -2994,13 +2994,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get storeTitle => 'दुकान';
 
   @override
-  String get pujaTitle => 'पूजा बुकिंग';
+  String get pujaTitle => 'मंदिरातील पूजा';
 
   @override
   String get liveTitle => 'थेट सत्रे';
 
   @override
-  String get storeOrders => 'माझ्या ऑर्डर आणि बुकिंग';
+  String get storeOrders => 'माझ्या खरेदी आणि मंदिर पूजा ऑर्डर';
 
   @override
   String get storeEmpty => 'सध्या येथे काहीही उपलब्ध नाही.';
@@ -4677,6 +4677,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get book_and => 'आणि';
 
   @override
+  String get loading => 'लोड होत आहे';
+
+  @override
   String get web_notFound => 'हे पान सापडले नाही.';
 
   @override
@@ -5681,6 +5684,126 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get sharePdf => 'शेअर करण्यासाठी संक्षिप्त प्रत (आरोग्य, विवाह, संतती व तुमचे प्रश्न वगळून)';
+
+  @override
+  String get comingLater => 'लवकरच येत आहे';
+
+  @override
+  String choosePlanPeriod(String days) {
+    return 'निवडा: दर $days दिवसांनी';
+  }
+
+  @override
+  String renewsAt(String days, String amount) {
+    return 'रद्द करेपर्यंत दर $days दिवसांनी $amount आकारून नूतनीकरण होते.';
+  }
+
+  @override
+  String renewsRegular(String days, String amount) {
+    return 'रद्द करेपर्यंत दर $days दिवसांनी नूतनीकरण होते. या योजनेची नेहमीची किंमत $amount आहे.';
+  }
+
+  @override
+  String get seePlans => 'योजना पाहा';
+
+  @override
+  String get seeReports => 'अहवाल पाहा';
+
+  @override
+  String get walletUse =>
+      'वॉलेटमधील रक्कम चॅट, कॉल आणि व्हिडिओ सल्लामसलतीसाठी वापरली जाते. आणखी कशासाठी वापरता येईल ते पैसे भरण्यापूर्वी किंमत तपशीलात दिसते.';
+
+  @override
+  String walletNeeded(String amount) {
+    return 'पुढे जाण्यासाठी किमान $amount जमा करा.';
+  }
+
+  @override
+  String walletAddItem(String amount) {
+    return 'वॉलेटमध्ये $amount जमा करा';
+  }
+
+  @override
+  String get walletHistory => 'वॉलेटचे व्यवहार';
+
+  @override
+  String get walletNoHistory => 'वॉलेटमध्ये अजून एकही व्यवहार नाही.';
+
+  @override
+  String get txnRecharge => 'रक्कम जमा केली';
+
+  @override
+  String get txnSpend => 'खर्च';
+
+  @override
+  String get txnHold => 'सल्लामसलतीसाठी राखून ठेवली';
+
+  @override
+  String get txnRelease => 'सल्लामसलतीनंतर परत आली';
+
+  @override
+  String get txnRefund => 'परतावा';
+
+  @override
+  String get txnTakenBack => 'वजा केली';
+
+  @override
+  String get txnSentForRefund => 'परताव्यासाठी पाठवली';
+
+  @override
+  String get txnAdjustment => 'समायोजन';
+
+  @override
+  String get shareInvoice => 'पावती शेअर करा';
+
+  @override
+  String get copied => 'कॉपी झाले';
+
+  @override
+  String get shareCode => 'कोड शेअर करा';
+
+  @override
+  String shareCodeText(String code) {
+    return 'माझा रेफरल कोड: $code';
+  }
+
+  @override
+  String get clearFilters => 'सर्व काढा';
+
+  @override
+  String get notOnlineNow => 'सध्या लगेच सल्लामसलतीसाठी उपलब्ध नाहीत.';
+
+  @override
+  String walletDeducts(String amount) {
+    return 'दर मिनिटाला $amount तुमच्या वॉलेटमधून वजा होतात.';
+  }
+
+  @override
+  String get topUpContinue => 'रक्कम जमा करून पुढे जा';
+
+  @override
+  String get consentNeededHint => 'कुंडली शेअर करण्यासाठी वरील संमतीवर खूण करा.';
+
+  @override
+  String get findAstrologer => 'ज्योतिषी शोधा';
+
+  @override
+  String get viewAstrologer => 'ज्योतिषांची माहिती पाहा';
+
+  @override
+  String get noOrders => 'तुम्ही अजून काहीही मागवलेले नाही.';
+
+  @override
+  String get goToShop => 'दुकानात जा';
+
+  @override
+  String get liveEmpty => 'सध्या कोणतेही थेट सत्र ठरलेले नाही.';
+
+  @override
+  String get upd_addKundli => 'कुंडली जोडा';
+
+  @override
+  String get upd_noQuestions => 'तुमच्या खात्यात सध्या लेखी प्रश्न नाहीत. काही योजनांमध्ये ते मिळतात.';
 
   @override
   String get p17Ai => 'AI';
@@ -7260,4 +7383,251 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get p17Cite_house => 'बृहत् पाराशर होराशास्त्र, भावविचार (अ. ७)';
+
+  @override
+  String get tabSummary => 'सारांश';
+
+  @override
+  String get tabChart => 'कुंडली व ग्रह';
+
+  @override
+  String get tabDasha => 'दशा व गोचर';
+
+  @override
+  String get tabGuidance => 'मार्गदर्शन';
+
+  @override
+  String get cardMore => 'सविस्तर मार्गदर्शन';
+
+  @override
+  String get cardLess => 'कमी दाखवा';
+
+  @override
+  String get fixHighlighted => 'कृपया खूण केलेली माहिती तपासा.';
+
+  @override
+  String get discardTitle => 'बदल सोडून द्यायचे?';
+
+  @override
+  String get discardMessage => 'तुम्ही केलेले बदल जतन झालेले नाहीत.';
+
+  @override
+  String get discard => 'सोडून द्या';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'पायरी $step / $total';
+  }
+
+  @override
+  String stepOptional(String step, String total) {
+    return 'पायरी $step / $total · सर्व माहिती ऐच्छिक';
+  }
+
+  @override
+  String get pickTime => 'वेळ निवडा';
+
+  @override
+  String get questionTooShort => 'किमान ३ अक्षरे लिहा.';
+
+  @override
+  String get enterName => 'नाव लिहा.';
+
+  @override
+  String get incomeErrAmount => '० किंवा त्याहून मोठी रक्कम लिहा.';
+
+  @override
+  String get incomeErrReturn => '-१०० ते १०० मधील संख्या लिहा.';
+
+  @override
+  String get incomeErrShare => '० ते १०० मधील संख्या लिहा.';
+
+  @override
+  String get incomeErrMonths => '१ ते १२० महिने लिहा.';
+
+  @override
+  String get incomeErrMonth => 'महिना निवडा.';
+
+  @override
+  String get incomeErrEnd => 'सुरुवातीनंतरचा महिना निवडा.';
+
+  @override
+  String get progressSafeToLeave => 'हे पान बंद केले तरी चालेल. कुंडली “माझ्या कुंडल्या” मध्ये दिसेल.';
+
+  @override
+  String get progressSlow => 'नेहमीपेक्षा जास्त वेळ लागत आहे.';
+
+  @override
+  String get homeFamily => 'कुटुंब आणि सेवा';
+
+  @override
+  String get homeBuy => 'बुकिंग आणि खरेदी';
+
+  @override
+  String get menuKundli => 'कुंडली आणि जुळणी';
+
+  @override
+  String get menuDays => 'मुहूर्त, सण आणि वास्तू';
+
+  @override
+  String get menuFamily => 'कुटुंब';
+
+  @override
+  String get menuExperts => 'पूजा आणि तज्ज्ञ';
+
+  @override
+  String get menuShop => 'अहवाल, योजना आणि खरेदी';
+
+  @override
+  String get menuMine => 'माझे';
+
+  @override
+  String get menuAccount => 'खाते';
+
+  @override
+  String get menuPreferences => 'पसंती';
+
+  @override
+  String get menuPartners => 'ज्योतिषी आणि भागीदारांसाठी';
+
+  @override
+  String get menuHelp => 'मदत आणि गोपनीयता';
+
+  @override
+  String get uiChooseRite => 'पूजा निवडा';
+
+  @override
+  String get uiAddMember => 'कुटुंबातील सदस्य जोडा';
+
+  @override
+  String get uiAddProfile => 'प्रोफाइल जोडा';
+
+  @override
+  String get uiSearchRites => 'पूजा किंवा विधी शोधा';
+
+  @override
+  String get uiNoRites => 'या शोधाशी जुळणारी पूजा किंवा विधी नाही.';
+
+  @override
+  String get uiRequired => 'ही माहिती भरा.';
+
+  @override
+  String get uiChooseOne => 'एक पर्याय निवडा.';
+
+  @override
+  String get uiStepPlace => 'कसे आणि कुठे';
+
+  @override
+  String get uiStepWhen => 'दिवस आणि वेळ';
+
+  @override
+  String get uiStepDetails => 'तुमची माहिती';
+
+  @override
+  String get uiClear => 'पुसा';
+
+  @override
+  String uiFiltersActive(String count) {
+    return 'गाळणी ($count)';
+  }
+
+  @override
+  String get uiClearAll => 'सर्व काढा';
+
+  @override
+  String get uiShowResults => 'निकाल पाहा';
+
+  @override
+  String uiSelected(String count) {
+    return 'निवडलेली नावे: $count';
+  }
+
+  @override
+  String get uiRemoveShortlist => 'ही निवड यादी काढायची का?';
+
+  @override
+  String get uiRemovePrediction => 'ही भविष्यवाणी नोंदवहीतून काढायची का?';
+
+  @override
+  String get uiEditAncestor => 'पूर्वजाची माहिती बदला';
+
+  @override
+  String get uiPickTime => 'वेळ निवडा';
+
+  @override
+  String get uiCopyToAll => 'पहिल्या भरलेल्या दिवसाची वेळ सर्व दिवसांना लावा';
+
+  @override
+  String get uiNotPartner => 'तुम्ही अजून सेवा भागीदार म्हणून सामील झालेले नाही.';
+
+  @override
+  String get changePlace => 'ठिकाण बदला';
+
+  @override
+  String get nextFestival => 'पुढील सण';
+
+  @override
+  String festivalsOfYear(String year) {
+    return '$year चे सण पाहा';
+  }
+
+  @override
+  String get birthPlaceShort => 'जन्मस्थान';
+
+  @override
+  String get chooseAmPm => 'AM की PM ते निवडा.';
+
+  @override
+  String get matchFrom => 'तपशील कुठून घ्यायचे';
+
+  @override
+  String showAllDays(String count) {
+    return 'सर्व $count दिवस दाखवा';
+  }
+
+  @override
+  String codeSentTo(String who) {
+    return '$who वर कोड पाठवला आहे.';
+  }
+
+  @override
+  String get changeEmail => 'ईमेल बदला';
+
+  @override
+  String get changeNumber => 'नंबर बदला';
+
+  @override
+  String get resendCode => 'कोड पुन्हा पाठवा';
+
+  @override
+  String resendCodeIn(String seconds) {
+    return '$seconds सेकंदांनी कोड पुन्हा पाठवता येईल';
+  }
+
+  @override
+  String get tooShort => 'किमान ३ अक्षरे लिहा.';
+
+  @override
+  String get vastuBadYear => 'वर्ष १७०० ते २२०० मधील पूर्ण अंक लिहा, किंवा रिकामे ठेवा.';
+
+  @override
+  String get vastuBadFloor => 'मजला -५ ते १०० मधील पूर्ण अंकात लिहा, किंवा रिकामे ठेवा.';
+
+  @override
+  String get vastuMore => 'आणखी पर्याय';
+
+  @override
+  String get vastuDrawFirst => 'आधी नकाशा काढा. घराची बाह्य रेषा काढल्यावर इथे निरीक्षण दिसेल.';
+
+  @override
+  String get vastuGoToPlan => 'नकाशा काढा';
+
+  @override
+  String get vastuPropertyGone => 'ही जागा सापडली नाही. ती काढून टाकली असेल.';
+
+  @override
+  String get vastuAllProperties => 'सर्व जागा पाहा';
+
+  @override
+  String get vastuFindExpert => 'ज्योतिषी शोधा';
 }

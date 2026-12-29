@@ -12,11 +12,12 @@ import '../generated/strings.g.dart';
 import '../server.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/error_notice.dart';
 import 'free/entry.dart';
 import 'free/panchang.dart';
 import 'place_field.dart';
 import 'profiles.dart';
-import 'money/common.dart';
+import 'menu.dart';
 
 /// Loads something once per language, with skeleton, error and retry states.
 class Loader<T> extends StatefulWidget {
@@ -46,12 +47,7 @@ class _LoaderState<T> extends State<Loader<T>> {
     future: _future,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return Notice(
-          icon: Icons.cloud_off_outlined,
-          message: context.message(snapshot.error!),
-          action: context.l.retry,
-          onAction: () => setState(() => _future = widget.load()),
-        );
+        return ErrorNotice(error: snapshot.error!, onRetry: () => setState(() => _future = widget.load()));
       }
       if (snapshot.connectionState != ConnectionState.done) return const Skeleton(rows: 3);
       return widget.builder(context, snapshot.data as T);
@@ -70,6 +66,7 @@ class PanchangCard extends ConsumerWidget {
     final lang = ref.watch(settingsProvider).lang;
     final stored = chosen ?? ref.watch(prefsProvider).getString('panchangPlace');
     final place = panchangPlace(stored);
+    final name = placeName(ref, place, lang);
     final l = context.l;
     return Panel(
       title: l.todayPanchang,
@@ -81,7 +78,7 @@ class PanchangCard extends ConsumerWidget {
         builder: (context, p) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${p['date']} · ${p['vara']} · ${place['name']}', style: context.text.titleSmall),
+            Text('${p['date']} · ${p['vara']} · $name', style: context.text.titleSmall),
             Text('${p['tithi']}, ${p['paksha']}'),
             Text('${p['nakshatra']} · ${p['yoga']} · ${p['karana']} · ${p['moon_sign']}'),
             Text('${l.sunrise} ${p['sunrise']} · ${l.sunset} ${p['sunset']}'),
@@ -100,6 +97,8 @@ class PanchangScreen extends ConsumerStatefulWidget {
 }
 
 class _PanchangScreenState extends ConsumerState<PanchangScreen> {
+  final _place = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     // handed down, so that the day or card above the field is built again when the place changes
@@ -110,9 +109,13 @@ class _PanchangScreenState extends ConsumerState<PanchangScreen> {
       child: PageBody(
         maxWidth: 700,
         children: [
-          if (ref.watch(flagProvider('panchang'))) PanchangDay(chosen: chosen) else PanchangCard(chosen: chosen),
+          if (ref.watch(flagProvider('panchang')))
+            PanchangDay(chosen: chosen, onPlace: () => Scrollable.ensureVisible(_place.currentContext!))
+          else
+            PanchangCard(chosen: chosen),
           const PanchangLinks(),
           Panel(
+            key: _place,
             title: context.l.panchangPlace,
             child: PlaceField(
               label: context.l.placeLabel,
@@ -154,13 +157,25 @@ class KundlisScreen extends ConsumerWidget {
                     onAction: () => context.go('/new'),
                   )
                 : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      FilledButton.icon(
+                        onPressed: () => context.go('/new'),
+                        icon: const Icon(Icons.add),
+                        label: Text(l.createKundli),
+                      ),
+                      const SizedBox(height: 8),
                       for (final k in items)
                         Card(
                           child: ListTile(
                             minTileHeight: 64,
                             title: Text('${k['name']}', style: context.text.titleSmall),
-                            subtitle: Text(lookup(l, 'status_${k['status']}')),
+                            subtitle: Text(
+                              [
+                                lookup(l, 'status_${k['status']}'),
+                                if (k['created'] != null) '${l.generatedOn}: ${formatDate('${k['created']}', lang)}',
+                              ].join(' · '),
+                            ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => context.go('/kundli/${k['id']}'),
                           ),
@@ -211,6 +226,15 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
     }
   }
 
+  /// The date and place of birth, so that one saved person is told from another.
+  String _born(Map<String, dynamic> person) {
+    final date = parseDate('${person['day']}', '${person['month']}', '${person['year']}');
+    return [
+      if (date != null) formatDate(date, ref.read(settingsProvider).lang),
+      if ((person['place'] as Map?)?['name'] case final String place) place,
+    ].join(' · ');
+  }
+
   /// Namesakes are told apart by the date of birth.
   String _label(Map<String, dynamic> person, List<Map<String, dynamic>> people) {
     final name = '${person['name']}';
@@ -235,7 +259,7 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(_label(person, people)),
-                      subtitle: Text(l.newForPerson),
+                      subtitle: Text([_born(person), l.newForPerson].where((v) => v.isNotEmpty).join('\n')),
                       leading: const Icon(Icons.add),
                       trailing: IconButton(
                         tooltip: '${l.deletePerson}: ${_label(person, people)}',
@@ -254,7 +278,7 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
   }
 }
 
-/// Report counts, generation time and LLM cost. The server allows only the addresses in ADMIN_EMAILS.
+/// The account, preferences, partner pages, help and legal pages.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -263,79 +287,91 @@ class SettingsScreen extends ConsumerWidget {
     final l = context.l;
     final settings = ref.watch(settingsProvider);
     final change = ref.read(settingsProvider.notifier).change;
-    Widget link(IconData icon, String title, String path) => ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(path),
-    );
+    bool on(String flag) => ref.watch(flagProvider(flag));
     return Shell(
       tab: 3,
       title: l.settings,
       child: PageBody(
         maxWidth: 700,
         children: [
-          Panel(
-            child: Column(
-              children: [
-                link(
-                  Icons.account_circle_outlined,
-                  ref.read(apiProvider).signedIn ? l.myAccount : l.signInTitle,
-                  '/signin',
-                ),
-                link(Icons.people_outline, l.profiles, '/profiles'),
-                link(Icons.inbox_outlined, l.inbox, '/inbox'),
-                link(Icons.notifications_outlined, l.notificationSettings, '/notification-settings'),
-                link(Icons.support_agent_outlined, l.forAstrologers, '/astrologer'),
-                if (ref.watch(flagProvider('partner_signup'))) ...[
-                  link(Icons.handshake_outlined, l.p17JoinTitle, '/partner/join'),
-                  link(Icons.dashboard_outlined, l.p17Dashboard, '/partner'),
-                ],
-                if (ref.watch(flagProvider('referrals'))) link(Icons.card_giftcard, l.referTitle, '/referral'),
-              ],
-            ),
+          EntrySection(
+            title: l.menuAccount,
+            entries: [
+              (
+                icon: Icons.account_circle_outlined,
+                title: ref.read(apiProvider).signedIn ? l.myAccount : l.signInTitle,
+                path: '/signin',
+              ),
+              (icon: Icons.people_outline, title: l.profiles, path: '/profiles'),
+              (icon: Icons.inbox_outlined, title: l.inbox, path: '/inbox'),
+              ...myEntries(context, ref),
+              if (on('referrals')) (icon: Icons.card_giftcard, title: l.referTitle, path: '/referral'),
+            ],
           ),
-          const MoneyLinks(),
-          Panel(
-            title: l.theme,
-            child: Column(
-              children: [
-                SegmentedButton<ThemeMode>(
-                  segments: [
-                    ButtonSegment(value: ThemeMode.dark, label: Text(l.darkTheme), icon: const Icon(Icons.dark_mode)),
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      label: Text(l.lightTheme),
-                      icon: const Icon(Icons.light_mode),
+          EntrySection(
+            title: l.menuPreferences,
+            entries: [
+              (icon: Icons.notifications_outlined, title: l.notificationSettings, path: '/notification-settings'),
+            ],
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
+                  children: [
+                    Text(l.theme, style: context.text.titleSmall),
+                    SegmentedButton<ThemeMode>(
+                      segments: [
+                        ButtonSegment(
+                          value: ThemeMode.dark,
+                          label: Text(l.darkTheme),
+                          icon: const Icon(Icons.dark_mode),
+                        ),
+                        ButtonSegment(
+                          value: ThemeMode.light,
+                          label: Text(l.lightTheme),
+                          icon: const Icon(Icons.light_mode),
+                        ),
+                      ],
+                      selected: {settings.theme},
+                      onSelectionChanged: (v) => change(theme: v.first),
                     ),
                   ],
-                  selected: {settings.theme},
-                  onSelectionChanged: (v) => change(theme: v.first),
                 ),
-                SwitchListTile(
-                  title: Text(l.largerText),
-                  value: settings.largerText,
-                  onChanged: (v) => change(largerText: v),
-                ),
-                SwitchListTile(
-                  title: Text(l.use24h),
-                  value: settings.use24h,
-                  onChanged: (v) => change(use24h: v),
-                ),
-              ],
-            ),
+              ),
+              SwitchListTile(
+                title: Text(l.largerText),
+                value: settings.largerText,
+                onChanged: (v) => change(largerText: v),
+              ),
+              SwitchListTile(
+                title: Text(l.use24h),
+                value: settings.use24h,
+                onChanged: (v) => change(use24h: v),
+              ),
+            ],
           ),
-          Panel(
-            child: Column(
-              children: [
-                link(Icons.shield_outlined, l.privacyCentre, '/privacy-centre'),
-                link(Icons.fact_check_outlined, l.consents, '/consents'),
-                link(Icons.description_outlined, l.privacyNotice, '/privacy'),
-                link(Icons.help_outline, l.helpTitle, '/help'),
-                if (ref.watch(serverSetupProvider)) link(Icons.dns_outlined, l.serverTitle, '/server'),
-              ],
-            ),
+          EntrySection(
+            title: l.menuPartners,
+            entries: [
+              (icon: Icons.support_agent_outlined, title: l.forAstrologers, path: '/astrologer'),
+              if (on('partner_signup')) (icon: Icons.handshake_outlined, title: l.p17JoinTitle, path: '/partner/join'),
+              if (on('partner_signup') && (ref.watch(isPartnerProvider).value ?? false))
+                (icon: Icons.dashboard_outlined, title: l.p17Dashboard, path: '/partner'),
+            ],
           ),
+          EntrySection(
+            title: l.menuHelp,
+            entries: [
+              (icon: Icons.help_outline, title: l.helpTitle, path: '/help'),
+              (icon: Icons.shield_outlined, title: l.privacyCentre, path: '/privacy-centre'),
+              (icon: Icons.fact_check_outlined, title: l.consents, path: '/consents'),
+              (icon: Icons.description_outlined, title: l.privacyNotice, path: '/privacy'),
+              if (ref.watch(serverSetupProvider)) (icon: Icons.dns_outlined, title: l.serverTitle, path: '/server'),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(l.dataCredits, style: context.text.bodySmall),
           Text('© $companyName', style: context.text.bodySmall),
         ],
@@ -355,10 +391,29 @@ class PrivacyScreen extends ConsumerWidget {
       child: PageBody(
         maxWidth: 700,
         children: [
+          // what a person can do about it, before the long text
+          OutlinedButton.icon(
+            onPressed: () => context.push('/privacy-centre'),
+            icon: const Icon(Icons.shield_outlined),
+            label: Text(context.l.privacyCentre),
+          ),
           Loader<String>(
             id: lang,
             load: () => ref.read(apiProvider).privacyText(lang),
-            builder: (context, body) => Panel(child: Text(body)),
+            builder: (context, body) => Panel(
+              child: SelectionArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final part in body.split('\n\n'))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: Text(part, style: context.text.bodyLarge!.copyWith(height: 1.55)),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ],
       ),

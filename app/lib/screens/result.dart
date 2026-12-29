@@ -11,6 +11,8 @@ import '../l10n/gen/app_localizations.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/data_rows.dart';
+import '../widgets/error_notice.dart';
 import '../widgets/factor_card.dart';
 import '../widgets/report_block.dart';
 import 'trust/trust.dart';
@@ -40,7 +42,6 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
   Object? _error;
   Timer? _timer;
   bool _south = false;
-  final _anchors = <String, GlobalKey>{};
 
   @override
   void initState() {
@@ -96,8 +97,6 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     return free == '*' || (free as List).contains(section.startsWith('question_') ? 'questions' : section);
   }
 
-  Widget _anchor(String id, Widget child) => KeyedSubtree(key: _anchors.putIfAbsent(id, GlobalKey.new), child: child);
-
   @override
   Widget build(BuildContext context) {
     final doc = _doc;
@@ -105,14 +104,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       return Shell(
         tab: 1,
         back: '/kundlis',
-        child: _error == null
-            ? const PageBody(children: [Skeleton()])
-            : Notice(
-                icon: Icons.cloud_off_outlined,
-                message: context.message(_error!),
-                action: context.l.retry,
-                onAction: _load,
-              ),
+        child: PageBody(
+          maxWidth: _column,
+          children: [if (_error == null) const Skeleton() else ErrorNotice(error: _error!, onRetry: _load)],
+        ),
       );
     }
     final app = context.l;
@@ -124,169 +119,168 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final sections = (doc['sections'] as List?)?.cast<Map<String, dynamic>>();
     // reports stored before change order 10 carry no Part B blocks
     final partb = (((part1['partb'] as Map?)?['blocks'] as List?) ?? const []).cast<Map<String, dynamic>>();
-    Iterable<Widget> blocks(String place) => [
+    Iterable<Widget> blocks(String place, {bool open = false}) => [
       for (final b in partb)
-        if (b['place'] == place) _anchor(b['id'] as String, ReportBlock(block: b)),
+        if (b['place'] == place)
+          ReportBlock(key: ValueKey(b['id']), block: b, collapsible: true, initiallyExpanded: open),
     ];
-    Iterable<(String, String)> chips(String place) => [
-      for (final b in partb)
-        if (b['place'] == place) (b['id'] as String, b['title'] as String),
-    ];
-    final menu = <(String, String)>[
-      ...chips('top'),
-      ('charts', (part1['header'] as Map)['time_unknown'] == true ? l.moonChart : l.lagnaChart),
-      ...chips('charts'),
-      ('planets', l.planetTable),
-      ('sav', l.savChart),
-      ...chips('strength'),
-      ('dasha', l.dashaTimeline),
-      ...chips('dasha'),
-      ...chips('career'),
-      ('transits', l.transitsTitle),
-      ('analysis', l.analysisSection),
-      for (final s in sections ?? const <Map<String, dynamic>>[]) (s['id'] as String, s['title'] as String),
-      ...chips('end'),
-    ];
-    return Shell(
-      tab: 1,
-      back: '/kundlis',
-      title: '${doc['name']}',
-      child: Localizations.override(
-        context: context,
-        locale: Locale(lang),
-        child: Builder(
-          builder: (context) => Column(
-            children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Row(
-                  children: [
-                    for (final (id, label) in menu)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ActionChip(
-                          label: Text(label),
-                          onPressed: () {
-                            final target = _anchors[id]?.currentContext;
-                            if (target != null) {
-                              Scrollable.ensureVisible(
-                                target,
-                                duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
-                              );
-                            }
-                          },
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
+    final titles = [l.tabSummary, l.tabChart, l.tabDasha, l.tabGuidance];
+    return DefaultTabController(
+      length: titles.length,
+      child: Shell(
+        tab: 1,
+        back: '/kundlis',
+        title: '${doc['name']}',
+        child: Localizations.override(
+          context: context,
+          locale: Locale(lang),
+          child: Builder(
+            builder: (context) {
+              Widget page(int i, List<Widget> children) => FoldCards(
                 child: PageBody(
+                  key: PageStorageKey('result-$i'),
+                  maxWidth: _column,
                   children: [
-                    _header(context, doc, part1, lang),
-                    const WellbeingCard(), // a question in the form may have asked for care
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        FilledButton.icon(
-                          onPressed: () => _download('light'),
-                          icon: const Icon(Icons.picture_as_pdf),
-                          label: Text(app.downloadPdf),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () => _download('dark'),
-                          icon: const Icon(Icons.dark_mode),
-                          label: Text(app.darkPdf),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () => context.push('/kundli/${widget.id}/past'),
-                          icon: const Icon(Icons.history),
-                          label: Text(app.pastTitle),
-                        ),
-                      ],
-                    ),
-                    ...blocks('top'),
-                    _anchor('charts', _charts(context, part1, lang)),
-                    ...blocks('charts'),
-                    _anchor('planets', _planets(context, part1, lang)),
-                    _anchor('sav', _strengths(context, part1, lang)),
-                    ...blocks('strength'),
-                    _anchor('dasha', _dashas(context, part1, lang)),
-                    ...blocks('dasha'),
-                    ...blocks('career'),
-                    _anchor('transits', _transits(context, part1, lang)),
-                    _anchor(
-                      'analysis',
-                      Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: Text(l.analysisSection, style: context.text.headlineMedium),
-                      ),
-                    ),
-                    if (sections == null)
-                      Panel(
-                        child: Column(
-                          children: [const Mandala(size: 80), const SizedBox(height: 12), Text(l.analysisSoon)],
-                        ),
-                      )
-                    else
-                      for (final s in sections)
-                        _anchor(
-                          s['id'] as String,
-                          Panel(
-                            title: s['title'] as String,
-                            child: SelectionArea(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  if (!_isFree(s['id'] as String))
-                                    const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
-                                  for (final p in (s['paragraphs'] as List).where((p) => p['kind'] != 'basis')) ...[
-                                    if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 6, bottom: 6),
-                                        child: Text('${p['heading']}', style: context.text.titleMedium),
-                                      ),
-                                    Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
-                                    ...FactorCardView.beneath(p['cards'], p['notes']),
-                                  ],
-                                  for (final t
-                                      in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>()) ...[
-                                    ReportBlock.table(context, t),
-                                    if ('${t['note'] ?? ''}'.isNotEmpty)
-                                      Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('${t['note']}')),
-                                  ],
-                                  for (final p in (s['paragraphs'] as List).where((p) => p['kind'] == 'basis'))
-                                    Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
-                                  if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
-                                    Text(l.chooseTopic, style: context.text.titleSmall),
-                                    const SizedBox(height: 8),
-                                    Wrap(
-                                      spacing: 8,
-                                      runSpacing: 8,
-                                      children: [
-                                        for (final t in (s['choices'] as List).cast<String>())
-                                          ChoiceChip(
-                                            label: Text(lookup(l, 'topic_$t')),
-                                            selected: s['topic'] == t,
-                                            onSelected: (_) => _choose(s['id'] as String, t),
-                                          ),
-                                      ],
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                    ...blocks('end'),
+                    ...children,
+                    const SizedBox(height: 8),
                     Text(l.disclaimer, style: context.text.bodySmall),
                   ],
                 ),
+              );
+              return Column(
+                children: [
+                  MoreAside(
+                    child: TabBar(
+                      isScrollable: true,
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+                      tabAlignment: TabAlignment.center,
+                      labelColor: context.tokens.primaryInk,
+                      unselectedLabelColor: context.tokens.textMuted,
+                      indicatorColor: context.tokens.primary,
+                      labelStyle: context.text.titleSmall,
+                      unselectedLabelStyle: context.text.bodyMedium,
+                      tabs: [for (final t in titles) Tab(text: t)],
+                    ),
+                  ),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        page(0, [
+                          _header(context, doc, part1, lang),
+                          const WellbeingCard(), // a question in the form may have asked for care
+                          _actions(context, app),
+                          _lagnaChart(context, part1, lang),
+                          ...blocks('top', open: true),
+                        ]),
+                        page(1, [
+                          _otherCharts(context, part1, lang),
+                          ...blocks('charts'),
+                          _planets(context, part1, lang),
+                          _strengths(context, part1, lang),
+                          ...blocks('strength'),
+                        ]),
+                        page(2, [_dashas(context, part1, lang), ...blocks('dasha'), _transits(context, part1, lang)]),
+                        page(3, [
+                          ...blocks('career'),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 16),
+                            child: Text(l.analysisSection, style: context.text.headlineMedium),
+                          ),
+                          if (sections == null)
+                            Panel(
+                              child: Column(
+                                children: [const Mandala(size: 80), const SizedBox(height: 12), Text(l.analysisSoon)],
+                              ),
+                            )
+                          else
+                            for (final (i, s) in sections.indexed) _section(context, s, first: i == 0),
+                          ...blocks('end'),
+                        ]),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The widest a column of prose grows.
+  static const _column = 760.0;
+
+  Widget _actions(BuildContext context, AppLocalizations app) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        FilledButton.icon(
+          onPressed: () => _download('light'),
+          icon: const Icon(Icons.picture_as_pdf),
+          label: Text(app.downloadPdf),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => _download('dark'),
+          icon: const Icon(Icons.dark_mode),
+          label: Text(app.darkPdf),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => context.push('/kundli/${widget.id}/past'),
+          icon: const Icon(Icons.history),
+          label: Text(app.pastTitle),
+        ),
+      ],
+    ),
+  );
+
+  Widget _section(BuildContext context, Map<String, dynamic> s, {required bool first}) {
+    final l = context.l;
+    return Fold(
+      key: ValueKey(s['id']),
+      title: s['title'] as String,
+      initiallyExpanded: first,
+      child: SelectionArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!_isFree(s['id'] as String))
+              const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
+            for (final p in (s['paragraphs'] as List).where((p) => p['kind'] != 'basis')) ...[
+              if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, bottom: 6),
+                  child: Text('${p['heading']}', style: context.text.titleMedium),
+                ),
+              Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+              ...FactorCardView.beneath(p['cards'], p['notes']),
+            ],
+            for (final t in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>()) ...[
+              ReportBlock.table(context, t),
+              if ('${t['note'] ?? ''}'.isNotEmpty)
+                Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('${t['note']}')),
+            ],
+            for (final p in (s['paragraphs'] as List).where((p) => p['kind'] == 'basis'))
+              Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+            if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
+              Text(l.chooseTopic, style: context.text.titleSmall),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final t in (s['choices'] as List).cast<String>())
+                    ChoiceChip(
+                      label: Text(lookup(l, 'topic_$t')),
+                      selected: s['topic'] == t,
+                      onSelected: (_) => _choose(s['id'] as String, t),
+                    ),
+                ],
               ),
             ],
-          ),
+          ],
         ),
       ),
     );
@@ -330,17 +324,51 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  Widget _charts(BuildContext context, Map<String, dynamic> part1, String lang) {
+  /// A chart no larger than is comfortable to read on a wide screen.
+  Widget _sized(Widget chart) => Center(
+    child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: chart),
+  );
+
+  Widget _styleChoice(BuildContext context) => Choices<bool>(
+    options: {false: context.l.northIndian, true: context.l.southIndian},
+    selected: _south,
+    onSelected: (v) => setState(() => _south = v),
+  );
+
+  KundliChart _chart(Map<String, dynamic> part1, String lang, String key, String title) => KundliChart(
+    data: (part1['charts'] as Map<String, dynamic>)[key] as Map<String, dynamic>,
+    lang: lang,
+    south: _south,
+    title: title,
+  );
+
+  /// The birth chart; without a birth time there is no lagna, and the Moon chart leads.
+  Widget _lagnaChart(BuildContext context, Map<String, dynamic> part1, String lang) {
+    final l = context.l;
+    final unknown = (part1['header'] as Map)['time_unknown'] == true;
+    return Panel(
+      child: Column(
+        children: [
+          _styleChoice(context),
+          const SizedBox(height: 12),
+          _sized(unknown ? _chart(part1, lang, 'moon', l.moonChart) : _chart(part1, lang, 'd1', l.lagnaChart)),
+          Text('${l.markers} · ${l.tapPlanet}', style: context.text.bodySmall),
+        ],
+      ),
+    );
+  }
+
+  Widget _otherCharts(BuildContext context, Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final charts = part1['charts'] as Map<String, dynamic>;
     final sav = part1['sav'] as Map<String, dynamic>;
-    final wide = MediaQuery.sizeOf(context).width >= 800;
-    Widget chart(String key, String title) =>
-        KundliChart(data: charts[key] as Map<String, dynamic>, lang: lang, south: _south, title: title);
-    // without a birth time there is no lagna, D9 or D10 chart: the Moon chart leads
     final unknown = (part1['header'] as Map)['time_unknown'] == true;
     final others = [
-      if (!unknown) ...[chart('moon', l.moonChart), chart('d9', l.d9Chart), chart('d10', l.d10Chart)],
+      if (!unknown) ...[
+        _chart(part1, lang, 'moon', l.moonChart),
+        _chart(part1, lang, 'd9', l.d9Chart),
+        _chart(part1, lang, 'd10', l.d10Chart),
+      ],
       KundliChart(
         data: charts[unknown ? 'moon' : 'd1'] as Map<String, dynamic>,
         lang: lang,
@@ -351,21 +379,15 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     return Panel(
       child: Column(
         children: [
-          Choices<bool>(
-            options: {false: l.northIndian, true: l.southIndian},
-            selected: _south,
-            onSelected: (v) => setState(() => _south = v),
-          ),
-          const SizedBox(height: 12),
-          unknown ? chart('moon', l.moonChart) : chart('d1', l.lagnaChart),
-          Text('${l.markers} · ${l.tapPlanet}', style: context.text.bodySmall),
+          _styleChoice(context),
           const SizedBox(height: 12),
           LayoutBuilder(
             builder: (context, box) => Wrap(
               spacing: 24,
               runSpacing: 16,
               children: [
-                for (final c in others) SizedBox(width: wide ? (box.maxWidth - 24) / 2 : box.maxWidth, child: c),
+                for (final c in others)
+                  SizedBox(width: box.maxWidth >= 600 ? (box.maxWidth - 24) / 2 : box.maxWidth, child: c),
               ],
             ),
           ),
@@ -375,19 +397,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  Widget _table(BuildContext context, List<String> head, List<List<String>> rows) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: DataTable(
-      columnSpacing: 20,
-      dataRowMaxHeight: double.infinity,
-      headingTextStyle: context.text.titleSmall,
-      dataTextStyle: context.text.bodyMedium,
-      columns: [for (final h in head) DataColumn(label: Text(h))],
-      rows: [
-        for (final r in rows) DataRow(cells: [for (final c in r) DataCell(Text(c))]),
-      ],
-    ),
-  );
+  Widget _table(BuildContext context, List<String> head, List<List<String>> rows) =>
+      ResponsiveTable(head: head, rows: rows);
 
   Widget _planets(BuildContext context, Map<String, dynamic> part1, String lang) {
     final l = context.l;

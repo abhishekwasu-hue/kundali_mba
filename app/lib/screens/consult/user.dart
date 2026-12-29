@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,10 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api.dart';
+import '../../names.dart';
 import '../../payments.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../account.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
 import '../money/paged.dart';
@@ -42,6 +43,44 @@ class _AstrologersScreenState extends ConsumerState<AstrologersScreen> with Busy
   bool _online = false, _favourites = false;
   int _version = 0;
 
+  /// Raised by "clear all", so that the fields show their empty values again.
+  int _reset = 0;
+  final _search = TextEditingController();
+  Timer? _typing;
+
+  @override
+  void dispose() {
+    _typing?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  int get _active => [
+    _q.isNotEmpty,
+    _language.isNotEmpty,
+    _skill.isNotEmpty,
+    _maxRate > 0,
+    _minRating > 0,
+    _online,
+    _favourites,
+  ].where((on) => on).length;
+
+  void _find(String value) {
+    _typing?.cancel();
+    if (mounted && value.trim() != _q) setState(() => _q = value.trim());
+  }
+
+  void _clear() {
+    _typing?.cancel();
+    _search.clear();
+    setState(() {
+      _q = _language = _skill = '';
+      _maxRate = _minRating = 0;
+      _online = _favourites = false;
+      _reset++;
+    });
+  }
+
   Map<String, String> get _query => {
     if (_language.isNotEmpty) 'language': _language,
     if (_skill.isNotEmpty) 'skill': _skill,
@@ -53,9 +92,10 @@ class _AstrologersScreenState extends ConsumerState<AstrologersScreen> with Busy
     'sort': _sort,
   };
 
-  Widget _choice<T>(String label, T value, Map<T, String> options, ValueChanged<T> changed) => SizedBox(
-    width: 220,
+  Widget _choice<T>(String label, T value, Map<T, String> options, ValueChanged<T> changed, double width) => SizedBox(
+    width: width,
     child: DropdownButtonFormField<T>(
+      key: ValueKey('$label$_reset'),
       initialValue: value,
       isExpanded: true,
       decoration: InputDecoration(labelText: label),
@@ -74,42 +114,70 @@ class _AstrologersScreenState extends ConsumerState<AstrologersScreen> with Busy
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
-    final filters = Wrap(
+    Widget filters(double width, double full) => Wrap(
       spacing: 12,
       runSpacing: 12,
       children: [
         SizedBox(
-          width: 220,
+          width: full,
           child: TextField(
+            controller: _search,
+            textInputAction: TextInputAction.search,
             decoration: InputDecoration(labelText: l.searchName, prefixIcon: const Icon(Icons.search)),
-            onSubmitted: (v) => setState(() => _q = v.trim()),
+            onSubmitted: _find,
+            onChanged: (v) {
+              _typing?.cancel();
+              _typing = Timer(const Duration(milliseconds: 600), () => _find(v));
+            },
           ),
         ),
-        _choice(l.language, _language, {'': l.anyLanguage, ...languages}, (v) => _language = v),
-        _choice(l.skillsLabel, _skill, {
-          '': l.anySkill,
-          for (final s in consultSkills) s: skillName(context, s),
-        }, (v) => _skill = v),
-        _choice(l.price, _maxRate, {
-          0: l.anyPrice,
-          for (final p in const [1000, 2000, 5000]) p: l.upToRate(money(p, lang)),
-        }, (v) => _maxRate = v),
-        _choice(l.reviews, _minRating, {
-          0: l.anyRating,
-          for (final s in const [3, 4]) s: l.ratingAtLeast('$s'),
-        }, (v) => _minRating = v),
-        _choice(l.sortBy, _sort, {
-          'rating': l.sortRating,
-          'price_low': l.sortPriceLow,
-          'price_high': l.sortPriceHigh,
-          'experience': l.sortExperience,
-        }, (v) => _sort = v),
+        _choice(l.language, _language, {'': l.anyLanguage, ...languages}, (v) => _language = v, width),
+        _choice(
+          l.skillsLabel,
+          _skill,
+          {'': l.anySkill, for (final s in consultSkills) s: skillName(context, s)},
+          (v) => _skill = v,
+          width,
+        ),
+        _choice(
+          l.price,
+          _maxRate,
+          {
+            0: l.anyPrice,
+            for (final p in const [1000, 2000, 5000]) p: l.upToRate(money(p, lang)),
+          },
+          (v) => _maxRate = v,
+          width,
+        ),
+        _choice(
+          l.reviews,
+          _minRating,
+          {
+            0: l.anyRating,
+            for (final s in const [3, 4]) s: l.ratingAtLeast('$s'),
+          },
+          (v) => _minRating = v,
+          width,
+        ),
+        _choice(
+          l.sortBy,
+          _sort,
+          {
+            'rating': l.sortRating,
+            'price_low': l.sortPriceLow,
+            'price_high': l.sortPriceHigh,
+            'experience': l.sortExperience,
+          },
+          (v) => _sort = v,
+          width,
+        ),
         FilterChip(label: Text(l.onlineOnly), selected: _online, onSelected: (v) => setState(() => _online = v)),
         FilterChip(
           label: Text(l.favouritesOnly),
           selected: _favourites,
           onSelected: (v) => setState(() => _favourites = v),
         ),
+        if (_active > 0) TextButton(onPressed: _clear, child: Text(l.clearFilters)),
       ],
     );
     final query = _query;
@@ -124,11 +192,19 @@ class _AstrologersScreenState extends ConsumerState<AstrologersScreen> with Busy
               children: [
                 Panel(
                   child: ExpansionTile(
-                    title: Text(l.filters),
+                    title: Text(_active == 0 ? l.filters : '${l.filters} (${digits(_active, lang)})'),
+                    // no lines of its own inside the card
+                    shape: const Border(),
+                    collapsedShape: const Border(),
                     initiallyExpanded: MediaQuery.sizeOf(context).width >= 800,
                     maintainState: true,
                     childrenPadding: const EdgeInsets.only(top: 8),
-                    children: [filters],
+                    children: [
+                      LayoutBuilder(
+                        builder: (context, box) =>
+                            filters(box.maxWidth >= 500 ? (box.maxWidth - 12) / 2 : box.maxWidth, box.maxWidth),
+                      ),
+                    ],
                   ),
                 ),
                 _AstrologerList(
@@ -223,7 +299,10 @@ class _AstrologerListState extends ConsumerState<_AstrologerList> with Busy {
                   if (a['intro'] != null) IntroLine(a['intro'] as Map),
                 ],
               ),
-              trailing: a['favourite'] == true ? const Icon(Icons.favorite) : const Icon(Icons.chevron_right),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [if (a['favourite'] == true) const Icon(Icons.favorite), const Icon(Icons.chevron_right)],
+              ),
               onTap: () async {
                 await context.push('/consult/astrologer/${a['id']}');
                 widget.onReturn();
@@ -323,13 +402,14 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
                                   ],
                                 ),
                               Text(ratingText(context, a, lang)),
-                              Text(l.yearsExperience('${a['experience_years']}')),
+                              Text(l.yearsExperience(digits('${a['experience_years']}', lang))),
                             ],
                           ),
                           Text((a['skills'] as List).map((s) => skillName(context, '$s')).join(', ')),
                           Text((a['languages'] as List).map((s) => languages[s] ?? '$s').join(', ')),
                           if (about.isNotEmpty) ...[const SizedBox(height: 8), Text(about)],
                           const SizedBox(height: 12),
+                          if (a['status'] != 'online') Text(l.notOnlineNow, key: const ValueKey('offlineHint')),
                           if (a['intro'] != null) IntroButton(astrologerId: widget.id, intro: a['intro'] as Map),
                           for (final entry in consultTypes.entries)
                             if ((a['rates'] as Map)[entry.key] != null && ref.watch(flagProvider(entry.value))) ...[
@@ -357,7 +437,10 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
                               ),
                               if (ref.watch(flagProvider('appointments')))
                                 TextButton.icon(
-                                  onPressed: () => context.push('/consult/book/${widget.id}?type=${entry.key}'),
+                                  // no weekly hours: there is no time to book
+                                  onPressed: (a['availability'] as List).isEmpty
+                                      ? null
+                                      : () => context.push('/consult/book/${widget.id}?type=${entry.key}'),
                                   icon: const Icon(Icons.event_outlined),
                                   label: Text(l.bookAppointment),
                                 ),
@@ -385,7 +468,7 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
                           for (final r in (a['reviews'] as List).cast<Map<String, dynamic>>())
                             ListTile(
                               contentPadding: EdgeInsets.zero,
-                              title: Text('${'★' * (r['stars'] as int)} · ${day(r['at'], lang)}'),
+                              title: Text('${'★' * (r['stars'] as int)} · ${longDay(r['at'], lang)}'),
                               subtitle: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -509,21 +592,11 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(perMinute(context, rate, lang), style: context.text.titleMedium),
+                          if (offer == null) Text(l.walletDeducts(money(rate, lang, whole: true))),
                           if (offer != null) IntroLine(offer),
                           Text('${l.walletBalanceTitle}: ${money(balance, lang)}'),
-                          if (offer == null) Text(l.minimumNeeded('$minMinutes', money(rate * minMinutes, lang))),
-                          if (!enough)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: OutlinedButton.icon(
-                                onPressed: () async {
-                                  await context.push('/wallet');
-                                  if (mounted) setState(() => _version++);
-                                },
-                                icon: const Icon(Icons.account_balance_wallet_outlined),
-                                label: Text(l.topUp),
-                              ),
-                            ),
+                          if (offer == null)
+                            Text(l.minimumNeeded(digits('$minMinutes', lang), money(rate * minMinutes, lang))),
                           const SizedBox(height: 12),
                           DropdownButtonFormField<String>(
                             initialValue: _profile,
@@ -550,6 +623,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                             ),
                           const SizedBox(height: 8),
                           TextField(
+                            buildCounter: localCounter,
                             controller: _question,
                             maxLength: 500,
                             maxLines: 3,
@@ -565,16 +639,30 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                               title: Text(l.previewConsent),
                               onChanged: (v) => redraw(() => _preview = v ?? false),
                             ),
-                          FilledButton(
-                            onPressed: enough && rate > 0 && (_profile.isEmpty || _consent) && !busy
-                                ? () => _request(rate)
-                                : null,
-                            child: Text(switch (widget.type) {
-                              'voice' => l.requestVoice,
-                              'video' => l.requestVideo,
-                              _ => l.requestChat,
-                            }),
-                          ),
+                          if (!enough)
+                            FilledButton.icon(
+                              onPressed: () async {
+                                final needed = offer == null ? rate * minMinutes : offer['price_paise'] as int;
+                                await context.push('/wallet?need=${needed - balance}');
+                                if (mounted) setState(() => _version++);
+                              },
+                              icon: const Icon(Icons.account_balance_wallet_outlined),
+                              label: Text(l.topUpContinue),
+                            )
+                          else ...[
+                            if (_profile.isNotEmpty && !_consent)
+                              Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(l.consentNeededHint)),
+                            FilledButton(
+                              onPressed: rate > 0 && (_profile.isEmpty || _consent) && !busy
+                                  ? () => _request(rate)
+                                  : null,
+                              child: Text(switch (widget.type) {
+                                'voice' => l.requestVoice,
+                                'video' => l.requestVideo,
+                                _ => l.requestChat,
+                              }),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -614,10 +702,12 @@ class ConsultHistoryScreen extends ConsumerWidget {
             builder: (context) => PagedList(
               path: '/sessions',
               empty: l.noConsults,
+              emptyAction: consultOpen(ref) ? l.findAstrologer : null,
+              onEmptyAction: () => context.push('/consult'),
               itemBuilder: (context, s) => Card(
                 child: ListTile(
                   leading: Icon(s['as'] == 'astrologer' ? Icons.support_agent : Icons.forum_outlined),
-                  title: Text('${s['astrologer_name']} · ${day(s['created_at'], lang)}'),
+                  title: Text('${s['astrologer_name']} · ${longDay(s['created_at'], lang)}'),
                   subtitle: Text('${clockText(s['billed_seconds'] as int, lang)} · ${money(s['cost_paise'], lang)}'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/consult/session/${s['id']}'),

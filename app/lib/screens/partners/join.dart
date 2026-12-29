@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../menu.dart' show isPartnerProvider;
 import '../../api.dart';
 import '../../generated/strings.g.dart';
 import '../../names.dart';
@@ -94,6 +95,7 @@ class _WizardState extends ConsumerState<_Wizard> with Busy {
     await run(() async {
       if (!await confirmAdult(context, api)) return;
       final saved = await api.put('/partners/me', {'progress': _progress(step)});
+      if (mounted) ref.invalidate(isPartnerProvider);
       if (mounted) {
         setState(() {
           _partner = saved;
@@ -168,7 +170,7 @@ class _RolesStep extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l.p17JoinIntro),
-          for (final b in benefits) ListTile(dense: true, leading: const Icon(Icons.check), title: Text(lookup(l, b))),
+          for (final b in benefits) ListTile(leading: const Icon(Icons.check), title: Text(lookup(l, b))),
           for (final role in partnerRoles)
             CheckboxListTile(
               key: ValueKey('role_$role'),
@@ -202,12 +204,13 @@ mixin _Saves<T extends StatefulWidget> on State<T>, Busy<T> {
   );
 
   Widget form(List<Widget> children) => Panel(
-    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 8, children: children),
   );
 
   Widget field(TextEditingController c, String label, {int? max, int lines = 1, TextInputType? keyboard}) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 4),
     child: TextField(
+      buildCounter: localCounter,
       controller: c,
       maxLength: max,
       maxLines: lines,
@@ -531,6 +534,7 @@ class _RitesState extends ConsumerState<_RitesStep> with Busy, _Saves {
         if (temples.isNotEmpty)
           DropdownButtonFormField<String>(
             initialValue: o.temple ?? '',
+            isExpanded: true,
             decoration: InputDecoration(labelText: l.p17Temple),
             items: [
               DropdownMenuItem(value: '', child: Text(l.p17NoTemple)),
@@ -798,27 +802,44 @@ class _HoursState extends ConsumerState<_HoursStep> with Busy, _Saves {
     final lang = ref.watch(settingsProvider).lang;
     return form([
       Text(l.p17HoursHelp),
-      for (final (d, c) in _days.indexed)
+      for (final (d, c) in _days.indexed) ...[
+        Text(dayName(context, d), style: context.text.titleSmall),
         Row(
+          spacing: 8,
           children: [
-            SizedBox(width: 110, child: Text(dayName(context, d))),
-            Expanded(
-              child: TextField(
-                key: ValueKey('start$d'),
-                controller: c.start,
-                decoration: InputDecoration(labelText: l.p17From, hintText: '09:00'),
+            for (final (key, label, hint, field) in [
+              ('start$d', l.p17From, '09:00', c.start),
+              ('end$d', l.p17To, '18:00', c.end),
+            ])
+              Expanded(
+                child: TextField(
+                  key: ValueKey(key),
+                  controller: field,
+                  keyboardType: TextInputType.datetime,
+                  decoration: InputDecoration(
+                    labelText: label,
+                    hintText: hint,
+                    suffixIcon: clockButton(context, field),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: TextField(
-                key: ValueKey('end$d'),
-                controller: c.end,
-                decoration: InputDecoration(labelText: l.p17To, hintText: '18:00'),
-              ),
-            ),
           ],
         ),
+      ],
+      TextButton.icon(
+        key: const ValueKey('copyHours'),
+        onPressed: () {
+          final filled = _days.where((d) => d.start.text.trim().isNotEmpty && d.end.text.trim().isNotEmpty);
+          if (filled.isEmpty) return toast(l.p17BadTime);
+          final from = filled.first;
+          for (final d in _days) {
+            d.start.text = from.start.text;
+            d.end.text = from.end.text;
+          }
+        },
+        icon: const Icon(Icons.copy_all_outlined),
+        label: Text(l.uiCopyToAll),
+      ),
       const SizedBox(height: 8),
       Text(l.p17BlockedDates, style: context.text.titleSmall),
       Wrap(
@@ -930,6 +951,7 @@ class _IntroSettingsState extends ConsumerState<IntroSettings> with Busy {
           decoration: InputDecoration(labelText: l.p17InPersonFee, helperText: l.p17InPersonFeeHelp),
         ),
         TextField(
+          buildCounter: localCounter,
           controller: _address,
           maxLines: 3,
           maxLength: 300,

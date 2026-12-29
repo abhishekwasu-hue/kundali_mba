@@ -127,6 +127,7 @@ class _SecondOpinionState extends ConsumerState<SecondOpinionScreen> with Busy {
   String? _profile;
   final _claim = TextEditingController();
   int _version = 0;
+  bool _tried = false;
 
   @override
   void dispose() {
@@ -136,6 +137,7 @@ class _SecondOpinionState extends ConsumerState<SecondOpinionScreen> with Busy {
 
   Future<void> _ask() async {
     final l = context.l;
+    setState(() => _tried = true);
     if (_profile == null || _claim.text.trim().length < 3) return toast(l.p17FillRequired);
     final api = ref.read(apiProvider);
     await run(() async {
@@ -149,6 +151,7 @@ class _SecondOpinionState extends ConsumerState<SecondOpinionScreen> with Busy {
       if (done && mounted) {
         setState(() {
           _claim.clear();
+          _tried = false;
           _version++;
         });
       }
@@ -169,29 +172,45 @@ class _SecondOpinionState extends ConsumerState<SecondOpinionScreen> with Busy {
             builder: (context) => AccountGate(
               builder: (context) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 12,
                 children: [
                   Text(l.p17SecondOpinionHelp),
                   const WellbeingCard(),
                   Loader<List<Json>>(
                     id: 'profiles',
                     load: () => api.profiles(),
-                    builder: (context, profiles) => DropdownButtonFormField<String>(
-                      initialValue: _profile,
-                      isExpanded: true,
-                      decoration: InputDecoration(labelText: l.profiles),
-                      items: [
-                        for (final p in profiles) DropdownMenuItem(value: '${p['id']}', child: Text('${p['name']}')),
-                      ],
-                      onChanged: (v) => setState(() => _profile = v),
-                    ),
+                    builder: (context, profiles) => profiles.isEmpty
+                        ? OutlinedButton.icon(
+                            onPressed: () => context.push('/profiles'),
+                            icon: const Icon(Icons.person_add_outlined),
+                            label: Text(l.uiAddProfile),
+                          )
+                        : DropdownButtonFormField<String>(
+                            initialValue: _profile,
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              labelText: l.profiles,
+                              errorText: _tried && _profile == null ? l.uiChooseOne : null,
+                            ),
+                            items: [
+                              for (final p in profiles)
+                                DropdownMenuItem(value: '${p['id']}', child: Text('${p['name']}')),
+                            ],
+                            onChanged: (v) => setState(() => _profile = v),
+                          ),
                   ),
                   TextField(
+                    buildCounter: localCounter,
                     key: const ValueKey('claim'),
                     controller: _claim,
                     maxLength: 600,
                     minLines: 2,
                     maxLines: 6,
-                    decoration: InputDecoration(labelText: l.p17Claim),
+                    onChanged: _tried ? (_) => setState(() {}) : null,
+                    decoration: InputDecoration(
+                      labelText: l.p17Claim,
+                      errorText: _tried && _claim.text.trim().length < 3 ? l.uiRequired : null,
+                    ),
                   ),
                   FilledButton(key: const ValueKey('check'), onPressed: busy ? null : _ask, child: Text(l.p17Check)),
                   Loader<Json>(
@@ -311,6 +330,7 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
             builder: (context) => AccountGate(
               builder: (context) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 12,
                 children: [
                   Text(l.p17DiaryHelp),
                   FilledButton.icon(
@@ -328,12 +348,14 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Card(
-                            child: ListTile(
-                              title: Text(l.p17AppRecord),
-                              subtitle: Text(l.p17AppRecordLine(n('yes'), n('partly'), n('no'), n('open'))),
+                          // a record of nothing tells nothing
+                          if (['yes', 'partly', 'no', 'open'].any((k) => (record[k] as int? ?? 0) > 0))
+                            Card(
+                              child: ListTile(
+                                title: Text(l.p17AppRecord),
+                                subtitle: Text(l.p17AppRecordLine(n('yes'), n('partly'), n('no'), n('open'))),
+                              ),
                             ),
-                          ),
                           for (final p in jsonList(reply['items']))
                             Panel(
                               title: '${p['text']}',
@@ -352,6 +374,7 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
                                   ] else if (p['due'] == true) ...[
                                     Text(l.p17DidItHappen),
                                     TextField(
+                                      buildCounter: localCounter,
                                       key: ValueKey('note_${p['id']}'),
                                       controller: _notes.putIfAbsent('${p['id']}', TextEditingController.new),
                                       maxLength: 500,
@@ -371,10 +394,13 @@ class _DiaryState extends ConsumerState<DiaryScreen> with Busy {
                                   Align(
                                     alignment: Alignment.centerRight,
                                     child: TextButton(
-                                      onPressed: () => run(() async {
-                                        await ref.read(apiProvider).remove('/trust/predictions/${p['id']}');
-                                        if (mounted) setState(() => _version++);
-                                      }),
+                                      onPressed: () async {
+                                        if (!await confirm(context, l.remove, l.uiRemovePrediction, l.remove)) return;
+                                        await run(() async {
+                                          await ref.read(apiProvider).remove('/trust/predictions/${p['id']}');
+                                          if (mounted) setState(() => _version++);
+                                        });
+                                      },
                                       child: Text(l.remove),
                                     ),
                                   ),
@@ -407,6 +433,7 @@ class _PredictionFormState extends State<_PredictionForm> {
   final _text = TextEditingController();
   DateTimeRange? _window;
   bool _aggregate = false;
+  bool _tried = false;
 
   @override
   void dispose() {
@@ -422,11 +449,14 @@ class _PredictionFormState extends State<_PredictionForm> {
       content: SizedBox(
         width: 480,
         child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
             children: [
               DropdownButtonFormField<String>(
                 initialValue: _source,
+                isExpanded: true,
                 decoration: InputDecoration(labelText: l.p17SourceLabel),
                 items: [
                   for (final s in predictionSources) DropdownMenuItem(value: s, child: Text(lookup(l, 'p17Source_$s'))),
@@ -435,6 +465,7 @@ class _PredictionFormState extends State<_PredictionForm> {
               ),
               DropdownButtonFormField<String>(
                 initialValue: _topic,
+                isExpanded: true,
                 decoration: InputDecoration(labelText: l.p17TopicLabel),
                 items: [
                   for (final t in predictionTopics) DropdownMenuItem(value: t, child: Text(lookup(l, 'p17Topic_$t'))),
@@ -442,11 +473,16 @@ class _PredictionFormState extends State<_PredictionForm> {
                 onChanged: (v) => _topic = v!,
               ),
               TextField(
+                buildCounter: localCounter,
                 key: const ValueKey('predictionText'),
                 controller: _text,
                 maxLength: 500,
                 maxLines: 4,
-                decoration: InputDecoration(labelText: l.p17PredictionText),
+                onChanged: _tried ? (_) => setState(() {}) : null,
+                decoration: InputDecoration(
+                  labelText: l.p17PredictionText,
+                  errorText: _tried && _text.text.trim().isEmpty ? l.uiRequired : null,
+                ),
               ),
               OutlinedButton.icon(
                 key: const ValueKey('window'),
@@ -462,6 +498,8 @@ class _PredictionFormState extends State<_PredictionForm> {
                 icon: const Icon(Icons.date_range_outlined),
                 label: Text(_window == null ? l.p17Window : '${isoDay(_window!.start)} - ${isoDay(_window!.end)}'),
               ),
+              if (_tried && _window == null)
+                Text('${l.p17Window}: ${l.uiRequired}', style: TextStyle(color: Theme.of(context).colorScheme.error)),
               CheckboxListTile(
                 value: _aggregate,
                 title: Text(l.p17AggregateOptIn),
@@ -475,7 +513,7 @@ class _PredictionFormState extends State<_PredictionForm> {
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
         FilledButton(
           onPressed: () {
-            if (_text.text.trim().isEmpty || _window == null) return;
+            if (_text.text.trim().isEmpty || _window == null) return setState(() => _tried = true);
             Navigator.pop<Json>(context, {
               'source': _source,
               'topic': _topic,

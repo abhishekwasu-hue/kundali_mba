@@ -118,6 +118,7 @@ Future<String?> askReason(BuildContext context, String title, {int min = 3}) => 
       builder: (context, setState) => AlertDialog(
         title: Text(title),
         content: TextField(
+          buildCounter: localCounter,
           autofocus: true,
           maxLength: 500,
           maxLines: 3,

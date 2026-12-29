@@ -47,20 +47,102 @@ class _MarketplaceState extends ConsumerState<MarketplaceScreen> {
     'lang': lang,
   };
 
-  Widget _choice<T>(String label, T value, Map<T, String> options, ValueChanged<T> changed) => SizedBox(
-    width: 220,
-    child: DropdownButtonFormField<T>(
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: label),
-      items: [
-        for (final e in options.entries)
-          DropdownMenuItem(
-            value: e.key,
-            child: Text(e.value, overflow: TextOverflow.ellipsis),
+  int get _active => [
+    _role.isNotEmpty,
+    _rite.isNotEmpty,
+    _language.isNotEmpty,
+    _tradition.isNotEmpty,
+    _maxPrice > 0,
+    _minRating > 0,
+    _weekday >= 0,
+  ].where((on) => on).length;
+
+  void _clear() {
+    _role = _rite = _language = _tradition = '';
+    _maxPrice = _minRating = 0;
+    _weekday = -1;
+    _sort = 'rating';
+  }
+
+  /// The filters as a sheet of full-width fields, so that they never push the results off the screen.
+  Future<void> _filters(List<Json> rites, String lang) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    constraints: const BoxConstraints(maxWidth: 600),
+    builder: (sheet) => StatefulBuilder(
+      builder: (context, redraw) {
+        final l = context.l;
+        void change(VoidCallback apply) {
+          setState(apply);
+          redraw(() {});
+        }
+
+        Widget choice<T>(String label, T value, Map<T, String> options, ValueChanged<T> changed) =>
+            DropdownButtonFormField<T>(
+              key: ValueKey('$label$value'),
+              initialValue: value,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: label),
+              items: [
+                for (final e in options.entries)
+                  DropdownMenuItem(
+                    value: e.key,
+                    child: Text(e.value, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) => change(() => changed(v as T)),
+            );
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              choice(l.p17RoleFilter, _role, {
+                '': l.p17Any,
+                for (final r in partnerRoles) r: lookup(l, 'p17Role_$r'),
+                'both': l.p17Both,
+              }, (v) => _role = v),
+              choice(l.p17Rite, _rite, {
+                '': l.p17Any,
+                for (final r in rites) '${r['key']}': '${r['name']}',
+              }, (v) => _rite = v),
+              choice(l.language, _language, {'': l.anyLanguage, ...languages}, (v) => _language = v),
+              choice(l.p17Traditions, _tradition, {
+                '': l.p17Any,
+                for (final t in const ['rigvedi', 'yajurvedi', 'samavedi', 'atharvavedi', 'other'])
+                  t: lookup(l, 'p17Tradition_$t'),
+              }, (v) => _tradition = v),
+              choice(l.price, _maxPrice, {
+                0: l.anyPrice,
+                for (final p in const [50000, 100000, 500000, 1000000]) p: l.p17UpTo(money(p, lang)),
+              }, (v) => _maxPrice = v),
+              choice(l.reviews, _minRating, {
+                0: l.anyRating,
+                for (final s in const [3, 4]) s: l.ratingAtLeast(digits(s, lang)),
+              }, (v) => _minRating = v),
+              choice(l.p17Day, _weekday, {
+                -1: l.p17Any,
+                for (var d = 0; d < 7; d++) d: dayName(context, d),
+              }, (v) => _weekday = v),
+              choice(l.sortBy, _sort, {
+                'rating': l.sortRating,
+                'distance': l.p17SortDistance,
+                'price': l.sortPriceLow,
+              }, (v) => _sort = v),
+              FilledButton(onPressed: () => Navigator.pop(context), child: Text(l.uiShowResults)),
+              TextButton(
+                key: const ValueKey('clearFilters'),
+                onPressed: () => change(_clear),
+                child: Text(l.uiClearAll),
+              ),
+            ],
           ),
-      ],
-      onChanged: (v) => setState(() => changed(v as T)),
+        );
+      },
     ),
   );
 
@@ -88,50 +170,12 @@ class _MarketplaceState extends ConsumerState<MarketplaceScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         AreaPicker(onChanged: (a) => setState(() => _area = a)),
-                        ExpansionTile(
-                          title: Text(l.filters),
-                          maintainState: true,
-                          childrenPadding: const EdgeInsets.only(top: 8),
-                          children: [
-                            Wrap(
-                              spacing: 12,
-                              runSpacing: 12,
-                              children: [
-                                _choice(l.p17RoleFilter, _role, {
-                                  '': l.p17Any,
-                                  for (final r in partnerRoles) r: lookup(l, 'p17Role_$r'),
-                                  'both': l.p17Both,
-                                }, (v) => _role = v),
-                                _choice(l.p17Rite, _rite, {
-                                  '': l.p17Any,
-                                  for (final r in rites) '${r['key']}': '${r['name']}',
-                                }, (v) => _rite = v),
-                                _choice(l.language, _language, {'': l.anyLanguage, ...languages}, (v) => _language = v),
-                                _choice(l.p17Traditions, _tradition, {
-                                  '': l.p17Any,
-                                  for (final t in const ['rigvedi', 'yajurvedi', 'samavedi', 'atharvavedi', 'other'])
-                                    t: lookup(l, 'p17Tradition_$t'),
-                                }, (v) => _tradition = v),
-                                _choice(l.price, _maxPrice, {
-                                  0: l.anyPrice,
-                                  for (final p in const [50000, 100000, 500000, 1000000]) p: l.p17UpTo(money(p, lang)),
-                                }, (v) => _maxPrice = v),
-                                _choice(l.reviews, _minRating, {
-                                  0: l.anyRating,
-                                  for (final s in const [3, 4]) s: l.ratingAtLeast(digits(s, lang)),
-                                }, (v) => _minRating = v),
-                                _choice(l.p17Day, _weekday, {
-                                  -1: l.p17Any,
-                                  for (var d = 0; d < 7; d++) d: dayName(context, d),
-                                }, (v) => _weekday = v),
-                                _choice(l.sortBy, _sort, {
-                                  'rating': l.sortRating,
-                                  'distance': l.p17SortDistance,
-                                  'price': l.sortPriceLow,
-                                }, (v) => _sort = v),
-                              ],
-                            ),
-                          ],
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          key: const ValueKey('filters'),
+                          onPressed: () => _filters(rites, lang),
+                          icon: const Icon(Icons.tune),
+                          label: Text(_active == 0 ? l.filters : l.uiFiltersActive(digits(_active, lang))),
                         ),
                       ],
                     ),

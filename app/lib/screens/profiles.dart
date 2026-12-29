@@ -9,9 +9,11 @@ import '../api.dart';
 import '../complete_model.dart';
 import '../form_model.dart';
 import '../generated/strings.g.dart';
+import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import '../widgets/complete_form.dart';
+import '../widgets/error_notice.dart';
 import 'account.dart';
 import 'free/entry.dart';
 import 'pages.dart';
@@ -184,31 +186,51 @@ Future<void> deletePerson(Api api, Map<String, dynamic> person, {required bool u
 }
 
 /// `id` is 'new' for a new profile.
-class ProfileEditorScreen extends ConsumerWidget {
+class ProfileEditorScreen extends ConsumerStatefulWidget {
   const ProfileEditorScreen({super.key, required this.id});
 
   final String id;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final api = ref.read(apiProvider);
-    return Shell(
-      title: id == 'new' ? context.l.addProfile : context.l.editProfile,
-      child: PageBody(
-        maxWidth: 700,
-        children: [
-          if (id == 'new')
-            const _Editor()
-          else
-            Loader<Map<String, dynamic>?>(
-              id: id,
-              load: () async => (await api.profiles()).where((p) => p['id'] == id).firstOrNull,
-              builder: (context, profile) => profile == null
-                  ? Notice(icon: Icons.explore_off_outlined, message: context.l.somethingWrong)
-                  : _Editor(profile: profile),
-            ),
-        ],
-      ),
+  ConsumerState<ProfileEditorScreen> createState() => _ProfileEditorState();
+}
+
+class _ProfileEditorState extends ConsumerState<ProfileEditorScreen> {
+  late Future<Map<String, dynamic>?> _profile = _load();
+
+  Future<Map<String, dynamic>?> _load() async =>
+      (await ref.read(apiProvider).profiles()).where((p) => p['id'] == widget.id).firstOrNull;
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.id == 'new') return const _Editor();
+    final l = context.l;
+    return FutureBuilder<Map<String, dynamic>?>(
+      future: _profile,
+      builder: (context, snapshot) {
+        final waiting = snapshot.connectionState != ConnectionState.done;
+        if (!waiting && snapshot.data != null) return _Editor(profile: snapshot.data);
+        return Shell(
+          title: l.editProfile,
+          back: '/profiles',
+          child: PageBody(
+            maxWidth: 700,
+            children: [
+              if (waiting)
+                const Skeleton(rows: 3)
+              else if (snapshot.hasError)
+                ErrorNotice(error: snapshot.error!, onRetry: () => setState(() => _profile = _load()))
+              else
+                Notice(
+                  icon: Icons.search_off_outlined,
+                  message: l.web_notFound,
+                  action: l.profiles,
+                  onAction: () => context.go('/profiles'),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -228,6 +250,39 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
   late bool _permission = widget.profile?['permission_confirmed'] == true;
   late bool _horoscope = widget.profile?['daily_horoscope'] == true;
   bool _showErrors = false;
+  int _version = 0;
+  final _nameKey = GlobalKey(), _permissionKey = GlobalKey(), _dateKey = GlobalKey();
+  final _timeKey = GlobalKey(), _placeKey = GlobalKey();
+  final _nameFocus = FocusNode();
+
+  /// What was opened, to know whether leaving would lose something.
+  late String _initial;
+
+  String _snapshot() => jsonEncode([d, _relation, _permission, _horoscope, '$_details']);
+
+  @override
+  void dispose() {
+    _nameFocus.dispose();
+    super.dispose();
+  }
+
+  /// Back asks before changes are thrown away.
+  Future<void> _back() async {
+    final l = context.l;
+    if (_snapshot() != _initial && !await confirm(context, l.discardTitle, l.discardMessage, l.discard)) return;
+    if (mounted) _leave();
+  }
+
+  /// The key of the first thing that stops a save; null when all is well.
+  GlobalKey? _problem() {
+    final use24h = ref.read(settingsProvider).use24h;
+    if ('${d['name']}'.trim().isEmpty) return _nameKey;
+    if (_relation != 'self' && !_permission) return _permissionKey;
+    if (parseDate('${d['day']}', '${d['month']}', '${d['year']}') == null) return _dateKey;
+    final pm = use24h ? null : d['pm'] as bool;
+    if (d['time_accuracy'] != 'unknown' && parseTime('${d['hour']}', '${d['minute']}', pm: pm) == null) return _timeKey;
+    return birthOf(d, use24h: use24h) == null ? _placeKey : null;
+  }
 
   /// The optional details of the complete patrika.
   late final Map<String, dynamic> _details = completeForm(widget.profile?['complete']);
@@ -246,6 +301,7 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
             s.lang,
             use24h: s.use24h,
           );
+    _initial = _snapshot();
   }
 
   Future<void> _save() async {
@@ -255,8 +311,11 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
       toast(context.l.cpFix);
       return;
     }
-    if ('${d['name']}'.trim().isEmpty || birth == null || (_relation != 'self' && !_permission)) {
+    final problem = _problem();
+    if (problem != null || birth == null) {
       setState(() => _showErrors = true);
+      if (problem == _nameKey) _nameFocus.requestFocus();
+      if (problem != null) showProblem(problem);
       return;
     }
     final old = widget.profile;
@@ -323,12 +382,19 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
   }
 
   Widget _field(String key, String label, {double? width, int? maxLength, String? error}) => SizedBox(
-    width: width,
+    width: width == null ? null : MediaQuery.textScalerOf(context).scale(width),
     child: TextFormField(
+      key: ValueKey('$key$_version'),
+      focusNode: key == 'name' ? _nameFocus : null,
       initialValue: '${d[key] ?? ''}',
       maxLength: maxLength,
       keyboardType: key == 'name' ? TextInputType.name : TextInputType.number,
-      decoration: InputDecoration(labelText: label, errorText: error, counterText: ''),
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: error,
+        counterText: '',
+        floatingLabelBehavior: width == null ? null : FloatingLabelBehavior.always,
+      ),
       onChanged: (v) => setState(() => d[key] = v),
     ),
   );
@@ -365,132 +431,190 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     final use24h = ref.watch(settingsProvider).use24h;
     final date = parseDate('${d['day']}', '${d['month']}', '${d['year']}');
     final time = parseTime('${d['hour']}', '${d['minute']}', pm: use24h ? null : d['pm'] as bool);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Panel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _field(
+    final content = <Widget>[
+      // the pages about this person come first: they are what is opened again and again
+      if (widget.profile != null) ProfileTools(id: '${widget.profile!['id']}'),
+      Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            KeyedSubtree(
+              key: _nameKey,
+              child: _field(
                 'name',
                 l.fullName,
                 maxLength: 100,
                 error: _showErrors && '${d['name']}'.trim().isEmpty ? l.required : null,
               ),
-              _heading(l.relation),
-              _chips<String>(relations, _relation, (r) => lookup(l, 'rel_$r'), (r) => _relation = r),
-              if (_relation != 'self') ...[
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(l.permission),
-                  value: _permission,
-                  onChanged: (v) => setState(() => _permission = v ?? false),
-                ),
-                if (_showErrors && !_permission) _warning(l.needPermission),
-              ],
-              _heading(l.gender),
-              _chips<String?>(
-                ['male', 'female', null],
-                d['gender'] as String?,
-                (g) => g == 'male'
-                    ? l.male
-                    : g == 'female'
-                    ? l.female
-                    : l.preferNot,
-                (g) => d['gender'] = g,
+            ),
+            _heading(l.relation),
+            _chips<String>(relations, _relation, (r) => lookup(l, 'rel_$r'), (r) => _relation = r),
+            if (_relation != 'self') ...[
+              CheckboxListTile(
+                key: _permissionKey,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                title: Text(l.permission),
+                value: _permission,
+                onChanged: (v) => setState(() => _permission = v ?? false),
               ),
-              _heading(l.birthDate),
+              if (_showErrors && !_permission) _warning(l.needPermission),
+            ],
+            _heading(l.gender),
+            _chips<String?>(
+              ['male', 'female', null],
+              d['gender'] as String?,
+              (g) => g == 'male'
+                  ? l.male
+                  : g == 'female'
+                  ? l.female
+                  : l.preferNot,
+              (g) => d['gender'] = g,
+            ),
+            KeyedSubtree(key: _dateKey, child: _heading(l.birthDate)),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _field('day', l.day, width: 80, maxLength: 2),
+                _field('month', l.month, width: 100, maxLength: 2),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(child: _field('year', l.year, width: 100, maxLength: 4)),
+                    IconButton(
+                      tooltip: l.pickDate,
+                      icon: const Icon(Icons.calendar_month),
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: date == null ? DateTime(1990) : DateTime.parse(date),
+                          firstDate: DateTime(1850),
+                          lastDate: DateTime.now(),
+                          initialDatePickerMode: DatePickerMode.year,
+                        );
+                        if (picked == null || !mounted) return;
+                        setState(() {
+                          d['day'] = digits(picked.day, lang);
+                          d['month'] = digits(picked.month, lang);
+                          d['year'] = digits(picked.year, lang);
+                          _version++;
+                        });
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            if (date == null && _showErrors) _warning(l.badDate),
+            _heading(l.timeAccuracy),
+            _chips<String>(
+              ['exact', 'approximate_15min', 'unknown'],
+              d['time_accuracy'] as String,
+              (v) => v == 'exact'
+                  ? l.accExact
+                  : v == 'unknown'
+                  ? l.accUnknown
+                  : l.accApprox,
+              (v) => d['time_accuracy'] = v,
+            ),
+            if (d['time_accuracy'] != 'unknown') ...[
+              KeyedSubtree(key: _timeKey, child: _heading(l.birthTime)),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  _field('day', l.day, width: 80, maxLength: 2),
-                  _field('month', l.month, width: 100, maxLength: 2),
-                  _field('year', l.year, width: 100, maxLength: 4),
+                  _field('hour', l.hour, width: 90, maxLength: 2),
+                  _field('minute', l.minute, width: 90, maxLength: 2),
+                  if (!use24h) _chips<bool>([false, true], d['pm'] as bool, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
                 ],
               ),
-              if (date == null && _showErrors) _warning(l.badDate),
-              _heading(l.timeAccuracy),
-              _chips<String>(
-                ['exact', 'approximate_15min', 'unknown'],
-                d['time_accuracy'] as String,
-                (v) => v == 'exact'
-                    ? l.accExact
-                    : v == 'unknown'
-                    ? l.accUnknown
-                    : l.accApprox,
-                (v) => d['time_accuracy'] = v,
-              ),
-              if (d['time_accuracy'] != 'unknown') ...[
-                _heading(l.birthTime),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    _field('hour', l.hour, width: 90, maxLength: 2),
-                    _field('minute', l.minute, width: 90, maxLength: 2),
-                    if (!use24h)
-                      _chips<bool>([false, true], d['pm'] as bool, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
-                  ],
-                ),
-                if (time == null && _showErrors) _warning(l.badTime),
-              ],
-              const SizedBox(height: 16),
-              PlaceField(
-                initial: d['place'] as Map<String, dynamic>?,
-                errorText: _showErrors && d['place'] == null ? l.needLagna : null,
-                onSelected: (p) => setState(() {
-                  d['place'] = p;
-                  d['time_standard'] = null;
-                }),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.dailyHoroscope),
-                value: _horoscope,
-                onChanged: (v) => setState(() => _horoscope = v),
-              ),
-              if (ref.watch(flagProvider('report_complete')) || widget.profile?['complete'] != null)
-                CompleteDetails(form: _details, lang: lang),
+              if (time == null && _showErrors) _warning(l.badTime),
             ],
-          ),
+            const SizedBox(height: 16),
+            PlaceField(
+              key: _placeKey,
+              initial: d['place'] as Map<String, dynamic>?,
+              errorText: _showErrors && d['place'] == null ? l.needLagna : null,
+              onSelected: (p) => setState(() {
+                d['place'] = p;
+                d['time_standard'] = null;
+              }),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.dailyHoroscope),
+              value: _horoscope,
+              onChanged: (v) => setState(() => _horoscope = v),
+            ),
+            if (ref.watch(flagProvider('report_complete')) || widget.profile?['complete'] != null)
+              CompleteDetails(form: _details, lang: lang),
+          ],
         ),
-        FilledButton(onPressed: busy ? null : _save, child: Text(l.save)),
-        if (widget.profile != null) ...[
-          ProfileTools(id: '${widget.profile!['id']}'),
-          Panel(
-            title: l.history,
-            child: Loader<List<Map<String, dynamic>>>(
-              id: 'history',
-              load: () => ref.read(apiProvider).profileHistory('${widget.profile!['id']}'),
-              builder: (context, items) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (items.isEmpty) Text(l.noHistory),
-                  for (final h in items)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        '${day((h['birth'] as Map)['birth_date'], lang)} · '
-                        '${'${(h['birth'] as Map)['birth_time']}'.substring(0, 5)} · '
-                        '${(h['birth'] as Map)['place_name']}',
-                      ),
-                      subtitle: Text(l.changedOn(day(h['changed_at'], lang))),
+      ),
+      if (widget.profile != null) ...[
+        Panel(
+          title: l.history,
+          child: Loader<List<Map<String, dynamic>>>(
+            id: 'history',
+            load: () => ref.read(apiProvider).profileHistory('${widget.profile!['id']}'),
+            builder: (context, items) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (items.isEmpty) Text(l.noHistory),
+                for (final h in items)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      '${day((h['birth'] as Map)['birth_date'], lang)} · '
+                      '${'${(h['birth'] as Map)['birth_time']}'.substring(0, 5)} · '
+                      '${(h['birth'] as Map)['place_name']}',
                     ),
-                ],
-              ),
+                    subtitle: Text(l.changedOn(day(h['changed_at'], lang))),
+                  ),
+              ],
             ),
           ),
-          TextButton.icon(
-            onPressed: busy ? null : _remove,
-            icon: const Icon(Icons.delete_outline),
-            label: Text(l.deleteProfile),
-          ),
-        ],
+        ),
+        TextButton.icon(
+          onPressed: busy ? null : _remove,
+          icon: const Icon(Icons.delete_outline),
+          label: Text(l.deleteProfile),
+        ),
       ],
+    ];
+    // Back is asked here, so that nothing typed is lost without a word
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) _back();
+      },
+      child: Shell(
+        handlesBack: false,
+        back: '/profiles',
+        title: widget.profile == null ? l.addProfile : l.editProfile,
+        child: Column(
+          children: [
+            Expanded(child: PageBody(maxWidth: 700, children: content)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_showErrors && _problem() != null) _warning(l.fixHighlighted),
+                    const SizedBox(height: 4),
+                    FilledButton(onPressed: busy ? null : _save, child: Text(l.save)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

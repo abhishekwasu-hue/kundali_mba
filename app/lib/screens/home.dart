@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,10 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../state.dart';
 import '../widgets/banners.dart';
 import '../widgets/common.dart';
-import 'consult/common.dart';
 import 'free/entry.dart';
-import 'money/common.dart';
-import 'partners/links.dart';
+import 'menu.dart';
 import 'pages.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -20,7 +20,8 @@ class HomeScreen extends ConsumerWidget {
     final wide = MediaQuery.sizeOf(context).width >= 800;
     final art = ExcludeSemantics(
       child: SizedBox.square(
-        dimension: wide ? 300 : 200,
+        // on a short phone the art gives way to what can be done
+        dimension: wide ? 300 : max(120, min(200, MediaQuery.sizeOf(context).height * .22)),
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -72,13 +73,7 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           if (ref.watch(flagProvider('banners'))) const Banners(),
           if (ref.watch(flagProvider('panchang'))) const PanchangCard(),
-          const FreeTools(),
-          const ServiceLinks(),
-          if (ref.watch(flagProvider('paid_reports')) ||
-              ref.watch(flagProvider('subscriptions')) ||
-              consultOpen(ref) ||
-              ['store', 'puja', 'live_sessions'].any((f) => ref.watch(flagProvider(f))))
-            const MoneyLinks(),
+          const HomeMenu(),
           const SizedBox(height: 8),
           Text(l.disclaimer, style: context.text.bodySmall, textAlign: TextAlign.center),
           if (ref.watch(settingsProvider).largerText) const SizedBox(height: 24),

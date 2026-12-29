@@ -9,6 +9,7 @@ import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
 import 'package:kundli/payments.dart';
+import 'package:kundli/screens/money/common.dart';
 import 'package:kundli/screens/money/reports.dart';
 import 'package:kundli/state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -134,6 +135,12 @@ class Server {
             if (balance > 0) {'funding': 'gateway_web', 'remaining_paise': balance, 'promo': false},
           ],
         });
+      case 'GET /me/wallet/history':
+        return _json(
+          _list([
+            if (balance > 0) {'id': 2, 'kind': 'recharge', 'amount_paise': balance, 'at': '2026-12-20T10:00:00Z'},
+          ]),
+        );
       case 'GET /plans':
         return _json(
           _list([
@@ -235,7 +242,7 @@ void main() {
     final server = Server();
     await server.open(tester, '/reports/order/questions');
     await fillOrder(tester);
-    for (final text in ['₹499.00', 'Tax 18%', '₹89.82', '₹588.82']) {
+    for (final text in ['₹499', 'Tax 18%', '₹89.82', '₹588.82']) {
       expect(find.text(text), findsOneWidget);
     }
     expect(find.textContaining('A full refund is given'), findsOneWidget);
@@ -291,7 +298,7 @@ void main() {
   testWidgets('recharge packs follow the consultation flags and quote first', (tester) async {
     final server = Server(features: ['consult_chat']);
     await server.open(tester, '/wallet', gateway: true);
-    await tap(tester, find.text('₹200.00'));
+    await tap(tester, find.text('₹200'));
     expect(server.bodies['POST /quotes']!['amount_paise'], 20000);
     await tap(tester, find.text('Pay ₹588.82'));
     expect(server.bodies['POST /me/wallet/recharges'], {'quote_id': 'q1'});
@@ -317,13 +324,45 @@ void main() {
     expect(server.keys, ['subscribe-q1']);
   });
 
+  testWidgets('the summary names what is bought and how it renews', (tester) async {
+    await Server().open(tester, '/plans', gateway: true);
+    await tap(tester, find.text('Choose this plan'));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('quoteItem'))).data, 'Monthly plan');
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('quoteRenewal'))).data,
+      'Renews every 30 days at ₹99 until you cancel.',
+    );
+  });
+
+  testWidgets('the wallet lists its movements and marks the pack that a shortfall needs', (tester) async {
+    final server = Server(features: ['consult_chat'])..balance = 100000;
+    await server.open(tester, '/wallet?need=15000');
+    expect(find.text('Money added'), findsOneWidget);
+    expect(find.text('+₹1,000.00'), findsOneWidget);
+    expect(find.text('To continue, add at least ₹150.00.'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('₹200'),
+        matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.selected == true),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  test('rupees are grouped the Indian way, and whole amounts may drop the paise', () {
+    expect(money(179900, 'en'), '₹1,799.00');
+    expect(money(1234567800, 'en'), '₹1,23,45,678.00');
+    expect(money(-5, 'en'), '-₹0.05');
+    expect(money(100000, 'mr', whole: true), '₹१,०००');
+  });
+
   testWidgets('cancelling keeps the paid period; a store plan is cancelled in the store', (tester) async {
     final server = Server()..held = true;
     await server.open(tester, '/subscription');
-    expect(find.text('Renews on 20/1/2027'), findsOneWidget);
+    expect(find.text('Renews on 20 January 2027'), findsOneWidget);
     await tap(tester, find.text('Cancel subscription'));
     await tap(tester, find.widgetWithText(FilledButton, 'Cancel subscription'));
-    expect(find.text('Ends on 20/1/2027'), findsOneWidget);
+    expect(find.text('Ends on 20 January 2027'), findsOneWidget);
 
     final store = Server()
       ..held = true

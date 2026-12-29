@@ -6,7 +6,8 @@
     "background_color": "#0F1226",
     "theme_color": "#0F1226",
     "description": "Free kundli in Marathi, Hindi and English.",
-    "orientation": "portrait-primary",
+    "lang": "mr",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

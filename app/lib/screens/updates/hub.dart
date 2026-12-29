@@ -133,15 +133,15 @@ class _PlanPanelState extends ConsumerState<_PlanPanel> with Busy {
           else
             Text(lookup(l, tierNames[r['tier']] ?? '${r['tier']}'), style: context.text.titleSmall),
           if (running && r['period_end'] != null)
-            Text(stopping ? l.endsOn(day(r['period_end'], lang)) : l.renewsOn(day(r['period_end'], lang))),
+            Text(stopping ? l.endsOn(longDay(r['period_end'], lang)) : l.renewsOn(longDay(r['period_end'], lang))),
           if (sampleEnds != null && sampleEnds.isAfter(DateTime.now()))
-            Text(l.upd_sampleRunning(day(sample['ends_at'], lang))),
+            Text(l.upd_sampleRunning(longDay(sample['ends_at'], lang))),
           if (debit != null) ...[
             const SizedBox(height: 8),
             if (debit['skip_requested'] == true)
               Text(l.upd_skipDone)
             else ...[
-              Text(l.upd_nextDebit(money(debit['amount_paise'], lang), day(debit['at'], lang))),
+              Text(l.upd_nextDebit(money(debit['amount_paise'], lang), longDay(debit['at'], lang))),
               OutlinedButton(
                 onPressed: busy ? null : () => _post('/updates/renewal/skip', title: l.upd_skip, ask: l.upd_skipAsk),
                 child: Text(l.upd_skip),
@@ -168,7 +168,7 @@ class _PlanPanelState extends ConsumerState<_PlanPanel> with Busy {
             TextButton(onPressed: () => context.push('/plans'), child: Text(l.plans)),
           if (_signInAgain) SignInForm(askConsent: false, onDone: () => setState(() => _signInAgain = false)),
           if (deleteAfter != null) ...[
-            Text(l.upd_deleteOn(day(deleteAfter, lang))),
+            Text(l.upd_deleteOn(longDay(deleteAfter, lang))),
             OutlinedButton(
               onPressed: busy
                   ? null
@@ -179,8 +179,19 @@ class _PlanPanelState extends ConsumerState<_PlanPanel> with Busy {
                     },
               child: Text(l.upd_keepMine),
             ),
-          ] else if (!running || stopping)
-            TextButton(onPressed: busy ? null : _delete, child: Text(l.upd_deleteData)),
+          ] else if (!running || stopping) ...[
+            // apart from the buttons above, so that it is not taken for one of them
+            const Divider(height: 32),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: context.tokens.textMuted),
+                onPressed: busy ? null : _delete,
+                icon: const Icon(Icons.delete_outline),
+                label: Text(l.upd_deleteData),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -236,7 +247,7 @@ class _MessagesState extends ConsumerState<_Messages> with Busy {
                       ? Icon(Icons.mark_email_unread, color: context.tokens.primary, semanticLabel: l.unread)
                       : const Icon(Icons.drafts_outlined),
                   title: Text('${m['title']}'),
-                  subtitle: Text(day(m['send_on'], lang)),
+                  subtitle: Text(longDay(m['send_on'], lang)),
                   onTap: () {
                     setState(() => m['read_at'] ??= DateTime.now().toUtc().toIso8601String());
                     context.push('/updates/${m['id']}');
@@ -276,7 +287,7 @@ class UpdateMessageScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(day(m['send_on'], lang), style: context.text.bodySmall),
+                    Text(longDay(m['send_on'], lang), style: context.text.bodySmall),
                     for (final b in (m['blocks'] as List).cast<Map<String, dynamic>>()) ...[
                       const SizedBox(height: 12),
                       if ('${b['heading'] ?? ''}'.isNotEmpty)

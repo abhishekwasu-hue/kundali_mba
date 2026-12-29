@@ -183,6 +183,7 @@ class _CompleteDetailsState extends State<CompleteDetails> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: TextFormField(
+              buildCounter: localCounter,
               key: ValueKey('cp_question_$i$_version'),
               initialValue: '${_questions[i]}',
               maxLength: 300,

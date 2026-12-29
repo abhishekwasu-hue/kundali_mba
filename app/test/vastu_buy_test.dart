@@ -171,7 +171,7 @@ void main() {
     final server = Shop()..consentNeeded = true;
     await start(tester, server);
     await vastu.openTab(tester, 'report');
-    expect(find.textContaining('₹299.00'), findsOneWidget);
+    expect(find.textContaining('₹299'), findsOneWidget);
     await vastu.tap(tester, buy);
     expect(server.bodies['POST /quotes'], containsPair('product_id', 'vastu'));
     await vastu.tap(tester, find.textContaining('wallet'));
@@ -193,7 +193,7 @@ void main() {
     await vastu.openTab(tester, 'report');
     await vastu.tap(tester, buy);
     expect(find.textContaining('wallet'), findsNothing);
-    await vastu.tap(tester, find.textContaining('Pay ₹299.00'));
+    await vastu.tap(tester, find.textContaining('Pay ₹299'));
     expect(server.pay.paid, [
       {'payment_id': 'pay1'},
     ]);

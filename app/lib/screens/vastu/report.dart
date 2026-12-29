@@ -12,6 +12,7 @@ import '../../state.dart';
 import '../../widgets/common.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
+import '../consult/common.dart';
 import '../pages.dart';
 import 'client.dart';
 import 'common.dart';
@@ -74,7 +75,20 @@ class _ReportState extends ConsumerState<ReportTab> with Busy {
                       if (s['as'] != 'astrologer') s,
                   ],
                   builder: (context, sessions) => sessions.isEmpty
-                      ? Text(l.vastuNoSession)
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(l.vastuNoSession),
+                            if (consultOpen(ref)) ...[
+                              const SizedBox(height: 8),
+                              FilledButton.icon(
+                                onPressed: () => context.push('/consult'),
+                                icon: const Icon(Icons.support_agent_outlined),
+                                label: Text(l.vastuFindExpert),
+                              ),
+                            ],
+                          ],
+                        )
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -271,6 +285,7 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
                     const SizedBox(height: 8),
                     if (ref.watch(flagProvider('coupons')))
                       TextField(
+                        buildCounter: localCounter,
                         controller: _coupon,
                         maxLength: 32,
                         decoration: InputDecoration(labelText: l.couponOptional),
