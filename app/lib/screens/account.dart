@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -50,12 +52,38 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
   final _code = TextEditingController();
   bool _phone = false, _codeSent = false, _accepted = false, _missing = false;
 
+  String _sentTo = '';
+  Timer? _tick;
+  int _wait = 0;
+
   @override
   void dispose() {
+    _tick?.cancel();
     _who.dispose();
     _code.dispose();
     super.dispose();
   }
+
+  /// A code can be asked for again after half a minute.
+  void _startWait() {
+    _tick?.cancel();
+    _wait = 30;
+    _tick = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (--_wait <= 0) timer.cancel();
+      setState(() {});
+    });
+  }
+
+  Future<void> _resend() async {
+    final api = ref.read(apiProvider);
+    if (await run(() => _phone ? api.requestPhoneCode(_sentTo) : api.requestCode(_sentTo))) setState(_startWait);
+  }
+
+  void _change() => setState(() {
+    _tick?.cancel();
+    _codeSent = false;
+    _code.clear();
+  });
 
   Future<void> _submit() async {
     final l = context.l;
@@ -71,7 +99,11 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
     }
     if (!_codeSent) {
       if (await run(() => _phone ? api.requestPhoneCode(who) : api.requestCode(who))) {
-        setState(() => _codeSent = true);
+        setState(() {
+          _codeSent = true;
+          _sentTo = who;
+          _startWait();
+        });
       }
       return;
     }
@@ -100,14 +132,31 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
           controller: _who,
           enabled: !_codeSent,
           keyboardType: _phone ? TextInputType.phone : TextInputType.emailAddress,
+          autofillHints: [_phone ? AutofillHints.telephoneNumber : AutofillHints.email],
+          onSubmitted: (_) => _submit(),
           decoration: InputDecoration(labelText: _phone ? l.phoneNumber : l.email, errorMaxLines: 3),
         ),
         if (_codeSent) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+          Text(l.codeSentTo(_sentTo), style: context.text.bodySmall),
+          const SizedBox(height: 8),
           TextField(
             controller: _code,
+            autofocus: true,
             keyboardType: TextInputType.number,
+            autofillHints: const [AutofillHints.oneTimeCode],
+            onSubmitted: (_) => _submit(),
             decoration: InputDecoration(labelText: l.code),
+          ),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              TextButton(onPressed: busy ? null : _change, child: Text(_phone ? l.changeNumber : l.changeEmail)),
+              TextButton(
+                onPressed: busy || _wait > 0 ? null : _resend,
+                child: Text(_wait > 0 ? l.resendCodeIn(digits(_wait, ref.watch(settingsProvider).lang)) : l.resendCode),
+              ),
+            ],
           ),
         ],
         if (widget.askConsent) ...[
@@ -132,6 +181,7 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
           TextButton(
             onPressed: () => setState(() {
               _phone = !_phone;
+              _tick?.cancel();
               _codeSent = false;
               _who.clear();
               _code.clear();
@@ -199,6 +249,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen> with Busy {
                               },
                         child: Text(l.signOut),
                       ),
+                      const SizedBox(height: 8),
+                      for (final (icon, title, path) in [
+                        if (features.contains('accounts')) (Icons.people_outline, l.profiles, '/profiles'),
+                        (Icons.shield_outlined, l.privacyCentre, '/privacy-centre'),
+                        (Icons.fact_check_outlined, l.consents, '/consents'),
+                      ])
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(icon),
+                          title: Text(title),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => context.push(path),
+                        ),
                     ],
                   ),
                 );

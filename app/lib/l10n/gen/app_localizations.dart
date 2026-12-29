@@ -1575,7 +1575,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: {email}'**
+  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again.\n\nIf you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too.\n\nBirth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it.\n\nWhen the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there.\n\nThe privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel.\n\nSome records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days.\n\nA kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too.\n\nContact: {email}'**
   String privacyBody(String email);
 
   /// No description provided for @dataCredits.
@@ -14147,6 +14147,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have not joined as a service partner yet.'**
   String get uiNotPartner;
+
+  /// No description provided for @changePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get changePlace;
+
+  /// No description provided for @nextFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'Next festival'**
+  String get nextFestival;
+
+  /// No description provided for @festivalsOfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'See the festivals of {year}'**
+  String festivalsOfYear(String year);
+
+  /// No description provided for @birthPlaceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of birth'**
+  String get birthPlaceShort;
+
+  /// No description provided for @chooseAmPm.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose AM or PM.'**
+  String get chooseAmPm;
+
+  /// No description provided for @matchFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to take the details from'**
+  String get matchFrom;
+
+  /// No description provided for @showAllDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count} days'**
+  String showAllDays(String count);
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'A code was sent to {who}.'**
+  String codeSentTo(String who);
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get changeEmail;
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code again'**
+  String get resendCode;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send the code again in {seconds} s'**
+  String resendCodeIn(String seconds);
+
+  /// No description provided for @tooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 3 characters.'**
+  String get tooShort;
+
+  /// No description provided for @vastuBadYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year from 1700 to 2200, or leave it empty.'**
+  String get vastuBadYear;
+
+  /// No description provided for @vastuBadFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a floor from -5 to 100, or leave it empty.'**
+  String get vastuBadFloor;
+
+  /// No description provided for @vastuMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get vastuMore;
+
+  /// No description provided for @vastuDrawFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the plan first. What we see appears here once the outline is drawn.'**
+  String get vastuDrawFirst;
+
+  /// No description provided for @vastuGoToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the plan'**
+  String get vastuGoToPlan;
+
+  /// No description provided for @vastuPropertyGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This property was not found. It may have been deleted.'**
+  String get vastuPropertyGone;
+
+  /// No description provided for @vastuAllProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'See all properties'**
+  String get vastuAllProperties;
+
+  /// No description provided for @vastuFindExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an astrologer'**
+  String get vastuFindExpert;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -25,6 +25,8 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
   final _with = <String>{};
   List<Map<String, dynamic>> _profiles = const [], _saved = const [];
   Map<String, dynamic>? _result;
+  final _resultAt = GlobalKey();
+  bool _all = false;
 
   @override
   void initState() {
@@ -59,11 +61,24 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
     if (_place == null) return toast(context.l.placeNeeded);
     final api = ref.read(apiProvider);
     final lang = ref.read(settingsProvider).lang;
-    setState(() => _result = null);
+    setState(() {
+      _result = null;
+      _all = false;
+    });
     await run(() async {
       final reply = await api.write('/muhurta', _body, query: {'lang': lang});
       if (mounted) setState(() => _result = reply);
     });
+    if (mounted && _result != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = _resultAt.currentContext;
+        if (!mounted || target == null) return;
+        Scrollable.ensureVisible(
+          target,
+          duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+        );
+      });
+    }
     if (mounted) await _load();
   }
 
@@ -171,7 +186,7 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
                 const SizedBox(height: 12),
                 PlaceField(
                   key: ValueKey(_placeVersion),
-                  initial: _place,
+                  initial: _place == null ? null : {..._place!, 'name': placeName(ref, _place!, lang)},
                   label: l.placeLabel,
                   onSelected: (p) => setState(() => _place = p),
                 ),
@@ -201,11 +216,21 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
               ],
             ),
           ),
-          FilledButton(onPressed: busy ? null : _search, child: Text(l.findTimes)),
-          if (busy) const Skeleton(rows: 3),
+          FilledButton.icon(
+            onPressed: busy ? null : _search,
+            icon: busy
+                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(Icons.search),
+            label: Text(l.findTimes),
+          ),
           if (result != null) ...[
-            const SizedBox(height: 12),
-            DocView(doc: result['text'] as Map<String, dynamic>),
+            SizedBox(key: _resultAt, height: 12),
+            _Times(
+              doc: result['text'] as Map<String, dynamic>,
+              lang: lang,
+              all: _all,
+              onAll: () => setState(() => _all = true),
+            ),
             if (result['id'] == null) OutlinedButton(onPressed: busy ? null : _save, child: Text(l.saveSearch)),
           ],
           if (_saved.isNotEmpty)
@@ -230,6 +255,72 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// The times as one card per day, the best three days first. Falls back to the plain text when the server sends no
+/// structured windows.
+class _Times extends StatelessWidget {
+  const _Times({required this.doc, required this.lang, required this.all, required this.onAll});
+
+  final Map<String, dynamic> doc;
+  final String lang;
+  final bool all;
+  final VoidCallback onAll;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final windows = (doc['windows'] as List?)?.cast<Map<String, dynamic>>();
+    if (windows == null || windows.isEmpty) return DocView(doc: doc);
+    // in the server's order, which is best first
+    final days = <String, List<Map<String, dynamic>>>{};
+    for (final w in windows) {
+      (days['${w['date']}'] ??= []).add(w);
+    }
+    final shown = all ? days.keys.toList() : days.keys.take(3).toList();
+    Widget reason(Object? text, {bool caution = false}) => Chip(
+      avatar: Icon(
+        caution ? Icons.error_outline : Icons.check_circle_outline,
+        size: 18,
+        color: caution ? context.tokens.attention : context.tokens.strength,
+      ),
+      // long reasons wrap instead of running off a narrow phone
+      label: Text('$text', softWrap: true, maxLines: 4),
+    );
+    final rest = (doc['sections'] as List).cast<Map<String, dynamic>>().where((s) => s['id'] != 'windows').toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(header: true, child: Text('${doc['title']}', style: context.text.titleMedium)),
+        const SizedBox(height: 8),
+        for (final date in shown)
+          Panel(
+            title: formatDate(date, lang),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final w in days[date]!) ...[
+                  Text('${w['time']}', style: context.text.titleMedium),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      for (final g in w['good'] as List? ?? const []) reason(g),
+                      for (final b in w['bad'] as List? ?? const []) reason(b, caution: true),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ],
+            ),
+          ),
+        if (!all && days.length > shown.length)
+          OutlinedButton(onPressed: onAll, child: Text(l.showAllDays(digits(days.length, lang)))),
+        DocView(doc: {'title': '', 'sections': rest}),
+      ],
     );
   }
 }

@@ -40,6 +40,9 @@ final pickPlanFileProvider = Provider<Future<Uint8List?> Function()>(
   },
 );
 
+/// Below this width the tools are a grid and the less used actions are behind "More".
+const _narrow = 600.0;
+
 class PlanTab extends ConsumerStatefulWidget {
   const PlanTab({super.key, required this.plan});
 
@@ -215,21 +218,57 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
           PlanTool.tree: (Icons.park_outlined, l.vastuToolTree),
           PlanTool.north: (Icons.navigation_outlined, l.vastuToolNorth),
         };
-        final column = Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        Widget toolStrip() => _Strip(
           children: [
-            _Strip(
+            for (final e in tools.entries)
+              ChoiceChip(
+                key: ValueKey('tool_${e.key.name}'),
+                avatar: Icon(e.value.$1, size: 18),
+                label: Text(e.value.$2),
+                selected: _tool == e.key,
+                onSelected: (_) => _choose(e.key),
+              ),
+          ],
+        );
+        // on a phone every tool is on the screen at once, as a grid of picture and name
+        Widget toolGrid(double width) {
+          final each = (width - 16 - 3 * 4) / 4;
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+            child: Wrap(
+              spacing: 4,
+              runSpacing: 4,
               children: [
                 for (final e in tools.entries)
-                  ChoiceChip(
-                    key: ValueKey('tool_${e.key.name}'),
-                    avatar: Icon(e.value.$1, size: 18),
-                    label: Text(e.value.$2),
-                    selected: _tool == e.key,
-                    onSelected: (_) => _choose(e.key),
+                  SizedBox(
+                    width: each,
+                    child: _ToolButton(
+                      key: ValueKey('tool_${e.key.name}'),
+                      icon: e.value.$1,
+                      label: e.value.$2,
+                      selected: _tool == e.key,
+                      onTap: () => _choose(e.key),
+                    ),
                   ),
+                SizedBox(
+                  width: each,
+                  child: _ToolButton(
+                    key: const ValueKey('vastuMore'),
+                    icon: Icons.more_horiz,
+                    label: context.l.vastuMore,
+                    selected: false,
+                    onTap: _more,
+                  ),
+                ),
               ],
             ),
+          );
+        }
+
+        Widget column(double width) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (width < _narrow) toolGrid(width) else toolStrip(),
             // one fixed height for every tool, so that the drawing below does not move
             SizedBox(
               height: 56 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14),
@@ -305,93 +344,184 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
               ),
             ),
             Expanded(
-              child: PlanCanvas(
-                key: _canvas,
-                plan: plan,
-                tool: _tool,
-                roomType: _room,
-                species: _species,
-                snap: _snap,
-                draft: plan.draft,
-                picked: picked,
-                onPicked: (p) => setState(() => _picked = p),
-                onDraft: plan.setDraft,
-                onRefused: toast,
-                backdrop: _image,
-                backdropWidth: _imageWidth * (plan.data['units'] == 'm' ? feetInMetres : 1),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: PlanCanvas(
+                      key: _canvas,
+                      plan: plan,
+                      tool: _tool,
+                      roomType: _room,
+                      species: _species,
+                      snap: _snap,
+                      draft: plan.draft,
+                      picked: picked,
+                      onPicked: (p) => setState(() => _picked = p),
+                      onDraft: plan.setDraft,
+                      onRefused: toast,
+                      backdrop: _image,
+                      backdropWidth: _imageWidth * (plan.data['units'] == 'm' ? feetInMetres : 1),
+                    ),
+                  ),
+                  if (width < _narrow) _floatingBar(context),
+                ],
               ),
             ),
-            _Strip(
-              children: [
-                IconButton(
-                  key: const ValueKey('undo'),
-                  tooltip: l.vastuUndo,
-                  onPressed: plan.canUndo ? () => _history(plan.undo) : null,
-                  icon: const Icon(Icons.undo),
-                ),
-                IconButton(
-                  key: const ValueKey('redo'),
-                  tooltip: l.vastuRedo,
-                  onPressed: plan.canRedo ? () => _history(plan.redo) : null,
-                  icon: const Icon(Icons.redo),
-                ),
-                IconButton(
-                  tooltip: l.vastuZoomIn,
-                  onPressed: () => _canvas.currentState?.zoom(1.25),
-                  icon: const Icon(Icons.zoom_in),
-                ),
-                IconButton(
-                  tooltip: l.vastuZoomOut,
-                  onPressed: () => _canvas.currentState?.zoom(.8),
-                  icon: const Icon(Icons.zoom_out),
-                ),
-                IconButton(
-                  tooltip: l.vastuFit,
-                  onPressed: () => _canvas.currentState?.setState(() => _canvas.currentState!.fit()),
-                  icon: const Icon(Icons.fit_screen_outlined),
-                ),
-                FilterChip(label: Text(l.vastuSnap), selected: _snap, onSelected: (v) => setState(() => _snap = v)),
-                OutlinedButton.icon(
-                  key: const ValueKey('siteDetails'),
-                  onPressed: () => _sheet(() => _Details(plan: plan)),
-                  icon: const Icon(Icons.tune),
-                  label: Text(l.vastuDetails),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () => _sheet(() => _Rooms(plan: plan, onRemoved: () => setState(() => _picked = null))),
-                  icon: const Icon(Icons.list),
-                  label: Text(l.vastuRoomList),
-                ),
-                OutlinedButton.icon(
-                  key: const ValueKey('upload'),
-                  onPressed: busy ? null : _upload,
-                  icon: const Icon(Icons.upload_file),
-                  label: Text(l.vastuUpload),
-                ),
-                if (_image != null) ...[
-                  IconButton(
-                    tooltip: l.vastuImageSmaller,
-                    onPressed: () => _resizeImage(.9),
-                    icon: const Icon(Icons.photo_size_select_small),
-                  ),
-                  IconButton(
-                    tooltip: l.vastuImageLarger,
-                    onPressed: () => _resizeImage(1.1),
-                    icon: const Icon(Icons.photo_size_select_large),
-                  ),
-                ],
-                if (_image != null || _pdf) TextButton(onPressed: _removeImage, child: Text(l.vastuRemoveImage)),
-                if (_pdf) Text(l.vastuPdfStored, style: context.text.bodySmall),
-              ],
-            ),
+            if (width >= _narrow) _Strip(children: _allActions(context)),
           ],
         );
         // with a keyboard or a warning above there may be too little room for the rows and a drawing: then it scrolls
-        final least = 380.0 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14);
+        final scale = max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14);
         return LayoutBuilder(
           builder: (context, box) => SingleChildScrollView(
             physics: const ClampingScrollPhysics(),
-            child: SizedBox(height: max(box.maxHeight, least), child: column),
+            child: SizedBox(
+              // the grid of tools is taller than the single row of a wide screen
+              height: max(box.maxHeight, (box.maxWidth < _narrow ? 440.0 : 380.0) * scale),
+              child: column(box.maxWidth),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  List<Widget> _historyAndView(BuildContext context) {
+    final l = context.l;
+    return [
+      IconButton(
+        key: const ValueKey('undo'),
+        tooltip: l.vastuUndo,
+        onPressed: plan.canUndo ? () => _history(plan.undo) : null,
+        icon: const Icon(Icons.undo),
+      ),
+      IconButton(
+        key: const ValueKey('redo'),
+        tooltip: l.vastuRedo,
+        onPressed: plan.canRedo ? () => _history(plan.redo) : null,
+        icon: const Icon(Icons.redo),
+      ),
+      IconButton(
+        tooltip: l.vastuZoomIn,
+        onPressed: () => _canvas.currentState?.zoom(1.25),
+        icon: const Icon(Icons.zoom_in),
+      ),
+      IconButton(
+        tooltip: l.vastuZoomOut,
+        onPressed: () => _canvas.currentState?.zoom(.8),
+        icon: const Icon(Icons.zoom_out),
+      ),
+      IconButton(
+        tooltip: l.vastuFit,
+        onPressed: () => _canvas.currentState?.setState(() => _canvas.currentState!.fit()),
+        icon: const Icon(Icons.fit_screen_outlined),
+      ),
+    ];
+  }
+
+  void _openDetails() => _sheet(() => _Details(plan: plan));
+
+  void _openRooms() => _sheet(() => _Rooms(plan: plan, onRemoved: () => setState(() => _picked = null)));
+
+  List<Widget> _allActions(BuildContext context) {
+    final l = context.l;
+    return [
+      ..._historyAndView(context),
+      FilterChip(label: Text(l.vastuSnap), selected: _snap, onSelected: (v) => setState(() => _snap = v)),
+      OutlinedButton.icon(
+        key: const ValueKey('siteDetails'),
+        onPressed: _openDetails,
+        icon: const Icon(Icons.tune),
+        label: Text(l.vastuDetails),
+      ),
+      OutlinedButton.icon(onPressed: _openRooms, icon: const Icon(Icons.list), label: Text(l.vastuRoomList)),
+      OutlinedButton.icon(
+        key: const ValueKey('upload'),
+        onPressed: busy ? null : _upload,
+        icon: const Icon(Icons.upload_file),
+        label: Text(l.vastuUpload),
+      ),
+      if (_image != null) ...[
+        IconButton(
+          tooltip: l.vastuImageSmaller,
+          onPressed: () => _resizeImage(.9),
+          icon: const Icon(Icons.photo_size_select_small),
+        ),
+        IconButton(
+          tooltip: l.vastuImageLarger,
+          onPressed: () => _resizeImage(1.1),
+          icon: const Icon(Icons.photo_size_select_large),
+        ),
+      ],
+      if (_image != null || _pdf) TextButton(onPressed: _removeImage, child: Text(l.vastuRemoveImage)),
+      if (_pdf) Text(l.vastuPdfStored, style: context.text.bodySmall),
+    ];
+  }
+
+  /// Undo and zoom float over the lower edge of the drawing, which keeps the height for itself on a phone.
+  Widget _floatingBar(BuildContext context) => Positioned(
+    left: 0,
+    right: 0,
+    bottom: 4,
+    child: Center(
+      child: Material(
+        elevation: 3,
+        borderRadius: BorderRadius.circular(24),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        child: Row(mainAxisSize: MainAxisSize.min, children: _historyAndView(context)),
+      ),
+    ),
+  );
+
+  Future<void> _more() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheet) {
+        final l = context.l;
+        Widget item(IconData icon, String title, VoidCallback? run, {String? key}) => ListTile(
+          key: key == null ? null : ValueKey(key),
+          leading: Icon(icon),
+          title: Text(title),
+          enabled: run != null,
+          onTap: () {
+            Navigator.pop(sheet);
+            run!();
+          },
+        );
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StatefulBuilder(
+                  builder: (context, redraw) => SwitchListTile(
+                    secondary: const Icon(Icons.grid_4x4),
+                    title: Text(l.vastuSnap),
+                    value: _snap,
+                    onChanged: (v) {
+                      setState(() => _snap = v);
+                      redraw(() {});
+                    },
+                  ),
+                ),
+                item(Icons.tune, l.vastuDetails, _openDetails, key: 'siteDetails'),
+                item(Icons.list, l.vastuRoomList, _openRooms),
+                item(Icons.upload_file, l.vastuUpload, busy ? null : _upload, key: 'upload'),
+                if (_image != null) ...[
+                  item(Icons.photo_size_select_small, l.vastuImageSmaller, () => _resizeImage(.9)),
+                  item(Icons.photo_size_select_large, l.vastuImageLarger, () => _resizeImage(1.1)),
+                ],
+                if (_image != null || _pdf) item(Icons.delete_outline, l.vastuRemoveImage, _removeImage),
+                if (_pdf)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(l.vastuPdfStored, style: context.text.bodySmall),
+                  ),
+              ],
+            ),
           ),
         );
       },
@@ -458,6 +588,55 @@ class _StripState extends State<_Strip> {
       ),
     ),
   );
+}
+
+class _ToolButton extends StatelessWidget {
+  const _ToolButton({super.key, required this.icon, required this.label, required this.selected, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colour = selected ? scheme.onPrimaryContainer : scheme.onSurface;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? scheme.primaryContainer : scheme.surface.withValues(alpha: .6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2 : 1),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 20, color: colour),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.labelSmall!.copyWith(color: colour, height: 1.2),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _SaveStatus extends StatelessWidget {

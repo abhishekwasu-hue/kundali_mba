@@ -174,6 +174,7 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> with Busy {
   final _subject = TextEditingController();
   final _body = TextEditingController();
   String _category = 'other';
+  bool _tried = false;
 
   @override
   void dispose() {
@@ -185,7 +186,7 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> with Busy {
   Future<void> _send() async {
     final subject = _subject.text.trim(), body = _body.text.trim();
     if (subject.length < 3 || body.length < 3) {
-      toast(context.l.ticketTooShort);
+      setState(() => _tried = true);
       return;
     }
     String? id;
@@ -220,19 +221,36 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> with Busy {
                   ],
                   onChanged: (v) => setState(() => _category = v!),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   controller: _subject,
                   maxLength: 120,
-                  decoration: InputDecoration(labelText: l.ticketSubject),
+                  textInputAction: TextInputAction.next,
+                  onChanged: (_) {
+                    if (_tried) setState(() {});
+                  },
+                  decoration: InputDecoration(
+                    labelText: l.ticketSubject,
+                    errorText: _tried && _subject.text.trim().length < 3 ? l.tooShort : null,
+                  ),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   controller: _body,
                   maxLength: 2000,
                   minLines: 4,
                   maxLines: 10,
-                  decoration: InputDecoration(labelText: l.ticketMessage),
+                  onChanged: (_) {
+                    if (_tried) setState(() {});
+                  },
+                  decoration: InputDecoration(
+                    labelText: l.ticketMessage,
+                    alignLabelWithHint: true,
+                    errorText: _tried && _body.text.trim().length < 3 ? l.tooShort : null,
+                  ),
                 ),
-                FilledButton(onPressed: _send, child: Text(l.ticketSend)),
+                const SizedBox(height: 12),
+                FilledButton(onPressed: busy ? null : _send, child: Text(l.ticketSend)),
               ],
             ),
           ),
@@ -309,9 +327,10 @@ class _TicketScreenState extends ConsumerState<TicketScreen> with Busy {
                   maxLength: 2000,
                   minLines: 2,
                   maxLines: 6,
-                  decoration: InputDecoration(labelText: l.ticketMessage),
+                  decoration: InputDecoration(labelText: l.ticketMessage, alignLabelWithHint: true),
                 ),
-                FilledButton(onPressed: _send, child: Text(l.ticketSend)),
+                const SizedBox(height: 12),
+                FilledButton(onPressed: busy ? null : _send, child: Text(l.ticketSend)),
               ],
             ),
           ),
