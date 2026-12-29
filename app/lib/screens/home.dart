@@ -7,10 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../state.dart';
 import '../widgets/banners.dart';
 import '../widgets/common.dart';
-import 'consult/common.dart';
 import 'free/entry.dart';
-import 'money/common.dart';
-import 'partners/links.dart';
+import 'menu.dart';
 import 'pages.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -75,13 +73,7 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           if (ref.watch(flagProvider('banners'))) const Banners(),
           if (ref.watch(flagProvider('panchang'))) const PanchangCard(),
-          const FreeTools(),
-          ServiceLinks(title: l.homeFamily),
-          if (ref.watch(flagProvider('paid_reports')) ||
-              ref.watch(flagProvider('subscriptions')) ||
-              consultOpen(ref) ||
-              ['store', 'puja', 'live_sessions'].any((f) => ref.watch(flagProvider(f))))
-            MoneyLinks(title: l.homeBuy),
+          const HomeMenu(),
           const SizedBox(height: 8),
           Text(l.disclaimer, style: context.text.bodySmall, textAlign: TextAlign.center),
           if (ref.watch(settingsProvider).largerText) const SizedBox(height: 24),

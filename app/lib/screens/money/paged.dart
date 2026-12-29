@@ -13,10 +13,16 @@ class PagedList extends ConsumerStatefulWidget {
     required this.empty,
     required this.itemBuilder,
     this.query = const {},
+    this.emptyAction,
+    this.onEmptyAction,
   });
 
   final String path, empty;
   final Map<String, String> query;
+
+  /// The next step offered when there is nothing in the list.
+  final String? emptyAction;
+  final VoidCallback? onEmptyAction;
   final Widget Function(BuildContext, Map<String, dynamic>) itemBuilder;
 
   @override
@@ -64,7 +70,14 @@ class _PagedListState extends ConsumerState<PagedList> with Busy {
       );
     }
     if (!_loaded) return const Skeleton(rows: 3);
-    if (_items.isEmpty) return Notice(icon: Icons.inbox_outlined, message: widget.empty);
+    if (_items.isEmpty) {
+      return Notice(
+        icon: Icons.inbox_outlined,
+        message: widget.empty,
+        action: widget.emptyAction,
+        onAction: widget.onEmptyAction,
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

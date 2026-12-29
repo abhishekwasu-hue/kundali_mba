@@ -90,6 +90,7 @@ class _AncestorsState extends ConsumerState<AncestorsScreen> with Busy {
       flag: 'family_tithi',
       builder: (context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
         children: [
           Text(l.p17AncestorsHelp),
           Loader<Json>(
@@ -210,6 +211,8 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
   late int _tithi = tithi?['tithi'] as int? ?? 1;
   late String _month = '${tithi?['month'] ?? 'chaitra'}';
   late bool _remind = a['remind'] != false;
+  // set by a first attempt to save: only then are empty fields marked
+  bool _tried = false;
 
   @override
   void dispose() {
@@ -223,6 +226,7 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
     final l = context.l;
     final city = cityOf(_city);
     final place = cityOf(_place);
+    setState(() => _tried = true);
     if (_name.text.trim().isEmpty || _relation.text.trim().isEmpty || city == null) return toast(l.p17FillRequired);
     if (_known == 'death' && (_date == null || place == null)) return toast(l.p17FillRequired);
     final time = westernDigits(_time.text.trim());
@@ -262,22 +266,25 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
           items: [for (final e in options.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
           onChanged: (v) => setState(() => changed(v as T)),
         );
+    String? missing(TextEditingController c) => _tried && c.text.trim().isEmpty ? l.uiRequired : null;
     return Shell(
-      title: l.p17AddAncestor,
+      title: widget.ancestor == null ? l.p17AddAncestor : l.uiEditAncestor,
       child: PageBody(
         maxWidth: 700,
         children: [
           TextField(
             controller: _name,
             maxLength: 80,
-            decoration: InputDecoration(labelText: l.fullName),
+            decoration: InputDecoration(labelText: l.fullName, errorText: missing(_name)),
           ),
           TextField(
             controller: _relation,
             maxLength: 40,
-            decoration: InputDecoration(labelText: l.p17Relation),
+            decoration: InputDecoration(labelText: l.p17Relation, errorText: missing(_relation)),
           ),
+          const SizedBox(height: 4),
           PlaceField(label: l.p17ObservingCity, initial: _city, onSelected: (p) => _city = p),
+          const SizedBox(height: 12),
           choice(l.p17MonthSystem, _system, {'amanta': l.p17Amanta, 'purnimanta': l.p17Purnimanta}, (v) => _system = v),
           const SizedBox(height: 8),
           Choices<String>(
@@ -285,6 +292,7 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
             selected: _known,
             onSelected: (v) => setState(() => _known = v),
           ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: () async {
               final day = await showDatePicker(
@@ -298,11 +306,18 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
             icon: const Icon(Icons.event_outlined),
             label: Text('${l.p17DeathDate}: ${_date == null ? '' : formatDate(_date!, lang)}'),
           ),
+          const SizedBox(height: 12),
           if (_known == 'death') ...[
             TextField(
               controller: _time,
-              decoration: InputDecoration(labelText: l.p17DeathTime, hintText: '14:30'),
+              keyboardType: TextInputType.datetime,
+              decoration: InputDecoration(
+                labelText: l.p17DeathTime,
+                hintText: '14:30',
+                suffixIcon: clockButton(context, _time),
+              ),
             ),
+            const SizedBox(height: 12),
             PlaceField(label: l.p17DeathPlace, initial: _place, onSelected: (p) => _place = p),
           ],
           if (_known == 'tithi') ...[
@@ -310,9 +325,11 @@ class _AncestorFormState extends ConsumerState<AncestorForm> with Busy {
               'shukla': l.p17Paksha_shukla,
               'krishna': l.p17Paksha_krishna,
             }, (v) => _paksha = v),
+            const SizedBox(height: 12),
             choice(l.p17TithiLabel, _tithi, {
               for (var i = 1; i <= 15; i++) i: tithiName(context, i, _paksha),
             }, (v) => _tithi = v),
+            const SizedBox(height: 12),
             choice(l.p17MonthLabel, _month, {
               for (final m in lunarMonths) m: lookup(l, 'p17LunarMonth_$m'),
             }, (v) => _month = v),
@@ -462,10 +479,12 @@ class _MemberSettingsState extends ConsumerState<_MemberSettings> with Busy {
 
   Widget _chips(String title, List<Json> options, Set<String> chosen) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 4,
     children: [
       Text(title, style: context.text.titleSmall),
       Wrap(
         spacing: 6,
+        runSpacing: 6,
         children: [
           for (final o in options)
             FilterChip(
@@ -486,8 +505,10 @@ class _MemberSettingsState extends ConsumerState<_MemberSettings> with Busy {
       content: SizedBox(
         width: 480,
         child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
             children: [
               PlaceField(label: l.p17ObservingCity, initial: _city, onSelected: (p) => _city = p),
               _chips(l.p17Vrats, jsonList(widget.choices['vrats']), _vrats),
@@ -560,7 +581,14 @@ class _FamilyCalendarState extends ConsumerState<FamilyCalendarScreen> {
                 ),
             builder: (context, reply) {
               final items = jsonList(reply['items']);
-              if (items.isEmpty) return Notice(icon: Icons.event_busy_outlined, message: l.p17None);
+              if (items.isEmpty) {
+                return Notice(
+                  icon: Icons.event_busy_outlined,
+                  message: l.p17None,
+                  action: l.uiAddMember,
+                  onAction: () => context.push('/profiles'),
+                );
+              }
               return Column(
                 children: [
                   for (final e in items)

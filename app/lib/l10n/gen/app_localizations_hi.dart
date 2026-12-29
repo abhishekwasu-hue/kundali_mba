@@ -2994,13 +2994,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get storeTitle => 'दुकान';
 
   @override
-  String get pujaTitle => 'पूजा बुकिंग';
+  String get pujaTitle => 'मंदिर की पूजा';
 
   @override
   String get liveTitle => 'लाइव सत्र';
 
   @override
-  String get storeOrders => 'मेरे ऑर्डर और बुकिंग';
+  String get storeOrders => 'मेरे खरीदारी और मंदिर पूजा ऑर्डर';
 
   @override
   String get storeEmpty => 'अभी यहाँ कुछ उपलब्ध नहीं है।';
@@ -7342,4 +7342,101 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeBuy => 'बुकिंग और ख़रीदारी';
+
+  @override
+  String get menuKundli => 'कुंडली और मिलान';
+
+  @override
+  String get menuDays => 'मुहूर्त, त्योहार और वास्तु';
+
+  @override
+  String get menuFamily => 'परिवार';
+
+  @override
+  String get menuExperts => 'पूजा और विशेषज्ञ';
+
+  @override
+  String get menuShop => 'रिपोर्ट, प्लान और खरीदारी';
+
+  @override
+  String get menuMine => 'मेरा';
+
+  @override
+  String get menuAccount => 'खाता';
+
+  @override
+  String get menuPreferences => 'पसंद';
+
+  @override
+  String get menuPartners => 'ज्योतिषियों और साझेदारों के लिए';
+
+  @override
+  String get menuHelp => 'सहायता और गोपनीयता';
+
+  @override
+  String get uiChooseRite => 'पूजा चुनें';
+
+  @override
+  String get uiAddMember => 'परिवार का सदस्य जोड़ें';
+
+  @override
+  String get uiAddProfile => 'प्रोफ़ाइल जोड़ें';
+
+  @override
+  String get uiSearchRites => 'पूजा या अनुष्ठान खोजें';
+
+  @override
+  String get uiNoRites => 'इस खोज से कोई पूजा या अनुष्ठान मेल नहीं खाता।';
+
+  @override
+  String get uiRequired => 'यह जानकारी भरें।';
+
+  @override
+  String get uiChooseOne => 'एक विकल्प चुनें।';
+
+  @override
+  String get uiStepPlace => 'कैसे और कहाँ';
+
+  @override
+  String get uiStepWhen => 'दिन और समय';
+
+  @override
+  String get uiStepDetails => 'आपकी जानकारी';
+
+  @override
+  String get uiClear => 'मिटाएँ';
+
+  @override
+  String uiFiltersActive(String count) {
+    return 'फ़िल्टर ($count)';
+  }
+
+  @override
+  String get uiClearAll => 'सब हटाएँ';
+
+  @override
+  String get uiShowResults => 'नतीजे देखें';
+
+  @override
+  String uiSelected(String count) {
+    return 'चुने हुए नाम: $count';
+  }
+
+  @override
+  String get uiRemoveShortlist => 'क्या यह चुनी हुई सूची हटाएँ?';
+
+  @override
+  String get uiRemovePrediction => 'क्या यह भविष्यवाणी डायरी से हटाएँ?';
+
+  @override
+  String get uiEditAncestor => 'पूर्वज की जानकारी बदलें';
+
+  @override
+  String get uiPickTime => 'समय चुनें';
+
+  @override
+  String get uiCopyToAll => 'पहले भरे दिन का समय सभी दिनों पर लगाएँ';
+
+  @override
+  String get uiNotPartner => 'आप अभी सेवा साझेदार के रूप में नहीं जुड़े हैं।';
 }

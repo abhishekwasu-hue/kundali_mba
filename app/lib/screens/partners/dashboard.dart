@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../api.dart';
 import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
@@ -37,8 +38,23 @@ class _DashboardState extends ConsumerState<PartnerDashboardScreen> {
             builder: (context) => AccountGate(
               builder: (context) => Loader<Json>(
                 id: '$_version',
-                load: () => ref.read(apiProvider).read('/partners/me/dashboard', auth: true),
-                builder: (context, d) => _view(context, d, lang),
+                load: () async {
+                  try {
+                    return await ref.read(apiProvider).read('/partners/me/dashboard', auth: true);
+                  } on ApiException catch (e) {
+                    // not a partner yet: not a failure, the way to join is offered
+                    if (e.status == 404) return <String, dynamic>{};
+                    rethrow;
+                  }
+                },
+                builder: (context, d) => d.isEmpty
+                    ? Notice(
+                        icon: Icons.handshake_outlined,
+                        message: l.uiNotPartner,
+                        action: l.p17JoinTitle,
+                        onAction: () => context.push('/partner/join'),
+                      )
+                    : _view(context, d, lang),
               ),
             ),
           ),
