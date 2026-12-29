@@ -142,9 +142,12 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
               child: SignInForm(onDone: () => setState(() {})),
             ),
           if (quote != null)
-            QuotePanel(
-              quote: quote,
-              child: PayStep(quote: quote, onPay: busy ? null : _pay),
+            Reveal(
+              key: ObjectKey(quote),
+              child: QuotePanel(
+                quote: quote,
+                child: PayStep(quote: quote, onPay: busy ? null : _pay),
+              ),
             ),
           if (signedIn) TextButton(onPressed: () => context.push('/subscription'), child: Text(l.mySubscription)),
         ],

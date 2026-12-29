@@ -281,9 +281,12 @@ class _CartState extends ConsumerState<_Cart> with Busy {
         if (quote != null && (quote['shipping_paise'] ?? 0) > 0)
           Text('${l.storeShippingFee}: ${money(quote['shipping_paise'], ref.read(settingsProvider).lang)}'),
         if (quote != null)
-          QuotePanel(
-            quote: quote,
-            child: PayStep(quote: quote, onPay: busy ? null : _order),
+          Reveal(
+            key: ObjectKey(quote),
+            child: QuotePanel(
+              quote: quote,
+              child: PayStep(quote: quote, onPay: busy ? null : _order),
+            ),
           ),
       ],
     );

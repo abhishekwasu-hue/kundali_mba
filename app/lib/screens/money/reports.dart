@@ -338,21 +338,24 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
           ),
         ),
         if (quote != null)
-          QuotePanel(
-            quote: quote,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PayStep(quote: quote, onPay: busy ? null : _order),
-                if (widget.balance >= (quote['total_paise'] as int)) ...[
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: busy ? null : () => _order(null),
-                    icon: const Icon(Icons.account_balance_wallet_outlined),
-                    label: Text(l.payFromWallet(money(widget.balance, lang))),
-                  ),
+          Reveal(
+            key: ObjectKey(quote),
+            child: QuotePanel(
+              quote: quote,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PayStep(quote: quote, onPay: busy ? null : _order),
+                  if (widget.balance >= (quote['total_paise'] as int)) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: busy ? null : () => _order(null),
+                      icon: const Icon(Icons.account_balance_wallet_outlined),
+                      label: Text(l.payFromWallet(money(widget.balance, lang))),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
       ],

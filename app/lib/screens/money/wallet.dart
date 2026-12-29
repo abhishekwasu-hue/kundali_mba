@@ -128,21 +128,24 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
                     ),
                   ),
                 if (open && quote != null)
-                  QuotePanel(
-                    quote: quote,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (switch (quote['credit_buys']) {
-                              'realtime' => l.creditBuysRealtime,
-                              'web' => l.creditBuysWeb,
-                              'play' => l.creditBuysPlay,
-                              _ => null,
-                            }
-                            case final String buys)
-                          Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(buys)),
-                        PayStep(quote: quote, onPay: busy ? null : _pay),
-                      ],
+                  Reveal(
+                    key: ObjectKey(quote),
+                    child: QuotePanel(
+                      quote: quote,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (switch (quote['credit_buys']) {
+                                'realtime' => l.creditBuysRealtime,
+                                'web' => l.creditBuysWeb,
+                                'play' => l.creditBuysPlay,
+                                _ => null,
+                              }
+                              case final String buys)
+                            Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(buys)),
+                          PayStep(quote: quote, onPay: busy ? null : _pay),
+                        ],
+                      ),
                     ),
                   ),
                 TextButton(onPressed: () => context.push('/invoices'), child: Text(l.invoices)),
