@@ -10998,6 +10998,12 @@ abstract class AppLocalizations {
   /// **'Taken back'**
   String get txnTakenBack;
 
+  /// No description provided for @txnSentForRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for refund'**
+  String get txnSentForRefund;
+
   /// No description provided for @txnAdjustment.
   ///
   /// In en, this message translates to:

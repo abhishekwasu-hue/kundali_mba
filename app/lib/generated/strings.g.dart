@@ -1702,6 +1702,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'txnRelease' => l.txnRelease,
       'txnRefund' => l.txnRefund,
       'txnTakenBack' => l.txnTakenBack,
+      'txnSentForRefund' => l.txnSentForRefund,
       'txnAdjustment' => l.txnAdjustment,
       'shareInvoice' => l.shareInvoice,
       'copied' => l.copied,

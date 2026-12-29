@@ -2255,6 +2255,7 @@
  "txnRelease": "सल्लामसलतीनंतर परत आली",
  "txnRefund": "परतावा",
  "txnTakenBack": "वजा केली",
+ "txnSentForRefund": "परताव्यासाठी पाठवली",
  "txnAdjustment": "समायोजन",
  "shareInvoice": "पावती शेअर करा",
  "copied": "कॉपी झाले",

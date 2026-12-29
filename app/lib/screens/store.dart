@@ -13,6 +13,7 @@ import 'consult/call.dart';
 import 'free/entry.dart';
 import 'money/common.dart';
 import 'pages.dart';
+import 'trust/trust.dart' show quietProvider;
 
 typedef Json = Map<String, dynamic>;
 
@@ -395,7 +396,8 @@ class _StoreOrdersState extends ConsumerState<StoreOrdersScreen> with Busy {
               builder: (context, reply) {
                 final items = _list(reply['items']);
                 if (items.isEmpty) {
-                  final shop = ref.watch(flagProvider('store'));
+                  // nothing is offered for sale after words of distress
+                  final shop = ref.watch(flagProvider('store')) && !(ref.watch(quietProvider).value ?? false);
                   return Notice(
                     icon: Icons.shopping_bag_outlined,
                     message: l.noOrders,

@@ -2781,6 +2781,7 @@
  "txnRelease": "Returned after a consultation",
  "txnRefund": "Refund",
  "txnTakenBack": "Taken back",
+ "txnSentForRefund": "Sent for refund",
  "txnAdjustment": "Adjustment",
  "shareInvoice": "Share invoice",
  "copied": "Copied",

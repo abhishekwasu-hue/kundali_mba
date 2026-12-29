@@ -5762,6 +5762,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txnTakenBack => 'Taken back';
 
   @override
+  String get txnSentForRefund => 'Sent for refund';
+
+  @override
   String get txnAdjustment => 'Adjustment';
 
   @override

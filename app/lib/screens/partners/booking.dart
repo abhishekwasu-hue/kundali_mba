@@ -16,6 +16,7 @@ import '../money/common.dart';
 import '../money/paged.dart';
 import '../pages.dart';
 import '../place_field.dart';
+import '../trust/trust.dart' show quietProvider;
 import '../store.dart' show when;
 import 'common.dart';
 
@@ -800,7 +801,9 @@ class BookingsScreen extends ConsumerWidget {
               path: '/bookings',
               query: const {'as': 'user'},
               empty: l.p17NoBookings,
-              emptyAction: ref.watch(flagProvider('purohit_booking')) ? l.uiChooseRite : null,
+              emptyAction: ref.watch(flagProvider('purohit_booking')) && !(ref.watch(quietProvider).value ?? false)
+                  ? l.uiChooseRite
+                  : null,
               onEmptyAction: () => context.push('/rites'),
               itemBuilder: (context, b) => Card(
                 child: ListTile(

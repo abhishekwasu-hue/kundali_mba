@@ -1,3 +1,4 @@
+import 'menu.dart' show isPartnerProvider;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -76,7 +77,8 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
 
   Future<void> _resend() async {
     final api = ref.read(apiProvider);
-    if (await run(() => _phone ? api.requestPhoneCode(_sentTo) : api.requestCode(_sentTo))) setState(_startWait);
+    final sent = await run(() => _phone ? api.requestPhoneCode(_sentTo) : api.requestCode(_sentTo));
+    if (sent && mounted) setState(_startWait);
   }
 
   void _change() => setState(() {
@@ -98,7 +100,8 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
       return;
     }
     if (!_codeSent) {
-      if (await run(() => _phone ? api.requestPhoneCode(who) : api.requestCode(who))) {
+      final sent = await run(() => _phone ? api.requestPhoneCode(who) : api.requestCode(who));
+      if (sent && mounted) {
         setState(() {
           _codeSent = true;
           _sentTo = who;
@@ -109,6 +112,7 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
     }
     final code = westernDigits(_code.text.trim());
     if (!await run(() => _phone ? api.verifyPhone(who, code) : api.verifyCode(who, code))) return;
+    if (mounted) ref.invalidate(isPartnerProvider);
     if (widget.askConsent) {
       // signed in already: if this record fails, the consent screen still shows it as not given
       await run(() async {

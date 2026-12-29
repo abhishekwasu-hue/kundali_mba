@@ -3000,7 +3000,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get liveTitle => 'लाइव सत्र';
 
   @override
-  String get storeOrders => 'मेरे खरीदारी और मंदिर पूजा ऑर्डर';
+  String get storeOrders => 'मेरी ख़रीदारी और मंदिर पूजा के ऑर्डर';
 
   @override
   String get storeEmpty => 'अभी यहाँ कुछ उपलब्ध नहीं है।';
@@ -5745,6 +5745,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get txnTakenBack => 'वापस ली गई';
+
+  @override
+  String get txnSentForRefund => 'रिफ़ंड के लिए भेजी गई';
 
   @override
   String get txnAdjustment => 'समायोजन';

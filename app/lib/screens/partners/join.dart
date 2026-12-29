@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../menu.dart' show isPartnerProvider;
 import '../../api.dart';
 import '../../generated/strings.g.dart';
 import '../../names.dart';
@@ -94,6 +95,7 @@ class _WizardState extends ConsumerState<_Wizard> with Busy {
     await run(() async {
       if (!await confirmAdult(context, api)) return;
       final saved = await api.put('/partners/me', {'progress': _progress(step)});
+      if (mounted) ref.invalidate(isPartnerProvider);
       if (mounted) {
         setState(() {
           _partner = saved;

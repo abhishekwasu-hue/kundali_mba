@@ -5748,6 +5748,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get txnTakenBack => 'वजा केली';
 
   @override
+  String get txnSentForRefund => 'परताव्यासाठी पाठवली';
+
+  @override
   String get txnAdjustment => 'समायोजन';
 
   @override
