@@ -334,8 +334,9 @@ void main() {
     final server = Server()..balance = 100;
     await server.open(tester, '/consult/request/a1');
     final button = find.widgetWithText(FilledButton, 'Request a chat');
-    expect(tester.widget<FilledButton>(button).onPressed, isNull);
-    expect(find.text('Top up'), findsOneWidget);
+    // not enough money: the one step that helps takes the place of the request
+    expect(button, findsNothing);
+    expect(find.text('Add money and continue'), findsOneWidget);
     server.balance = 100000;
     await server.open(tester, '/consult/request/a1');
     await tap(tester, find.text('Do not share'));
@@ -520,7 +521,7 @@ void main() {
     await tap(tester, find.text('Send summary'));
     expect(server.bodies['POST /sessions/s1/summary'], {'text': 'Plan your week.'});
     await server.open(tester, '/astrologer/earnings');
-    expect(find.text('₹21.00'), findsOneWidget);
+    expect(find.text('₹21.00'), findsNWidgets(2)); // outstanding, and the net of the one session
     await close(tester);
   });
   testWidgets('astrologer: bank details are saved and then wait for verification', (tester) async {

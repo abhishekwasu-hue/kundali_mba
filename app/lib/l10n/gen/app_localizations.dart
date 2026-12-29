@@ -3243,7 +3243,7 @@ abstract class AppLocalizations {
   /// No description provided for @taxAtCheckout.
   ///
   /// In en, this message translates to:
-  /// **'Tax is shown at the next step'**
+  /// **'Tax details are shown at the next step'**
   String get taxAtCheckout;
 
   /// No description provided for @chooseProfile.
@@ -10895,6 +10895,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Short copy to share (without health, marriage, children and your questions)'**
   String get sharePdf;
+
+  /// No description provided for @comingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming later'**
+  String get comingLater;
+
+  /// No description provided for @choosePlanPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose: every {days} days'**
+  String choosePlanPeriod(String days);
+
+  /// No description provided for @renewsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every {days} days at {amount} until you cancel.'**
+  String renewsAt(String days, String amount);
+
+  /// No description provided for @renewsRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every {days} days until you cancel. The regular price of this plan is {amount}.'**
+  String renewsRegular(String days, String amount);
+
+  /// No description provided for @seePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get seePlans;
+
+  /// No description provided for @seeReports.
+  ///
+  /// In en, this message translates to:
+  /// **'See reports'**
+  String get seeReports;
+
+  /// No description provided for @walletUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet credit is used for chat, call and video consultations. Before you pay, the price details say what else it can buy.'**
+  String get walletUse;
+
+  /// No description provided for @walletNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'To continue, add at least {amount}.'**
+  String walletNeeded(String amount);
+
+  /// No description provided for @walletAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount} to wallet'**
+  String walletAddItem(String amount);
+
+  /// No description provided for @walletHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet history'**
+  String get walletHistory;
+
+  /// No description provided for @walletNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallet transactions yet.'**
+  String get walletNoHistory;
+
+  /// No description provided for @txnRecharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Money added'**
+  String get txnRecharge;
+
+  /// No description provided for @txnSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get txnSpend;
+
+  /// No description provided for @txnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside for a consultation'**
+  String get txnHold;
+
+  /// No description provided for @txnRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned after a consultation'**
+  String get txnRelease;
+
+  /// No description provided for @txnRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get txnRefund;
+
+  /// No description provided for @txnTakenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get txnTakenBack;
+
+  /// No description provided for @txnAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get txnAdjustment;
+
+  /// No description provided for @shareInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invoice'**
+  String get shareInvoice;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @shareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Share code'**
+  String get shareCode;
+
+  /// No description provided for @shareCodeText.
+  ///
+  /// In en, this message translates to:
+  /// **'My referral code: {code}'**
+  String shareCodeText(String code);
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearFilters;
+
+  /// No description provided for @notOnlineNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for an instant consultation right now.'**
+  String get notOnlineNow;
+
+  /// No description provided for @walletDeducts.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per minute is taken from your wallet.'**
+  String walletDeducts(String amount);
+
+  /// No description provided for @topUpContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money and continue'**
+  String get topUpContinue;
+
+  /// No description provided for @consentNeededHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the consent above to share the kundli.'**
+  String get consentNeededHint;
+
+  /// No description provided for @findAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an astrologer'**
+  String get findAstrologer;
+
+  /// No description provided for @viewAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'See the astrologer\'s profile'**
+  String get viewAstrologer;
+
+  /// No description provided for @noOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no orders yet.'**
+  String get noOrders;
+
+  /// No description provided for @goToShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the shop'**
+  String get goToShop;
+
+  /// No description provided for @liveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No live sessions are scheduled right now.'**
+  String get liveEmpty;
+
+  /// No description provided for @upd_addKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a kundli'**
+  String get upd_addKundli;
+
+  /// No description provided for @upd_noQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has no written questions now. Some plans include them.'**
+  String get upd_noQuestions;
 
   /// No description provided for @p17Ai.
   ///

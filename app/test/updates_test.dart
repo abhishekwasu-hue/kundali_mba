@@ -376,7 +376,7 @@ void main() {
       tester.getTopLeft(find.textContaining('₹499.00')).dy,
       lessThan(tester.getTopLeft(find.textContaining('₹49.00')).dy),
     );
-    expect(find.text('Prices shown include GST.'), findsNWidgets(2));
+    expect(find.text('Prices shown include GST.'), findsOneWidget); // one card for the plan's two prices
   });
 
   for (final lang in ['mr', 'hi']) {

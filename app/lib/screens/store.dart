@@ -10,6 +10,7 @@ import '../payments.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import 'consult/call.dart';
+import 'free/entry.dart';
 import 'money/common.dart';
 import 'pages.dart';
 
@@ -17,12 +18,12 @@ typedef Json = Map<String, dynamic>;
 
 List<Json> _list(Object? value) => (value as List? ?? const []).cast<Json>();
 
-/// 'YYYY-MM-DD HH:MM' on the reader's clock, in the reader's digits.
+/// '29 December 2026 · 10:00' on the reader's clock, in the reader's digits.
 String when(Object? iso, String lang) {
   final at = DateTime.tryParse('$iso')?.toLocal();
   if (at == null) return '';
   String two(int n) => n.toString().padLeft(2, '0');
-  return digits('${two(at.day)}-${two(at.month)}-${at.year} ${two(at.hour)}:${two(at.minute)}', lang);
+  return '${longDay(iso, lang)} · ${digits('${two(at.hour)}:${two(at.minute)}', lang)}';
 }
 
 /// Pays an order that is already made. When that does not succeed the order may still be open (it can be paid from
@@ -231,7 +232,14 @@ class _CartState extends ConsumerState<_Cart> with Busy {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    if (widget.items.isEmpty) return Panel(child: Text(l.storeEmpty));
+    if (widget.items.isEmpty) {
+      return Notice(
+        icon: Icons.storefront_outlined,
+        message: l.storeEmpty,
+        action: l.home,
+        onAction: () => context.go('/'),
+      );
+    }
     final labels = {
       'name': l.storeName,
       'phone': l.storePhone,
@@ -244,6 +252,19 @@ class _CartState extends ConsumerState<_Cart> with Busy {
     };
     final shown = widget.puja ? ['name', 'phone', 'note'] : _fields;
     final quote = _quote;
+    // what the price is for, in the server's names
+    final bought = [
+      for (final item in widget.items)
+        if (widget.puja)
+          if (_list(item['slots']).any((s) => s['id'] == _slot)) '${item['name']}' else ...[]
+        else if ((_qty['${item['id']}'] ?? 0) > 0)
+          '${item['name']} × ${digits('${_qty['${item['id']}']}', ref.read(settingsProvider).lang)}',
+    ].join(', ');
+    final slot = [
+      for (final item in widget.items)
+        for (final s in _list(item['slots']))
+          if (s['id'] == _slot) s,
+    ].firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -285,6 +306,11 @@ class _CartState extends ConsumerState<_Cart> with Busy {
             key: ObjectKey(quote),
             child: QuotePanel(
               quote: quote,
+              item: bought,
+              period: slot == null
+                  ? null
+                  : '${when(slot['starts_at'], ref.read(settingsProvider).lang)} · '
+                        '${l.storePlaces}: ${digits('${_qty['places'] ?? 1}', ref.read(settingsProvider).lang)}',
               child: PayStep(quote: quote, onPay: busy ? null : _order),
             ),
           ),
@@ -368,7 +394,15 @@ class _StoreOrdersState extends ConsumerState<StoreOrdersScreen> with Busy {
               load: () => ref.read(apiProvider).read('/store/orders', auth: true),
               builder: (context, reply) {
                 final items = _list(reply['items']);
-                if (items.isEmpty) return Panel(child: Text(l.storeEmpty));
+                if (items.isEmpty) {
+                  final shop = ref.watch(flagProvider('store'));
+                  return Notice(
+                    icon: Icons.shopping_bag_outlined,
+                    message: l.noOrders,
+                    action: shop ? l.goToShop : l.home,
+                    onAction: () => shop ? context.push('/store') : context.go('/'),
+                  );
+                }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -457,7 +491,6 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with Busy {
       child: PageBody(
         maxWidth: 700,
         children: [
-          Panel(child: Text(l.liveNoRecording)),
           if (api.signedIn)
             Loader<Json>(
               id: 'host$lang',
@@ -478,10 +511,18 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with Busy {
             load: () => api.read('/live/sessions', query: {'lang': lang, 'platform': platform}),
             builder: (context, reply) {
               final items = _list(reply['items']);
-              if (items.isEmpty) return Panel(child: Text(l.storeEmpty));
+              if (items.isEmpty) {
+                return Notice(
+                  icon: Icons.live_tv_outlined,
+                  message: l.liveEmpty,
+                  action: l.home,
+                  onAction: () => context.go('/'),
+                );
+              }
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Panel(child: Text(l.liveNoRecording)),
                   for (final s in items)
                     Panel(
                       title: '${s['title']}',
@@ -502,6 +543,8 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with Busy {
                                     )
                                   : QuotePanel(
                                       quote: s['quote'] as Json,
+                                      item: '${s['title']}',
+                                      period: when(s['starts_at'], lang),
                                       child: PayStep(
                                         quote: s['quote'] as Json,
                                         onPay: busy ? null : (p) => _book(s, p),

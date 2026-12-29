@@ -673,7 +673,7 @@
  "paidReports": "सशुल्क अहवाल",
  "myReports": "माझे अहवाल",
  "orderReport": "हा अहवाल मागवा",
- "taxAtCheckout": "कर पुढील पायरीवर दिसेल",
+ "taxAtCheckout": "कराचा तपशील पुढील पायरीवर दिसेल",
  "chooseProfile": "कोणाचा अहवाल?",
  "noProfileForReport": "अहवालासाठी आधी जन्म तपशीलांचे प्रोफाइल जतन करा.",
  "questionShort": "प्रत्येक प्रश्न किमान ३ अक्षरांचा असावा.",
@@ -2723,6 +2723,95 @@
  "creditBuysWeb": "ही रक्कम थेट सल्लामसलतीसाठी, आणि अहवालासारख्या डिजिटल गोष्टींसाठी फक्त वेबसाइटवर वापरता येते.",
  "creditBuysPlay": "ही रक्कम थेट सल्लामसलतीसाठी, आणि अहवालासारख्या डिजिटल गोष्टींसाठी अँड्रॉइड व वेबसाइटवर वापरता येते; आयफोनवर नाही.",
  "sharePdf": "शेअर करण्यासाठी संक्षिप्त प्रत (आरोग्य, विवाह, संतती व तुमचे प्रश्न वगळून)",
+ "comingLater": "लवकरच येत आहे",
+ "choosePlanPeriod": "निवडा: दर {days} दिवसांनी",
+ "@choosePlanPeriod": {
+  "placeholders": {
+   "days": {
+    "type": "String"
+   }
+  }
+ },
+ "renewsAt": "रद्द करेपर्यंत दर {days} दिवसांनी {amount} आकारून नूतनीकरण होते.",
+ "@renewsAt": {
+  "placeholders": {
+   "days": {
+    "type": "String"
+   },
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "renewsRegular": "रद्द करेपर्यंत दर {days} दिवसांनी नूतनीकरण होते. या योजनेची नेहमीची किंमत {amount} आहे.",
+ "@renewsRegular": {
+  "placeholders": {
+   "days": {
+    "type": "String"
+   },
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "seePlans": "योजना पाहा",
+ "seeReports": "अहवाल पाहा",
+ "walletUse": "वॉलेटमधील रक्कम चॅट, कॉल आणि व्हिडिओ सल्लामसलतीसाठी वापरली जाते. आणखी कशासाठी वापरता येईल ते पैसे भरण्यापूर्वी किंमत तपशीलात दिसते.",
+ "walletNeeded": "पुढे जाण्यासाठी किमान {amount} जमा करा.",
+ "@walletNeeded": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "walletAddItem": "वॉलेटमध्ये {amount} जमा करा",
+ "@walletAddItem": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "walletHistory": "वॉलेटचे व्यवहार",
+ "walletNoHistory": "वॉलेटमध्ये अजून एकही व्यवहार नाही.",
+ "txnRecharge": "रक्कम जमा केली",
+ "txnSpend": "खर्च",
+ "txnHold": "सल्लामसलतीसाठी राखून ठेवली",
+ "txnRelease": "सल्लामसलतीनंतर परत आली",
+ "txnRefund": "परतावा",
+ "txnTakenBack": "वजा केली",
+ "txnAdjustment": "समायोजन",
+ "shareInvoice": "पावती शेअर करा",
+ "copied": "कॉपी झाले",
+ "shareCode": "कोड शेअर करा",
+ "shareCodeText": "माझा रेफरल कोड: {code}",
+ "@shareCodeText": {
+  "placeholders": {
+   "code": {
+    "type": "String"
+   }
+  }
+ },
+ "clearFilters": "सर्व काढा",
+ "notOnlineNow": "सध्या लगेच सल्लामसलतीसाठी उपलब्ध नाहीत.",
+ "walletDeducts": "दर मिनिटाला {amount} तुमच्या वॉलेटमधून वजा होतात.",
+ "@walletDeducts": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "topUpContinue": "रक्कम जमा करून पुढे जा",
+ "consentNeededHint": "कुंडली शेअर करण्यासाठी वरील संमतीवर खूण करा.",
+ "findAstrologer": "ज्योतिषी शोधा",
+ "viewAstrologer": "ज्योतिषांची माहिती पाहा",
+ "noOrders": "तुम्ही अजून काहीही मागवलेले नाही.",
+ "goToShop": "दुकानात जा",
+ "liveEmpty": "सध्या कोणतेही थेट सत्र ठरलेले नाही.",
+ "upd_addKundli": "कुंडली जोडा",
+ "upd_noQuestions": "तुमच्या खात्यात सध्या लेखी प्रश्न नाहीत. काही योजनांमध्ये ते मिळतात.",
  "p17Ai": "AI",
  "p17NotOpen": "ही सेवा अजून सुरू झालेली नाही.",
  "p17None": "अजून काही नाही.",
