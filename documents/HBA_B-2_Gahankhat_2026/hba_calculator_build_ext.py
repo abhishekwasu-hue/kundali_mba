@@ -1,12 +1,13 @@
-M=lambda size=12,**k: Font(name='Nirmala UI',size=size,**k)
 def dev(x):
     f=x
     for d,m in zip('0123456789','०१२३४५६७८९'): f=f'SUBSTITUTE({f},"{d}","{m}")'
     return f
 dt8=lambda ref: dev(f'TEXT({ref},"dd.mm.yyyy")')
-# ---------- Details sheet ----------
+amt=lambda ref: dev(f'TEXT({ref},"[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0")')
+C="'HBA Calculator'!"
+# ---------- Details ----------
 de=wb.create_sheet('Details',1)
-de['A1']='पत्रासाठी तपशील (पिवळे रकाने भरा)'; de['A1'].font=M(15,bold=True)
+de['A1']='पत्रांसाठी तपशील (पिवळे रकाने भरा)'; de['A1'].font=M(15,bold=True)
 D=[('कर्मचाऱ्याचे पूर्ण नाव','अभिषेक माणिकराव वसू'),('पत्रातील छोटे नाव','अभिषेक वसू'),('पदनाम','सहायक कक्ष अधिकारी'),
 ('विभाग','विधि व न्याय विभाग'),('कार्यालयाचा पत्ता','मंत्रालय, मुंबई ४०००३२'),
 ('मौजे (गाव)','शिंदी खुर्द'),('तालुका','चांदूर बाजार'),('जिल्हा','अमरावती'),('जमिनीचा प्रकार (वाक्यात)','वडिलोपार्जित शेतामध्ये'),
@@ -16,73 +17,104 @@ D=[('कर्मचाऱ्याचे पूर्ण नाव','अभि�
 ('स्वाक्षरीकर्त्याचे नाव','स.द.खेडेकर'),('स्वाक्षरीकर्त्याचे पदनाम','सह सचिव, विधि व न्याय विभाग'),
 ('कार्यालय – ओळ १','महाराष्ट्र शासन'),('कार्यालय – ओळ २','विधि व न्याय विभाग, मंत्रालय'),
 ('कार्यालय – ओळ ३','५ वा मजला (मुख्य), हुतात्मा राजगुरु चौक, मादाम कामा मार्ग'),('कार्यालय – ओळ ४','मुंबई-४०० ०३२'),
-('दूरध्वनी','०२२-२२०२८५००'),('ई-मेल','ljd-desk2a@mah.gov.in')]
-R={}
+('दूरध्वनी','०२२-२२०२८५००'),('ई-मेल','ljd-desk2a@mah.gov.in'),
+('गहाणखत दस्त क्रमांक',None),('गहाणखत नोंदणी दिनांक',None),
+('अर्ज कोणाला (पदनाम)','सह सचिव, विधि व न्याय विभाग'),('अर्जाचा दिनांक','=TODAY()')]
+G={}
 for i,(l,v) in enumerate(D):
     r=3+i; de.cell(r,1,l).font=M(12); c=de.cell(r,2,v); c.font=M(13,bold=True,color='0000FF'); c.fill=YEL
-    if isinstance(v,dt.date): c.number_format='dd.mm.yyyy'
-    R[l]=f"Details!$B${r}"
+    if 'दिनांक' in l: c.number_format='dd.mm.yyyy'
+    G[l]=f"Details!$B${r}"
 de.column_dimensions['A'].width=34; de.column_dimensions['B'].width=70
-de['A27']='टीप: हे तपशील दि. 28.12.2026 च्या पत्राप्रमाणे भरून ठेवले आहेत; नवीन प्रकरणासाठी बदला.'; de['A27'].font=M(10,italic=True)
-g=lambda l: R[l]
+de['A31']='टीप: हे तपशील दि. 28.12.2026 च्या पत्राप्रमाणे भरून ठेवले आहेत; नवीन प्रकरणासाठी बदला. गहाणखत दस्त क्रमांक व दिनांक नोंदणीनंतर भरा.'; de['A31'].font=M(10,italic=True)
+g=lambda l: G[l]
+blank=lambda ref: f'IF({ref}="","________",{ref})'
+blankd=lambda ref: f'IF({ref}="","________",{dt8(ref)})'
 # ---------- B-2 entries ----------
 b2=wb.create_sheet('B-2 Entries',2)
 b2['A1']='B-2 गहाणखतात भरायच्या नोंदी (आपोआप)'; b2['A1'].font=M(15,bold=True)
-b2['A2']='Values for the blanks in Clause 1 of Form B-2 – taken from the HBA Calculator sheet.'; b2['A2'].font=A(10,italic=True)
-C="'HBA Calculator'!"
-E2=[('Loan amount (Rs.)',f'={C}B4','#,##0'),
-('Principal – repayment period',f'=INT({C}B17/12)&" years "&MOD({C}B17,12)&" months ("&{C}B17&" months)"','@'),
-('Principal – number of equal monthly instalments',f'={C}B17','0'),
-('Principal – amount of each instalment (Rs.)',f'={C}B19','#,##0'),
-('Principal – last instalment (Rs.)',f'={C}B4-{C}B19*({C}B17-1)','#,##0'),
-('First instalment – month and year',f'=TEXT({C}B5,"mmmm yyyy")','@'),
-('Interest – rate per cent per annum',f'=TEXT({C}B13*100,"0.00")','@'),
-('Interest – further period after principal',f'=INT({C}B18/12)&" years "&MOD({C}B18,12)&" months ("&{C}B18&" months)"','@'),
-('Interest – number of equal monthly instalments',f'={C}B18','0'),
-('Interest – amount of each instalment (Rs.)',f'={C}B21','#,##0'),
-('Interest – last instalment (Rs.)',f'={C}B20-{C}B21*({C}B18-1)','#,##0'),
-('Total interest (Rs.)',f'={C}B20','#,##0'),
-('Total repayment period',f'=INT({C}B16/12)&" years "&MOD({C}B16,12)&" months ("&{C}B16&" months)"','@'),
-('Recovery ends (last instalment)',f'=TEXT({C}B24,"mmmm yyyy")','@'),
+b2['A2']='Values for the blanks in Clause 1 of Form B-2 – planned schedule (without extra payments).'; b2['A2'].font=A(10,italic=True)
+x=lambda k: C+X[k]
+E2=[('Loan amount (Rs.)',f'={x("L")}','#,##0'),
+('Principal – repayment period',f'=INT({x("P")}/12)&" years "&MOD({x("P")},12)&" months ("&{x("P")}&" months)"','@'),
+('Principal – number of equal monthly instalments',f'={x("P")}','0'),
+('Principal – amount of each instalment (Rs.)',f'={x("PI")}','#,##0'),
+('Principal – last instalment (Rs.)',f'={x("L")}-{x("PI")}*({x("P")}-1)','#,##0'),
+('First instalment – month and year',f'=TEXT({x("S")},"mmmm yyyy")','@'),
+('Interest – rate per cent per annum',f'=TEXT({x("R")}*100,"0.00")','@'),
+('Interest – further period after principal',f'=INT({x("I")}/12)&" years "&MOD({x("I")},12)&" months ("&{x("I")}&" months)"','@'),
+('Interest – number of equal monthly instalments',f'={x("I")}','0'),
+('Interest – amount of each instalment (Rs.)',f'={x("II")}','#,##0'),
+('Interest – last instalment (Rs.)',f'={x("TI")}-{x("II")}*({x("I")}-1)','#,##0'),
+('Total interest (Rs.)',f'={x("TI")}','#,##0'),
+('Total repayment period',f'=INT({x("N")}/12)&" years "&MOD({x("N")},12)&" months ("&{x("N")}&" months)"','@'),
+('Recovery ends (last instalment)',f'=TEXT({x("END")},"mmmm yyyy")','@'),
 ('Mouza / Taluka / District (Schedule)',f'={g("मौजे (गाव)")}&", ता. "&{g("तालुका")}&", जि. "&{g("जिल्हा")}','@'),
 ('Registration Sub-District',f'={g("दुय्यम निबंधक कार्यालय")}','@')]
 for i,(l,f,nf) in enumerate(E2):
-    r=4+i; b2.cell(r,1,l).font=A(12); c=b2.cell(r,2,f); c.font=Font(name='Nirmala UI',size=13,bold=True); c.number_format=nf
+    r=4+i; b2.cell(r,1,l).font=A(12); c=b2.cell(r,2,f); c.font=M(13,bold=True); c.number_format=nf
 b2.column_dimensions['A'].width=52; b2.column_dimensions['B'].width=48
-b2['A21']='Interest is worked out on the balance of principal each month (simple interest). Check with the accounts branch against Finance Dept circular dated 05.05.2000 before entering in the deed.'
+b2['A21']='If extra payments are entered on the calculator, the interest figures here change with them; enter the deed from the planned schedule (leave extra payment blank).'
 b2['A21'].font=A(10,italic=True); b2['A21'].alignment=Alignment(wrap_text=True); b2.merge_cells('A21:B21'); b2.row_dimensions[21].height=34
-# ---------- Letter ----------
-lt=wb.create_sheet('Letter',3)
-lt.column_dimensions['A'].width=50; lt.column_dimensions['B'].width=50
+# ---------- letter writer ----------
+def letter(name,title,rows):
+    lt=wb.create_sheet(name)
+    lt.column_dimensions['A'].width=50; lt.column_dimensions['B'].width=50
+    r=1
+    for item in rows:
+        if item[0]=='SPLIT':
+            a=lt.cell(r,1,item[1]); b=lt.cell(r,2,item[2]); a.font=M(12); b.font=M(12); b.alignment=Alignment(horizontal='right'); lt.row_dimensions[r].height=22
+        else:
+            f,st,h=item
+            c=lt.cell(r,1,f if f else None); lt.merge_cells(start_row=r,start_column=1,end_row=r,end_column=2)
+            c.font=M(12,bold=st in('b','cb'))
+            c.alignment=Alignment(horizontal={'c':'center','cb':'center','r':'right'}.get(st,'justify' if h>=40 else 'left'),wrap_text=True,vertical='top')
+            lt.row_dimensions[r].height=h
+        r+=1
+    lt.page_setup.paperSize=lt.PAPERSIZE_A4; lt.page_setup.fitToWidth=1; lt.page_setup.fitToHeight=1; lt.sheet_properties.pageSetUpPr.fitToPage=True
+    lt.page_margins.left=lt.page_margins.right=0.6; lt.print_area=f'A1:B{r-1}'
+    return lt
 full=f'"श्री. "&{g("कर्मचाऱ्याचे पूर्ण नाव")}'; short=f'"श्री. "&{g("पत्रातील छोटे नाव")}'; desig=g('पदनाम')
-L=[ # (formula, style, merged, height)
- (f'={g("कार्यालय – ओळ १")}','c',22),(f'={g("कार्यालय – ओळ २")}','c',22),(f'={g("कार्यालय – ओळ ३")}','c',22),(f'={g("कार्यालय – ओळ ४")}','c',22),
+memo=f'{g("विभाग")}&"ाचे शासन ज्ञापन क्र."&{g("मंजुरी ज्ञापन क्रमांक")}&" दि."&{dt8(g("मंजुरी ज्ञापन दिनांक"))}'
+# 1. mortgage registration letter (format: letter dated 28.12.2026)
+letter('Letter - Mortgage',None,[
+ (f'={g("कार्यालय – ओळ १")}','cb',22),(f'={g("कार्यालय – ओळ २")}','cb',22),(f'={g("कार्यालय – ओळ ३")}','c',22),(f'={g("कार्यालय – ओळ ४")}','c',22),
  ('SPLIT',f'="दूरध्वनी क्रमांक: "&{g("दूरध्वनी")}',f'="Email: "&{g("ई-मेल")}'),
  ('SPLIT',f'="क्रमांक :"&{g("पत्र क्रमांक")}',f'="दिनांक : "&{dt8(g("पत्र दिनांक"))}'),
  ('','l',10),('="प्रति,"','l',20),('="सह. दुय्यम निबंधक,"','l',20),(f'={g("दुय्यम निबंधक कार्यालय")}&"."','l',20),
  (f'="("&{short}&", "&{desig}&" यांच्या मार्फत)"','l',20),('','l',10),
  ('="           विषय:-  गहाणखत पंजीबध्द करुन देणेबाबत."','b',22),
- (f'="           संदर्भ:-  १) "&{g("विभाग")}&"ाचे शासन ज्ञापन क्र."&{g("मंजुरी ज्ञापन क्रमांक")}&" दि."&{dt8(g("मंजुरी ज्ञापन दिनांक"))}','l',40),
- ('','l',10),('="महोदय,"','l',20),
+ (f'="           संदर्भ:-  १) "&{memo}','l',40),('','l',10),('="महोदय,"','l',20),
  (f'="          "&{g("विभाग")}&", मंत्रालय येथे कार्यरत असणारे, "&{full}&", यांना संदर्भांकीत क्र.१ वरील दिनांक "&{dt8(g("मंजुरी ज्ञापन दिनांक"))}&" च्या ज्ञापनान्वये मौजे "&{g("मौजे (गाव)")}&", ता. "&{g("तालुका")}&", जि."&{g("जिल्हा")}&" येथील स्वत:च्या "&{g("जमिनीचा प्रकार (वाक्यात)")}&" घराचे बांधकाम करण्यासाठी घरबांधणी अग्रिमासाठी निधी वितरित करण्यास मंजूरी देण्यात आलेली आहे."','l',62),
  (f'="०२.       मुंबई वित्तीय नियम, १९५९ मधील तरतूदीनुसार मंजूर घरबांधणी अग्रिम रकमेच्या ३० टक्के इतकी रक्कम अर्जदाराने शासकीय कर्मचाऱ्याच्या मालकीच्या जमिनीसह त्यावर बांधल्या जाणाऱ्या घराचे \'B-2\' या नमुन्यातील गहाणपत्र शासनाच्या बाजूने करुन दिल्यावर देय असेल त्यामुळे "&{full}&", "&{desig}&" यांनी जमीनसह त्यावर बांधलेले घर शासनाकडे गहाण ठेवणे गरजेचे असून यासंदर्भात आपल्या कार्यालयात गहाणखत दस्त नोंदणी करावयाचा आहे. सदर दस्त मा. राज्यपाल, महाराष्ट्र राज्य यांचे वतीने निम्नस्वाक्षरीकार यांनी निष्पादित केलेला आहे."','l',96),
  (f'="०३.       भारतीय नोंदणी अधिनियम, १९०८ मधील कलम ८८ नुसार निम्नस्वाक्षरीकार यांनी नोंदणी अधिकाऱ्यासमोर दस्त नोंदणी साठी उपस्थित राहण्यापासून सूट आहे. त्यानुषंगाने "&{short}&", "&{desig}&" यांच्या मालमत्तेचे (जमीनसह घराचे) विहित नमुन्यातील गहाणखत दस्त पंजीबध्द करुन द्यावे, ही विनंती."','l',62),
- ('','l',30),(f'="("&{g("स्वाक्षरीकर्त्याचे नाव")}&")"','r',20),(f'={g("स्वाक्षरीकर्त्याचे पदनाम")}','r',20),('','l',10),
- ('="प्रत ,"','l',20),
+ ('','l',30),(f'="("&{g("स्वाक्षरीकर्त्याचे नाव")}&")"','r',20),(f'={g("स्वाक्षरीकर्त्याचे पदनाम")}','r',20),('','l',10),('="प्रत ,"','l',20),
  (f'="१) "&{short}&", "&{desig}&", "&{g("विभाग")}&", "&{g("कार्यालयाचा पत्ता")}','l',22),
  ('="          आपणास कळविण्यात येते की, आपण जमीनसह घर गहाण ठेवण्याकरीता विहित नमुन्यातील गहाणखत पंजीबध्द करुन  शासनास तात्काळ सादर करावे. तसेच,  रक्कम घेतल्यानंतर अग्रिम ज्या कारणास्तव मंजूर केले त्याच कारणासाठी खर्च केले आहे, याबाबतचे पुरावे सादर करावेत."','l',60),
- ('="२) निवडनस्ती"','l',20)]
-r=1
-for item in L:
-    if item[0]=='SPLIT':
-        a=lt.cell(r,1,item[1]); b=lt.cell(r,2,item[2]); a.font=M(12); b.font=M(12); b.alignment=Alignment(horizontal='right')
-        lt.row_dimensions[r].height=22
-    else:
-        f,st,h=item
-        c=lt.cell(r,1,f if f else None); lt.merge_cells(start_row=r,start_column=1,end_row=r,end_column=2)
-        c.font=M(12,bold=(st=='b' or (st=='c' and r<=2)))
-        c.alignment=Alignment(horizontal={'c':'center','r':'right'}.get(st,'justify' if h>=40 else 'left'),wrap_text=True,vertical='top')
-        lt.row_dimensions[r].height=h
-    r+=1
-lt.page_setup.paperSize=lt.PAPERSIZE_A4; lt.page_setup.fitToWidth=1; lt.page_setup.fitToHeight=1; lt.sheet_properties.pageSetUpPr.fitToPage=True
-lt.page_margins.left=lt.page_margins.right=0.6; lt.print_area=f'A1:B{r-1}'
+ ('="२) निवडनस्ती"','l',20)])
+# employee application header
+def head(subject):
+    return [('SPLIT',f'={full}',f'="दिनांक : "&{dt8(g("अर्जाचा दिनांक"))}'),(f'={desig}&", "&{g("विभाग")}','l',20),(f'={g("कार्यालयाचा पत्ता")}','l',20),('','l',12),
+            ('="प्रति,"','l',20),(f'={g("अर्ज कोणाला (पदनाम)")}&","','l',20),(f'={g("विभाग")}&", "&{g("कार्यालयाचा पत्ता")}','l',20),('','l',12),
+            (f'="           विषय:-  {subject}"','b',22),(f'="           संदर्भ:-  १) "&{memo}','l',40),('','l',10),('="महोदय,"','l',20)]
+sign=[('','l',30),('="आपला विश्वासू,"','r',20),('','l',30),(f'="("&{g("कर्मचाऱ्याचे पूर्ण नाव")}&")"','r',20),(f'={desig}','r',20)]
+mort=f'"नोंदणीकृत गहाणखत दस्त क्र. "&{blank(g("गहाणखत दस्त क्रमांक"))}&", दि. "&{blankd(g("गहाणखत नोंदणी दिनांक"))}&" (दुय्यम निबंधक, "&{g("दुय्यम निबंधक कार्यालय")}&")"'
+# 2. instalment demand
+lt2=letter('Letter - Instalment',None, head('घरबांधणी अग्रिमाचा पुढील हप्ता मिळणेबाबत.')+[
+ (f'="          उपरोक्त संदर्भीय ज्ञापनान्वये मला मौजे "&{g("मौजे (गाव)")}&", ता. "&{g("तालुका")}&", जि. "&{g("जिल्हा")}&" येथील घराच्या बांधकामासाठी रु. "&{amt(x("L"))}&" इतका घरबांधणी अग्रिम मंजूर झाला आहे. त्यापैकी आतापर्यंत रु. "&{amt("SUM("+C+"$C$15:INDEX("+C+"$C$15:$C$17,$B$29-1))")}&" इतकी रक्कम प्राप्त झाली आहे. घर व जमीन यांचे B-2 नमुन्यातील गहाणखत शासनाच्या बाजूने करून दिले आहे ("&{mort}&")."','l',96),
+ (f'="०२.       घराचे बांधकाम "&IF($B$29=2,"जोते (plinth) पातळीपर्यंत","छताच्या (roof) पातळीपर्यंत")&" पूर्ण झाले आहे. तरी अग्रिमाचा "&IF($B$29=2,"दुसरा","तिसरा")&" हप्ता रु. "&{amt("INDEX("+C+"$C$15:$C$17,$B$29)")}&" मंजूर करून वितरित करावा, ही विनंती."','l',62),
+ ('="सोबत: १) बांधकामाच्या प्रगतीबाबत सक्षम अभियंत्याचे प्रमाणपत्र  २) बांधकामाची छायाचित्रे  ३) नोंदणीकृत गहाणखताची प्रत"','l',40)]+sign)
+lt2['A29']='हप्ता क्रमांक (2 किंवा 3) →'; lt2['B29']=2; 
+for c in ('B29',): lt2[c].fill=YEL; lt2[c].font=M(13,bold=True,color='0000FF')
+lt2['A29'].font=M(10,italic=True)
+dv3=DataValidation(type='list',formula1='"2,3"'); lt2.add_data_validation(dv3); dv3.add('B29')
+# 3. utilisation proof
+letter('Letter - Utilisation',None, head('घरबांधणी अग्रिमाच्या विनियोगाचे पुरावे सादर करणेबाबत.')+[
+ (f'="          उपरोक्त संदर्भीय ज्ञापनान्वये मला मंजूर झालेल्या रु. "&{amt(x("L"))}&" इतक्या घरबांधणी अग्रिमापैकी प्राप्त झालेली रु. "&{amt(C+"$C$18")}&" इतकी संपूर्ण रक्कम मौजे "&{g("मौजे (गाव)")}&", ता. "&{g("तालुका")}&", जि. "&{g("जिल्हा")}&" येथील घराच्या बांधकामासाठीच, म्हणजे अग्रिम ज्या कारणासाठी मंजूर झाला त्याच कारणासाठी, खर्च करण्यात आली आहे."','l',80),
+ (f'="०२.       याबाबतचे पुरावे सोबत सादर करीत आहे. कृपया ते अभिलेखावर घ्यावेत, ही विनंती."','l',40),
+ (f'="सोबत: १) "&{mort}&" ची प्रत  २) बांधकाम पूर्णत्व / प्रगती प्रमाणपत्र  ३) खर्चाची देयके / पावत्या  ४) घराची छायाचित्रे"','l',40)]+sign)
+# 4. no dues & mortgage release
+letter('Letter - No Dues',None, head('घरबांधणी अग्रिमाची संपूर्ण परतफेड झाल्याने थकबाकी नसल्याचे प्रमाणपत्र देणे व गहाणखत मुक्त करणेबाबत.')+[
+ (f'="          उपरोक्त संदर्भीय ज्ञापनान्वये मला मंजूर झालेल्या रु. "&{amt(x("L"))}&" इतक्या घरबांधणी अग्रिमाची मुद्दल रक्कम व त्यावरील व्याज रु. "&{amt(x("TI"))}&" अशी एकूण रु. "&{amt(x("TR"))}&" इतकी रक्कम माझ्या वेतनातून "&{dev('TEXT('+x("S")+',"mm/yyyy")')}&" ते "&{dev('TEXT('+x("END")+',"mm/yyyy")')}&" या कालावधीत मासिक हप्त्यांद्वारे वसूल झाली आहे."','l',80),
+ (f'="०२.       तरी अग्रिमाची थकबाकी नसल्याचे प्रमाणपत्र (No Dues Certificate) द्यावे, तसेच "&{mort}&" अन्वये शासनाकडे गहाण असलेले घर व जमीन गहाणमुक्त करण्यासाठी आवश्यक पुनर्हस्तांतरण (re-conveyance) दस्त निष्पादित करावा, ही विनंती."','l',80),
+ ('="सोबत: वसुलीचा तपशील (वेतन देयक / कोषागार वसुली विवरणपत्र)"','l',22)]+sign)
