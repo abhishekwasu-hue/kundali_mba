@@ -56,6 +56,29 @@ void main() {
     }
   });
 
+  test('text on every container of the scheme meets WCAG AA', () {
+    for (final brightness in Brightness.values) {
+      final s = buildScheme(brightness);
+      for (final (ink, background) in [
+        (s.onPrimaryContainer, s.primaryContainer),
+        (s.onSecondaryContainer, s.secondaryContainer),
+        (s.onTertiaryContainer, s.tertiaryContainer),
+        (s.onErrorContainer, s.errorContainer),
+        (s.onSurface, s.surfaceContainer),
+        (s.onSurface, s.surfaceContainerHigh),
+        (s.onSurface, s.surfaceContainerHighest),
+        (s.onSurfaceVariant, s.surfaceContainer),
+        (s.onSurfaceVariant, s.surfaceContainerHighest),
+        (s.onInverseSurface, s.inverseSurface),
+        (s.inversePrimary, s.inverseSurface),
+        (s.onError, s.error),
+        (s.onSecondary, s.secondary),
+      ]) {
+        expect(contrast(ink, background), greaterThanOrEqualTo(4.5), reason: '$brightness $ink on $background');
+      }
+    }
+  });
+
   test('planet positions follow the North and South Indian layouts', () {
     final data = {
       'lagna_sign': 11,
