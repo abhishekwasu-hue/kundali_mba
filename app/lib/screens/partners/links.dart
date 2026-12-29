@@ -8,7 +8,9 @@ import '../trust/trust.dart' show quietProvider;
 
 /// Home page entry points of the services, family pages and trust pages; a module that is off has none.
 class ServiceLinks extends ConsumerWidget {
-  const ServiceLinks({super.key});
+  const ServiceLinks({super.key, this.title});
+
+  final String? title;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +28,7 @@ class ServiceLinks extends ConsumerWidget {
     ];
     if (entries.isEmpty) return const SizedBox.shrink();
     return Panel(
+      title: title,
       child: Column(
         children: [
           for (final (icon, title, path) in entries)

@@ -61,7 +61,9 @@ String itemKey(String kind, Object? id) {
 
 /// The entries to money screens: nothing for a module that is off, unless the account already holds something there.
 class MoneyLinks extends ConsumerWidget {
-  const MoneyLinks({super.key});
+  const MoneyLinks({super.key, this.title});
+
+  final String? title;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,6 +96,7 @@ class MoneyLinks extends ConsumerWidget {
     ];
     if (entries.isEmpty) return const SizedBox.shrink();
     return Panel(
+      title: title,
       child: Column(
         children: [
           for (final (icon, title, path) in entries)

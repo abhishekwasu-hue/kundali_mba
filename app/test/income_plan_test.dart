@@ -9,6 +9,7 @@ import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
 import 'package:kundli/screens/income_plan.dart';
 import 'package:kundli/state.dart';
+import 'package:kundli/widgets/data_rows.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -69,7 +70,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(sent!['monthly_return'], 0.02);
       expect(sent!['reinvest_share'], 0.5);
-      expect(find.byType(DataTable), findsOneWidget);
+      expect(find.byType(ResponsiveTable), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

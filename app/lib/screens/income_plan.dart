@@ -5,6 +5,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/data_rows.dart';
 
 /// A number as a person types it: Devanagari digits and thousands separators are accepted.
 double? parseAmount(String text) {
@@ -50,7 +51,26 @@ class _IncomePlanScreenState extends ConsumerState<IncomePlanScreen> with Busy {
   };
   final _spans = <Map<String, String>>[];
   Map<String, dynamic>? _plan;
-  bool _invalid = false;
+  bool _invalid = false, _tried = false;
+
+  /// What is wrong with one box, once Calculate has been pressed.
+  String? _problem(Map<String, String> into, String key) {
+    if (!_tried) return null;
+    final l = context.l;
+    if (key == 'start' || key == 'end') {
+      final month = parseMonth(into[key] ?? '');
+      if (month == null) return l.incomeErrMonth;
+      final start = parseMonth(into['start'] ?? '');
+      return key == 'end' && start != null && month.compareTo(start) <= 0 ? l.incomeErrEnd : null;
+    }
+    final n = parseAmount(into[key] ?? '');
+    return switch (key) {
+      'capital' || 'monthly_topup' => n == null || n < 0 ? l.incomeErrAmount : null,
+      'monthly_return' => n == null || n.abs() > 100 ? l.incomeErrReturn : null,
+      'reinvest_share' => n == null || n < 0 || n > 100 ? l.incomeErrShare : null,
+      _ => n == null || n.round() < 1 || n.round() > 120 ? l.incomeErrMonths : null,
+    };
+  }
 
   /// What is sent, or null when a box does not hold a usable value.
   Map<String, dynamic>? _request() {
@@ -82,6 +102,7 @@ class _IncomePlanScreenState extends ConsumerState<IncomePlanScreen> with Busy {
   Future<void> _calculate() async {
     final body = _request();
     setState(() {
+      _tried = true;
       _invalid = body == null;
       if (body == null) _plan = null;
     });
@@ -98,10 +119,42 @@ class _IncomePlanScreenState extends ConsumerState<IncomePlanScreen> with Busy {
       key: ValueKey('income-$key-${identityHashCode(into)}'),
       initialValue: into[key],
       keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-      decoration: InputDecoration(labelText: label, floatingLabelBehavior: FloatingLabelBehavior.always),
-      onChanged: (v) => into[key] = v,
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: _problem(into, key),
+        errorMaxLines: 3,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+      ),
+      onChanged: (v) {
+        into[key] = v;
+        if (_tried) setState(() {});
+      },
     ),
   );
+
+  /// A month picked by name, for ten years ahead; nobody has to type a date.
+  Widget _month(Map<String, String> into, String key, String label, String lang) {
+    final now = DateTime.now();
+    return SizedBox(
+      width: 260,
+      child: DropdownButtonFormField<String>(
+        key: ValueKey('income-$key-${identityHashCode(into)}'),
+        initialValue: into[key],
+        isExpanded: true,
+        menuMaxHeight: 360,
+        decoration: InputDecoration(labelText: label, errorText: _problem(into, key), errorMaxLines: 3),
+        items: [
+          for (var i = 0; i <= 120; i++)
+            if (DateTime(now.year, now.month + i) case final m)
+              DropdownMenuItem(
+                value: '${m.year}-${'${m.month}'.padLeft(2, '0')}',
+                child: Text('${term('months', m.month, lang)} ${digits(m.year, lang)}'),
+              ),
+        ],
+        onChanged: (v) => setState(() => into[key] = v!),
+      ),
+    );
+  }
 
   Widget _result(BuildContext context, AppLocalizations l, String lang) {
     String money(Object? v) => digits(grouped(v as num), lang);
@@ -115,27 +168,20 @@ class _IncomePlanScreenState extends ConsumerState<IncomePlanScreen> with Busy {
             l.incomeTotals(money(totals['closing']), money(totals['taken_out']), money(totals['added'])),
             style: context.text.titleMedium,
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: DataTable(
-              columnSpacing: 20,
-              columns: [
-                for (final h in [l.incomeMonth, l.incomeOpening, l.incomeProfit, l.incomeTaken, l.incomeClosing])
-                  DataColumn(label: Text(h)),
-              ],
-              rows: [
-                for (final m in months)
-                  DataRow(
-                    cells: [
-                      DataCell(Text(digits('${m['date']}'.substring(0, 7), lang))),
-                      DataCell(Text(money(m['opening']))),
-                      DataCell(Text(money(m['profit']))),
-                      DataCell(Text(money(m['taken_out']))),
-                      DataCell(Text(money(m['closing']))),
-                    ],
-                  ),
-              ],
-            ),
+          const SizedBox(height: 8),
+          ResponsiveTable(
+            head: [l.incomeMonth, l.incomeOpening, l.incomeProfit, l.incomeTaken, l.incomeClosing],
+            rows: [
+              for (final m in months)
+                [
+                  if (DateTime.parse('${m['date']}') case final date)
+                    '${term('months', date.month, lang)} ${digits(date.year, lang)}',
+                  money(m['opening']),
+                  money(m['profit']),
+                  money(m['taken_out']),
+                  money(m['closing']),
+                ],
+            ],
           ),
         ],
       ),
@@ -151,6 +197,7 @@ class _IncomePlanScreenState extends ConsumerState<IncomePlanScreen> with Busy {
       back: '/kundlis',
       title: l.incomeTitle,
       child: PageBody(
+        maxWidth: 900,
         children: [
           Panel(
             child: Column(
@@ -178,9 +225,14 @@ class _IncomePlanScreenState extends ConsumerState<IncomePlanScreen> with Busy {
                       spacing: 12,
                       runSpacing: 12,
                       children: [
-                        _field(span, 'start', l.incomeFrom, width: 160),
-                        _field(span, 'end', l.incomeTo, width: 160),
+                        _month(span, 'start', l.incomeFrom, lang),
+                        _month(span, 'end', l.incomeTo, lang),
                         _field(span, 'monthly_return', l.incomeReturn),
+                        TextButton.icon(
+                          onPressed: () => setState(() => _spans.remove(span)),
+                          icon: const Icon(Icons.delete_outline),
+                          label: Text(l.remove),
+                        ),
                       ],
                     ),
                   ),

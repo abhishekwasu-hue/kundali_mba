@@ -609,13 +609,13 @@ abstract class AppLocalizations {
   /// No description provided for @incomeFrom.
   ///
   /// In en, this message translates to:
-  /// **'From (YYYY-MM)'**
+  /// **'From month'**
   String get incomeFrom;
 
   /// No description provided for @incomeTo.
   ///
   /// In en, this message translates to:
-  /// **'Up to (YYYY-MM)'**
+  /// **'Up to month'**
   String get incomeTo;
 
   /// No description provided for @incomeCalculate.
@@ -13811,6 +13811,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Brihat Parashara Hora Shastra, the houses (ch. 7)'**
   String get p17Cite_house;
+
+  /// No description provided for @tabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get tabSummary;
+
+  /// No description provided for @tabChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart and planets'**
+  String get tabChart;
+
+  /// No description provided for @tabDasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasha and transits'**
+  String get tabDasha;
+
+  /// No description provided for @tabGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance'**
+  String get tabGuidance;
+
+  /// No description provided for @cardMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Full guidance'**
+  String get cardMore;
+
+  /// No description provided for @cardLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get cardLess;
+
+  /// No description provided for @fixHighlighted.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the highlighted details.'**
+  String get fixHighlighted;
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// No description provided for @discardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes have not been saved.'**
+  String get discardMessage;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOf(String step, String total);
+
+  /// No description provided for @stepOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · everything here is optional'**
+  String stepOptional(String step, String total);
+
+  /// No description provided for @pickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get pickTime;
+
+  /// No description provided for @questionTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 3 letters.'**
+  String get questionTooShort;
+
+  /// No description provided for @enterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name.'**
+  String get enterName;
+
+  /// No description provided for @incomeErrAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount of 0 or more.'**
+  String get incomeErrAmount;
+
+  /// No description provided for @incomeErrReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from -100 to 100.'**
+  String get incomeErrReturn;
+
+  /// No description provided for @incomeErrShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 0 to 100.'**
+  String get incomeErrShare;
+
+  /// No description provided for @incomeErrMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 120 months.'**
+  String get incomeErrMonths;
+
+  /// No description provided for @incomeErrMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month.'**
+  String get incomeErrMonth;
+
+  /// No description provided for @incomeErrEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month after the start.'**
+  String get incomeErrEnd;
+
+  /// No description provided for @progressSafeToLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this page. The kundli will be in My kundlis.'**
+  String get progressSafeToLeave;
+
+  /// No description provided for @progressSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual.'**
+  String get progressSlow;
+
+  /// No description provided for @homeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and services'**
+  String get homeFamily;
+
+  /// No description provided for @homeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking and buying'**
+  String get homeBuy;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

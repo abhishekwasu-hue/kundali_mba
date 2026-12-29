@@ -5,7 +5,7 @@ import 'common.dart';
 
 /// The guidance card of a weak point (change order 15, K2): what, why, daily life, what it can delay, what to do,
 /// what improves it. The text is the server's; the headings follow the language of the widgets around it.
-class FactorCardView extends StatelessWidget {
+class FactorCardView extends StatefulWidget {
   const FactorCardView({super.key, required this.card});
 
   final Map<String, dynamic> card;
@@ -17,8 +17,26 @@ class FactorCardView extends StatelessWidget {
   ];
 
   @override
+  State<FactorCardView> createState() => _FactorCardState();
+}
+
+/// Below this widget a card shows what the point is and keeps the rest behind a button.
+class FoldCards extends InheritedWidget {
+  const FoldCards({super.key, required super.child});
+
+  @override
+  bool updateShouldNotify(FoldCards old) => false;
+}
+
+class _FactorCardState extends State<FactorCardView> {
+  bool _open = false;
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final card = widget.card;
+    final folds = context.dependOnInheritedWidgetOfExactType<FoldCards>() != null;
+    final full = !folds || _open;
     final compact = card['compact'] == true;
     final practice = card['practice'] as Map<String, dynamic>?;
     final source = '${card['source'] ?? ''}';
@@ -43,18 +61,29 @@ class FactorCardView extends StatelessWidget {
         children: [
           part(card['mixed'] == true ? l.karmaCardWatch : l.karmaCardWhat, '${card['what']}'),
           if (source.isNotEmpty) Text('${l.dpSource}: $source', style: context.text.bodySmall),
-          if (!compact) ...[
+          if (full && !compact) ...[
             part(l.karmaCardWhy, '${card['why']}'),
             part(l.karmaCardDaily, '${card['daily']}'),
             part(l.karmaCardReduces, '${card['reduces']}'),
           ],
-          part(l.karmaCardActions, (card['actions'] as List).map((a) => '• $a').join('\n')),
-          if (practice != null) part(l.karmaCardPractice, '${practice['text']} (${practice['source']})'),
-          if (!compact) part(l.karmaCardImproves, '${card['improves']}'),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text('${card['closing']}', style: const TextStyle(fontStyle: FontStyle.italic)),
-          ),
+          if (full) ...[
+            part(l.karmaCardActions, (card['actions'] as List).map((a) => '• $a').join('\n')),
+            if (practice != null) part(l.karmaCardPractice, '${practice['text']} (${practice['source']})'),
+            if (!compact) part(l.karmaCardImproves, '${card['improves']}'),
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text('${card['closing']}', style: const TextStyle(fontStyle: FontStyle.italic)),
+            ),
+          ],
+          if (folds)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _open = !_open),
+                icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
+                label: Text(_open ? l.cardLess : l.cardMore),
+              ),
+            ),
         ],
       ),
     );

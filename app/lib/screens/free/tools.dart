@@ -22,6 +22,7 @@ class _ProfilePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => Shell(
     title: title,
+    back: '/profiles/$id',
     child: PageBody(
       maxWidth: 700,
       children: [
@@ -209,7 +210,7 @@ class _ChartsState extends ConsumerState<ChartsScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
-    String name(int d) => d == 0 ? l.chalitChart : '${l.division} D${digits(d, lang)}';
+    String name(int d) => d == 0 ? l.chalitChart : vargaName(d, lang);
     return _ProfilePage(
       id: widget.id,
       title: l.chartViewer,

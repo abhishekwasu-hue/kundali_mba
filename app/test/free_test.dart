@@ -253,7 +253,7 @@ void main() {
     for (final (path, text) in [
       ('/profiles/p1/varshaphal', 'Doc title'),
       ('/profiles/p1/alerts', 'Doc title'),
-      ('/profiles/p1/charts', 'Division D9'),
+      ('/profiles/p1/charts', 'Navamsha (D9)'),
       ('/festivals', 'Doc title'),
       ('/learn', 'Houses'),
       ('/learn/houses', 'Text.'),
