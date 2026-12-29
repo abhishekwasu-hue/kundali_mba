@@ -1851,6 +1851,7 @@
  "book_chapter": "ch.",
  "book_verse": "v.",
  "book_and": "and",
+ "loading": "Loading",
  "web_notFound": "This page was not found.",
  "uploadTitle": "Explain my kundli",
  "uploadIntro": "If you already have a kundli, add its photo or PDF and get it explained in plain words. The file is kept encrypted on our server, is not sent anywhere else, and you can delete it at any time.",

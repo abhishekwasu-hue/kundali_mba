@@ -4684,6 +4684,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get book_and => 'and';
 
   @override
+  String get loading => 'Loading';
+
+  @override
   String get web_notFound => 'This page was not found.';
 
   @override

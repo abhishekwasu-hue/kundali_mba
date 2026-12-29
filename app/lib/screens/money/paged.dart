@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/error_notice.dart';
 
 /// A newest-first `items` / `next_cursor` list of the account, a page at a time.
 class PagedList extends ConsumerStatefulWidget {
@@ -54,11 +55,9 @@ class _PagedListState extends ConsumerState<PagedList> with Busy {
   Widget build(BuildContext context) {
     final l = context.l;
     if (_error != null) {
-      return Notice(
-        icon: Icons.cloud_off_outlined,
-        message: context.message(_error!),
-        action: l.retry,
-        onAction: () {
+      return ErrorNotice(
+        error: _error!,
+        onRetry: () {
           setState(() => _error = null);
           _more();
         },

@@ -1391,6 +1391,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'book_chapter' => l.book_chapter,
       'book_verse' => l.book_verse,
       'book_and' => l.book_and,
+      'loading' => l.loading,
       'web_notFound' => l.web_notFound,
       'uploadTitle' => l.uploadTitle,
       'uploadIntro' => l.uploadIntro,

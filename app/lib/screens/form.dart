@@ -651,6 +651,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         ? Navigator.pop(context)
         : context.go('/');
     final page = Shell(
+      handlesBack: false,
       title: titles[step],
       child: Column(
         children: [

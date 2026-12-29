@@ -1859,6 +1859,7 @@ book_brihat_jataka: ["बृहज्जातक", "बृहज्जातक
 book_chapter: ["अध्याय", "अध्याय", "ch."]
 book_verse: ["श्लोक", "श्लोक", "v."]
 book_and: ["आणि", "और", "and"]
+loading: ["लोड होत आहे", "लोड हो रहा है", "Loading"]
 web_notFound: ["हे पान सापडले नाही.", "यह पन्ना नहीं मिला।", "This page was not found."]
 # -- module upload: the person's own kundli, explained --
 uploadTitle: ["माझी कुंडली समजावून द्या", "मेरी कुंडली समझाइए", "Explain my kundli"]

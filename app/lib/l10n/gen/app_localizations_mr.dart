@@ -4677,6 +4677,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get book_and => 'आणि';
 
   @override
+  String get loading => 'लोड होत आहे';
+
+  @override
   String get web_notFound => 'हे पान सापडले नाही.';
 
   @override

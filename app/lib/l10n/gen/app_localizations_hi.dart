@@ -4678,6 +4678,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get book_and => 'और';
 
   @override
+  String get loading => 'लोड हो रहा है';
+
+  @override
   String get web_notFound => 'यह पन्ना नहीं मिला।';
 
   @override

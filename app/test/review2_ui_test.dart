@@ -174,7 +174,7 @@ void main() {
       expectWholeWords(tester, find.text(text).first);
     }
     await open(tester, '/astrologer', size: const Size(360, 2400), scale: 1.3);
-    expectWholeWords(tester, find.descendant(of: find.byType(AppBar), matching: find.byType(FittedBox)));
+    expectWholeWords(tester, find.byKey(const ValueKey('appTitle')));
   });
 
   testWidgets('V2-S1: without a birth time the chart viewer opens D1, not an error', (tester) async {
@@ -183,11 +183,7 @@ void main() {
       if (path == '/profiles/p1/vargas/9') return http.Response('{"detail": "birthTimeNeeded"}', 422);
       if (path == '/profiles/p1/vargas/1') {
         return http.Response(
-          jsonEncode({
-            'time_unknown': true,
-            'lagna_sign': 0,
-            'planets_by_sign': List.generate(12, (i) => <Object>[]),
-          }),
+          jsonEncode({'time_unknown': true, 'lagna_sign': 0, 'planets_by_sign': List.generate(12, (i) => <Object>[])}),
           200,
           headers: {'content-type': 'application/json; charset=utf-8'},
         );

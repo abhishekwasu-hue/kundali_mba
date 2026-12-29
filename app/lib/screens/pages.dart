@@ -12,6 +12,7 @@ import '../generated/strings.g.dart';
 import '../server.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/error_notice.dart';
 import 'free/entry.dart';
 import 'free/panchang.dart';
 import 'place_field.dart';
@@ -46,12 +47,7 @@ class _LoaderState<T> extends State<Loader<T>> {
     future: _future,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return Notice(
-          icon: Icons.cloud_off_outlined,
-          message: context.message(snapshot.error!),
-          action: context.l.retry,
-          onAction: () => setState(() => _future = widget.load()),
-        );
+        return ErrorNotice(error: snapshot.error!, onRetry: () => setState(() => _future = widget.load()));
       }
       if (snapshot.connectionState != ConnectionState.done) return const Skeleton(rows: 3);
       return widget.builder(context, snapshot.data as T);

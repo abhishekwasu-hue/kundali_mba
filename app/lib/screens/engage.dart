@@ -8,6 +8,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/error_notice.dart';
 import '../widgets/factor_card.dart';
 import 'consult/common.dart';
 import 'pages.dart';
@@ -185,7 +186,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
           Text(l.askAutomated),
           const SizedBox(height: 12),
           if (_error != null)
-            Notice(icon: Icons.cloud_off_outlined, message: context.message(_error!), action: l.retry, onAction: _load)
+            ErrorNotice(error: _error!, onRetry: _load)
           else if (status == null)
             const Skeleton(rows: 3)
           else ...[

@@ -73,12 +73,18 @@ Page<void> _page(BuildContext context, GoRouterState state, Widget child) =>
         transitionsBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
       );
 
-GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
+GoRouter buildRouter({bool serverSetup = false}) {
+  // the address follows screens opened with `push` too, so that a reload or a shared link comes back to them
+  GoRouter.optionURLReflectsImperativeAPIs = true;
+  return _router(serverSetup);
+}
+
+GoRouter _router(bool serverSetup) => GoRouter(
   // an unknown address gets a translated page with the usual navigation
   errorBuilder: (context, state) => Shell(
     child: Notice(
       icon: Icons.explore_off_outlined,
-      message: context.l.somethingWrong,
+      message: context.l.web_notFound,
       action: context.l.home,
       onAction: () => context.go('/'),
     ),
