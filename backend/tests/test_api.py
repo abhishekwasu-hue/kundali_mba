@@ -214,9 +214,11 @@ def test_income_plan_is_arithmetic_on_the_user_numbers(client):
 def test_place_search_names_district_state_and_country_in_the_readers_language(client):
     base = {"country": "IN", "state": "Maharashtra", "district": "Pune", "latitude": 18.52, "longitude": 73.86}
     with db.session() as s:
-        s.execute(insert(db.Place), [base | {"id": 1, "name": "Pune", "name_mr": "पुणे", "population": 3000000},
-                                     base | {"id": 2, "name": "Baramati", "name_mr": "बारामती", "population": 50000}])  # fmt: skip
-        s.execute(insert(db.PlaceName), [{"name_norm": "pune", "place_id": 1}, {"name_norm": "baramati", "place_id": 2}])
+        pune = {"id": 1, "name": "Pune", "name_mr": "पुणे", "population": 3000000}
+        baramati = {"id": 2, "name": "Baramati", "name_mr": "बारामती", "population": 50000}
+        s.execute(insert(db.Place), [base | pune, base | baramati])
+        names = [("pune", 1), ("baramati", 2)]
+        s.execute(insert(db.PlaceName), [{"name_norm": n, "place_id": i} for n, i in names])
         s.commit()
     found = client.post("/api/v1/places/search?q=bara&lang=mr").json()["results"][0]
     assert (found["district_local"], found["state_local"], found["country_local"]) == ("पुणे", "महाराष्ट्र", "भारत")

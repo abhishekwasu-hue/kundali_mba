@@ -45,7 +45,8 @@ def mark(size, scale=0.86, background=None, corner=0.0):
     count = 8 if small else 12
     for i in range(count):
         a = 2 * math.pi * i / count - math.pi / 2
-        draw.polygon(petal(c, c, a, r * 0.2, r * (0.84 if small else 0.74), r * (0.17 if small else 0.11)), fill=SAFFRON)
+        length, width = (0.84, 0.17) if small else (0.74, 0.11)
+        draw.polygon(petal(c, c, a, r * 0.2, r * length, r * width), fill=SAFFRON)
         if not small:
             b = a + math.pi / count
             dot(c + math.cos(b) * r * 0.77, c + math.sin(b) * r * 0.77, r * 0.05, CREAM)
