@@ -68,38 +68,6 @@ class TileGrid extends StatelessWidget {
   );
 }
 
-/// Home page entry points; a module that is off has none.
-class FreeTools extends ConsumerWidget {
-  const FreeTools({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    bool on(String flag) => ref.watch(flagProvider(flag));
-    final perProfile = [
-      for (final f in ['varshaphal', 'alerts', 'dasha_explorer', 'vargas']) on(f),
-    ].contains(true);
-    final tiles = [
-      if (on('kundli_upload')) (Icons.upload_file, l.uploadTitle, '/upload'),
-      if (on('horoscope')) (Icons.wb_twilight, l.horoscope, '/horoscope'),
-      if (on('matching')) (Icons.favorite_border, l.matching, '/matching'),
-      if (on('muhurta')) (Icons.event_available_outlined, l.muhurta, '/muhurta'),
-      if (on('vastu')) (Icons.home_work_outlined, l.vastu, '/vastu'),
-      if (on('calendar')) (Icons.celebration_outlined, l.festivals, '/festivals'),
-      if (perProfile && on('accounts')) (Icons.people_outline, l.profiles, '/profiles'),
-      if (on('learn')) (Icons.menu_book_outlined, l.learn, '/learn'),
-    ];
-    if (tiles.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Panel(
-        title: l.freeTools,
-        child: TileGrid(tiles: tiles),
-      ),
-    );
-  }
-}
-
 /// Per profile pages, shown in the profile editor.
 class ProfileTools extends ConsumerWidget {
   const ProfileTools({super.key, required this.id});

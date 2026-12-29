@@ -56,11 +56,18 @@ PaymentProvider? _serviceProvider(WidgetRef ref, [String path = 'gateway']) => p
   ref.watch(platformProvider),
 );
 
-class RitesScreen extends ConsumerWidget {
+class RitesScreen extends ConsumerStatefulWidget {
   const RitesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RitesScreen> createState() => _RitesScreenState();
+}
+
+class _RitesScreenState extends ConsumerState<RitesScreen> {
+  String _search = '';
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     return Shell(
@@ -70,24 +77,50 @@ class RitesScreen extends ConsumerWidget {
         children: [
           FlagGate(
             flag: 'purohit_booking',
-            builder: (context) => Loader<Json>(
-              id: lang,
-              load: () => ref.read(apiProvider).read('/rites', query: {'lang': lang}),
-              builder: (context, reply) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final r in jsonList(reply['items']))
-                    Card(
-                      child: ListTile(
-                        title: Text('${r['name']}'),
-                        subtitle: Text('${r['description']}'),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.push('/rites/${r['key']}/book'),
-                      ),
-                    ),
-                  TextButton(onPressed: () => context.push('/bookings'), child: Text(l.p17MyBookings)),
-                ],
-              ),
+            builder: (context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                OutlinedButton.icon(
+                  key: const ValueKey('toBookings'),
+                  onPressed: () => context.push('/bookings'),
+                  icon: const Icon(Icons.event_note_outlined),
+                  label: Text(l.p17MyBookings),
+                ),
+                TextField(
+                  key: const ValueKey('searchRites'),
+                  decoration: InputDecoration(labelText: l.uiSearchRites, prefixIcon: const Icon(Icons.search)),
+                  onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
+                ),
+                Loader<Json>(
+                  id: lang,
+                  load: () => ref.read(apiProvider).read('/rites', query: {'lang': lang}),
+                  builder: (context, reply) {
+                    final rites = [
+                      for (final r in jsonList(reply['items']))
+                        if ('${r['name']} ${r['description']}'.toLowerCase().contains(_search)) r,
+                    ];
+                    if (rites.isEmpty && _search.isNotEmpty) {
+                      return Notice(icon: Icons.search_off_outlined, message: l.uiNoRites);
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final r in rites)
+                          Card(
+                            child: ListTile(
+                              leading: const Icon(Icons.temple_hindu_outlined),
+                              title: Text('${r['name']}'),
+                              subtitle: Text('${r['description']}'),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => context.push('/rites/${r['key']}/book'),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ],
             ),
           ),
         ],
@@ -182,6 +215,8 @@ class _BookRiteState extends ConsumerState<BookRiteScreen> with Busy {
   Json? _place, _area;
   String _payerTz = 'Asia/Kolkata';
   bool _nri = false;
+  // set by a first attempt: only then are empty fields marked
+  bool _searched = false, _payTried = false;
   List<Json>? _dates, _matches;
   Json _terms = const {};
   Json? _chosen;
@@ -242,6 +277,7 @@ class _BookRiteState extends ConsumerState<BookRiteScreen> with Busy {
 
   Future<void> _find() {
     final l = context.l;
+    setState(() => _searched = true);
     if (_mode == null || _area == null || _date == null) {
       toast(l.p17FillRequired);
       return Future.value();
@@ -281,6 +317,7 @@ class _BookRiteState extends ConsumerState<BookRiteScreen> with Busy {
       'phone',
       if (_mode == 'home') ...['line1', 'city', 'pincode'],
     ];
+    setState(() => _payTried = true);
     if (needed.any((f) => _fields[f]!.text.trim().isEmpty)) return toast(l.p17FillRequired);
     String text(String f) => _fields[f]!.text.trim();
     await run(() async {
@@ -326,11 +363,36 @@ class _BookRiteState extends ConsumerState<BookRiteScreen> with Busy {
     });
   }
 
-  Widget _field(String name, String label, {int max = 100}) => TextField(
+  Widget _field(
+    String name,
+    String label, {
+    int max = 100,
+    bool needed = false,
+    TextInputType? keyboard,
+    Iterable<String>? hints,
+  }) => TextField(
     key: ValueKey('book_$name'),
     controller: _fields[name],
     maxLength: max,
-    decoration: InputDecoration(labelText: label, counterText: ''),
+    keyboardType: keyboard,
+    autofillHints: hints,
+    textInputAction: TextInputAction.next,
+    onChanged: _payTried ? (_) => setState(() {}) : null,
+    decoration: InputDecoration(
+      labelText: label,
+      counterText: '',
+      errorText: needed && _payTried && _fields[name]!.text.trim().isEmpty ? context.l.uiRequired : null,
+    ),
+  );
+
+  Widget _missing(String text) => Semantics(
+    liveRegion: true,
+    child: Text(text, style: context.text.bodySmall!.copyWith(color: Theme.of(context).colorScheme.error)),
+  );
+
+  Widget _section(int number, String title, List<Widget> children) => Panel(
+    title: '${digits(number, ref.read(settingsProvider).lang)}. $title',
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: children),
   );
 
   @override
@@ -370,108 +432,108 @@ class _BookRiteState extends ConsumerState<BookRiteScreen> with Busy {
           title: '${rite['name']}',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
             children: [
               Text('${rite['description']}'),
               if (textList(rite['family_samagri']).isNotEmpty)
                 Text('${l.p17FamilyBrings}: ${textList(rite['family_samagri']).join(', ')}'),
               if (textList(rite['purohit_samagri']).isNotEmpty)
                 Text('${l.p17PurohitBrings}: ${textList(rite['purohit_samagri']).join(', ')}'),
-              const SizedBox(height: 8),
-              Choices<String>(
-                options: {for (final p in places) p: lookup(l, 'p17Mode_$p')},
-                selected: _mode ?? '',
-                onSelected: (v) => setState(() {
-                  _mode = v;
-                  _reset();
-                }),
-              ),
-              AreaPicker(
-                onChanged: (a) => setState(() {
-                  _area = a;
-                  _reset();
-                }),
-              ),
-              if (rite['needs_muhurta'] == true) ...[
-                PlaceField(
-                  label: l.p17MuhurtaPlace,
-                  onSelected: (p) => setState(() {
-                    _place = p;
-                    _dates = null;
-                  }),
-                ),
-                OutlinedButton(onPressed: _place == null || busy ? null : _suggest, child: Text(l.p17SuggestDates)),
-                if (_dates != null)
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
-                    children: [
-                      for (final d in _dates!)
-                        ChoiceChip(
-                          label: Text('${formatDate('${d['date']}', lang)} ${digits(_hhmm(d['start']), lang)}'),
-                          selected: _date == d['date'] && _start == d['start'],
-                          onSelected: (_) => setState(() {
-                            _date = '${d['date']}';
-                            _start = '${d['start']}';
-                            _reset();
-                          }),
-                        ),
-                    ],
-                  ),
-              ],
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: _pickDate,
-                      icon: const Icon(Icons.event_outlined),
-                      label: Text(_date == null ? l.p17ChooseDate : formatDate(_date!, lang)),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: _time,
-                      decoration: InputDecoration(labelText: l.p17TimeIndia),
-                      items: [
-                        for (var h = 5; h <= 20; h++)
-                          DropdownMenuItem(
-                            value: '${'$h'.padLeft(2, '0')}:00',
-                            child: Text(digits('${'$h'.padLeft(2, '0')}:00', lang)),
-                          ),
-                      ],
-                      onChanged: (v) => setState(() {
-                        _time = v!;
-                        _start = null;
-                        _reset();
-                      }),
-                    ),
-                  ),
-                ],
-              ),
-              SwitchListTile(
-                value: _nri,
-                title: Text(l.p17Nri),
-                onChanged: (v) => setState(() {
-                  _nri = v;
-                  if (!v) _payerTz = 'Asia/Kolkata';
-                  _reset();
-                }),
-              ),
-              if (_nri)
-                DropdownButtonFormField<String>(
-                  initialValue: _payerTz,
-                  decoration: InputDecoration(labelText: l.p17PayerZone),
-                  items: [for (final z in payerZones) DropdownMenuItem(value: z, child: Text(z))],
-                  onChanged: (v) => setState(() => _payerTz = v!),
-                ),
-              FilledButton(
-                key: const ValueKey('findPurohit'),
-                onPressed: busy ? null : _find,
-                child: Text(l.p17FindPurohit),
-              ),
             ],
           ),
         ),
+        _section(1, l.uiStepPlace, [
+          Choices<String>(
+            options: {for (final p in places) p: lookup(l, 'p17Mode_$p')},
+            selected: _mode ?? '',
+            onSelected: (v) => setState(() {
+              _mode = v;
+              _reset();
+            }),
+          ),
+          if (_searched && _mode == null) _missing(l.uiChooseOne),
+          AreaPicker(
+            onChanged: (a) => setState(() {
+              _area = a;
+              _reset();
+            }),
+          ),
+          if (_searched && _area == null) _missing(l.uiRequired),
+        ]),
+        _section(2, l.uiStepWhen, [
+          if (rite['needs_muhurta'] == true) ...[
+            PlaceField(
+              label: l.p17MuhurtaPlace,
+              onSelected: (p) => setState(() {
+                _place = p;
+                _dates = null;
+              }),
+            ),
+            OutlinedButton(onPressed: _place == null || busy ? null : _suggest, child: Text(l.p17SuggestDates)),
+            if (_dates != null)
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final d in _dates!)
+                    ChoiceChip(
+                      label: Text('${formatDate('${d['date']}', lang)} ${digits(_hhmm(d['start']), lang)}'),
+                      selected: _date == d['date'] && _start == d['start'],
+                      onSelected: (_) => setState(() {
+                        _date = '${d['date']}';
+                        _start = '${d['start']}';
+                        _reset();
+                      }),
+                    ),
+                ],
+              ),
+          ],
+          OutlinedButton.icon(
+            onPressed: _pickDate,
+            icon: const Icon(Icons.event_outlined),
+            label: Text(_date == null ? l.p17ChooseDate : formatDate(_date!, lang)),
+          ),
+          if (_searched && _date == null) _missing(l.uiRequired),
+          DropdownButtonFormField<String>(
+            initialValue: _time,
+            isExpanded: true,
+            decoration: InputDecoration(labelText: l.p17TimeIndia),
+            items: [
+              for (var h = 5; h <= 20; h++)
+                DropdownMenuItem(
+                  value: '${'$h'.padLeft(2, '0')}:00',
+                  child: Text(digits('${'$h'.padLeft(2, '0')}:00', lang)),
+                ),
+            ],
+            onChanged: (v) => setState(() {
+              _time = v!;
+              _start = null;
+              _reset();
+            }),
+          ),
+          SwitchListTile(
+            value: _nri,
+            title: Text(l.p17Nri),
+            onChanged: (v) => setState(() {
+              _nri = v;
+              if (!v) _payerTz = 'Asia/Kolkata';
+              _reset();
+            }),
+          ),
+          if (_nri)
+            DropdownButtonFormField<String>(
+              initialValue: _payerTz,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l.p17PayerZone),
+              items: [for (final z in payerZones) DropdownMenuItem(value: z, child: Text(z))],
+              onChanged: (v) => setState(() => _payerTz = v!),
+            ),
+          FilledButton(
+            key: const ValueKey('findPurohit'),
+            onPressed: busy ? null : _find,
+            child: Text(l.p17FindPurohit),
+          ),
+        ]),
         if (_matches != null && _matches!.isEmpty) Notice(icon: Icons.person_search_outlined, message: l.p17NoPurohit),
         for (final m in _matches ?? const <Json>[])
           Card(
@@ -497,23 +559,36 @@ class _BookRiteState extends ConsumerState<BookRiteScreen> with Busy {
           Panel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
               children: [
                 PriceLines((_chosen!['price'] as Json)),
-                const SizedBox(height: 8),
                 TermsText(_terms),
-                const SizedBox(height: 8),
+                Semantics(header: true, child: Text(l.uiStepDetails, style: context.text.titleSmall)),
                 Text(l.p17ContactAfterBooking, style: context.text.bodySmall),
-                _field('name', l.fullName),
-                _field('phone', l.p17Phone, max: 20),
+                _field('name', l.fullName, needed: true, hints: const [AutofillHints.name]),
+                _field(
+                  'phone',
+                  l.p17Phone,
+                  max: 20,
+                  needed: true,
+                  keyboard: TextInputType.phone,
+                  hints: const [AutofillHints.telephoneNumber],
+                ),
                 if (_mode == 'home') ...[
-                  _field('line1', l.p17AddressLine),
-                  _field('line2', l.p17AddressLine2),
-                  _field('city', l.p17City),
-                  _field('pincode', l.p17Pincode, max: 10),
+                  _field('line1', l.p17AddressLine, needed: true, hints: const [AutofillHints.streetAddressLine1]),
+                  _field('line2', l.p17AddressLine2, hints: const [AutofillHints.streetAddressLine2]),
+                  _field('city', l.p17City, needed: true, hints: const [AutofillHints.addressCity]),
+                  _field(
+                    'pincode',
+                    l.p17Pincode,
+                    max: 10,
+                    needed: true,
+                    keyboard: TextInputType.number,
+                    hints: const [AutofillHints.postalCode],
+                  ),
                 ],
                 _field('names', l.p17SankalpNames, max: 200),
                 _field('gotra', l.p17Gotra),
-                const SizedBox(height: 8),
                 if (provider == null)
                   Text(l.paymentsNotYet)
                 else
@@ -562,6 +637,7 @@ class InPersonScreen extends ConsumerStatefulWidget {
 class _InPersonState extends ConsumerState<InPersonScreen> with Busy {
   String? _date;
   String _time = '10:00';
+  bool _payTried = false;
   final _name = TextEditingController();
   final _phone = TextEditingController();
   final _key = 'inperson-${DateTime.now().microsecondsSinceEpoch}';
@@ -575,6 +651,7 @@ class _InPersonState extends ConsumerState<InPersonScreen> with Busy {
 
   Future<void> _pay(PaymentProvider provider, Json price) async {
     final l = context.l;
+    setState(() => _payTried = true);
     if (_date == null || _name.text.trim().isEmpty || _phone.text.trim().isEmpty) return toast(l.p17FillRequired);
     await run(() async {
       final api = ref.read(apiProvider);
@@ -620,11 +697,11 @@ class _InPersonState extends ConsumerState<InPersonScreen> with Busy {
                   return Panel(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
                       children: [
                         PriceLines(price, inPerson: true),
                         TermsText((reply['terms'] as Json?) ?? const {}, inPerson: true),
                         Text(l.p17AddressAfterPay, style: context.text.bodySmall),
-                        const SizedBox(height: 8),
                         OutlinedButton.icon(
                           onPressed: () async {
                             final now = DateTime.now();
@@ -641,6 +718,7 @@ class _InPersonState extends ConsumerState<InPersonScreen> with Busy {
                         ),
                         DropdownButtonFormField<String>(
                           initialValue: _time,
+                          isExpanded: true,
                           decoration: InputDecoration(labelText: l.p17TimeIndia),
                           items: [
                             for (var h = 8; h <= 20; h++)
@@ -651,15 +729,28 @@ class _InPersonState extends ConsumerState<InPersonScreen> with Busy {
                           ],
                           onChanged: (v) => _time = v!,
                         ),
+                        if (_payTried && _date == null)
+                          Text(
+                            '${l.p17ChooseDate}: ${l.uiRequired}',
+                            style: TextStyle(color: Theme.of(context).colorScheme.error),
+                          ),
                         TextField(
                           controller: _name,
-                          decoration: InputDecoration(labelText: l.fullName),
+                          autofillHints: const [AutofillHints.name],
+                          decoration: InputDecoration(
+                            labelText: l.fullName,
+                            errorText: _payTried && _name.text.trim().isEmpty ? l.uiRequired : null,
+                          ),
                         ),
                         TextField(
                           controller: _phone,
-                          decoration: InputDecoration(labelText: l.p17Phone),
+                          keyboardType: TextInputType.phone,
+                          autofillHints: const [AutofillHints.telephoneNumber],
+                          decoration: InputDecoration(
+                            labelText: l.p17Phone,
+                            errorText: _payTried && _phone.text.trim().isEmpty ? l.uiRequired : null,
+                          ),
                         ),
-                        const SizedBox(height: 8),
                         if (provider == null)
                           Text(l.paymentsNotYet)
                         else
@@ -709,6 +800,8 @@ class BookingsScreen extends ConsumerWidget {
               path: '/bookings',
               query: const {'as': 'user'},
               empty: l.p17NoBookings,
+              emptyAction: ref.watch(flagProvider('purohit_booking')) ? l.uiChooseRite : null,
+              onEmptyAction: () => context.push('/rites'),
               itemBuilder: (context, b) => Card(
                 child: ListTile(
                   title: Text(bookingTitle(context, ref, b)),
@@ -810,6 +903,7 @@ class _BookingState extends ConsumerState<BookingScreen> with Busy {
         Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text('$label: $value'));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
       children: [
         Panel(
           title: bookingTitle(context, ref, b),

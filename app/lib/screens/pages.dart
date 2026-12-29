@@ -17,7 +17,7 @@ import 'free/entry.dart';
 import 'free/panchang.dart';
 import 'place_field.dart';
 import 'profiles.dart';
-import 'money/common.dart';
+import 'menu.dart';
 
 /// Loads something once per language, with skeleton, error and retry states.
 class Loader<T> extends StatefulWidget {
@@ -250,7 +250,7 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
   }
 }
 
-/// Report counts, generation time and LLM cost. The server allows only the addresses in ADMIN_EMAILS.
+/// The account, preferences, partner pages, help and legal pages.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -259,79 +259,91 @@ class SettingsScreen extends ConsumerWidget {
     final l = context.l;
     final settings = ref.watch(settingsProvider);
     final change = ref.read(settingsProvider.notifier).change;
-    Widget link(IconData icon, String title, String path) => ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(path),
-    );
+    bool on(String flag) => ref.watch(flagProvider(flag));
     return Shell(
       tab: 3,
       title: l.settings,
       child: PageBody(
         maxWidth: 700,
         children: [
-          Panel(
-            child: Column(
-              children: [
-                link(
-                  Icons.account_circle_outlined,
-                  ref.read(apiProvider).signedIn ? l.myAccount : l.signInTitle,
-                  '/signin',
-                ),
-                link(Icons.people_outline, l.profiles, '/profiles'),
-                link(Icons.inbox_outlined, l.inbox, '/inbox'),
-                link(Icons.notifications_outlined, l.notificationSettings, '/notification-settings'),
-                link(Icons.support_agent_outlined, l.forAstrologers, '/astrologer'),
-                if (ref.watch(flagProvider('partner_signup'))) ...[
-                  link(Icons.handshake_outlined, l.p17JoinTitle, '/partner/join'),
-                  link(Icons.dashboard_outlined, l.p17Dashboard, '/partner'),
-                ],
-                if (ref.watch(flagProvider('referrals'))) link(Icons.card_giftcard, l.referTitle, '/referral'),
-              ],
-            ),
+          EntrySection(
+            title: l.menuAccount,
+            entries: [
+              (
+                icon: Icons.account_circle_outlined,
+                title: ref.read(apiProvider).signedIn ? l.myAccount : l.signInTitle,
+                path: '/signin',
+              ),
+              (icon: Icons.people_outline, title: l.profiles, path: '/profiles'),
+              (icon: Icons.inbox_outlined, title: l.inbox, path: '/inbox'),
+              ...myEntries(context, ref),
+              if (on('referrals')) (icon: Icons.card_giftcard, title: l.referTitle, path: '/referral'),
+            ],
           ),
-          const MoneyLinks(),
-          Panel(
-            title: l.theme,
-            child: Column(
-              children: [
-                SegmentedButton<ThemeMode>(
-                  segments: [
-                    ButtonSegment(value: ThemeMode.dark, label: Text(l.darkTheme), icon: const Icon(Icons.dark_mode)),
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      label: Text(l.lightTheme),
-                      icon: const Icon(Icons.light_mode),
+          EntrySection(
+            title: l.menuPreferences,
+            entries: [
+              (icon: Icons.notifications_outlined, title: l.notificationSettings, path: '/notification-settings'),
+            ],
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
+                  children: [
+                    Text(l.theme, style: context.text.titleSmall),
+                    SegmentedButton<ThemeMode>(
+                      segments: [
+                        ButtonSegment(
+                          value: ThemeMode.dark,
+                          label: Text(l.darkTheme),
+                          icon: const Icon(Icons.dark_mode),
+                        ),
+                        ButtonSegment(
+                          value: ThemeMode.light,
+                          label: Text(l.lightTheme),
+                          icon: const Icon(Icons.light_mode),
+                        ),
+                      ],
+                      selected: {settings.theme},
+                      onSelectionChanged: (v) => change(theme: v.first),
                     ),
                   ],
-                  selected: {settings.theme},
-                  onSelectionChanged: (v) => change(theme: v.first),
                 ),
-                SwitchListTile(
-                  title: Text(l.largerText),
-                  value: settings.largerText,
-                  onChanged: (v) => change(largerText: v),
-                ),
-                SwitchListTile(
-                  title: Text(l.use24h),
-                  value: settings.use24h,
-                  onChanged: (v) => change(use24h: v),
-                ),
-              ],
-            ),
+              ),
+              SwitchListTile(
+                title: Text(l.largerText),
+                value: settings.largerText,
+                onChanged: (v) => change(largerText: v),
+              ),
+              SwitchListTile(
+                title: Text(l.use24h),
+                value: settings.use24h,
+                onChanged: (v) => change(use24h: v),
+              ),
+            ],
           ),
-          Panel(
-            child: Column(
-              children: [
-                link(Icons.shield_outlined, l.privacyCentre, '/privacy-centre'),
-                link(Icons.fact_check_outlined, l.consents, '/consents'),
-                link(Icons.description_outlined, l.privacyNotice, '/privacy'),
-                link(Icons.help_outline, l.helpTitle, '/help'),
-                if (ref.watch(serverSetupProvider)) link(Icons.dns_outlined, l.serverTitle, '/server'),
-              ],
-            ),
+          EntrySection(
+            title: l.menuPartners,
+            entries: [
+              (icon: Icons.support_agent_outlined, title: l.forAstrologers, path: '/astrologer'),
+              if (on('partner_signup')) (icon: Icons.handshake_outlined, title: l.p17JoinTitle, path: '/partner/join'),
+              if (on('partner_signup') && (ref.watch(isPartnerProvider).value ?? false))
+                (icon: Icons.dashboard_outlined, title: l.p17Dashboard, path: '/partner'),
+            ],
           ),
+          EntrySection(
+            title: l.menuHelp,
+            entries: [
+              (icon: Icons.help_outline, title: l.helpTitle, path: '/help'),
+              (icon: Icons.shield_outlined, title: l.privacyCentre, path: '/privacy-centre'),
+              (icon: Icons.fact_check_outlined, title: l.consents, path: '/consents'),
+              (icon: Icons.description_outlined, title: l.privacyNotice, path: '/privacy'),
+              if (ref.watch(serverSetupProvider)) (icon: Icons.dns_outlined, title: l.serverTitle, path: '/server'),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(l.dataCredits, style: context.text.bodySmall),
           Text('© $companyName', style: context.text.bodySmall),
         ],

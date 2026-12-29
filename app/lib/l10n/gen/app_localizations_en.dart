@@ -2998,13 +2998,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storeTitle => 'Shop';
 
   @override
-  String get pujaTitle => 'Puja booking';
+  String get pujaTitle => 'Temple pujas';
 
   @override
   String get liveTitle => 'Live sessions';
 
   @override
-  String get storeOrders => 'My orders and bookings';
+  String get storeOrders => 'My shop and temple puja orders';
 
   @override
   String get storeEmpty => 'Nothing is available here yet.';
@@ -7287,4 +7287,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get p17Cite_house => 'Brihat Parashara Hora Shastra, the houses (ch. 7)';
+
+  @override
+  String get menuKundli => 'Kundli and matching';
+
+  @override
+  String get menuDays => 'Muhurta, festivals and home';
+
+  @override
+  String get menuFamily => 'Family';
+
+  @override
+  String get menuExperts => 'Puja and experts';
+
+  @override
+  String get menuShop => 'Reports, plans and shop';
+
+  @override
+  String get menuMine => 'Mine';
+
+  @override
+  String get menuAccount => 'Account';
+
+  @override
+  String get menuPreferences => 'Preferences';
+
+  @override
+  String get menuPartners => 'For astrologers and partners';
+
+  @override
+  String get menuHelp => 'Help and privacy';
+
+  @override
+  String get uiChooseRite => 'Choose a puja';
+
+  @override
+  String get uiAddMember => 'Add a family member';
+
+  @override
+  String get uiAddProfile => 'Add a profile';
+
+  @override
+  String get uiSearchRites => 'Search pujas and rites';
+
+  @override
+  String get uiNoRites => 'No puja or rite matches this search.';
+
+  @override
+  String get uiRequired => 'Fill this in.';
+
+  @override
+  String get uiChooseOne => 'Choose one.';
+
+  @override
+  String get uiStepPlace => 'How and where';
+
+  @override
+  String get uiStepWhen => 'Day and time';
+
+  @override
+  String get uiStepDetails => 'Your details';
+
+  @override
+  String get uiClear => 'Clear';
+
+  @override
+  String uiFiltersActive(String count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get uiClearAll => 'Clear all';
+
+  @override
+  String get uiShowResults => 'Show results';
+
+  @override
+  String uiSelected(String count) {
+    return 'Selected: $count';
+  }
+
+  @override
+  String get uiRemoveShortlist => 'Remove this shortlist?';
+
+  @override
+  String get uiRemovePrediction => 'Remove this prediction from the diary?';
+
+  @override
+  String get uiEditAncestor => 'Edit ancestor\'s details';
+
+  @override
+  String get uiPickTime => 'Choose a time';
+
+  @override
+  String get uiCopyToAll => 'Copy the first filled day to all days';
+
+  @override
+  String get uiNotPartner => 'You have not joined as a service partner yet.';
 }

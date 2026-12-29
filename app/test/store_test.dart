@@ -325,7 +325,7 @@ void main() {
   testWidgets('with the modules off there is no link to them', (tester) async {
     await start(tester, Server(features: const []), '/');
     expect(find.text('Shop'), findsNothing);
-    expect(find.text('Puja booking'), findsNothing);
+    expect(find.text('Temple pujas'), findsNothing);
     expect(find.text('Live sessions'), findsNothing);
   });
 }

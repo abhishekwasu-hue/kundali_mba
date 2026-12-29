@@ -5811,7 +5811,7 @@ abstract class AppLocalizations {
   /// No description provided for @pujaTitle.
   ///
   /// In en, this message translates to:
-  /// **'Puja booking'**
+  /// **'Temple pujas'**
   String get pujaTitle;
 
   /// No description provided for @liveTitle.
@@ -5823,7 +5823,7 @@ abstract class AppLocalizations {
   /// No description provided for @storeOrders.
   ///
   /// In en, this message translates to:
-  /// **'My orders and bookings'**
+  /// **'My shop and temple puja orders'**
   String get storeOrders;
 
   /// No description provided for @storeEmpty.
@@ -13811,6 +13811,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Brihat Parashara Hora Shastra, the houses (ch. 7)'**
   String get p17Cite_house;
+
+  /// No description provided for @menuKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli and matching'**
+  String get menuKundli;
+
+  /// No description provided for @menuDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurta, festivals and home'**
+  String get menuDays;
+
+  /// No description provided for @menuFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get menuFamily;
+
+  /// No description provided for @menuExperts.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja and experts'**
+  String get menuExperts;
+
+  /// No description provided for @menuShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports, plans and shop'**
+  String get menuShop;
+
+  /// No description provided for @menuMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get menuMine;
+
+  /// No description provided for @menuAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get menuAccount;
+
+  /// No description provided for @menuPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get menuPreferences;
+
+  /// No description provided for @menuPartners.
+  ///
+  /// In en, this message translates to:
+  /// **'For astrologers and partners'**
+  String get menuPartners;
+
+  /// No description provided for @menuHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and privacy'**
+  String get menuHelp;
+
+  /// No description provided for @uiChooseRite.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a puja'**
+  String get uiChooseRite;
+
+  /// No description provided for @uiAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a family member'**
+  String get uiAddMember;
+
+  /// No description provided for @uiAddProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile'**
+  String get uiAddProfile;
+
+  /// No description provided for @uiSearchRites.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pujas and rites'**
+  String get uiSearchRites;
+
+  /// No description provided for @uiNoRites.
+  ///
+  /// In en, this message translates to:
+  /// **'No puja or rite matches this search.'**
+  String get uiNoRites;
+
+  /// No description provided for @uiRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill this in.'**
+  String get uiRequired;
+
+  /// No description provided for @uiChooseOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one.'**
+  String get uiChooseOne;
+
+  /// No description provided for @uiStepPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'How and where'**
+  String get uiStepPlace;
+
+  /// No description provided for @uiStepWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Day and time'**
+  String get uiStepWhen;
+
+  /// No description provided for @uiStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get uiStepDetails;
+
+  /// No description provided for @uiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get uiClear;
+
+  /// No description provided for @uiFiltersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String uiFiltersActive(String count);
+
+  /// No description provided for @uiClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get uiClearAll;
+
+  /// No description provided for @uiShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get uiShowResults;
+
+  /// No description provided for @uiSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {count}'**
+  String uiSelected(String count);
+
+  /// No description provided for @uiRemoveShortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this shortlist?'**
+  String get uiRemoveShortlist;
+
+  /// No description provided for @uiRemovePrediction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this prediction from the diary?'**
+  String get uiRemovePrediction;
+
+  /// No description provided for @uiEditAncestor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ancestor\'s details'**
+  String get uiEditAncestor;
+
+  /// No description provided for @uiPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get uiPickTime;
+
+  /// No description provided for @uiCopyToAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the first filled day to all days'**
+  String get uiCopyToAll;
+
+  /// No description provided for @uiNotPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not joined as a service partner yet.'**
+  String get uiNotPartner;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
