@@ -66,6 +66,7 @@ class PanchangCard extends ConsumerWidget {
     final lang = ref.watch(settingsProvider).lang;
     final stored = chosen ?? ref.watch(prefsProvider).getString('panchangPlace');
     final place = panchangPlace(stored);
+    final name = placeName(ref, place, lang);
     final l = context.l;
     return Panel(
       title: l.todayPanchang,
@@ -77,7 +78,7 @@ class PanchangCard extends ConsumerWidget {
         builder: (context, p) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${p['date']} · ${p['vara']} · ${place['name']}', style: context.text.titleSmall),
+            Text('${p['date']} · ${p['vara']} · $name', style: context.text.titleSmall),
             Text('${p['tithi']}, ${p['paksha']}'),
             Text('${p['nakshatra']} · ${p['yoga']} · ${p['karana']} · ${p['moon_sign']}'),
             Text('${l.sunrise} ${p['sunrise']} · ${l.sunset} ${p['sunset']}'),
@@ -96,6 +97,8 @@ class PanchangScreen extends ConsumerStatefulWidget {
 }
 
 class _PanchangScreenState extends ConsumerState<PanchangScreen> {
+  final _place = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     // handed down, so that the day or card above the field is built again when the place changes
@@ -106,9 +109,13 @@ class _PanchangScreenState extends ConsumerState<PanchangScreen> {
       child: PageBody(
         maxWidth: 700,
         children: [
-          if (ref.watch(flagProvider('panchang'))) PanchangDay(chosen: chosen) else PanchangCard(chosen: chosen),
+          if (ref.watch(flagProvider('panchang')))
+            PanchangDay(chosen: chosen, onPlace: () => Scrollable.ensureVisible(_place.currentContext!))
+          else
+            PanchangCard(chosen: chosen),
           const PanchangLinks(),
           Panel(
+            key: _place,
             title: context.l.panchangPlace,
             child: PlaceField(
               label: context.l.placeLabel,
@@ -351,10 +358,29 @@ class PrivacyScreen extends ConsumerWidget {
       child: PageBody(
         maxWidth: 700,
         children: [
+          // what a person can do about it, before the long text
+          OutlinedButton.icon(
+            onPressed: () => context.push('/privacy-centre'),
+            icon: const Icon(Icons.shield_outlined),
+            label: Text(context.l.privacyCentre),
+          ),
           Loader<String>(
             id: lang,
             load: () => ref.read(apiProvider).privacyText(lang),
-            builder: (context, body) => Panel(child: Text(body)),
+            builder: (context, body) => Panel(
+              child: SelectionArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final part in body.split('\n\n'))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: Text(part, style: context.text.bodyLarge!.copyWith(height: 1.55)),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ],
       ),

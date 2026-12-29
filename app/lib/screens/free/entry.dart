@@ -13,7 +13,7 @@ final flagProvider = Provider.family<bool, String>(
   (ref, name) => ((ref.watch(metaProvider).value?['features'] as List?) ?? const []).contains(name),
 );
 
-const defaultPlace = {'name': 'Pune', 'latitude': 18.5204, 'longitude': 73.8567};
+const defaultPlace = {'name': 'Pune', 'name_mr': 'पुणे', 'name_hi': 'पुणे', 'latitude': 18.5204, 'longitude': 73.8567};
 
 /// The place chosen on the panchang page, shared by panchang, festivals and muhurta.
 Map<String, dynamic> panchangPlace(String? stored) =>
@@ -142,8 +142,10 @@ class DocView extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Semantics(header: true, child: Text('${doc['title']}', style: context.text.titleMedium)),
-      const SizedBox(height: 8),
+      if ('${doc['title']}'.isNotEmpty) ...[
+        Semantics(header: true, child: Text('${doc['title']}', style: context.text.titleMedium)),
+        const SizedBox(height: 8),
+      ],
       for (final s in (doc['sections'] as List).cast<Map<String, dynamic>>())
         if ((s['items'] as List).isNotEmpty)
           Panel(
@@ -162,7 +164,10 @@ class DocView extends StatelessWidget {
 
 /// `‹ label ›` to step through months or years.
 class Pager extends StatelessWidget {
-  const Pager({super.key, required this.label, required this.step});
+  const Pager({super.key, required this.label, required this.step, this.onLabel});
+
+  /// Tapping the label, e.g. to pick a date.
+  final VoidCallback? onLabel;
 
   final String label;
   final void Function(int) step;
@@ -173,7 +178,13 @@ class Pager extends StatelessWidget {
     children: [
       IconButton(tooltip: context.l.previous, onPressed: () => step(-1), icon: const Icon(Icons.chevron_left)),
       Flexible(
-        child: Text(label, style: context.text.titleMedium, textAlign: TextAlign.center),
+        child: onLabel == null
+            ? Text(label, style: context.text.titleMedium, textAlign: TextAlign.center)
+            : TextButton.icon(
+                onPressed: onLabel,
+                icon: const Icon(Icons.calendar_month_outlined, size: 20),
+                label: Text(label, style: context.text.titleMedium, textAlign: TextAlign.center),
+              ),
       ),
       IconButton(tooltip: context.l.nextOne, onPressed: () => step(1), icon: const Icon(Icons.chevron_right)),
     ],

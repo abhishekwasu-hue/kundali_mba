@@ -6,7 +6,7 @@ import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../free/entry.dart';
-import '../money/common.dart';
+import '../account.dart';
 import 'client.dart';
 
 const zones8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
@@ -44,7 +44,7 @@ class VastuPage extends ConsumerWidget {
         children: [
           Expanded(
             child: on
-                ? AccountGate(builder: builder)
+                ? _Gate(builder: builder)
                 : ref.watch(metaProvider).isLoading
                 ? const Skeleton(rows: 3)
                 : Notice(icon: Icons.home_work_outlined, message: context.l.featureOff),
@@ -54,6 +54,31 @@ class VastuPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Buying and keeping need an account: the sign-in form, as a page like the others, until there is one.
+class _Gate extends ConsumerStatefulWidget {
+  const _Gate({required this.builder});
+
+  final WidgetBuilder builder;
+
+  @override
+  ConsumerState<_Gate> createState() => _GateState();
+}
+
+class _GateState extends ConsumerState<_Gate> {
+  @override
+  Widget build(BuildContext context) => ref.read(apiProvider).signedIn
+      ? widget.builder(context)
+      : PageBody(
+          maxWidth: 700,
+          children: [
+            Panel(
+              title: context.l.signInFirst,
+              child: SignInForm(onDone: () => setState(() {})),
+            ),
+          ],
+        );
 }
 
 /// Traditional guidance only; kept small so that it never crowds the page.

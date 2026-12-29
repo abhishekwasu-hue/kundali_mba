@@ -390,6 +390,13 @@ Future<List<Uint8List>> start(
 }
 
 Future<void> tap(WidgetTester tester, Finder finder) async {
+  // on a phone the plan's less used actions are behind "More"
+  final more = find.byKey(const ValueKey('vastuMore'));
+  if (finder.evaluate().isEmpty && more.evaluate().isNotEmpty) {
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await settle(tester);
+  }
   await tester.ensureVisible(finder);
   await settle(tester);
   await tester.tap(finder);
@@ -656,7 +663,7 @@ void main() {
   Future<void> drawCorners(WidgetTester tester, int count) async {
     await tap(tester, find.byKey(const ValueKey('tool_outline')));
     final centre = tester.getCenter(find.byKey(const ValueKey('vastuCanvas')));
-    const corners = [Offset(-80, -80), Offset(80, -80), Offset(80, 80), Offset(-80, 80)];
+    const corners = [Offset(-60, -60), Offset(60, -60), Offset(60, 60), Offset(-60, 60)];
     for (final c in corners.take(count)) {
       await tester.tapAt(centre + c);
       await settle(tester);

@@ -29,13 +29,25 @@ class PropertyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => VastuPage(
     title: context.l.vastu,
-    builder: (context) => Loader<Json>(
+    builder: (context) => Loader<Json?>(
       id: id,
       load: () async {
-        final reply = await ref.read(vastuApiProvider).property(id);
-        return asJson(reply['property'] ?? reply);
+        try {
+          final reply = await ref.read(vastuApiProvider).property(id);
+          return asJson(reply['property'] ?? reply);
+        } on ApiException catch (e) {
+          if (e.status == 404) return null;
+          rethrow;
+        }
       },
-      builder: (context, property) => _Tabs(id: id, property: property),
+      builder: (context, property) => property == null
+          ? Notice(
+              icon: Icons.search_off_outlined,
+              message: context.l.vastuPropertyGone,
+              action: context.l.vastuAllProperties,
+              onAction: () => context.go('/vastu'),
+            )
+          : _Tabs(id: id, property: property),
     ),
   );
 }
@@ -260,20 +272,22 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
               ),
             ),
           ),
-          TabBar(
-            // an outline left half drawn is closed before another tab reads the plan
-            onTap: (i) {
-              if (i != 0) plan.closeDraft();
-            },
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
-            tabs: [
-              for (final t in tabs)
-                Tab(
-                  key: ValueKey('tab_${t.$1}'),
-                  child: Row(children: [Icon(t.$2, size: 18), const SizedBox(width: 6), Text(t.$3)]),
-                ),
-            ],
+          _MoreAside(
+            child: TabBar(
+              // an outline left half drawn is closed before another tab reads the plan
+              onTap: (i) {
+                if (i != 0) plan.closeDraft();
+              },
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
+              tabs: [
+                for (final t in tabs)
+                  Tab(
+                    key: ValueKey('tab_${t.$1}'),
+                    child: Row(children: [Icon(t.$2, size: 18), const SizedBox(width: 6), Text(t.$3)]),
+                  ),
+              ],
+            ),
           ),
           // swiping is off: a finger moving on the plan draws, it does not change the tab
           Expanded(
@@ -286,4 +300,63 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
 
   String _floorName(BuildContext context, int f, String lang) =>
       f == 0 ? context.l.vastuGroundFloor : context.l.vastuFloorN(digits(f, lang));
+}
+
+/// A chevron over the edge of a row that scrolls sideways, on the side where more is out of sight.
+class _MoreAside extends StatefulWidget {
+  const _MoreAside({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_MoreAside> createState() => _MoreAsideState();
+}
+
+class _MoreAsideState extends State<_MoreAside> {
+  bool _before = false, _after = false;
+
+  bool _look(ScrollMetrics m) {
+    final before = m.extentBefore > 1, after = m.extentAfter > 1;
+    if (before != _before || after != _after) {
+      // the first report comes while the row is being laid out
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            _before = before;
+            _after = after;
+          });
+        }
+      });
+    }
+    return false;
+  }
+
+  Widget _edge(IconData icon, AlignmentDirectional side) => Positioned.directional(
+    textDirection: Directionality.of(context),
+    start: side == AlignmentDirectional.centerStart ? 0 : null,
+    end: side == AlignmentDirectional.centerEnd ? 0 : null,
+    top: 0,
+    bottom: 0,
+    child: IgnorePointer(
+      child: ColoredBox(
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: .85),
+        child: Icon(icon, size: 20),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => _look(n.metrics),
+        child: NotificationListener<ScrollUpdateNotification>(
+          onNotification: (n) => _look(n.metrics),
+          child: widget.child,
+        ),
+      ),
+      if (_before) _edge(Icons.chevron_left, AlignmentDirectional.centerStart),
+      if (_after) _edge(Icons.chevron_right, AlignmentDirectional.centerEnd),
+    ],
+  );
 }

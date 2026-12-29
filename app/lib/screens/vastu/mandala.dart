@@ -30,6 +30,9 @@ class _MandalaState extends ConsumerState<MandalaTab> {
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
+    if (hasNoOutline(widget.plan)) {
+      return PageBody(maxWidth: 700, children: [SavedNote(widget.plan), const DrawFirst()]);
+    }
     return PageBody(
       maxWidth: 700,
       children: [

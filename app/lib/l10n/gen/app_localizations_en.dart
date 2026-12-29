@@ -779,7 +779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String privacyBody(String email) {
-    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: $email';
+    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again.\n\nIf you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too.\n\nBirth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it.\n\nWhen the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there.\n\nThe privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel.\n\nSome records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days.\n\nA kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too.\n\nContact: $email';
   }
 
   @override
@@ -7287,4 +7287,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get p17Cite_house => 'Brihat Parashara Hora Shastra, the houses (ch. 7)';
+
+  @override
+  String get changePlace => 'Change place';
+
+  @override
+  String get nextFestival => 'Next festival';
+
+  @override
+  String festivalsOfYear(String year) {
+    return 'See the festivals of $year';
+  }
+
+  @override
+  String get birthPlaceShort => 'Place of birth';
+
+  @override
+  String get chooseAmPm => 'Choose AM or PM.';
+
+  @override
+  String get matchFrom => 'Where to take the details from';
+
+  @override
+  String showAllDays(String count) {
+    return 'Show all $count days';
+  }
+
+  @override
+  String codeSentTo(String who) {
+    return 'A code was sent to $who.';
+  }
+
+  @override
+  String get changeEmail => 'Change email';
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get resendCode => 'Send the code again';
+
+  @override
+  String resendCodeIn(String seconds) {
+    return 'You can send the code again in $seconds s';
+  }
+
+  @override
+  String get tooShort => 'Write at least 3 characters.';
+
+  @override
+  String get vastuBadYear => 'Enter a year from 1700 to 2200, or leave it empty.';
+
+  @override
+  String get vastuBadFloor => 'Enter a floor from -5 to 100, or leave it empty.';
+
+  @override
+  String get vastuMore => 'More';
+
+  @override
+  String get vastuDrawFirst => 'Draw the plan first. What we see appears here once the outline is drawn.';
+
+  @override
+  String get vastuGoToPlan => 'Draw the plan';
+
+  @override
+  String get vastuPropertyGone => 'This property was not found. It may have been deleted.';
+
+  @override
+  String get vastuAllProperties => 'See all properties';
+
+  @override
+  String get vastuFindExpert => 'Find an astrologer';
 }

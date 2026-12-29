@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../api.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -11,29 +10,6 @@ import '../pages.dart';
 import '../place_field.dart';
 import 'client.dart';
 import 'common.dart';
-
-typedef _PlaceKey = (String, double?, double?, String);
-
-_PlaceKey _placeKey(Json p, String lang) =>
-    ('${p['place_name'] ?? ''}', (p['latitude'] as num?)?.toDouble(), (p['longitude'] as num?)?.toDouble(), lang);
-
-/// A property keeps the place name as it was chosen. For a name in Latin letters read in Marathi or Hindi, the
-/// gazetteer is asked for the name of that very place; null when it has none.
-final _localPlaceProvider = FutureProvider.family<String?, _PlaceKey>((ref, key) async {
-  final (name, latitude, longitude, lang) = key;
-  if (lang == 'en' || latitude == null || longitude == null || !RegExp(r'^[ -~]{2,60}$').hasMatch(name)) return null;
-  try {
-    for (final found in await ref.watch(apiProvider).searchPlaces(name, lang)) {
-      if (((found['latitude'] as num) - latitude).abs() < .01 &&
-          ((found['longitude'] as num) - longitude).abs() < .01) {
-        return found['name'] as String?;
-      }
-    }
-  } on ApiException {
-    // the name as saved will do
-  }
-  return null;
-});
 
 class VastuListScreen extends ConsumerStatefulWidget {
   const VastuListScreen({super.key});
@@ -96,9 +72,13 @@ class _ListState extends ConsumerState<VastuListScreen> {
                             subtitle: Text(
                               [
                                 vk(context, 'vastuType', p['type']),
-                                ref.watch(_localPlaceProvider(_placeKey(p, ref.watch(settingsProvider).lang))).value ??
-                                    p['place_name'],
-                              ].where((v) => v != null && '$v'.isNotEmpty).join(' · '),
+                                if ('${p['place_name'] ?? ''}'.isNotEmpty)
+                                  placeName(ref, {
+                                    'name': p['place_name'],
+                                    'latitude': p['latitude'],
+                                    'longitude': p['longitude'],
+                                  }, ref.watch(settingsProvider).lang),
+                              ].where((v) => v.isNotEmpty).join(' · '),
                             ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => _go('/vastu/property/${p['id']}'),
@@ -168,6 +148,7 @@ class _FormState extends ConsumerState<_Form> with Busy {
           'longitude': widget.property['longitude'],
         };
   bool _tried = false;
+  final _nameKey = GlobalKey(), _yearKey = GlobalKey(), _floorKey = GlobalKey();
 
   @override
   void dispose() {
@@ -177,9 +158,23 @@ class _FormState extends ConsumerState<_Form> with Busy {
     super.dispose();
   }
 
+  /// Empty is fine; anything else must be a whole number the server takes.
+  bool _fits(TextEditingController c, int min, int max) {
+    final text = westernDigits(c.text.trim());
+    final n = int.tryParse(text);
+    return text.isEmpty || (n != null && n >= min && n <= max);
+  }
+
+  bool get _yearOk => _fits(_year, 1700, 2200);
+  bool get _floorOk => _fits(_floor, -5, 100);
+
   Future<void> _save() async {
     setState(() => _tried = true);
-    if (_name.text.trim().isEmpty) return;
+    final wrong = _name.text.trim().isEmpty ? _nameKey : (!_yearOk ? _yearKey : (!_floorOk ? _floorKey : null));
+    if (wrong != null) {
+      await Scrollable.ensureVisible(wrong.currentContext!, alignment: .1);
+      return;
+    }
     final api = ref.read(vastuApiProvider);
     final body = <String, dynamic>{
       'type': _type,
@@ -237,13 +232,19 @@ class _FormState extends ConsumerState<_Form> with Busy {
           ],
         ),
         const SizedBox(height: 16),
-        TextField(
-          key: const ValueKey('vastuName'),
-          controller: _name,
-          maxLength: 60,
-          decoration: InputDecoration(
-            labelText: l.vastuName,
-            errorText: _tried && _name.text.trim().isEmpty ? l.required : null,
+        KeyedSubtree(
+          key: _nameKey,
+          child: TextField(
+            key: const ValueKey('vastuName'),
+            controller: _name,
+            maxLength: 60,
+            onChanged: (_) {
+              if (_tried) setState(() {});
+            },
+            decoration: InputDecoration(
+              labelText: l.vastuName,
+              errorText: _tried && _name.text.trim().isEmpty ? l.required : null,
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -264,15 +265,31 @@ class _FormState extends ConsumerState<_Form> with Busy {
         ),
         const SizedBox(height: 12),
         TextField(
+          key: _yearKey,
           controller: _year,
           keyboardType: TextInputType.number,
-          decoration: InputDecoration(labelText: l.vastuYear),
+          onChanged: (_) {
+            if (_tried) setState(() {});
+          },
+          decoration: InputDecoration(
+            labelText: l.vastuYear,
+            errorText: _tried && !_yearOk ? l.vastuBadYear : null,
+            errorMaxLines: 2,
+          ),
         ),
         const SizedBox(height: 12),
         TextField(
+          key: _floorKey,
           controller: _floor,
           keyboardType: TextInputType.number,
-          decoration: InputDecoration(labelText: l.vastuFloorOfHome),
+          onChanged: (_) {
+            if (_tried) setState(() {});
+          },
+          decoration: InputDecoration(
+            labelText: l.vastuFloorOfHome,
+            errorText: _tried && !_floorOk ? l.vastuBadFloor : null,
+            errorMaxLines: 2,
+          ),
         ),
         const SizedBox(height: 12),
         Pick<String>(
