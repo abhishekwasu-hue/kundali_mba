@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select
 
 from backend.app import heavy as load
 from backend.app.complete.share import shareable
@@ -21,11 +21,13 @@ from backend.app.money.models import (
     CreditNote,
     Entitlement,
     Invoice,
+    LedgerEntry,
     Payment,
     Quote,
     Refund,
     ReportOrder,
     Subscription,
+    WalletAccount,
 )
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
@@ -197,6 +199,26 @@ def wallet(db: DB, me: Me):
         "lots": [{"funding": lot.funding_path, "remaining_paise": lot.remaining_paise, "promo": lot.promo}
                  for lot in lots],
     }  # fmt: skip
+
+
+@router.get("/me/wallet/history")
+def wallet_history(db: DB, me: Me, cursor: int | None = Query(None, ge=1), limit: int = Query(20, ge=1, le=100)):
+    """What went in and out of the person's own wallet, newest first: one line per transaction and kind."""
+    account = select(WalletAccount.id).where(WalletAccount.user_id == me.id, WalletAccount.kind == "user")
+    last = func.max(LedgerEntry.id).label("id")
+    query = (
+        select(last, LedgerEntry.kind, func.sum(LedgerEntry.amount_paise), func.min(LedgerEntry.at))
+        .where(LedgerEntry.account_id.in_(account))
+        .group_by(LedgerEntry.txn_id, LedgerEntry.kind)
+        .order_by(last.desc())
+        .limit(limit + 1)
+    )
+    if cursor:
+        query = query.having(func.max(LedgerEntry.id) < cursor)
+    rows = db.execute(query).all()
+    items = [{"id": row_id, "kind": kind, "amount_paise": int(amount), "at": at.isoformat() + "Z"}
+             for row_id, kind, amount, at in rows[:limit]]  # fmt: skip
+    return {"items": items, "next_cursor": items[-1]["id"] if len(rows) > limit else None}
 
 
 def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
@@ -556,8 +578,10 @@ def _subscription_view(db, me: User) -> dict:
     sub = _current(db, me)
     keys = db.scalars(select(Entitlement.key).where(
         Entitlement.user_id == me.id, Entitlement.revoked_at.is_(None), Entitlement.expires_at > now()))  # fmt: skip
+    plan = billing.plans(db).get(sub.plan_id, {}) if sub else {}
     return {
         "subscription": None if sub is None else {
+            "name": plan.get("name_key"), "period_days": plan.get("period_days"),
             "id": sub.id, "plan_id": sub.plan_id, "status": sub.status, "path": sub.path,
             "cancel_at_period_end": sub.cancel_at_period_end,
             "period_end": sub.period_end.isoformat() + "Z" if sub.period_end else None,

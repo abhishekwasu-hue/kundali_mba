@@ -92,7 +92,7 @@ Future<List<Uint8List>> start(WidgetTester tester, Server server, String path) a
   tester.view.physicalSize = const Size(390, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'lang': 'en', 'token': 't'});
+  SharedPreferences.setMockInitialValues({'lang': 'en', 'token': 't', 'signedIn': true});
   final prefs = await SharedPreferences.getInstance();
   final shared = <Uint8List>[];
   await tester.pumpWidget(

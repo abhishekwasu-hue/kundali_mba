@@ -11,7 +11,9 @@ import '../widgets/common.dart';
 import '../widgets/error_notice.dart';
 import '../widgets/factor_card.dart';
 import 'consult/common.dart';
+import 'money/common.dart' show AccountGate;
 import 'pages.dart';
+import 'share_text.dart';
 import 'trust/trust.dart';
 
 /// Hands a picture to the browser (download) or the phone (share sheet).
@@ -293,44 +295,59 @@ class _ReferralState extends ConsumerState<ReferralScreen> with Busy {
         maxWidth: 700,
         children: [
           Text(l.referHelp),
-          Loader<Map<String, dynamic>>(
-            id: '$_version',
-            load: () => api.read('/me/referral', auth: true),
-            builder: (context, data) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Card(
-                  child: ListTile(
-                    title: SelectableText('${data['code']}', style: context.text.headlineMedium),
-                    subtitle: Text(l.referJoined(digits('${data['joined']}', lang))),
-                    trailing: IconButton(
-                      tooltip: MaterialLocalizations.of(context).copyButtonLabel,
-                      icon: const Icon(Icons.copy),
-                      onPressed: () => Clipboard.setData(ClipboardData(text: '${data['code']}')),
+          AccountGate(
+            builder: (context) => Loader<Map<String, dynamic>>(
+              id: '$_version',
+              load: () => api.read('/me/referral', auth: true),
+              builder: (context, data) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Card(
+                    child: ListTile(
+                      title: SelectableText('${data['code']}', style: context.text.headlineMedium),
+                      subtitle: Text(l.referJoined(digits('${data['joined']}', lang))),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: MaterialLocalizations.of(context).copyButtonLabel,
+                            icon: const Icon(Icons.copy),
+                            onPressed: () async {
+                              await Clipboard.setData(ClipboardData(text: '${data['code']}'));
+                              if (mounted) toast(l.copied);
+                            },
+                          ),
+                          IconButton(
+                            tooltip: l.shareCode,
+                            icon: const Icon(Icons.share_outlined),
+                            onPressed: () => ref.read(shareTextProvider)(l.shareCodeText('${data['code']}')),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                if (data['used_a_code'] != true) ...[
-                  TextField(
-                    controller: _code,
-                    maxLength: 12,
-                    textCapitalization: TextCapitalization.characters,
-                    decoration: InputDecoration(labelText: l.referEnter),
-                  ),
-                  FilledButton(
-                    onPressed: busy
-                        ? null
-                        : () async {
-                            final ok = await run(
-                              () async => api.write('/me/referral/claim', {'code': _code.text.trim()}),
-                              done: l.referDone,
-                            );
-                            if (ok) setState(() => _version++);
-                          },
-                    child: Text(l.referApply),
-                  ),
+                  if (data['used_a_code'] != true) ...[
+                    TextField(
+                      controller: _code,
+                      maxLength: 12,
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: InputDecoration(labelText: l.referEnter),
+                    ),
+                    FilledButton(
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              final ok = await run(
+                                () async => api.write('/me/referral/claim', {'code': _code.text.trim()}),
+                                done: l.referDone,
+                              );
+                              if (ok) setState(() => _version++);
+                            },
+                      child: Text(l.referApply),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],

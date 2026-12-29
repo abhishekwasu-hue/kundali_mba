@@ -1637,7 +1637,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get orderReport => 'हा अहवाल मागवा';
 
   @override
-  String get taxAtCheckout => 'कर पुढील पायरीवर दिसेल';
+  String get taxAtCheckout => 'कराचा तपशील पुढील पायरीवर दिसेल';
 
   @override
   String get chooseProfile => 'कोणाचा अहवाल?';
@@ -5684,6 +5684,123 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get sharePdf => 'शेअर करण्यासाठी संक्षिप्त प्रत (आरोग्य, विवाह, संतती व तुमचे प्रश्न वगळून)';
+
+  @override
+  String get comingLater => 'लवकरच येत आहे';
+
+  @override
+  String choosePlanPeriod(String days) {
+    return 'निवडा: दर $days दिवसांनी';
+  }
+
+  @override
+  String renewsAt(String days, String amount) {
+    return 'रद्द करेपर्यंत दर $days दिवसांनी $amount आकारून नूतनीकरण होते.';
+  }
+
+  @override
+  String renewsRegular(String days, String amount) {
+    return 'रद्द करेपर्यंत दर $days दिवसांनी नूतनीकरण होते. या योजनेची नेहमीची किंमत $amount आहे.';
+  }
+
+  @override
+  String get seePlans => 'योजना पाहा';
+
+  @override
+  String get seeReports => 'अहवाल पाहा';
+
+  @override
+  String get walletUse =>
+      'वॉलेटमधील रक्कम चॅट, कॉल आणि व्हिडिओ सल्लामसलतीसाठी वापरली जाते. आणखी कशासाठी वापरता येईल ते पैसे भरण्यापूर्वी किंमत तपशीलात दिसते.';
+
+  @override
+  String walletNeeded(String amount) {
+    return 'पुढे जाण्यासाठी किमान $amount जमा करा.';
+  }
+
+  @override
+  String walletAddItem(String amount) {
+    return 'वॉलेटमध्ये $amount जमा करा';
+  }
+
+  @override
+  String get walletHistory => 'वॉलेटचे व्यवहार';
+
+  @override
+  String get walletNoHistory => 'वॉलेटमध्ये अजून एकही व्यवहार नाही.';
+
+  @override
+  String get txnRecharge => 'रक्कम जमा केली';
+
+  @override
+  String get txnSpend => 'खर्च';
+
+  @override
+  String get txnHold => 'सल्लामसलतीसाठी राखून ठेवली';
+
+  @override
+  String get txnRelease => 'सल्लामसलतीनंतर परत आली';
+
+  @override
+  String get txnRefund => 'परतावा';
+
+  @override
+  String get txnTakenBack => 'वजा केली';
+
+  @override
+  String get txnAdjustment => 'समायोजन';
+
+  @override
+  String get shareInvoice => 'पावती शेअर करा';
+
+  @override
+  String get copied => 'कॉपी झाले';
+
+  @override
+  String get shareCode => 'कोड शेअर करा';
+
+  @override
+  String shareCodeText(String code) {
+    return 'माझा रेफरल कोड: $code';
+  }
+
+  @override
+  String get clearFilters => 'सर्व काढा';
+
+  @override
+  String get notOnlineNow => 'सध्या लगेच सल्लामसलतीसाठी उपलब्ध नाहीत.';
+
+  @override
+  String walletDeducts(String amount) {
+    return 'दर मिनिटाला $amount तुमच्या वॉलेटमधून वजा होतात.';
+  }
+
+  @override
+  String get topUpContinue => 'रक्कम जमा करून पुढे जा';
+
+  @override
+  String get consentNeededHint => 'कुंडली शेअर करण्यासाठी वरील संमतीवर खूण करा.';
+
+  @override
+  String get findAstrologer => 'ज्योतिषी शोधा';
+
+  @override
+  String get viewAstrologer => 'ज्योतिषांची माहिती पाहा';
+
+  @override
+  String get noOrders => 'तुम्ही अजून काहीही मागवलेले नाही.';
+
+  @override
+  String get goToShop => 'दुकानात जा';
+
+  @override
+  String get liveEmpty => 'सध्या कोणतेही थेट सत्र ठरलेले नाही.';
+
+  @override
+  String get upd_addKundli => 'कुंडली जोडा';
+
+  @override
+  String get upd_noQuestions => 'तुमच्या खात्यात सध्या लेखी प्रश्न नाहीत. काही योजनांमध्ये ते मिळतात.';
 
   @override
   String get p17Ai => 'AI';

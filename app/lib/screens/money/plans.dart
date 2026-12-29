@@ -37,6 +37,7 @@ String? _about(AppLocalizations l, Object? name) => switch (name) {
 
 class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
   Map<String, dynamic>? _quote;
+  List<Map<String, dynamic>> _plans = const [];
   final _coupon = TextEditingController();
 
   @override
@@ -82,50 +83,90 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
     });
   }
 
+  Widget _planCard(BuildContext context, Object? name, List<Map<String, dynamic>> plans, String lang, bool signedIn) {
+    final l = context.l;
+    final about = _about(l, name);
+    return Panel(
+      title: lookup(l, '$name'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (about != null) Text(about),
+          for (final plan in plans) ...[
+            const SizedBox(height: 12),
+            Text(
+              '${money(plan['price_paise'], lang)} · ${l.everyDays(digits(plan['period_days'] as int, lang))}',
+              style: context.text.titleMedium,
+            ),
+            if (signedIn) ...[
+              const SizedBox(height: 4),
+              FilledButton(
+                key: ValueKey('plan_${plan['id']}'),
+                onPressed: busy ? null : () => _choose('${plan['id']}'),
+                child: Text(
+                  plans.length == 1 ? l.choosePlan : l.choosePlanPeriod(digits(plan['period_days'] as int, lang)),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ],
+          const SizedBox(height: 8),
+          Text(about == null ? l.taxAtCheckout : l.upd_gst, style: context.text.bodySmall),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final signedIn = ref.read(apiProvider).signedIn;
     final quote = _quote;
+    final chosen = quote == null ? null : _plans.where((p) => p['id'] == quote['product_id']).firstOrNull;
+    final days = chosen == null ? null : digits(chosen['period_days'] as int, lang);
+    final regular = chosen?['total_paise'] ?? chosen?['price_paise'];
     return Shell(
       title: l.plans,
       child: PageBody(
-        maxWidth: 700,
+        maxWidth: 1000,
         children: [
           Loader<Map<String, dynamic>>(
             id: '',
-            load: () => ref.read(apiProvider).read('/plans'),
-            builder: (context, reply) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final plan in _ordered((reply['items'] as List).cast<Map<String, dynamic>>()))
-                  Panel(
-                    title: lookup(l, '${plan['name']}'),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_about(l, plan['name']) case final about?) Text(about),
-                        if (plan['on_sale'] == true) ...[
-                          Text(
-                            '${money(plan['price_paise'], lang)} · ${l.everyDays(digits(plan['period_days'] as int, lang))}',
-                            style: context.text.titleSmall,
-                          ),
-                          Text(_about(l, plan['name']) == null ? l.taxAtCheckout : l.upd_gst),
-                          const SizedBox(height: 8),
-                          if (signedIn)
-                            FilledButton(
-                              key: ValueKey('plan_${plan['id']}'),
-                              onPressed: busy ? null : () => _choose('${plan['id']}'),
-                              child: Text(l.choosePlan),
-                            ),
-                        ] else
-                          Text(l.priceUnavailable),
-                      ],
-                    ),
+            load: () async {
+              final reply = await ref.read(apiProvider).read('/plans');
+              _plans = (reply['items'] as List).cast<Map<String, dynamic>>();
+              return reply;
+            },
+            builder: (context, reply) {
+              // one card for one name: its yearly and its monthly price are told apart side by side
+              final onSale = <Object?, List<Map<String, dynamic>>>{};
+              final later = <Object?>{};
+              for (final plan in _ordered((reply['items'] as List).cast<Map<String, dynamic>>())) {
+                if (plan['on_sale'] == true) {
+                  onSale.putIfAbsent(plan['name'], () => []).add(plan);
+                } else {
+                  later.add(plan['name']);
+                }
+              }
+              later.removeAll(onSale.keys);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  CardGrid(
+                    children: [for (final e in onSale.entries) _planCard(context, e.key, e.value, lang, signedIn)],
                   ),
-              ],
-            ),
+                  if (later.isNotEmpty)
+                    Panel(
+                      title: l.comingLater,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [Text(l.priceUnavailable), for (final name in later) Text('• ${lookup(l, '$name')}')],
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
           if (signedIn && ref.watch(flagProvider('coupons')))
             TextField(
@@ -146,6 +187,14 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
               key: ObjectKey(quote),
               child: QuotePanel(
                 quote: quote,
+                item: chosen == null ? null : lookup(l, '${chosen['name']}'),
+                period: days == null ? null : l.everyDays(days),
+                // a coupon may change what a later charge is: then only the regular price is said
+                renewal: days == null
+                    ? null
+                    : (quote['discount_paise'] as int? ?? 0) > 0
+                    ? l.renewsRegular(days, money(regular, lang))
+                    : l.renewsAt(days, money(regular, lang)),
                 child: PayStep(quote: quote, onPay: busy ? null : _pay),
               ),
             ),
@@ -196,17 +245,26 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> with Bu
               load: () => ref.read(apiProvider).read('/me/subscription', auth: true),
               builder: (context, reply) {
                 final sub = reply['subscription'] as Map<String, dynamic>?;
-                if (sub == null) return Notice(icon: Icons.autorenew, message: l.noSubscription);
+                if (sub == null) {
+                  final selling = ref.watch(flagProvider('subscriptions'));
+                  return Notice(
+                    icon: Icons.autorenew,
+                    message: l.noSubscription,
+                    action: selling ? l.seePlans : null,
+                    onAction: () => context.push('/plans'),
+                  );
+                }
                 final stopping = sub['cancel_at_period_end'] == true;
                 final end = sub['period_end'];
                 return Panel(
-                  title: lookup(l, itemKey('plan', sub['plan_id'])),
+                  title: lookup(l, '${sub['name'] ?? itemKey('plan', sub['plan_id'])}'),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(lookup(l, _status[sub['status']] ?? 'subEnded')),
+                      if (sub['period_days'] case final int days) Text(l.everyDays(digits(days, lang))),
                       if (end != null && sub['status'] == 'active')
-                        Text(stopping ? l.endsOn(day(end, lang)) : l.renewsOn(day(end, lang))),
+                        Text(stopping ? l.endsOn(longDay(end, lang)) : l.renewsOn(longDay(end, lang))),
                       if (sub['status'] == 'active' && !stopping) ...[
                         const SizedBox(height: 12),
                         if (sub['path'] == 'gateway')

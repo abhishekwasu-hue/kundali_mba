@@ -1640,7 +1640,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderReport => 'Order this report';
 
   @override
-  String get taxAtCheckout => 'Tax is shown at the next step';
+  String get taxAtCheckout => 'Tax details are shown at the next step';
 
   @override
   String get chooseProfile => 'Whose report?';
@@ -5698,6 +5698,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharePdf => 'Short copy to share (without health, marriage, children and your questions)';
+
+  @override
+  String get comingLater => 'Coming later';
+
+  @override
+  String choosePlanPeriod(String days) {
+    return 'Choose: every $days days';
+  }
+
+  @override
+  String renewsAt(String days, String amount) {
+    return 'Renews every $days days at $amount until you cancel.';
+  }
+
+  @override
+  String renewsRegular(String days, String amount) {
+    return 'Renews every $days days until you cancel. The regular price of this plan is $amount.';
+  }
+
+  @override
+  String get seePlans => 'See plans';
+
+  @override
+  String get seeReports => 'See reports';
+
+  @override
+  String get walletUse =>
+      'Wallet credit is used for chat, call and video consultations. Before you pay, the price details say what else it can buy.';
+
+  @override
+  String walletNeeded(String amount) {
+    return 'To continue, add at least $amount.';
+  }
+
+  @override
+  String walletAddItem(String amount) {
+    return 'Add $amount to wallet';
+  }
+
+  @override
+  String get walletHistory => 'Wallet history';
+
+  @override
+  String get walletNoHistory => 'No wallet transactions yet.';
+
+  @override
+  String get txnRecharge => 'Money added';
+
+  @override
+  String get txnSpend => 'Spent';
+
+  @override
+  String get txnHold => 'Set aside for a consultation';
+
+  @override
+  String get txnRelease => 'Returned after a consultation';
+
+  @override
+  String get txnRefund => 'Refund';
+
+  @override
+  String get txnTakenBack => 'Taken back';
+
+  @override
+  String get txnAdjustment => 'Adjustment';
+
+  @override
+  String get shareInvoice => 'Share invoice';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get shareCode => 'Share code';
+
+  @override
+  String shareCodeText(String code) {
+    return 'My referral code: $code';
+  }
+
+  @override
+  String get clearFilters => 'Clear all';
+
+  @override
+  String get notOnlineNow => 'Not available for an instant consultation right now.';
+
+  @override
+  String walletDeducts(String amount) {
+    return '$amount per minute is taken from your wallet.';
+  }
+
+  @override
+  String get topUpContinue => 'Add money and continue';
+
+  @override
+  String get consentNeededHint => 'Tick the consent above to share the kundli.';
+
+  @override
+  String get findAstrologer => 'Find an astrologer';
+
+  @override
+  String get viewAstrologer => 'See the astrologer\'s profile';
+
+  @override
+  String get noOrders => 'You have no orders yet.';
+
+  @override
+  String get goToShop => 'Go to the shop';
+
+  @override
+  String get liveEmpty => 'No live sessions are scheduled right now.';
+
+  @override
+  String get upd_addKundli => 'Add a kundli';
+
+  @override
+  String get upd_noQuestions => 'Your account has no written questions now. Some plans include them.';
 
   @override
   String get p17Ai => 'AI';

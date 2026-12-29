@@ -1,11 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../account.dart';
+import '../free/entry.dart';
 import '../money/common.dart';
 import '../pages.dart';
 import '../../names.dart';
@@ -64,7 +65,17 @@ class _FamilyState extends ConsumerState<UpdateFamilyScreen> with Busy {
               load: _load,
               builder: (context, data) {
                 final (profiles, members) = data;
-                if (profiles.isEmpty) return Notice(icon: Icons.group_outlined, message: l.upd_noMembers);
+                if (profiles.isEmpty) {
+                  return Notice(
+                    icon: Icons.group_outlined,
+                    message: l.upd_noMembers,
+                    action: l.upd_addKundli,
+                    onAction: () async {
+                      await context.push('/profiles/new');
+                      if (mounted) setState(() => _version++);
+                    },
+                  );
+                }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -372,6 +383,12 @@ class _QuestionsState extends ConsumerState<UpdateQuestionsScreen> with Busy {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(l.upd_questionsLeft(digits(used, lang), digits(quota, lang))),
+                          if (quota == 0) ...[
+                            const SizedBox(height: 8),
+                            Text(l.upd_noQuestions),
+                            if (ref.watch(flagProvider('subscriptions')))
+                              TextButton(onPressed: () => context.push('/plans'), child: Text(l.seePlans)),
+                          ],
                           if (used < quota) ...[
                             const SizedBox(height: 8),
                             TextField(
@@ -404,7 +421,7 @@ class _QuestionsState extends ConsumerState<UpdateQuestionsScreen> with Busy {
                                 style: context.text.bodySmall,
                               ),
                             ],
-                            Text(day(q['created_at'], lang), style: context.text.bodySmall),
+                            Text(longDay(q['created_at'], lang), style: context.text.bodySmall),
                           ],
                         ),
                       ),

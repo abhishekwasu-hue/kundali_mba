@@ -10,7 +10,6 @@ import '../../names.dart';
 import '../../payments.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../account.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
 import '../money/paged.dart';
@@ -22,7 +21,7 @@ String when(Object? iso, String lang) {
   final at = DateTime.tryParse('$iso')?.toLocal();
   if (at == null) return '';
   final time = '${at.hour}:${at.minute.toString().padLeft(2, '0')}';
-  return '${day(iso, lang)} · ${digits(time, lang)}';
+  return '${longDay(iso, lang)} · ${digits(time, lang)}';
 }
 
 String typeName(BuildContext context, Object? type) => switch (type) {
@@ -115,9 +114,21 @@ class _BookScreenState extends ConsumerState<BookScreen> with Busy {
     final terms = data['terms'] as Map<String, dynamic>;
     final days = <String, List<String>>{};
     for (final s in slots) {
-      days.putIfAbsent(day(s, lang), () => []).add(s);
+      days.putIfAbsent(longDay(s, lang), () => []).add(s);
     }
-    String percent(Object? bps) => digits((bps as int) / 100, lang);
+    String percent(Object? bps) {
+      final value = (bps as int) / 100;
+      return digits(value == value.roundToDouble() ? value.round() : value, lang);
+    }
+
+    if (slots.isEmpty) {
+      return Notice(
+        icon: Icons.event_busy_outlined,
+        message: l.noSlots,
+        action: l.viewAstrologer,
+        onAction: () => context.pushReplacement('/consult/astrologer/${widget.astrologerId}'),
+      );
+    }
     return Panel(
       title: '${data['astrologer_name']} · ${typeName(context, data['type'])}',
       child: Column(
@@ -125,7 +136,7 @@ class _BookScreenState extends ConsumerState<BookScreen> with Busy {
         children: [
           Text(perMinute(context, data['rate_paise'], lang), style: context.text.titleMedium),
           const SizedBox(height: 8),
-          Text(slots.isEmpty ? l.noSlots : l.chooseSlot, style: context.text.titleSmall),
+          Text(l.chooseSlot, style: context.text.titleSmall),
           for (final entry in days.entries.take(7)) ...[
             const SizedBox(height: 8),
             Text(entry.key),
@@ -160,8 +171,11 @@ class _BookScreenState extends ConsumerState<BookScreen> with Busy {
                 ],
               ),
             ),
-          Text(l.termsCancel(digits(terms['free_cancel_hours'] as int, lang), percent(terms['late_cancel_fee_bps']))),
-          Text(l.termsNoShow(digits(terms['no_show_minutes'] as int, lang), percent(terms['user_no_show_fee_bps']))),
+          // a fee of nothing is not worth a sentence
+          if ((terms['late_cancel_fee_bps'] as int) > 0)
+            Text(l.termsCancel(digits(terms['free_cancel_hours'] as int, lang), percent(terms['late_cancel_fee_bps']))),
+          if ((terms['user_no_show_fee_bps'] as int) > 0)
+            Text(l.termsNoShow(digits(terms['no_show_minutes'] as int, lang), percent(terms['user_no_show_fee_bps']))),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _start == null || busy ? null : () => _confirm(data['rate_paise']),
@@ -225,6 +239,8 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Bu
               path: '/appointments',
               query: {'as': widget.astrologer ? 'astrologer' : 'user'},
               empty: l.noAppointments,
+              emptyAction: !widget.astrologer && consultOpen(ref) ? l.findAstrologer : null,
+              onEmptyAction: () => context.push('/consult'),
               itemBuilder: (context, a) => _card(context, a, lang),
             ),
           ),

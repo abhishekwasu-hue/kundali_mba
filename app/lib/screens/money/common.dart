@@ -46,11 +46,43 @@ final holdingsProvider = FutureProvider.autoDispose<Set<String>>((ref) async {
   };
 });
 
-/// Rupees in the reader's digits.
-String money(Object? paise, String lang) {
+/// Rupees in the reader's digits, grouped the Indian way (1,00,000). [whole] leaves out a zero paise part.
+String money(Object? paise, String lang, {bool whole = false}) {
   final value = paise as int? ?? 0;
   final sign = value < 0 ? '-' : '';
-  return '$sign₹${digits((value.abs() / 100).toStringAsFixed(2), lang)}';
+  final amount = value.abs();
+  var rupees = '${amount ~/ 100}';
+  if (rupees.length > 3) {
+    final head = rupees.substring(0, rupees.length - 3).replaceAll(RegExp(r'\B(?=(\d{2})+$)'), ',');
+    rupees = '$head,${rupees.substring(rupees.length - 3)}';
+  }
+  final rest = whole && amount % 100 == 0 ? '' : '.${'${amount % 100}'.padLeft(2, '0')}';
+  return '$sign₹${digits('$rupees$rest', lang)}';
+}
+
+/// A server time as "29 December 2026" on the reader's clock.
+String longDay(Object? iso, String lang) {
+  final at = DateTime.tryParse('$iso')?.toLocal();
+  return at == null ? '$iso' : formatDate(at.toIso8601String(), lang);
+}
+
+/// Cards side by side where there is room for them, one under the other on a phone.
+class CardGrid extends StatelessWidget {
+  const CardGrid({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final columns = box.maxWidth >= 900 ? 3 : (box.maxWidth >= 620 ? 2 : 1);
+      final width = (box.maxWidth - 8 * (columns - 1)) / columns;
+      return Wrap(
+        spacing: 8,
+        children: [for (final child in children) SizedBox(width: width, child: child)],
+      );
+    },
+  );
 }
 
 /// 'career' -> the string key 'reportCareer'; used where the server sends only an id.
@@ -141,9 +173,12 @@ Future<bool> confirmAdult(BuildContext context, Api api) async {
 
 /// The server's quote: price, tax, total and refund terms, all shown before anything is paid.
 class QuotePanel extends ConsumerWidget {
-  const QuotePanel({super.key, required this.quote, required this.child});
+  const QuotePanel({super.key, required this.quote, required this.child, this.item, this.period, this.renewal});
 
   final Map<String, dynamic> quote;
+
+  /// What is being bought, for how long, and how it renews, in the server's words and numbers.
+  final String? item, period, renewal;
 
   /// The pay step.
   final Widget child;
@@ -170,6 +205,9 @@ class QuotePanel extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (item != null) Text(item!, key: const ValueKey('quoteItem'), style: context.text.titleMedium),
+          if (period != null) Text(period!),
+          if (item != null) const Divider(),
           row(l.price, money(quote['price_paise'], lang)),
           if (discount > 0) row(l.discount, money(-discount, lang)),
           row(
@@ -182,6 +220,10 @@ class QuotePanel extends ConsumerWidget {
           Text(l.refundTerms, style: context.text.titleSmall),
           Text(lookup(l, '${quote['refund_terms']}')),
           const SizedBox(height: 16),
+          if (renewal != null) ...[
+            Text(renewal!, key: const ValueKey('quoteRenewal'), style: context.text.titleSmall),
+            const SizedBox(height: 8),
+          ],
           child,
         ],
       ),

@@ -544,6 +544,23 @@ def test_questions_report_and_failures(client, user, monkeypatch):
 # -- wallet ------------------------------------------------------------------------------------------------
 
 
+def test_wallet_history_lists_only_the_persons_own_movements(client, user, admin, trusted_web, monkeypatch):
+    path = "/api/v1/me/wallet/history"
+    assert client.get(path, headers=user).json() == {"items": [], "next_cursor": None}
+    recharge(client, user, amount=50000)
+    order(client, user, profile(client, user), pay_with="wallet")
+    items = client.get(path, headers=user).json()["items"]
+    assert [(x["kind"], x["amount_paise"]) for x in items] == [("spend", -19900), ("recharge", 50000)]
+    assert items[0]["at"].endswith("Z")
+    first = client.get(path, params={"limit": 1}, headers=user).json()
+    assert first["items"] == items[:1] and first["next_cursor"] == items[0]["id"]
+    rest = client.get(path, params={"limit": 1, "cursor": first["next_cursor"]}, headers=user).json()
+    assert rest == {"items": items[1:], "next_cursor": None}
+    other = sign_in(client, monkeypatch, "other@example.com")
+    assert client.get(path, headers=other).json()["items"] == []
+    assert client.get(path).status_code == 401
+
+
 def test_wallet_recharge_spend_and_lot_rules(client, user, admin, trusted_web):
     assert balance(client, user) == 0
     recharge(client, user, 30000, platform="ios")
