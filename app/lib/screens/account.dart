@@ -1,5 +1,4 @@
 import 'menu.dart' show isPartnerProvider;
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
