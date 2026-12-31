@@ -1,518 +1,645 @@
-# MMPC-011: Social Processes and Behavioural Issues – Solved Paper, Term-End Examination June 2026
+# MMPC-011: Social Processes and Behavioural Issues — Solved Paper, June 2026
 
-| Item | Details |
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
+
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Behavioural, human relations and neo-human relations movements | 3 | Theory | 1 of 9 |
+| Q2 | Models of human behaviour; impact of personality traits | 4 | Theory | 2 of 9 (personality: 6 of 9) |
+| Q3 | Perceptual process; role and application | 6 | Theory | 3 of 9 |
+| Q4 | Types of teams; team building; problems | 8 | Theory | 4 of 9 |
+| Q5 | Sources of conflict and ways to handle them | 9 | Theory | 5 of 9 |
+| Q6 | Coping with stress | 10 | Theory | 3 of 9 |
+| Q7 | Pros and cons of empowerment | 11 | Theory | 4 of 9 |
+
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper, as a long question or a short note.*
+
+> **परीक्षेत लिहिताना:** या पेपरमध्ये सातच प्रश्न आहेत आणि पाच सोडवायचे आहेत, म्हणून निवड कमी आहे. Q5, Q4 आणि Q7 यांचे विषय इतर पेपरमध्येही जास्त वेळा आले आहेत; ते आधी पाहा. Q1 आणि Q2 मध्ये विचारवंतांची नावे लागतात; ती आठवत असतील तरच निवडा. वेळ अशी वाटा: पेपर वाचणे १० मिनिटे, पाच उत्तरे × ३३ मिनिटे = १६५ मिनिटे, शेवटची तपासणी ५ मिनिटे; एकूण १८० मिनिटे.
+
+## Q1. Describe the Behavioural, Human Relations and Neo-Human Relations Movement and their contribution in the evolution of Organizational Behaviour. (कामगाराचे मन, नाते आणि गरजा यांकडे लक्ष देणारे तीन टप्पे) [20 marks]
+
+> **In short:** The behavioural movement studied the worker's mind. Human relations showed the power of attention and groups. Neo-human relations explained needs and managers' beliefs. Together they built modern OB.
+
+### Introduction
+
+The classical writers looked at structure, rules and output. They gave little attention to feelings. Later thinkers saw that a worker is a human being, not a machine. This change came in three movements, and **Organisational Behaviour (OB)** (माणसे संस्थेत कशी व का वागतात याचा अभ्यास) grew out of them.
+
+```mermaid
+flowchart LR
+    A["Classical"] --> B["Behavioural"]
+    B --> C["Human relations"]
+    C --> D["Neo-human relations"]
+    D --> E["Modern OB"]
+```
+
+*Figure: Evolution of OB (draw this in the exam)*
+
+### 1. Behavioural movement (कामगाराची काळजी आणि मनाचा अभ्यास सुरू)
+
+In this period the human side of the organisation became important. Three developments helped.
+
+1. **Personnel office** (कामगारांची काळजी घेणारा विभाग). As unions grew, firms such as H.J. Heinz appointed a "welfare secretary". He suggested better working conditions, housing, medical care and education. In 1902 the National Cash Register Company started the first comprehensive labour department. Today's HR department grew from this idea.
+2. **Industrial psychology** (योग्य माणूस निवडण्यासाठी मानसशास्त्राचा वापर). Hugo Munsterberg published *Psychology and Industrial Efficiency* in 1913. He suggested psychological tests for selection, training for development, and the study of motivation.
+3. **Wagner Act, 1935 (USA).** It gave unions the legal right to **collective bargaining** (कामगारांनी एकत्र येऊन मालकाशी बोलणी करणे). It is called the Magna Carta of labour.
+
+### 2. Human relations movement (चांगले नाते ठेवले की काम सुधारते)
+
+Its basic belief was: *the more satisfied the employees, the higher the productivity*. The main evidence came from the **Hawthorne studies** (1924–1932). Elton Mayo and his colleagues conducted them at the Western Electric plant near Chicago.
+
+| Phase | What was done | Lesson |
+|---|---|---|
+| Illumination | Light was changed step by step | No clear link between light and output |
+| Relay assembly room | Six women; hours and breaks were changed | Attention from management raised output |
+| Interviews | Over 20,000 workers' interviews | Listening shows feelings and needs |
+| Bank wiring room | Fourteen men were observed | The group fixed its own output level |
+
+*Table: Four phases of the Hawthorne studies (draw this in the exam)*
+
+- **Hawthorne effect** (आपल्याकडे लक्ष आहे कळले की काम सुधारते): workers improve because someone gives them attention.
+- **Group norms** (गटात सगळे पाळतात असे अलिखित नियम): peer pressure was stronger than the money incentive.
+
+Dale Carnegie also belongs here. He advised managers to appreciate people sincerely and win their cooperation.
+
+*Criticism:* the studies lacked a proper scientific method. They ignored outside factors and gender.
+
+### 3. Neo-human relations movement (माणसाच्या गरजा आणि क्षमता यांवर भर)
+
+In the 1950s and 1960s attention moved to psychological needs, motivation and leadership style. The book places two thinkers here.
+
+**Abraham Maslow (1943)** gave the **hierarchy of needs** (एक गरज भागली की पुढची जागी होते): physiological, safety, social, esteem and self-actualisation. A person moves up when the lower need is satisfied.
+
+**Douglas McGregor** said that a manager's belief about people decides his style.
+
+| Theory X | Theory Y |
 |---|---|
-| Course | MMPC-011 Social Processes and Behavioural Issues |
-| Exam | Term-End Examination, June 2026 |
-| Time / Marks | 3 hours / 100 marks (weightage 70%) |
-| Instructions | Attempt **any five** questions. All questions carry equal marks (20 each). |
+| People are lazy and dislike work | People can enjoy work |
+| They must be pushed and punished | They can be trusted |
+| Strict control | Participation and freedom |
 
-> Model answers prepared from the IGNOU MMPC-011 study material. All seven questions are answered so that you can choose any five. Each answer is written in simple words, with a diagram or table you can redraw in the exam, a real-life example and a conclusion.
+*Table: Two beliefs about workers*
+
+Later, **behavioural scientists** (वागण्याचा शास्त्रीय पद्धतीने अभ्यास करणारे) such as Skinner, McClelland, Herzberg, and Hackman and Oldham tested such ideas through research.
+
+### Contribution to the evolution of OB (आजच्या OB ला काय मिळाले)
+
+| Movement | What it gave to OB | Seen today as |
+|---|---|---|
+| Behavioural | Psychology at work, welfare, selection tests | HR department, aptitude tests |
+| Human relations | Informal groups, norms, listening | Team meetings, grievance hearing |
+| Neo-human relations | Motivation, needs, leadership style | Participation, job enrichment |
+
+*Table: Contribution of the three movements (draw this in the exam)*
+
+In short, the focus moved step by step:
+
+- from the *job* to the *worker's mind*;
+- from the *single worker* to the *group*;
+- from *satisfaction* to *growth and self-direction*.
+
+These three steps explain why OB today studies the individual, the group and the organisation together. No movement replaced the earlier one. Each added something to it.
+
+### Example
+
+> **Example (hypothetical):** A garment factory in Tiruppur has high absence. First it starts a personnel office and tests for selection (behavioural). Then supervisors meet workers every Monday and listen to problems (human relations). Later, skilled workers form teams that plan their own work (neo-human relations, Theory Y). Absence falls at each step.
+
+### Conclusion
+
+The three movements brought the human being to the centre of management. The first studied his mind, the second his relationships, and the third his needs and abilities. Modern OB stands on this foundation.
+
+> **मराठीत समजून घ्या:** शेतमालकाची गोष्ट घ्या. आधी तो फक्त कोणाला कोणते काम जमते ते पाहून माणसे निवडतो; हा पहिला टप्पा. मग त्याला दिसते की बांधावर बसून मजुरांशी बोलले की काम चांगले होते; हा नात्यांचा टप्पा. शेवटी तो अनुभवी मजुराला म्हणतो, "या शेताचे नियोजन तूच कर"; हा गरजा आणि क्षमता ओळखण्याचा टप्पा. तिन्ही मिळून आजचा OB विषय तयार झाला.
 
 <!-- -->
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:** (१) तीन चळवळी, तीन शीर्षके आणि शेवटी योगदानाचा तक्ता असा सांगाडा ठेवा. (२) Hawthorne चे चार टप्पे तक्त्यात लिहा. (३) नेहमीची चूक: "प्रकाश वाढवला म्हणून उत्पादन वाढले" असे लिहिणे. अभ्यासात प्रकाश आणि उत्पादन यांचा असा संबंध आढळला नाही.
 
----
+*📘 Source: Block 1, Unit 3 "Evolution of Organizational Behavior" — §3.4–3.7*
 
-## Q1. Describe the Behavioural, Human Relations and Neo-Human Relations Movement and their contribution in the evolution of Organizational Behaviour.
+## Q2. Briefly discuss different models to understand Human Behaviour and the impact of personality traits on Organizational Behaviour. (माणूस असा का वागतो आणि त्याचा स्वभाव कामावर कसा परिणाम करतो) [20 marks]
 
-### Introduction
-**Organisational Behaviour (OB – संघटनात्मक वर्तन) is the study of how people think, feel and act at work.** It did not appear overnight. The **classical school** (अभिजात विचारधारा: Taylor, Fayol, Weber) saw the worker as an **"economic man" (फक्त पैशासाठी काम करणारा माणूस)** who works only for money and must be controlled. Three later movements slowly shifted the focus to the **human side (कामाची मानवी बाजू)** of work. Together they gave birth to OB.
-
-```mermaid
-timeline
-    title From economic man to self-actualising man
-    1900-1935 : Behavioural movement : Welfare offices, Munsterberg, Wagner Act
-    1924-1932 : Hawthorne studies : Elton Mayo
-    1930s-1950s : Human relations : Social man, informal groups
-    1950s-1960s : Neo-human relations : Maslow, McGregor, Argyris, Likert
-    1960s onward : Organisational Behaviour : Research-based field
-```
-*Figure: How the three movements led to modern OB (draw this as a simple time line in the exam)*
-
-### 1. Behavioural Movement (about 1900–1935)
-- **Welfare and personnel offices (कामगार कल्याण व कर्मचारी विभाग)** – Firms like **H.J. Heinz** and **International Harvester** hired "welfare secretaries" to look after housing, health and education. **Goodrich** set up an employment department (1900). **National Cash Register** formed the first full labour department (1902). These were the early form of today's **HR department**.
-- **Industrial psychology (औद्योगिक मानसशास्त्र)** – **Hugo Munsterberg** (*Psychology and Industrial Efficiency*, 1913) asked for **psychological tests (मानसशास्त्रीय चाचण्या)** for selection, training and the study of motivation.
-- **Wagner Act, 1935** – called the "Magna Carta of Labour". It gave US unions the legal right to **collective bargaining (सामूहिक सौदाशक्ती – संघटनेमार्फत वाटाघाटी)**.
-- **Contribution:** selection testing, training, welfare and industrial relations entered management.
-
-### 2. Human Relations Movement (1920s–1950s)
-**Core idea:** a **satisfied worker is a productive worker**. Social factors matter more than physical conditions.
-
-```mermaid
-flowchart LR
-    A["Illumination tests"] --> B["Relay assembly room"]
-    B --> C["Interview programme"]
-    C --> D["Bank wiring room"]
-    D --> E["Social man, not economic man"]
-```
-*Figure: The four phases of the Hawthorne studies, 1924–1932 (draw as boxes and arrows)*
-
-| Phase | What was found |
-|---|---|
-| Illumination tests | Output rose in **both** groups whatever the lighting |
-| Relay assembly room | Six women kept raising output; attention and a friendly observer explained it – the **Hawthorne effect (लक्ष दिल्यामुळे कामगिरी सुधारणे)** |
-| Interview programme | **20,000+** open-ended interviews showed the value of listening |
-| Bank wiring room | 14 men set their own output norm; **peer pressure (सहकाऱ्यांचा दबाव)** beat money incentives |
-
-- **Dale Carnegie** added practical rules: appreciate people sincerely, let them talk, let them save face.
-- **Criticism:** weak research method, ignored the outside environment and gender differences between groups.
-- **Contribution:** discovery of the **informal organisation (अनौपचारिक संघटना)**, **group norms (गटाचे अलिखित नियम)**, **morale (मनोबल)** and **supervisory style (देखरेखीची पद्धत)**.
-
-### 3. Neo-Human Relations Movement (1950s–1960s)
-- **Abraham Maslow (1943)** – **hierarchy of needs (गरजांची श्रेणी)**: physiological, safety, social, esteem, **self-actualisation (स्वतःच्या क्षमतेचा पूर्ण विकास)**.
-- **Douglas McGregor** – **Theory X** (people dislike work, need control) vs **Theory Y** (people seek responsibility, so trust them).
-- Also **Argyris** (immaturity–maturity), **Likert** (Systems 1–4) and **Herzberg** (two-factor theory).
-- **Contribution:** focus on **job satisfaction (कामातील समाधान)**, **participation (सहभाग)**, leadership style and **job enrichment (कामात जबाबदारी व अधिकार वाढवणे)**.
-
-### 4. Overall Contribution to OB
-
-| Movement | Shift in view of the worker | Legacy in modern OB |
-|---|---|---|
-| Behavioural | Efficiency → scientific study of behaviour | HR department, testing, training, unions |
-| Human relations | Economic man → **social man (सामाजिक गरजा असलेला माणूस)** | Informal groups, norms, morale |
-| Neo-human relations | Social man → **self-actualising man** | Motivation theories, participative leadership |
-
-These movements opened the door to **behavioural scientists** such as Moreno (sociometry), Skinner (behaviour modification), McClelland (achievement need), Fiedler (contingency leadership) and Hackman–Oldham (job characteristics model).
-
-> **Example:** India followed a similar path. The **Trade Unions Act, 1926** and the **Industrial Disputes Act, 1947** gave Indian workers the right to organise and a system to settle disputes – the same idea as the Wagner Act. Today, companies such as **Infosys** and **Tata Steel** run engagement surveys, counselling and recognition schemes, which are direct descendants of the human relations idea.
-
-### Conclusion
-The behavioural movement brought psychology into the workplace. Human relations showed that **groups and feelings** drive output. Neo-human relations added **needs, growth and participation**. Together they humanised management (व्यवस्थापनाला माणुसकीचा चेहरा दिला) and became the foundation of Organisational Behaviour as a research-based field.
-
-> **मराठीत समजून घ्या:** जुन्या (अभिजात) विचारात कामगार म्हणजे फक्त पैशासाठी काम करणारा माणूस, त्याला धाकात ठेवायचे, असे मानले जायचे. तीन चळवळींनी हा विचार बदलला आणि त्यातून संघटनात्मक वर्तन (OB) हा विषय तयार झाला.
-> वर्तन चळवळ: कामगार कल्याण विभाग, निवडीसाठी मानसशास्त्रीय चाचण्या आणि कामगार संघटनांना कायदेशीर हक्क (वॅग्नर कायदा). मानवी संबंध चळवळ: हॉथॉर्न प्रयोगांतून कळले की उजेड किंवा पगारापेक्षा लक्ष, गट आणि भावना जास्त महत्त्वाच्या आहेत. नव-मानवी संबंध चळवळ: मास्लो, मॅकग्रेगर यांनी गरजा, वाढ आणि सहभाग यावर भर दिला.
-> साधे उदाहरण: कार्यालयात फक्त पगार वाढवला तरी कर्मचारी मनापासून काम करतीलच असे नाही; पण त्यांचे म्हणणे ऐकले, कौतुक केले आणि जबाबदारी दिली तर ते स्वतःहून जास्त काम करतात.
-> **परीक्षेत लिहिताना:** (1) सुरुवातीला 'economic man → social man → self-actualising man' हा बदल एका ओळीत लिहा. (2) तीन चळवळी वेगळ्या शीर्षकांखाली, नावे व वर्षे (Hawthorne 1924–32, Maslow 1943) देऊन लिहा. (3) शेवटी तुलनेचा तक्ता नक्की काढा.
-
-**Source:** Block 1, Unit 3 – Evolution of Organisational Behaviour (Sections 3.4–3.7)
-
----
-
-## Q2. Briefly discuss different models to understand Human Behaviour and the impact of personality traits on Organizational Behaviour.
+> **In short:** Four models explain behaviour: psychoanalytic, existential, S–R and S–O–R. Personality traits such as risk-taking and self-esteem decide which job suits a person.
 
 ### Introduction
-To guide people, a manager needs a working **"model of man" (माणसाबद्दलची मूलभूत धारणा)** – a simple picture of why people behave as they do. Classical thinkers saw people as lazy and needing control. Human relations writers (**Likert, McGregor, Bennis**) saw them as wanting growth. Psychology gives several models in between. On top of this, each person has a unique **personality (व्यक्तिमत्त्व)**, which shapes how he or she behaves at work.
 
-### 1. Models to Understand Human Behaviour
+Why do two employees behave differently in the same office? One part of the answer is how human behaviour works in general. The other part is **personality** (स्वभाव, विचार व वागणे मिळून बनलेला माणूस), which makes each person unique. This answer explains both.
+
+### Part A: Models to understand human behaviour (वागण्याची चार स्पष्टीकरणे)
 
 ```mermaid
 flowchart TD
-    M["Models of human behaviour"] --> P["Psychoanalytic: Freud"]
-    M --> E["Existential: search for meaning"]
-    M --> B["Behaviouristic: S-R"]
-    M --> C["Cognitive: S-O-R"]
-    M --> D["Internal vs external causes"]
+    A["Models of behaviour"] --> B["Psychoanalytic"]
+    A --> C["Existential"]
+    A --> D["Behaviouristic S-R"]
+    A --> E["Cognitive S-O-R"]
 ```
-*Figure: Five lenses to understand behaviour (draw as a tree diagram in the exam)*
 
-1. **Psychoanalytic model (Freud; मनोविश्लेषणात्मक प्रारूप)** – Behaviour is driven mostly by the **unconscious mind (अबोध मन)**. Personality has three parts: **id** (pleasure-seeking urges), **ego** (the realistic, conscious self) and **superego** (conscience (सदसद्विवेकबुद्धी) from parents and society). Their tug-of-war explains behaviour. It is called unscientific, but the idea of hidden motives is useful.
-2. **Existential model (अस्तित्ववादी प्रारूप)** – In a busy, impersonal world, people must **create their own meaning**. It explains why employees want **meaningful work (अर्थपूर्ण, समाधान देणारे काम)**, not just a salary.
-3. **Behaviouristic model (S–R; वर्तनवादी प्रारूप)** – Behaviour is a **response to a stimulus (उद्दीपकाला दिलेला प्रतिसाद)**, learned through **conditioning** (अभिसंधान – सवयीने शिकणे; Pavlov, Watson, **Skinner**). Rewards increase a behaviour; punishment reduces it.
-4. **Cognitive model (S–O–R; बोधात्मक प्रारूप – विचार करून वागणे)** – The person (**organism**) thinks between stimulus and response. **Expectations, goals and incentives** guide behaviour (Tolman). Behaviour is purposeful.
-5. **Internal vs external determinants (आंतरिक व बाह्य घटक)** – Both **personality** (inside) and **environment** (outside) shape behaviour. The study material suggests the situation is at least as important as traits.
+*Figure: Four models of human behaviour (draw this in the exam)*
 
-**Lesson for managers:** no one model is complete. Use all of them – respect hidden motives, give meaning, reward good behaviour and set clear expectations.
+1. **Psychoanalytic model** (आपल्याला न कळणारे मन वागणे ठरवते) — *Sigmund Freud*. Much of our behaviour is guided by the unconscious mind. Three parts are always in conflict:
+    - *Id* wants pleasure immediately.
+    - *Superego* is the conscience; it says what is right and wrong.
+    - *Ego* faces reality and balances the two.
+2. **Existential model** (आपल्या जगण्याचा अर्थ माणूस स्वतः ठरवतो). It comes from philosophy. Modern life is impersonal, so each person must create his own identity and meaning. It explains why employees want meaningful work.
+3. **Behaviouristic model, S–R** (प्रसंग आला की ठरलेला प्रतिसाद) — *Pavlov and Watson*. A **stimulus** leads to a response. Past rewards and punishments decide the response.
+4. **Cognitive model, S–O–R** (प्रसंग व प्रतिसाद यांच्यामध्ये माणसाचा विचार) — *Tolman*. The thinking person, the *organism*, stands between stimulus and response. He acts because he expects a result.
 
-### 2. Impact of Personality Traits on OB
-Research groups personality into the **Big Five**: emotional stability (भावनिक स्थैर्य), extraversion, **conscientiousness (कर्तव्यदक्षता, शिस्तशीरपणा)**, agreeableness (जुळवून घेणारा स्वभाव) and openness (नव्या अनुभवांना खुले मन). Some specific traits matter a lot at work:
-
-| Trait | High level means… | Best fit / risk |
+| Model | Behaviour comes from | Weak point |
 |---|---|---|
-| **Locus of control (आपल्या यशाचे नियंत्रण कोणाच्या हाती आहे ही धारणा)** | Internals believe they control results | Internals are more motivated; externals need closer guidance |
-| **Self-esteem (स्वतःबद्दलचा आदर)** | Sets higher goals | Low self-esteem → more hurt by stress and poor supervision |
-| **Self-monitoring (परिस्थितीनुसार वागणे बदलण्याची क्षमता)** | Adjusts to each situation | Suits managerial and boundary-spanning roles |
-| **Risk-taking (जोखीम पत्करण्याची तयारी)** | Decides fast with little data | Good for traders, risky for auditors |
-| **Machiavellianism (धूर्तपणे इतरांचा वापर करण्याची वृत्ती)** | Manipulates, plays politics | Useful in bargaining, harms trust |
-| **Type A vs Type B** | Type A: impatient, competitive | Type A has higher stress and burnout risk |
-| **Extraversion** | Outgoing, social | Suits sales and team roles; introverts suit analytical work |
-| **Dogmatism (हटवादीपणा) / authoritarianism** | Rigid, status-minded | Resists change, may create conflict |
-| **Goal orientation** | Learning vs performance goal | Learning-goal people take on challenges |
+| Psychoanalytic | Unconscious conflict | Not tested by facts |
+| Existential | Search for meaning | Not scientific |
+| S–R | Outside event and reward | Ignores thinking |
+| S–O–R | Thinking and expectation | Thoughts are hard to measure |
 
-*Table: Personality traits and their impact at work*
+*Table: Models compared*
 
-**Uses for managers:**
-- **Person–job fit (व्यक्ती व कामाची योग्य सांगड)** in selection and placement.
-- Balanced **team composition (संघाची रचना)**.
-- Matching **leadership and motivation** style to the person.
-- **Stress management (ताण व्यवस्थापन)** for Type A people.
-- Early **conflict prevention**.
+**Lesson for the manager.** Environment affects behaviour more than people usually believe. So job design, training and rewards can change behaviour.
 
-> **Example:** The Indian Armed Forces' **Services Selection Board (SSB)** uses psychological tests such as the Thematic Apperception Test (TAT), Word Association Test (WAT) and Situation Reaction Test (SRT) to judge officer-like qualities. Many Indian banks and IT firms also use **psychometric tests** in campus hiring. This is personality theory applied to selection.
+### Part B: Impact of personality traits on OB (स्वभावाच्या गुणांचा कामावर परिणाम)
+
+Researchers group traits into the **Big Five** (स्वभाव मोजण्याचे पाच मुख्य गुण): intellectual openness, conscientiousness, sociability, agreeableness and adjustment. The book then explains ten specific traits.
+
+| Trait | Impact at work |
+|---|---|
+| **Risk-taking** (धोका घेण्याची तयारी) | Quick decisions with less information; suits a stock trader, not an auditor |
+| **Self-monitoring** (प्रसंग पाहून वागणे बदलणे) | High: adjusts to every situation. Low: shows true feelings everywhere |
+| **Self-esteem** (स्वतःला किती योग्य समजतो) | High: sets high goals. Low: is hurt more by stress and conflict |
+| **Locus of control** (यश आपल्या हाती की नशिबाच्या) | Internals take initiative; externals feel more job stress |
+| **Machiavellianism** (काहीही करून जिंकायचे ही वृत्ती) | Good at bargaining; may play politics |
+| **Goal orientation** (शिकण्यासाठी काम की दाखवण्यासाठी) | Learning type tries harder after failure; performance type may avoid challenges |
+| **Introversion–extroversion** (शांत आणि बोलका स्वभाव) | Introverts work well in quiet; extroverts among people |
+| **Dogmatism** (स्वतःचे मतच खरे मानणे) | Closed mind, so poor decisions |
+| **Authoritarianism** (सत्ता व पद यांना फार महत्त्व देणे) | Obeys authority; prefers a directive boss |
+| **Type A and Type B** (घाईचा आणि शांत स्वभाव) | Type A is competitive and hurried, with more stress; Type B is relaxed |
+
+*Table: Ten traits and their impact on behaviour at work*
+
+**No trait is always good or bad.** The result depends on the fit between the person and the job.
+
+**How managers use this knowledge:**
+
+- *Selection:* match the trait with the job.
+- *Placement and promotion:* a good salesperson may not be a good auditor.
+- *Teams:* mix quiet and outgoing members.
+- *Leadership:* give structure to one person and freedom to another.
+- *Stress:* help Type A people and those with low self-esteem early.
+
+### Link between the two parts
+
+The models explain why people *in general* behave. Traits explain why *this* person behaves differently from others. In the S–O–R model, personality is a part of the "O". So the same stimulus gives different responses.
+
+### Example
+
+> **Example (hypothetical):** A bank announces a new sales target. Meera is an internal and likes challenges. She makes a plan the same day. Suresh is an external. He says, "It depends on luck", and feels stressed. The stimulus is the same, but the thinking person in between is different. The manager gives Meera a free hand and gives Suresh weekly guidance.
 
 ### Conclusion
-The psychoanalytic, existential, behaviouristic and cognitive models give managers different lenses to read behaviour. Personality traits explain why people differ in decision-making, stress and teamwork. Using both helps managers put the **right person in the right job** and lead each person in the way that suits him or her.
 
-> **मराठीत समजून घ्या:** माणूस असा का वागतो हे समजण्यासाठी पाच दृष्टिकोन आहेत: फ्रॉइडचे मनोविश्लेषण (अबोध मनातील इच्छा), अस्तित्ववादी (कामात अर्थ शोधणे), वर्तनवादी (बक्षीस मिळाले की वागणूक वाढते, शिक्षा मिळाली की कमी होते), बोधात्मक (माणूस विचार करून, अपेक्षा ठेवून वागतो) आणि आतले व बाहेरचे घटक.
-> व्यक्तिमत्त्वाचे गुण कामावर परिणाम करतात: 'माझे यश माझ्या हातात' मानणारा जास्त मेहनत करतो, Type A माणूस घाईचा व स्पर्धक असतो म्हणून त्याला ताण जास्त येतो, बहिर्मुख माणूस विक्रीसाठी योग्य, तर अंतर्मुख माणूस हिशोब-विश्लेषणासाठी योग्य.
-> साधे उदाहरण: बँकेत बोलका, लोकांत मिसळणारा कर्मचारी काउंटरवर ग्राहकांशी छान बोलतो, तर शांत व बारकाईने काम करणारा कर्मचारी कर्ज तपासणीत चांगला ठरतो – हीच व्यक्ती व कामाची सांगड.
-> **परीक्षेत लिहिताना:** (1) पाच प्रारूपे झाडासारख्या आकृतीत दाखवा व प्रत्येकाचे एक नाव (Freud, Skinner, Tolman) लिहा. (2) व्यक्तिमत्त्व गुणांचा तक्ता द्या. (3) शेवटी 'right person in the right job' या वाक्याने निष्कर्ष द्या.
+The four models together give a fuller picture of behaviour than any one of them alone. Personality traits add the individual difference. A manager who understands both can place the right person in the right job.
 
-**Source:** Block 2, Unit 4 – Personality, Values and Attitudes (Sections 4.2, 4.3 and 4.8)
+> **मराठीत समजून घ्या:** आकाशात ढग आले. एक शेतकरी लगेच बी पेरतो, दुसरा म्हणतो "अजून थोडा पाऊस पाहू." ढग तेच, पण प्रत्येकाचा विचार आणि स्वभाव वेगळा. पहिल्याची धोका घेण्याची तयारी जास्त आहे. दोघांपैकी एक बरोबर आणि एक चूक असे नसते; कामानुसार गुण उपयोगी पडतो. म्हणून हिशेब तपासायला सावध माणूस आणि विक्रीसाठी बोलका माणूस निवडावा.
 
----
+<!-- -->
 
-## Q3. Explain the basic elements in Perceptual Process. Briefly discuss the role of Perception and its application in organizations.
+> **परीक्षेत लिहिताना:** (१) दोन्ही भागांना जवळपास सारखी जागा द्या. (२) पहिल्या भागात चार नावे आणि विचारवंत, दुसऱ्या भागात दहा गुणांचा तक्ता द्या. (३) नेहमीची चूक: डेव्हिसचे autocratic, custodial हे प्रकार येथे लिहिणे. ते models of OB आहेत; इथे models of human behaviour विचारले आहेत.
+
+*📘 Source: Block 1, Unit 4 "Understanding Human Behaviour" — §4.2–4.4, §4.6, §4.8–4.9*
+
+## Q3. Explain the basic elements in Perceptual Process. Briefly discuss the role of Perception and its application in organizations. (दिसलेल्याचा अर्थ कसा लागतो आणि संस्थेत त्याचा उपयोग कुठे होतो) [20 marks]
+
+> **In short:** Perception moves from input to selection, organisation, interpretation and response. In organisations it affects interviews, appraisal, effort, loyalty, productivity and job satisfaction.
 
 ### Introduction
-**Perception (इंद्रियांनी मिळालेल्या माहितीचा अर्थ लावणे – बोधन) is the process of receiving, selecting, organising and interpreting information from our senses to give it meaning.** We do not react to the world as it is, but **as we see it**. Two people can watch the same event and tell two different stories. That is why perception sits at the heart of hiring, appraisal and motivation.
 
-### 1. Basic Elements in the Perceptual Process
+**Perception** (दिसलेल्या गोष्टीचा आपण लावलेला अर्थ) is the process by which we organise and interpret the information received by our senses. Our picture of the world may differ from the real world. Still, we act on our picture. That is why perception is so important at work.
+
+### Basic elements in the perceptual process (माहितीपासून कृतीपर्यंत पाच पायऱ्या)
 
 ```mermaid
 flowchart LR
-    A["Sensory input"] --> B["Selective attention"]
-    B --> C["Perceptual organisation"]
-    C --> D["Interpretation"]
-    D --> E["Behaviour and response"]
+    A["1. Sensory input"] --> B["2. Selective attention"]
+    B --> C["3. Perceptual organisation"]
+    C --> D["4. Interpretation"]
+    D --> E["5. Behavioural response"]
 ```
-*Figure: The perceptual process – input to response (draw as a chain of boxes in the exam)*
 
-1. **Sensory input (bottom-up; इंद्रियांकडून येणारी कच्ची माहिती)** – Raw data from the eyes, ears and other senses. We cannot process all of it, so filtering begins.
-2. **Selective attention (निवडक लक्ष)** – We pick some stimuli and ignore the rest.
-   - **External factors:** size, intensity, **contrast (ठळक फरक)**, **novelty (नावीन्य)**, motion and repetition. We notice the big, bright, loud, new or moving thing. **Context (संदर्भ)** also matters – a shout of "fire" means one thing on a ship and another in a kitchen.
-   - **Internal factors:** **learning** (what we expect to see), **personality** and **motivation** (we notice what meets our needs – a hungry person notices food signs).
-3. **Perceptual organisation (top-down; माहितीची मनात मांडणी)** – We arrange data into patterns. **Gestalt principles** (Wertheimer; संपूर्ण आकृती पाहण्याचे नियम): proximity (जवळीक), similarity (साम्य), **closure (अपूर्ण आकृती मनाने पूर्ण करणे)** and figure–ground. We also put people into **categories**.
-4. **Interpretation (अर्थ लावणे)** – We give meaning using past experience and values. Errors creep in here: **halo effect (एका गुणावरून संपूर्ण माणसाबद्दल मत बनवणे)**, **stereotyping (साचेबद्ध समजूत)**, **projection (स्वतःचे गुण-दोष दुसऱ्यावर लादणे)** and expectancy.
-5. **Response** – Attitudes and actions follow from the meaning we gave.
+*Figure: The perceptual process (draw this in the exam)*
 
-Top-down processing lets us read a sentence full of spelling mistakes. The same habit also makes us "see" what we expect.
+1. **Sensory input.** Raw information comes through the eyes, ears, nose, tongue and skin.
+2. **Selective attention** (खूप गोष्टींतून काहींकडेच लक्ष जाणे). We cannot notice everything, so we pick some signals. *External* causes are size, brightness, loudness, movement and novelty. *Internal* causes are learning, personality and motivation.
+3. **Perceptual organisation** (मिळालेली माहिती ओळखीच्या आकारात जुळवणे). The mind arranges the information in a pattern. It does this in three ways:
+    - *Figure–ground:* it separates the main object from its background.
+    - *Grouping:* it joins things that are near, similar or continuous.
+    - *Closure:* it fills the missing parts.
+4. **Interpretation.** We give meaning from experience. The **perceptual set** (जे अपेक्षित असते तेच दिसण्याची तयारी) makes us see what we expect.
+5. **Behavioural response.** We act on the meaning.
 
-### 2. Role and Application of Perception in Organisations
+Steps 1 and 2 are **bottom-up** (समोरच्या माहितीपासून अर्थाकडे जाणे). Steps 3 and 4 are **top-down** (आधीच्या अनुभवावरून अर्थ ठरवणे).
 
-| Area | How perception plays a role |
-|---|---|
-| **Employment interview** | First impressions and stereotypes decide who is hired |
-| **Performance appraisal (कामगिरीचे मूल्यमापन)** | Halo, leniency, recency and "similar-to-me" errors affect ratings |
-| **Effort and loyalty** | Judged subjectively, so open to bias |
-| **Productivity** | How staff *see* the job and boss matters more than facts |
-| **Absenteeism (गैरहजेरी) and turnover (नोकरी सोडून जाणाऱ्यांचे प्रमाण)** | Negative views of the job lead to withdrawal |
-| **Job satisfaction** | Is itself a perception of the job and supervisor |
-| **Marketing and communication** | Ads use contrast and novelty to catch attention |
-| **Impression management (आपली प्रतिमा जपण्याचा प्रयत्न)** | Employees try to control how others see them |
+*Work example of all five steps:* a supervisor hears a sharp noise, notices only that machine, links it with last month's noise, decides that a bearing is failing, and stops the machine.
 
-*Table: Where perception shows up at work*
+### Role of perception in organisations (याला एवढे महत्त्व का)
 
-### 3. Improving Perceptual Accuracy
-- **Know yourself** and your biases; practise **empathy (दुसऱ्याच्या जागी राहून विचार करणे)**.
-- Check **consensus, consistency and distinctiveness** before blaming a person (attribution theory (वर्तनाचे कारण ठरवण्याचा सिद्धांत)).
-- Use **objective data (वस्तुनिष्ठ आकडेवारी)** alongside impressions.
-- Talk to employees to correct wrong perceptions.
-- Be ready to **change your view** when new facts arrive.
+1. No person's picture exactly matches objective reality.
+2. No two persons have exactly the same picture.
+3. Perception directly drives behaviour.
 
-> **Example:** **Amul's** topical hoardings, with the "Amul girl" mascot used since **1966**, are a classic Indian use of perception. Each ad uses **novelty** (a fresh joke on today's news) and **contrast** (bold colours, a familiar face) to win selective attention.
-> *Hypothetical workplace case:* a call-centre manager thinks a quiet agent is "not interested" (stereotype). The data later shows the agent has the best customer-satisfaction score. The manager then adds objective metrics to appraisal.
+So the manager must know not only what is true but also what employees *believe* to be true.
+
+### Application in organisations (निवड, मूल्यमापन व समाधान यांत वापर)
+
+| Area | How perception works there | What the manager should do |
+|---|---|---|
+| **Employment interview** | Interviewers see different things in one candidate | Use the same questions and more than one interviewer |
+| **Performance appraisal** (कामाचे मूल्यमापन करून गुण देणे) | "Good" and "bad" are often subjective | Keep records for the whole year |
+| **Assessing effort** | Sitting late may look like hard work | Look at results, not only hours |
+| **Assessing loyalty** (संस्थेशी किती एकनिष्ठ) | Asking questions may look disloyal | Do not judge from one event |
+| **Productivity** | Workers respond to how they *see* the job | Ask workers how they see it |
+| **Absence and turnover** | These are reactions to negative perception | Find the gap between belief and fact |
+| **Job satisfaction** | It is a personal feeling about the job | Improve how job and supervision are seen |
+
+*Table: Application of perception in organisations (the last column is partly added)*
+
+### Errors that spoil the application (वापरताना होणाऱ्या चुका)
+
+- **Halo effect** (एका गुणावरून पूर्ण माणसाचे मत बनवणे): fluent English is taken as proof of every ability.
+- **Stereotyping** (गटावरून माणसाला ठरावीक शिक्का मारणे): "young people are not serious".
+- **Projection** (स्वतःचे गुण-दोष दुसऱ्यात दिसणे): a selfish person thinks that all are selfish.
+- **Expectancy:** we see people as we expected them to be.
+
+### How to improve perception
+
+1. Know yourself and your biases.
+2. Be **empathetic** (दुसऱ्याच्या जागी राहून विचार करणे).
+3. Compare your view with people of different backgrounds.
+4. Avoid hasty judgement about causes.
+5. Communicate with employees and correct wrong impressions.
+6. Change your view when new information comes.
+
+### Example
+
+> **Example (hypothetical):** A hospital in Nagpur starts a new duty chart to give nurses more rest. Nurses notice only one line: "night duty compulsory". They remember an earlier unfair chart, and many ask for transfer. The matron meets them and compares the old and new hours. The nurses see that rest has increased, and the requests stop. The chart did not change; the perception changed.
 
 ### Conclusion
-Perception moves from **sensation → selection → organisation → interpretation → response**. Because every hiring, appraisal and reward decision rests on perception, managers who understand its elements and errors can make **fairer and better decisions**.
 
-> **मराठीत समजून घ्या:** बोधन म्हणजे डोळे, कान यांनी मिळालेल्या माहितीचा आपण लावलेला अर्थ. आपण जग जसे आहे तसे नाही, तर जसे आपल्याला दिसते तसे त्याला प्रतिसाद देतो.
-> प्रक्रिया पाच टप्प्यांची: माहिती मिळणे → त्यातील काहीच गोष्टींकडे लक्ष देणे (मोठे, ठळक, नवे, हलणारे पटकन दिसते) → माहितीची मनात मांडणी → अर्थ लावणे → प्रतिसाद. अर्थ लावताना चुका होतात: एका गुणावरून सगळे मत बनवणे (हॅलो परिणाम), साचेबद्ध समजूत इत्यादी.
-> साधे उदाहरण: मुलाखतीत उमेदवार नीटनेटका दिसला म्हणून तो हुशारही असेल असे मानणे ही हॅलो चूक; म्हणून निवड व मूल्यमापनात लेखी आकडेवारीही पाहावी.
-> **परीक्षेत लिहिताना:** (1) पाच टप्प्यांची साखळी आकृती काढा. (2) निवडक लक्षाचे बाह्य व आंतरिक घटक वेगळे लिहा. (3) संस्थेतील उपयोगाचा तक्ता आणि बोधन सुधारण्याचे उपाय द्या.
+Perception works in five steps, and each step can move us away from facts. Since interviews, appraisals and satisfaction all depend on it, a manager should check facts, listen and communicate clearly.
 
-**Source:** Block 2, Unit 6 – Perception and Attribution (Sections 6.3, 6.4, 6.5 and 6.10)
+> **मराठीत समजून घ्या:** खानावळीत नवीन स्वयंपाकी भाजी करतो आणि मीठ थोडे कमी पडते. एक जण म्हणतो "याला स्वयंपाक येत नाही", दुसरा म्हणतो "तब्येतीसाठी कमी घातले असेल." भाजी एकच, अर्थ दोन. संस्थेतही एखादा कर्मचारी शांत बसला तर कोणी त्याला आळशी समजतो, कोणी विचारी. मुलाखत, बढती आणि पगारवाढ यांवर अशा समजुतींचा परिणाम होतो, म्हणून आधी खात्री करावी.
 
----
+<!-- -->
 
-## Q4. Explain various types of teams and discuss how to build an effective team and to tackle the problems affecting team work.
+> **परीक्षेत लिहिताना:** (१) पाच घटकांची साखळी काढा. (२) "application in organizations" साठी interview, appraisal, effort, loyalty हे चार मुद्दे नक्की लिहा. (३) नेहमीची चूक: चुकांचे (errors) वर्णनच लांबवणे. या प्रश्नात त्यांना चार ओळी पुरेशा आहेत.
+
+*📘 Source: Block 2, Unit 6 "Perception and Attribution" — §6.2–6.3, §6.5, §6.8, §6.10*
+
+## Q4. Explain various types of teams and discuss how to build an effective team and to tackle the problems affecting team work. (संघाचे प्रकार, चांगला संघ घडवणे आणि त्यातील अडचणी सोडवणे) [20 marks]
+
+> **In short:** Teams may be work, cross-functional, project, self-managed, virtual and others. Right size, clear goals, trust, training and good leadership build them and solve most problems.
 
 ### Introduction
-**A team is a small group of people with complementary skills (एकमेकांना पूरक कौशल्ये) who share a common purpose and goals and hold themselves mutually accountable** (एकमेकांना जबाबदार; Moorhead and Griffin). A team is more than a group. Its members depend on one another more and share responsibility for results. Good teams can achieve what no single person can.
 
-### 1. Types of Teams
+A **team** (वेगळी कौशल्ये असलेली, एका ध्येयासाठी एकत्र जबाबदार माणसे) is a small group of people with **complementary skills** (एकाची उणीव दुसरा भरून काढेल अशी कौशल्ये). They share a common purpose and hold themselves jointly accountable. A cricket team is a good example. The batsman, bowler and wicket-keeper have different skills, but they win or lose together.
+
+### Types of teams (संघाचे आठ प्रकार)
+
+| Type | Meaning | Example |
+|---|---|---|
+| **Work team** | Permanent team for daily work | Marketing team |
+| **Cross-functional team** (वेगवेगळ्या विभागांतील माणसांचा संघ) | Members from different departments, usually of the same level | Budget team |
+| **Top management team** | Senior experts who decide direction | Heads of all divisions |
+| **Process-improvement team** | Improves the method of work | Team to reduce waste |
+| **Project team** (प्रकल्प संपेपर्यंत असणारा संघ) | Members become active at different stages | New product launch |
+| **Self-managed team** (वरिष्ठाशिवाय स्वतः निर्णय घेणारा संघ) | High freedom and morale; may lack guidance | Design team |
+| **Virtual team** (दूर राहून ऑनलाइन काम करणारा संघ) | Saves travel, but trust may be low | Members in three cities |
+| **Quality circle** (दर्जा सुधारण्यासाठी कामगारांचा छोटा गट) | People doing similar work improve quality; leadership rotates | Shop-floor group |
+
+*Table: Eight types of teams*
+
+**Team and group are not the same.** In a group, each person mainly answers for his own work. In a team, members depend more on each other and answer together.
+
+### How to build an effective team (चांगला संघ कसा घडवायचा)
+
+**Team building** (वेगळी माणसे एका ध्येयासाठी जोडणे) means planned activities that improve the performance of a team.
 
 ```mermaid
 flowchart TD
-    T["Types of teams"] --> W["Work teams"]
-    T --> X["Cross-functional"]
-    T --> M["Top management"]
-    T --> P["Process improvement"]
-    T --> R["Project teams"]
-    T --> S["Self-managed"]
-    T --> V["Virtual teams"]
-    T --> Q["Quality circles"]
+    A["Effective team"] --> B["Size: 4 to 12"]
+    A --> C["Right people"]
+    A --> D["SMART goals"]
+    A --> E["Cohesion, trust"]
+    A --> F["Diversity managed"]
+    A --> G["Leader"]
+    A --> H["Training"]
+    A --> I["Conflict managed"]
 ```
-*Figure: Eight common types of teams (draw as a tree diagram in the exam)*
 
-| Type | Key feature | Example |
-|---|---|---|
-| **Work team (नेहमीचे काम करणारा कायम संघ)** | Permanent, does daily work | Sales team of an FMCG firm |
-| **Cross-functional (वेगवेगळ्या विभागांतील सदस्यांचा)** | Members from different departments | New-course design committee |
-| **Top management** | Small, senior experts | Executive committee of the board |
-| **Process improvement (कार्यपद्धत सुधारणा)** | Improves work methods | Six Sigma team in a plant |
-| **Project team** | Formed for one project, then disbands | New-product launch team |
-| **Self-managed (नेत्याशिवाय स्वतःचे व्यवस्थापन करणारा)** | No formal leader, high freedom | Autonomous cell on a shop floor |
-| **Virtual (दूर राहून तंत्रज्ञानाने जोडलेला)** | Spread out, linked by IT | Global delivery teams of Indian IT firms |
-| **Quality circle (गुणवत्ता मंडळ)** | Small group, similar work, rotating leader | QCs in BHEL and Maruti Suzuki |
+*Figure: Aspects of effective team building (draw this in the exam)*
 
-### 2. Building an Effective Team
-**Team building (संघभावना निर्माण करणे)** is "an intervention (हेतुपूर्वक केलेला उपाय) designed to improve the effectiveness of a work group" (Quick et al.). Teams also grow through the stages **forming → storming → norming → performing → adjourning (तयार होणे → मतभेद → नियम ठरणे → उत्तम काम → विसर्जन)**.
+1. **Size.** Four to twelve members is ideal. A larger team is hard to coordinate.
+2. **Composition.** Choose similar or different people according to the task.
+3. **SMART goals.** Specific, Measurable, Achievable, Reasonable and Time-bound.
+4. **Cohesiveness** (सदस्यांची एकमेकांशी घट्ट जोड). Select people who are willing to work together.
+5. **Diversity.** Teach members to respect different views.
+6. **Trust.** Members should believe in each other's intentions.
+7. **Leadership.** The leader knows the goal and each member's skill. He guides and gives feedback.
+8. **Training.** Give both technical and behavioural training.
+9. **Conflict management.** Settle differences before they disturb the work.
 
-```mermaid
-flowchart LR
-    A["Right size: 4-12"] --> B["Right mix of members"]
-    B --> C["Clear SMART goals"]
-    C --> D["Trust and cohesion"]
-    D --> E["Fitting leadership"]
-    E --> F["Skills and training"]
-    F --> G["Effective team"]
-```
-*Figure: Building blocks of an effective team*
-
-1. **Size** – about **4 to 12**. Big teams cause **social loafing (गटात असताना कमी मेहनत करणे)**; tiny teams lack ideas.
-2. **Composition (सदस्यांची रचना)** – similar members for simple tasks; **diverse** members for complex tasks.
-3. **SMART goals (स्पष्ट, मोजता येणारी, वेळबद्ध ध्येये)** – Specific, Measurable, Achievable, Reasonable, Time-bound.
-4. **Cohesiveness (संघातील एकजूट) and trust** – members must believe in each other's intentions.
-5. **Managing diversity (विविधतेचे व्यवस्थापन)** – use different views while building respect.
-6. **Leadership** – suited to the task, sometimes rotated.
-7. **Skills** – technical, problem-solving and **interpersonal (परस्पर संबंध सांभाळण्याची)**, with regular training.
-8. **Open communication, consensus decisions (सर्वसंमतीने निर्णय)** and a **supportive organisation**.
-9. **Stress and time-management** training to keep members healthy.
-
-### 3. Problems Affecting Teamwork and Remedies
+### Problems affecting teamwork and how to tackle them (अडचण आणि तिचा उपाय)
 
 | Problem | How to tackle it |
 |---|---|
-| Frequent change of members | Keep membership stable; induct newcomers well |
-| Poor relationships, conflict | Team-building exercises, conflict training |
-| Communication gaps | Regular meetings, collaboration tools |
-| **Social loafing** | Make each person's work visible; peer review |
-| Weak leadership | Leadership training; pick leaders on merit |
-| **Role ambiguity (भूमिकेबद्दल अस्पष्टता)** | Written role charts (e.g., RACI) |
-| Lack of trust | Keep promises; be transparent |
-| Domination by a few | Turn-taking, nominal group technique |
-| Low morale | Recognition, feedback, **team rewards (संपूर्ण संघाला बक्षीस)** |
-| Disagreement on goals | Agree goals early; use **superordinate goals (सर्वांना एकत्र आणणारे मोठे समान ध्येय)** |
+| Members change often | Keep a stable core; introduce new members properly |
+| Poor relations between members | Respect, listening, no blame game |
+| Communication gaps | Open talk; regular short meetings |
+| **Social loafing** (इतर करतील म्हणून स्वतः कमी काम करणे) | Small team; each person's work is visible |
+| Ineffective leader | Leadership training; **shared leadership** (प्रसंगानुसार वेगळ्या माणसाने पुढाकार घेणे) |
+| **Role ambiguity** (माझे काम नेमके कोणते हे स्पष्ट नसणे) | Write down roles and goals |
+| Lack of trust | Share information from the first day |
+| Domination by a few | Give everyone a turn; decide by consensus |
+| Low motivation and morale | Feedback, praise, supportive environment |
+| Disagreement over goals | Discuss and settle quickly |
 
-> **Example:** **Quality circles** came to India through **BHEL**, whose Hyderabad unit started them in **1980**. The **Quality Circle Forum of India (QCFI)** was set up in **1982** to spread the idea. Today companies such as Maruti Suzuki and many PSUs run thousands of small QC teams that solve shop-floor problems.
+*Table: Ten problems and their remedies (draw this in the exam)*
 
-### Conclusion
-Organisations use many kinds of teams – from permanent work teams to virtual teams and quality circles. A team succeeds when its **size, mix, goals, trust, leadership and skills** are right. Managers must also catch problems like **social loafing** and **role ambiguity** early. Well-built teams give higher output, better ideas and happier members.
+The organisation must also help. It should give resources, training in new technology, and support for managing stress and time. The leader should look for these problems early, because a small gap can grow into a serious conflict.
 
-> **मराठीत समजून घ्या:** संघ म्हणजे एकमेकांना पूरक कौशल्ये असलेली थोडी माणसे, ज्यांचे ध्येय एक आहे आणि जे निकालासाठी एकमेकांना जबाबदार आहेत. नुसत्या गटापेक्षा संघात एकमेकांवर अवलंबून राहणे जास्त असते.
-> संघाचे प्रकार: कायम कार्य संघ, विविध विभागांचा संघ, वरिष्ठ व्यवस्थापन संघ, सुधारणा संघ, प्रकल्प संघ, स्वयं-व्यवस्थापित संघ, दूरस्थ (व्हर्च्युअल) संघ आणि गुणवत्ता मंडळ. चांगल्या संघासाठी योग्य आकार (4–12), योग्य सदस्य, स्पष्ट ध्येये, विश्वास, योग्य नेतृत्व आणि प्रशिक्षण लागते.
-> साधे उदाहरण: गावातील गणेशोत्सव मंडळात कोणी सजावट, कोणी वर्गणी, कोणी कार्यक्रम पाहतो; काम ठरलेले नसेल तर काही जण फक्त बघत बसतात (social loafing) – म्हणून प्रत्येकाचे काम स्पष्ट लिहून ठेवावे.
-> **परीक्षेत लिहिताना:** (1) व्याख्या (Moorhead and Griffin) आणि आठ प्रकारांचा तक्ता द्या. (2) प्रभावी संघाचे टप्पे (forming ते adjourning) व घटक लिहा. (3) अडचणी व उपाय दोन स्तंभांच्या तक्त्यात मांडा.
+### Example
 
-**Source:** Block 3, Unit 8 – Group Dynamics and Team Building (Sections 8.5–8.7)
-
----
-
-## Q5. Discuss the sources of conflict and the ways to handle them.
-
-### Introduction
-**Conflict (संघर्ष) is a process that begins when one party feels that another party has blocked, or is about to block, its interests.** Conflict is not always bad. At an **optimum level (योग्य प्रमाण)** it brings new ideas and change. Too little leads to dull "yes-men" (होयबा); too much leads to chaos. The manager's job is to keep it at the right level.
-
-### 1. Sources of Conflict
-
-```mermaid
-mindmap
-  root((Sources of conflict))
-    Scarce resources
-    Different goals
-    Task interdependence
-      Pooled
-      Sequential
-      Reciprocal
-    Values and perceptions
-    Unclear roles
-    Change and mergers
-    Poor communication
-    Aggressive personalities
-```
-*Figure: Eight sources of conflict (draw as a spider diagram in the exam)*
-
-1. **Competition for scarce resources (मर्यादित साधनसंपत्ती)** – money, staff, equipment, status, the boss's time.
-2. **Different goals (वेगवेगळी उद्दिष्टे)** – in a fan company with seasonal demand, marketing wants stock, production wants steady work and finance wants low inventory.
-3. **Task interdependence (कामांचे परस्परावलंबन):**
-   - **Pooled (सर्वांच्या कामाचा एकत्रित परिणाम)** – each unit's results affect the whole (high power losses hurt the whole utility).
-   - **Sequential (एकामागून एक)** – one waits for the other (masons wait for excavators).
-   - **Reciprocal (दोन्ही बाजूंनी परस्पर अवलंबून)** – both depend on each other (R&D, production and marketing in a new product).
-4. **Values and perceptions** – labour wants profit-sharing; management wants reserves.
-5. **Organisational ambiguity (संघटनेतील अस्पष्टता)** – unclear duties, old job descriptions.
-6. **Change** – mergers and restructuring create power struggles.
-7. **Communication** – too little or too much information.
-8. **Aggressive personalities (आक्रमक स्वभावाची माणसे)** – authoritarian, dogmatic or arrogant people.
-
-**Conflict process:** potential antagonism → perceived and felt conflict → conflict behaviour → aftermath (which may start the next round).
-
-### 2. Ways to Handle Conflict
-
-**(a) Stimulate conflict when it is too low** – signs are "yes-men", too much harmony and no new ideas. Remedies: change communication channels, redesign jobs, add new members, use a **devil's advocate (मुद्दाम विरुद्ध बाजू मांडणारा)** or a new leader.
-
-**(b) IGNOU's resolution strategies:**
-
-| Strategy | What it means | Nature |
-|---|---|---|
-| **Avoidance (टाळणे)** | Ignore the issue or separate the parties | Short-term fix |
-| **Defusion (तणाव निवळवणे)** | **Smoothing (मतभेद सौम्य करणे)** differences; appeal to **superordinate goals** | Buys time |
-| **Containment (संघर्ष मर्यादेत ठेवणे)** | Use representatives, structure meetings, **bargaining (सौदेबाजी)** | Controls the spread |
-| **Confrontation (समोरासमोर चर्चा करून मूळ प्रश्न सोडवणे)** | Open **problem-solving**, organisational redesign | Solves the root cause |
-| **Prevention** | Participative decisions, team-building | Proactive |
-
-**(c) Thomas's framework** – based on **assertiveness** (स्वतःचा मुद्दा ठामपणे मांडणे – meeting my concerns) and **cooperativeness** (सहकार्याची वृत्ती – meeting yours):
-
-| | Low cooperativeness | High cooperativeness |
-|---|---|---|
-| **High assertiveness** | **Competing** (win–lose) | **Collaborating** (win–win) |
-| **Low assertiveness** | **Avoiding** (lose–lose) | **Accommodating** (दुसऱ्यासाठी माघार – lose–win) |
-
-*Table: Thomas's five styles – **compromising** (तडजोड) sits in the middle of the grid*
-
-**(d) Pareek's framework** – avoidance modes (resignation, withdrawal, defusion, appeasement) and approach modes (confrontation, compromise, arbitration, negotiation).
-
-**(e) Negotiation (वाटाघाटी)** – prepare (know your **BATNA (करार न झाल्यास उपलब्ध सर्वोत्तम पर्याय)**), present, bargain, agree. Prefer **integrative (win–win)** over distributive (win–lose) bargaining. A **mediator, arbitrator or conciliator (मध्यस्थ, लवाद किंवा सलोखा घडवणारा)** may help.
-
-**(f) Gandhian approach** – non-violence, truth and respect for the opponent; the aim is to **convert, not defeat**.
-
-> **Example:** The **Tata Sons – Cyrus Mistry** dispute is a well-known Indian case of conflict that escalated. Mistry was removed as chairman in **October 2016**. The dispute went through the NCLT and NCLAT, and the **Supreme Court ruled in favour of Tata Sons in March 2021**. It shows how differences in **values and goals** at the top, if not handled early by confrontation and problem-solving, can turn into years of costly litigation.
+> **Example (hypothetical):** A company in Hyderabad makes a nine-member virtual team for a mobile app. In the first month two people do most of the work (social loafing), and nobody knows who tests the app (role ambiguity). The leader writes each member's task on a shared sheet. She starts a ten-minute daily call where everyone speaks. She thanks good work openly. By the third month the app is ready on time.
 
 ### Conclusion
-Conflict comes from scarce resources, different goals, interdependence, values, unclear roles, change, communication and personality. A good manager first **diagnoses the source**, then picks the right tool – avoidance, defusion, containment, confrontation, prevention or negotiation. Handled well, conflict becomes a source of **better ideas and healthy change**.
 
-> **मराठीत समजून घ्या:** संघर्ष म्हणजे एका बाजूला वाटते की दुसरी बाजू आपल्या हिताच्या आड येत आहे. संघर्ष नेहमी वाईट नसतो; योग्य प्रमाणात असेल तर नव्या कल्पना येतात, फार कमी असेल तर सगळे 'होयबा' होतात, फार जास्त असेल तर गोंधळ होतो.
-> कारणे: मर्यादित पैसा-साधने, विभागांची वेगवेगळी उद्दिष्टे, कामांचे एकमेकांवरील अवलंबन, वेगळी मूल्ये, अस्पष्ट जबाबदाऱ्या, बदल, संवादातील अडचणी आणि आक्रमक स्वभाव. उपाय: टाळणे, तणाव निवळवणे, मर्यादेत ठेवणे, समोरासमोर चर्चा, प्रतिबंध; थॉमसच्या पाच शैली (स्पर्धा, सहयोग, टाळणे, जुळवून घेणे, तडजोड) आणि वाटाघाटी.
-> साधे उदाहरण: शेतात पाण्याची पाळी कोणाची यावरून दोन भावांत भांडण झाले तर, पंचांसमोर बसून वेळापत्रक ठरवणे म्हणजे समोरासमोर चर्चा करून दोघांचा फायदा (win–win) साधणे.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि 'optimum level' चा मुद्दा लिहा. (2) आठ कारणे स्पायडर आकृतीत दाखवा. (3) उपायांसाठी IGNOU च्या पाच पद्धतींचा तक्ता आणि थॉमसचा 2×2 तक्ता काढा.
+Different work needs different types of teams. But every team needs the right people, a clear goal, trust and a fair leader. Problems are normal; when they are found early and handled openly, the team becomes stronger.
 
-**Source:** Block 3, Unit 9 – Conflict and Negotiation Strategies (Sections 9.4–9.11, 9.16)
+> **मराठीत समजून घ्या:** लग्नघरात जेवण, मंडप, पाहुणे आणि हिशेब अशी कामे असतात. प्रत्येक कामाला एक जण ठरवला आणि सगळे रोज संध्याकाळी पाच मिनिटे भेटले, तर लग्न नीट पार पडते. पण "कोणीतरी करेल" असे म्हटले की मीठ आणायचे राहून जाते. म्हणजे काम स्पष्ट वाटणे, बोलत राहणे, एकमेकांवर विश्वास आणि एक जबाबदार माणूस, एवढ्याने संघ चांगला चालतो.
 
----
+<!-- -->
 
-## Q6. Describe the ways to cope with stress.
+> **परीक्षेत लिहिताना:** (१) प्रश्नाचे तीन भाग आहेत: types, building, problems; प्रत्येकाला सुमारे ९ मिनिटे द्या. (२) अडचण आणि उपाय एकाच तक्त्यात समोरासमोर लिहा; वेळ वाचतो. (३) नेहमीची चूक: गटाचे पाच टप्पे (Tuckman) लिहिण्यात वेळ घालवणे. या प्रश्नात ते विचारलेले नाहीत.
+
+*📘 Source: Block 3, Unit 8 "Group Dynamics and Team Building" — §8.5–8.7*
+
+## Q5. Discuss the sources of conflict and the ways to handle them. (मतभेद कशातून होतात आणि ते कसे हाताळायचे) [20 marks]
+
+> **In short:** Conflict comes from scarce resources, different goals, dependent tasks and unclear roles. Handle it by avoidance, defusion, containment or confrontation, and prevent it through participation.
 
 ### Introduction
-**Stress (ताण) is the state a person feels when demands are greater than the resources he or she has to meet them.** Some stress is good – it is called **eustress (उपयुक्त, उत्साह देणारा ताण)** and keeps us alert. Too much stress (**distress (हानिकारक ताण)**) leads to **burnout (अति ताणाने पूर्ण थकून जाणे)**; too little challenge leads to **rustout (आव्हान नसल्याने गंज चढल्यासारखे होणे)**. **Coping (ताण हाताळणे)** means the steps a person or an organisation takes to handle stress.
 
-### 1. Coping Styles
+**Conflict** (एका पक्षाला दुसरा आपल्या आड येतो असे वाटणे) begins when one party feels that another is trying to block its interest. It is natural in every organisation. A medium level brings new ideas. Too much of it harms work and relations. To handle it well, the manager must first know its source.
+
+### Sources of conflict (भांडण कशातून उगवते)
 
 ```mermaid
 flowchart TD
-    S["Stress"] --> A["Approach strategies"]
-    S --> V["Avoidance strategies"]
-    A --> A1["Face the problem, build capability"]
-    A1 --> R1["Functional: stress reduced at the root"]
-    V --> V1["Denial, alcohol, escape"]
-    V1 --> R2["Dysfunctional: only the feeling is hidden"]
+    A["Sources of conflict"] --> B["Limited resources"]
+    A --> C["Different goals"]
+    A --> D["Task interdependence"]
+    A --> E["Values, perception"]
+    A --> F["Unclear roles"]
+    A --> G["Change"]
+    A --> H["Communication"]
+    A --> I["Aggressive people"]
 ```
-*Figure: Pareek's approach vs avoidance coping (draw as a two-branch diagram)*
 
-- **Coping style** – a person's stable habit of handling stress.
-- **Coping process** – the active steps used in one situation.
-- **Passive vs active coping (निष्क्रिय विरुद्ध सक्रिय सामना)** – suffering in silence vs facing and discussing the problem.
-- **Approach vs avoidance (Udai Pareek; सामना करणे विरुद्ध पळ काढणे)** – approach strategies treat stress as a **challenge** and build capacity. Avoidance strategies (denial (समस्याच नाकारणे), drink, drugs, escape) only hide the feeling.
+*Figure: Eight sources of conflict (draw this in the exam)*
 
-### 2. What the Organisation Can Do
-1. **Stress audit (ताणाची तपासणी)** – a study of stressors, personality and culture, and stress reactions, using questionnaires, interviews and medical checks.
-2. **Education** – teach staff about the stress response, diet, exercise and **meditation**.
-3. **Company doctor** – medical officers trained in stress management.
-4. **Job redesign (कामाची पुनर्रचना)** – more **control** and decision freedom, less uncertainty.
-5. **Goal setting** – clear goals channel energy.
-6. **Role clarity (भूमिकेची स्पष्टता)**, **Employee Assistance Programmes (EAPs – कर्मचारी साहाय्य व समुपदेशन योजना)**, counselling, **flexible work**, yoga and wellness programmes.
+1. **Limited resources.** Two departments want the same money, staff or machine.
+2. **Different goals.** Marketing wants more stock; finance wants low storage cost.
+3. **Task interdependence** (एकाचे काम दुसऱ्याच्या कामावर अवलंबून). It may be *pooled* (all share one result), *sequential* (one waits for another) or *reciprocal* (both depend on each other).
+4. **Different values and perception.** Workers want a share of profit; management wants reserves.
+5. **Unclear roles.** Nobody knows who is responsible.
+6. **Change.** After a merger, employees of two firms fight for power.
+7. **Communication.** Too little or too much information creates misunderstanding.
+8. **Aggressive people.** Rigid or arrogant persons start disputes.
 
-### 3. What the Individual Can Do
-1. **Physical fitness (शारीरिक तंदुरुस्ती)** – exercise, **yoga**, meditation, good diet.
-2. **Creative diversions (मन रमवणारे छंद)** – music, art, hobbies.
-3. **Social support (कुटुंब व मित्रांचा आधार)** – practical and emotional help from family, friends and colleagues.
-4. **Tackle the root cause** – time management, prioritising, saying "no" politely, building skills.
-5. **Approach strategies for role stress (Pareek):**
+A source is only a possibility. Conflict starts when people *perceive* a clash and feel frustrated. So early talk can stop many disputes.
 
-| Role stress | Avoidance (dysfunctional) | Approach (functional) |
-|---|---|---|
-| Self–role distance | Role rejection | **Role integration (स्वतः व भूमिका यांचा मेळ)** |
-| Inter-role distance | Role elimination | **Role negotiation (भूमिकांबाबत चर्चा करून मेळ घालणे)** |
-| Role stagnation | Role fixation | **Role transition** |
-| Role isolation | Role boundness | **Role linkage** |
-| Role ambiguity | Role prescription | **Role clarification** |
-| Role expectation conflict | Role taking | **Role making** |
-| Role overload (भूमिकेवर जास्त कामाचा बोजा) | Role reduction | **Role slimming** (delegation (काम दुसऱ्याकडे सोपवणे)) |
-| Role erosion (भूमिकेचे महत्त्व कमी होणे) | Role visibility | **Role enrichment** |
-| Resource inadequacy | Role atrophy | **Resource generation** |
-| Personal inadequacy | Role shrinkage | Role linkage |
+### Ways to handle conflict (भांडण हाताळण्याचे चार मार्ग)
 
-*Table: Ten role stresses and how to cope with each*
+These strategies (Feldman) move from the least open to the most open discussion.
 
-**Case from the study material:** a senior executive of an Indian nationalised bank faced a clash between job and family. He agreed with his family to keep **Sundays** for them and to accept dinner invitations only when his spouse was also invited. This is **role negotiation** – neither role was sacrificed.
+| Strategy | Methods | Use it when | Weakness |
+|---|---|---|---|
+| **Avoidance** (भांडण उघड होऊ न देणे) | Ignoring; imposing a solution | Issue is small or very urgent | Real problem remains |
+| **Defusion** (तापलेले वातावरण शांत करणे) | Smoothing; superordinate goals | Tempers are high | Relief is temporary |
+| **Containment** (भांडण मर्यादेत ठेवून चर्चा) | Representatives; fixed rules for meetings; bargaining | Issue is important, but open talk failed | May end in deadlock |
+| **Confrontation** (मूळ प्रश्नच समोरासमोर सोडवणे) | Problem solving; organisational redesign | Issue is important and time is available | Needs trust and time |
 
-### 4. Preventing Burnout and Rustout
-- **Burnout** passes through stages: honeymoon → fuel shortage → chronic symptoms → crisis → hitting the wall. Prevent it with realistic goals, rest and support.
-- **Rustout** (too little challenge) is prevented by **job enrichment (कामात जबाबदारी वाढवणे)** and stretch assignments.
+*Table: Four strategies to handle conflict (draw this in the exam)*
 
-> **Data point:** The **World Health Organization (2022)** estimates that about **12 billion working days** are lost every year worldwide to **depression and anxiety**, costing nearly **US$1 trillion** in lost productivity. This is why many Indian firms now offer EAPs, counselling helplines and wellness days.
+**Superordinate goals** (सर्वांनी मिळूनच गाठता येणारे मोठे ध्येय) are very powerful. Two teams stop fighting when the whole factory is in danger.
+
+**Problem solving** is the best part of confrontation. Both sides collect facts, define the problem together, suggest many answers, and choose the one that meets the main needs of both.
+
+### Personal styles
+
+Thomas gives five styles. They depend on **assertiveness** (स्वतःचे म्हणणे किती लावून धरतो) and **cooperativeness** (समोरच्याचे समाधान किती पाहतो).
+
+- *Competing:* I win, you lose.
+- *Collaborating:* both gain. This is best for important issues.
+- *Compromising:* each gives up something.
+- *Avoiding:* stay away from the issue.
+- *Accommodating:* I give way to you.
+
+### Third-party help and prevention
+
+- **Mediator** suggests solutions, **conciliator** builds trust and carries messages, and **arbitrator** (दोन्ही बाजू ऐकून पाळावाच लागेल असा निर्णय देणारा) gives a binding decision.
+- **Prevention** is better than cure. Let people take part in decisions, and build teams across departments.
+
+### Matching the source with the way to handle it (कारण पाहून उपाय)
+
+| Source | Suitable way |
+|---|---|
+| Limited resources | Bargaining; open rules for sharing |
+| Different goals | Superordinate goal; joint problem solving |
+| Task interdependence | Integrating team; organisational redesign |
+| Unclear roles | New job descriptions |
+| Change | Participation before the change |
+| Communication | Regular meetings; right amount of information |
+| Aggressive behaviour | Smoothing first; then training |
+
+*Table: Source and remedy (matching added here for clarity; not given as a table in the IGNOU book)*
+
+### Example
+
+> **Example (hypothetical):** In an auto-parts plant in Chakan, production blames maintenance for every stoppage. Each depends on the other (interdependence), and nobody has fixed who does daily cleaning (unclear role). The manager first calms both teams (defusion). Then he sits with both, studies the record of stoppages and writes a joint cleaning chart (problem solving). Both teams now share one target for machine hours. Stoppages fall.
 
 ### Conclusion
-Good coping works at two levels. The **organisation** audits stress, redesigns jobs and supports wellness. The **individual** stays fit, seeks support and uses **approach strategies** such as role negotiation and role making. The aim is not to remove all stress but to turn it into **productive energy**.
 
-> **मराठीत समजून घ्या:** ताण म्हणजे आपल्यावरच्या मागण्या आपल्या क्षमतेपेक्षा जास्त वाटणे. थोडा ताण चांगला (उत्साह देतो), जास्त ताणाने माणूस पूर्ण थकतो (burnout) आणि अजिबात आव्हान नसेल तर गंज चढल्यासारखा होतो (rustout).
-> ताण हाताळण्याचे दोन मार्ग: समस्येला सामोरे जाणे (योग्य) किंवा दारू, नकार, पळ काढणे (अयोग्य – फक्त भावना लपते). संस्था ताणाची तपासणी, कामाची पुनर्रचना, स्पष्ट भूमिका, समुपदेशन, योग यांतून मदत करते; व्यक्ती व्यायाम, छंद, कुटुंबाचा आधार आणि वेळेचे नियोजन यांतून ताण कमी करते.
-> साधे उदाहरण: बँक अधिकारी कामामुळे घरी वेळ देऊ शकत नव्हता; त्याने रविवार फक्त कुटुंबासाठी ठेवायचे ठरवले – ही 'भूमिकांबाबत वाटाघाटी' (role negotiation), ज्यात दोन्ही भूमिका टिकल्या.
-> **परीक्षेत लिहिताना:** (1) eustress, distress, burnout, rustout या संज्ञा व्याख्येसह लिहा. (2) संस्थेचे उपाय आणि व्यक्तीचे उपाय दोन वेगळ्या शीर्षकांखाली लिहा. (3) Pareek चा भूमिका-ताण तक्ता (avoidance विरुद्ध approach) काढा.
+Most conflicts come from the way work is organised, not from bad people. Avoiding and smoothing give time; problem solving removes the cause. A wise manager matches the method with the source and keeps healthy debate alive.
 
-**Source:** Block 3, Unit 10 – Job Stress (Sections 10.4–10.6)
+> **मराठीत समजून घ्या:** पावसाळ्यात रस्त्यावर पाणी साचते. रोज पाणी उपसणे हा तात्पुरता उपाय; गटार साफ करणे हा खरा उपाय. भांडणाचेही तसेच आहे. दोघांना "शांत राहा" म्हणणे म्हणजे पाणी उपसणे. काम कोणाचे, वेळ कोणाची आणि ध्येय काय हे एकत्र बसून ठरवणे म्हणजे गटार साफ करणे. आधी कारण शोधा, मग उपाय निवडा.
 
----
+<!-- -->
 
-## Q7. Explain the pros and cons of empowerment in organizations.
+> **परीक्षेत लिहिताना:** (१) आठ स्रोत एका आकृतीत आणि चार मार्ग तक्त्यात द्या. (२) शेवटी "कारण आणि उपाय" असा छोटा तक्ता जोडा; त्याने प्रश्नाचे दोन्ही भाग जोडले जातात. (३) नेहमीची चूक: avoidance म्हणजे दोन पक्षांना वेगळे ठेवणे असे लिहिणे. पुस्तकात त्याचे मार्ग ignoring आणि imposing a solution आहेत.
+
+*📘 Source: Block 3, Unit 9 "Conflict and Negotiation Strategies" — §9.4, §9.7–9.8, §9.15*
+
+## Q6. Describe the ways to cope with stress. (ताणाला तोंड देण्याचे मार्ग) [20 marks]
+
+> **In short:** Face the problem instead of escaping from it. The individual can use healthy habits, support and new skills; the organisation can use stress audit, job redesign and clear goals.
 
 ### Introduction
-**Employee empowerment (कर्मचारी सक्षमीकरण) means giving employees the authority (अधिकार), resources and confidence to take decisions about their own work.** In a traditional set-up the boss gives every order. In an empowered set-up, **power, information, knowledge and rewards** are shared with the people who do the work. Like any practice, it has both benefits and risks.
+
+**Stress** (मागणी जास्त झाल्यावर शरीर व मनावर येणारा ताण) is the response of the body and mind to a demand. A little stress improves performance. Too much harms health and work. No one can live in continuous tension, so everyone copes in some way. The question is whether the way is useful or harmful.
+
+### Meaning of coping (तोंड देणे म्हणजे काय)
+
+**Coping** (ताणाला तोंड देण्यासाठी केलेले प्रयत्न) is the effort to remove or change the cause of stress, or to change our own reaction in a helpful way. Pareek gives two kinds of strategies.
+
+| Basis | Approach strategies (प्रश्नाला सामोरे जाणे) | Avoidance strategies (प्रश्नापासून पळणे) |
+|---|---|---|
+| Action | Face the problem as a challenge | Deny or escape |
+| Examples | Exercise, yoga, solving the problem together | Alcohol, drugs, blaming fate |
+| Result | Ability grows | Only the feeling is hidden; the problem remains |
+
+*Table: Approach and avoidance (draw this in the exam)*
+
+```mermaid
+flowchart TD
+    A["Coping with stress"] --> B["Individual habits"]
+    A --> C["Gmelch's six strategies"]
+    A --> D["Safety valves"]
+    A --> E["Role-based coping"]
+    A --> F["Organisation's steps"]
+```
+
+*Figure: Ways to cope with stress (draw this in the exam)*
+
+### 1. Individual habits (स्वतः करायचे उपाय)
+
+1. **Work–life balance:** give proper time to job and home.
+2. **Positive mindset and resilience** (धक्क्यातून पुन्हा उभे राहणे): see a setback as temporary.
+3. **Social support** (मित्र, घरचे, सहकारी यांची साथ): talk to people you trust.
+4. **Time management:** set priorities and avoid last-minute rush. Missed deadlines and constant hurry are warning signs.
+5. **Focus on what you can control.**
+6. **Exercise, leisure and a healthy diet.**
+7. **Professional help:** take it early if sleep, food or mood is disturbed.
+
+### 2. Gmelch's six strategies
+
+Take a hard look at yourself; stay alert; take moderate risks; avoid isolation; stretch for success; and overcome **obsolescence** (आपले कौशल्य जुने होणे) by learning new skills.
+
+### 3. Stress safety valves (साठलेला ताण बाहेर सोडण्याचे मार्ग)
+
+A pressure cooker needs a valve; a working person also needs one. The main valves are: change gears through a hobby, cut excessive hours, exercise, take short breaks, start the day slowly, do difficult work when fresh, and practise relaxation. The book notes that the best workers burn out most often, because they never refuse work. So they need these valves most.
+
+### 4. Coping with role stress (भूमिकेतील ताणावर उपाय)
+
+Much job stress comes from the role. For each role stress there is a healthy way.
+
+| Role stress | Unhealthy way | Healthy way |
+|---|---|---|
+| Role overload | Dropping some tasks | **Role slimming** (काही कामे इतरांना शिकवून सोपवणे) |
+| Role ambiguity | Asking for everything in writing | **Role clarification** (काम नेमके काय ते विचारून घेणे) |
+| Role stagnation | Holding on to the old role | **Role transition** (जुनी भूमिका सोडून नवी स्वीकारणे) |
+| Inter-role distance | Neglecting one role | **Role negotiation** (घर व नोकरी यांत बोलून मेळ घालणे) |
+| Role erosion | Fighting for rights | **Role enrichment** (भूमिकेत आव्हान वाढवणे) |
+
+*Table: Five of the ten role stresses with coping strategies*
+
+The book gives a good case. A bank executive agreed with his family to keep every Sunday for them. He did not have to sacrifice either role. This is role negotiation.
+
+### 5. What the organisation can do (संस्थेने करायचे उपाय)
+
+1. **Stress audit** (कर्मचाऱ्यांना कशाचा किती ताण आहे याची तपासणी): study the causes, the personal factors and the results.
+2. **Scientific inputs:** give knowledge of diet, exercise and meditation.
+3. **Company doctor:** train him in stress management, so that he can guide others.
+4. **Spread the message** of regular work, rest and mental peace.
+5. **Job redesign:** give more control over work and remove uncertainty.
+6. **Goal setting:** give clear and possible goals.
+
+### Example
+
+> **Example (hypothetical):** Kavita is promoted to branch manager in Satara. She still checks every voucher herself and works till nine. She sleeps badly. First she sees the cause: role overload and role stagnation. She trains two officers to check vouchers (role slimming), walks every morning and keeps Sunday for her family. The bank also makes her targets clearer. In three months her sleep and results improve.
+
+### Conclusion
+
+Stress cannot be removed from life, but it can be managed. Escape gives short relief. Facing the cause, healthy habits, support from people and a well-designed job give lasting relief and turn stress into energy.
+
+> **मराठीत समजून घ्या:** कुकरची शिट्टी वाफ बाहेर सोडते, म्हणून कुकर फुटत नाही. माणसालाही अशी शिट्टी हवी: फिरणे, गाणी, मित्रांशी गप्पा. पण गॅस मोठाच ठेवला तर शिट्ट्या वाजतच राहतात. म्हणून आचही कमी करावी लागते; म्हणजे ताणाचे मूळ कारण शोधून काम वाटून देणे किंवा वरिष्ठांशी बोलणे. दारू पिऊन विसरणे म्हणजे शिट्टी बंद करणे; त्याने धोका वाढतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) पाच गटांची आकृती काढून मग प्रत्येक गट लिहा. (२) approach आणि avoidance यांतील फरक तक्त्यात द्या; Pareek आणि Gmelch ही नावे लिहा. (३) नेहमीची चूक: फक्त "योग करा, व्यायाम करा" असे लिहिणे. संस्थेचे उपाय आणि role stress वरील उपायही द्या.
+
+*📘 Source: Block 3, Unit 10 "Job Stress" — §10.2, §10.4, §10.6*
+
+## Q7. Explain the pros and cons of empowerment in organizations. (कर्मचाऱ्याला निर्णयाचा अधिकार दिल्याचे फायदे व धोके) [20 marks]
+
+> **In short:** Empowerment brings speed, quality, new ideas and happy customers. But power can be misused, so training, clear limits and accountability are needed.
+
+### Introduction
+
+In a traditional office the boss decides and others obey. Today customers want quick answers, and work changes fast. So many firms give decision power to the people who do the work. This is **employee empowerment** (निर्णय घेण्याचे अधिकार कर्मचाऱ्याला देणे). Bowen and Lawler describe it as management strategies for sharing decision-making power. It is a continuing process of giving tools, training, resources and encouragement.
+
+Empowerment has two sides, benefits and risks. Both are explained below.
 
 ```mermaid
 flowchart LR
-    A["Share information"] --> B["Train and build skills"]
+    A["Give information"] --> B["Train"]
     B --> C["Give authority with limits"]
-    C --> D["Hold accountable"]
-    D --> E["Reward and recognise"]
-    E --> A
+    C --> D["Check results"]
+    D --> E["Recognise good work"]
 ```
-*Figure: The empowerment cycle (draw as a circle of boxes in the exam)*
 
-### 1. Pros (Advantages)
-1. **Higher productivity (उत्पादकता) and morale (मनोबल)** – work does not stop waiting for approval; valued employees give more.
-2. **Better quality** – trained staff take **ownership (आपलेपणाची जबाबदारी)** of quality. A **1999 study of Canadian hospitals** linked an empowerment culture with quality improvement.
-3. **Better customer service** – front-line staff (ग्राहकांशी थेट संपर्कातील कर्मचारी) solve problems **on the spot (तिथल्या तिथे)**, building loyalty.
-4. **Openness to change (बदल स्वीकारण्याची तयारी)** – employees feel free to question old ways, which is vital in fast-changing industries.
-5. **Collaboration (सहकार्य)** – more confidence and openness improve **teamwork**.
-6. **Better communication** – information flows both ways; staff accept training readily.
-7. **Happier clients and better retention (ग्राहक व कर्मचारी टिकवून ठेवणे)** – personal service lifts financial results.
+*Figure: Empowerment done in the right order (draw this in the exam)*
 
-### 2. Cons (Disadvantages)
-1. **Abuse of power (अधिकाराचा गैरवापर)** – some may misuse authority or waste time.
-2. **Interpersonal problems (परस्पर संबंधांतील अडचणी)** – blurred authority lines cause friction; managers may feel side-lined.
-3. **Training cost** – decision-making, leadership and group skills need time and money.
-4. **Poor knowledge** – decisions made without enough knowledge can hurt the business.
-5. **Arrogance (गर्व, उद्धटपणा)** – some staff become over-confident and ignore guidance.
-6. **Security and confidentiality (गोपनीयता) risk** – wider access to information raises leak risk.
-7. **Loss of coordination (समन्वय बिघडणे)** – scattered decisions may not serve the overall goal.
+### Pros of empowerment (फायदे)
 
-### 3. Pros vs Cons at a Glance
+1. **Higher productivity and morale.** Employees do not wait for approval, so work does not stop. They feel valued and give more ideas.
+2. **Better quality.** People who have tools and training take **ownership** (हे काम माझे आहे असे मानून जबाबदारी घेणे). The book cites a 1999 University of Alberta study of Canadian hospitals. It found that a culture of empowerment was key to reaching quality goals.
+3. **Better customer service.** Front-line staff can solve a problem on the spot. This builds **customer loyalty** (ग्राहक पुन्हा पुन्हा आपल्याकडेच येणे).
+4. **Acceptance of change.** Empowered people question old ways. A firm that never questions itself falls behind.
+5. **Collaboration.** Confident employees share ideas openly and work better in teams.
+6. **Better communication.** Managers share information, and employees also speak up. They become more open to training.
+7. **Happier clients.** Friendly and capable staff keep customers for a long time.
 
-| Pros | Cons |
-|---|---|
-| Faster decisions, higher productivity | Possible **misuse of authority** |
-| Better quality and service | **Training cost** and time |
-| Innovation and acceptance of change | Wrong decisions from limited knowledge |
-| Teamwork and communication | Conflict over authority, arrogance |
-| Customer and employee retention | **Confidentiality risk**, weak coordination |
+### Cons of empowerment (धोके)
 
-*Table: Two sides of empowerment*
+1. **Abuse of power** (अधिकाराचा स्वतःच्या फायद्यासाठी वापर). Some employees may waste time or use the authority for personal gain.
+2. **Strained relations.** The limits of authority become unclear. Managers may feel that they have lost something.
+3. **Extra training cost.** Employees need training in assertiveness, leadership and group work.
+4. **Poor knowledge.** A person without enough knowledge can take a wrong decision and harm the firm.
+5. **Arrogance** (मलाच सगळे कळते असे वागणे). Too much confidence may lead to disobedience.
+6. **Risk to confidential data.** When more people have information, leaks are more likely.
+7. **Less uniformity.** Decisions differ from person to person. Coordination and efficiency may fall.
 
-### 4. Making Empowerment Work
-- Measure it every six months with the **Employee Empowerment Inventory** (सक्षमीकरण मोजणारी प्रश्नावली: knowledge, tools, responsibilities, accountability (उत्तरदायित्व), authority and barriers).
-- Set **clear boundaries (स्पष्ट मर्यादा)**; give training and information.
-- Move from empowerment to **"enlistment" (जबाबदारी स्वतःहून स्वीकारणे)** – make ownership an expectation and part of appraisal.
-- Let every supervisor be responsible for empowering his or her direct reports (थेट हाताखालील कर्मचारी).
+| Area | Pro | Con |
+|---|---|---|
+| Speed | Decisions on the spot | Decisions may not be uniform |
+| People | Morale and confidence | Arrogance, conflict with managers |
+| Quality | Ownership of work | Errors from poor knowledge |
+| Information | Open communication | Risk of leaks |
+| Cost | Loyal customers, less delay | Training cost, misuse |
 
-> **Example:** During the **26/11 Mumbai attacks (2008)**, staff of the **Taj Mahal Palace** hotel took quick decisions on their own to shelter and evacuate guests, many at great personal risk. The Harvard Business School case *"The Ordinary Heroes of the Taj"* (Rohit Deshpandé, 2011) credits this to a culture that **hires for values and trusts front-line staff**. Globally, **Ritz-Carlton** is famous for letting every employee spend up to **US$2,000** to fix a guest's problem without asking a manager.
+*Table: The two sides of empowerment*
+
+### How to get the benefits and control the risks (फायदे घ्यायचे, धोके आवरायचे)
+
+- **Select and train.** Give power first to those who can handle responsibility.
+- **Fix clear limits.** For example, "you can refund up to ₹1,000".
+- **Keep accountability** (घेतलेल्या निर्णयाचे उत्तर द्यावे लागणे). Review the decisions every month.
+- **Measure it.** The **Employee Empowerment Inventory** is filled every six months. It checks knowledge, tools, responsibilities, accountability and authority.
+- **Do not second-guess.** If the boss changes every decision, employees stop deciding.
+
+### Beyond empowerment (मुभा नव्हे, जबाबदारी घेणे अपेक्षित)
+
+The next step is **employee enlistment**. Empowerment *allows* people to take ownership; enlistment *expects* it. Ownership becomes a part of appraisal and of the strategic plan. Every supervisor is made responsible for empowering his own team. In this way the idea does not remain only a slogan.
+
+### Example
+
+> **Example (hypothetical):** A hotel in Mahabaleshwar allows its reception staff to give a free meal or a refund up to ₹1,000 when a guest has a problem. Complaints are settled in minutes, and guests return. After some months, one employee gives free meals to his friends. The hotel does not stop the scheme. It adds a short register and a monthly review. The benefit remains and the risk is controlled.
 
 ### Conclusion
-Empowerment raises motivation, quality, service and innovation. But it can lead to misuse, wrong decisions and poor coordination if it is given without preparation. When it is backed by **training, clear limits, accountability and trust**, its benefits clearly outweigh its costs.
 
-> **मराठीत समजून घ्या:** सक्षमीकरण म्हणजे कर्मचाऱ्यांना आपल्या कामाबद्दल स्वतः निर्णय घेण्याचा अधिकार, साधने, माहिती आणि आत्मविश्वास देणे. प्रत्येक गोष्टीसाठी साहेबांची परवानगी लागत नाही.
-> फायदे: निर्णय पटकन होतात, उत्पादकता व मनोबल वाढते, गुणवत्ता व ग्राहकसेवा सुधारते, बदल सहज स्वीकारले जातात. तोटे: अधिकाराचा गैरवापर, अपुऱ्या माहितीवर चुकीचे निर्णय, प्रशिक्षणाचा खर्च, गोपनीय माहिती फुटण्याचा धोका आणि समन्वय बिघडणे.
-> साधे उदाहरण: किराणा दुकानात मालकाने विश्वासू कामगाराला ठराविक रकमेपर्यंत ग्राहकाला सवलत किंवा बदली माल द्यायची मुभा दिली, तर ग्राहक तिथल्या तिथे खूश होतो – पण मर्यादा ठरवली नाही तर नुकसानही होऊ शकते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि सक्षमीकरण चक्राची आकृती द्या. (2) फायदे व तोटे क्रमांक देऊन लिहा आणि दोन स्तंभांचा तक्ता काढा. (3) 'training, clear limits, accountability and trust' या शब्दांनी निष्कर्ष द्या.
+Empowerment is neither fully good nor fully risky. With training, clear limits and trust, its benefits are greater than its costs. Without them, it creates confusion. So managers should give power step by step, and with accountability.
 
-**Source:** Block 4, Unit 11 – Employee Empowerment (Sections 11.2–11.5)
+> **मराठीत समजून घ्या:** आई मुलीला सांगते, "घरखर्चाचे पाचशे रुपये तू स्वतः ठरवून खर्च कर." मुलगी जबाबदारी शिकते, आईचे काम हलके होते आणि निर्णय लवकर होतात. पण तिने सगळे पैसे खाऊवर उडवले तर अडचण होते. म्हणून आई आधी शिकवते, मर्यादा ठरवते आणि महिन्याला हिशेब पाहते. अधिकार, शिकवणे आणि तपासणी एकत्र असतील तरच फायदा होतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) अर्थ, फायदे, धोके, समतोल आणि निष्कर्ष असा क्रम ठेवा. (२) फायदे आणि धोके जवळपास सारख्या संख्येने लिहा आणि दोन बाजूंचा तक्ता काढा. (३) फक्त याद्या देऊ नका; धोके कसे आवरायचे हेही लिहा, म्हणजे उत्तर पूर्ण होते.
+
+*📘 Source: Block 4, Unit 11 "Employee Empowerment" — §11.2–11.5*
