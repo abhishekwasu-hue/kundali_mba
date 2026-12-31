@@ -216,7 +216,7 @@ the same report and PDF read back.
 | Firewall opened port 22 whatever port SSH used | opens the port `sshd` reports |
 | Compose warned about a volume the script had created by hand | the script no longer creates it |
 | A failed certificate request gave no hint | says what to check, then stops |
-| An API key added on a second run left the analysis on templates | switches `NARRATOR_MODE` to `llm` |
+| An API key added on a second run left the analysis on templates | later changed: a key never switches `NARRATOR_MODE`; it serves the check of premium reports (`docs/AI_REVIEW.md`) |
 | The backup file was readable by every user | written with mode 600 |
 | (found while preparing) the API image lacked the rulebook and style guides, which the Claude narrator reads | `deploy/Dockerfile.api` copies them |
 

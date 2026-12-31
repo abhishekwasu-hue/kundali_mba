@@ -7,6 +7,7 @@ import threading
 import time
 
 from backend.app import alerts, db, notify, privacy, service
+from backend.app.ai_review import service as ai_review
 from backend.app.booking import service as bookings
 from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, calls, earnings, retention
@@ -91,7 +92,20 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
         stop.wait(idle_seconds)
 
 
+def review_forever(stop: threading.Event, idle_seconds: float = 5.0) -> None:
+    """The check of premium reports waits minutes for its answer, so it has a loop of its own."""
+    while not stop.is_set():
+        try:
+            with db.session() as session:
+                if _step(session, ai_review.run_one):
+                    continue
+        except Exception as error:
+            log.error("review loop error: %s", type(error).__name__)
+        stop.wait(idle_seconds)
+
+
 if __name__ == "__main__":
     stopping = threading.Event()
+    threading.Thread(target=review_forever, args=(stopping,), name="review", daemon=True).start()
     threading.Thread(target=send_forever, args=(stopping,), name="outbox", daemon=True).start()
     run_forever(stopping)

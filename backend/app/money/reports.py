@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app import flags, once, service
+from backend.app.ai_review import service as ai_review
 from backend.app.complete import builder as complete_builder
 from backend.app.complete.validator import validate as validate_complete
 from backend.app.db import User, now
@@ -112,7 +113,7 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     current = at or now()
     query = (
         select(ReportOrder)
-        .where(ReportOrder.status == "queued",
+        .where(ReportOrder.status == "queued", ReportOrder.review_state == "",
                (ReportOrder.locked_until.is_(None)) | (ReportOrder.locked_until < current))
         .order_by(ReportOrder.created_at)
         .limit(1)
@@ -136,7 +137,7 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
         else:
             document = compose(decrypt(order.data_enc), order.lang, item["sections"], flags.enabled(db, "vastu"))
         order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)
-        if order.status == "queued":  # a refund may have arrived meanwhile
+        if order.status == "queued" and not ai_review.start(db, order, document):  # a refund may have arrived
             order.document_enc, order.status = encrypt(document), "ready"
             if db.get(User, order.user_id):
                 notify(db, order.user_id, "reports", "reportReady", {"order_id": order.id})

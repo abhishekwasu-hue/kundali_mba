@@ -46,7 +46,8 @@ pages:
         readings are stored with your account. They are in your download and are deleted with your account.
     - - Artificial intelligence
       - Where switched on, an AI service (Anthropic's Claude) writes the report text from the calculated data, your
-        gender if given, your work, routine, goals and typed questions. Your name is not sent, and names, birth and
+        gender if given, your work, routine, goals and typed questions, or checks the
+        text of a report you bought, with your age, marital status and number of children. Your name is not sent, and names, birth and
         contact details recognised in what you typed are removed first; this is not perfect. "Ask about my kundli"
         sends nothing without a separate consent.
     - - Who else receives data

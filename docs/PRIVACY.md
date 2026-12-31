@@ -49,6 +49,11 @@ clock times, the birth year, phone numbers, email addresses, payment handles and
 (`backend/narrator/redact.py`). This is best effort: another person's name, a nickname or an unusual spelling can get
 through, and the privacy notice says so. Writing the report asks no consent separate from the notice.
 
+The check of premium reports (`docs/AI_REVIEW.md`, off by default) sends the sentences of a bought report, the verdicts
+and dates of its periods, the age, gender, kind of work, marital status and number of children, with the same clean-up
+and no name, birth date, time or place. The dates of planetary periods are calculated from the birth moment, so they are
+not anonymous in the strict sense. Free kundlis are not sent.
+
 "Ask about my kundli" (M7, off by default) sends nothing without a separate consent. With it: the topic, the sentences
 of the rules answer (the first name replaced by a placeholder) and the typed question, only when nothing in it looks like
 a birth or contact detail or a name or birth-place word. That check is best effort, and the consent text says so. The

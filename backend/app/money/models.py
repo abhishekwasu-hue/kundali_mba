@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import DDL, Boolean, DateTime, Index, Integer, String, Text, UniqueConstraint, event, false
+from sqlalchemy import DDL, Boolean, DateTime, Float, Index, Integer, String, Text, UniqueConstraint, event, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.db import PERSONAL, Base, now
@@ -234,6 +234,11 @@ class ReportOrder(Base):
     document_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # the composed report
     attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     locked_until: Mapped[datetime | None] = mapped_column(DateTime)
+    # the check of a premium report by Claude (backend/app/ai_review): its state, start, result and cost
+    review_state: Mapped[str] = mapped_column(String(8), default="", server_default="")
+    review_at: Mapped[datetime | None] = mapped_column(DateTime)
+    review_enc: Mapped[str | None] = mapped_column(Text)
+    review_cost_inr: Mapped[float] = mapped_column(Float, default=0.0, server_default="0")
     created_at: Mapped[datetime] = _when()
 
 

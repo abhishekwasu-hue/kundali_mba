@@ -36,13 +36,9 @@ ask LETSENCRYPT_EMAIL "Email for the TLS certificate"
 ask ADMIN_EMAILS "Admin email address(es), comma separated"
 ask PRIVACY_CONTACT_EMAIL "Privacy contact email shown to users"
 ask_mail
-had_key=$(value ANTHROPIC_API_KEY)
-ask ANTHROPIC_API_KEY "Anthropic API key (empty = rules-based report)" secret
-if [[ -z "$(value ANTHROPIC_API_KEY)" ]]; then
-  put NARRATOR_MODE rules
-elif [[ -z "$had_key" ]]; then
-  put NARRATOR_MODE llm  # a key given now lets Claude reword the report
-fi
+ask ANTHROPIC_API_KEY "Anthropic API key for the check of premium reports (empty = none)" secret
+# the reports, free ones too, are written by the code: "llm" would cost money for every free kundli (docs/AI_REVIEW.md)
+[[ -n "$(value NARRATOR_MODE)" ]] || put NARRATOR_MODE rules
 
 # backups are always encrypted: without a public key of the owner, a passphrase is made on this server
 if [[ -z "$(value BACKUP_GPG_RECIPIENT)" && -z "$(value BACKUP_PASSPHRASE_FILE)" ]]; then

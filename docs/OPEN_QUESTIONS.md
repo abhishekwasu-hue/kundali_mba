@@ -720,3 +720,11 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1223 | May a horoscope match or a marriage muhurta be made for a person under 18? | Refused (`matchingAdults`). Questions about marriage, travel and property asked for a child get "after 18". | Owner, lawyer. |
 | B1224 | Are marriage and children windows printed for a single person who did not ask? | No, only when the person asks. | Owner. |
 | B1225 | The table from planets to a child's interests, and the older sentence on "mother's health, reptiles" that a child still gets. | Used as written. | Astrologer. |
+
+## The AI check of premium reports (docs/AI_REVIEW.md)
+
+| Id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B1219 | Which way and model pays for itself: the API at once, the API in batches, or Claude Code on the server? | Off. When switched on: Haiku in batches first, about ₹1 a report. Claude Code on the server needs the same API key and costs the same as the API; a personal subscription is not allowed for customers' reports. | Owner, after ten checked reports. |
+| B1220 | Is a separate consent needed before a bought report is sent for the check? | The privacy notice names it; no separate consent, as for the report text itself. | Lawyer. |
+| B1221 | Should a report with a serious finding wait for a person? | No: it goes out at once and the finding is shown to staff, so that a paid report is never held up. | Owner. |

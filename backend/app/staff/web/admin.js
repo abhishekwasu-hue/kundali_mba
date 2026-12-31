@@ -348,6 +348,37 @@ const PAGES = {
       ...section('templates', el('div', {class: 'bar'}, pick), list),
     ];
   }],
+  ai_review: ['flags.edit', async () => {
+    const d = await get('/admin/ai-review'), s = d.settings;
+    const first = (list, value) => [value, ...list.filter((o) => o !== value)].map((o) => [o, S['adm_ai_' + o] || o]);
+    const change = () => act('edit', [
+      ['ai_mode', 'select', first(d.choices.mode, s.mode)], ['ai_model', 'select', first(d.choices.model, s.model)],
+      ['ai_effort', 'select', first(d.choices.effort, s.effort)], ['ai_reports', 'text', s.reports.join(', ')],
+      ['ai_monthly_cap', 'number', s.monthly_cap_inr], ['ai_report_cap', 'number', s.report_cap_inr],
+      ['ai_wait', 'number', s.max_wait_minutes], ['ai_use_edits', 'select', s.use_edits ? ['yes', 'no'] : ['no', 'yes']]],
+      (v) => put('/admin/ai-review/settings', {mode: v.ai_mode, model: v.ai_model, effort: v.ai_effort,
+        reports: v.ai_reports.split(',').map((r) => r.trim()).filter(Boolean), monthly_cap_inr: Number(v.ai_monthly_cap),
+        report_cap_inr: Number(v.ai_report_cap), max_wait_minutes: Number(v.ai_wait), use_edits: v.ai_use_edits === 'yes'}));
+    const word = (v) => S['adm_ai_w_' + v] || v;
+    const words = (list, ...keys) => list.map((o) => ({...o, ...Object.fromEntries(keys.map((k) => [k, word(o[k])]))}));
+    const shown = $('ai_found') || el('div', {id: 'ai_found'});
+    shown.replaceChildren();
+    const open = async (r) => {
+      const one = await get('/admin/ai-review/' + r.id);
+      shown.replaceChildren(...section('ai_found', table(words(one.items, 'kind', 'severity', 'outcome'))), ...section('ai_scores', table(one.scores)));
+      shown.scrollIntoView();
+    };
+    return [
+      el('p', {}, t('ai_about')),
+      el('p', {}, el('strong', {}, t(d.running ? 'ai_running' : 'ai_stopped')), d.key_set ? '' : ' ' + t('e_aiKeyNeeded')),
+      table([{...s, mode: S['adm_ai_' + s.mode] || s.mode, reports: s.reports.join(', ')}]),
+      el('div', {class: 'bar'}, button('edit', change)),
+      ...section('ai_spent', table(d.spent)),
+      ...section('ai_days', table(words(d.last_30_days, 'state'))),
+      ...section('ai_recent', table(words(d.items, 'state', 'mode'), (r) => ['queued', 'sent'].includes(d.items.find((o) => o.id === r.id).state) ? [] : [['ai_open', () => open(r)]])),
+      shown,
+    ];
+  }],
   settings: ['site.edit', async () => {
     const [s, b] = await Promise.all([get('/admin/settings'), get('/admin/billing')]);
     const rows = (o) => Object.entries(o).map(([key, value]) => ({key, value}));

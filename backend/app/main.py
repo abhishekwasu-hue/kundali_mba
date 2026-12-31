@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend import i18n
 from backend.app import accounts, assistant, cms, engagement, free, free_profiles, monitoring, share, site, worker
+from backend.app.ai_review import routes as ai_review_routes
 from backend.app.booking import routes as booking_routes
 from backend.app.config import get_settings
 from backend.app.consult import admin as consult_admin
@@ -129,7 +130,7 @@ def create_app() -> FastAPI:
         threads = []
         if settings.run_worker_in_api:  # the outbox has its own loop
             threads = [threading.Thread(target=job, args=(stop,), daemon=True)
-                       for job in (worker.run_forever, worker.send_forever)]  # fmt: skip
+                       for job in (worker.run_forever, worker.send_forever, worker.review_forever)]  # fmt: skip
             for thread in threads:
                 thread.start()
         clock = None
@@ -238,6 +239,7 @@ def create_app() -> FastAPI:
     for module in (vastu_routes, vastu_shares, vastu_report, vastu_orders):
         app.include_router(module.router)
     app.include_router(staff_promo.router)
+    app.include_router(ai_review_routes.router)
     for p17 in (partners_registration.router, partners_marketplace.router, partners_admin.router,
                 partners_admin.rites_router, booking_routes.router, booking_routes.intro_router, booking_routes.admin,
                 family_routes.router, trust_routes.router, trust_routes.admin):
