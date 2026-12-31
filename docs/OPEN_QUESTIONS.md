@@ -715,6 +715,6 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 
 | Id | Question | Provisional default | Who decides |
 |---|---|---|---|
-| B1213 | Which way and model pays for itself: the API at once, the API in batches, or Claude Code on the server? | Off. When switched on: Haiku in batches first, about ₹1 a report. Claude Code on the server needs the same API key and costs the same as the API; a personal subscription is not allowed for customers' reports. | Owner, after ten checked reports. |
-| B1214 | Is a separate consent needed before a bought report is sent for the check? | The privacy notice names it; no separate consent, as for the report text itself. | Lawyer. |
-| B1215 | Should a report with a serious finding wait for a person? | No: it goes out at once and the finding is shown to staff, so that a paid report is never held up. | Owner. |
+| B1219 | Which way and model pays for itself: the API at once, the API in batches, or Claude Code on the server? | Off. When switched on: Haiku in batches first, about ₹1 a report. Claude Code on the server needs the same API key and costs the same as the API; a personal subscription is not allowed for customers' reports. | Owner, after ten checked reports. |
+| B1220 | Is a separate consent needed before a bought report is sent for the check? | The privacy notice names it; no separate consent, as for the report text itself. | Lawyer. |
+| B1221 | Should a report with a serious finding wait for a person? | No: it goes out at once and the finding is shown to staff, so that a paid report is never held up. | Owner. |
