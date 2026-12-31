@@ -4,7 +4,7 @@ does not suit them is left out; a period or a section left with nothing says so 
 from backend.audience import Filter
 from engine.audience import Audience, reader_of
 
-from .contract import Bars, Block, Claim, Collapse, Factor, Grid, Heading, KV, Legend, Note, Rule, Section, Table
+from .contract import KV, Bars, Block, Claim, Collapse, Factor, Grid, Heading, Legend, Note, Rule, Section, Table
 
 NO_TAGS: frozenset[str] = frozenset()
 

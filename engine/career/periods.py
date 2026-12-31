@@ -9,7 +9,7 @@ from engine.transits import double_transits
 TRADE_THEMES = {"trade", "business", "partnership", "commerce"}
 
 
-def rows(ctx, facts: rules.Facts, records, conflicts: list[dict], cfg: dict) -> list[dict]:
+def rows(ctx, facts: rules.Facts, records, conflicts: list[dict], cfg: dict, settle=None) -> list[dict]:
     """Every antardasha from the report date to the horizon."""
     end = ctx.add_years(ctx.as_of, cfg["dasha_horizon_years"])
     conflicted = {c["planet"]: c for c in conflicts}
@@ -50,6 +50,8 @@ def rows(ctx, facts: rules.Facts, records, conflicts: list[dict], cfg: dict) -> 
             varga = conflicted[sub.lord]["kind"]
             if (varga, tone) in (("d1_exalted_d9_debilitated", "favourable"), ("d1_debilitated_d9_exalted", "care")):
                 tone = "mixed"
+        if settle:
+            tone = settle(major.lord, sub.lord, sub.start, sub.end, tone)
         matched = [classical(i) or {} for i in row["rule_ids"]]
         trade_ids = [r["id"] for r in matched if r and TRADE_THEMES & set(r.get("themes") or [])]
         trade_ids += [h["rule_id"] for h in supporting + weakening if h["domain"] in ("trade", "partnership")]

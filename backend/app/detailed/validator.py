@@ -9,10 +9,13 @@ from pathlib import Path
 
 import yaml
 
+from backend.narrator import promises
 from backend.narrator.validator import contains, word_list
 from engine.career import rules as career_rules
 from engine.depth import rules as depth_rules
+from engine.models import Chart, Transits
 
+from . import facts
 from .contract import SECTION_IDS
 from .sections.lalkitab import ready_rules
 
@@ -85,17 +88,6 @@ def resolver() -> Callable[[str], bool]:
     return resolves
 
 
-def without_own(text: str, private: tuple[str, ...]) -> str:
-    """The text without the person's own words, the longest first: an occupation that is also a word of a question
-    must not break the question up. A word of one or two letters goes only where it stands alone."""
-    for own in sorted(filter(None, private), key=len, reverse=True):
-        if len(own) > 2:
-            text = text.replace(own, " ")
-        else:
-            text = re.sub(rf"(?<![\w\u0900-\u0963]){re.escape(own)}(?![\w\u0900-\u0963])", " ", text)
-    return text
-
-
 def _blocks(blocks: list[dict]) -> Iterator[dict]:
     for block in blocks:
         yield block
@@ -131,9 +123,10 @@ def _empty(block: dict) -> bool:
 
 def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,
              section_ids: tuple[str, ...] = SECTION_IDS,
-             optional: tuple[str, ...] = ("lalkitab",)) -> list[str]:  # fmt: skip
+             optional: tuple[str, ...] = ("lalkitab",), chart: Chart | None = None,
+             transits: Transits | None = None) -> list[str]:  # fmt: skip
     """`document` is contract.dump(...). `private` holds the person's own words (name, place), which are not
-    scanned."""
+    scanned. With the `chart` it was written from, every fact it states is compared with that chart."""
     resolves = resolves or resolver()
     lang, problems = document["lang"], []
     present = [s["id"] for s in document["sections"]]
@@ -165,7 +158,11 @@ def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[
         banned = {p for x in {lang, "en"} for p in word_list("banned", x)}
         found = set()
         for text in _strings(section):
-            text = _SIGN.sub("Karka", without_own(text, private))
+            own_out = facts.without_own(text, private)
+            problems += [f"{where}: {p}" for p in promises.problems(own_out)]
+            text = _SIGN.sub("Karka", own_out)
             found |= {p for p in banned if contains(text, p)}
         problems += [f"{where}: banned wording: {p}" for p in sorted(found)]
-    return problems
+    if chart is not None:
+        problems += facts.problems(document, chart, transits, private)
+    return list(dict.fromkeys(problems))

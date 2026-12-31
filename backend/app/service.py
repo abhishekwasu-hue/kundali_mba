@@ -18,7 +18,7 @@ from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import LLMNarrator
 from backend.narrator.schema import Person
-from backend.narrator.validator import validate
+from backend.narrator.validator import drop_wrong_statements, validate
 from engine import BirthInput, compute_chart
 from engine.audience import reader_of
 from engine.transits import compute_transits
@@ -131,6 +131,8 @@ def narrate(db: Session, kundli: Kundli) -> None:
         else:
             analysis, usage, replaced = narration.analysis, narration.usage, narration.replaced_sections
             name = polisher.name
+    if dropped := drop_wrong_statements(analysis, result["part1"], data.lang, chart, transits, report, person):
+        log.error("sentences the chart does not bear out were taken out: %s", dropped)
     models = usage_by_model(usage, get_settings().usd_inr)
     for row in models:
         db.add(ReportCost(kundli_id=kundli.id, **row))
@@ -146,11 +148,13 @@ def choose_topic(db: Session, kundli: Kundli, number: int, topic: str) -> None:
     data = KundliRequest(**decrypt(kundli.input_enc))
     data.questions[number - 1].topic = topic
     result = decrypt(kundli.result_enc)
-    chart, _, report = compute(data.birth, date.fromisoformat(result["as_of"]))
-    sid = f"question_{number}"
-    section = RulesNarrator().narrate(chart, report, person_of(data), data.lang, only=[sid]).sections[0]
+    chart, transits, report = compute(data.birth, date.fromisoformat(result["as_of"]))
+    sid, person = f"question_{number}", person_of(data)
+    answer = RulesNarrator().narrate(chart, report, person, data.lang, only=[sid])
+    if dropped := drop_wrong_statements(answer, None, data.lang, chart, transits, report, person):
+        log.error("sentences the chart does not bear out were taken out: %s", dropped)
     result["analysis"]["sections"] = [
-        section.model_dump() if s["id"] == sid else s for s in result["analysis"]["sections"]
+        next((x.model_dump() for x in answer.sections if x.id == s["id"]), s) for s in result["analysis"]["sections"]
     ]
     karma_cards.compact_document(result["part1"], result["analysis"]["sections"], data.lang)
     kundli.input_enc = encrypt(data.model_dump(mode="json"))

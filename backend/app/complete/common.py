@@ -7,8 +7,8 @@ import yaml
 
 from backend import i18n
 from backend.app.detailed import cards
-from backend.app.detailed.suit import reader  # noqa: F401 - the sections take it from here
 from backend.app.detailed.contract import Heading, Note, Rule, Section, Table
+from backend.app.detailed.suit import reader  # noqa: F401 - the sections take it from here
 from engine.constants import PLANETS, SIGN_LORDS
 from engine.positions import aspected_signs
 

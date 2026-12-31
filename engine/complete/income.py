@@ -1,7 +1,7 @@
 """C3.2: income streams, business and trading. Market trading is read as trade (KUNDLI_RULES, change order 13 C3.6),
 never as speculation; wording made from this is scale-neutral."""
 
-from engine.complete.context import LEVELS, ChapterContext, action, career_reasons, chapter, planet_reason, reason
+from engine.complete.context import LEVELS, RANK, ChapterContext, action, career_reasons, chapter, planet_reason, reason
 from engine.complete.windows import age_span, for_purpose
 from engine.depth.conditions import associated, links
 
@@ -25,13 +25,15 @@ def streams(cx: ChapterContext) -> list[dict]:
         if spec["domains"]:
             lean += 0.25 * sum(cx.career["domains"][d]["score"] for d in spec["domains"]) / len(spec["domains"])
         v = cx.verdict(spec["houses"], spec["karakas"], lean)
+        if name == "trading":  # one word for trade: the chapter's own verdict
+            v = cx.domain("trade")
         reasons = [planet_reason(cx, f"stream.{name}.karaka", p) for p in spec["karakas"]]
         if cx.timed:
             reasons += [planet_reason(cx, f"stream.{name}.lord{n}", cx.lord(n)) for n in spec["houses"]]
         reasons += [reason(f"stream.{name}.money_link.{n}", "supporting", house=n) for n in linked]
         out.append({"stream": name, **v, "supported": v["level"] != "weak", "reasons": reasons,
                     "houses": spec["houses"], "windows": for_purpose(cx, name)})  # fmt: skip
-    out.sort(key=lambda s: -s["score"])
+    out.sort(key=lambda s: (RANK[s["level"]], -s["score"]))
     for i, s in enumerate(out):
         s["rank"] = i + 1
     return out

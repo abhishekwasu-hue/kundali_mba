@@ -12,6 +12,7 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.findings.windows import settled, tone_timeline
 from backend.narrator import depth_section
 from backend.narrator.trace import Trace
 from backend.narrator.validator import signs_in
@@ -46,9 +47,12 @@ def _records() -> dict:
 
 
 class Reader:
-    def __init__(self, chart: Chart, as_of, lang: str, seed: str, experience_years: float = 0) -> None:
+    def __init__(self, chart: Chart, as_of, lang: str, seed: str, experience_years: float = 0,
+                 tones=()) -> None:  # fmt: skip
         self.chart, self.lang, self.seed, self.today = chart, lang, seed, as_of
-        self.r = compute_career(chart, as_of, experience_years or None)
+        # the periods agree with the month and year plan (`tones`), and the stages and sizes are built on that
+        self.r = compute_career(chart, as_of, experience_years or None,
+                                settle=settled(chart, tones or tone_timeline(chart, as_of)))  # fmt: skip
         self.known_time = not chart.time_dependent
         self.signs = {chart.lagna.sign, chart.moon_sign, *(p.sign for p in chart.planets.values())}
 
@@ -154,7 +158,8 @@ class Reader:
         phases, rows = self.r["phases"], []
         for key, stage in (("prepare", phases["preparation"]), ("results", phases["results"])):
             for p in stage["periods"][:3]:
-                rows.append([self.say("value", key), self.span(p["start"], p["end"]),
+                stage_name = "results_slow" if key == "results" and p["verdict"] != "favourable" else key
+                rows.append([self.say("value", stage_name), self.span(p["start"], p["end"]),
                              self.reading_cell(p["md"], p["ad"], p["verdict"])])  # fmt: skip
         if not phases["results"]["periods"]:
             rows.append([self.say("value", "results"), self.say("value", "none"), "-"])

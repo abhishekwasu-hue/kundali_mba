@@ -49,6 +49,7 @@ head:
 value:
   prepare: {mr: "पायाभरणी", hi: "नींव का चरण", en: "Preparation"}
   results: {mr: "फळांचा टप्पा", hi: "फल का चरण", en: "Results"}
+  results_slow: {mr: "फळांचा टप्पा, जपून वाटचाल", hi: "फल का चरण, सँभलकर बढ़ें", en: "Results, at a measured pace"}
   expand: {mr: "टप्प्याटप्प्याने वाढ", hi: "क्रमशः विस्तार", en: "expand in steps"}
   hold: {mr: "आकार तसाच ठेवा", hi: "आकार वही रखें", en: "hold size"}
   turns: {mr: "आधी चांगले, नंतर प्रतिकूल", hi: "पहले अच्छा, बाद में प्रतिकूल", en: "good at first, adverse later"}

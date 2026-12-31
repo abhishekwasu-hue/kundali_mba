@@ -199,7 +199,8 @@ class _Composer:
 
     @cached_property
     def career(self) -> career_section.Reader:
-        return career_section.Reader(self.chart, self.today, self.lang, self.seed, self.person.experience_years)
+        return career_section.Reader(self.chart, self.today, self.lang, self.seed, self.person.experience_years,
+                                     self.tones)  # fmt: skip
 
     def lines(self, *path, **values) -> str:
         """A template of the depth phrases."""

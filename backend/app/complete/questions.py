@@ -10,6 +10,7 @@ table or the timeline.
 import re
 
 from backend.app.complete import phrases
+from backend.app.detailed.builder import settle_of
 from backend.app.detailed.suit import reader
 from backend.audience import Filter, aside
 from backend.narrator import sensitive
@@ -91,9 +92,10 @@ def _context(ctx) -> tuple[ChapterContext, dict]:
     inputs = ctx.settings.get("complete") or CompleteInputs()
     gender = ctx.settings.get("gender")
     if "complete" not in ctx.cache:
-        ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, inputs, gender, reader(ctx).activity)
+        ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, inputs, gender, reader(ctx).activity,
+                                                 settle_of(ctx))  # fmt: skip
     if "complete_cx" not in ctx.cache:
-        cx = ChapterContext(ctx.chart, ctx.as_of, inputs, gender, activity=reader(ctx).activity)
+        cx = ChapterContext(ctx.chart, ctx.as_of, inputs, gender, activity=reader(ctx).activity, settle=settle_of(ctx))
         cx.factors = tuple(ctx.cache["complete"]["validation"]["applied"])
         ctx.cache["complete_cx"] = cx
     return ctx.cache["complete_cx"], ctx.cache["complete"]
