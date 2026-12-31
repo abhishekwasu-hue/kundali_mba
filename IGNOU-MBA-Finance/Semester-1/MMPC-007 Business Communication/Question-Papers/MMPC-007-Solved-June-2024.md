@@ -1,506 +1,887 @@
-# MMPC-007: Business Communication
-## Solved Question Paper – Term-End Examination, June 2024
+# MMPC-007: Business Communication — Solved Paper, June 2024
 
-**Time:** 3 Hours | **Maximum Marks:** 100 (Weightage : 70%)
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-**Note:** Attempt any **five** questions. All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All 8 questions are answered below so that you can choose any five. The answers are based on the IGNOU MMPC-007 blocks. In the exam, write about 4–6 pages per answer, use headings, and give examples.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Importance of business communication | 1 | Theory | 3 of 9 |
+| Q2 | Organisational barriers | 2 | Theory | 2 of 9 |
+| Q3 | Interpersonal communication and core competencies | 6 | Theory | 2 of 9 |
+| Q4 | Positive conflict in meetings | 7 | Theory | 2 of 9 |
+| Q5 | Listening and its importance | 5 | Theory | 2 of 9 |
+| Q6 | Types of business correspondence | 10 | Theory | 4 of 9 |
+| Q7 | Lean media and rich media | 13 | Theory | 3 of 9 |
+| Q8 | Elements of cross-cultural communication | 14 | Theory | 2 of 9 |
 
----
+*Counted from the 9 papers we have, December 2021 to June 2026 (the December 2025 paper is not available). A topic is counted once per paper. This paper repeats the December 2021 paper almost word for word, so these answers also solve that paper.*
 
-## Q1. Why is business communication important for organisations? Explain.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचून पाच निवडा. मग प्रत्येक उत्तराला ३३ मिनिटे आणि शेवटी ५ मिनिटे तपासायला ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. Q2, Q3, Q6 आणि Q8 यांत पुस्तकातील ठरलेली यादी लिहायची असते, त्यामुळे ते सोपे जातात. Q7 साठी फरकाचा तक्ता आणि Q4 साठी चांगली उदाहरणे तयार ठेवा.
 
-### Introduction
-**Business communication** is the exchange of information, ideas, instructions and feelings among the people inside an organisation (employees, managers, departments) and between the organisation and outsiders (customers, suppliers, investors, government, media). The IGNOU unit says that *all managerial activities involve communication, be it planning, organising, recruiting, co-ordinating or decision making*, and that communication even serves as a measure of the success or growth of an organisation. Business communication is **purposive and goal-directed**. It aims to **inform, persuade or motivate a desired action**. It is judged effective only when that purpose is achieved.
+## Q1. Why is business communication important for organisations? Explain. (संवादाशिवाय संस्था का चालू शकत नाही) [20 marks]
 
-### How business communication differs from general communication
-Business communication is more **formal, structured and purposeful** than general communication. It follows set **formats** (letters, memos, reports, e-mails), is usually **documented**, is aimed at a specific **audience**, and is evaluated by its **results** (orders received, decisions taken, problems solved).
-
-### Role and importance in the corporate world
-1. **Basis of all management functions.**
-   - Plans, policies and targets must be communicated before they can be executed.
-   - Organising and staffing require job descriptions and instructions.
-   - Directing is impossible without communication.
-   - Controlling depends on reports and feedback.
-2. **Decision-making.**
-   - Managers rely on reports, MIS data, meetings and feedback from the field.
-   - *Example:* a monthly sales report showing a fall in one territory leads to a decision on new promotions there.
-3. **Co-ordination and teamwork.**
-   - Horizontal and diagonal communication links production, marketing, finance and HR, so all departments work towards common goals.
-4. **Motivation and morale.**
-   - Clear instructions, recognition (appreciation letters, "employee of the month" mails) and two-way communication build trust and job satisfaction.
-   - The IGNOU unit notes that good correspondence **reduces employee turnover** and **increases productivity**.
-5. **Customer relations and goodwill.**
-   - Prompt replies to enquiries and complaints, polite collection letters and transparent offers build the organisation's **image and goodwill**.
-   - These retain customers. Losing a customer is easy; winning back a dissatisfied one is much harder.
-6. **Marketing and persuasion.**
-   - Advertisements, sales letters, presentations and business proposals win orders and investors.
-7. **Conflict resolution and crisis management.**
-   - Active listening and neutral mediation resolve disputes.
-   - Crisis communication (e.g., during a product recall or a data breach) protects reputation.
-8. **External relations and compliance.**
-   - Annual reports, statutory reports, disclosures to regulators (SEBI, RBI) and press releases keep stakeholders informed and meet legal requirements.
-9. **Healthy work culture.**
-   - Effective communication creates trust, team spirit, a safe environment and good rapport between employees and management (benefits listed in Unit 4).
-10. **Global business.**
-    - Cross-cultural communication skills are essential for MNCs, mergers and virtual teams.
-
-### Examples from the corporate world
-- **Tata Group:** a crisis-communication approach of transparency and care for stakeholders, e.g., after the 2008 Mumbai attacks on the Taj hotel, preserved trust in the brand.
-- **Infosys and TCS:** daily stand-up meetings, video conferences and collaboration tools (e-mail, chat, virtual meetings) co-ordinate teams spread across continents.
-- **Banks:** SMS and e-mail alerts, and customer grievance letters with a fixed reply time, build customer confidence.
-
-### Profile of an effective business communicator (IGNOU case "The Less Expensive Customer")
-- In the Fitwell Shoes case, **Mr. A** succeeds because he speaks from the customer's point of view (**"you" attitude**) and with **sincerity**.
-- **Mr. G** succeeds because he is polite, firm and a good listener. He uses impersonal language for negative news.
-- **Mr. X** fails because he lacks **coherence, logic and a persuasive tone**.
-
-The lesson is that skill in communication directly decides business outcomes.
-
-### Conclusion
-Business communication is the **lifeblood of an organisation**. It links people, functions and stakeholders, supports every managerial decision and builds reputation. Following the **7 C's** (clarity, correctness, conciseness, courtesy, concreteness, consideration and completeness) and the "you" attitude makes it effective.
-
-*Source: Block 1, Unit 1 – Basics of Communication (1.4–1.6); Unit 4 (4.6 Benefits of effective communication at workplace)*
-
----
-
-## Q2. Discuss different organisational barriers to communication.
+> **In short:** Business communication is important because planning, coordination, decisions, motivation and customer relations all depend on it. Without it, no organisation can work.
 
 ### Introduction
-Communication problems occur not only between individuals but also **within the structure of an organisation**. Every organisation has communication policies and a protocol for who communicates with whom and how. **Organisational barriers** arise from the **structure, complexity and rules** of this protocol. In large, hierarchical organisations where communication mainly flows downward, feedback is not guaranteed. Multiple transfer points distort, delay or lose messages.
 
-### Main organisational barriers (IGNOU)
-1. **Too many transfer stations.**
-   - The more links in the chain, the greater the distortion.
-   - *IGNOU example:* the professor tells you, "X should meet me on **Friday**, as I am going out of station **tomorrow**." You pass it to friend Y: "Ask X to meet the professor **tomorrow**; he is going out of station **today**." Y tells X: "Meet the professor **today**." The message is completely changed by the third link.
-   - Employees also **filter** out parts they think unimportant.
-   - *Remedy:* direct sender–receiver contact, or as few transfer stations as possible.
-2. **Fear of superiors.**
-   - In rigidly structured organisations, subordinates avoid speaking openly to superiors.
-   - At the other extreme, they dump all information for fear of being blamed, producing voluminous, unfocused reports that waste time.
-3. **Negative tendencies (group conflicts).**
-   - Formal and informal work groups develop "insider–outsider" attitudes.
-   - Conflict between members and non-members blocks communication.
-   - *Example:* student members of a sports club resent non-student members who oppose more funds for equipment.
-4. **Use of inappropriate media.**
-   - The medium must suit the **time, type of message, cost and intended audience**.
-   - Sensitive information should not be given by telephone; it is best delivered in person.
-   - Information that must be retrieved later needs a printed letter or record.
-   - Often a **combination** works best, e.g., an e-mail followed by a phone call.
-5. **Information overload.**
-   - Too much data causes fatigue, disinterest and boredom, and important points get buried.
-   - *Remedy:* screen information, send it only to those who benefit, and highlight the key points. Quality matters more than quantity.
+An organisation is a group of people who work for a common goal. They can work together only when they share information. **Business communication** (कामाच्या विषयांवरचे अधिकृत बोलणे-लिहिणे) does this work. It includes meetings, letters, e-mails, reports and customer calls. The IGNOU book even says that communication is a measure of an organisation's success and growth.
 
-### Other structural barriers commonly cited
-- **Rigid rules and red tape:** communication only "through proper channel" delays urgent matters.
-- **Status differences and centralisation:** decisions and information are concentrated at the top.
-- **Lack of upward communication facilities:** no suggestion schemes, open-door policy or grievance system.
-- **Specialisation and departmental silos:** each department uses its own jargon and objectives.
-- **Physical distance** between offices or plants, and poor communication infrastructure.
+### What business communication does (संवादाचे तीन उद्देश)
 
-### Example
-In a large public-sector bank, a customer complaint passes from the branch to the region to the zone to the head office. By the time a reply comes, weeks have passed and details are lost. Online grievance portals with direct escalation reduce these transfer stations.
+1. **It informs:** staff learn about a new rule.
+2. **It persuades** (पटवून देते): a customer agrees to buy.
+3. **It motivates action** (कामाला प्रवृत्त करते): a team finishes the work on time.
 
-### Overcoming organisational barriers
-- **Flatter structures** and fewer layers.
-- **Gang-plank / diagonal communication** for urgent matters, keeping supervisors informed.
-- An **open-door policy**, town halls, suggestion boxes and employee surveys to encourage upward communication.
-- Clear communication policies and the right choice of media.
-- **Information filtering**: dashboards and executive summaries.
-- Cross-functional teams and team-building to reduce group conflicts.
+In each case, the sender wants some change in the receiver. So communication is successful only when its purpose is fulfilled.
 
-### Conclusion
-Organisational barriers are built into structure and culture. Managers must design communication systems with **short channels, open feedback and appropriate media** so that information flows quickly and accurately in all directions.
+### Why it is important for organisations
 
-*Source: Block 1, Unit 2 – Process of Communication (2.5, 2.8 Organisational Barriers)*
+```mermaid
+flowchart TD
+    A["Why it is important"] --> B["Management functions"]
+    A --> C["Coordination"]
+    A --> D["Better decisions"]
+    A --> E["Motivation"]
+    A --> F["Customer goodwill"]
+    A --> G["Conflict and crisis"]
+    A --> H["Healthy work culture"]
+    A --> I["Career growth"]
+```
 
----
+*Figure: Importance of business communication (draw this in the exam)*
 
-## Q3. What do you understand by interpersonal communication? Discuss the core competencies involved in interpersonal communication.
+1. **Base of all management functions.** A manager plans, organises, staffs, directs and controls. Each step needs messages. *Example:* a yearly target is useless until every salesman knows his share.
 
-### Meaning of interpersonal communication
-The word **"interpersonal"** means *between persons* or *involving personal relationships*. **Interpersonal communication** is the **two-way exchange** of information, feelings and meaning between two (or a few) people. According to IGNOU, it involves:
-- information content;
-- the feelings related to that content;
-- perceptions of self and others;
-- responses to the context.
+2. **Coordination** (सर्व विभागांच्या कामाचा एकमेकांशी मेळ). Purchase, production, sales and finance depend on each other. *Example:* sales tells production about a large order, and production asks purchase for more raw material.
 
-It includes verbal and non-verbal forms and may be **synchronous** (face to face, phone) or **asynchronous** (e-mails, chats, messages).
+3. **Better decisions.** Correct and timely information leads to sound decisions. *Example:* a weekly report shows that one product is not selling. The company reduces its production at once.
 
-**Examples:**
-- a manager's one-to-one feedback session;
-- a negotiation with a supplier;
-- a conversation between colleagues;
-- a customer–salesperson interaction.
+4. **Motivation and morale** (कामातील उत्साह व विश्वास). People work better when goals are clear and good work is praised. *Example:* the owner thanks the night-shift workers in front of everyone.
 
-### Significance
-- It builds relationships and trust.
-- It improves mental well-being and stress management.
-- Employers highly value it.
-- It is the basis of teamwork, leadership, sales and conflict resolution.
+5. **Customer relations and goodwill** (लोकांच्या मनातील चांगले मत व विश्वास). Polite letters and quick replies keep customers. *Example:* a mobile shop calls the customer after a repair to ask if everything is fine.
 
-### Principles of interpersonal communication
-1. **Inescapable:** we cannot *not* communicate; even silence and body language send messages.
-2. **Irreversible:** words once spoken cannot be taken back.
-3. **Complicated:** verbal and non-verbal cues make it open to misinterpretation.
-4. **Highly contextual:** it depends on who, what, where and why: the psychological, environmental and situational context.
+6. **Conflict and crisis.** Open talk solves disputes early. In a crisis, one official message stops rumours. *Example:* after a power failure, a bank informs all customers when the service will start again.
 
-### Core competencies involved in interpersonal communication
-IGNOU links interpersonal and personal management skills with **emotional intelligence (EI)**. The core competencies are:
-1. **Self-awareness.**
-   - Knowing one's own traits, emotions, strengths, biases and their effect on others.
-   - *Example:* a manager who knows she becomes curt under deadline pressure warns her team and stays mindful of her tone.
-2. **Self-management (self-regulation).**
-   - Using emotional awareness to direct behaviour positively and productively: controlling anger, staying calm, adapting.
-3. **Social awareness.**
-   - Reading other people's emotions and non-verbal cues and responding appropriately, i.e., empathy and organisational awareness.
-4. **Relationship management.**
-   - Managing relationships through awareness of one's own and others' emotions: influence, teamwork, conflict management, inspiring others.
-5. **Communication skills.**
-   - Using the right language and the **right style** for the situation. Choose among dominant, egalitarian, systematic, inspirational, passive and avoidance styles; the egalitarian, two-way style is most effective for co-operation.
-6. **Empathy.** Seeing the situation from the other person's perspective (the "you" attitude).
-7. **Active listening.** Listening without judgement; paraphrasing and asking questions.
-8. **Avoiding stereotyping.** Creating a welcoming, bias-free environment.
-9. **Non-verbal competence.** Matching body language, tone and facial expressions to words.
-10. **Feedback skills.** Giving and receiving feedback constructively.
-11. **Assertiveness.** Expressing one's views honestly and respectfully, without aggression or passivity.
+7. **Healthy and safe workplace.** Clear channels bring trust, team spirit and job satisfaction. Clear safety instructions prevent accidents.
 
-### Barriers to watch for
-- Language.
-- Stress.
-- Position or status.
-- A self-centred attitude.
-- Distance.
-- Rigid perceptions.
-- Culture.
-- Over-reliance on technology.
+8. **Career growth of employees.** Interviews, presentations and promotions depend on communication skill.
 
-### Example
-In a team project, a leader with these competencies notices (social awareness) that a usually active member has become quiet. She speaks to him privately, listens without judging (active listening, empathy), learns that he is struggling with an unfamiliar tool, and arranges training (relationship management). The member's performance and loyalty improve.
+### Importance inside and outside the organisation
 
-### Conclusion
-Interpersonal communication is the foundation of working relationships. Its core competencies are largely **emotional-intelligence skills plus listening and style flexibility**. They can be developed through practice and make managers more effective.
-
-*Source: Block 2, Unit 6 – Interpersonal Communication (6.2–6.5, 6.8, 6.9)*
-
----
-
-## Q4. Can the conflict in meeting be positive? Justify with the help of examples.
-
-### Introduction
-Meetings bring together members with different qualities, affiliations, values, priorities and viewpoints. This **diversity is ideal for producing the best decisions**, but it also "sows the seeds of discord". **Conflict** is defined by Hocker and Wilmot as *"an expressed struggle between at least two interdependent parties who perceive incompatible goals, scarce resources, and interference from the other party in achieving their goals."*
-
-**Yes, conflict in meetings can be positive.** IGNOU states that *effective decision-making and problem-solving require conflict*. To benefit from the collective judgement of the group, members must be willing to differ, point out mistakes and even argue. Whether conflict is positive or negative depends on **how it is managed**.
-
-### Positive outcomes of conflict in meetings
-1. **Better understanding of issues and people.**
-   - People tend to assume others think as they do. When different opinions surface, members become less certain of their own position, seek more information, see others' perspectives, and make informed decisions.
-2. **Conflict can be motivating.**
-   - Disagreement actively involves people. They pay close attention, participate and prepare better.
-3. **Better decisions.**
-   - Conflict tells us that people disagree. Exploring *why* reveals flaws, risks and alternatives, so the final decision is more robust and acceptable to all.
-   - It prevents **groupthink**: Irving Janis showed that pressure for consensus leads to poor decisions.
-4. **Group cohesiveness.**
-   - Groups that experience and successfully resolve conflicts develop stronger ties and trust.
-5. **Innovation and creativity.**
-   - Clashing ideas spark new solutions.
-
-### Examples
-1. **Product launch meeting.**
-   - Marketing wants to launch in October for the festive season. Quality assurance insists on two more months of testing.
-   - The debate reveals a critical defect risk. The group agrees to launch a limited range in October and the full range after testing.
-   - The conflict produced a better decision than either original view.
-2. **Budget allocation.**
-   - Two branch managers argue over the marketing budget. The chair asks each to justify expected returns.
-   - Data-based discussion leads to allocation by projected ROI, and both accept the logic.
-3. **Credit committee in a bank.**
-   - One member challenges an optimistic loan proposal. Further scrutiny uncovers weak collateral, and a bad loan is avoided.
-
-### Negative outcomes when conflict is mismanaged
-- **Bad feelings:** loss of temper and hurtful language spoil relationships.
-- **Lower cohesiveness:** members who feel undervalued stop contributing.
-- **Destructive conflict:** unresolved conflicts waste time without any decision.
-
-### Managing conflict in meetings so that it stays positive
-- Set ground rules: attack problems, not people; one speaker at a time.
-- The chair stays **neutral**, listens actively, and summarises each viewpoint.
-- Focus on **facts and data**, and on **shared goals**.
-- Encourage all members to speak; invite dissent; consider a "devil's advocate".
-- Use structured techniques (brainstorming, nominal group technique) and follow meeting etiquette.
-- Close with a clear decision and action points; follow up on unresolved issues.
-
-### Conclusion
-Conflict in meetings is **natural and often beneficial**. Managed with good communication and a skilled chair, it improves understanding, motivation, decision quality and team cohesion. Only unmanaged conflict is harmful.
-
-*Source: Block 2, Unit 7 – Communication in Meetings (7.8 Managing Conflicts in Meetings; 7.10)*
-
----
-
-## Q5. Define 'Listening'. Why is it important for organisations? Justify with suitable example.
-
-### Definition of listening
-**Listening** is an active, mental process of **receiving, understanding, evaluating, remembering and responding** to spoken (and non-verbal) messages. IGNOU identifies four components of listening:
-- **Hear**;
-- **Comprehend**;
-- **Retain**;
-- **Recall**.
-
-**Hearing** is only the physical act of perceiving sound and is passive. **Listening** requires attention and comprehension. It is a **two-way process** in which views, ideas and emotions are exchanged.
-
-### Process of listening (six steps)
-1. **Identification:** picking out the relevant sound or speech.
-2. **Reception:** receiving the verbal and non-verbal cues.
-3. **Comprehension:** decoding the meaning.
-4. **Evaluation:** judging the message and forming an opinion.
-5. **Retention:** storing it in memory.
-6. **Response:** replying verbally or non-verbally.
-
-### Types of listening
-- Biased.
-- Sympathetic.
-- Empathetic (therapeutic).
-- Critical.
-- Informational.
-- Appreciative.
-- Selective.
-- Rapport.
-
-Critical and informational listening are the most useful at work, for example in a meeting on a product launch.
-
-### Why listening is important for organisations
-Around **70–80% of working hours** are spent communicating in some form, and a large share of that is listening.
-1. **Reduces miscommunication and errors.** Instructions are understood, retained and recalled correctly.
-2. **Increases confidence and builds relationships.** Speakers feel valued, and a strong bond forms between superior and subordinate.
-3. **Increases productivity.** Good listening builds rapport, which motivates employees and raises output.
-4. **Saves time and cost.** Less distortion means less rework, fewer clarifications and fewer losses.
-5. **Better decision-making.** Managers who listen to subordinates, customers and experts get complete information. Critical listening helps analyse situations and find solutions.
-6. **Customer satisfaction.** Listening to complaints and feedback identifies needs and builds loyalty.
-7. **Conflict resolution.** Active listening is the first step in resolving workplace conflicts.
-8. **Upward communication and innovation.** Employees share ideas and problems only when they feel heard.
-9. **Learning and training.** Employees learn from meetings, training sessions and mentors.
-10. **Negotiation and sales.** Listening reveals the other party's real interests.
-
-### Example
-A bank's relationship manager listens carefully to a small-business customer complaining about delays in loan disbursement. By asking questions and paraphrasing, the manager discovers that the real problem is a missing document. Once the customer is guided correctly, the loan is disbursed and the customer stays with the bank. A manager who merely "heard" the complaint might have lost the customer.
-
-Similarly, firms such as Toyota encourage managers to listen to shop-floor workers' suggestions (kaizen), which leads to continuous improvement.
-
-### Barriers and how to overcome them
-**Barriers**
-- Selective listening.
-- The gap between speaking speed (~125 wpm) and thinking speed (~500 wpm).
-- Lack of interest.
-- Beliefs and attitudes.
-- Reacting to the speaker rather than the message.
-- Repetition of words or jargon.
-- External distractions.
-
-**Remedies**
-- Minimise distractions.
-- Prioritise listening over speaking.
-- **Reflect, not deflect**: paraphrase what was said.
-- Ask questions.
-- Listen fully before advising.
-
-### Conclusion
-Listening is the **most used but least taught** communication skill. Organisations that train their people to listen actively enjoy fewer errors, higher morale, better decisions and more satisfied customers.
-
-*Source: Block 2, Unit 5 – Listening and Reading Skills (5.2–5.8)*
-
----
-
-## Q6. List and explain different types of business correspondence.
-
-### Meaning of business correspondence
-**Business correspondence** is the exchange of information in a formal manner between and within organisations: letters, e-mails, memos, circulars, reports and so on. (In a broad sense IGNOU also includes oral forms such as interviews, meetings and negotiations.) Well-drafted correspondence affects the **profitability, productivity and image** of an organisation.
-
-### Purposes
-- Maintaining proper relationships.
-- Building organisational goodwill.
-- Reducing employee turnover.
-- Increasing employee productivity.
-- Improving customer satisfaction and retention.
-
-### Types of business correspondence (IGNOU)
-1. **Internal correspondence.**
-   - Written communication **within the organisation**: between departments, employees, units, branches, regions and zones.
-   - It may be formal or informal; regular internal correspondence is less formal, e.g., a manager's instructions to the team. E-mail is the most common tool.
-   - *Examples:* memos, appraisal letters, letters of appreciation, dismissal letters, formal requests, office orders. Formal ones are printed, signed and delivered physically.
-2. **External correspondence.**
-   - Between the organisation and **outsiders**: other firms, customers, sponsors, government offices, vendors, prospective clients, suppliers, banks, law and accounting firms, creditors, donors, business affiliates.
-   - *Examples:* enquiry letters, quotations, replies to government notices, letters to the bank.
-3. **Sales correspondence.**
-   - Related to selling: purchase orders, marketing and promotional offer letters, sales reports, new-scheme and discount letters, invoices, order confirmations, collection letters.
-   - It must be **authentic, transparent and not misleading**, with no hidden information.
-4. **Personalised correspondence.**
-   - Customised, tailor-made and with personal warmth: thank-you letters, letters of appreciation, condolence and sympathy, congratulations and good wishes, seasonal greetings.
-   - It may be less formal. A hand-signed physical letter is appreciated.
-5. **Circulars.**
-   - Notices sent to **many people at once**: announcements, new policies, instructions, office protocols.
-   - Written in a **generic tone** because they address numerous readers.
-   - *Example:* "All staff to complete the cyber-security training by 30 June."
-6. **Routine correspondence.**
-   - Day-to-day matters: invitations, replies, letters of appointment, enquiries, acknowledgements.
-
-### Common types of business letters (Unit 10.7)
-
-| Letter | Purpose / key points |
+| Inside the organisation | Outside the organisation |
 |---|---|
-| **Enquiry letter** | Buyer asks about goods, prices or terms; kept as a record |
-| **Order letter** | Clear, accurate quantities and prices, no hidden cost, timely and concise; builds long-term relations |
-| **Acceptance letter** | Accepts an invitation, ideally within two days; restates date, time and place |
-| **Refusal letter** | Tactful: thank the reader, use soft words, give a genuine reason, value their effort, end on a future note |
-| **Collection letter** | To customers with overdue bills; mild tone so as to retain the customer |
-| **Application (cover) letter** | Accompanies a résumé; states the post, skills and why the candidate suits it |
-| **Complaint and adjustment letters** | Report faults in goods or services and seek correction |
+| Gives orders and instructions | Attracts and keeps customers |
+| Takes problems and ideas upward | Gets supplies on time |
+| Joins the departments | Keeps banks and investors informed |
+| Builds trust among employees | Meets the needs of government offices |
 
-**Other forms:**
-- **memorandum (memo):** internal reminder or announcement;
-- **e-mail:** fast, cheap and global;
-- **reports and proposals:** long correspondence.
+*Table: Internal and external importance (draw this in the exam)*
+
+### What happens when communication is poor
+
+- Wrong work is done, and it must be done again.
+- Rumours spread and people lose trust.
+- Customers leave.
+- Time and money are wasted.
+
+### How to make it effective
+
+- Follow the **7 Cs**: clarity, correctness, conciseness, courtesy, concreteness, consideration and completeness.
+- Use the **"you" attitude** (वाचणाऱ्याच्या फायद्यातून लिहिणे).
+- Ask for **feedback** (संदेशावर मिळालेली प्रतिक्रिया), so that you know the message was understood.
 
 ### Example
-A bank uses:
-- **internal** memos and circulars for staff;
-- **external** letters to RBI and borrowers;
-- **sales** letters for new deposit schemes;
-- **collection** letters for overdue loans;
-- **personalised** greetings to customers on festivals.
+
+*(Hypothetical)* A co-operative bank in Kolhapur starts a new gold-loan scheme.
+
+- **First circular:** it is long and full of difficult words. It does not give the interest rate or the starting date. The 40 branches keep calling the head office, and the scheme starts late.
+- **Second circular:** it has a clear subject, the exact rate and date, and five short points. Each branch must reply with its first-week target. The calls stop and the work begins.
+
+The scheme, the staff and the customers were the same. Only the communication changed. This shows why it is so important.
 
 ### Conclusion
-Each type of correspondence serves a distinct purpose and audience. Choosing the right type and drafting it with clarity, courtesy and accuracy builds goodwill, efficiency and a professional image.
 
-*Source: Block 3, Unit 10 – Short Business Correspondence (10.2–10.4, 10.7)*
+Business communication connects people, departments and customers. It works like blood in the body of an organisation. An organisation that communicates well takes better decisions, keeps its people satisfied and grows with a good name.
 
----
+> **मराठीत समजून घ्या:** शरीरात रक्त थांबले तर चांगले हात-पायही उपयोगाचे राहत नाहीत. संस्थेत संवादाचे तसेच आहे. गणपती मंडळाचे उदाहरण घ्या: वर्गणी किती जमली, मंडप कोण बांधणार, मिरवणूक किती वाजता, हे सगळ्यांना नीट कळले तर उत्सव छान होतो. निरोप राहिला तर दोन जण तेच काम करतात आणि महत्त्वाचे काम कोणीच करत नाही. माणसे मेहनती असली तरी त्यांना जोडणारा धागा संवादच असतो.
 
-## Q7. Differentiate between Lean Media and Rich Media.
+<!-- -->
 
-### Media richness theory
-The terms **rich media** and **lean media** come from the **media richness theory** of **Richard L. Daft and Robert H. Lengel (1980s)**. Communication media differ in their **ability to carry and reproduce information**, ranging from **low (lean) to high (rich)**. Richness depends on four factors:
-- capacity for **immediate feedback**;
-- number of **cues and channels** (voice, tone, body language, visuals);
-- **personalisation**;
-- **language variety**.
+> **परीक्षेत लिहिताना:**
+>
+> - तीन उद्देश (inform, persuade, motivate) आणि महत्त्वाचे सात-आठ मुद्दे लिहा; प्रत्येकाला एक ओळीचे उदाहरण द्या.
+> - आकृती किंवा "inside / outside" तक्ता काढा.
+> - प्रश्न "Why important" असा आहे. संवादाचे प्रकार किंवा प्रक्रिया लिहून वेळ घालवू नका.
 
-**Information richness continuum** (lean → rich):
+*📘 Source: Block 1, Unit 1 "Basics of Communication" — §1.4–1.5, 1.10; Unit 4 "Forms of Communication at Workplace" — §4.6*
 
-> Numeric reports / bulletins → letters, memos, reports → e-mail → telephone / voice → video conference → **face-to-face** (richest)
+## Q2. Discuss different organisational barriers to communication. (संस्थेची रचना व नियम यांमुळे संदेश कसा अडतो) [20 marks]
 
-### Lean media
-- Carry **little visual information** and have a **low interaction rate**.
-- Facial, vocal and body-language cues are absent; feedback is slow.
-- *Examples (IGNOU):* letters, reports, memos and **e-mail**. Written media are the leanest. Others: circulars, notices, bulletins, flyers.
-- **Best for routine, clear, unambiguous messages** that need a record: policies, schedules, data, confirmations.
-- **Advantages:** permanent record, precise, cheap, reaches many, the reader can re-read.
-- **Disadvantages:** risk of misinterpretation of tone, slow feedback, impersonal.
+> **In short:** Five organisational barriers block messages: too many transfer stations, fear of superiors, negative tendencies, wrong media and information overload.
 
-### Rich media
-- Carry **multiple cues** (voice, tone, expressions, visuals, interactivity) and allow **immediate feedback**.
-- *Examples:* face-to-face meetings, video conferences, phone calls, and, in marketing, **rich-media advertisements** with video, audio and interactive elements.
-- **Best for complex, ambiguous, sensitive or emotional messages**: negotiations, performance feedback, layoffs, crisis communication, building relationships.
-- **IGNOU advantages of rich media (in promotion):**
-  - long audience association and attention;
-  - **trackability** of engagement;
-  - increased interaction rate;
-  - measurable results;
-  - higher conversion and performance than standard ads;
-  - stronger brand awareness and recall;
-  - better user experience.
-- **Disadvantages:** costly, needs scheduling or technology, often no permanent record, harder to reach large audiences simultaneously.
+### Introduction
 
-### Differences
+A **barrier** (संदेश नीट पोहोचू न देणारी अडचण) stops or changes a message. Some barriers are in a person's mind and some arise between two people. Others come from the organisation itself. These are called **organisational barriers** (कार्यालयाच्या व्यवस्थेमुळे संदेश अडणे).
+
+Every organisation has rules about who reports to whom. In a large firm, messages mostly move downward and pass through many levels. So **feedback** (संदेशावर मिळालेली प्रतिक्रिया) is not certain, and the message may be delayed, changed or lost.
+
+```mermaid
+flowchart TD
+    A["Organisational barriers"] --> B["Too many transfer stations"]
+    A --> C["Fear of superiors"]
+    A --> D["Negative tendencies"]
+    A --> E["Inappropriate media"]
+    A --> F["Information overload"]
+```
+
+*Figure: Five organisational barriers (draw this in the exam)*
+
+### 1. Too many transfer stations (निरोप खूप जणांच्या हातून जाणे)
+
+A **transfer station** is a person who receives a message and passes it on. With each person, the message may change. People do not listen fully, or they leave out a part that they think is not important.
+
+- *Example from the book:* a professor tells you, "Ask X to meet me on Friday, because I am leaving tomorrow." You tell Y, "Ask X to meet the professor tomorrow; he is leaving today." Y tells X, "Meet the professor today; he will not be here tomorrow." After only two links, the message is wrong.
+- *Remedy:* direct contact, or as few links as possible.
+
+### 2. Fear of superiors (साहेबांशी मोकळेपणाने न बोलणे)
+
+In a strict organisation, juniors are afraid of seniors. This creates two opposite problems:
+
+- Some juniors do not speak at all. So the senior does not know the real problem.
+- Others write everything in a very long report, so that nobody can blame them. The main point is lost.
+
+- *Example:* a machine makes a strange noise, but the worker does not tell the angry supervisor. Two days later the machine stops.
+- *Remedy:* seniors should be friendly, and should thank people who bring bad news early.
+
+### 3. Negative tendencies (आपला गट आणि बाहेरचे अशी दुही)
+
+People in an organisation form groups. Members of one group often think alike. They may treat others as outsiders. This feeling of "we" and "they" blocks communication.
+
+- *Example from the book:* student members of a sports club are angry with non-members who oppose more money for sports equipment.
+- *Office example:* the sales team and the accounts team stop sharing information with each other.
+- *Remedy:* mixed teams, common goals and joint meetings.
+
+### 4. Use of inappropriate media (संदेशाला न शोभणारे साधन निवडणे)
+
+The wrong medium can spoil a good message. Before choosing, the sender must think about time, cost, type of message and the audience.
+
+| Message | Suitable medium |
+|---|---|
+| Sensitive news | Face to face, in private |
+| Matter needed later as proof | Printed letter |
+| Urgent matter | Phone call |
+| Important matter for a team | E-mail, followed by a phone call or meeting |
+
+*Table: Choosing the right medium*
+
+- *Example:* a company tells an employee by text message that his job is ending. He feels insulted, and others become afraid.
+- *Remedy:* match the medium to the message. Often a mix of two media works best.
+
+### 5. Information overload (इतकी माहिती की महत्त्वाचे हरवते)
+
+When people get too much information, they feel tired and bored. They miss the important points. The quality of information matters more than the quantity.
+
+- *Example:* a branch manager gets 120 e-mails in a day. A notice about a new loan rule is one of them, and he does not see it.
+- *Remedy:* check the information first, send it only to those who need it, and highlight the main points.
+
+### Summary of causes, effects and remedies
+
+| Barrier | Effect | Remedy |
+|---|---|---|
+| Too many transfer stations | Message changes | Fewer links |
+| Fear of superiors | Truth is hidden | Friendly seniors |
+| Negative tendencies | Groups do not share | Common goals |
+| Inappropriate media | Hurt or confusion | Right medium |
+| Information overload | Main point is missed | Screen and highlight |
+
+*Table: Organisational barriers at a glance (draw this in the exam)*
+
+### Example
+
+*(Hypothetical)* The head office of a food company in Nashik changes the price of juice from ₹40 to ₹45 from Monday. The message goes from the head office to the region, then to the area, then to the salesmen.
+
+- One link says "from next month" by mistake: too many transfer stations.
+- A salesman has a doubt, but he is afraid to ask: fear of superiors.
+- The new price is on page 7 of a long e-mail: information overload.
+
+So shops in one city sell at the old price for two weeks. Later the company sends one short message directly to every salesman and asks for a reply. The next price change goes smoothly.
+
+### Conclusion
+
+Organisational barriers come from structure, rules and habits, not only from people. So the management must remove them. Short channels, open seniors, the right medium and less but better information help every message to reach correctly.
+
+> **मराठीत समजून घ्या:** लहानपणीचा कानगोष्टींचा खेळ आठवा. पहिल्याने सांगितलेले वाक्य दहाव्यापर्यंत पोहोचताना पार बदलून जाते. मोठ्या संस्थेतही निरोप अनेक पायऱ्या उतरत जातो आणि वाटेत बदलतो. त्यात साहेबांची भीती, गटबाजी, चुकीचे साधन आणि माहितीचा ढीग यांची भर पडते. दोष एखाद्या माणसाचा नसून व्यवस्थेचा असतो, म्हणून व्यवस्था सुधारावी लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - पुस्तकातील पाच अडथळे शीर्षक म्हणून लिहा; प्रत्येकाखाली अर्थ, उदाहरण आणि उपाय द्या.
+> - Professor आणि Friday यांचे उदाहरण तीन ओळींत लिहा.
+> - Limited vocabulary, poor listening हे interpersonal अडथळे आहेत; ते या उत्तरात मिसळू नका.
+
+*📘 Source: Block 1, Unit 2 "Process of Communication" — §2.5, 2.8*
+
+## Q3. What do you understand by interpersonal communication? Discuss the core competencies involved in interpersonal communication. (दोन व्यक्तींमधील संवाद आणि त्यासाठी लागणारी आठ कौशल्ये) [20 marks]
+
+> **In short:** Interpersonal communication is a two-way exchange of information and feelings between persons. It needs eight competencies, from self-awareness to avoiding stereotypes.
+
+### Introduction
+
+Most of our work happens through people. We talk to seniors, juniors, customers and friends every day. Some people do this easily and win trust. Others have knowledge, but they create misunderstanding. The difference is in their interpersonal communication skills.
+
+### Meaning of interpersonal communication (दोघांमध्ये शब्दांसोबत काय काय जाते)
+
+"Interpersonal" means "between persons". **Interpersonal communication** is a two-way exchange between people. It carries four things:
+
+1. the information itself;
+2. the feelings about that information;
+3. what each person thinks of himself and of the other;
+4. a response to the **context** (कोण, कुठे, केव्हा बोलतो ती परिस्थिती).
+
+It uses both words and body language. It has two forms:
+
+- **Synchronous** (दोघे एकाच वेळी बोलतात): a face-to-face talk or a phone call.
+- **Asynchronous** (उत्तर नंतर सवडीने येते): e-mail and text messages.
+
+It is different from **intrapersonal communication** (स्वतःच्या मनातल्या मनात बोलणे), which happens inside one person.
+
+### Four principles
+
+| Principle | Simple meaning |
+|---|---|
+| Inescapable | Even silence sends a message |
+| Irreversible | A spoken word cannot be taken back |
+| Complicated | Words and body language mix, so meaning can change |
+| Contextual | The same word has a different meaning in a different situation |
+
+*Table: Principles of interpersonal communication*
+
+### Core competencies (चांगल्या संवादासाठी अत्यावश्यक कौशल्ये)
+
+These competencies are connected with **emotional intelligence** (स्वतःच्या व इतरांच्या भावना ओळखून वागणे). The IGNOU book gives eight.
+
+```mermaid
+flowchart TD
+    A["Core competencies"] --> B["Self-awareness"]
+    A --> C["Self-management"]
+    A --> D["Social awareness"]
+    A --> E["Relationship management"]
+    A --> F["Communication skills"]
+    A --> G["Empathy"]
+    A --> H["Active listening"]
+    A --> I["Avoiding stereotypes"]
+```
+
+*Figure: Eight core competencies (draw this in the exam)*
+
+1. **Self-awareness** (आपला स्वभाव व भावना ओळखणे). We know our own nature, behaviour and feelings. *Example:* a manager knows that he speaks sharply when he is tired.
+
+2. **Self-management** (भावनांवर ताबा ठेवून योग्य वागणे). We use this knowledge to act in a positive way. *Example:* the same manager postpones a serious talk to the next morning.
+
+3. **Social awareness** (इतरांच्या भावना ओळखणे). We read other people's feelings and respond properly. *Example:* a team leader sees that a new member is confused and offers help.
+
+4. **Relationship management** (नाती नीट जपणे). We handle relations by thinking of both sides' feelings. *Example:* after an argument, a senior speaks to the junior and clears the matter.
+
+5. **Communication skills.** We choose the right language and the right style. *Example:* an officer explains a loan in Marathi to a farmer and in technical words to an auditor.
+
+6. **Empathy** (समोरच्याच्या जागी उभे राहून विचार करणे). We see the matter from the other person's side. *Example:* a manager gives flexible hours to an employee whose father is in hospital.
+
+7. **Active listening** (चूक-बरोबर न ठरवता पूर्ण ऐकणे). We listen fully, without judging. We ask questions and repeat the main point. *Example:* "You mean that the bill reached late. Am I right?"
+
+8. **Avoiding stereotypes** (संपूर्ण गटाला एकच शिक्का न मारणे). We do not think that all people of one place, age or gender are the same. *Example:* a trainer does not say, "Older staff cannot learn computers."
+
+### Choosing the right style
+
+A person with good communication skills changes his style with the situation. The book gives six styles: dominant, egalitarian, systematic, inspirational, passive and avoidance.
+
+- **Egalitarian** (सगळ्यांना बरोबरीने बोलू देणारी) style is best when cooperation is needed.
+- **Systematic** style is useful when there are rules and deadlines.
+- **Inspirational** style is useful in a crisis.
+
+### Why these competencies are important
+
+- They build trust and good team work.
+- They reduce stress and conflict.
+- They improve service to customers.
+- Employers look for people who have them.
+
+### Example
+
+*(Hypothetical)* Kavita leads a team of six in a Pune software company. Rahul, an active member, becomes silent for a week.
+
+1. She notices the change (social awareness).
+2. She feels angry about the delay, but controls herself (self-management).
+3. She meets him alone and lets him speak fully (active listening).
+4. She learns that he does not understand a new software. She remembers her own first year (empathy).
+5. She arranges two days of training and thanks him for telling the truth (relationship management).
+
+Rahul's work improves and he trusts her more. A scolding would have given the opposite result.
+
+### Conclusion
+
+Interpersonal communication is an exchange of meaning and feelings, not only of words. Its core competencies are skills, not gifts of birth. Any manager can develop them by knowing himself, listening well and respecting others.
+
+> **मराठीत समजून घ्या:** गावातील एखादी आशा सेविका घरोघरी जाते. ती आधी आपला थकवा बाजूला ठेवते, समोरच्याचा चेहरा पाहून काळजी ओळखते, पूर्ण ऐकते आणि सोप्या भाषेत सांगते. "या वस्तीतले लोक ऐकतच नाहीत" असा शिक्का ती मारत नाही. म्हणून लोक तिच्याशी मनातले बोलतात. औषधाची माहिती अनेकांकडे असते, पण माणसांशी नाते जोडण्याची ही कौशल्ये तिला वेगळी ठरवतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी अर्थ (चार गोष्टी) लिहा, मग आठ कौशल्ये शीर्षक म्हणून द्या; दुसऱ्या भागाला जास्त जागा द्या.
+> - प्रत्येक कौशल्याला कार्यालयातील एक उदाहरण जोडा.
+> - Interpersonal (दोघांमधील) आणि intrapersonal (स्वतःशी) या शब्दांत गोंधळ करू नका.
+
+*📘 Source: Block 2, Unit 6 "Interpersonal Communication" — §6.2–6.4, 6.7–6.9*
+
+## Q4. Can the conflict in meeting be positive? Justify with the help of examples. (बैठकीतील मतभेदाचा फायदा कसा होऊ शकतो) [20 marks]
+
+> **In short:** Yes. Conflict in a meeting can be positive when it is about the issue and not the person. It improves understanding, interest, decisions and unity.
+
+### Introduction
+
+A meeting brings together people with different work, experience and views. So differences of opinion are natural. Many people think that a good meeting has no conflict. This is not true. If everyone only says "yes", a wrong decision may pass without any question.
+
+### Meaning of conflict (मते किंवा ध्येये एकमेकांशी न जुळणे)
+
+Hocker and Wilmot define conflict as an "expressed struggle" between at least two **interdependent parties** (कामासाठी एकमेकांवर अवलंबून असलेले लोक). They feel that their goals do not match, that resources are limited, and that the other side is blocking them.
+
+In a meeting, conflict may be about a budget, a date, a plan or a method.
+
+### Can conflict be positive?
+
+Yes, it can. The IGNOU book gives four benefits.
+
+```mermaid
+flowchart TD
+    A["Positive conflict"] --> B["Better understanding"]
+    A --> C["More motivation"]
+    A --> D["Better decisions"]
+    A --> E["Group unity"]
+```
+
+*Figure: Four benefits of conflict in meetings (draw this in the exam)*
+
+**1. Better understanding of issues and people.** We often believe that others think like us. A disagreement shows that they do not. We then ask for more facts and see the matter from other sides.
+
+- *Example:* the sales head wants home delivery. The delivery staff explain the traffic problem. Now everyone understands the real cost.
+
+**2. More motivation** (चर्चेत मनापासून सहभाग). When views differ, people listen with attention and take part. Nobody sleeps in such a meeting.
+
+- *Example:* two officers support two different software packages. Other members study both and ask good questions.
+
+**3. Better decisions.** We ask, "Why do you disagree?" The answer shows the weak points of the plan. The group corrects them. This also prevents **groupthink** (सगळे हो म्हणतात म्हणून शंका न सांगणे).
+
+- *Example:* in a bank's loan committee, one member questions the security offered by a borrower. The committee checks again and finds that its value is much lower. A bad loan is avoided.
+
+**4. Cohesiveness** (गट घट्ट बांधला जाणे). When a group faces a conflict and solves it well, members trust each other more.
+
+- *Example:* after a hard but fair debate on shift timing, the workers and the manager feel that they can solve the next problem too.
+
+### When does conflict become negative?
+
+Conflict is not always good. It becomes harmful when people attack each other.
+
+| Basis | Positive conflict | Negative conflict |
+|---|---|---|
+| Focus | On the issue | On the person |
+| Language | "This plan has a risk." | "You never think." |
+| Aim | To find the best solution | To win or to insult |
+| Result | Better decision, unity | Bad feelings, no decision |
+| Members | Take part freely | Become silent |
+
+*Table: Positive and negative conflict (draw this in the exam)*
+
+The book gives three bad results: **bad feelings**, **lower cohesiveness** and **destruction**, which means that time is lost and no decision is taken.
+
+### How the chairperson can keep conflict positive
+
+1. Prepare well and send a clear agenda in advance.
+2. Set **ground rules** (बैठकीत सर्वांनी पाळायचे नियम), such as "one person speaks at a time".
+3. Keep the talk on the issue, not on the person.
+4. Let each side speak fully, and repeat its point in simple words.
+5. Separate facts from opinions.
+6. Remind everyone of the common goal.
+7. If people become angry, give a short break.
+
+### A full example
+
+*(Hypothetical)* An agro company in Nashik is going to launch a grape juice.
+
+- The **sales manager** wants to start in Mumbai, because the market is large.
+- The **finance manager** wants to start in Nashik, because it costs less.
+- Voices rise. One of them says, "You only know how to stop work."
+
+The chairperson stops this personal remark. She asks both to give facts. Then the group fixes three tests: cost, number of customers and speed of feedback.
+
+After the discussion, a third idea comes up. The company will first sell in Pune and Nashik for two weeks and then go to Mumbai. This plan has a lower risk than the Mumbai plan and a larger market than the Nashik plan.
+
+Without conflict, the group would have accepted the first idea. The conflict gave a better decision, and both managers felt respected. This is the justification for saying "yes".
+
+### Conclusion
+
+Conflict in a meeting is like fire. Controlled fire cooks food, but uncontrolled fire burns the house. When members respect each other and the chair guides the talk, conflict improves the decision and the team.
+
+> **मराठीत समजून घ्या:** घर बांधताना नवरा म्हणतो, "मोठा दिवाणखाना हवा." बायको म्हणते, "मुलांना अभ्यासाची खोली हवी." दोघेही आपापले कारण सांगतात आणि शेवटी नकाशात दोन्ही गोष्टी बसतात. कोणी एक गप्प बसले असते तर घर बांधल्यावर वर्षानुवर्षे तक्रार राहिली असती. पण "तुला काही कळत नाही" असे म्हटले की नकाशा बाजूला राहतो आणि भांडण सुरू होते. वाद मुद्द्यावर असेल तर तो उपयोगी, माणसावर असेल तर घातक.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - पहिल्याच परिच्छेदात स्पष्ट "Yes" लिहा आणि मग चार फायदे उदाहरणांसह द्या.
+> - Positive आणि negative conflict यांचा तक्ता काढा.
+> - फक्त फायदे लिहून थांबू नका. कोणत्या अटीवर वाद उपयोगी ठरतो आणि अध्यक्ष काय करतो हेही सांगा. Hocker and Wilmot हे नाव लिहा.
+
+*📘 Source: Block 2, Unit 7 "Communication in Meetings" — §7.8, 7.10*
+
+## Q5. Define 'Listening'. Why is it important for organisations? Justify with suitable example. (लक्ष देऊन ऐकणे म्हणजे काय आणि संस्थेला त्याचा काय फायदा) [20 marks]
+
+> **In short:** Listening means hearing, comprehending, retaining and recalling a message. It reduces mistakes, builds confidence, raises productivity and saves time and cost.
+
+### Introduction
+
+We learn to read and write in school, but few people learn to listen. Yet every order, complaint and discussion depends on it. The IGNOU book says that about 70 to 80% of our working hours go into some form of communication. If people do not listen well, much of this time is wasted.
+
+### Definition of listening (ऐकून अर्थ समजणे व लक्षात ठेवणे)
+
+**Listening** is a form of oral communication in which we hear the words and also understand their meaning. It has four parts:
+
+```mermaid
+flowchart LR
+    A["Hear"] --> B["Comprehend"]
+    B --> C["Retain"]
+    C --> D["Recall"]
+```
+
+*Figure: Four parts of listening (draw this in the exam)*
+
+1. **Hear:** the sound reaches our ears.
+2. **Comprehend** (अर्थ समजणे): we understand its meaning.
+3. **Retain** (लक्षात ठेवणे): we keep it in memory.
+4. **Recall** (गरज पडेल तेव्हा आठवणे): we remember it when we need it.
+
+Listening is a two-way process. The listener also answers with words, nods and questions.
+
+### Listening and hearing are different
+
+| Basis | Hearing | Listening |
+|---|---|---|
+| Nature | Physical act of the ear | Mental activity |
+| Effort | No effort is needed | Needs attention |
+| Meaning | May not be understood | Is understood |
+| Example | Traffic noise outside the office | A customer's complaint |
+
+*Table: Hearing vs listening (draw this in the exam)*
+
+So hearing is only the first part of listening.
+
+### Importance of listening for organisations
+
+The book gives four main benefits.
+
+1. **It reduces miscommunication** (चुकीचा अर्थ घेतला जाणे). People understand and remember the message correctly, so mistakes become fewer.
+   *Example:* a storekeeper repeats the order aloud: "50 boxes, blue, by Friday." The customer corrects him: "15 boxes." A costly mistake is avoided.
+
+2. **It increases confidence.** A speaker feels respected when someone listens to him. The listener also feels sure about his work. A strong bond grows between them.
+   *Example:* a trainee explains his idea and the manager listens without looking at the phone. The trainee speaks freely next time also.
+
+3. **It increases productivity.** Good listening creates **rapport** (आपुलकी व विश्वासाचे नाते) between seniors and juniors. Motivated people work better.
+   *Example:* a supervisor listens to a worker's idea about placing the tools nearer. The work becomes faster.
+
+4. **It saves time and cost.** When a message passes without change, nobody has to do the work again.
+   *Example:* a printer listens carefully to the size of a banner. He does not have to print it twice.
+
+**Listening also helps in:**
+
+- **Decisions:** managers get full information from staff and customers.
+- **Customer service:** the firm learns what the customer really needs.
+- **Conflict:** active listening is the first step in solving a dispute.
+
+### Types of listening useful at work
+
+- **Informational listening** (कामाची माहिती टिपण्यासाठी ऐकणे): to collect facts, as in a training class.
+- **Critical listening** (बरोबर की चूक हे तपासत ऐकणे): to judge and decide, as in a purchase meeting.
+- **Empathetic listening** (बोलणाऱ्याची भावना समजून ऐकणे): to understand feelings, as in a personal problem.
+- **Rapport listening** (नाते जोडण्यासाठी रस घेऊन ऐकणे): to build a relation, as with a new client.
+
+### How an organisation can improve listening
+
+1. Keep phones silent during important talks.
+2. Let the other person finish before you reply.
+3. Ask questions and repeat the main point.
+4. Give advice only after you have heard everything.
+
+### Example to justify the importance
+
+*(Hypothetical)* Mr. Shinde has a small shop in Satara. He tells his bank, "Your loan process is useless."
+
+- **Officer A** only hears the angry words. He says, "Please follow the rules." Mr. Shinde goes to another bank.
+- **Officer B** listens. He asks, "Which step took the most time?" He learns that Mr. Shinde was called three times for one missing paper. He writes down the paper's name and helps him. The loan is given in four days.
+
+Officer B's listening gave the bank three benefits:
+
+1. It kept a customer.
+2. It showed a fault in the process. The bank now gives every customer a full list of papers on the first day.
+3. It saved the staff's time.
+
+One officer's good listening improved the whole system. This justifies the importance of listening for an organisation.
+
+### Conclusion
+
+Listening is an active skill of the mind and not only of the ears. An organisation in which people listen makes fewer mistakes and has happier staff and customers. It costs nothing except attention.
+
+> **मराठीत समजून घ्या:** शेजारच्या घरात दूरदर्शन चालू असतो; आवाज कानावर पडतो, पण काय चालले ते कळत नाही. हे hearing. पण आई औषध कधी घ्यायचे ते सांगते तेव्हा आपण लक्ष देतो, समजून घेतो आणि वेळेवर आठवतो. हे listening. दुकानात ग्राहकाने सांगितलेले माप नीट ऐकले नाही तर कापड वाया जाते, पैसे जातात आणि ग्राहकही जातो. संस्थेतही नीट न ऐकण्याची किंमत अशीच मोजावी लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - व्याख्येत Hear, Comprehend, Retain, Recall हे चार शब्द नक्की लिहा.
+> - Hearing आणि listening चा छोटा तक्ता काढा आणि पुस्तकातील चार फायदे उदाहरणांसह द्या.
+> - प्रश्नात "Justify with suitable example" आहे. म्हणून शेवटी एक पूर्ण प्रसंग लिहा आणि त्यातून संस्थेला काय फायदा झाला ते सांगा.
+
+*📘 Source: Block 2, Unit 5 "Listening and Reading Skills" — §5.2–5.4, 5.8*
+
+## Q6. List and explain different types of business correspondence. (कंपनी कोणाला आणि कशासाठी पत्रे लिहिते) [20 marks]
+
+> **In short:** Business correspondence is of six types: internal, external, sales, personalised, circulars and routine. The type depends on the reader and the purpose.
+
+### Introduction
+
+**Business correspondence** (व्यवसायासाठी केलेला लेखी व तोंडी संवाद) means all messages that a business exchanges to do its work. The IGNOU book calls it the **lifeline** (ज्यावर व्यवसाय जगतो ती गोष्ट) of every business. Letters, e-mails, memos and reports are written forms. Interviews, meetings and negotiations are oral forms.
+
+### Purpose of business correspondence
+
+1. It keeps good relations with people inside and outside the firm.
+2. It builds **goodwill** (लोकांच्या मनातील चांगले नाव व विश्वास).
+3. It reduces **employee turnover** (कर्मचाऱ्यांनी नोकरी सोडून जाण्याचे प्रमाण), because staff get the information they need.
+4. It raises productivity.
+5. It keeps customers satisfied, so they come back.
+
+### Six types of business correspondence (कोणाला, कशासाठी लिहिले त्यानुसार सहा प्रकार)
+
+```mermaid
+flowchart TD
+    A["Business correspondence"] --> B["Internal"]
+    A --> C["External"]
+    A --> D["Sales"]
+    A --> E["Personalised"]
+    A --> F["Circulars"]
+    A --> G["Routine"]
+```
+
+*Figure: Six types of business correspondence (draw this in the exam)*
+
+**1. Internal correspondence** (एकाच संस्थेतील विभाग, शाखा, कर्मचारी यांच्यातले). It moves inside one organisation: between departments, branches and employees. Daily messages are less formal, and e-mail is the most common tool. Appraisal letters, appreciation letters and dismissal letters are usually printed and signed.
+
+- *Example:* HR sends an e-mail to all staff about the Diwali holiday.
+
+**2. External correspondence** (ग्राहक, बँक, सरकार अशा बाहेरच्यांशी केलेले). It goes to people outside: customers, suppliers, banks, government offices, lawyers and business partners. It is more formal, because it carries the image of the firm.
+
+- *Example:* a company writes to its bank for a higher loan limit.
+
+**3. Sales correspondence** (विक्री, मागणी, सवलत, वसुली यांची पत्रे). It includes purchase orders, offer letters, discount letters, invoices, order confirmations and **collection letters** (थकलेले पैसे सौम्यपणे मागणारी पत्रे). It must be honest. It must not hide any condition or mislead the customer.
+
+- *Example:* a furniture shop writes to old customers about a festival discount and clearly gives the last date.
+
+**4. Personalised correspondence** (एका व्यक्तीसाठी खास, आपुलकीचे पत्र). It is written specially for one person. Thank-you letters, congratulations, **condolence letters** (दुःखात धीर देणारे पत्र) and festival greetings are its forms. The tone is warm. It can go by e-mail, but a signed paper letter has more value.
+
+- *Example:* the director congratulates a dealer on 25 years of business.
+
+**5. Circulars** (एकच सूचना एकाच वेळी अनेकांना). A circular gives the same notice to many people. It is used for new policies, instructions and office rules. Its tone is general, not personal.
+
+- *Example:* the head office tells all branches about new cash-handling rules.
+
+**6. Routine correspondence** (रोजच्या साध्या कामाची पत्रे). It covers daily matters: invitations, replies, appointment letters, enquiries and **acknowledgements** (पत्र किंवा वस्तू मिळाल्याची पोच).
+
+- *Example:* a college writes that it has received your application.
+
+### Comparison of the six types
+
+| Type | Reader | Tone |
+|---|---|---|
+| Internal | Staff, departments, branches | Formal or informal |
+| External | Suppliers, banks, government | Formal |
+| Sales | Customers | Persuasive but honest |
+| Personalised | One person | Warm |
+| Circulars | Many people at once | General and neutral |
+| Routine | Anyone, on daily matters | Polite and simple |
+
+*Table: Six types at a glance*
+
+### Example: specimen of a circular
+
+*(Hypothetical)*
+
+```letter
+        GODAVARI TRADERS LTD., NASHIK
+
+Circular No.: HR/2024/14              Date: 3 June 2024
+
+To: All employees
+Subject: Change in office timings
+
+From 10 June 2024, our office will work from 9.30 a.m.
+to 5.30 p.m., Monday to Saturday. The lunch break remains
+1.00 p.m. to 1.30 p.m.
+
+For any question, please contact the HR department.
+
+(Signature)
+S. Joshi
+HR Manager
+```
+
+### Common business letters used in these types
+
+| Letter | Purpose |
+|---|---|
+| Enquiry letter (भाव, माल, अटी यांची माहिती विचारणे) | Asks for price, quality and terms |
+| Order letter | Orders goods with exact quantity and price |
+| Collection letter | Politely asks for a payment that is late |
+| Complaint letter | Reports a fault and asks for correction |
+| Refusal letter (न दुखावता नाही म्हणणे) | Says "no" with thanks and a true reason |
+| Acceptance letter | Accepts an invitation, within two days |
+
+*Table: Some common business letters*
+
+### Features of good correspondence
+
+- It is **courteous, concise and complete**.
+- It has correct facts, a clear subject and a proper format.
+- It is sent on time.
+- It uses the "you" attitude and avoids difficult words.
+
+### Conclusion
+
+An organisation uses all six types every day. Each type has its own reader, purpose and tone. When the firm chooses the right type and writes it well, work moves smoothly and people trust the firm.
+
+> **मराठीत समजून घ्या:** एका गृहनिर्माण संस्थेचा विचार करा. सचिव रखवालदाराला कामाची चिठ्ठी देतो (internal). नगरपालिकेला पाण्यासाठी पत्र लिहितो (external). सर्व सभासदांना "उद्या पाणी येणार नाही" अशी एकच सूचना देतो (circular). एका सभासदाच्या मुलाला यशाबद्दल शुभेच्छा देतो (personalised). अर्ज मिळाल्याची पोच देतो (routine). माणूस एकच, पण कोणाला आणि कशासाठी लिहितो त्यानुसार पत्र बदलते. वस्तू विकणारी कंपनी यांत विक्रीची पत्रे (sales) जोडते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सहा प्रकारांची आकृती काढा आणि प्रत्येकाखाली अर्थ, दोन-तीन कागदांची नावे व उदाहरण लिहा.
+> - Enquiry, order, complaint ही "पत्रांची" नावे आहेत; ती सहा मुख्य प्रकारांच्या जागी लिहू नका.
+> - वेळ असेल तर छोट्या परिपत्रकाचा नमुना द्या: क्रमांक, तारीख, To, Subject, मजकूर, सही.
+
+*📘 Source: Block 3, Unit 10 "Short Business Correspondence" — §10.2–10.4, 10.7*
+
+## Q7. Differentiate between Lean Media and Rich Media. (फक्त शब्द पोहोचवणारे आणि चेहरा-आवाजही पोहोचवणारे मार्ग) [20 marks]
+
+> **In short:** Lean media carry only words and bring a late reply. Rich media carry voice, face and gestures, and bring an instant reply.
+
+### Introduction
+
+A manager can send the same message by letter, e-mail, phone or face-to-face talk. But the effect is not the same. Each **medium** (संदेश पोहोचवण्याचे साधन) carries a different amount of meaning. On this basis, media are called lean or rich.
+
+### Media richness theory (कोणते माध्यम अर्थ किती पूर्ण पोहोचवते)
+
+**Richard L. Daft and Robert H. Lengel** gave this theory in the 1980s. It says that every medium has a different power to carry information. The richness depends on four things:
+
+1. **Immediate feedback:** can the receiver reply at once?
+2. **Multiple cues** (आवाज, चेहरा, हातवारे अशा अनेक खुणा): does it carry tone, face and gestures?
+3. **Language variety:** can we use words, numbers and pictures?
+4. **Personal focus:** can we change the message for one person?
+
+```mermaid
+flowchart LR
+    A["Notice, report"] --> B["Letter, e-mail"]
+    B --> C["Chat"]
+    C --> D["Telephone"]
+    D --> E["Video call"]
+    E --> F["Face to face"]
+```
+
+*Figure: From the leanest to the richest medium (draw this in the exam)*
+
+### Lean media (फक्त शब्द जातात, उत्तर उशिरा येते)
+
+**Lean media** carry little visual or voice information. The reader cannot see the face or hear the tone. The reply comes late.
+
+- *Examples:* letters, memos, reports, notices, bulletin boards and e-mail.
+- *Good for:* routine, clear and factual messages.
+- *Merits:* low cost, wide reach and a **permanent record** (नंतर कधीही दाखवता येणारा पुरावा).
+- *Limits:* the reader may take a wrong meaning, and doubts are not cleared quickly.
+
+### Rich media (शब्दांसोबत चेहरा-आवाज, लगेच उत्तर)
+
+**Rich media** carry many signals together. Both sides can ask and answer at once.
+
+- *Examples:* face-to-face talk, video call and telephone. Face-to-face talk is the richest.
+- *Good for:* complex, sensitive or **ambiguous** (एकापेक्षा जास्त अर्थ निघणारे) matters.
+- *Merits:* quick feedback, personal touch and less misunderstanding.
+- *Limits:* they need more time and cost, and usually leave no record.
+
+### Difference between lean and rich media
 
 | Basis | Lean media | Rich media |
 |---|---|---|
-| Information-carrying capacity | Low | High |
-| Cues | Few (text only) | Many: voice, tone, body language, visuals |
-| Feedback | Slow / delayed | Immediate |
-| Personal focus | Impersonal, standardised | Personalised |
-| Suitable messages | Routine, simple, factual, needing records | Complex, ambiguous, emotional, persuasive |
-| Examples | Letter, memo, report, e-mail, bulletin | Face-to-face, video call, phone, interactive ads |
-| Cost / effort | Low | Higher |
-| Record | Permanent | Often none (unless recorded) |
+| Power to carry information | Low | High |
+| Cues | Few: only words | Many: voice, face, gestures |
+| Feedback | Slow | Immediate |
+| Personal focus | Low; same message to all | High; suits one person |
+| Suitable for | Routine and clear messages | Complex and sensitive messages |
+| Record | Permanent | Often none, unless recorded |
+| Cost and effort | Low | Higher |
+| Risk | Tone may be misunderstood | Wastes time on simple matters |
+| Examples | Letter, memo, notice, e-mail | Face-to-face, video call, phone |
 
-### Choosing the right medium
-**Match richness to message complexity.**
-- Using lean media for complex issues causes **oversimplification and misunderstanding**. *Example:* announcing layoffs by e-mail creates anger.
-- Using rich media for routine matters **wastes time**. *Example:* a meeting to announce a holiday that a circular could cover.
+*Table: Lean media vs rich media (draw this in the exam)*
 
-**Examples**
-- A bank informs customers of revised interest rates by **SMS or e-mail** (lean).
-- A relationship manager discusses a loan restructuring with a stressed borrower **face to face** (rich).
-- A brand launches a product with an **interactive rich-media video ad** to engage online buyers.
+### Another meaning of rich media: digital advertising (चित्रफीत, आवाज, खेळ असलेल्या जाहिराती)
 
-### Conclusion
-Both lean and rich media have their place. Effective communicators **choose the medium according to the complexity, sensitivity and urgency** of the message, and often combine them (e.g., a meeting followed by an e-mail summary).
+The IGNOU book also uses the term "rich media" for online advertisements. A **rich media ad** has video, sound, **animation** (हलणारी चित्रे) or a game. A plain picture with text is not a rich media ad. The book gives these advantages:
 
-*Source: Block 4, Unit 13 – Technology and Communication (13.10 Lean Media and Rich Media); Unit 14 (14.9)*
+1. It holds the customer's attention for a longer time.
+2. The firm can track clicks and time spent.
+3. Interaction with the customer increases.
+4. The firm can measure the result.
+5. Sales results are usually better than with standard ads.
+6. People remember the brand better.
+7. The user gets a good experience without leaving the page.
 
----
+*Example:* a car advertisement lets you turn the car around and change its colour on the screen.
 
-## Q8. Discuss different elements of cross-cultural communication.
+### Which medium should a manager choose?
 
-### Meaning of cross-cultural communication
-**Cross-cultural communication** is the study and practice of understanding **differences and similarities between cultural groups**, and the **adaptations** people from different cultural backgrounds make in order to communicate effectively. In today's global business, with MNCs, mergers and acquisitions, offshore teams and diverse workforces, cultural differences in language, values, gestures, time and hierarchy can cause serious communication gaps. Good cross-cultural communication avoids these gaps and creates a congenial work environment.
+Match the medium to the message.
 
-### Elements of cross-cultural communication (IGNOU)
-1. **Awareness.**
-   - Recognising that every culture, and every organisation, has its own way of working.
-   - Building a **common organisational culture** in which people from different backgrounds can communicate.
-   - Understanding what motivates employees of different cultures, with patience.
-   - *Example:* knowing that in high power-distance cultures subordinates may not voice disagreement openly in meetings.
-2. **Preparation.**
-   - Learning at least the basic **greetings and etiquette** of international colleagues before meeting them. It is not necessary to know everything, but trying shows respect.
-   - Hugs, taps on the shoulder or nods are common in some countries but may be seen as **harassment** in others.
-   - *Example:* in Japan, exchange business cards with both hands and a slight bow.
-3. **Language.**
-   - The most important element: verbal and non-verbal.
-   - Even within one language, **colloquialisms and accents** differ (Hindi spoken in different regions of India). Speaking the same language does not guarantee understanding.
-   - Use simple, clear words; avoid idioms, slang and jargon; confirm understanding; use interpreters where needed.
-4. **Humour.**
-   - "Jokes do not translate." Humour that is innocent in one culture may offend in another and cause conflict.
-   - Use humour with **extreme caution** at the workplace in cross-cultural settings.
-5. **Openness.**
-   - Some apprehension is natural and shows caution. People should still be **open** in giving comments, invite feedback, ask questions and admit unfamiliarity.
-   - Openness helps colleagues connect.
+| Situation | Right choice | Reason |
+|---|---|---|
+| Holiday notice | Lean: notice or e-mail | Simple and clear |
+| New price list | Lean: e-mail | Needs a record |
+| Poor work of an employee | Rich: private talk | Sensitive matter |
+| Big change in the organisation | Rich first, then lean | Doubts are cleared and a record is kept |
 
-### Other important elements
-- **Non-verbal behaviour:** gestures (thumbs-up, the V sign), eye contact, personal space (proxemics) and touch differ across cultures.
-- **Time orientation:** monochronic vs polychronic cultures (chronemics).
-- **Context:** Edward Hall's **high-context** (implicit, relationship-based: Japan, India, Arab countries) vs **low-context** (explicit, direct: USA, Germany) cultures.
-- **Values (Hofstede's dimensions):** power distance, individualism/collectivism, masculinity/femininity, uncertainty avoidance, long/short-term orientation, indulgence/restraint.
-- **Empathy and respect; avoiding ethnocentrism and stereotypes.**
-
-### Barriers and overcoming them
-**Barriers**
-- Language.
-- Stereotypes and prejudice.
-- Ethnocentrism.
-- Differing non-verbal codes.
-- Differing attitudes to time and hierarchy.
-
-**Remedies**
-- Cultural training.
-- Active listening.
-- Clear and simple language.
-- Feedback.
-- Cultural mentors.
-- Respect for diversity.
+*Table: Choosing between lean and rich media*
 
 ### Example
-An Indian IT firm serving a German client:
-- trains its team to be **punctual** and **direct**;
-- prepares detailed written documentation;
-- avoids casual jokes in calls;
-- learns basic greetings.
 
-Its German counterparts are briefed that Indian colleagues may hesitate to say "no" directly. Mutual awareness and openness prevent misunderstandings and build a strong partnership.
+*(Hypothetical)* A Pune company closes its Nagpur office and moves 30 employees to Pune.
+
+- **Wrong way:** HR sends only an e-mail. The employees do not know about houses, schools or pay. Fear and rumours spread. Five good people resign.
+- **Right way:** the director first meets all 30 on the same day. She explains the reason and answers questions. After that, HR sends an e-mail with dates and allowances.
+
+The meeting (rich) handled the feelings. The e-mail (lean) gave the record. For the canteen menu, on the other hand, a notice on the board is enough.
 
 ### Conclusion
-Organisations that understand the five elements of **awareness, preparation, language, humour and openness**, and that build culturally competent policies for recruitment, training and retention, become stronger and more competitive in global markets.
 
-*Source: Block 4, Unit 14 – Cross-Cultural Communication (14.4, 14.6–14.8)*
+Neither lean nor rich media is always better. Lean media save cost and keep a record. Rich media bring understanding and trust. A good manager looks at the message first, then chooses the medium, and often uses both together.
 
----
+> **मराठीत समजून घ्या:** मुलगा परगावी शिकतो. फीची तारीख कळवायची असेल तर त्याला एक छोटा संदेश पुरतो. पण तो नापास झाला असेल तर वडील संदेश पाठवत नाहीत; फोन करतात किंवा स्वतः भेटायला जातात. कारण तिथे त्याचा चेहरा, आवाज आणि मन समजून घ्यायचे असते. साध्या निरोपासाठी lean माध्यम आणि नाजूक गोष्टीसाठी rich माध्यम, हाच या विषयाचा सारांश आहे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Daft and Lengel, 1980s आणि richness ठरवणाऱ्या चार गोष्टी लिहा.
+> - किमान आठ मुद्द्यांचा फरकाचा तक्ता काढा; हा या उत्तराचा गाभा आहे.
+> - ई-मेल हे lean माध्यम आहे; आधुनिक आहे म्हणून त्याला rich लिहू नका. ऑनलाइन जाहिरातीतील rich media चा वेगळा अर्थही थोडक्यात सांगा.
+
+*📘 Source: Block 4, Unit 13 "Technology and Communication" — §13.9; Unit 14 "Cross-Cultural Communication" — §14.9*
+
+## Q8. Discuss different elements of cross-cultural communication. (वेगळ्या संस्कृतीच्या लोकांशी संवाद जमण्यासाठी पाच गोष्टी) [20 marks]
+
+> **In short:** Cross-cultural communication has five elements: awareness, preparation, language, humour and openness. They help people of different cultures understand each other.
+
+### Introduction
+
+Today an Indian company may have a customer in Japan, a supplier in Germany and employees from ten Indian states. All of them speak and behave in different ways. If we do not understand these differences, even a good message may hurt someone. So cross-cultural communication has become very important.
+
+### Meaning of cross-cultural communication
+
+**Culture** (समाजात वावरताना शिकलेली मूल्ये, सवयी व वागण्याची पद्धत) means the values, habits and customs that we learn from our society. **Cross-cultural communication** (वेगळ्या संस्कृतीच्या लोकांशी जुळवून बोलणे) studies the differences and similarities between cultural groups. In simple words, people adjust their way of communicating so that others can understand them.
+
+**Why it is needed:**
+
+- Staff and customers come from many places.
+- Companies join with foreign companies through **mergers and acquisitions** (कंपन्या एकत्र येणे किंवा एकीने दुसरी विकत घेणे).
+- Good understanding keeps relations friendly and avoids costly mistakes.
+
+### Five elements of cross-cultural communication
+
+```mermaid
+flowchart TD
+    A["Cross-cultural communication"] --> B["Awareness"]
+    A --> C["Preparation"]
+    A --> D["Language"]
+    A --> E["Humour"]
+    A --> F["Openness"]
+```
+
+*Figure: Five elements of cross-cultural communication (draw this in the exam)*
+
+**1. Awareness** (इतरांची पद्धत वेगळी असते हे ओळखणे). We must first accept that other cultures work in a different way. The organisation should build a common work culture, so that people from all backgrounds can communicate. It also needs patience to learn what motivates each employee.
+
+- *Example:* a manager notices that some employees do not disagree openly with a senior. So he asks for their views in private.
+
+**2. Preparation** (भेटण्याआधी त्यांचे अभिवादन, रीत शिकणे). Before meeting a foreign colleague, we should learn at least the basic greeting and manners. We need not know everything. Our effort itself shows respect. We must be careful about touch. A hug or a pat on the shoulder is normal in some countries, but in others it may be taken as **harassment** (नकोसे वाटणारे, त्रास देणारे वागणे).
+
+- *Example:* many Japanese people greet with a bow. An Indian officer learns this before the visit.
+
+**3. Language.** Language includes both words and body language. Even people who speak the same language may use different words. A Hindi speaker from one region may not follow the **colloquial words** (रोजच्या बोलीतील खास शब्द) of another region.
+
+- *Example:* on a call with a foreign client, an Indian team speaks slowly, uses simple English and avoids local phrases.
+
+**4. Humour** (विनोद जपून, अपमान वाटू शकतो). Jokes do not translate well. A light joke in one culture may be an insult in another. So we should use humour with great care at the workplace.
+
+- *Example:* a joke about food habits makes a new colleague feel insulted, and he stops speaking to the group.
+
+**5. Openness** (मोकळेपणाने बोलणे व प्रतिक्रिया मागणे). We may feel shy or afraid in a new culture. This is natural and not a weakness. Still, we should share our views politely, ask questions and request feedback.
+
+- *Example:* "I am new to your way of working. Please tell me if I make a mistake."
+
+### The elements at a glance
+
+| Element | Do | Do not |
+|---|---|---|
+| Awareness | Notice and accept differences | Think that only your way is right |
+| Preparation | Learn greetings and manners | Touch or hug without knowing the custom |
+| Language | Speak slowly and simply | Use slang or local phrases |
+| Humour | Use it with great care | Joke about religion, food or looks |
+| Openness | Ask and invite feedback | Hide your doubts |
+
+*Table: Do's and don'ts for each element (draw this in the exam)*
+
+### Barriers that these elements remove
+
+1. **Language barrier:** we know the word, but not its use.
+2. **Wrong reading of body language:** the same gesture may have another meaning.
+3. **Stereotypes** (ते लोक असेच असतात असे आधीच ठरवणे): we judge the group and not the person.
+4. **Cultural bias:** we judge others by the rules of our own culture.
+5. **Anxiety** (अनोळखी वातावरणात वाटणारी भीती व ताण): fear of an unknown culture stops us from speaking.
+
+### Role of the organisation
+
+The IGNOU book says that a culturally able organisation has policies and systems to support good interaction. It uses them in recruitment, hiring and **retention** (चांगली माणसे सोडून जाऊ नयेत यासाठी प्रयत्न). It can also arrange training and give each new employee a helpful colleague.
+
+### Example
+
+*(Hypothetical)* An engineering company in Pune gets its first order from Japan. A team of three will meet the client.
+
+1. The team learns that the client gives importance to politeness and time (**awareness**).
+2. They practise the greeting and prepare a printed plan (**preparation**).
+3. They speak slow, simple English and show drawings (**language**).
+4. They avoid jokes in the first meetings (**humour**).
+5. The client becomes silent after one point. The team does not hurry. Later they politely ask, "Would you like more details on this point?" (**openness**)
+
+The client was only thinking. He then asks for a small change and gives the order. Without these five elements, the team might have taken his silence as a refusal.
+
+### Conclusion
+
+Cultural differences are not a problem by themselves. The problem begins when we ignore them. Awareness, preparation, simple language, careful humour and openness help us work with people from any region or country.
+
+> **मराठीत समजून घ्या:** कोल्हापूरची मुलगी लग्न होऊन नागपूरला जाते. तिथे बोलण्याचा सूर, जेवणाची चव, पाहुण्यांशी वागण्याची रीत वेगळी असते. ती आधी नीट पाहते, दोन शब्द तिथल्या पद्धतीने बोलते, चेष्टा जपून करते आणि न कळल्यास विचारते. थोड्याच दिवसांत ती सगळ्यांची होते. "आमच्याकडे असे नसते" हेच वाक्य सारखे म्हणत राहिली असती तर दुरावा वाढला असता. परदेशी ग्राहकाशी वागतानाही हेच पाच नियम उपयोगी पडतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - पुस्तकातील पाच घटक क्रमाने लिहा: awareness, preparation, language, humour, openness.
+> - प्रत्येकाला एक उदाहरण आणि शेवटी do / do not तक्ता द्या.
+> - Hofstede किंवा Hall यांची मांडणी म्हणजे "elements" नव्हे; वेळ उरला तर फक्त एक ओळ लिहा.
+
+*📘 Source: Block 4, Unit 14 "Cross-Cultural Communication" — §14.4, 14.7*
