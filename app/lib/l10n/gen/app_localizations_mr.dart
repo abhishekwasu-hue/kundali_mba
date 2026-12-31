@@ -5183,7 +5183,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String upd_in_receipt(String amount, String number) {
-    return '$amount ची पावती तयार आहे (क्रमांक $number).';
+    return '$amountची पावती तयार आहे (क्रमांक $number).';
   }
 
   @override
@@ -5651,7 +5651,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get cpLagnaSign => 'लग्न राशी';
 
   @override
-  String get cpLagnaDegree => 'लग्न अंश (० ते ३० च्या आत)';
+  String get cpLagnaDegree => 'लग्न अंश (० ते ३०च्या आत)';
 
   @override
   String get cpNakshatra => 'चंद्र नक्षत्र';
@@ -7572,7 +7572,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String festivalsOfYear(String year) {
-    return '$year चे सण पाहा';
+    return '$yearचे सण पाहा';
   }
 
   @override
