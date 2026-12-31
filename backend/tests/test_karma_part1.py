@@ -76,7 +76,9 @@ def test_weak_factors_carry_cards(guidance):
     assert weak and all(r["cards"] for r in weak)
     assert part1["planet_cards"]
     cards = _all_cards(part1, analysis)
-    assert all(len(c["actions"]) == 1 if c["compact"] else 2 <= len(c["actions"]) <= 4 for c in cards)
+    # KUNDLI_RULES 14: a layer said earlier in the report is left out and named in `said`
+    assert all(len(c["actions"]) <= 4 and (c["compact"] or len(c["actions"]) >= 2 or "actions" in c["said"])
+               for c in cards)  # fmt: skip
     assert any(p.cards for s in analysis.sections for p in s.paragraphs)
     assert all(len(t.split()) >= 6 for c in cards for t in karma_texts([c]))
     html = render_html({"name": data.name, "birth": data.birth.model_dump(mode="json"), "part1": part1,

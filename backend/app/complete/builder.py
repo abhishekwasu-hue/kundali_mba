@@ -13,6 +13,7 @@ from backend.app.detailed import builder as detailed
 from backend.app.detailed import cards, rules, suit
 from backend.app.detailed.contract import Claim, Collapse, Document, Factor, Grid, Heading, Note, Section, Table, dump
 from backend.app.detailed.render import render_pdf
+from backend.app.once import once, whole_cards
 from backend.audience import Filter
 from engine.complete import CompleteInputs, compute_complete
 from engine.complete.config import load
@@ -25,15 +26,15 @@ from .validator import section_page_problems, section_pages
 log = logging.getLogger(__name__)
 OWN = ("glance", "dasha_phala", "career", "income", "family", "wealth", "health", "questions", "timeline")
 MAX_RENDERS = 4
-# The list lengths of each fit level, from the longest (-3) to the shortest (3). Level 0 is printed first; the page
-# count moves it. `house_size`: sections printed in the body size instead of the small print. The body font itself
-# never changes.
-_SHORT = ("nature", "planets", "remedies")
-# sections fitted to their own budget, apart from the document's level: the level each starts at
-_ADAPTIVE = {"dasha_phala": 0, "income": -2, "career": 0}
+# The list lengths of each fit level, from the longest (-3) to the shortest (3). Level 0 is printed first; a page
+# count over the budget moves it up. `house_size`: sections printed in the body size instead of the small print. The
+# body font itself never changes.
+_SHORT = ("nature", "remedies")
+# sections shortened to their own budget, apart from the document's level: the level each starts at
+_ADAPTIVE = {"dasha_phala": 0, "income": 0, "career": 0}
 # `phala_years`: antardashas starting within this many years are written out; the rest (past and far) are one table
 _BASE = {"phala_years": 8, "reasons": 10, "stream_reasons": 3, "windows": 6, "cards": 12, "phala_rules": 2,
-         "phala_dense": 1, "timeline_dense": 1, "house_rules": 6, "house_size": _SHORT}  # fmt: skip
+         "phala_dense": 2, "timeline_dense": 1, "house_rules": 6, "house_size": _SHORT}  # fmt: skip
 FIT = {
     -3: _BASE | dict(reasons=30, stream_reasons=8, phala_years=99, phala_rules=5, phala_dense=0,
                      house_rules=20,
@@ -131,20 +132,9 @@ def _compare(ctx, section: Section) -> None:
     section.blocks += [b.model_copy(update={"id": "typed"}) for b in c.table(c.own("detail_compare", lang), head, said)]
 
 
-def _practice(ctx, section: Section) -> None:
-    """The personality chapter closes with one table: each point to tend and its first practice."""
-    lang, seen, rows = ctx.lang, set(), []
-    # the years of practice at the start of each coming antardasha
-    _full_dates(section, [a.start for m in ctx.chart.timeline for a in m.children if a.start > ctx.as_of], lang)
-    for block in _walk(section.blocks):
-        if isinstance(block, Factor) and block.factor_id not in seen and block.actions:
-            seen.add(block.factor_id)
-            rows.append([block.what, block.actions[0], block.improves])
-    head = [c.own(k, lang) for k in ("col_point", "col_practice", "col_change")]
-    if rows:
-        section.blocks.append(Heading(text=c.own("detail_practice", lang), level=2, page_break=True))
-        section.blocks.append(Note(text=c.own("practice_intro", lang)))
-        section.blocks += c.table(c.own("detail_practice", lang), head, rows)
+def _nature(ctx, section: Section) -> None:
+    """The years of practice start with a coming antardasha: by full date."""
+    _full_dates(section, [a.start for m in ctx.chart.timeline for a in m.children if a.start > ctx.as_of], ctx.lang)
 
 
 def build_section(section_id: str, ctx) -> Section | None:
@@ -155,30 +145,6 @@ def build_section(section_id: str, ctx) -> Section | None:
     if section is not None and section_id in ADJUST:
         ADJUST[section_id](ctx, section)
     return section
-
-
-def _drop_repeats(blocks: list, seen: set) -> None:
-    kept = []
-    for block in blocks:
-        if isinstance(block, Factor):
-            key = (block.factor_id, block.what)
-            if block.compact:
-                block.closing = ""
-                if key in seen:
-                    continue
-            seen.add(key)
-        elif isinstance(block, Claim):
-            _drop_repeats(block.against, seen)
-        elif isinstance(block, Collapse):
-            _drop_repeats(block.blocks, seen)
-        kept.append(block)
-    blocks[:] = kept
-
-
-def _once(sections: list[Section], lang: str) -> None:
-    """A repeated card carries no pointer sentence, and the same card is not printed twice in one section."""
-    for section in sections:
-        _drop_repeats(section.blocks, set())
 
 
 # the work advice of the guidance entries; under wealth it gives way to a money habit
@@ -194,14 +160,6 @@ def _money_habits(sections: list[Section], lang: str) -> None:
                 if isinstance(card, Factor):
                     card.actions = list(dict.fromkeys(saving if any(w in a for w in _WORK_SKILL) else a
                                                       for a in card.actions))  # fmt: skip
-
-
-def _houses(ctx, section: Section) -> None:
-    """The houses run on from each other: a page each left most second pages blank."""
-    _capped(ctx, section)
-    if not c.result(ctx)["provisional"]:  # without a birth time a house is short and keeps its own page
-        for block in _walk(section.blocks):
-            block.page_break = False
 
 
 def _full_dates(section: Section, days, lang: str) -> None:
@@ -279,14 +237,14 @@ def _computed(ctx) -> None:
 
 
 ADJUST = {
-    "nature": _practice,
-    "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _houses, "saturn": _saturn, "planets": _capped,
+    "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped, "saturn": _saturn, "planets": _capped,
     "vargas": _sensitivity, "basic": _compare,
 }  # fmt: skip
 
 
-def compose(ctx, level: int = 0) -> Document:
-    """The document at one fit level. A required section that returns nothing is an error; only Lal Kitab may."""
+def compose(ctx, level: int = 0, whole: bool = False) -> Document:
+    """The document at one fit level, as a reader gets it, or `whole` as it is stored (backend/app/once.py).
+    A required section that returns nothing is an error; only Lal Kitab may."""
     _computed(ctx)
     ctx.cache.pop("printed_windows", None)
     ctx.settings["fit"] = FIT[level]
@@ -310,52 +268,54 @@ def compose(ctx, level: int = 0) -> Document:
     for section in sections:
         if section.id in (*ctx.settings["fit"]["house_size"], *short):
             _house_size(section)
-    cards.compact_repeats(sections, ctx.lang)
-    _once(sections, ctx.lang)
     _money_habits(sections, ctx.lang)
     suit.apply(ctx, sections, skip=("questions",))
     _questions(ctx, sections)
     document = Document(kind="complete", name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(),
                         chart_style=ctx.chart_style, modules=on, sections=sections)  # fmt: skip
-    return _numeric_dates(document, (ctx.name, *ctx.settings["complete"].own_words()))
+    document = _numeric_dates(document, (ctx.name, *ctx.settings["complete"].own_words()))
+    return document if whole else reader(document)
+
+
+def reader(document: Document) -> Document:
+    return Document.model_validate(once(dump(document)))
 
 
 def _refit(levels: dict[str, int], sections: dict[str, int]) -> tuple[dict[str, int], int]:
-    """One step shorter for a section over its budget, one longer for one under it; and the pages they are off by."""
+    """One step shorter for a section over its budget; and the pages they are off by."""
     out, off = dict(levels), 0
     for problem in section_page_problems({k: v for k, v in sections.items() if k in levels}):
         sid = problem.split(":")[0]
         spec = next(x for x in load()["sections"] if x["id"] == sid)
-        off += abs(sections[sid] - spec["pages"])
-        out[sid] = max(min(FIT), min(max(FIT), levels[sid] + (1 if sections[sid] > spec["pages"] else -1)))
+        off += sections[sid] - spec["pages"]
+        out[sid] = min(max(FIT), levels[sid] + 1)
     return out, off
 
 
 def render(document: Document) -> tuple[int, dict[str, int]]:
     """(pages, pages of each section) of the printed document."""
-    data = render_pdf(dump(document))
+    data = render_pdf(dump(document))  # which prints once(document)
     return len(PdfReader(io.BytesIO(data)).pages), section_pages(data)
 
 
-def build(ctx, fit: bool = True) -> Document:
+def build(ctx, fit: bool = True, whole: bool = False) -> Document:
     """`ctx` is the detailed builder's Ctx; its settings also take `complete` (CompleteInputs), `gender` and `track`.
-    With `fit` the PDF is rendered and counted, and the lists are shortened or lengthened until the document and its
-    sections are within their budgets (at most MAX_RENDERS renders; the closest is kept). ctx.cache["fit"] records
-    (level, pages) tried."""
+    With `fit` the PDF is rendered and counted, and the lists are shortened until the document and its sections are
+    within their budgets (at most MAX_RENDERS renders; the closest is kept). A budget is an upper limit: a report that
+    says everything in fewer pages is never lengthened. ctx.cache["fit"] records (level, pages) tried."""
     if not fit:
-        return compose(ctx)
+        return compose(ctx, whole=whole)
     _computed(ctx)
     unknown = ctx.cache["complete"]["provisional"]
-    low = load()["min_pages_unknown_time"] if unknown else load()["pages"]["min"]
     high = load()["pages"]["max"]
-    level, tried = min(FIT) if unknown else 0, ctx.cache.setdefault("fit", [])
+    level, tried = 0, ctx.cache.setdefault("fit", [])
     ctx.cache["own_levels"] = dict(_ADAPTIVE)
     best = None
     for _ in range(MAX_RENDERS):
-        document = compose(ctx, level)
+        document = compose(ctx, level, whole=True)
         count, sections = render(document)
         tried.append((level, count))
-        off = max(low - count, count - high, 0)
+        off = max(count - high, 0)
         levels, sections_off = _refit(ctx.cache["own_levels"], sections)
         if unknown:  # the sections that rest on houses are short then
             levels, sections_off = ctx.cache["own_levels"], 0
@@ -364,11 +324,11 @@ def build(ctx, fit: bool = True) -> Document:
         if not off and not sections_off:
             break
         step = 2 if off > 8 else 1
-        moved = max(min(FIT), min(max(FIT), level + (step if count > high else -step))) if off else level
+        moved = min(max(FIT), level + step) if off else level
         if moved == level and levels == ctx.cache["own_levels"]:
             break
         level, ctx.cache["own_levels"] = moved, levels
     ctx.cache.pop("own_levels", None)
     if best[0][0]:
         log.warning("complete patrika outside the page budget by %s pages", best[0][0])
-    return best[1]
+    return best[1] if whole else reader(best[1])

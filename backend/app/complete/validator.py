@@ -79,7 +79,7 @@ def _wording(document: dict, private: tuple[str, ...]) -> list[str]:
 
 
 def _repeats(document: dict) -> list[str]:
-    """Nothing is printed twice over: a heading or a dated table within a section, the card pointer in the report."""
+    """Nothing is printed twice over: a heading or a dated table within a section."""
     lang, out = document["lang"], []
     head = phrases.say("common", "label_col_from", lang)
     tables: dict = {}
@@ -95,17 +95,16 @@ def _repeats(document: dict) -> list[str]:
                 first = tables.setdefault(key, f"{section['id']}: {block['caption']}")
                 if first != f"{section['id']}: {block['caption']}":
                     out.append(f"{section['id']}: the same dated table twice: {first}")
-            if block["type"] == "factor" and block["compact"] and block["closing"]:
-                out.append(f"{section['id']}: repeated card with a pointer sentence: {block['factor_id']}")
     return out
 
 
 def _factor_cards(document: dict, computed: dict) -> list[str]:
-    """K2: each weak factor a chapter found is carded in that chapter's section."""
+    """K2: each weak factor a chapter found has its card in that chapter's section, or before it in the report."""
     lang, out = document["lang"], []
-    by_id = {s["id"]: s for s in document["sections"]}
+    ids = [s["id"] for s in document["sections"]]
     for cid, chapter in computed["chapters"].items():
-        printed = {b["factor_id"] for b in _blocks(by_id.get(cid, {"blocks": []})["blocks"]) if b["type"] == "factor"}
+        so_far = document["sections"][: ids.index(cid) + 1] if cid in ids else []
+        printed = {b["factor_id"] for s in so_far for b in _blocks(s["blocks"]) if b["type"] == "factor"}
         found = list(chapter["factors"]) + chapter["data"].get("trading", {}).get("weak_factors", [])
         for f in found:
             card = cards.factor([f["condition_id"], *f["rule_ids"]], lang)
@@ -156,7 +155,7 @@ def _marks(document: dict) -> list[str]:
 
 
 def _cards(document: dict) -> list[str]:
-    """K2: every weakening rule with a guidance entry is printed as its card; every card passes the text rules."""
+    """K2: every weakening rule with a guidance entry is printed as its card."""
     lang, out = document["lang"], []
     for section in document["sections"]:
         for block in _blocks(section["blocks"]):
@@ -164,8 +163,6 @@ def _cards(document: dict) -> list[str]:
                 rule = Rule.model_validate(block)
                 if cards._is_weakening(rule) and cards.factor(rule.rule_ids, lang) is not None:
                     out.append(f"{section['id']}: weakening rule without its card: {rule.rule_ids[0]}")
-            elif block["type"] == "factor" and not (block["what"] and block["actions"]):
-                out.append(f"{section['id']}: card without guidance: {block['factor_id']}")
     return out
 
 
@@ -282,29 +279,27 @@ def section_pages(pdf: bytes) -> dict[str, int]:
     return {sid: end - start for (start, sid), end in zip(starts, ends, strict=True)}
 
 
-def section_page_problems(found: dict[str, int], timed: bool = True) -> list[str]:
-    """C2: each section within its budget of config/report_complete.yaml, give or take the tolerance. `min` and
-    `max` of a section, where given, replace that side (what the content cannot meet is logged in
-    docs/OPEN_QUESTIONS.md). Without a birth time house sections are short, so only too long counts."""
+def section_page_problems(found: dict[str, int]) -> list[str]:
+    """No section over its budget of config/report_complete.yaml, give or take the tolerance; `max`, where given,
+    replaces the budget. There is no lower limit: nothing is padded."""
     share = load()["section_tolerance"]
     out = []
     for spec in load()["sections"]:
         if (count := found.get(spec["id"])) is None:
             continue
         slack = max(1, math.ceil(spec["pages"] * share))
-        low = spec.get("min", spec["pages"] - slack) if timed else 1
         high = spec.get("max", spec["pages"] + slack)
-        if not low <= count <= high:
-            out.append(f"{spec['id']}: {count} pages, budget {spec['pages']} ({low}-{high})")
+        if count > high:
+            out.append(f"{spec['id']}: {count} pages, budget {spec['pages']} (at most {high})")
     return out
 
 
-def page_problems(pages: int, timed: bool = True, sections: dict[str, int] | None = None) -> list[str]:
-    """C4.6: the rendered page count, and with `sections` (section_pages) each section's budget."""
-    low = load()["pages"]["min"] if timed else load()["min_pages_unknown_time"]
+def page_problems(pages: int, sections: dict[str, int] | None = None) -> list[str]:
+    """C4.6: the rendered page count is not over the maximum, and with `sections` (section_pages) no section over its
+    budget. The owner's wish for a shorter report (December 2026) removed the minimum."""
     high = load()["pages"]["max"]
-    out = [] if low <= pages <= high else [f"{pages} pages, outside {low}-{high}"]
-    return out + (section_page_problems(sections, timed) if sections else [])
+    out = [f"{pages} pages, more than {high}"] if pages > high else []
+    return out + (section_page_problems(sections) if sections else [])
 
 
 def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,

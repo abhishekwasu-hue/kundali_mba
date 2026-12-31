@@ -94,7 +94,10 @@ def problems(text: str, lang: str) -> list[str]:
 def card_problems(card, lang: str) -> list[str]:
     """A FactorCard (or its dict) in `lang`: the text rules on every interpretive field, and the practice rules."""
     c = card if isinstance(card, dict) else card.model_dump()
-    fields = [(f, c[f]) for f in CARD_FIELDS] + [(f"actions.{i}", a) for i, a in enumerate(c["actions"])]
+    # a layer that the report has said before is left out (backend/app/once.py)
+    left_out = set(CARD_FIELDS if c.get("compact") else c.get("said") or ())
+    fields = [(f, c[f]) for f in CARD_FIELDS if c[f] or f not in left_out]
+    fields += [(f"actions.{i}", a) for i, a in enumerate(c["actions"])]
     out = [f"{name}: {p}" for name, text in fields for p in problems(text, lang)]
     if practice := c.get("practice"):
         if not practice.get("source"):

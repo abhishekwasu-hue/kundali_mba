@@ -60,9 +60,10 @@ first, then the entry's (2 to 4 in all); an engine-only factor has no record, so
 
 ## Where the cards appear
 Existing report and answers: `backend/narrator/karma_cards.py` (one full card per guidance entry in a report,
-`compact_document`; a short card never takes the place of the full one, and the chapter's "sides to manage" holds a
+`compact_document`; what a later card keeps: `backend/app/once.py`, KUNDLI_RULES 14; a short card never takes the place of the full one, and the chapter's "sides to manage" holds a
 full card for every weakness). The app draws them with `app/lib/widgets/factor_card.dart` (report, answers,
-documents). The note about hard times is never sent to the model. Detailed patrika: `backend/app/detailed/cards.py`. Personality chapter:
+documents). The note about hard times is never sent to the model. Detailed patrika:
+`backend/app/detailed/cards.py`; the order stores the whole document and the reader gets `once(document)`. Personality chapter:
 `backend/karma/chapter.py` (`content/rules_personality/`; each sentence names the chart's own planet, house matter or
 quality, which keeps `tools/interchangeability.py` within its limit). Checks: `tools/check_karma.py` (coverage, full
 sentences, universal wording), `tools/karma_regression.py` (305 births). A rule that reads both ways is headed "What

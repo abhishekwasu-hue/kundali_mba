@@ -132,7 +132,13 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
           Padding(
             key: ValueKey('${section['id']}_${identityHashCode(block)}'),
             padding: const EdgeInsets.only(top: 12),
-            child: DocBlock(block: block, lang: lang, style: style),
+            child: DocBlock(
+              block: block,
+              lang: lang,
+              style: style,
+              titles: {for (final s in sections) '${s['id']}': '${s['title']}'},
+              onSection: (id) => _go(sections.indexWhere((s) => s['id'] == id)),
+            ),
           ),
         const SizedBox(height: 16),
         Row(
@@ -180,14 +186,32 @@ Color toneColor(BuildContext context, String tone) {
 
 /// One typed block of the document.
 class DocBlock extends StatelessWidget {
-  const DocBlock({super.key, required this.block, required this.lang, required this.style});
+  const DocBlock({
+    super.key,
+    required this.block,
+    required this.lang,
+    required this.style,
+    this.titles = const {},
+    this.onSection,
+  });
 
   final Map<String, dynamic> block;
   final String lang, style;
 
+  /// The sections of the document, for the links to where a point was explained in full.
+  final Map<String, String> titles;
+  final ValueChanged<String>? onSection;
+
+  Widget _see(List<dynamic> ids) => Wrap(
+    children: [
+      for (final id in ids.where(titles.containsKey))
+        TextButton(onPressed: onSection == null ? null : () => onSection!('$id'), child: Text('→ ${titles[id]}')),
+    ],
+  );
+
   Widget _child(Map<String, dynamic> b) => Padding(
     padding: const EdgeInsets.only(top: 8),
-    child: DocBlock(block: b, lang: lang, style: style),
+    child: DocBlock(block: b, lang: lang, style: style, titles: titles, onSection: onSection),
   );
 
   Widget _toneKey(BuildContext context) => Text(
@@ -291,6 +315,8 @@ class DocBlock extends StatelessWidget {
         return _rule(context, block);
       case 'factor':
         return FactorCardView(card: block);
+      case 'see':
+        return _see(block['sections'] as List);
       case 'claim':
         final (mark, label) = switch (block['status']) {
           'met' => ('✓', l.dpMet),
@@ -304,16 +330,19 @@ class DocBlock extends StatelessWidget {
             children: [
               Text('$mark ${block['label'] ?? label}', style: context.text.labelMedium),
               Text('${block['title']}', style: context.text.titleSmall),
-              const SizedBox(height: 8),
-              Text('${l.dpNet}: ${block['net']}', style: context.text.titleSmall),
-              for (final line in block['notes'] as List? ?? const []) Text('$line'),
-              for (final (name, rules) in [(l.dpSupports, block['for']), (l.dpWeakens, block['against'])]) ...[
+              if ('${block['net'] ?? ''}'.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(name, style: context.text.labelLarge),
-                if ((rules as List).isEmpty) const Text('-'),
-                for (final r in rules.cast<Map<String, dynamic>>())
-                  r['type'] == 'factor' ? FactorCardView(card: r) : _rule(context, r),
+                Text('${l.dpNet}: ${block['net']}', style: context.text.titleSmall),
               ],
+              if ((block['see'] as List? ?? const []).isNotEmpty) _see(block['see'] as List),
+              for (final line in block['notes'] as List? ?? const []) Text('$line'),
+              for (final (name, rules) in [(l.dpSupports, block['for']), (l.dpWeakens, block['against'])])
+                if ((rules as List? ?? const []).isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(name, style: context.text.labelLarge),
+                  for (final r in (rules as List).cast<Map<String, dynamic>>())
+                    r['type'] == 'factor' ? FactorCardView(card: r) : _rule(context, r),
+                ],
             ],
           ),
         );

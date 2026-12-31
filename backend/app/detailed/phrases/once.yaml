@@ -1,0 +1,13 @@
+# Words of the pass that says everything once (backend/app/once.py).
+sources: {mr: "ग्रंथांचे संदर्भ", hi: "ग्रंथों के संदर्भ", en: "Text references"}
+sources_note: {mr: "चौकटी कंसातील अंक या यादीतील ग्रंथ आणि श्लोक दाखवतो.", hi: "चौकोर कोष्ठक का अंक इस सूची के ग्रंथ और श्लोक को बताता है।", en: "A number in square brackets points to the text and verses in this list."}
+# Sentences that state a fact about the very place they stand in: after the first time the short form is printed.
+short_forms:
+  - mr: "या काळासाठी ग्रंथातील लागू नियम नोंदवलेला नाही."
+    hi: "इस अवधि के लिए ग्रंथ का लागू नियम दर्ज नहीं है।"
+    en: "No rule of the library applies to this period."
+    short: {mr: "लागू नियम नाही.", hi: "लागू नियम नहीं है।", en: "No rule applies."}
+  - mr: "या विषयासाठी पुढील काळात सर्व अटी पूर्ण करणारा ठरावीक कालावधी दिसत नाही."
+    hi: "इस विषय के लिए आगे सभी शर्तें पूरी करने वाली कोई तय अवधि नहीं दिखती।"
+    en: "No single span ahead meets every condition of the method for this matter."
+    short: {mr: "असा कालावधी दिसत नाही.", hi: "ऐसी अवधि नहीं दिखती।", en: "No such span ahead."}

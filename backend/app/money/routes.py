@@ -29,6 +29,7 @@ from backend.app.money.models import (
     Subscription,
     WalletAccount,
 )
+from backend.app.once import once
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
@@ -470,7 +471,7 @@ def order_document(order_id: str, db: DB, me: Me):
     document = _document(db, me, order_id)[1]
     if document.get("kind") not in PATRIKAS:
         raise HTTPException(404, "not found")
-    return document
+    return once(document)
 
 
 PATRIKAS = ("detailed", "complete")  # the documents drawn from typed blocks

@@ -17,9 +17,10 @@ The document has the detailed patrika's block contract (`backend/app/detailed/co
 same PDF template and app screen draw it.
 
 ## Page budget
-`build` renders the PDF and counts pages; outside the range it lists more or less (`builder.FIT`, at most four
-renders). `dasha_phala`, `income` and `career` also move to their own budgets (`builder._ADAPTIVE`). Every section
-is checked with `validator.section_page_problems` (B1100, B1101). The font never changes. Without a birth time the lower limit is `min_pages_unknown_time`.
+`build` renders the PDF and counts pages; over the maximum it shortens its lists (`builder.FIT`, at most four
+renders). `dasha_phala`, `income` and `career` are also shortened to their own budgets (`builder._ADAPTIVE`). A budget
+is an upper limit: there is no minimum and nothing is padded (owner, December 2026). Every section
+is checked with `validator.section_page_problems` (B1100, B1101). The font never changes.
 
 ## Validators (C4)
 Detailed-patrika checks over this section list; scale-neutral words; a card under every weakening rule; personality

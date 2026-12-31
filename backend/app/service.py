@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from backend.app import flags
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, PastPeriodAnswers, Place, ReportCost, User, now
+from backend.app.once import refill
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
@@ -150,12 +151,17 @@ def choose_topic(db: Session, kundli: Kundli, number: int, topic: str) -> None:
     result = decrypt(kundli.result_enc)
     chart, transits, report = compute(data.birth, date.fromisoformat(result["as_of"]))
     sid, person = f"question_{number}", person_of(data)
-    answer = RulesNarrator().narrate(chart, report, person, data.lang, only=[sid])
-    if dropped := drop_wrong_statements(answer, None, data.lang, chart, transits, report, person):
-        log.error("sentences the chart does not bear out were taken out: %s", dropped)
-    result["analysis"]["sections"] = [
-        next((x.model_dump() for x in answer.sections if x.id == s["id"]), s) for s in result["analysis"]["sections"]
-    ]
+    questions = [s["id"] for s in result["analysis"]["sections"] if s["id"].startswith("question_")]
+    composed = []
+    for one in dict.fromkeys([sid, *questions]):
+        answer = RulesNarrator().narrate(chart, report, person, data.lang, only=[one])
+        if dropped := drop_wrong_statements(answer, None, data.lang, chart, transits, report, person):
+            log.error("sentences the chart does not bear out were taken out: %s", dropped)
+        composed += [s.model_dump() for s in answer.sections]
+    new = {s["id"]: s for s in composed if s["id"] == sid}
+    result["analysis"]["sections"] = [new.get(s["id"], s) for s in result["analysis"]["sections"]]
+    fit = Filter(reader_of(chart.birth.birth_date, report.as_of, person.life, person.activity), data.lang)
+    refill(result["analysis"]["sections"], composed, data.lang, fit.card)  # what the replaced answer had said first
     karma_cards.compact_document(result["part1"], result["analysis"]["sections"], data.lang)
     kundli.input_enc = encrypt(data.model_dump(mode="json"))
     kundli.result_enc = encrypt(result)

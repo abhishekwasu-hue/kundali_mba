@@ -133,9 +133,9 @@ def test_c45_dated_rows_carry_date_and_period(built):
     assert any("not in DD-MM-YYYY" in p for p in problems(built, spelled))
 
 
-def test_c46_the_page_count_has_limits():
-    assert not validator.page_problems(100) and not validator.page_problems(80, timed=False)
-    assert validator.page_problems(94) and validator.page_problems(106) and validator.page_problems(94, timed=True)
+def test_c46_the_page_count_has_an_upper_limit():
+    assert not validator.page_problems(105) and not validator.page_problems(60)
+    assert validator.page_problems(106)
 
 
 def test_c63_the_extramarital_answer_stays_in_the_questions(built):
