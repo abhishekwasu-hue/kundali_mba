@@ -8,6 +8,7 @@ NM = S + "/mm/node_modules"
 src, out_html = sys.argv[1], sys.argv[2]
 out_pdf = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else None
 md = open(src, encoding="utf-8").read()
+PAPER = bool(re.match(r"# .*Solved Paper", md))
 
 # 1. pull out markmap blocks
 maps = []
@@ -17,6 +18,34 @@ def grab(m):
 md = re.sub(r"```markmap\n([\s\S]*?)```", grab, md)
 
 
+# 1a. solved papers: a simple chain of steps -> a row of boxes that wraps (saves half a page)
+def _chain(m):
+    lab, edges = {}, []
+    for l in m.group(1).strip().split("\n")[1:]:
+        l = l.strip().rstrip(";")
+        if not l or l.startswith(("%%", "style", "classDef", "class ")): continue
+        if re.search(r"--\s|\|", l) or "&" in l or "subgraph" in l: return m.group(0)
+        ids = []
+        for part in re.split(r"\s*-->\s*", l):
+            k = re.fullmatch(r'(\w+)(?:\s*[\[({]+"?(.*?)"?[\])}]+)?', part.strip())
+            if not k: return m.group(0)
+            if k.group(2): lab[k.group(1)] = k.group(2)
+            ids.append(k.group(1))
+        edges += list(zip(ids, ids[1:]))
+    src = {a for a, b in edges}
+    if len(src) == 1 and 3 <= len(edges) <= 8 and all(x in lab for e in edges for x in e):  # one root, only leaves
+        return ('\n\n<div class="fan"><div class="stp root">' + lab[edges[0][0]] + '</div><div class="ar">&#8595;</div><div class="steps">' +
+                "".join(f'<div class="stp">{lab[b]}</div>' for a, b in edges) + "</div></div>\n\n")
+    nxt = dict(edges)
+    if len(nxt) != len(edges) or len(set(nxt.values())) != len(edges) or len(edges) < 3: return m.group(0)
+    st = [a for a in nxt if a not in nxt.values()]; loop = not st
+    cur = st[0] if st else edges[0][0]; seq = []
+    while cur and cur not in seq: seq.append(cur); cur = nxt.get(cur)
+    if len(seq) != len(set(sum(map(list, edges), []))) or any(x not in lab for x in seq): return m.group(0)
+    clean = lambda x: re.sub(r"<br\s*/?>", "<br>", x)
+    return ('\n\n<div class="steps">' + "".join(f'<div class="stp">{clean(lab[x])}</div>' + ('<div class="ar">&#10142;</div>' if i < len(seq) - 1 else "") for i, x in enumerate(seq)) +
+            ('<div class="ar">&#8634; back to start</div>' if loop else "") + "</div>\n\n")
+if PAPER: md = re.sub(r"```mermaid\n\s*((?:flowchart|graph)[\s\S]*?)```", _chain, md)
 # 1b. mermaid diagrams -> inline SVG (same dark config as md2pdf)
 if "```mermaid" in md:
     MMDC = "/root/.npm/_npx/668c188756b835f3/node_modules/.bin/mmdc"
@@ -52,7 +81,7 @@ if "```mermaid" in md:
     md = re.sub(r"!\[[^\]]*\]\(([^)]+\.svg)\)", svgimg, md)
 
 # keep neighbouring boxes (green / In short / tip) separate
-md = re.sub(r"(\n>[^\n]*)\n[ \t]*\n(?=> \*\*(?:मराठीत|In short|Exam tip|Remember|Caution))", r"\1\n\n<!-- -->\n\n", md)
+md = re.sub(r"(\n>[^\n]*)\n[ \t]*\n(?=> \*\*(?:मराठीत|परीक्षेत|In short|Exam tip|Remember|Caution|Example|Data point))", r"\1\n\n<!-- -->\n\n", md)
 # 2. blank line before lists (python-markdown needs it)
 L, outl = md.split("\n"), []
 isl = lambda s: re.match(r"\s*([-*+]|\d+\.)\s", s)
@@ -89,7 +118,7 @@ def _gl(seg):
         parts[i] = re.sub(r"\(([^()<>]*" + DV + r"[^()<>]*)\)", r'<span class="gl">(\1)</span>', parts[i])
     return "".join(parts)
 body = re.sub(r"<(p|li|td|h4)( [^>]*)?>.*?</\1>", lambda m: _gl(m.group(0)), body, flags=re.S)
-for key, cls in (("In short", "short"), ("Exam tip", "tip"), ("Caution", "warn"), ("Remember", "tip")):
+for key, cls in (("In short", "short"), ("Exam tip", "tip"), ("Caution", "warn"), ("Remember", "tip"), ("परीक्षेत लिहिताना", "tip"), ("Example", "exb"), ("Data point", "exb")):
     body = re.sub(r"<blockquote>(\s*<p>\s*(?:<strong>)?\s*" + key + ")", rf'<blockquote class="{cls}">\1', body)
 def _split(txt):
     """'Title (मराठी) [§1.2]' -> title, marathi, section"""
@@ -98,7 +127,14 @@ def _split(txt):
     m = re.search(r"\s*\(([^()]*" + DV + r"[^()]*)\)\s*$", txt)
     return (txt[:m.start()], m.group(1), sec) if m else (txt, "", sec)
 def _h2(m):
-    i, x = m.group(1), m.group(2); a, mr, sec = _split(x)
+    i, x = m.group(1), m.group(2)
+    mk = re.search(r"\s*\[(\d+ marks)\]\s*$", x)
+    if mk: x = x[:mk.start()]
+    a, mr, sec = _split(x)
+    q = re.match(r"Q\.?\s*(\d+)\.?\s*(.*)", a, re.S)
+    if PAPER and q:
+        return (f'<h2 id="{i}" class="ques"><span class="kick">Question {q.group(1)}</span>' + (f'<span class="mk">{mk.group(1)}</span>' if mk else "") +
+                f'<span class="ht">{q.group(2)}</span>' + (f'<span class="hm">{mr}</span>' if mr else "") + "</h2>")
     k = re.match(r"(Unit|Block)\s+(\d+)\s*(?:—|–|-|:)\s*(.*)", a, re.S)
     sub = f'<span class="hm">{mr}</span>' if mr else ""
     if k: return f'<h2 id="{i}" class="{k.group(1).lower()}"><span class="kick">{k.group(1)} {k.group(2)}</span><span class="ht">{k.group(3)}</span>{sub}</h2>'
@@ -113,7 +149,7 @@ def _h3(m):
 toc = []
 def _plain(x): return re.sub(r"<[^>]+>", "", x)
 for lvl, hid, txt in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body, re.S):
-    a, mr, sec = _split(_plain(txt)); toc.append((lvl, hid, a, mr))
+    a, mr, sec = _split(re.sub(r"\s*\[\d+ marks\]\s*$", "", _plain(txt))); toc.append((lvl, hid, a, mr))
 body = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', _h2, body, flags=re.S)
 body = re.sub(r'<h3 id="([^"]+)">(.*?)</h3>', _h3, body, flags=re.S)
 # cards: everything from a special h3 to the next h2/h3
@@ -122,6 +158,10 @@ for s in pc:
     h = _plain(s.split("</h3>")[0]) if s.startswith("<h3") else ""
     cls = "key" if re.match(r"1?\s*Key idea", h) else "ex" if re.search(r"^\d*\s*(Worked )?Example(?![a-z])", h) else \
           "exam" if "Exam importance" in h else "rev" if "5-line revision" in h else ""
+    if PAPER and re.match(r"\s*Conclusion", h): cls = "con"
+    if PAPER and cls in ("con", "ex"):  # the card ends before the Marathi / exam boxes and the source line
+        c = re.search(r'<blockquote class="(?:mr|tip)"|<p><em>📘', s)
+        if c: out.append(f'<section class="card {cls}">{s[:c.start()]}</section>' + s[c.start():]); continue
     out.append(f'<section class="card {cls}">{s}</section>' if cls else s)
 body = "".join(out)
 # keep a heading with its first paragraph; the first unit of a block follows the block intro on the same page
@@ -158,6 +198,19 @@ if cm:
         cover = re.sub(r'<div class="cvk">.*?</div></header>', '</header>', cover, flags=re.S)
         title = "IGNOU MBA Notes - Audit Report"
     body = cover + body[cm.end():]
+pm = PAPER and re.match(r"\s*<h1[^>]*>\s*(MMP\w-\d+):\s*(.*?)\s*—\s*Solved Paper,?\s*(.*?)</h1>\s*(<p>.*?</p>)?", body, re.S)
+if pm:
+    sm = re.search(r"MMPC-0(\d\d)", pm.group(1)); sem = (1 if int(sm.group(1)) <= 7 else 2) if sm else ""
+    st = [(body.count('class="ques"'), "Questions"), (body.count('class="dg"') + body.count('class="steps"'), "Diagrams"), (body.count("<table"), "Tables"), (180, "Minutes")]
+    cover = (f'<header class="cover"><div class="cv0">IGNOU MBA (Financial Management) · Semester {sem}</div><h1 class="cvc">{pm.group(1)}</h1>'
+             f'<div class="cvn">{pm.group(2)}</div><div class="cvp">Solved Paper · {pm.group(3)}</div>'
+             '<div class="cvst">' + "".join(f"<div><b>{n}</b><span>{l}</span></div>" for n, l in st) + f'</div><div class="cvi">{pm.group(4) or ""}</div>'
+             '<div class="cvk"><span class="k2">In short</span><span class="k1">Answer</span><span class="k4">Example</span><span class="k6">Conclusion</span><span class="k3">मराठीत समजून घ्या</span><span class="k5">परीक्षेत लिहिताना</span></div></header>')
+    body = cover + body[pm.end():].replace("<p><em>📘", '<p class="src"><em>📘')
+    body = re.sub(r'(<blockquote class="tip">(?:(?!</blockquote>).)*</blockquote>\s*<p class="src">.*?</p>)', r'<div class="kp">\1</div>', body, flags=re.S)
+    title = f"{pm.group(1)} — Solved Paper {pm.group(3)}"
+    body = body.replace("<table>", '<table class="glance">', 1)
+    body = re.sub(r"<table>(?:(?!</table>).)*</table>", lambda m: m.group(0).replace("<table>", '<table class="tight">', 1) if m.group(0).count("<tr>") <= 12 else m.group(0), body, flags=re.S)
 
 font = base64.b64encode(open(S + "/fonts/sakal.ttf", "rb").read()).decode()
 js = "\n".join(open(NM + p, encoding="utf-8").read() for p in
@@ -187,6 +240,9 @@ main{{margin-left:290px;max-width:960px;padding:22px 28px 80px}}
 .ptoc{{border:1px solid #2a3142;border-radius:12px;padding:12px 18px;margin-bottom:20px}}.pth{{font-size:16pt;font-weight:bold;color:#fff;margin-bottom:6px}}
 .ptoc a{{display:block;text-decoration:none;color:#dfe6f0;padding:4px 0 4px 18px;border-bottom:1px solid #222a38;line-height:1.3}}.ptoc a b{{font-weight:normal}}.ptoc a i{{display:block;font-style:normal;color:#8fd8c4;font-size:11.5pt}}
 .ptoc a.tb{{padding-left:0;margin-top:8px}}.ptoc a.tb b{{color:#7cc4ff;font-weight:bold}}
+.fan{{text-align:center;margin:14px 0;break-inside:avoid}}.fan .steps{{margin:4px 0 0;gap:8px 10px}}.fan .root{{display:inline-block;background:#33291a;border-color:#ffb454;max-width:320px;font-weight:bold}}.fan .ar{{line-height:1.1}}.tight{{break-inside:avoid}}.glance td:first-child{{white-space:nowrap}}
+.steps{{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 6px;margin:14px 0;break-inside:avoid}}.stp{{background:#1c3557;border:1.6px solid #7cc4ff;border-radius:9px;padding:7px 12px;text-align:center;max-width:150px;font-size:12pt;line-height:1.3;color:#fff}}.ar{{color:#ffb454;font-size:14pt}}
+.cvp{{font-size:17pt;color:#fff;margin-bottom:4px}}h2.ques{{background:linear-gradient(100deg,#1c3a60,#1a2333);border:1px solid #37608f;border-radius:12px;padding:12px 18px;font-size:15pt;line-height:1.35}}h2.ques .kick{{background:#7cc4ff;color:#0f1115}}h2.ques .mk{{float:right;font-size:11.5pt;color:#ffd79a;border:1px solid #6b5a33;border-radius:11px;padding:1px 12px}}.exb{{background:#1e1a2e!important;border-left-color:#a98cff!important;color:#e8e0ff!important}}.con{{background:#242013;border-color:#7d6a2c}}.con h3 .ht{{color:#f2d56b}}.src{{font-size:11.5pt}}
 .short{{background:none!important;border-left:3px solid #ffd79a!important;color:#ffe9c4!important;padding:3px 12px!important}}
 .tip{{background:#2a1c26!important;border-left-color:#ff9db0!important;color:#ffe3e8!important}}.warn{{background:#2c1b18!important;border-left-color:#ff8a65!important;color:#ffe2d8!important}}
 .card{{border:1px solid;border-radius:10px;padding:2px 16px 10px;margin:18px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}}.card h3{{margin-top:10px}}
@@ -225,10 +281,10 @@ svg.mm{{width:100%;height:520px;display:block}}svg.mm foreignObject div{{font-fa
  svg.mm{{width:180mm!important}}
  #toc,#toggle,.mmbar{{display:none!important}}
  main{{margin:0;max-width:none;padding:12mm 13mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
- h2,h3,h4{{break-after:avoid;break-inside:avoid}}.ex>h3,.exam>h3{{display:block}}.ex>blockquote:not(.mr){{break-inside:auto}}h2.unit,h2.block{{break-before:page}}.kp{{break-inside:avoid}}h2.unit.first{{break-before:auto;margin-top:16px}}.key,.rev{{break-inside:avoid}}tr{{break-inside:avoid}}
+ h2,h3,h4{{break-after:avoid;break-inside:avoid}}.ex>h3,.exam>h3{{display:block}}.ex>blockquote:not(.mr){{break-inside:auto}}h2.unit,h2.block,h2.ques{{break-before:page}}.con{{break-inside:avoid}}.kp{{break-inside:avoid}}h2.unit.first{{break-before:auto;margin-top:16px}}.key,.rev{{break-inside:avoid}}tr{{break-inside:avoid}}
  .cover{{min-height:236mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;margin:0}}.ptoc{{break-before:page;border:0;padding:0}}blockquote,.mmwrap{{break-inside:avoid}}thead{{display:table-header-group}}
  svg.mm{{height:590px}}
- body{{line-height:1.38}} h2.plain{{margin-top:20px}} h2.unit,h2.block{{margin-top:0}} h3{{margin:15px 0 5px}} p{{margin:6px 0}} blockquote{{margin:6px 0;padding:5px 10px}} table{{margin:6px 0}} .card{{margin:12px 0;padding:0 12px 8px}} .dg{{margin:6px 0}} .dg img{{max-height:440px}} .mmwrap{{margin:6px 0}} ul,ol{{margin:4px 0}}
+ body{{line-height:1.38}} h2.plain{{margin-top:20px}} h2.unit,h2.block,h2.ques{{margin-top:0}} h3{{margin:15px 0 5px}} p{{margin:6px 0}} blockquote{{margin:6px 0;padding:5px 10px}} table{{margin:6px 0}} .card{{margin:12px 0;padding:0 12px 8px}} .dg{{margin:6px 0}} .dg img{{max-height:440px}} .mmwrap{{margin:6px 0}} ul,ol{{margin:4px 0}}
 }}"""
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{css}</style></head>

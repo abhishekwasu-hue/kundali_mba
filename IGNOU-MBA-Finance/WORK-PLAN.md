@@ -78,3 +78,8 @@
 - सर्व गणिते, तथ्ये, "Asked in" संदर्भ पुन्हा तपासायचे. नियम: `tools/REVIEW-BRIEF.md`; साधने: `tools/gloss.py`, `tools/notes2html.py`.
 - क्रम: 001, 014 → 002, 003, 004 → 005…013. विषय पूर्ण झाला की commit.
 - ✅ **ऑडिट पूर्ण (31 Dec 2026):** सर्व 14 विषय + MMPC-001 Short Notes. दुरुस्त्यांची यादी: `Audit-Report.pdf`. **काम थांबवले** — पुढील सूचनेची प्रतीक्षा (Round 3 व Semester 3/4 सुरू करायचे नाही).
+
+## 📝 सोडवलेल्या पेपर्सची सुधारणा (Semester 1–2) — विद्यार्थ्याने सांगितले (31 Dec 2026)
+- नोट्सच्याच धर्तीवर सर्व 110 सोडवलेले पेपर (Dec 2022 – Jun 2026) सुधारायचे. नियम: `tools/PAPER-BRIEF.md`, तपासणी: `tools/papercheck.py`, PDF: `tools/notes2html.py`.
+- प्रत्येक उत्तर: In short → Introduction → मुद्दे + आकृती/तक्ता → Example → Conclusion → मराठीत समजून घ्या → परीक्षेत लिहिताना → 📘 Source.
+- क्रम: नमुने (MMPC-002 Jun 2025, MMPC-004 Jun 2025) → MMPC-001 … 014.
