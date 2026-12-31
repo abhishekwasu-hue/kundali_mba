@@ -9,6 +9,6 @@ aspects: {mr: "दृष्टी", hi: "दृष्टि", en: "Aspected by"}
 sav: {mr: "सर्वाष्टकवर्ग बिंदू", hi: "सर्वाष्टकवर्ग बिंदु", en: "Sarvashtakavarga points"}
 karaka: {mr: "कारक (बृहत् पाराशर अ. ३२)", hi: "कारक (बृहत् पाराशर अ. ३२)", en: "Karaka (BPHS ch. 32)"}
 moon_note: {mr: "जन्मवेळ अज्ञात असल्याने भाव चंद्रराशीपासून मोजले आहेत.", hi: "जन्म-समय अज्ञात होने से भाव चंद्र राशि से गिने गए हैं।", en: "The birth time is unknown, so houses are counted from the Moon sign."}
-claim: {mr: "{n} भावाचे फळ", hi: "{n} भाव का फल", en: "Results of house {n}"}
+claim: {mr: "{n}व्या भावाचे फळ", hi: "{n}वें भाव का फल", en: "Results of house {n}"}
 bala: {mr: "भावबळ", hi: "भाव बल", en: "Bhava bala"}
 bala_value: {mr: "{rupas} रूप (१२ पैकी क्रमांक {rank})", hi: "{rupas} रूप (१२ में क्रम {rank})", en: "{rupas} rupas (rank {rank} of 12)"}

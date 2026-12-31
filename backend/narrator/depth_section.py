@@ -12,6 +12,7 @@ import yaml
 from backend import i18n
 from backend.findings.scoring import lord_of
 from backend.findings.windows import settled, tone_timeline
+from backend.i18n.inflect import fill
 from backend.narrator import guidance, qa
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.trace import Trace
@@ -91,7 +92,7 @@ class _Writer:
         for key in path:
             node = node[key]
         text = node[self.lang]
-        return text.format(**values) if values else text
+        return fill(text, self.lang, **values) if values else text
 
     def p(self, planet: str) -> str:
         return i18n.planet(planet, self.lang)

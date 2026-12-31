@@ -12,6 +12,7 @@ from backend.app import service
 from backend.app.db import Kundli, PastPeriodAnswers, now
 from backend.app.schemas import BirthData
 from backend.app.security import decrypt, encrypt
+from backend.i18n.inflect import fill_known
 from engine import compute_chart
 from engine.depth.config import load_settings
 from engine.depth.context import Context
@@ -34,7 +35,7 @@ def question(period: dict, lang: str) -> str:
     child = period["age"] < ADULT_AGE
     keys = [f"pastHouse{h}{'Child' if child and h in CHILD_HOUSES else ''}" for h in period["houses"]]
     keys += [f"past{m.capitalize()}" for m in period["markers"]]
-    return i18n.t("pastQuestion", lang).replace("{topics}", "; ".join(i18n.t(k, lang) for k in keys))
+    return fill_known(i18n.t("pastQuestion", lang), lang, topics="; ".join(i18n.t(k, lang) for k in keys))
 
 
 def stored(db: Session, kundli_id: str) -> dict:

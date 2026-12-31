@@ -33,12 +33,12 @@ rules:
     id: varshaphal.muntha.support
     source: 'Tajika Neelakanthi (muntha results)'
     polarity: good
-    text: {mr: 'मुंथा स्थान क्रमांक {house} मध्ये आहे; या वर्षी {theme} या विषयांना साथ मिळते. ठरवलेली कामे पुढे न्या.', hi: 'मुंथा भाव {house} में है; इस वर्ष {theme} के विषयों को साथ मिलता है। तय काम आगे बढ़ाएँ।', en: 'The muntha is in house {house}: {theme} get support this year. Carry your plans forward.'}
+    text: {mr: 'मुंथा {house}व्या स्थानात आहे; या वर्षी {theme} या विषयांना साथ मिळते. ठरवलेली कामे पुढे न्या.', hi: 'मुंथा {house}वें भाव में है; इस वर्ष {theme} के विषयों को साथ मिलता है। तय काम आगे बढ़ाएँ।', en: 'The muntha is in house {house}: {theme} get support this year. Carry your plans forward.'}
   muntha_care:
     id: varshaphal.muntha.care
     source: 'Tajika Neelakanthi (muntha results)'
     polarity: care
-    text: {mr: 'मुंथा स्थान क्रमांक {house} मध्ये आहे; या वर्षी {theme} या विषयांना अधिक तयारी लागते. महिन्याचे नियोजन लिहून ठेवा.', hi: 'मुंथा भाव {house} में है; इस वर्ष {theme} के विषयों में अधिक तैयारी चाहिए। महीने की योजना लिखें।', en: 'The muntha is in house {house}: {theme} need more preparation this year. Write a plan for each month.'}
+    text: {mr: 'मुंथा {house}व्या स्थानात आहे; या वर्षी {theme} या विषयांना अधिक तयारी लागते. महिन्याचे नियोजन लिहून ठेवा.', hi: 'मुंथा {house}वें भाव में है; इस वर्ष {theme} के विषयों में अधिक तैयारी चाहिए। महीने की योजना लिखें।', en: 'The muntha is in house {house}: {theme} need more preparation this year. Write a plan for each month.'}
   year_lord:
     id: varshaphal.year_lord
     source: 'Tajika Neelakanthi (year lord)'

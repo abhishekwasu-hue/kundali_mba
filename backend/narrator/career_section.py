@@ -13,6 +13,7 @@ import yaml
 
 from backend import i18n
 from backend.findings.windows import settled, tone_timeline
+from backend.i18n.inflect import fill
 from backend.narrator import depth_section
 from backend.narrator.trace import Trace
 from backend.narrator.validator import signs_in
@@ -63,7 +64,7 @@ class Reader:
         text = node[self.lang]
         if isinstance(text, list):
             text = text[rank(self.seed, *path) % len(text)]
-        return text.format(**values) if values else text
+        return fill(text, self.lang, **values) if values else text
 
     def date(self, value) -> str:
         return i18n.month_year(value, self.lang)

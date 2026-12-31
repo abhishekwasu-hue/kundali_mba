@@ -5,6 +5,7 @@ from datetime import timedelta
 from backend import i18n
 from backend.i18n import dignity_name, fmt_date, name, num, planet, sign
 from backend.i18n import house as house_name
+from backend.i18n.inflect import fill
 from engine.constants import PLANETS, SEVEN
 from engine.depth.conditions import yogakarakas
 from engine.karma.factors import Facts
@@ -23,7 +24,7 @@ def _weaknesses(ctx, facts: Facts, x: str) -> list:
         kind = f["condition_id"].removeprefix(f"c.{x}.")
         if kind == "strength.mild":
             found = cards.computed([f["condition_id"]], lang)
-            out += [Note(text=i18n.t("karmaWeakPlanet", lang).format(planet=named), dense=1), *found]
+            out += [Note(text=fill(i18n.t("karmaWeakPlanet", lang), lang, planet=named), dense=1), *found]
         else:
             out += cards.computed([f["condition_id"]], lang, keys[kind], planet=named)
     p = chart.planets[x]

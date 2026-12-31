@@ -23,7 +23,7 @@ def build(ctx):
     for number, text in enumerate(asked, 1):
         found = answers.answer(ctx, text)
         exempt.append(asked_about(c.reader(ctx), found["topic"]))
-        title = f"{c.common('label_section_questions', lang)} {i18n.num(number, lang)}: {text}"
+        title = f"{c.common('label_question_number', lang)} {i18n.num(number, lang)}: {text}"
         part: list = [c.heading(title, 2), Note(text=found["direct"])]
         for r in found["reasons"]:
             if r["rule_ids"] and r["source"]:

@@ -13,8 +13,8 @@ from backend.app import service
 from backend.app.complete import builder, validator
 from backend.app.detailed import builder as detailed
 from backend.app.detailed.contract import dump
+from backend.app.detailed.facts import without_own
 from backend.app.detailed.validator import validate as validate_detailed
-from backend.app.detailed.validator import without_own
 from backend.app.schemas import Karma, ProfileData
 from backend.karma.chapter import chapter
 from backend.narrator import sensitive

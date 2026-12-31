@@ -14,6 +14,7 @@ from backend import i18n
 from backend.app.detailed import rules as detailed
 from backend.audience import Filter
 from backend.findings.scoring import lord_of
+from backend.i18n.inflect import fill
 from backend.karma import contract as karma
 from backend.karma import textcheck
 from backend.narrator import guidance
@@ -77,7 +78,7 @@ MOON_SAFE = {"md", "ad", "md_dignity", "ad_dignity", "ad_house_from_md", "ad_com
 
 
 def say(key: str, lang: str, /, **values) -> str:
-    return contract.text("compose", key, lang).format(**values)
+    return fill(contract.text("compose", key, lang), lang, **values)
 
 
 def is_private(text: str, lang: str) -> bool:
@@ -366,7 +367,7 @@ class Writer:
         if not v.time_dependent and not self.moon:
             key = "muntha_good" if v.muntha_house in (1, 2, 3, 5, 9, 10, 11) else "muntha_care"
             found = said["rules"][key]
-            text = found["text"][lang].format(house=i18n.num(v.muntha_house, lang),
+            text = fill(found["text"][lang], self.lang, house=i18n.num(v.muntha_house, lang),
                                               theme=themes()["houses"][v.muntha_house][lang])  # fmt: skip
             out.append(self.block("meaning", text, found["source"], heading=say("shared.meaning_heading", lang)))
             if key == "muntha_care":
@@ -374,7 +375,7 @@ class Writer:
         found = said["rules"]["year_lord"]
         planets = themes()["planets"]
         gift = planets.get(v.year_lord, {}).get("gift", said["moon_gift"])[lang]
-        text = found["text"][lang].format(planet=i18n.planet(v.year_lord, lang), gift=gift)
+        text = fill(found["text"][lang], self.lang, planet=i18n.planet(v.year_lord, lang), gift=gift)
         out.append(self.block("meaning", text, found["source"]))
         out += self.facts(v.year_lord)
         own = planets.get(v.year_lord, {}).get("action", {}).get(lang, "")

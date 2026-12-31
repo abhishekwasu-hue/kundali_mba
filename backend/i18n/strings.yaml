@@ -2032,7 +2032,7 @@ mail_dataDeletionNotice: ["तुम्ही सांगितल्यान�
 # PROMPT 16: subscription updates (app screens, admin)
 upd_in_preDebit: ["{date} रोजी {plan} योजनेसाठी {amount} घेतले जातील.", "{date} को {plan} प्लान के लिए {amount} लिए जाएँगे।", "{amount} will be taken for the {plan} plan on {date}."]
 upd_in_renewal: ["{plan} वार्षिक सदस्यता {date} रोजी पूर्ण होते.", "{plan} वार्षिक सदस्यता {date} को पूरी होती है।", "The yearly {plan} plan ends on {date}."]
-upd_in_receipt: ["{amount} ची पावती तयार आहे (क्रमांक {number}).", "{amount} की रसीद तैयार है (क्रमांक {number})।", "The receipt for {amount} is ready (invoice {number})."]
+upd_in_receipt: ["{amount}ची पावती तयार आहे (क्रमांक {number}).", "{amount} की रसीद तैयार है (क्रमांक {number})।", "The receipt for {amount} is ready (invoice {number})."]
 upd_inviteWithdraw: ["माझी संमती मागे घ्या", "मेरी सहमति वापस लें", "Withdraw my consent"]
 upd_inviteWithdrawn: ["तुमची संमती मागे घेतली आहे. या कुंडलीसाठी आता संदेश तयार होणार नाहीत.", "आपकी सहमति वापस ले ली गई है। इस कुंडली के लिए अब संदेश नहीं बनेंगे।", "Your consent is withdrawn. No more messages will be made for this chart."]
 upd_inviteKeep: ["संमती कधीही मागे घेण्यासाठी हाच दुवा पुन्हा उघडा.", "सहमति कभी भी वापस लेने के लिए यही लिंक दोबारा खोलें।", "To withdraw your consent at any time, open this same link again."]
@@ -2240,7 +2240,7 @@ cpQuestions: ["महापत्रिकेसाठी तुमचे प्
 cpCompare: ["दुसऱ्या अहवालाशी तुलना", "दूसरी रिपोर्ट से तुलना", "Compare with another report"]
 cpCompareHelp: ["दुसरीकडे मिळालेली मूल्ये द्या; जुळणी आणि फरकाचे कारण अहवालात दाखवले जाते.", "कहीं और से मिले मान दें; मिलान और अंतर का कारण रिपोर्ट में दिखाया जाता है।", "Give the values you got elsewhere; the report shows what matches and why anything differs."]
 cpLagnaSign: ["लग्न राशी", "लग्न राशि", "Lagna sign"]
-cpLagnaDegree: ["लग्न अंश (० ते ३० च्या आत)", "लग्न अंश (० से ३० के भीतर)", "Lagna degree (0 to under 30)"]
+cpLagnaDegree: ["लग्न अंश (० ते ३०च्या आत)", "लग्न अंश (० से ३० के भीतर)", "Lagna degree (0 to under 30)"]
 cpNakshatra: ["चंद्र नक्षत्र", "चंद्र नक्षत्र", "Moon nakshatra"]
 cpBalanceLord: ["जन्मवेळची महादशा", "जन्म के समय की महादशा", "Mahadasha at birth"]
 cpNeedLord: ["शिल्लक दशेसाठी ग्रह निवडा.", "शेष दशा के लिए ग्रह चुनें।", "Choose the planet of the dasha balance."]

@@ -11,9 +11,9 @@ ephemeris_value: {mr: "NASA JPL DE440s; भूकेंद्रित, नि�
 ayanamsa: {mr: अयनांश, hi: अयनांश, en: Ayanamsa}
 nodes: {mr: राहू-केतू, hi: राहु-केतु, en: Lunar nodes}
 true_node: {mr: स्पष्ट (true) पात, hi: स्पष्ट (true) पात, en: True node}
-mean_node: {mr: मध्यम (mean) पात, hi: मध्यम (mean) पात, en: Mean node}
+mean_node: {mr: मध्यम पात, hi: मध्यम पात, en: Mean node}
 houses: {mr: भावपद्धत, hi: भाव पद्धति, en: House system}
-houses_value: {mr: "राशी हेच भाव (whole sign); चलित श्रीपती पद्धतीने", hi: "राशि ही भाव (whole sign); चलित श्रीपति पद्धति से", en: "Whole sign; chalit by the Sripati method"}
+houses_value: {mr: "राशी हेच भाव (पूर्ण राशी पद्धत); चलित श्रीपती पद्धतीने", hi: "राशि ही भाव (पूर्ण राशि पद्धति); चलित श्रीपति पद्धति से", en: "Whole sign; chalit by the Sripati method"}
 year: {mr: दशा वर्ष, hi: दशा वर्ष, en: Dasha year}
 year_value: {mr: "{days} दिवस", hi: "{days} दिन", en: "{days} days"}
 sources: {mr: ग्रंथ आणि आवृत्त्या, hi: ग्रंथ और संस्करण, en: Sources and editions}

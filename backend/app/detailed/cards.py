@@ -8,6 +8,7 @@ the weakening point then stays as it was, and the id is logged (tools/check_karm
 import logging
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from backend.karma import library, textcheck
 from backend.karma.contract import FactorCard, MissingGuidance, card
 from backend.narrator.karma_cards import offset_key
@@ -144,7 +145,7 @@ def practice_note(ctx, start) -> list[str]:
     if years is None or not ends or not ctx.as_of < start < max(ends):
         return []
     total = years_of_practice(years, ctx.as_of, start)
-    return [i18n.t("karmaExperienceNote", ctx.lang).format(years=i18n.num(total, ctx.lang))]
+    return [fill(i18n.t("karmaExperienceNote", ctx.lang), ctx.lang, years=i18n.num(total, ctx.lang))]
 
 
 def words_note(keys, lang: str, dense: int = 1) -> list:

@@ -23,6 +23,7 @@ from backend.app.schemas import BirthData
 from backend.app.security import decrypt
 from backend.app.service import birth_input
 from backend.app.trust import guard
+from backend.i18n.inflect import fill_known
 from backend.updates.contract import has_consent, preferences, reminder_delivery, reminders_capped
 from backend.updates.models import ProfileMember
 from engine import compute_chart, shraddha
@@ -267,7 +268,9 @@ def card(db: Session, profile: Profile, lang: str, at: datetime) -> dict:
         out["saturn"] = {"kind": saturn.kind, "label": i18n.t(f"p17Saturn_{saturn.kind}", lang),
                          "current": saturn.current, "start": saturn.start.isoformat(),
                          "end": saturn.end.isoformat()}  # fmt: skip
-    changes = [(change, i18n.t("p17DashaChange", lang).replace("{planet}", i18n.planet(lord, lang)))] if change else []
+    changes = []
+    if change:
+        changes.append((change, fill_known(i18n.t("p17DashaChange", lang), lang, planet=i18n.planet(lord, lang))))
     if saturn:
         day = saturn.end if saturn.current else saturn.start
         changes.append((day, i18n.t(f"p17Saturn_{saturn.kind}", lang)))
@@ -312,7 +315,7 @@ def month_view(db: Session, user_id: str, year: int, month: int, lang: str) -> l
             add(day, profile.id, data["name"], "tithi_birthday", "tithi_birthday", i18n.t("p17TithiBirthday", lang))
         _, change, lord = periods(chart_of(data["birth"]), first - timedelta(days=1))
         if change:
-            label = i18n.t("p17DashaChange", lang).replace("{planet}", i18n.planet(lord, lang))
+            label = fill_known(i18n.t("p17DashaChange", lang), lang, planet=i18n.planet(lord, lang))
             add(change, profile.id, data["name"], "dasha", lord, label)
     if enabled(db, "family_tithi"):
         for row in db.scalars(select(Ancestor).where(Ancestor.user_id == user_id)):

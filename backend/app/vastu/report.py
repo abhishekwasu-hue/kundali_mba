@@ -23,6 +23,7 @@ from backend.app.money.models import ReportOrder
 from backend.app.security import check_download_key, decrypt, make_download_key
 from backend.app.vastu import content, routes
 from backend.app.vastu.models import VastuProperty
+from backend.i18n.inflect import fill_known
 from backend.narrator.schema import Lang
 
 MUHURTA_DAYS = 60
@@ -190,7 +191,7 @@ def subject(rule_id: str, lang: str) -> str:
         return t("vastuFact_slope_down")
     if fact == "corner":
         key = "vastuRptCornerCut" if node["state"] == "cut" else "vastuRptCornerExtended"
-        return t(key).replace("{corner}", t("vastuRptDir_" + node["zone"]))
+        return fill_known(t(key), lang, corner=t("vastuRptDir_" + node["zone"]))
     if fact == "shape":
         return t("vastuFact_outline")
     if fact == "site_test":
@@ -260,7 +261,7 @@ def unjudged(found: dict, lang: str) -> list[str]:
         ("vastuRptSilentTrees", "vastuTree_", [r["species"] for r in found.get("silent_trees", [])]),
     ):
         if ids:
-            lines.append(i18n.t(key, lang).replace("{what}", names(prefix, ids)))
+            lines.append(fill_known(i18n.t(key, lang), lang, what=names(prefix, ids)))
     return lines
 
 
@@ -292,7 +293,7 @@ def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dic
         summary["counts"] = summary["counts"] | {b: summary["counts"][b] + counted[b] for b in BANDS}
         if look:
             step = content.text("vastu.fix.ayadi_change", lang)
-            line = i18n.t("vastuRptAyadiLook", lang).replace("{what}", ", ".join(look))
+            line = fill_known(i18n.t("vastuRptAyadiLook", lang), lang, what=", ".join(look))
             summary["look_at"] = [*summary["look_at"], {"text": line, "step_text": step}]
         subjects = [i18n.t("vastuRptAyaVyaya", lang), ayadi["values"]["yoni"]["label"],
                     i18n.t("vastuRptBirthRelation", lang)]  # fmt: skip
@@ -324,10 +325,7 @@ def render_html(data: dict, lang: str, font_css: str | None = None) -> str:
     fonts = pdf._font_css() if font_css is None else font_css
 
     def t(key: str, **values) -> str:
-        text = i18n.t(key, lang)
-        for k, v in values.items():
-            text = text.replace("{" + k + "}", str(v))
-        return text
+        return fill_known(i18n.t(key, lang), lang, **values)
 
     def cite(basis: dict, source_type: str) -> list[str]:
         """The citation, then one line for each other source. Nothing unread is attributed to a text."""
