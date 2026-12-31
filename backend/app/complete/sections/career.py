@@ -6,6 +6,7 @@ from backend.app.detailed.sections.charts import chart_block
 
 from .. import common as c
 from .. import phrases
+from . import young
 
 PURPOSES = ("promotion", "go_abroad", "settle_abroad", "return_home")
 
@@ -36,7 +37,8 @@ def _foreign(ctx, data: dict) -> list:
     out += c.table(c.own("detail_foreign", lang), [c.own("col_factor", lang), c.own("col_found", lang)], rows)
     out += [Note(text=phrases.foreign_text(f["id"], f["params"], lang)) for f in found["factors"] if f["present"]]
     out.append(Note(text=say(f"stay_{data['stay']['tendency']}")))
-    out.append(Note(text=say(f"money_{data['money']['lean']}")))
+    if c.reader(ctx).works:
+        out.append(Note(text=say(f"money_{data['money']['lean']}")))
     return out
 
 
@@ -51,7 +53,7 @@ def _given(ctx) -> list:
         lines.append(say("given_work", work=text))
     if text := inputs.current_role.strip():
         lines.append(say("given_role", role=text))
-    if inputs.employer_type:
+    if inputs.employer_type and c.reader(ctx).at_work:
         lines.append(say(f"employer_{inputs.employer_type}"))
     if text := inputs.country.strip():
         lines.append(say("given_country", country=text))
@@ -70,17 +72,24 @@ def _places(ctx) -> list:
 
 
 def build(ctx):
+    who = c.reader(ctx)
+    if who.minor:
+        return young.build(ctx, "career")
     lang, chapter = ctx.lang, c.result(ctx)["chapters"]["career"]
     data = chapter["data"]
-    blocks = [*c.provisional(ctx), *c.verdict_table(ctx, chapter["verdicts"]),
+    verdicts = {k: v for k, v in chapter["verdicts"].items() if who.works or k == "foreign"
+                if who.at_work or k != "promotion"}  # fmt: skip
+    blocks = [*c.provisional(ctx), *c.verdict_table(ctx, verdicts),
               c.heading(c.own("detail_reasons", lang), 3), *c.reasons(ctx, chapter["reasons"], c.limit(ctx, "reasons")),
               *_facts(ctx, data), *_given(ctx),
               *(_places(ctx) if not c.result(ctx)["provisional"] else []), *_foreign(ctx, data)]  # fmt: skip
     if not c.result(ctx)["provisional"]:
         for purpose in PURPOSES:
+            if not who.at_work and purpose == "promotion" or not who.works and not chapter["windows"][purpose]:
+                continue
             if purpose == "go_abroad" and "already_abroad" in chapter["notes"]:
                 blocks.append(Note(text=phrases.say("career", "already_abroad", lang)))
                 continue
             blocks += c.windows(ctx, chapter["windows"][purpose], c.label("subject", purpose, lang))
     blocks += [*c.actions(ctx, chapter["actions"]), *c.factor_cards(ctx, chapter["factors"])]
-    return c.section(ctx, "career", blocks)
+    return c.section(ctx, "career", blocks, None if who.works else ("career", "settled"))

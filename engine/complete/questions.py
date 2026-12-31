@@ -2,7 +2,8 @@
 backend/app/complete/phrases/questions.yaml.
 
 `facts(cx, computed, topic)` -> {topic, private, verdicts: {name: level}, reasons: [...], windows: [...],
-actions: [...], factors: [...], limits: [ids]}. `computed` is compute_complete's result for the same context."""
+actions: [...], factors: [...], limits: [ids], not_read: the matter, when it is not
+read at this person's age}. `computed` is compute_complete's result for the same context."""
 
 from engine.complete.context import ChapterContext, action, planet_reason
 from engine.complete.windows import age_span, for_purpose, marked, windows
@@ -20,6 +21,12 @@ TOPICS = {
 }
 # topics without a chapter: (houses, karakas, transit houses)
 OTHER = {"education": ((4, 5), ("mercury", "jupiter"), (4, 5)), "spiritual": ((9, 12), ("jupiter", "ketu"), (9,))}
+# the matter (engine/audience.py) of a topic that has another name there
+MATTERS = {"home": "property", "outside_marriage": "marriage"}
+# what a child or teenager is read for: (houses, karakas)
+YOUNG = {"education": ((4, 5), ("mercury", "jupiter")), "interests": ((5,), ("venus", "mercury")),
+         "effort": ((3,), ("mars",)), "home": ((4,), ("moon",)), "friends": ((11,), ("mercury",)),
+         "habits": ((2, 6), ("saturn",))}  # fmt: skip
 MOST_WINDOWS, MOST_REASONS = 6, 8
 
 
@@ -48,11 +55,22 @@ def _pick(reasons: list[dict]) -> list[dict]:
     return out[:MOST_REASONS]
 
 
+def young_verdicts(cx: ChapterContext) -> dict:
+    return {k: cx.verdict(list(houses), list(karakas)) for k, (houses, karakas) in YOUNG.items()}
+
+
 def facts(cx: ChapterContext, computed: dict, topic: str | None) -> dict:
     """`topic`: a key of TOPICS or OTHER, "health", "outside_marriage", or None / "timing" for a general question."""
     out = {"topic": topic or "general", "private": False, "verdicts": {}, "reasons": [], "windows": [],
            "actions": [], "factors": [], "limits": [] if cx.timed else ["no_birth_time"]}  # fmt: skip
-    chapters = computed["chapters"]
+    chapters, reader = computed["chapters"], cx.reader
+    matter = MATTERS.get(topic, topic)
+    if reader.too_young_for(matter):
+        return out | {"not_read": matter}  # a kind answer only: no reason, no window
+    if reader.minor and topic is None:
+        topic = "education"
+    if reader.past_age_for(matter):
+        out["not_read"] = matter
     if topic == "outside_marriage":
         # a tendency of the marriage houses only: no window, no count, and never outside the questions chapter
         family = chapters["family"]
@@ -76,8 +94,12 @@ def facts(cx: ChapterContext, computed: dict, topic: str | None) -> dict:
         chapter = chapters[chapter_id]
         reasons, factors = _roles(topic, chapter["reasons"]), chapter["factors"]
         # an empty list in a chapter is its answer (already abroad, children given): never worked out again here
-        found = [w for p in purposes
-                 for w in (chapter["windows"][p] if p in chapter["windows"] else for_purpose(cx, p))]  # fmt: skip
+        if topic == "career" and not reader.at_work:
+            purposes = ("profession",) if reader.works else ()
+        listed = chapter["windows"]
+        if (topic == "marriage" and not reader.married) or (topic == "children" and not cx.inputs.has_children):
+            listed = {}  # not raised unasked (family_chapter), so worked out for the one who asks
+        found = [w for p in purposes for w in (listed[p] if p in listed else for_purpose(cx, p))]
         if topic == "travel" and cx.inputs.abroad == "living":
             out["limits"].append("already_abroad")
         if topic == "children" and cx.inputs.has_children:
@@ -91,10 +113,13 @@ def facts(cx: ChapterContext, computed: dict, topic: str | None) -> dict:
         elif topic in ("trading", "business"):
             stream = next((s for s in chapter["data"]["streams"] if s["stream"] == "trading"), None)
             if topic == "trading":
-                reasons, factors = stream["reasons"], chapter["data"]["trading"]["weak_factors"]
+                factors = chapter["data"]["trading"]["weak_factors"]
+                if stream:  # not listed for someone past the working years (Audience.earns_by)
+                    reasons = stream["reasons"]
+        acts = [a for a in chapter["actions"] if a["id"].startswith(prefix)][:3] or chapter["actions"][:2]
         out |= {"verdicts": {n: chapter["verdicts"][n]["level"] for n in names if n in chapter["verdicts"]},
                 "reasons": _pick(reasons), "windows": _upcoming(cx, found), "factors": factors,
-                "actions": [a for a in chapter["actions"] if a["id"].startswith(prefix)][:3]}  # fmt: skip
+                "actions": acts}  # fmt: skip
     else:
         career, income = chapters["career"], chapters["income"]
         found = [w for w in computed["timeline"] if w["mark"] == "opportunity"]

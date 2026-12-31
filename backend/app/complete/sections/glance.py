@@ -20,11 +20,37 @@ def _date(ctx, window: dict | None) -> str:
     return f"{c.day(window['start'], ctx)} ({period})"
 
 
+def _rows(ctx) -> list:
+    """The rows for this person: the matters of adult life only where they stand in it."""
+    who = c.reader(ctx)
+    gone = set() if who.works else {"career", "promotion", "business", "trading"}
+    if not who.at_work:
+        gone.add("promotion")
+    if who.past_age_for("travel"):
+        gone.add("foreign")
+    if not (who.married or who.may_marry):
+        gone.add("marriage")
+    if not (who.has_children or who.marital in (None, "married") and not who.past_age_for("children")):
+        gone.add("children")
+    return [r for r in ROWS if r[1] not in gone]
+
+
+def _young(ctx) -> list:
+    """A child's or teenager's own matters, with the next span for study."""
+    found, lang = c.result(ctx), ctx.lang
+    spans = found["chapters"]["career"]["windows"].get("education", [])
+    ahead = next((w for w in spans if w["end"] > ctx.as_of), None)
+    return [[c.label("verdict", k, lang), c.level_cell(v["level"], lang),
+             _date(ctx, ahead if k == "education" else None)]
+            for k, v in found["young"].items()]  # fmt: skip
+
+
 def build(ctx):
     lang, chapters = ctx.lang, c.result(ctx)["chapters"]
     business = ctx.settings["complete"].employer_type == "business"
-    rows = []
-    for chapter_id, name, purpose in ROWS:
+    minor = c.reader(ctx).minor
+    rows = _young(ctx) if minor else []
+    for chapter_id, name, purpose in [] if minor else _rows(ctx):
         chapter = chapters[chapter_id]
         verdict = chapter["verdicts"].get(name)
         if purpose is None:

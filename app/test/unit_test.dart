@@ -28,7 +28,7 @@ void main() {
 
   test('the request needs a place and keeps only written questions', () {
     final draft = emptyDraft('mr')
-      ..addAll({'name': ' स्नेहा ', 'day': '23', 'month': '3', 'year': '1989', 'hour': '7', 'minute': '45'});
+      ..addAll({'name': ' स्नेहा ', 'day': '23', 'month': '3', 'year': '1989', 'hour': '7', 'minute': '45', 'pm': false});
     expect(birthOf(draft, use24h: false), isNull);
     draft['place'] = {'name': 'Pune', 'latitude': 18.52, 'longitude': 73.86};
     (draft['questions'] as List).addAll(<Map<String, dynamic>>[

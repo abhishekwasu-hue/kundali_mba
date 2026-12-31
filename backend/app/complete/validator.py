@@ -13,10 +13,14 @@ from pypdf import PdfReader
 from backend import i18n
 from backend.app.detailed import cards
 from backend.app.detailed.contract import Rule
+from backend.app.detailed.facts import without_own
 from backend.app.detailed.validator import _blocks, _strings
 from backend.app.detailed.validator import validate as validate_blocks
+from backend.audience import stands_in
 from backend.karma import textcheck
+from backend.narrator import promises
 from engine.complete.config import load
+from engine.models import Chart, Transits
 
 from . import phrases
 from .questions import PRIVATE_WORDS, outside_marriage
@@ -28,19 +32,9 @@ _LATIN = str.maketrans("०१२३४५६७८९", "0123456789")
 # K3: the personality chapter comes before every verdict on an area of life (the at-a-glance table of C2 excepted)
 VERDICT_SECTIONS = ("career", "income", "family", "wealth", "health", "houses", "planets", "questions", "timeline")
 _DIGIT = "[0-9०-९]"
-# no promise of an outcome, no advice on entry papers of a country, no sum of money
+# no advice on entry papers of a country, no sum of money
 _DEV = "\u0900-\u0963\u0966-\u097f"  # Devanagari without the dandas, which end a sentence
-_SURE_MR = r"(नक्की|निश्चितच|निश्चितपणे|हमखास|खात्रीने)(च)?"
-_SURE_HI = "(अवश्य|\u091c\u093c?रूर|\u095bरूर|निश्चित रूप से|निश्चय ही|पक्का)"
-_OUTCOME = r"(यश|सफलता|नोकरी|नौकरी|विवाह|लग्न|शादी|लाभ|फायदा|प्रगती|तरक्की|पदोन्नती|पदोन्नति|प्रमोशन)"
-_GUARANTEE = re.compile(
-    r"\b(will (definitely|surely|certainly)|(definitely|certainly|surely) will)\b|(?<!no )(?<!not )\bguarantee[sd]?\b|"
-    r"\bassured\b|\b(success|job|marriage|promotion|profit) is (sure|certain)\b|"
-    rf"{_SURE_MR}\s+([{_DEV}]+\s+){{0,3}}?[{_DEV}]+(ईल|एल|ेल|तील|शील|णार)(?![{_DEV}])|"
-    rf"{_SURE_HI}\s+([{_DEV}]+\s+){{0,3}}?(होगा|होगी|होंगे|होंगी|[{_DEV}]*(ेगा|ेगी|एँगे|एंगे|ओगे|ओगी))(?![{_DEV}])|"
-    rf"{_OUTCOME}\s+(निश्चित|नक्की|पक्की|पक्का|पक्के|अटळ|तय)\s+(आहे|है|हैं)(?![{_DEV}])",
-    re.I,
-)
+_GUARANTEE = promises.GUARANTEE  # one list for every report; the shared block checks apply it
 _VISA = re.compile(
     r"\b(visa|immigration|green card|work permit|residence permit|citizenship|H-?1B)\b|"
     r"\b(permanent residen(cy|ce)|PR) (application|petition|file)\b|"
@@ -74,20 +68,19 @@ def _texts(section: dict) -> Iterator[str]:
 
 
 def _wording(document: dict, private: tuple[str, ...]) -> list[str]:
-    """Promises, entry-paper advice and sums of money. The person's own words are not scanned."""
+    """Entry-paper advice and sums of money. The person's own words are not scanned."""
     out = []
     for section in document["sections"]:
         for text in _texts(section):
-            for mine in filter(None, private):
-                text = text.replace(mine, " ")
-            for name, pattern in (("guarantee", _GUARANTEE), ("visa advice", _VISA), ("money amount", _MONEY)):
+            text = without_own(text, private)
+            for name, pattern in (("visa advice", _VISA), ("money amount", _MONEY)):
                 if found := pattern.search(text):
                     out.append(f"{section['id']}: {name}: {found.group()}")
     return list(dict.fromkeys(out))
 
 
 def _repeats(document: dict) -> list[str]:
-    """Nothing is printed twice over: a heading or a dated table within a section, the card pointer in the report."""
+    """Nothing is printed twice over: a heading or a dated table within a section."""
     lang, out = document["lang"], []
     head = phrases.say("common", "label_col_from", lang)
     tables: dict = {}
@@ -103,21 +96,22 @@ def _repeats(document: dict) -> list[str]:
                 first = tables.setdefault(key, f"{section['id']}: {block['caption']}")
                 if first != f"{section['id']}: {block['caption']}":
                     out.append(f"{section['id']}: the same dated table twice: {first}")
-            if block["type"] == "factor" and block["compact"] and block["closing"]:
-                out.append(f"{section['id']}: repeated card with a pointer sentence: {block['factor_id']}")
     return out
 
 
 def _factor_cards(document: dict, computed: dict) -> list[str]:
-    """K2: each weak factor a chapter found is carded in that chapter's section."""
+    """K2: each weak factor a chapter found has its card in that chapter's section, or before it in the report."""
     lang, out = document["lang"], []
-    by_id = {s["id"]: s for s in document["sections"]}
+    ids = [s["id"] for s in document["sections"]]
     for cid, chapter in computed["chapters"].items():
-        printed = {b["factor_id"] for b in _blocks(by_id.get(cid, {"blocks": []})["blocks"]) if b["type"] == "factor"}
+        so_far = document["sections"][: ids.index(cid) + 1] if cid in ids else []
+        printed = {b["factor_id"] for s in so_far for b in _blocks(s["blocks"]) if b["type"] == "factor"}
+        general = any(stands_in(b["what"], lang) for s in so_far for b in _blocks(s["blocks"]) if b["type"] == "factor")
         found = list(chapter["factors"]) + chapter["data"].get("trading", {}).get("weak_factors", [])
         for f in found:
             card = cards.factor([f["condition_id"], *f["rule_ids"]], lang)
-            if card and card.factor_id not in printed:
+            # a general card stands for every point that does not suit the reader, and is printed once
+            if card and card.factor_id not in printed and not general:
                 out.append(f"{cid}: factor card missing: {card.factor_id}")
     return list(dict.fromkeys(out))
 
@@ -164,7 +158,7 @@ def _marks(document: dict) -> list[str]:
 
 
 def _cards(document: dict) -> list[str]:
-    """K2: every weakening rule with a guidance entry is printed as its card; every card passes the text rules."""
+    """K2: every weakening rule with a guidance entry is printed as its card."""
     lang, out = document["lang"], []
     for section in document["sections"]:
         for block in _blocks(section["blocks"]):
@@ -172,8 +166,6 @@ def _cards(document: dict) -> list[str]:
                 rule = Rule.model_validate(block)
                 if cards._is_weakening(rule) and cards.factor(rule.rule_ids, lang) is not None:
                     out.append(f"{section['id']}: weakening rule without its card: {rule.rule_ids[0]}")
-            elif block["type"] == "factor" and not (block["what"] and block["actions"]):
-                out.append(f"{section['id']}: card without guidance: {block['factor_id']}")
     return out
 
 
@@ -184,8 +176,7 @@ def _language(document: dict, private: tuple[str, ...]) -> list[str]:
         where = section["id"]
         found = set()
         for text in _texts(section):
-            for mine in filter(None, private):
-                text = text.replace(mine, " ")
+            text = without_own(text, private)
             found |= set(textcheck.scale_words(text, lang))
         out += [f"{where}: scale word: {p}" for p in sorted(found)]
         out += [f"{where}: intro is not a full sentence: {t}" for t in section["intro"]
@@ -221,9 +212,10 @@ def _remedies(document: dict) -> list[str]:
     return out
 
 
-def _dates(document: dict) -> list[str]:
+def _dates(document: dict, private: tuple[str, ...] = ()) -> list[str]:
     """C4.5: a dated row has DD-MM-YYYY and its dasha period, or says that it rests on a transit; it does not end
-    before it starts; phases follow each other in time; no other way of writing a date is used."""
+    before it starts; phases follow each other in time; no other way of writing a date is used, save in the person's
+    own words ("Will I get the job by March 2027?")."""
     lang, out = document["lang"], []
     date_form = re.compile(rf"{_DIGIT}{{2}}-{_DIGIT}{{2}}-{_DIGIT}{{4}}")
     head = {k: phrases.say("common", f"label_col_{k}", lang) for k in ("from", "to", "period", "source")}
@@ -239,8 +231,9 @@ def _dates(document: dict) -> list[str]:
     )
     for section in document["sections"]:
         where = section["id"]
+        texts = [without_own(t, private) for t in _texts(section)]
         for pattern in (spelled, english, other):
-            out += [f"{where}: date not in DD-MM-YYYY: {m.group()}" for t in _texts(section)
+            out += [f"{where}: date not in DD-MM-YYYY: {m.group()}" for t in texts
                     if (m := pattern.search(t))]  # fmt: skip
         for block in _blocks(section["blocks"]):
             if block["type"] != "table" or head["from"] not in block["head"] or head["to"] not in block["head"]:
@@ -272,8 +265,7 @@ def _private(document: dict, private: tuple[str, ...] = ()) -> list[str]:
         if section["id"] == "questions":
             continue
         for text in _texts(section):
-            for mine in filter(None, private):
-                text = text.replace(mine, " ")
+            text = without_own(text, private)
             if outside_marriage(text):
                 found = PRIVATE_WORDS.search(text)
                 out.append(f"{section['id']}: private subject: {found.group() if found else text[:60]}")
@@ -290,38 +282,39 @@ def section_pages(pdf: bytes) -> dict[str, int]:
     return {sid: end - start for (start, sid), end in zip(starts, ends, strict=True)}
 
 
-def section_page_problems(found: dict[str, int], timed: bool = True) -> list[str]:
-    """C2: each section within its budget of config/report_complete.yaml, give or take the tolerance. `min` and
-    `max` of a section, where given, replace that side (what the content cannot meet is logged in
-    docs/OPEN_QUESTIONS.md). Without a birth time house sections are short, so only too long counts."""
+def section_page_problems(found: dict[str, int]) -> list[str]:
+    """No section over its budget of config/report_complete.yaml, give or take the tolerance; `max`, where given,
+    replaces the budget. There is no lower limit: nothing is padded."""
     share = load()["section_tolerance"]
     out = []
     for spec in load()["sections"]:
         if (count := found.get(spec["id"])) is None:
             continue
         slack = max(1, math.ceil(spec["pages"] * share))
-        low = spec.get("min", spec["pages"] - slack) if timed else 1
         high = spec.get("max", spec["pages"] + slack)
-        if not low <= count <= high:
-            out.append(f"{spec['id']}: {count} pages, budget {spec['pages']} ({low}-{high})")
+        if count > high:
+            out.append(f"{spec['id']}: {count} pages, budget {spec['pages']} (at most {high})")
     return out
 
 
-def page_problems(pages: int, timed: bool = True, sections: dict[str, int] | None = None) -> list[str]:
-    """C4.6: the rendered page count, and with `sections` (section_pages) each section's budget."""
-    low = load()["pages"]["min"] if timed else load()["min_pages_unknown_time"]
+def page_problems(pages: int, sections: dict[str, int] | None = None) -> list[str]:
+    """C4.6: the rendered page count is not over the maximum, and with `sections` (section_pages) no section over its
+    budget. The owner's wish for a shorter report (December 2026) removed the minimum."""
     high = load()["pages"]["max"]
-    out = [] if low <= pages <= high else [f"{pages} pages, outside {low}-{high}"]
-    return out + (section_page_problems(sections, timed) if sections else [])
+    out = [f"{pages} pages, more than {high}"] if pages > high else []
+    return out + (section_page_problems(sections) if sections else [])
 
 
 def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,
-             computed: dict | None = None) -> list[str]:  # fmt: skip
+             computed: dict | None = None, chart: Chart | None = None,
+             transits: Transits | None = None) -> list[str]:  # fmt: skip
     """`private` holds the person's own words (name, place, questions, form answers), which are not scanned for
-    wording. `computed` (compute_complete) adds the check that every weak factor of a chapter has its card."""
-    out = validate_blocks(document, private, resolves, section_ids=SECTION_IDS, optional=OPTIONAL)
+    wording. `computed` (compute_complete) adds the check that every weak factor of a chapter has its card,
+    `chart` the check that every fact printed is the chart's."""
+    out = validate_blocks(document, private, resolves, section_ids=SECTION_IDS, optional=OPTIONAL,
+                          chart=chart, transits=transits)
     out += _cards(document) + _language(document, private) + _order(document) + _sensitivity(document)
     out += _wording(document, private) + _repeats(document) + _glance(document) + _marks(document)
     if computed:
         out += _factor_cards(document, computed)
-    return out + _remedies(document) + _dates(document) + _private(document, private)
+    return out + _remedies(document) + _dates(document, private) + _private(document, private)

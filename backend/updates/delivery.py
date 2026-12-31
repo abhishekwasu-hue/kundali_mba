@@ -19,6 +19,7 @@ from backend.app.deps import admin_hashes
 from backend.app.flags import enabled
 from backend.app.security import decrypt, encrypt, keyed_hash, limiter
 from backend.app.trust import guard
+from backend.i18n.inflect import fill
 from backend.updates import contract, email_providers, whatsapp
 from backend.updates.contract import MESSAGE_CODE, Attachment, Message, ProviderError, config, send_key
 from backend.updates.models import (
@@ -634,7 +635,7 @@ def _reply_to(db: Session, user: User, contact: WhatsAppContact, message_id: str
     if not waiting:
         contact.pending_enc, contact.pending_at = encrypt(asked), at
     lang = contract.preferences(db, user.id).lang
-    return contract.text("delivery", "confirmQuestion", lang).format(left=left, question=asked["text"][:200])
+    return fill(contract.text("delivery", "confirmQuestion", lang), lang, left=left, question=asked["text"][:200])
 
 
 def inbound(db: Session, sender: str, message_id: str, text: str, at: datetime | None = None) -> None:
@@ -693,7 +694,7 @@ def _to_contact(db: Session, contact: str, subject: str, text: str, name: str, l
 
 def send_invite(db: Session, contact: str, link: str, lang: str, inviter: str) -> None:
     subject = contract.text("delivery", "inviteSubject", lang)
-    text = f"{contract.text('delivery', 'inviteBody', lang).format(inviter=inviter)}\n\n{link}"
+    text = f"{fill(contract.text('delivery', 'inviteBody', lang), lang, inviter=inviter)}\n\n{link}"
     _to_contact(db, contact, subject, text, "notice_memberInvite", lang, link)
 
 

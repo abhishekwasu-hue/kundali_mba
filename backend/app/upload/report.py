@@ -5,16 +5,14 @@ from markupsafe import Markup
 from backend import i18n
 from backend.app import charts_svg
 from backend.app.pdf import _environment, _font_css, _plain_dashes, html_to_pdf
+from backend.i18n.inflect import fill_known
 
 
 def render_reading_html(data: dict, theme: str = "light") -> str:
     lang = data["lang"]
 
     def t(key: str, **values) -> str:
-        text = i18n.t(key, lang)
-        for k, v in values.items():
-            text = text.replace("{" + k + "}", str(v))
-        return text
+        return fill_known(i18n.t(key, lang), lang, **values)
 
     html = _environment().get_template("signs.html").render(
         lang=lang, theme=theme, font_css=Markup(_font_css()), name=data["name"], sections=data["sections"], t=t,  # noqa: S704

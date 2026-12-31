@@ -49,7 +49,7 @@ def build(fixture: dict, lang: str) -> tuple[detailed.Ctx, dict, list[str]]:
     ctx = context(fixture, lang)
     document = dump(builder.build(ctx))
     own = (ctx.name, *ctx.settings["complete"].own_words())
-    problems = validator.validate(document, private=own, computed=ctx.cache["complete"])
+    problems = validator.validate(document, private=own, computed=ctx.cache["complete"], chart=ctx.chart)
     return ctx, document, problems
 
 

@@ -36,7 +36,7 @@
   polarity: care
   themes: *id001
   part: null
-  text: {mr: 'सूर्य ६, ८ किंवा १२ मध्ये असल्याने अधिकारी व नातेवाईकांशी सावधपणे वागा.', hi: 'सूर्य के ६, ८ या १२ में होने से अधिकारियों और संबंधियों से सावधानी से व्यवहार करें।', en: 'With the Sun in the 6th, 8th or 12th, move carefully with officials and relatives.'}
+  text: {mr: 'सूर्य सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने अधिकारी व नातेवाईकांशी सावधपणे वागा.', hi: 'सूर्य के छठे, आठवें या बारहवें भाव में होने से अधिकारियों और संबंधियों से सावधानी से व्यवहार करें।', en: 'With the Sun in the 6th, 8th or 12th, move carefully with officials and relatives.'}
   action: *id002
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 12-15, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: md.moon.1
@@ -76,7 +76,7 @@
   polarity: care
   themes: *id003
   part: null
-  text: {mr: 'चंद्र ६, ८ किंवा १२ मध्ये असल्याने चढउतार अपेक्षित ठेवा आणि आईच्या गरजा लक्षात ठेवा.', hi: 'चंद्र के ६, ८ या १२ में होने से उतार-चढ़ाव मानकर चलें और माता की ज़रूरतों का ध्यान रखें।', en: 'With the Moon in the 6th, 8th or 12th, expect mixed stretches and keep your mother''s needs in view.'}
+  text: {mr: 'चंद्र सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने चढउतार अपेक्षित ठेवा आणि आईच्या गरजा लक्षात ठेवा.', hi: 'चंद्र के छठे, आठवें या बारहवें भाव में होने से उतार-चढ़ाव मानकर चलें और माता की ज़रूरतों का ध्यान रखें।', en: 'With the Moon in the 6th, 8th or 12th, expect mixed stretches and keep your mother''s needs in view.'}
   action: *id004
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 23-26, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: md.mars.1
@@ -148,7 +148,7 @@
   themes: &id009 [growth]
   part: null
   text: {mr: 'बलवान गुरूचा काळ ओळख, कुटुंबसुख आणि कार्यसिद्धीचा ठरू शकतो.', hi: 'बलवान गुरु का काल पहचान, पारिवारिक सुख और कार्य-सिद्धि का हो सकता है।', en: 'A strong Jupiter makes this a time of recognition, family happiness and successful undertakings.'}
-  action: &id010 {mr: अभ्यास आणि कुणाला मार्गदर्शन यासाठी आठवड्याचा ठरावीक तास ठेवा., hi: अध्ययन और किसी को मार्गदर्शन के लिए साप्ताहिक समय तय करें।, en: Set a weekly hour for study and for guiding someone.}
+  action: &id010 {mr: अभ्यासासाठी आणि कुणाला मार्गदर्शन करण्यासाठी आठवड्याचा ठरावीक तास ठेवा., hi: अध्ययन और किसी को मार्गदर्शन देने के लिए साप्ताहिक समय तय करें।, en: Set a weekly hour for study and for guiding someone.}
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 45-48, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: md.jupiter.2
   when:
@@ -207,7 +207,7 @@
   polarity: care
   themes: *id011
   part: null
-  text: {mr: 'शनी ६, ८ किंवा १२ मध्ये असल्याने सुरक्षिततेच्या सवयी आणि कुटुंबाशी संयम ठेवा.', hi: 'शनि के ६, ८ या १२ में होने से सुरक्षा की आदतें और परिवार में धैर्य रखें।', en: 'With Saturn in the 6th, 8th or 12th, build safety habits and patience with family.'}
+  text: {mr: 'शनी सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने सुरक्षिततेच्या सवयी आणि कुटुंबाशी संयम ठेवा.', hi: 'शनि के छठे, आठवें या बारहवें भाव में होने से सुरक्षा की आदतें और परिवार में धैर्य रखें।', en: 'With Saturn in the 6th, 8th or 12th, build safety habits and patience with family.'}
   action: *id012
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 57-60, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: md.saturn.4
@@ -247,7 +247,7 @@
   polarity: care
   themes: *id013
   part: null
-  text: {mr: 'बुध ६, ८ किंवा १२ मध्ये असल्याने अतिरेक, नुकसान आणि चोरीपासून जपा; उत्तरार्धात अधिक काळजी घ्या.', hi: 'बुध के ६, ८ या १२ में होने से अति, हानि और चोरी से बचें; उत्तरार्ध में अधिक सावधानी रखें।', en: 'With Mercury in the 6th, 8th or 12th, guard against overindulgence, losses and theft; the later part may need more care.'}
+  text: {mr: 'बुध सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने अतिरेक, नुकसान आणि चोरीपासून जपा; उत्तरार्धात अधिक काळजी घ्या.', hi: 'बुध के छठे, आठवें या बारहवें भाव में होने से अति, हानि और चोरी से बचें; उत्तरार्ध में अधिक सावधानी रखें।', en: 'With Mercury in the 6th, 8th or 12th, guard against overindulgence, losses and theft; the later part may need more care.'}
   action: *id014
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 66-70, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: md.ketu.1
@@ -297,7 +297,7 @@
   polarity: care
   themes: *id017
   part: null
-  text: {mr: 'शुक्र ६, ८ किंवा १२ मध्ये असल्याने नातेवाईक, जोडीदार आणि व्यापारातील तोटे यांकडे लक्ष द्या.', hi: 'शुक्र के ६, ८ या १२ में होने से संबंधी, साथी और व्यापारिक हानि पर ध्यान दें।', en: 'With Venus in the 6th, 8th or 12th, care for relatives, partner and business losses.'}
+  text: {mr: 'शुक्र सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने नातेवाईक, जोडीदार आणि व्यापारातील तोटे यांकडे लक्ष द्या.', hi: 'शुक्र के छठे, आठवें या बारहवें भाव में होने से संबंधी, साथी और व्यापारिक हानि पर ध्यान दें।', en: 'With Venus in the 6th, 8th or 12th, care for relatives, partner and business losses.'}
   action: *id018
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 83-84, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: md.venus.4
@@ -307,6 +307,6 @@
   polarity: care
   themes: *id017
   part: null
-  text: {mr: शुक्र २ किंवा ७ व्या स्थानाचा स्वामी असल्यास त्याच्या काळात शरीराची काळजी व शांत दिनचर्या हवी., hi: शुक्र के २ या ७वें भाव का स्वामी होने पर उसके काल में शरीर की देखभाल और शांत दिनचर्या चाहिए।, en: 'When Venus rules the 2nd or 7th, its period asks for physical care and a calm routine.'}
+  text: {mr: शुक्र २ किंवा सातव्या स्थानाचा स्वामी असल्यास त्याच्या काळात शरीराची काळजी व शांत दिनचर्या हवी., hi: शुक्र के २ या सातवें भाव का स्वामी होने पर उसके काल में शरीर की देखभाल और शांत दिनचर्या चाहिए।, en: 'When Venus rules the 2nd or 7th, its period asks for physical care and a calm routine.'}
   action: *id018
   source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 88-89, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}

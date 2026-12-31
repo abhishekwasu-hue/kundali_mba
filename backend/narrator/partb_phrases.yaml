@@ -109,6 +109,9 @@ summary:
     - {mr: "{h} हे तुमच्या कुंडलीत सर्वाधिक आधार मिळालेले क्षेत्र आहे: {meaning}.", hi: "{h} आपकी कुंडली में सबसे अधिक सहारा पाने वाला क्षेत्र है: {meaning}।", en: "The {h} has the most support in your chart; it stands for this: {meaning}."}
     - {mr: "त्यानंतर {h} बळकट दिसते; यात {meaning} येतात.", hi: "इसके बाद {h} मज़बूत दिखता है; इसमें {meaning} आते हैं।", en: "Next comes the {h}, which covers {meaning}."}
     - {mr: "तिसरा आधार {h} देते, म्हणजेच {meaning}.", hi: "तीसरा सहारा {h} से मिलता है, यानी {meaning}।", en: "A third support is the {h}, meaning {meaning}."}
+  young_house:  # the traditional second name (kutumba bhava), and the twelfth house as rest
+    2: {mr: "कुटुंब स्थान", hi: "परिवार भाव", en: "house of family"}
+    12: {mr: "विश्रांती स्थान", hi: "विश्राम भाव", en: "house of rest"}
   now_head: {mr: "सध्याचा काळ", hi: "अभी का समय", en: "The time you are in"}
   maha: {mr: "{name} {end} पर्यंत चालू आहे.", hi: "{name} {end} तक चल रही है।", en: "The {name} runs until {end}."}
   antar: {mr: "तिच्यातील {name} {end} रोजी संपेल.", hi: "इसके भीतर की {name} {end} को पूरी होगी।", en: "Inside it, the {name} ends on {end}."}
@@ -169,7 +172,7 @@ doshas:
     unknown: {mr: "कालसर्प रचनेचा निष्कर्ष जन्मवेळेवर अवलंबून आहे.", hi: "कालसर्प रचना का निष्कर्ष जन्म समय पर निर्भर है।", en: "Whether the Kalsarpa pattern is present depends on the birth time."}
   later: {mr: "कालसर्प ही नंतरच्या परंपरेतील संकल्पना आहे; बृहत्पाराशर होराशास्त्रात ती आढळत नाही.", hi: "कालसर्प बाद की परंपरा की धारणा है; बृहत् पाराशर होरा शास्त्र में यह नहीं मिलती।", en: "Kalsarpa is a later-tradition idea and is not found in Brihat Parashara Hora Shastra."}
 birth_time:
-  intro: {mr: "जन्मवेळेत {minutes} मिनिटांचा फरक पडला तरी {items} बदलू शकतात, म्हणून वेळ पुन्हा पडताळावी.", hi: "जन्म समय में {minutes} मिनट का अंतर भी {items} बदल सकता है, इसलिए समय दोबारा जाँचें।", en: "A difference of {minutes} minutes in the birth time would change {items}, so please confirm the time."}
+  intro: {mr: "जन्मवेळेत {minutes} मिनिटांचा फरक पडला तरी या गोष्टी बदलू शकतात: {items}. म्हणून वेळ पुन्हा पडताळावी.", hi: "जन्म समय में {minutes} मिनट के अंतर से भी ये बातें बदल सकती हैं: {items}। इसलिए समय दोबारा जाँचें।", en: "A difference of {minutes} minutes in the birth time would change {items}, so please confirm the time."}
   provisional: {mr: "तोपर्यंत {parts} याबद्दलची विधाने तात्पुरती समजा.", hi: "तब तक {parts} से जुड़े निष्कर्षों को अस्थायी मानें।", en: "Until then, treat what is said about {parts} as provisional."}
   changes:
     lagna: {mr: "लग्न रास", hi: "लग्न राशि", en: "the lagna sign"}

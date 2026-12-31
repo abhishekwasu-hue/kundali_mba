@@ -39,7 +39,7 @@ rules:
     id: kp.significators
     source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'
     polarity: mixed
-    text: {mr: 'एखाद्या भावाचे फळ देण्यात स्तर १ चे ग्रह सर्वात प्रबळ आणि स्तर ४ चे सौम्य मानले जातात.', hi: 'किसी भाव का फल देने में स्तर १ के ग्रह सबसे प्रबल और स्तर ४ के सबसे हल्के माने जाते हैं।', en: 'For the results of a house, level 1 planets are taken as strongest and level 4 as weakest.'}
+    text: {mr: 'एखाद्या भावाचे फळ देण्यात पहिल्या स्तराचे ग्रह सर्वात प्रबळ आणि चौथ्या स्तराचे सौम्य मानले जातात.', hi: 'किसी भाव का फल देने में पहले स्तर के ग्रह सबसे प्रबल और चौथे स्तर के सबसे हल्के माने जाते हैं।', en: 'For the results of a house, level 1 planets are taken as strongest and level 4 as weakest.'}
   ruling:
     id: kp.ruling_planets
     source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'

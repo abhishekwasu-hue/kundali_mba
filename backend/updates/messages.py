@@ -12,7 +12,9 @@ from functools import cached_property
 
 from backend import i18n
 from backend.app.detailed import rules as detailed
+from backend.audience import Filter
 from backend.findings.scoring import lord_of
+from backend.i18n.inflect import fill
 from backend.karma import contract as karma
 from backend.karma import textcheck
 from backend.narrator import guidance
@@ -22,6 +24,7 @@ from backend.updates import contract, whatsapp
 from backend.updates.contract import Block, Event, Message
 from backend.updates.events import Frame, birthdays, moon_based
 from backend.updates.planner import Slot, month_end
+from engine.audience import Audience, reader_of
 from engine.constants import SIGN_LORDS
 from engine.depth import rules as classical
 from engine.depth.config import load_settings
@@ -75,7 +78,7 @@ MOON_SAFE = {"md", "ad", "md_dignity", "ad_dignity", "ad_house_from_md", "ad_com
 
 
 def say(key: str, lang: str, /, **values) -> str:
-    return contract.text("compose", key, lang).format(**values)
+    return fill(contract.text("compose", key, lang), lang, **values)
 
 
 def is_private(text: str, lang: str) -> bool:
@@ -103,6 +106,12 @@ def _span(e: Event, lang: str) -> str:
     return f"{_day(e.date, lang)} – {_day(e.end, lang)}" if e.end and e.end > e.date else _day(e.date, lang)
 
 
+def finish_by(day: date, sent: date | None) -> date:
+    """The day a to-do line names: `day` when it lies after the day the message goes out, else the end of that month
+    (a week later when the month is nearly over). A task is never due on the day it is read."""
+    return day if sent is None or day > sent else max(month_end(sent), sent + timedelta(days=7))
+
+
 def _day(d: date, lang: str) -> str:
     return i18n.fmt_date(d, lang)
 
@@ -110,10 +119,15 @@ def _day(d: date, lang: str) -> str:
 class Writer:
     """The blocks of one profile's messages. `seed` keeps the wording of a library choice stable for the profile."""
 
-    def __init__(self, chart: Chart, lang: str, name: str = "", seed: str = "", person: str = "") -> None:
-        """`person`: whose chart it is, named in the message when the account has more than one."""
+    def __init__(self, chart: Chart, lang: str, name: str = "", seed: str = "", person: str = "",
+                 reader: Audience | None = None) -> None:  # fmt: skip
+        """`person`: whose chart it is, named in the message when the account has more than one. `reader`: whom the text
+        is for; without it only the age is known."""
+        self.reader = reader or reader_of(chart.birth.birth_date, date.today())
+        self.fit = Filter(self.reader, lang)
         self.chart, self.lang, self.name, self.seed, self.person = chart, lang, name, seed, person
         self.moon = moon_based(chart)
+        self.sent: date | None = None  # the day the message being written goes out
 
     @cached_property
     def depth(self) -> Context:
@@ -187,7 +201,8 @@ class Writer:
         planet = planet or lord_of(self.chart, 1)
         home, other = self._home(planet), self._linked(planet)
         key = "shared.plain_action" if home != other else "shared.plain_action_one"
-        return say(key, self.lang, date=_day(day, self.lang), theme=self._theme(home), other=self._theme(other))
+        return say(key, self.lang, date=_day(finish_by(day, self.sent), self.lang), theme=self._theme(home),
+                   other=self._theme(other))
 
     def _support(self, actions: list[tuple[str, bool]], planet: str,
                  key: str = "shared.why_dasha") -> list[tuple[str, bool]]:  # fmt: skip
@@ -352,7 +367,7 @@ class Writer:
         if not v.time_dependent and not self.moon:
             key = "muntha_good" if v.muntha_house in (1, 2, 3, 5, 9, 10, 11) else "muntha_care"
             found = said["rules"][key]
-            text = found["text"][lang].format(house=i18n.num(v.muntha_house, lang),
+            text = fill(found["text"][lang], self.lang, house=i18n.num(v.muntha_house, lang),
                                               theme=themes()["houses"][v.muntha_house][lang])  # fmt: skip
             out.append(self.block("meaning", text, found["source"], heading=say("shared.meaning_heading", lang)))
             if key == "muntha_care":
@@ -360,7 +375,7 @@ class Writer:
         found = said["rules"]["year_lord"]
         planets = themes()["planets"]
         gift = planets.get(v.year_lord, {}).get("gift", said["moon_gift"])[lang]
-        text = found["text"][lang].format(planet=i18n.planet(v.year_lord, lang), gift=gift)
+        text = fill(found["text"][lang], self.lang, planet=i18n.planet(v.year_lord, lang), gift=gift)
         out.append(self.block("meaning", text, found["source"]))
         out += self.facts(v.year_lord)
         own = planets.get(v.year_lord, {}).get("action", {}).get(lang, "")
@@ -428,6 +443,29 @@ class Writer:
             out.append(self.block("action", self.plain_action(planet, month_end(month)), OURS))
         return out
 
+    def _suited(self, blocks: list[Block]) -> list[Block]:
+        """The blocks for this reader. What is left out gives its heading to the next block of its part; an action or a
+        month with nothing left gets the advice of the reader's stage."""
+        out: list[Block] = []
+        heading: dict[str, str] = {}
+        for b in blocks:
+            if b.part in INTERPRETIVE:
+                text, source = self.fit.clean(b.text, reading=b.part != "action"), b.source
+                if text != b.text and textcheck.too_short(text, self.lang):
+                    text = ""  # only a stump is left
+                if not text and (b.part == "outline" or not any(x.part == b.part for x in out)):
+                    text, source = self.fit.advice(), say("shared.ours", self.lang)
+                if text != b.text:
+                    b = b.model_copy(update={"text": text, "source": source,
+                                             "private": b.private or is_private(text, self.lang)})  # fmt: skip
+                if not text:
+                    heading.setdefault(b.part, b.heading)
+                    continue
+                if not b.heading and heading.pop(b.part, ""):
+                    b = b.model_copy(update={"heading": say(f"shared.{b.part}_heading", self.lang)})
+            out.append(b)
+        return out
+
     # -- the message -------------------------------------------------------------------------------------------
 
     def said(self, planet: str, day: date, e: Event | None = None) -> tuple[str, str]:
@@ -439,7 +477,7 @@ class Writer:
         name = i18n.planet(planet, lang)
 
         def theme(house: int) -> str:
-            return say(f"short.theme_{house}", lang)
+            return self.fit.terms(say(f"short.theme_{house}", lang))
 
         if e is not None and e.sign is not None:  # a transit: the place from the Moon by the transit rule
             places = NODE_PLACES if planet in ("rahu", "ketu") else VEDHA.get(planet, {})
@@ -449,13 +487,14 @@ class Writer:
         else:
             key, touched, source = "short.natal", self._home(planet), cite(NATAL_SOURCE, lang)
         meaning = say(key, lang, planet=name, theme=theme(touched))
-        action = say("short.action", lang, date=_day(day, lang), theme=theme(self._home(planet)))
+        action = say("short.action", lang, date=_day(finish_by(day, self.sent), lang), theme=theme(self._home(planet)))
         return (f"{meaning} ({say('shared.reading_after', lang, source=source)})",
                 f"{action} ({say('shared.ours', lang)})")  # fmt: skip
 
     def message(self, slot: Slot, events: list[Event], message_id: str) -> Message:
         """`events`: every event detected for the profile, for the digest and the birthday outline."""
         lang, kind = self.lang, slot.kind
+        self.sent = slot.send_on
         month = slot.send_on.replace(day=1)
         blocks: list[Block] = []
         if self.person:
@@ -477,6 +516,7 @@ class Writer:
         if moon:
             blocks.append(self.block("note", note))
         blocks.append(self.block("disclaimer", disclaimer(lang)))
+        blocks = self._suited(blocks)
         blocks = [b for i, b in enumerate(blocks) if (b.part, b.text) not in {(x.part, x.text) for x in blocks[:i]}]
 
         if kind == "monthly_digest":
@@ -490,7 +530,7 @@ class Writer:
         if lead and lead.kind != "birthday":
             meaning, action = self.said(lead.planet, lead.date, lead)
         else:
-            meaning, action = self.said("", slot.send_on)
+            meaning, action = self.said("", lead.date if lead else month_end(month))
         if kind == "monthly_digest":
             first = say("monthly_digest.change", lang, month=i18n.month_year(month, lang))
         else:

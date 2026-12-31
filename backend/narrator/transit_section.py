@@ -10,6 +10,7 @@ from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, reference_houses
 from backend.findings.transits import Reason
+from backend.i18n.inflect import fill
 from backend.narrator import guidance, qa
 from backend.narrator.schema import Paragraph, Person, Section, Table
 from backend.narrator.trace import Trace
@@ -44,7 +45,7 @@ def point_name(point: str, lang: str) -> str:
     natal = phrases()["natal"]
     if point == "lagna":
         return natal["lagna"][lang]
-    return natal["planet"][lang].format(planet=i18n.planet(point, lang))
+    return fill(natal["planet"][lang], lang, planet=i18n.planet(point, lang))
 
 
 def degree_text(value: float, lang: str) -> str:
@@ -52,7 +53,7 @@ def degree_text(value: float, lang: str) -> str:
 
 
 def event_text(event: TransitEvent, lang: str, chart: Chart | None = None) -> str:
-    text = phrases()["events"][event.kind][lang].format(
+    text = fill(phrases()["events"][event.kind][lang], lang,
         date=i18n.fmt_date(event.date, lang),
         planet=i18n.planet(event.planet, lang),
         sign=i18n.sign(event.sign, lang),
@@ -61,7 +62,7 @@ def event_text(event: TransitEvent, lang: str, chart: Chart | None = None) -> st
     )
     if chart is not None:  # the house of this chart it happens in
         house = i18n.house(chart.house_of_sign(event.sign), lang)
-        text = phrases()['in_house'][lang].format(text=text, house=house)
+        text = fill(phrases()['in_house'][lang], lang, text=text, house=house)
     return text
 
 
@@ -82,7 +83,7 @@ def plain_why(reasons: list[Reason], now: TransitPlanet, lang: str) -> list[str]
             sign = int(r.detail)
         if sign is not None and sign != now.sign:
             key, values = f"{key}_later", {"sign": i18n.sign(sign, lang)}
-        sentence = phrases()["why"][key][lang].format(**values)
+        sentence = fill(phrases()["why"][key][lang], lang, **values)
         if sentence not in out:
             out.append(sentence)
     own, coming = (phrases()["why"][k][lang] for k in ("dasha", "dasha_coming"))
@@ -141,12 +142,12 @@ class _Writer:
         ruled = [n for n in range(1, 13) if lord_of(chart, n) == planet]
         placed = natal_house(planet)
         house = self.house(now.sign)
-        fact = self.say("focus", "placed").format(house=i18n.house(placed, lang))
+        fact = fill(self.say("focus", "placed"), self.lang, house=i18n.house(placed, lang))
         if ruled:
             houses = _join([i18n.house(n, lang) for n in ruled], lang)
-            fact += "; " + self.say("focus", "ruler").format(houses=houses)
+            fact += "; " + fill(self.say("focus", "ruler"), self.lang, houses=houses)
         self.facts.append(f"{name}: {fact}".replace("; ", ", "))
-        reason = self.say("reason", "now").format(
+        reason = fill(self.say("reason", "now"), self.lang,
             planet=name, house=i18n.house(house, lang), sign=i18n.sign(now.sign, lang),
             degree=degree_text(now.degree, lang),
         )  # fmt: skip
@@ -156,11 +157,12 @@ class _Writer:
         if any(r.code == "dasha" for r in score.reasons):
             reason += ", " + self.say("reason", "dasha")
         meaning, action = self.reading(planet)
-        text = [because(meaning, reason, lang), because(action, self.say("reason", "for").format(planet=name), lang)]
+        purpose = fill(self.say("reason", "for"), lang, planet=name)
+        text = [because(meaning, reason, lang), because(action, purpose, lang)]
         conds = [f"c.transit.{planet}.house.{house}", f"c.{planet}.house.{chart.planets[planet].house}"]
         for one in text:
             self.trace.add(one, conds)
-        heading = self.say("focus_heading").format(planet=name)
+        heading = fill(self.say("focus_heading"), self.lang, planet=name)
         return [Paragraph(text=" ".join(text), planet=planet, heading=heading)]
 
     # -- the rest ----------------------------------------------------------------------------------------------
@@ -185,7 +187,7 @@ class _Writer:
     def event(self, event: TransitEvent) -> list[str]:
         """The cells of an event after its date: planet, what happens, where."""
         lang = self.lang
-        what = self.say("table_events", event.kind).format(
+        what = fill(self.say("table_events", event.kind), lang,
             degree=degree_text(event.degree, lang),
             point=point_name(event.point, lang) if event.point else "",
         )  # fmt: skip

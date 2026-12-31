@@ -7,6 +7,7 @@ import yaml
 
 from backend import i18n
 from backend.app.part1 import _source
+from backend.i18n.inflect import fill
 from engine.constants import PLANETS, SEVEN
 from engine.detailed.drishti import drishti
 from engine.detailed.maitri import maitri
@@ -32,7 +33,7 @@ def rule(name: str, rule_id: str, lang: str, **values) -> Rule:
     """A rule record of the phrase file, filled with this chart's names."""
     record = next(r for r in phrases(name)["rules"] if r["id"] == rule_id)
     return Rule(
-        id=rule_id, rule_ids=[rule_id], text=record["text"][lang].format(**values),
+        id=rule_id, rule_ids=[rule_id], text=fill(record["text"][lang], lang, **values),
         source=_source(record["source"], lang), polarity=record["polarity"],
     )  # fmt: skip
 

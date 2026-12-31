@@ -156,7 +156,7 @@
   polarity: good
   themes: [yoga]
   part: null
-  text: {mr: उभयचारी योग प्रतिष्ठा आणि सुख देणारा मानला आहे., hi: उभयचारी योग प्रतिष्ठा और सुख देने वाला माना गया है।, en: Ubhayachari is read as giving standing and happiness.}
+  text: {mr: उभयचरी योग प्रतिष्ठा आणि सुख देणारा मानला आहे., hi: उभयचरी योग प्रतिष्ठा और सुख देने वाला माना गया है।, en: Ubhayachari is read as giving standing and happiness.}
   action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
   source: {work: BPHS, chapter: 38 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: yg.adhi
@@ -204,6 +204,6 @@
   polarity: care
   themes: [yoga]
   part: null
-  text: {mr: '६, ८ किंवा १२ च्या स्वामींची अदलाबदल जोडलेल्या विषयांत अधिक संयम मागते.', hi: '६, ८ या १२वें स्वामी के परिवर्तन से जुड़े विषयों में अधिक धैर्य चाहिए।', en: 'An exchange involving the 6th, 8th or 12th lord asks for extra patience in the houses it links.'}
+  text: {mr: 'सहाव्या, आठव्या किंवा बाराव्या भावाच्या स्वामीशी झालेली अदलाबदल जोडलेल्या विषयांत अधिक संयम मागते.', hi: 'छठे, आठवें या बारहवें भाव के स्वामी से हुए परिवर्तन से जुड़े विषयों में अधिक धैर्य चाहिए।', en: 'An exchange involving the 6th, 8th or 12th lord asks for extra patience in the houses it links.'}
   action: {mr: बचत आणि आधार आधीच आखा आणि आठवड्यात एक स्थिर पाऊल टाका., hi: बचत और सहारे की योजना पहले बनाएँ और हर सप्ताह एक स्थिर कदम रखें।, en: 'Plan savings and support in advance, and take one steady step a week.'}
   source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '32', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}

@@ -14,6 +14,12 @@
       "title": "Birth Time",
       "type": "string"
      },
+     "country": {
+      "default": "",
+      "pattern": "^([A-Z]{2})?$",
+      "title": "Country",
+      "type": "string"
+     },
      "latitude": {
       "maximum": 66.5,
       "minimum": -66.5,

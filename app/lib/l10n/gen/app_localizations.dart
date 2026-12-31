@@ -11106,6 +11106,12 @@ abstract class AppLocalizations {
   /// **'Your account has no written questions now. Some plans include them.'**
   String get upd_noQuestions;
 
+  /// No description provided for @matchingAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching and a marriage muhurta are read only for people who have completed 18 years. Please check the birth date.'**
+  String get matchingAdults;
+
   /// No description provided for @p17Ai.
   ///
   /// In en, this message translates to:
@@ -14483,6 +14489,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find an astrologer'**
   String get vastuFindExpert;
+
+  /// No description provided for @signInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been signed out. Please sign in again.'**
+  String get signInAgain;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -219,6 +219,9 @@ def day_blocks(kind: Kind | BuildingKind, p: DayPanchang, settings: EngineSettin
     eph = get_ephemeris()
     jd = p.sunrise.timestamp() / 86400 + 2440587.5
     sun = eph.position(jd, "sun", settings.ayanamsa).longitude
+    dusk = p.sunset.timestamp() / 86400 + 2440587.5
+    # the sign at sunrise and at sunset: a day on which the Sun enters a barred sign is barred
+    signs = {int(sun // 30), int(eph.position(dusk, "sun", settings.ayanamsa).longitude // 30)}
     tithi = next(t for t in months if t.start <= jd < t.end)
     month = MONTHS[tithi.month]
     if rule.seasonal:
@@ -227,9 +230,9 @@ def day_blocks(kind: Kind | BuildingKind, p: DayPanchang, settings: EngineSettin
             if is_combust(planet, body.longitude, sun, body.speed < 0):
                 out.append("guru_shukra_asta")
                 break
-        if int(sun // 30) in (8, 11):
+        if signs & {8, 11}:
             out.append("kharmas")
-    if int(sun // 30) in rule.avoid_sun_signs:
+    if signs & set(rule.avoid_sun_signs):
         out.append("sun_sign")
     # a kshaya month carries two names: either will do
     names = {month} if tithi.also is None else {month, MONTHS[tithi.also]}

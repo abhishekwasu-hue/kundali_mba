@@ -10,9 +10,10 @@ from pathlib import Path
 
 import yaml
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings.builder import YOGA_AREAS
 from backend.findings.scoring import config
+from backend.i18n.inflect import fill
 from backend.narrator.composer import AREAS, Item, _Composer, body_limit, connectives, phrases
 from backend.narrator.library import library
 from backend.narrator.schema import Analysis, Paragraph, Section
@@ -68,6 +69,7 @@ class _Signs(_Composer):
         self.lagna, self.signs, self.lang = lagna, planets, lang
         self.seed = hashlib.sha256(json.dumps([lagna, *(planets[p] for p in PLANETS)]).encode()).hexdigest()
         self.library, self.words = library(lang), connectives(lang)
+        self.fit = audience.Filter(audience.Audience(age=30), lang)  # an adult of whom nothing is known
         self.used: set[str] = set()
         self.links = 0
         self.factors: dict[str, str] = {}
@@ -164,8 +166,8 @@ class _Signs(_Composer):
         sentences = self.take(items, sid, body_limit())
         lord = self.lord(houses[0])
         polarity = "attention" if self.band(lord) == "weak" else "strength"
-        summary = self.phrase("areas", area, polarity).format(name=name)
-        step = self.phrase("areas", area, "action").format(context="")
+        summary = fill(self.phrase("areas", area, polarity), self.lang, name=name)
+        step = fill(self.phrase("areas", area, "action"), self.lang, context="")
         labels = [item.reason for _, item in sentences if item.reason]
         return self.assemble(summary, self.join_body(sentences), step, labels)
 
@@ -177,7 +179,7 @@ class _Signs(_Composer):
                 continue
             house = (sign - self.lagna) % 12 + 1
             names = ", ".join(map(self.planet, here))
-            out.append(Paragraph(text=self.text("together").format(
+            out.append(Paragraph(text=fill(self.text("together"), self.lang,
                 gifts="; ".join(gifts()[p][self.lang] for p in here), planets=names,
                 sign=i18n.sign(sign, self.lang), house=self.house_name(house),
             )))  # fmt: skip
@@ -187,9 +189,9 @@ class _Signs(_Composer):
         return out
 
     def intro(self) -> list[Paragraph]:
-        rows = [self.text("lagna_row").format(sign=i18n.sign(self.lagna, self.lang))]
+        rows = [fill(self.text("lagna_row"), self.lang, sign=i18n.sign(self.lagna, self.lang))]
         rows += [
-            self.text("planet_row").format(
+            fill(self.text("planet_row"), self.lang,
                 planet=self.planet(p), sign=i18n.sign(self.signs[p], self.lang), house=self.house_name(self.house(p))
             )
             for p in PLANETS
@@ -211,7 +213,7 @@ def reading(lagna: int, planets: dict[str, int], name: str, lang: str) -> Analys
         Section(id=sid, title=phrases()["titles"][sid][lang], paragraphs=writer.area(sid, first)) for sid in AREAS
     ]
     sections.append(Section(id="together", title=writer.text("titles", "together"), paragraphs=writer.together()))
-    closing = phrases()["text"]["closing"][lang].format(name=first)
+    closing = fill(phrases()["text"]["closing"][lang], lang, name=first)
     sections.append(Section(id="closing", title=phrases()["titles"]["closing"][lang],
                             paragraphs=[Paragraph(text=closing)]))  # fmt: skip
     return Analysis(sections=sections)

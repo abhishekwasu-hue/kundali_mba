@@ -3,8 +3,11 @@ import importlib
 from dataclasses import dataclass, field
 from datetime import date
 
-from . import cards
-from .contract import SECTION_IDS, Claim, Document, Rule, Section
+from backend.app.once import once, whole_cards
+from backend.findings.windows import settled_at
+
+from . import cards, suit
+from .contract import SECTION_IDS, Claim, Document, Rule, Section, dump
 from .rules import localise_source
 
 
@@ -16,8 +19,16 @@ class Ctx:
     lang: str                   # mr | hi | en
     as_of: date
     chart_style: str = "north"
-    settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets; track
+    settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets; track;
+    # complete (CompleteInputs) and activity: whom the text is for (suit.py)
     cache: dict = field(default_factory=dict)     # engine results shared between sections
+
+
+def settle_of(ctx: Ctx):
+    """How this report reads a dasha period: agreed with the plan of the standard report (findings.windows)."""
+    if "settle" not in ctx.cache:
+        ctx.cache["settle"] = settled_at(ctx.chart, ctx.as_of)
+    return ctx.cache["settle"]
 
 
 def modules(ctx: Ctx) -> dict[str, bool]:
@@ -42,10 +53,10 @@ def _localise(blocks: list, lang: str) -> None:
             _localise([*block.for_, *(r for r in block.against if isinstance(r, Rule))], lang)
 
 
-def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = False) -> Document:
+def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = False, whole: bool = False) -> Document:
     """`allow_missing` is for development only, while section modules are still being written. Otherwise every
     section that is switched on must be there; only "lalkitab" may return None (hidden while its sources are
-    pending)."""
+    pending). `whole`: the document as it is stored, with every repeat still in it; a reader gets once(document)."""
     on = modules(ctx)
     sections = []
     for section_id in SECTION_IDS:
@@ -64,6 +75,8 @@ def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = F
     for section in sections:
         _localise(section.blocks, ctx.lang)
     cards.attach(sections, ctx.lang)
-    cards.compact_repeats(sections, ctx.lang)
-    return Document(name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(), chart_style=ctx.chart_style,
-                    modules=on, sections=sections)
+    whole_cards(sections, ctx.lang)
+    suit.apply(ctx, sections)
+    document = Document(name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(), chart_style=ctx.chart_style,
+                        modules=on, sections=sections)
+    return document if whole else Document.model_validate(once(dump(document)))

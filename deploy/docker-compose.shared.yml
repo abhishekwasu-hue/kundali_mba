@@ -52,8 +52,9 @@ services:
       - ./deploy/nginx/shared.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./deploy/nginx/locations.inc:/etc/nginx/kundli/locations.inc:ro
     depends_on:
-      api: {condition: service_healthy}
-      web: {condition: service_healthy}
+      # restarted with them: nginx looks their addresses up only when it starts
+      api: {condition: service_healthy, restart: true}
+      web: {condition: service_healthy, restart: true}
     healthcheck:
       test: ["CMD", "nginx", "-t"]
       interval: 60s

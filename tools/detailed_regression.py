@@ -32,7 +32,7 @@ OUT = ROOT / "docs" / "review" / "samples" / "detailed" / "page_counts.md"
 LANGS = ("mr", "hi", "en")
 RANDOM = 300
 PDF_RANDOM = 7  # random births printed besides the dummies
-LOW, HIGH = 50, 80  # D3.6: a full-life report outside this is worth a look
+HIGH = 80  # D3.6: a full-life report over this is worth a look; no minimum, nothing is padded
 
 
 def people(random_count: int = RANDOM) -> list[dict]:
@@ -88,14 +88,14 @@ def report(results: list[dict]) -> str:
         f"- Births: {len({r['id'] for r in results})}, documents built and checked (3 languages): {len(results)}.",
         f"- Documents with a problem: {sum(bool(r['problems']) for r in results)}.",
         f"- Printed to PDF: {len(printed)}. A4 pages: {min(r['pages'] for r in printed)} to "
-        f"{max(r['pages'] for r in printed)}. A warning is raised under {LOW} or over {HIGH}.",
+        f"{max(r['pages'] for r in printed)}. A warning is raised over {HIGH}.",
         "",
         "| Birth | mr | hi | en |",
         "|---|---|---|---|",
     ]
     for i in dict.fromkeys(r["id"] for r in printed):
         by_lang = {r["lang"]: r["pages"] for r in printed if r["id"] == i}
-        cells = [f"{by_lang[x]}{'' if LOW <= by_lang[x] <= HIGH else ' (warning)'}" for x in LANGS]
+        cells = [f"{by_lang[x]}{'' if by_lang[x] <= HIGH else ' (warning)'}" for x in LANGS]
         lines.append(f"| {i} | {' | '.join(cells)} |")
     first = printed[0]["id"]
     one = {r["lang"]: r["sections"] for r in printed if r["id"] == first}
@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     for r in bad[:30]:
         print(f"{r['id']} {r['lang']}: {r['problems'][:5]}")
     for r in results:
-        if r["pages"] and not LOW <= r["pages"] <= HIGH:
+        if r["pages"] and r["pages"] > HIGH:
             print(f"warning: {r['id']} {r['lang']}: {r['pages']} pages")
     print(f"{len(results)} documents, {len(bad)} with problems, {sum(bool(r['pages']) for r in results)} printed")
     if printed and not bad:

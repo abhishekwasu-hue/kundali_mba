@@ -25,11 +25,11 @@ Put forward one delayed proposal yourself this week (for your house of self).
 
 Based on: lord of the house of self in the house of courage; Moon: Aries sign; Saturn: house of self; Venus: Cancer sign; Venus: unfriendly sign.
 
-## Career and work direction
+## Responsibilities and useful work
 
 <!-- section: career -->
 
-Asha, a hard start gives way to real value placed on your art and knowledge (Saturn, lord of your house of work, in the house of self; 36 bindus). Effort and good fortune work together, so doors to positions of trust can open (Saturn in the house of self). Choosing a purpose behind your job keeps motivation from fading. Protect one personal evening each week while work grows louder (Ketu Antardasha).
+Asha, a hard start gives way to real value placed on your art and knowledge (Saturn, lord of your house of work, in the house of self; 36 bindus). Effort and good fortune work together, so doors to positions of trust can open (Saturn in the house of self). Work with a sense of service or research may feel deeply worthwhile. Protect one personal evening each week while work grows louder (Ketu Antardasha).
 
 Share household duties by name so that the care of the home does not rest on you alone. Close your day with a brief list for tomorrow so that work does not follow you to bed.
 
@@ -45,7 +45,7 @@ Asha, ideas and intellect build your money, and the next generation may earn too
 
 Building a reserve can feel natural when you set money aside as soon as it arrives (Mercury in the house of intellect). Adjusting your method early saves effort here, so treat feedback as useful information (Jupiter in the house of wealth).
 
-Make a simple budgeting habit together with your children or students (for your house of wealth).
+Start recording expenses this month, and ask a qualified adviser before big decisions (Mercury in the house of intellect).
 
 Based on: lord of the house of wealth in the house of intellect; lord of the house of gains in the house of wealth; Mercury Mahadasha; house of wealth: Sarvashtakavarga strength; Jupiter: unfriendly sign.
 
@@ -53,19 +53,19 @@ Based on: lord of the house of wealth in the house of intellect; lord of the hou
 
 <!-- section: learning -->
 
-Asha, virtue and friendship stand out; with children, patience and expert advice can sometimes help (Mercury, lord of your house of intellect, in the house of intellect; 27 bindus). A sound education and caring roots give you lasting inner steadiness. Taking up one postponed repair at a time can turn frustration into satisfaction. Contentment improves when you finish enjoying one comfort before chasing another.
-> **What to watch:** Virtue and friendship stand out; with benefic support children come easily, otherwise patience and expert advice may help.
-> **Why the chart says so:** In your chart the ruler of house 5 sits in house 5 and Mercury sits in house 5, and this point is read from that. [BPHS 24, v. 53]
-> **In daily life:** For example, you may begin a course and find it hard to keep on.
-> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
-> **What you can do:** Note new ideas and discuss family planning openly with a qualified doctor. You can reserve a fixed time every day for study. You can talk with children or students patiently and regularly.
-> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
-> Your choices and habits play a large part in the direction this area takes.
-
+Asha, you can move ahead with confidence on thinking, study and creative work (Mercury, lord of your house of intellect, in the house of intellect; 27 bindus). A sound education and caring roots give you lasting inner steadiness. Taking up one postponed repair at a time can turn frustration into satisfaction. Contentment improves when you finish enjoying one comfort before chasing another.
 
 Regular study hours help your bright ideas mature into work you can show (Mercury in the house of intellect). Study at home, especially of something meaningful, brings deep satisfaction.
 
 Note new ideas and discuss family planning openly with a qualified doctor (for your house of intellect).
+> **What to watch:** This side has a little less support in the chart, so give it somewhat more attention.
+> **Why the chart says so:** In your chart the ruler of house 5 sits in house 5 and Mercury sits in house 5, and this point is read from that. [BPHS 24, v. 53]
+> **In daily life:** For example, you may begin a course and find it hard to keep on.
+> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
+> **What you can do:** Note new ideas and discuss family planning openly with a qualified doctor. You can reserve a fixed time every day for study.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Based on: lord of the house of home and comfort in the house of home and comfort; Mars: house of home and comfort; Rahu: house of home and comfort; house of intellect: Sarvashtakavarga strength; Jupiter passing through the house of home and comfort.
 
@@ -73,7 +73,7 @@ Based on: lord of the house of home and comfort in the house of home and comfort
 
 <!-- section: family -->
 
-Asha, home, honour and good sense flourish, and you suit the adviser's role with harmony in marriage (Sun, lord of your house of home and comfort, in the house of home and comfort; 25 bindus). The support seen under "Learning and education" serves this area as well (lord of the house of home and comfort in the house of home and comfort). Putting clear limits on others' demands helps your own reserves refill. Check documents and upkeep regularly to keep your living arrangements running smoothly (Sun in the house of home and comfort).
+Asha, your habits decide the result where home and peace of mind is concerned (Sun, lord of your house of home and comfort, in the house of home and comfort; 25 bindus). The support seen under "Learning and education" serves this area as well (lord of the house of home and comfort in the house of home and comfort). Putting clear limits on others' demands helps your own reserves refill. Check documents and upkeep regularly to keep your living arrangements running smoothly (Sun in the house of home and comfort).
 
 You have fine potential here, and a regular practice helps it show up on ordinary days too (Mercury in the house of intellect). Your effort in this field tends to be well organised, and others may rely on your judgement (Sun in the house of home and comfort).
 
@@ -81,23 +81,23 @@ Keep one evening a week fully for your family (Sun in the house of home and comf
 
 Based on: lord of the house of home and comfort in the house of home and comfort, as seen earlier; Moon: house of spending and rest; house of home and comfort: Sarvashtakavarga strength; Mercury: exalted; Sun: moolatrikona.
 
-## Marriage and partnership
+## Close ties and companionship
 
 <!-- section: partnership -->
 
-Asha, contentment lasts when both keep some independence indoors (Mars, lord of your house of partnership, in the house of home and comfort; 27 bindus). Set aside regular time with your partner that is free from work talk (Mars in the house of home and comfort). Cooperation works especially well for you here, so invite partners into your plans (Mars in the house of home and comfort). You can put fierce concentration into this area while still leaving room for other voices (Mars in the house of home and comfort).
-> **What to watch:** Truthfulness, intelligence and faith show, and your partner may want independence at home.
+Asha, contentment lasts when both keep some independence indoors (Mars, lord of your house of partnership, in the house of home and comfort; 27 bindus). Listening fully before you respond helps you keep both business and personal ties healthy (Mars in the house of home and comfort). Cooperation works especially well for you here, so invite partners into your plans (Mars in the house of home and comfort). You can put fierce concentration into this area while still leaving room for other voices (Mars in the house of home and comfort).
+> **What to watch:** This side has a little less support in the chart, so give it somewhat more attention.
 > **Why the chart says so:** In your chart the ruler of house 7 sits in house 4 and Mars looks at house 7, and this point is read from that. [BPHS 24, v. 76]
-> **In daily life:** For example, unspoken expectations may create distance with a partner.
+> **In daily life:** For example, an unspoken expectation may lead to a misunderstanding with someone close.
 > **What it can reduce or delay:** This can delay understanding and trust in shared matters.
-> **What you can do:** Respect your partner's own sphere of decisions and keep dental check-ups. You can agree the terms of a partnership in writing at the start. You can hear your partner out fully without interrupting.
+> **What you can do:** You can agree the terms of a partnership in writing at the start. Be content with what was done today and keep the mind light.
 > **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
 > Your choices and habits play a large part in the direction this area takes.
 
 
 Creative daring can turn an ordinary event into a memorable success.
 
-Respect your partner's own sphere of decisions and keep up dental check-ups (for your house of partnership).
+Do not hesitate to ask for help, and keep a list of the people to call close by.
 
 Based on: house of partnership: Sarvashtakavarga strength; Mars: friendly sign; Mars close to the Sun; Mars: Leo sign; birth time still to be confirmed.
 
@@ -133,29 +133,15 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 <!-- section: question_1 -->
 
-On money and savings, your chart is behind you; keep up a record of spending and a fixed saving (Mercury in the house of intellect). Keep building the skill (Mercury is weaker in the navamsa chart). You can expect backing from this side (the point count of your house of gains is good). Snags tend to soften sooner (your house of wealth has a gentle influence on it).
-> **What is weak:** Keep building the skill (Mercury is weaker in the navamsa chart).
-> **Why the chart says so:** This point comes from the calculation of the planetary positions in your chart.
-> **In daily life:** For example, an early success may need extra care to keep.
-> **What it can reduce or delay:** This can delay the point where the result becomes steady.
-> **What you can do:** You can build one work skill through regular practice. You can review your progress once a month and choose the next step.
-> **What improves it over time:** As practice and experience grow, this side steadily becomes stronger.
-> One small step taken today lays the ground for later progress.
+Asha, no dates are given for this matter at this age; give your attention to what brings you joy and contentment. Spend a little time each day in open talk with the people close to you. Pass your experience and memories on to the next generation by writing or telling them.
 
-
-No period stands out for money and savings in the next five years; review again around December 2026. Go slower on money and savings through January 2027 - June 2027; January 2030 - May 2030.
-
-Read what follows with your situation (Homemaker; a goal of Financial stability, Family harmony) in mind (Mercury, lord of your house of wealth, in the house of intellect). Strength for this plan comes through income, friends and wishes fulfilled (Jupiter, lord of your house of gains, in the house of wealth); some things will work in this stretch and others will have to wait (Mercury Mahadasha – Ketu Antardasha).
-
-Start a simple budgeting habit with your children or students (Mercury in the house of intellect).
-
-Based on: navamsa chart: Mercury; house of gains: Ashtakavarga points; influences on the house of wealth; timing from Mercury Mahadasha – Venus Antardasha, Mercury Mahadasha – Sun Antardasha with Jupiter and Saturn transits.
+Keep important papers in one place and let someone you trust know where they are.
 
 ## Your next 12 months
 
 <!-- section: plan_12m -->
 
-December 2026: a time to prepare and plan, with the main weight on thinking, study and matters of children; also money, savings and family talk (On 22 December 2026, Mercury Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha is running; From 26 December 2026, Mercury Mahadasha – Venus Antardasha – Venus Pratyantar dasha begins).
+December 2026: a time to prepare and plan, with the main weight on thinking, study and creative work; also money, savings and family talk (On 22 December 2026, Mercury Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha is running; From 26 December 2026, Mercury Mahadasha – Venus Antardasha – Venus Pratyantar dasha begins).
 
 January 2027: this month brings up courage, contacts and your own effort; your energy, confidence and way of being; also daily work, service and routine; a time to prepare and plan (Mercury Mahadasha – Venus Antardasha – Venus Pratyantar dasha).
 
@@ -169,15 +155,15 @@ May 2027: a time to prepare and plan, with the main weight on courage, contacts 
 
 June 2027: this month brings up courage, contacts and your own effort; your energy, confidence and way of being; also daily work, service and routine; a time to prepare and plan (Mercury Mahadasha – Venus Antardasha – Venus Pratyantar dasha; From 16 June 2027, Mercury Mahadasha – Venus Antardasha – Sun Pratyantar dasha begins).
 
-July 2027: a time to prepare and plan; set time aside for home, mother and peace of mind (Mercury Mahadasha – Venus Antardasha – Sun Pratyantar dasha).
+July 2027: a time to prepare and plan; set time aside for home and peace of mind (Mercury Mahadasha – Venus Antardasha – Sun Pratyantar dasha).
 
-August 2027: a time to prepare and plan; things to attend to are home, mother and peace of mind (Mercury Mahadasha – Venus Antardasha – Sun Pratyantar dasha; From 7 August 2027, Mercury Mahadasha – Venus Antardasha – Moon Pratyantar dasha begins).
+August 2027: a time to prepare and plan; things to attend to are home and peace of mind (Mercury Mahadasha – Venus Antardasha – Sun Pratyantar dasha; From 7 August 2027, Mercury Mahadasha – Venus Antardasha – Moon Pratyantar dasha begins).
 
 September 2027: for spending, rest and quiet time; also courage, contacts and your own effort, a time to prepare and plan (Mercury Mahadasha – Venus Antardasha – Moon Pratyantar dasha).
 
 October 2027: a time to prepare and plan, with the main weight on spending, rest and quiet time; also courage, contacts and your own effort (Mercury Mahadasha – Venus Antardasha – Moon Pratyantar dasha).
 
-November 2027: this month brings up home, mother and peace of mind; partner, partnerships and agreements; also spending, rest and quiet time; a time to prepare and plan (Mercury Mahadasha – Venus Antardasha – Mars Pratyantar dasha).
+November 2027: this month brings up home and peace of mind; close ties, partnerships and agreements; also spending, rest and quiet time; a time to prepare and plan (Mercury Mahadasha – Venus Antardasha – Mars Pratyantar dasha).
 
 ## Coming years
 
@@ -185,15 +171,15 @@ November 2027: this month brings up home, mother and peace of mind; partner, par
 
 December 2026 to October 2029: a time to prepare and plan; plan around courage, contacts and your own effort; your energy, confidence and way of being; also daily work, service and routine (Mercury Mahadasha – Venus Antardasha).
 
-October 2029 to September 2030: a time to prepare and plan; home, mother and peace of mind come to the front (Mercury Mahadasha – Sun Antardasha).
+October 2029 to September 2030: a time to prepare and plan; home and peace of mind come to the front (Mercury Mahadasha – Sun Antardasha).
 
 September 2030 to February 2032: for spending, rest and quiet time; also courage, contacts and your own effort, a time to prepare and plan (Mercury Mahadasha – Moon Antardasha).
 
-February 2032 to May 2032: a time to prepare and plan, and attention turns to home, mother and peace of mind; partner, partnerships and agreements; also spending, rest and quiet time (Mercury Mahadasha – Mars Antardasha).
+February 2032 to May 2032: a time to prepare and plan, and attention turns to home and peace of mind; close ties, partnerships and agreements; also spending, rest and quiet time (Mercury Mahadasha – Mars Antardasha).
 
-May 2032 to January 2033: home, mother and peace of mind; partner, partnerships and agreements; also spending, rest and quiet time matter most; a favourable time to move ahead (Mercury Mahadasha – Mars Antardasha).
+May 2032 to January 2033: home and peace of mind; close ties, partnerships and agreements; also spending, rest and quiet time matter most; a favourable time to move ahead (Mercury Mahadasha – Mars Antardasha).
 
-January 2033 to August 2035: a favourable time to move ahead; plan around home, mother and peace of mind (Mercury Mahadasha – Rahu Antardasha).
+January 2033 to August 2035: a favourable time to move ahead; plan around home and peace of mind (Mercury Mahadasha – Rahu Antardasha).
 
 August 2035 to November 2037 [continues]: a time to prepare and plan; money, savings and family talk; change, research and shared money; also income, friends and wishes fulfilled come to the front (Mercury Mahadasha – Jupiter Antardasha).
 
@@ -211,7 +197,7 @@ Long-held wishes move towards completion (Saturn now in your house of gains, at 
 
 ### Venus: an important planet for you now
 
-Getting on with colleagues pays (Venus now in your house of service and routine, at 19.89 degrees of the Libra sign, its own dasha period). Cut down sweets and clear one misunderstanding with a colleague (for Venus).
+Do a little each day of what you enjoy, such as reading, devotional songs or gardening. Teach someone a skill you know well, for it brings contentment.
 
 Based on: Jupiter: placed in the house of wealth, rules the house of transformation and house of gains; Saturn: placed in the house of self, rules the house of fortune and house of work; Venus: placed in the house of courage, rules the house of self and house of service and routine; Sun: house of transformation; Moon: house of self; Mars: house of home and comfort; Mercury: house of transformation; Rahu: house of fortune; Ketu: house of courage.
 
@@ -220,7 +206,7 @@ Based on: Jupiter: placed in the house of wealth, rules the house of transformat
 | Planet | Where it is now | What it means for you |
 | --- | --- | --- |
 | Sun | Sagittarius 6.14, house of transformation | This is a time to review rather than to risk. |
-| Moon | Taurus 10.15, house of self | You feel tender and it shows on your face for a couple of days. |
+| Moon | Taurus 10.15, house of self | Get in touch with old friends at least once a week. |
 | Mars | Leo 14.02, house of home and comfort | Quarrels and a heated air at home are possible, so hold steady. |
 | Mercury | Sagittarius 0.23, house of transformation | Good days for inquiry, research and finding what is hidden. |
 | Rahu | Capricorn 29.12, house of fortune | A long trip or study chance may come. |
@@ -230,13 +216,13 @@ Based on: Jupiter: placed in the house of wealth, rules the house of transformat
 
 | Date | Planet | What happens | Details |
 | --- | --- | --- | --- |
-| 2 June 2026 - 31 October 2026 | Jupiter | similar stretch before | your partner, relationships and comforts |
+| 2 June 2026 - 31 October 2026 | Jupiter | similar stretch before | Wait a day before a big decision and talk with someone you trust. |
 | 2 September 2026 - 6 November 2026 | Venus | similar stretch before | daily work, service and routine |
 | 22 November 2026 - 2 January 2027 | Venus | that stretch returns | daily work, service and routine |
 | 25 December 2026 | Mars | over your birth Sun at 14.64° | Leo, house of home and comfort |
 | 10 January 2027 | Mars | retrograde at 16.19° | Leo, house of home and comfort |
 | 25 January 2027 | Jupiter | enters a sign | Cancer, house of courage |
-| 25 January 2027 - 26 June 2027 | Jupiter | that stretch returns | your partner, relationships and comforts |
+| 25 January 2027 - 26 June 2027 | Jupiter | that stretch returns | Divide the day's tasks into small parts and rest a little between them. |
 | 26 January 2027 | Mars | over your birth Sun at 14.64° | Leo, house of home and comfort |
 | 10 March 2027 | Mars | enters a sign | Cancer, house of courage |
 | 1 April 2027 | Mars | direct at 26.69° | Cancer, house of courage |

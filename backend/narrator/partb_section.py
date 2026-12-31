@@ -6,21 +6,23 @@ tables: [{caption, head, rows, marked}], link}. Every value comes from the same 
 of the report; dates are the periods' own. Scores and factors of a yoga stay internal (A5).
 """
 
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path
 
 import yaml
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, planet_strength
 from backend.findings.windows import window_horizon
+from backend.i18n.inflect import fill
 from backend.narrator import depth_section, guidance
 from backend.narrator.composer import _Composer, capital, fingerprint, window_text
 from backend.narrator.qa import Facts
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
 from backend.narrator.wording import because, variant
+from engine.audience import reader_of
 from engine.constants import SEVEN
 from engine.models import Chart
 from engine.partb import PartB, compute_part_b
@@ -51,13 +53,19 @@ class _Writer:
         self.chart, self.report, self.lang, self.b = chart, report, lang, partb
         self.today = report.as_of
         self.trace: Trace | None = None
+        self.person = Person(first_name="-")
+
+    @cached_property
+    def fit(self) -> audience.Filter:
+        return audience.Filter(reader_of(self.chart.birth.birth_date, self.today, self.person.life,
+                                         self.person.activity), self.lang)  # fmt: skip
 
     def say(self, *path, **values) -> str:
         node = phrases()
         for key in path:
             node = node[key]
         text = node[self.lang]
-        return text.format(**values) if values else text
+        return fill(text, self.lang, **values) if values else text
 
     def p(self, planet: str) -> str:
         return i18n.planet(planet, self.lang)
@@ -88,9 +96,11 @@ class _Writer:
     def next_window(self) -> tuple[str, str, str] | None:
         """(phrase, matter, printed dates) of the earliest favourable window of the areas, from the one window
         function. A window that has already begun is never introduced as the next one."""
-        writer = _Composer(self.chart, self.report, Person(first_name="-"), self.lang)
+        writer = _Composer(self.chart, self.report, self.person, self.lang)
         found = []
         for order, kind in enumerate(SUMMARY_MATTERS):
+            if kind == "marriage" and not (writer.reader.may_marry or writer.reader.married):
+                continue  # not raised unasked
             if ahead := [t for t in writer.type_windows(kind)[0] if t.end > self.today]:
                 first = min(ahead, key=lambda t: (t.start, t.end))
                 found.append((max(first.start, self.today), order, kind, first))
@@ -112,11 +122,13 @@ class _Writer:
         return [self._strength(i, h) for i, h in enumerate(ranked)]
 
     def _strength(self, i: int, house: int) -> str:
-        meaning = phrases()["houses"][house - 1][self.lang]
+        meaning = self.fit.terms(phrases()["houses"][house - 1][self.lang])
         meaning = meaning[:1].lower() + meaning[1:] if self.lang == "en" else meaning
         text = phrases()["summary"]["strength"][i][self.lang]
         h = i18n.house(house, self.lang)
-        return self.placed(lord_of(self.chart, house), text.format(h=h, meaning=meaning))
+        if not self.fit.fits(h, reading=True):  # money is not what the second and the twelfth house say to a child
+            h = self.say("summary", "young_house", house)
+        return self.placed(lord_of(self.chart, house), fill(text, self.lang, h=h, meaning=meaning))
 
     def birth_line(self) -> str:
         """Without a birth time only what holds all day is named, as in the panchang table below it."""
@@ -167,19 +179,22 @@ class _Writer:
         that placement in brackets."""
         house = guidance.ACTION_HOUSES[area]
         lord, placed, found, text = guidance.house_step(self.chart, house, self.lang, fingerprint(self.chart))
-        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
+        reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
-        line = because(text or self.say("summary", "action", area), reason, self.lang)
+        rules = found.get("rule_ids", []) if text else []
+        if not (text and self.fit.fits(text)):  # the area's own step, or what is advised at the reader's age
+            text = self.fit.text(self.say("summary", "action", area))
+        line = because(text, reason, self.lang)
         if self.trace is not None:
             self.trace.add(line, [f"c.house.{house}.lord.{lord}", f"c.house.{house}.lord_in.{placed}"],
-                           found.get("rule_ids", []) if text else [])  # fmt: skip
+                           rules)  # fmt: skip
         return line
 
     def placed(self, planet: str, text: str) -> str:
         """`text`, then where the planet it turns on stands (change order 11, S10)."""
         base = self.chart.moon_sign if self.chart.time_dependent else self.chart.houses[0].sign
         house = (self.chart.planets[planet].sign - base) % 12 + 1
-        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
+        reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(planet), placed=i18n.house(house, self.lang))  # fmt: skip
         line = because(text, reason, self.lang)
         if self.trace is not None:
@@ -255,6 +270,8 @@ class _Writer:
         d, lang = self.b.divisional, self.lang
         groups, tables = [], []
         for name, varga in (("d9", d.d9), ("d10", d.d10)):
+            if name == "d10" and not self.fit.reader.works:  # as the career chapter
+                continue
             facts = self.say("vargas", f"{name}_lagna", sign=i18n.sign(varga.lagna, lang), p=self.p(varga.lagna_lord),
                              h=self.n(varga.lagna_lord_house)).rstrip(".।")  # fmt: skip
             if name == "d10":
@@ -483,10 +500,12 @@ INTERPRETIVE = ("summary", "birth_time", "vargas", "doshas", "dasha_life")
 
 def build(
     chart: Chart, report: Report, lang: str, yoga_rows: list[dict], source, vastu: bool = False,
-    trace: Trace | None = None,
+    trace: Trace | None = None, person: Person | None = None,
 ) -> dict:  # fmt: skip
-    """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place."""
+    """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place. `person`: whose age
+    and family decide which matters are dated."""
     writer = _Writer(chart, report, lang, compute_part_b(chart, report.as_of))
+    writer.person = person or writer.person
     writer.trace = trace
     writer.yoga_rows(yoga_rows, source)
     blocks = [writer.summary(), writer.birth_time(), writer.panchang(), writer.houses(), writer.vargas(),

@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.i18n.inflect import fill
 
 from ..contract import KV, Section
 
@@ -25,7 +26,7 @@ def say(section: str, lang: str, *path, **values) -> str:
     for key in path:
         node = node[key]
     text = node[lang]
-    return text.format(**values) if values else text
+    return fill(text, lang, **values) if values else text
 
 
 def intro(section: str, lang: str) -> list[str]:

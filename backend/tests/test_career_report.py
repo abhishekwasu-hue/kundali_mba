@@ -23,7 +23,8 @@ CHARTS = 6
 
 @cache
 def built(n: int, lang: str):
-    birth = ic.births(CHARTS, 13)[n]
+    # of working age: someone past it is not read for a career (backend/audience.py, test_audience.py)
+    birth = [b for b in ic.births(40, 13) if b["birth_date"].year >= 1970][n]
     data, chart, transits, report = samples.computed(birth, lang)
     trace = Trace()
     part1 = build_part1(chart, transits, report, lang, person=person_of(data), trace=trace)

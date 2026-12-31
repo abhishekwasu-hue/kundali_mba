@@ -2761,7 +2761,7 @@ Domain: learning. Practice: none. Factor ids: 2, such as c.transit.jupiter.unfav
 
 Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.combust, c.venus.combust.
 
-- term: शुक्र अस्त है, यानी सूर्य के पास होने से रिश्ते, सुख-सुविधा और संतुलन के विषय में फल मिले-जुले मिलते हैं।
+- term: शुक्र अस्त है, यानी सूर्य के पास होने से रिश्तों, सुख-सुविधा और संतुलन के विषय में फल मिले-जुले मिलते हैं।
   - en: Venus is combust, that is close to the Sun, so results in relationships, comfort and balance come mixed.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2780,7 +2780,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.
 
 Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.war.lost, c.venus.war.lost.
 
-- term: शुक्र ग्रह-युद्ध में पिछड़ा है, यानी पास के ग्रह से रिश्ते, सुख-सुविधा और संतुलन का बल घट गया है।
+- term: शुक्र ग्रह-युद्ध में पिछड़ा है, यानी पास के ग्रह से रिश्तों, सुख-सुविधा और संतुलन का बल घट गया है।
   - en: Venus has lost a planetary war, so a close planet has taken some strength from relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2799,7 +2799,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.
 
 Domain: relationship. Practice: rm.venus. Factor ids: 5, such as c.career.venus.d9.debilitated, c.career.venus.dignity.debilitated, c.venus.dignity.debilitated.
 
-- term: शुक्र कमज़ोर राशि से जुड़ा है, यानी रिश्ते, सुख-सुविधा और संतुलन के लिए अधिक सहारा और अभ्यास चाहिए।
+- term: शुक्र कमज़ोर राशि से जुड़ा है, यानी रिश्तों, सुख-सुविधा और संतुलन के लिए अधिक सहारा और अभ्यास चाहिए।
   - en: Venus is linked with a weak sign, so relationships, comfort and balance need more support and practice.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2818,7 +2818,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 5, such as c.career.venus.
 
 Domain: relationship. Practice: rm.venus. Factor ids: 8, such as c.venus.aspects, c.venus.dasha_in_life, c.venus.house.dusthana.
 
-- term: शुक्र कम बल वाला है, यानी रिश्ते, सुख-सुविधा और संतुलन के फल कम, देर से या ज़्यादा प्रयास के बाद मिलते हैं।
+- term: शुक्र कम बल वाला है, यानी रिश्तों, सुख-सुविधा और संतुलन के फल कम, देर से या ज़्यादा प्रयास के बाद मिलते हैं।
   - en: Venus is low in strength, so results in relationships, comfort and balance come reduced, late or after more effort.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2837,7 +2837,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 8, such as c.venus.aspects
 
 Domain: relationship. Practice: none. Factor ids: 5, such as c.career.venus.avastha.mrita, c.career.venus.avastha.vriddha, c.venus.avastha.
 
-- term: शुक्र धीमी अवस्था में है, यानी रिश्ते, सुख-सुविधा और संतुलन के विषय में पूरी ताक़त से फल नहीं देता।
+- term: शुक्र धीमी अवस्था में है, यानी रिश्तों, सुख-सुविधा और संतुलन के विषय में पूरी ताक़त से फल नहीं देता।
   - en: Venus is in a slow state, so it does not give its full result in relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2875,7 +2875,7 @@ Domain: relationship. Practice: none. Factor ids: 3, such as ad.jupiter.venus.9,
 
 Domain: relationship. Practice: rm.venus. Factor ids: 33, such as ad.jupiter.venus.10, ad.jupiter.venus.6, ad.jupiter.venus.7.
 
-- term: शुक्र की अंतर्दशा में कुंडली की स्थिति के कारण रिश्ते, सुख-सुविधा और संतुलन के विषय में अधिक धैर्य चाहिए।
+- term: शुक्र की अंतर्दशा में कुंडली की स्थिति के कारण रिश्तों, सुख-सुविधा और संतुलन के विषय में अधिक धैर्य चाहिए।
   - en: In the sub-period of Venus, its place in your chart calls for more patience with relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2894,7 +2894,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 33, such as ad.jupiter.ven
 
 Domain: relationship. Practice: rm.venus. Factor ids: 2, such as md.venus.3, md.venus.4.
 
-- term: शुक्र की महादशा के दौर में आपकी कुंडली के अनुसार रिश्ते, सुख-सुविधा और संतुलन पर ख़ास ध्यान देना होता है।
+- term: शुक्र की महादशा के दौर में आपकी कुंडली के अनुसार रिश्तों, सुख-सुविधा और संतुलन पर ख़ास ध्यान देना होता है।
   - en: During the main period of Venus, your chart asks for special attention to relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2913,7 +2913,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as md.venus.3, md.
 
 Domain: relationship. Practice: none. Factor ids: 5, such as pd.ketu.venus, pd.mars.venus, pd.mercury.venus.
 
-- term: शुक्र की प्रत्यंतर दशा कुछ हफ़्तों का छोटा चरण है, जहाँ रिश्ते, सुख-सुविधा और संतुलन की परख होती है।
+- term: शुक्र की प्रत्यंतर दशा कुछ हफ़्तों का छोटा चरण है, जहाँ रिश्तों, सुख-सुविधा और संतुलन की परख होती है।
   - en: The minor period of Venus is a short stretch of weeks that tests relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2932,7 +2932,7 @@ Domain: relationship. Practice: none. Factor ids: 5, such as pd.ketu.venus, pd.m
 
 Domain: relationship. Practice: none. Factor ids: 4, such as ph.venus.03.2, ph.venus.06.2, ph.venus.07.2.
 
-- term: आपकी कुंडली में शुक्र जिस भाव में है, वहाँ से रिश्ते, सुख-सुविधा और संतुलन के विषय में कुछ अधिक सावधानी सुझाई जाती है।
+- term: आपकी कुंडली में शुक्र जिस भाव में है, वहाँ से रिश्तों, सुख-सुविधा और संतुलन के विषय में कुछ अधिक सावधानी सुझाई जाती है।
   - en: The house where Venus sits in your chart suggests a little more care with relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2951,7 +2951,7 @@ Domain: relationship. Practice: none. Factor ids: 4, such as ph.venus.03.2, ph.v
 
 Domain: relationship. Practice: none. Factor ids: 7, such as ps.venus.aquarius.2, ps.venus.aries.2, ps.venus.cancer.2.
 
-- term: शुक्र जिस राशि में है उसके स्वभाव से रिश्ते, सुख-सुविधा और संतुलन के विषय में संतुलन सीखना पड़ता है।
+- term: शुक्र जिस राशि में है उसके स्वभाव से रिश्तों, सुख-सुविधा और संतुलन के विषय में संतुलन सीखना पड़ता है।
   - en: The nature of the sign that holds Venus asks you to learn balance in relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2970,7 +2970,7 @@ Domain: relationship. Practice: none. Factor ids: 7, such as ps.venus.aquarius.2
 
 Domain: relationship. Practice: none. Factor ids: 2, such as c.career.functional.venus.malefic, c.career.functional.venus.maraka.
 
-- term: आपके लग्न के लिए शुक्र चुनौती देने वाला ग्रह माना जाता है, इसलिए रिश्ते, सुख-सुविधा और संतुलन में सजग रहना उपयोगी है।
+- term: आपके लग्न के लिए शुक्र चुनौती देने वाला ग्रह माना जाता है, इसलिए रिश्तों, सुख-सुविधा और संतुलन में सजग रहना उपयोगी है।
   - en: For your rising sign Venus counts as a testing planet, so it helps to stay alert about relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2989,7 +2989,7 @@ Domain: relationship. Practice: none. Factor ids: 2, such as c.career.functional
 
 Domain: relationship. Practice: none. Factor ids: 2, such as c.career.varga.venus.d1_debilitated_d9_exalted, c.career.varga.venus.d1_exalted_d9_debilitated.
 
-- term: शुक्र राशि कुंडली और नवांश में अलग बल का है, इसलिए रिश्ते, सुख-सुविधा और संतुलन के फल बदलते रह सकते हैं।
+- term: शुक्र राशि कुंडली और नवांश में अलग बल का है, इसलिए रिश्तों, सुख-सुविधा और संतुलन के फल बदलते रह सकते हैं।
   - en: Venus has unlike strength in the birth chart and the Navamsha, so results in relationships, comfort and balance may vary.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -3008,7 +3008,7 @@ Domain: relationship. Practice: none. Factor ids: 2, such as c.career.varga.venu
 
 Domain: relationship. Practice: none. Factor ids: 2, such as c.transit.venus.unfavourable, c.transit.venus.vedha.
 
-- term: अभी के गोचर में शुक्र ऐसी जगह है जो रिश्ते, सुख-सुविधा और संतुलन पर कुछ दबाव डालती है।
+- term: अभी के गोचर में शुक्र ऐसी जगह है जो रिश्तों, सुख-सुविधा और संतुलन पर कुछ दबाव डालती है।
   - en: In the present transits Venus is in a place that puts some pressure on relationships, comfort and balance.
 - daily: उदाहरण के लिए, पसंद की चीज़ पर अचानक खर्च या रिश्ते में ग़लतफ़हमी हो सकती है।
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -3293,7 +3293,7 @@ Domain: effort. Practice: none. Factor ids: 44, such as c.transit.saturn.unfavou
 
 Domain: mind. Practice: rm.rahu. Factor ids: 5, such as c.career.rahu.d9.debilitated, c.career.rahu.dignity.debilitated, c.rahu.dignity.debilitated.
 
-- term: राहु कमज़ोर राशि से जुड़ा है, यानी महत्वाकांक्षा और नए रास्ते के लिए अधिक सहारा और अभ्यास चाहिए।
+- term: राहु कमज़ोर राशि से जुड़ा है, यानी महत्वाकांक्षा और नए रास्तों के लिए अधिक सहारा और अभ्यास चाहिए।
   - en: Rahu is linked with a weak sign, so ambition and unfamiliar paths need more support and practice.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3312,7 +3312,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 5, such as c.career.rahu.d9.debilit
 
 Domain: mind. Practice: rm.rahu. Factor ids: 12, such as c.career.rahu.combust, c.career.rahu.war.lost, c.rahu.aspects.
 
-- term: राहु कम बल वाला है, यानी महत्वाकांक्षा और नए रास्ते के फल कम, देर से या ज़्यादा प्रयास के बाद मिलते हैं।
+- term: राहु कम बल वाला है, यानी महत्वाकांक्षा और नए रास्तों के फल कम, देर से या ज़्यादा प्रयास के बाद मिलते हैं।
   - en: Rahu is low in strength, so results in ambition and unfamiliar paths come reduced, late or after more effort.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3331,7 +3331,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 12, such as c.career.rahu.combust, 
 
 Domain: mind. Practice: none. Factor ids: 5, such as c.career.rahu.avastha.mrita, c.career.rahu.avastha.vriddha, c.rahu.avastha.
 
-- term: राहु धीमी अवस्था में है, यानी महत्वाकांक्षा और नए रास्ते के विषय में पूरी ताक़त से फल नहीं देता।
+- term: राहु धीमी अवस्था में है, यानी महत्वाकांक्षा और नए रास्तों के विषय में पूरी ताक़त से फल नहीं देता।
   - en: Rahu is in a slow state, so it does not give its full result in ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3369,7 +3369,7 @@ Domain: mind. Practice: none. Factor ids: 11, such as ad.jupiter.rahu.1, ad.jupi
 
 Domain: mind. Practice: rm.rahu. Factor ids: 30, such as ad.jupiter.rahu.5, ad.jupiter.rahu.7, ad.jupiter.rahu.8.
 
-- term: राहु की अंतर्दशा में कुंडली की स्थिति के कारण महत्वाकांक्षा और नए रास्ते के विषय में अधिक धैर्य चाहिए।
+- term: राहु की अंतर्दशा में कुंडली की स्थिति के कारण महत्वाकांक्षा और नए रास्तों के विषय में अधिक धैर्य चाहिए।
   - en: In the sub-period of Rahu, its place in your chart calls for more patience with ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3388,7 +3388,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 30, such as ad.jupiter.rahu.5, ad.j
 
 Domain: mind. Practice: rm.rahu. Factor ids: 2, such as md.rahu.2, md.rahu.3.
 
-- term: राहु की महादशा के दौर में आपकी कुंडली के अनुसार महत्वाकांक्षा और नए रास्ते पर ख़ास ध्यान देना होता है।
+- term: राहु की महादशा के दौर में आपकी कुंडली के अनुसार महत्वाकांक्षा और नए रास्तों पर ख़ास ध्यान देना होता है।
   - en: During the main period of Rahu, your chart asks for special attention to ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3407,7 +3407,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 2, such as md.rahu.2, md.rahu.3.
 
 Domain: mind. Practice: none. Factor ids: 9, such as pd.jupiter.rahu, pd.ketu.rahu, pd.mars.rahu.
 
-- term: राहु की प्रत्यंतर दशा कुछ हफ़्तों का छोटा चरण है, जहाँ महत्वाकांक्षा और नए रास्ते की परख होती है।
+- term: राहु की प्रत्यंतर दशा कुछ हफ़्तों का छोटा चरण है, जहाँ महत्वाकांक्षा और नए रास्तों की परख होती है।
   - en: The minor period of Rahu is a short stretch of weeks that tests ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3426,7 +3426,7 @@ Domain: mind. Practice: none. Factor ids: 9, such as pd.jupiter.rahu, pd.ketu.ra
 
 Domain: mind. Practice: none. Factor ids: 12, such as ph.rahu.01.2, ph.rahu.02.2, ph.rahu.03.2.
 
-- term: आपकी कुंडली में राहु जिस भाव में है, वहाँ से महत्वाकांक्षा और नए रास्ते के विषय में कुछ अधिक सावधानी सुझाई जाती है।
+- term: आपकी कुंडली में राहु जिस भाव में है, वहाँ से महत्वाकांक्षा और नए रास्तों के विषय में कुछ अधिक सावधानी सुझाई जाती है।
   - en: The house where Rahu sits in your chart suggests a little more care with ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3445,7 +3445,7 @@ Domain: mind. Practice: none. Factor ids: 12, such as ph.rahu.01.2, ph.rahu.02.2
 
 Domain: mind. Practice: none. Factor ids: 2, such as c.career.functional.rahu.malefic, c.career.functional.rahu.maraka.
 
-- term: आपके लग्न के लिए राहु चुनौती देने वाला ग्रह माना जाता है, इसलिए महत्वाकांक्षा और नए रास्ते में सजग रहना उपयोगी है।
+- term: आपके लग्न के लिए राहु चुनौती देने वाला ग्रह माना जाता है, इसलिए महत्वाकांक्षा और नए रास्तों में सजग रहना उपयोगी है।
   - en: For your rising sign Rahu counts as a testing planet, so it helps to stay alert about ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3464,7 +3464,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.functional.rahu.ma
 
 Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.rahu.d1_debilitated_d9_exalted, c.career.varga.rahu.d1_exalted_d9_debilitated.
 
-- term: राहु राशि कुंडली और नवांश में अलग बल का है, इसलिए महत्वाकांक्षा और नए रास्ते के फल बदलते रह सकते हैं।
+- term: राहु राशि कुंडली और नवांश में अलग बल का है, इसलिए महत्वाकांक्षा और नए रास्तों के फल बदलते रह सकते हैं।
   - en: Rahu has unlike strength in the birth chart and the Navamsha, so results in ambition and unfamiliar paths may vary.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.
@@ -3483,7 +3483,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.rahu.d1_debi
 
 Domain: mind. Practice: none. Factor ids: 44, such as c.transit.rahu.unfavourable, c.transit.rahu.vedha, c.year.rahu.aspect.ad_lord.jupiter.
 
-- term: अभी के गोचर में राहु ऐसी जगह है जो महत्वाकांक्षा और नए रास्ते पर कुछ दबाव डालती है।
+- term: अभी के गोचर में राहु ऐसी जगह है जो महत्वाकांक्षा और नए रास्तों पर कुछ दबाव डालती है।
   - en: In the present transits Rahu is in a place that puts some pressure on ambition and unfamiliar paths.
 - daily: उदाहरण के लिए, झटपट लाभ का आकर्षण पूरी जानकारी के बिना आगे धकेल सकता है।
   - en: For example, the pull of a quick gain may push you ahead without full information.

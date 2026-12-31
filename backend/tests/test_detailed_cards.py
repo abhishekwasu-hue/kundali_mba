@@ -1,11 +1,11 @@
-"""Change order 15 in the patrika: cards under weakening points, one full card per guidance entry, tempering.
-Made-up births only."""
+"""Change order 15 in the patrika: cards under weakening points and tempering (what a repeat keeps:
+test_once.py). Made-up births only."""
 
 from datetime import date, time
 
 from backend.app import pdf as _pdf  # noqa: F401 - the import order of the app
 from backend.app.detailed import cards
-from backend.app.detailed.contract import Claim, Factor, Rule, Section
+from backend.app.detailed.contract import Claim, Rule, Section
 from backend.karma import contract
 
 
@@ -13,23 +13,8 @@ def _rule(rule_id: str, polarity: str = "care") -> Rule:
     return Rule(text="A sentence about this weak point.", rule_ids=[rule_id], source="BPHS 1", polarity=polarity)
 
 
-def _card(factor_id: str) -> Factor:
-    words = "A full sentence with enough words here."
-    return Factor(factor_id=factor_id, rule_ids=["c.x"], what=words, why=words, source="", daily=words,
-                  reduces=words, actions=[words, words], improves=words, closing=words)  # fmt: skip
-
-
 def _section(*blocks) -> Section:
     return Section(id="houses", title="t", intro=["a", "b"], blocks=list(blocks))
-
-
-def test_a_repeat_is_compact_and_the_first_card_stays_full():
-    claim = Claim(title="t", status="partly", against=[_card("g.a"), _card("g.a")], net="n")
-    section = _section(claim, _card("g.b"), _card("g.a"))
-    cards.compact_repeats([section], "en")
-    found = [*claim.against, *section.blocks[1:]]
-    assert [c.compact for c in found] == [False, True, False, True]
-    assert [len(c.actions) for c in found] == [2, 1, 2, 1]
 
 
 def test_without_guidance_the_weak_point_stays_as_it_was(monkeypatch):

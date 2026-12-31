@@ -5183,7 +5183,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String upd_in_receipt(String amount, String number) {
-    return '$amount ची पावती तयार आहे (क्रमांक $number).';
+    return '$amountची पावती तयार आहे (क्रमांक $number).';
   }
 
   @override
@@ -5651,7 +5651,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get cpLagnaSign => 'लग्न राशी';
 
   @override
-  String get cpLagnaDegree => 'लग्न अंश (० ते ३० च्या आत)';
+  String get cpLagnaDegree => 'लग्न अंश (० ते ३०च्या आत)';
 
   @override
   String get cpNakshatra => 'चंद्र नक्षत्र';
@@ -5804,6 +5804,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get upd_noQuestions => 'तुमच्या खात्यात सध्या लेखी प्रश्न नाहीत. काही योजनांमध्ये ते मिळतात.';
+
+  @override
+  String get matchingAdults =>
+      'गुणमिलन आणि विवाहाचा मुहूर्त फक्त १८ वर्षे पूर्ण झालेल्या व्यक्तींसाठी पाहिला जातो. जन्मतारीख तपासा.';
 
   @override
   String get p17Ai => 'AI';
@@ -7568,7 +7572,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String festivalsOfYear(String year) {
-    return '$year चे सण पाहा';
+    return '$yearचे सण पाहा';
   }
 
   @override
@@ -7630,4 +7634,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuFindExpert => 'ज्योतिषी शोधा';
+
+  @override
+  String get signInAgain => 'तुमचे साइन-इन संपले आहे. कृपया पुन्हा साइन इन करा.';
 }

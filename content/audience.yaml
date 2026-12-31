@@ -1,0 +1,279 @@
+# What suits whom (engine/audience.py decides the reader; backend/audience.py applies this file to every report).
+#
+# tags: the words that show what a sentence presumes or speaks of. A sentence that carries a tag its reader's
+#   situation rules out is left out, and where nothing is left the advice of the reader's stage takes its place.
+#   In Marathi and Hindi "<" is the start of a word and ">" its end; elsewhere case endings may follow. English
+#   entries are whole words. All of them are regular expressions.
+# terms: names of matters (house themes, headings) said another way for a reader; replaced before the tags are read.
+# advice, card, notes: what is said instead. Nothing here cites the chart, so nothing claims to be read from it.
+tags:
+  spouse:  # a husband, wife or partner who is there now
+    mr: ['जोडीदार', 'जीवनसाथी', '<साथीदारा', '<साथीदार>', '<पती>', '<पतीच', '<पतीन', '<पतीश', '<पतील',
+         '<पती-पत्नी', 'पत्नी', 'सासर', '<सासू', '<सासऱ', 'दांपत्य', 'दाम्पत्य', 'वैवाहिक', 'विवाहित',
+         '<दोघांनी', '<दोघांची', '<दोघे मिळून', 'एकमेकांसाठी', 'सहजीवन', '<बायको', '<नवऱ', '<दंपती', 'निष्ठेच्या (?:आपल्या )?मर्यादा']
+    hi: ['जीवनसाथी', 'जीवन-साथी', 'जीवन साथी', '<पति>', '<पति-पत्नी', 'पत्नी', 'ससुराल', '<सास>', '<ससुर',
+         'दांपत्य', 'दाम्पत्य', 'वैवाहिक', 'विवाहित', '<दोनों मिलकर', '<दोनों पहले', '<दोनों की सहमति', '<दोनों
+         अपनी', 'एक-दूसरे के लिए', 'निष्ठा की अपनी सीमा', '<साथी>', '<दंपती', '<दंपति']
+    en: ['spouses?', 'spouse''s', 'husbands?', 'wife', 'wife''s', 'wives', 'in-laws', 'partner(?:''s)?',
+         'couples?', 'married (?:life|ease|pair)', 'marital', 'conjugal', 'both of you', 'you both agree', 'each of you', 'only
+         for each other', 'boundaries of loyalty', 'limits of loyalty']
+  marriage:  # getting married, courtship, the end of a marriage
+    mr: ['विवाह', '<लग्नासाठ', '<लग्न जम', '<लग्न ठर', '<लग्न हो', '<लग्न कर', '<लग्नसराई', '<वधू', '<वर-वधू',
+         'घटस्फोट', 'वाङ्निश्चय', 'साखरपुड', 'प्रेमसंबंध', 'प्रेमप्रकरण',
+         '<लग्नाच(?!\S*\s+(?:स्वामी|अधिपती|राशी|रास|अंश|नक्षत्र|बल|स्थान|बिंदू))', '<लग्नानंतर', '<लग्नाआधी',
+         '<लग्नापूर्वी', '<लग्नामुळे', '<लग्नासंबंधी', '<लग्नाविषयी', '<लग्नाबद्दल', 'घरातील लग्न', 'मंगळ दोष', 'मंगळदोष', 'मांगलिक']
+    hi: ['विवाह', 'शादी', '<वधू', '<वर-वधू', 'तलाक', 'सगाई', '<मँगनी', 'प्रेम संबंध', 'प्रेम-संबंध', 'प्रेम
+         प्रसंग', '<ब्याह', 'मंगल दोष', 'मांगलिक']
+    en: ['marriages?', 'marr(?:y|ies|ied|ying)', 'weddings?', 'divorce\w*', 'betroth\w*', 'engagement ring',
+         'remarr\w*', 'love affairs?', 'courtship', 'bride\w*', 'bridegroom', 'engagement or household', 'union
+         properly', 'the engagement', 'Mangal dosha', 'manglik']
+  children:  # the reader's own children
+    mr: ['अपत्य', 'संतती', 'संतान', '<मूल>', '<मुलगा>', '<मुलगी>', '<मुलाच', '<मुलाल', '<मुलीच', '<मुलींच',
+         '<मुलाबाळ', '<नातवंड', '<बाळाच', '<कन्येचे आगमन', '<कन्येच्या', '<कन्येची बातमी', 'पालकत्व',
+         '<मातृत्व', '<पितृत्व', '<मुलां', '-मुलां', '<मुले', '<मुलास', '<लेकी', '<कन्येचा आनंद', '<कन्येविषयी',
+         '<कन्यारत्न', '<लहानग्या', '<पुत्र(?!कारक)', 'संतति']
+    hi: ['संतान', 'संतति', '<बच्चे', '<बच्चों', '<बच्चा', '<बेटा', '<बेटी', '<बेटे', '<बेटों', '<शिशु',
+         '<नाती-पोत', '<पोते', 'मातृत्व', 'पितृत्व', '<बेटियों', '<पुत्र(?!कारक)']
+    en: ['children(?:''s)?', 'child(?!\))(?:''s)?', 'childless\w*', 'sons?', 'daughters?', 'daughter''s',
+         'offspring', 'progeny', 'grandchild\w*', 'parenthood', 'young ones', 'kids', 'births?(?= to celebrate|,)']
+  conceiving:  # having a child, and difficulty with it
+    mr: ['संततीबाबत विलंब', 'अपत्यप्राप्ती', 'संततीप्राप्ती', 'अपत्यजन्म', '<गर्भ', 'बाळाच्या स्वागत', 'बाळाचे
+         आगमन', 'कन्येचे आगमन', 'वंध्य', 'गरोदर']
+    hi: ['संतान में देरी', 'संतान में विलंब', 'संतान को लेकर देर', 'संतान-प्राप्ति', 'संतान प्राप्ति',
+         'संतान-जन्म', '<गर्भ', 'शिशु के स्वागत', 'शिशु का आगमन', 'बांझ', 'बाँझ', 'बच्चे का स्वागत', 'बच्चे के
+         स्वागत', 'बेटी का आगमन', 'संतान में देर']
+    en: ['conceiv\w+', 'conception', 'pregnan\w+', 'childbirth', 'fertil\w+', 'infertil\w+',
+         '(?:delays?|hurdles?) (?:over|in|with|about) child\w*', 'welcom\w+ a child', '(?:child|daughter|son)''s
+         arrival', 'births', 'a birth(?! (?:time|record|combination|certificate|chart))', 'child''s birth', 'parenthood is delayed']
+  raising:  # bringing up children who are still small
+    mr: ['<मुलां\S*(?:\s+\S+){0,6}\s+(?:अभ्यास|शाळ|खेळ|झोप|वाच|शिकव|दिनक्रम|पडदे|शिस्त|संगोपन)',
+         '(?:अभ्यास|शाळ|खेळ|शिकव|संगोपन)\S*(?:\s+\S+){0,5}\s+<मुलां', 'मुलांची तुलना', 'मुलांच्या संगोपन']
+    hi: ['<बच्चों\S*(?:\s+\S+){0,6}\s+(?:पढ़ाई|स्कूल|खेल|नींद|पढ़|सिखा|दिनचर्या|स्क्रीन|अनुशासन|पालन|परवरिश)',
+         '(?:पढ़ाई|स्कूल|खेल|सिखा|परवरिश)\S*(?:\s+\S+){0,5}\s+<बच्चों', 'बच्चों की तुलना']
+    en: ['(?:child|children)(?:''s)?\b(?:\W+\w+){0,7}\W+(?:study|studies|school\w*|play\w*|sleep|read\w*|teach\w*|routine|screens?|homework|discipline)',
+         '(?:study|school\w*|play\w*|read\w*|teach\w*|routine|homework)(?:\W+\w+){0,6}\W+(?:child|children)',
+         'bring(?:ing)? them up', 'bring(?:ing)? up']
+  job:  # an employer, seniors, a salary: a job held now
+    mr: ['कामाशी संबंधित एक कौशल्य', 'कामातील एक कौशल्य', 'नोकरी', '<नोकर>', '<पगार', 'बढती', 'पदोन्नती', '<वरिष्ठ', 'कार्यालय', 'ऑफिस', 'सहकारी>', 'सहकाऱ्य',
+         'कामाच्या ठिकाणी', '<बॉस']
+    hi: ['मैनेजर', 'काम से जुड़ा एक कौशल', 'काम का एक कौशल', 'नौकरी', '<नौकर>', 'वेतन', 'तनख्वाह', 'पदोन्नति', 'प्रमोशन', '<वरिष्ठ', '<अधिकारियों को काम', 'दफ़्तर',
+         'दफ्तर', 'ऑफ़िस', 'ऑफिस', '<कार्यालय', 'सहकर्म', 'कार्यस्थल', '<अफ़सर', '<अधिकारियों', '<सहकर्मी']
+    en: ['skill your work needs', 'one work skill', 'managers?(?:''s)?', 'advancement', 'jobs?', 'salar\w+', 'promotions?', 'promoted', 'boss(?:es)?', 'office', 'colleagues?', 'co-?workers?',
+         'superiors?', 'seniors?', 'employers?', 'employees?', 'workplace', 'appraisals?', 'wages?',
+         '(?:a|the|your) raise']
+  work:  # earning a living at all: a trade, clients, a career
+    mr: ['व्यवसाय', 'व्यावसायिक', '<व्यापार', '<व्यापारी', '<धंद', '<ग्राहक', 'करिअर', 'कारकीर्द', 'उपजीविक',
+         '<कमाई', '<कमाव', '<कंपनी', '<कंपन्य', '<पेशा', '<पेशात', '<उत्पन्न', '<नफा', '<नफ्य', 'भागीदार',
+         'उद्योजक', 'परवान', '<कर भर', '<कर्मचारी', '<आवक', 'मिळकत', 'अर्थार्जन']
+    hi: ['व्यवसाय', 'व्यावसायिक', '<व्यापार', '<कारोबार', '<धंध', '<ग्राहक', 'करियर', 'आजीविक', '<कमाई',
+         '<कमान', '<कंपनी', '<कंपनियों', '<पेशा', '<पेशे', '<आमदनी', '<आय>', '<मुनाफ', 'साझेदार', 'भागीदार',
+         'उद्यमी', 'लाइसेंस', '<कर्मचारी', '<कमात', '<कमाए', '<कमा>', '<रोज़ी']
+    en: ['business\w*', 'trades?', 'traders?', 'commerce', 'commercial', 'clients?', 'customers?', 'careers?',
+         'livelihood', 'earnings?', 'earns?', 'incomes?', 'company accounts', 'companies', 'professions?',
+         'professional\w*', 'partnerships?', 'partners', 'vocations?', 'entrepreneur\w*', 'licen[cs]es?',
+         'taxes', 'profits?', 'ventures?']
+  finance:  # trading, loans, investment, property papers
+    mr: ['ट्रेडिंग', 'ट्रेडर', '<कर्ज', 'गुंतवणूक', 'गुंतवणुक', '<शेअर', '<बाजार', '<सौद', '<विमा', '<विम्य',
+         'मालमत्त', '<स्थावर', '<करार', '<हप्त', '<सट्ट', 'जुगार', 'संपत्ती', '<उधार', 'उसनवार', 'जोखमीचा खेळ']
+    hi: ['ट्रेडिंग', 'ट्रेडर', '<कर्ज़', '<कर्ज', '<ऋण', '<निवेश', '<शेयर', '<बाज़ार', '<बाजार', '<सौद',
+         '<बीमा', '<जायदाद', '<संपत्ति', '<अनुबंध', '<किस्त', '<सट्ट', '<जुआ', '<जुए', '<करार', '<उधार']
+    en: ['trading', 'loans?', 'debts?', 'borrow\w*', 'lend\w*', 'invest\w*', 'stocks?', 'shares in', 'share
+         market', 'markets?', 'insurance', 'propert(?:y|ies)', 'contracts?', 'instalments?', 'speculat\w*',
+         'gambl\w*', 'deals?', 'bets?', 'wagers?', 'assets?', 'policies']
+  intimacy:  # not for the young, whatever the subject
+    mr: ['प्रणय', '<रोमँ', 'शारीरिक संबंध', 'कामसुख', 'कामुक', 'आकर्षण', '<मोह>', '<मोहाच', '<मोहापास', '<मद्य', '<दारू', 'व्यसन', 'धूम्रपान',
+         'स्त्रीसुख']
+    hi: ['प्रणय', '<रोमां', 'शारीरिक संबंध', 'कामसुख', 'कामुक', 'आकर्षण', '<मोह>', '<मद्य', '<शराब', '<नशे', '<नशा', 'धूम्रपान',
+         'स्त्री-सुख', '<लत>', 'रूमानी']
+    en: ['romances?', 'romantic', 'sensual\w*', 'sexual\w*', 'intima\w*', 'lust\w*', 'passion for
+         (?:women|men)', 'alcohol\w*', 'liquor', 'drink(?:ing)? habits?', 'smoking', 'addict\w*', 'intoxica\w*',
+         'towards? drink', 'attractions?', 'temptations?']
+  parents:  # the reader's own father or mother, as people to turn to
+    mr: ['<वडिलां', '<वडील>', '<आई-वडि', '<आईवडि', '<आई>', '<आईच', '<आईश', '<आईल', '<आईन', '<पित्याच',
+         '<पित्याश', '<मातेच', '<मातेश', '<आईव', '<आईक', '<आईब', '<आईस', '<मातेव', '<पित्यास', '<आईवडील']
+    hi: ['<पिता', '<माता-पिता', '<माता>', '<माँ', '<मां>']
+    en: ['fathers?', 'father''s', 'mothers?(?! tongue)', 'mother''s', 'parents?', 'parents''', 'parental',
+         'fatherly', 'maternal', 'motherly', 'dad']
+  grown:  # money, position, law and household matters: not for the young
+    mr: ['अंदाजपत्रक', 'अर्थकारण', '<खरेदी', 'पैसा', 'पैसे', 'पैशा', '<धन(?![ुू])', 'आर्थिक', '<खर्च', '<बचत', '<निधी', 'बजेट', 'परदेश', '<वाहन', '<जमीन',
+         'कागदपत्र', 'पोर्टफोलिओ', '<पद>', '<पदाच', '<पदाव', '<पदाप', '<अधिकारी', '<अधिकाऱ', '<अधिकार ',
+         'सत्ता', 'न्यायाल', 'कायदेशीर', '<देणी', '<येणी', '<थकबाकी', '<बँक', '<शत्रू>(?! रा)', '<शत्रूंव',
+         'स्पर्धक', '<घरखर्च', '<घरकामांना', 'उपवास', '<साठा', '<तोटा', '<तोट्य', '<नोकरचाकर', '<दागिन',
+         '<अलंकार', 'वारसा', '<राजकार', '<लाचलुच', '<कोर्ट', 'वडिलांची काळजी', 'आईची काळजी', '<पाहुणचार',
+         '<कामगार', '<मृत्यू', '<अपघात', 'घराची दुरुस्ती', '<हिशेब', '<हिशोब', '<वेतन', '<दानधर्म', 'विरक्त']
+    hi: ['<नक़दी', 'परदेस', '<अधिकारि', 'पैसा', 'पैसे', 'पैसों', '<धन(?![ुू])', 'आर्थिक', 'वित्तीय', '<खर्च', '<ख़र्च', '<बचत', '<निधि', '<कोष', 'बजट',
+         'विदेश', '<वाहन', '<ज़मीन', '<जमीन', 'काग़ज़', '<कागज़', 'दस्तावेज़', 'पोर्टफ़ोलियो', 'पोर्टफोलियो',
+         '<पद>', '<पदों', '<अधिकारी', 'सत्ता', 'कानूनी', 'क़ानूनी', 'अदालत', '<देनदार', '<बकाय', '<बैंक',
+         '<शत्रु>(?! रा)', '<शत्रुओं', 'प्रतिद्वंद्वी', 'उपवास', '<व्रत', '<भंडार', '<घाटा', '<घाटे', '<गहने',
+         '<गहनों', '<आभूषण', 'विरासत', 'राजनीति', 'रिश्वत', 'पिता की देखभाल', 'माता की देखभाल', 'माँ की देखभाल',
+         'मेहमाननवाज़ी', '<मज़दूर', '<मृत्यु', '<दुर्घटना', 'मकान की मरम्मत', '<हिसाब', '<पारिश्रमिक', 'वैराग्य']
+    en: ['money', 'wealth\w*', 'financ\w*', 'savings', 'emergency fund', 'funds?', 'reserves?', 'budget\w*',
+         'expens\w*', 'spend(?:ing|s)?', 'spent', 'outgo\w*', 'cash', 'pay(?:ments?|ing|s)?', 'costs?',
+         'prices?', 'dues', 'owed?', 'owing', 'accounts', 'banks?', 'portfolio', 'foreign', 'abroad',
+         'overseas', 'vehicles?', 'land', 'legal', 'lawsuits?', 'courts?', 'documents', 'paperwork',
+         'authorit(?:y|ies)', 'officials?', 'government', 'politic\w*', 'power over', 'high
+         (?:post|office|position)', 'positions? of', 'rivals?', 'enem(?:y|ies)', 'opponents?', 'inherit\w*',
+         'legac\w*', 'servants?', 'jewel\w*', 'ornaments?', 'fast(?:ing)?(?= (?:on|only)\b)', 'light fast',
+         'household(?: duties| running| expenses| costs)', 'care of your (?:father|mother|elders)', 'bribe\w*',
+         'death', 'accidents?', 'staff', 'purchas\w*', 'buy(?:ing)?', 'sell(?:ing)?', 'gains?
+         (?:from|come|through)', 'treasur\w*', 'supplier\w*', 'inventor(?:y|ies)', 'detachment', 'renunciation']
+
+# for each kind of reader: [the name as printed, what is said instead]
+terms:
+  minor:
+    - {mr: ["कामात या महिन्यात", "या महिन्यात"], hi: ["काम में इस महीने", "इस महीने"], en: ["definite work goal", "definite goal"]}
+    - {mr: ["पैसा आणि बचत", "चांगल्या सवयी"], hi: ["पैसा और बचत", "अच्छी आदतें"], en: ["money and savings", "good habits"]}
+    - {mr: ["मालमत्तेची कामे", "घरातील मदत"], hi: ["संपत्ति के काम", "घर में मदद"], en: ["property matters", "helping at home"]}
+    - {mr: ["करार आणि व्यवहार", "मैत्री आणि सहकार्य"], hi: ["समझौते और लेन-देन", "दोस्ती और सहयोग"], en: ["agreements and dealings", "friendship and cooperation"]}
+    - {mr: ["करिअर आणि सार्वजनिक काम", "जबाबदारी आणि मेहनत"], hi: ["करियर और सार्वजनिक काम", "ज़िम्मेदारी और मेहनत"], en: ["career and public work", "duties and effort"]}
+    - {mr: ["कमाई आणि उद्दिष्टे", "मित्र आणि उद्दिष्टे"], hi: ["कमाई और लक्ष्य", "मित्र और लक्ष्य"], en: ["income and goals", "friends and goals"]}
+    - {mr: ["खर्चाचे नियोजन", "विश्रांतीचे नियोजन"], hi: ["खर्च की योजना", "आराम की योजना"], en: ["spending plans", "planning for rest"]}
+    - {mr: ["काम आणि करिअर", "जबाबदारी आणि आवडी"], hi: ["काम और करियर", "ज़िम्मेदारी और रुचियाँ"], en: ["your work and career", "your duties and interests"]}
+    - {mr: ["व्यापार आणि करार", "मैत्री आणि सहकार्य"], hi: ["व्यापार और समझौते", "दोस्ती और सहयोग"], en: ["trade and agreements", "friendship and cooperation"]}
+    - {mr: ["घरजमीन आणि मालमत्ता", "घरातील मदत"], hi: ["घर-ज़मीन और संपत्ति", "घर में मदद"], en: ["home, land and property", "helping at home"]}
+    - {mr: ["भाव (धन)", "भाव (कुटुंब आणि बोलणे)"], hi: ["भाव (धन)", "भाव (परिवार और वाणी)"], en: ["house (money)", "house (family and speech)"]}
+    - {mr: ["पैसा, बचत आणि घरातील संवाद", "घरातील संवाद, वाटून घेणे आणि चांगल्या सवयी"], hi: ["पैसा, बचत और घर की बातचीत", "घर की बातचीत, मिल-बाँटना और अच्छी आदतें"], en: ["money, savings and family talk", "family talk, sharing and good habits"]}
+    - {mr: ["खर्च, विश्रांती आणि एकांत", "विश्रांती, शांतता आणि कल्पनाशक्ती"], hi: ["खर्च, आराम और एकांत", "आराम, शांति और कल्पनाशक्ति"], en: ["spending, rest and quiet time", "rest, quiet time and imagination"]}
+    - {mr: ["रोजचे काम, सेवा आणि दिनक्रम", "रोजचा अभ्यास, मदत आणि दिनक्रम"], hi: ["रोज़ का काम, सेवा और दिनचर्या", "रोज़ की पढ़ाई, मदद और दिनचर्या"], en: ["daily work, service and routine", "daily practice, helping and routine"]}
+    - {mr: ["साठवलेला पैसा, कुटुंब आणि बोलणे", "कुटुंब, बोलणे आणि चांगल्या सवयी"], hi: ["संचित धन, परिवार और वाणी", "परिवार, वाणी और अच्छी आदतें"], en: ["Saved money, family and speech", "Family, speech and good habits"]}
+    - {mr: ["बुद्धी, शिक्षण आणि संतती", "बुद्धी, शिक्षण आणि छंद"], hi: ["बुद्धि, शिक्षा और संतान", "बुद्धि, शिक्षा और शौक"], en: ["Intelligence, learning and children", "Intelligence, learning and hobbies"]}
+    - {mr: ["विवाह, जोडीदार आणि भागीदारी", "मैत्री, सहकार्य आणि दिलेला शब्द"], hi: ["विवाह, जीवनसाथी और साझेदारी", "दोस्ती, सहयोग और दिया हुआ वचन"], en: ["Marriage, partner and partnerships", "Friendship, working together and keeping one's word"]}
+    - {mr: ["व्यवसाय, पद आणि कामातील ओळख", "जबाबदारी, मेहनत आणि चांगले नाव"], hi: ["व्यवसाय, पद और काम में पहचान", "ज़िम्मेदारी, मेहनत और अच्छा नाम"], en: ["Profession, position and standing at work", "Responsibility, effort and a good name"]}
+    - {mr: ["उत्पन्न, मित्र आणि इच्छा", "मित्र, गट आणि इच्छा"], hi: ["आय, मित्र और इच्छाएँ", "मित्र, समूह और इच्छाएँ"], en: ["Income, friends and hopes", "Friends, groups and hopes"]}
+    - {mr: ["खर्च, परदेश आणि एकांत", "विश्रांती, शांतता आणि कल्पनाशक्ती"], hi: ["खर्च, विदेश और एकांत", "आराम, शांति और कल्पनाशक्ति"], en: ["Spending, foreign lands and solitude", "Rest, quiet and imagination"]}
+    - {mr: ["मंगळ दोष आणि कालसर्प", "कालसर्प"], hi: ["मंगल दोष और कालसर्प", "कालसर्प"], en: ["Mangal dosha and Kalsarpa", "Kalsarpa"]}
+    - {mr: ["बुद्धी, शिक्षण आणि मुलांविषयीच्या गोष्टी", "बुद्धी, शिक्षण आणि छंद"], hi: ["बुद्धि, पढ़ाई और बच्चों से जुड़ी बातें", "बुद्धि, पढ़ाई और शौक"], en: ["thinking, study and matters of children", "thinking, study and hobbies"]}
+    - {mr: ["जोडीदार, भागीदारी आणि करार", "मैत्री, सहकार्य आणि दिलेला शब्द"], hi: ["जीवनसाथी, साझेदारी और समझौते", "दोस्ती, सहयोग और दिया हुआ वचन"], en: ["partner, partnerships and agreements", "friendship, working together and keeping one's word"]}
+    - {mr: ["बदल, संशोधन आणि सामायिक पैसा", "बदल, कुतूहल आणि शोध"], hi: ["बदलाव, खोज और साझा पैसा", "बदलाव, जिज्ञासा और खोज"], en: ["change, research and shared money", "change, curiosity and finding out"]}
+    - {mr: ["करिअर, जबाबदारी आणि समाजातील ओळख", "जबाबदारी, मेहनत आणि चांगले नाव"], hi: ["करियर, ज़िम्मेदारी और समाज में पहचान", "ज़िम्मेदारी, मेहनत और अच्छा नाम"], en: ["career, responsibility and public standing", "responsibility, effort and a good name"]}
+    - {mr: ["कमाई, मित्रपरिवार आणि इच्छापूर्ती", "मित्रपरिवार, गटातील सहभाग आणि इच्छापूर्ती"], hi: ["कमाई, मित्र-मंडली और इच्छाओं की पूर्ति", "मित्र-मंडली, समूह में भागीदारी और इच्छाओं की पूर्ति"], en: ["income, friends and wishes fulfilled", "friends, group activities and wishes fulfilled"]}
+    - {mr: ["भागीदारी स्थान", "सहकार्य स्थान"], hi: ["साझेदारी भाव", "सहयोग भाव"], en: ["house of partnership", "house of cooperation"]}
+    - {mr: ["काम आणि करिअरची दिशा", "जबाबदारी आणि आवडीची दिशा"], hi: ["काम और करियर की दिशा", "ज़िम्मेदारी और रुचि की दिशा"], en: ["Career and work direction", "Responsibility and interests"]}
+    - {mr: ["पैसा आणि आर्थिक प्रगती", "चांगल्या सवयी आणि शिस्त"], hi: ["पैसा और आर्थिक प्रगति", "अच्छी आदतें और अनुशासन"], en: ["Money and financial growth", "Good habits and discipline"]}
+    - {mr: ["विवाह आणि भागीदारी", "मैत्री आणि सहकार्य"], hi: ["विवाह और साझेदारी", "दोस्ती और सहयोग"], en: ["Marriage and partnership", "Friendship and working together"]}
+    - {mr: ["विवाह आणि भागीदारी", "मैत्री आणि सहकार्य"], hi: ["विवाह और साझेदारी", "दोस्ती और सहयोग"], en: ["marriage and partnership", "friendship and working together"]}
+    - {mr: ["करिअरची दिशा", "आवडीची दिशा"], hi: ["करियर की दिशा", "रुचि की दिशा"], en: ["career direction", "the direction of your interests"]}
+  not_married:  # for a reader who is not known to have a partner
+    - {mr: ["जोडीदार, भागीदारी आणि करार", "जवळची नाती, भागीदारी आणि करार"], hi: ["जीवनसाथी, साझेदारी और समझौते", "नज़दीकी रिश्ते, साझेदारी और समझौते"], en: ["partner, partnerships and agreements", "close ties, partnerships and agreements"]}
+  past_marrying:  # widowed, separated, or past the ages at which a marriage is dated
+    - {mr: ["विवाह, जोडीदार आणि भागीदारी", "जवळची नाती, सोबत आणि भागीदारी"], hi: ["विवाह, जीवनसाथी और साझेदारी", "नज़दीकी रिश्ते, साथ और साझेदारी"], en: ["Marriage, partner and partnerships", "Close ties, companionship and partnerships"]}
+    - {mr: ["मंगळ दोष आणि कालसर्प", "कालसर्प"], hi: ["मंगल दोष और कालसर्प", "कालसर्प"], en: ["Mangal dosha and Kalsarpa", "Kalsarpa"]}
+    - {mr: ["विवाह आणि भागीदारी", "जवळची नाती आणि सोबत"], hi: ["विवाह और साझेदारी", "नज़दीकी रिश्ते और साथ"], en: ["Marriage and partnership", "Close ties and companionship"]}
+    - {mr: ["विवाह आणि भागीदारी", "जवळची नाती आणि सोबत"], hi: ["विवाह और साझेदारी", "नज़दीकी रिश्ते और साथ"], en: ["marriage and partnership", "close ties and companionship"]}
+  no_children:
+    - {mr: ["बुद्धी, शिक्षण आणि संतती", "बुद्धी, शिक्षण आणि सर्जनशीलता"], hi: ["बुद्धि, शिक्षा और संतान", "बुद्धि, शिक्षा और रचनात्मकता"], en: ["Intelligence, learning and children", "Intelligence, learning and creativity"]}
+    - {mr: ["बुद्धी, शिक्षण आणि मुलांविषयीच्या गोष्टी", "बुद्धी, शिक्षण आणि सर्जनशील गोष्टी"], hi: ["बुद्धि, पढ़ाई और बच्चों से जुड़ी बातें", "बुद्धि, पढ़ाई और रचनात्मक बातें"], en: ["thinking, study and matters of children", "thinking, study and creative work"]}
+  elder:
+    - {mr: ["घर, आई आणि मनाची शांतता", "घर आणि मनाची शांतता"], hi: ["घर, माता और मन की शांति", "घर और मन की शांति"], en: ["home, mother and peace of mind", "home and peace of mind"]}
+    - {mr: ["घर, आई आणि मनाची शांती", "घर, माया आणि मनाची शांती"], hi: ["घर, माँ और मन की शांति", "घर, अपनापन और मन की शांति"], en: ["home, mother and peace of mind", "home, affection and peace of mind"]}
+  no_job:
+    - {mr: ["कामात या महिन्यात", "या महिन्यात"], hi: ["काम में इस महीने", "इस महीने"], en: ["definite work goal", "definite goal"]}
+    - {mr: ["करिअर, बढती आणि परदेश", "कामाची दिशा आणि परदेश"], hi: ["करियर, पदोन्नति और विदेश", "काम की दिशा और विदेश"], en: ["Career, promotion and abroad", "Work direction and abroad"]}
+    - {mr: ["कामाचा पाया, बढतीचे काळ आणि", "कामाचा पाया, अनुकूल काळ आणि"], hi: ["काम की नींव, पदोन्नति के समय और", "काम की नींव, अनुकूल समय और"], en: ["the times for promotion and", "the supportive times and"]}
+    - {mr: ["करिअर आणि सार्वजनिक काम", "अनुभव आणि सार्वजनिक काम"], hi: ["करियर और सार्वजनिक काम", "अनुभव और सार्वजनिक काम"], en: ["career and public work", "experience and public work"]}
+    - {mr: ["नोकरी-पेशातील प्रगती", "कामातील प्रगती"], hi: ["पेशे में प्रगति", "काम में प्रगति"], en: ["progress in your profession", "progress in your chosen work"]}
+    - {mr: ["काम आणि करिअर", "अनुभव आणि जबाबदाऱ्या"], hi: ["काम और करियर", "अनुभव और दायित्व"], en: ["your work and career", "your experience and duties"]}
+    - {mr: ["करिअर, जबाबदारी आणि समाजातील ओळख", "जबाबदारी, अनुभव आणि समाजातील मान"], hi: ["करियर, ज़िम्मेदारी और समाज में पहचान", "ज़िम्मेदारी, अनुभव और समाज में मान"], en: ["career, responsibility and public standing", "responsibility, experience and public standing"]}
+    - {mr: ["काम आणि करिअरची दिशा", "जबाबदारी आणि कामाची दिशा"], hi: ["काम और करियर की दिशा", "ज़िम्मेदारी और काम की दिशा"], en: ["Career and work direction", "Responsibilities and useful work"]}
+
+advice:
+  child:
+    - {mr: "रोज थोडा वेळ एकत्र बसून पुस्तक वाचा आणि त्यावर मोकळ्या गप्पा मारा.", hi: "रोज़ थोड़ा समय साथ बैठकर किताब पढ़ें और उस पर खुलकर बातें करें।", en: "Read a book together for a little while each day and talk about it freely."}
+    - {mr: "चित्रकला, संगीत किंवा खेळ यांपैकी जे मनापासून आवडते त्याला आठवड्यात ठरावीक वेळ द्या.", hi: "चित्रकला, संगीत या खेल में से जो मन से पसंद हो, उसे हफ़्ते में तय समय दें।", en: "Give a set time each week to whichever of drawing, music or games is loved most."}
+    - {mr: "चूक झाली तरी प्रयत्नाचे कौतुक करा, म्हणजे शिकण्याची गोडी टिकते.", hi: "गलती हो जाए तब भी कोशिश की सराहना करें, इससे सीखने का चाव बना रहता है।", en: "Praise the effort even when there is a mistake, and the joy of learning stays."}
+    - {mr: "मनात आलेले प्रश्न विचारण्याची सवय जपा आणि उत्तरे घरच्यांसोबत शोधा.", hi: "मन में आए सवाल पूछने की आदत बनाए रखें और उत्तर घरवालों के साथ खोजें।", en: "Keep the habit of asking questions, and look for the answers together at home."}
+    - {mr: "दप्तर आणि खेळणी स्वतः आवरण्याची छोटी जबाबदारी रोज पूर्ण करा.", hi: "बस्ता और खिलौने खुद समेटने की छोटी ज़िम्मेदारी रोज़ पूरी करें।", en: "Carry out one small duty each day, such as tidying the school bag and toys."}
+    - {mr: "पालकांनी शिक्षकांशी अधूनमधून बोलून कोणत्या विषयात गोडी आहे ते जाणून घ्यावे.", hi: "अभिभावक शिक्षकों से समय-समय पर बात करके जानें कि किस विषय में रुचि है।", en: "Family members can speak with the teachers now and then to learn which subjects hold the most interest."}
+    - {mr: "मित्रांसोबत वाटून घेणे आणि आपली पाळी येईपर्यंत थांबणे हे खेळातून शिका.", hi: "दोस्तों के साथ बाँटना और अपनी बारी का इंतज़ार करना खेल-खेल में सीखें।", en: "Learn through games to share with friends and to wait for one's turn."}
+    - {mr: "राग किंवा रुसवा आला तर तो शब्दांत सांगा; मोठ्यांनी तो शांतपणे ऐकून घ्यावा.", hi: "गुस्सा या नाराज़गी हो तो उसे शब्दों में बताएँ; बड़े उसे शांति से सुनें।", en: "Put anger or hurt into words, and let the grown-ups at home listen calmly."}
+    - {mr: "झाडाला पाणी घालणे किंवा घरकामात छोटी मदत करणे यातून काळजी घेण्याची सवय लागते.", hi: "पौधे को पानी देने या घर के काम में छोटी मदद से देखभाल की आदत बनती है।", en: "Watering a plant or helping a little at home builds the habit of caring."}
+    - {mr: "गोष्टी, गाणी आणि कोडी यांतून भाषा आणि स्मरणशक्ती खेळीमेळीने वाढते.", hi: "कहानियों, गीतों और पहेलियों से भाषा और याददाश्त हँसते-खेलते बढ़ती है।", en: "Stories, songs and riddles help language and memory grow in a playful way."}
+    - {mr: "इतरांशी तुलना न करता कालच्यापेक्षा आज काय नवीन जमले ते पाहा.", hi: "दूसरों से तुलना न करके देखें कि कल की अपेक्षा आज क्या नया सीखा।", en: "Look at what is new today compared with yesterday, and do not compare with others."}
+    - {mr: "नवीन गोष्ट शिकताना तिचे छोटे भाग करा आणि प्रत्येक भाग पूर्ण झाल्याचा आनंद घ्या.", hi: "नई चीज़ सीखते समय उसके छोटे हिस्से करें और हर हिस्सा पूरा होने की खुशी मनाएँ।", en: "Break a new skill into small parts and enjoy the finish of each part."}
+  teen:
+    - {mr: "अभ्यासाचे छोटे वेळापत्रक स्वतः बनवा आणि आठवड्याच्या शेवटी ते तपासा.", hi: "पढ़ाई की छोटी समय-सारणी खुद बनाएँ और हफ़्ते के अंत में उसे जाँचें।", en: "Make a small study timetable yourself and look it over at the end of the week."}
+    - {mr: "ज्या विषयात गोडी आहे त्यातला एक छोटा प्रकल्प पूर्ण करून पाहा.", hi: "जिस विषय में रुचि है, उसका एक छोटा प्रोजेक्ट पूरा करके देखें।", en: "Pick a subject you enjoy and finish one small project in it."}
+    - {mr: "अवघड वाटणाऱ्या विषयाबद्दल शिक्षकांना वेळेवर विचारा; मदत मागणे ही ताकद आहे.", hi: "जो विषय कठिन लगे, उसके बारे में शिक्षक से समय पर पूछें; मदद माँगना ताकत है।", en: "Ask a teacher early about a subject that feels hard; asking for help is a strength."}
+    - {mr: "मनातले बोलण्यासाठी घरातील विश्वासाच्या मोठ्या व्यक्तीसोबत नियमित वेळ ठेवा.", hi: "मन की बात कहने के लिए घर के किसी भरोसेमंद बड़े के साथ नियमित समय रखें।", en: "Keep a regular time to share what is on your mind with a grown-up you trust at home."}
+    - {mr: "खेळ, संगीत किंवा वाचन यांपैकी एक छंद नियमित जपा.", hi: "खेल, संगीत या पढ़ने में से एक शौक नियमित बनाए रखें।", en: "Keep up one hobby regularly, whether it is sport, music or reading."}
+    - {mr: "चांगल्या सवयींना साथ देणाऱ्या मित्रांची सोबत ठेवा.", hi: "अच्छी आदतों में साथ देने वाले दोस्तों की संगत रखें।", en: "Keep the company of friends who support your good habits."}
+    - {mr: "निकालाच्या विचारापेक्षा आजच्या तयारीकडे जास्त लक्ष द्या.", hi: "नतीजे की सोच से अधिक आज की तैयारी पर ध्यान दें।", en: "Pay more attention to today's preparation than to thoughts about the result."}
+    - {mr: "पालकांनी सल्ला देण्याआधी पूर्ण ऐकून घ्यावे, म्हणजे विश्वास वाढतो.", hi: "अभिभावक सलाह देने से पहले पूरी बात सुनें, इससे भरोसा बढ़ता है।", en: "When elders at home listen fully before giving advice, trust grows on both sides."}
+    - {mr: "पुढे काय शिकायला आवडेल याची यादी करा आणि त्याबद्दल माहिती गोळा करा.", hi: "आगे क्या सीखना अच्छा लगेगा, इसकी सूची बनाएँ और उसके बारे में जानकारी जुटाएँ।", en: "List what you would like to learn next and gather information about it."}
+    - {mr: "चूक झाली तर ती मान्य करा आणि पुढच्या वेळी काय वेगळे करायचे ते लिहा.", hi: "गलती हो तो उसे मानें और लिखें कि अगली बार क्या अलग करना है।", en: "Own a mistake when it happens and write down what to do differently next time."}
+    - {mr: "घरातील एक जबाबदारी स्वतःहून घ्या आणि ती नियमित पूर्ण करा.", hi: "घर की एक ज़िम्मेदारी अपनी ओर से लें और उसे नियमित पूरा करें।", en: "Take up one duty at home of your own accord and complete it regularly."}
+    - {mr: "वाद झाला तर थोडे थांबा आणि मग आपले म्हणणे शांत शब्दांत मांडा.", hi: "बहस हो जाए तो थोड़ा रुकें और फिर अपनी बात शांत शब्दों में रखें।", en: "When there is an argument, pause a little and then put your view in calm words."}
+  young:  # for every child and teenager, after the advice of their own stage
+    - {mr: "रोज ठरावीक वेळी अभ्यासाला बसा आणि मधे छोटी विश्रांती घ्या.", hi: "रोज़ तय समय पर पढ़ने बैठें और बीच में छोटा विराम लें।", en: "Sit down to study at a fixed time each day and take a short break in between."}
+    - {mr: "एखादी कविता, गाणे किंवा गोष्ट पाठ करून घरच्यांना ऐकवा.", hi: "कोई कविता, गीत या कहानी याद करके घरवालों को सुनाएँ।", en: "Learn a poem, a song or a story by heart and share it with the family."}
+    - {mr: "आठवड्यातून एकदा जवळच्या वाचनालयातून नवीन पुस्तक आणा.", hi: "हफ़्ते में एक बार पास के पुस्तकालय से नई किताब लाएँ।", en: "Bring home a new book from a nearby library once a week."}
+    - {mr: "खेळात हरलात तरी समोरच्याचे कौतुक करा आणि पुन्हा प्रयत्न करा.", hi: "खेल में हार जाएँ तब भी सामने वाले की सराहना करें और फिर कोशिश करें।", en: "Even after losing a game, praise the other side and try again."}
+    - {mr: "आजचा गृहपाठ आजच पूर्ण करा, म्हणजे मन हलके राहते.", hi: "आज का गृहकार्य आज ही पूरा करें, इससे मन हल्का रहता है।", en: "Finish today's homework today, and the mind stays light."}
+    - {mr: "दिवसभरात घडलेली एक चांगली गोष्ट रात्री घरच्यांना सांगा.", hi: "दिन भर में हुई एक अच्छी बात रात को घरवालों को बताएँ।", en: "Tell the family one good thing that happened during the day."}
+    - {mr: "नवीन शब्द एका छोट्या वहीत लिहा आणि ते वाक्यात वापरून पाहा.", hi: "नए शब्द एक छोटी कॉपी में लिखें और उन्हें वाक्य में प्रयोग करके देखें।", en: "Write new words in a small notebook and try them out in sentences."}
+    - {mr: "कोणी एकटे बसले असेल तर त्याला आपल्या खेळात सामील करून घ्या.", hi: "कोई अकेला बैठा हो तो उसे अपने खेल में शामिल करें।", en: "If someone is sitting alone, invite them to join in the game."}
+    - {mr: "हाताने काहीतरी बनवा: कागदाची कला, छोटे मॉडेल किंवा चित्र.", hi: "हाथ से कुछ बनाएँ: कागज़ की कला, छोटा मॉडल या चित्र।", en: "Make something by hand: paper craft, a small model or a picture."}
+    - {mr: "मोठ्यांनी नियम थोडे आणि स्पष्ट ठेवावेत, म्हणजे ते पाळणे सोपे जाते.", hi: "बड़े लोग नियम थोड़े और साफ़ रखें, इससे उन्हें निभाना आसान होता है।", en: "Grown-ups can keep the rules few and clear, so that they are easy to follow."}
+    - {mr: "एखादी गोष्ट समजली नाही तर ती वेगळ्या पद्धतीने समजून घ्या: चित्र, उदाहरण किंवा प्रयोग.", hi: "कोई बात समझ में न आए तो उसे दूसरे ढंग से समझें: चित्र, उदाहरण या प्रयोग से।", en: "If something is not clear, look at it another way: through a picture, an example or an experiment."}
+    - {mr: "मदत करणाऱ्या प्रत्येकाचे आभार मानण्याची सवय ठेवा.", hi: "मदद करने वाले हर व्यक्ति का आभार मानने की आदत रखें।", en: "Keep the habit of thanking everyone who helps you."}
+  adult:
+    - {mr: "जवळच्या माणसाचे म्हणणे मध्येच न तोडता पूर्ण ऐकून घ्या.", hi: "अपने नज़दीकी लोगों की बात बीच में काटे बिना पूरी सुनें।", en: "Hear the people close to you out fully without breaking in."}
+    - {mr: "अपेक्षा मनात न ठेवता वेळेवर आणि स्पष्ट शब्दांत सांगा.", hi: "अपेक्षाएँ मन में न रखकर समय पर और साफ़ शब्दों में बताएँ।", en: "Say what you expect in good time and in plain words."}
+    - {mr: "मतभेद झाला तर बोलणे थोडे थांबवा आणि मन शांत झाल्यावर पुन्हा सुरू करा.", hi: "मतभेद हो तो बातचीत थोड़ी रोकें और मन शांत होने पर फिर शुरू करें।", en: "When views differ, stop the talk for a while and take it up again once calm."}
+    - {mr: "विश्वासातील एका व्यक्तीशी आठवड्यातून एकदा निवांत बोला.", hi: "किसी भरोसेमंद व्यक्ति से हफ़्ते में एक बार इत्मीनान से बात करें।", en: "Talk at ease once a week with one person you trust."}
+    - {mr: "मोठा निर्णय आधी लिहून काढा आणि विश्वासातील व्यक्तीशी त्यावर चर्चा करा.", hi: "बड़ा निर्णय पहले लिख लें और किसी भरोसेमंद व्यक्ति से उस पर चर्चा करें।", en: "Write a big decision down first and talk it over with someone you trust."}
+    - {mr: "दिलेला शब्द छोटा असला तरी पाळा, त्यातून नाती भक्कम होतात.", hi: "दिया हुआ वचन छोटा हो तब भी निभाएँ, इससे रिश्ते मज़बूत होते हैं।", en: "Keep your word even in small things, for it makes ties firm."}
+    - {mr: "मदत हवी असेल तर संकोच न करता मागा आणि मिळाल्यावर आभार माना.", hi: "मदद चाहिए तो बिना झिझक माँगें और मिलने पर आभार जताएँ।", en: "Ask for help without hesitation when you need it, and give thanks for it."}
+    - {mr: "स्वतःसाठीचा वेळ आणि इतरांसाठीचा वेळ यांत समतोल ठेवा.", hi: "अपने लिए समय और दूसरों के लिए समय में संतुलन रखें।", en: "Keep a balance between time for yourself and time for others."}
+    - {mr: "नव्या ओळखी हळूहळू वाढू द्या आणि कृतीवरून विश्वास ठरवा.", hi: "नई पहचान को धीरे-धीरे बढ़ने दें और व्यवहार देखकर भरोसा करें।", en: "Let new acquaintances grow slowly and judge trust by what people do."}
+    - {mr: "दिवसातल्या एका चांगल्या गोष्टीची नोंद करा, त्याने मनाला उभारी मिळते.", hi: "दिन की एक अच्छी बात लिख लें, इससे मन को सहारा मिलता है।", en: "Note one good thing of the day, for it lifts the mind."}
+  elder:
+    - {mr: "जवळच्या माणसांशी रोज थोडा वेळ मनमोकळ्या गप्पा मारा.", hi: "अपने नज़दीकी लोगों से रोज़ थोड़ा समय खुलकर बातें करें।", en: "Spend a little time each day in open talk with the people close to you."}
+    - {mr: "आपले अनुभव आणि आठवणी लिहून किंवा सांगून पुढच्या पिढीपर्यंत पोहोचवा.", hi: "अपने अनुभव और यादें लिखकर या सुनाकर अगली पीढ़ी तक पहुँचाएँ।", en: "Pass your experience and memories on to the next generation by writing or telling them."}
+    - {mr: "महत्त्वाची कागदपत्रे एका जागी ठेवा आणि विश्वासातील व्यक्तीला त्याची माहिती द्या.", hi: "ज़रूरी कागज़ एक जगह रखें और किसी भरोसेमंद व्यक्ति को उनकी जानकारी दें।", en: "Keep important papers in one place and let someone you trust know where they are."}
+    - {mr: "मदत मागायला संकोच करू नका आणि गरजेच्या व्यक्तींची यादी जवळ ठेवा.", hi: "मदद माँगने में संकोच न करें और ज़रूरी लोगों की सूची पास रखें।", en: "Do not hesitate to ask for help, and keep a list of the people to call close by."}
+    - {mr: "वाचन, भजन किंवा बागकाम यांपैकी आवडीची गोष्ट रोज थोडी करा.", hi: "पढ़ना, भजन या बागवानी में से अपनी पसंद का काम रोज़ थोड़ा करें।", en: "Do a little each day of what you enjoy, such as reading, devotional songs or gardening."}
+    - {mr: "जुन्या मित्रांशी आठवड्यातून एकदा तरी संपर्क साधा.", hi: "पुराने मित्रों से हफ़्ते में एक बार ज़रूर संपर्क करें।", en: "Get in touch with old friends at least once a week."}
+    - {mr: "मोठा निर्णय घेण्याआधी एक दिवस थांबा आणि विश्वासातील व्यक्तीशी बोला.", hi: "बड़ा निर्णय लेने से पहले एक दिन रुकें और किसी भरोसेमंद व्यक्ति से बात करें।", en: "Wait a day before a big decision and talk with someone you trust."}
+    - {mr: "दिवसाची कामे छोट्या भागांत वाटा आणि मधे थोडी विश्रांती घ्या.", hi: "दिन के काम छोटे हिस्सों में बाँटें और बीच में थोड़ा आराम करें।", en: "Divide the day's tasks into small parts and rest a little between them."}
+    - {mr: "आपल्याला येणारी एखादी कला कोणाला तरी शिकवा, त्यातून मनाला समाधान मिळते.", hi: "अपनी आती हुई कोई कला किसी को सिखाएँ, इससे मन को संतोष मिलता है।", en: "Teach someone a skill you know well, for it brings contentment."}
+    - {mr: "आज जे जमले त्यात समाधान माना आणि मन हलके ठेवा.", hi: "आज जो हो पाया उसमें संतोष रखें और मन हल्का रखें।", en: "Be content with what was done today and keep the mind light."}
+
+# the fields of a guidance card whose own words do not suit the reader
+card:
+  young:
+    what: {mr: "या बाजूला कुंडलीत थोडा कमी आधार आहे, म्हणून सराव आणि प्रोत्साहन उपयोगी पडते.", hi: "इस पक्ष को कुंडली में थोड़ा कम सहारा है, इसलिए अभ्यास और प्रोत्साहन काम आते हैं।", en: "This side has a little less support in the chart, so practice and encouragement help."}
+    why: {mr: "हा मुद्दा तुमच्या कुंडलीतील ग्रहस्थितीच्या गणनेवरून आला आहे.", hi: "यह बात आपकी कुंडली की ग्रह स्थिति की गणना से आई है।", en: "This point comes from the calculation of the planetary positions in your chart."}
+    daily: {mr: "उदाहरणार्थ, एखादी नवीन गोष्ट शिकायला थोडा जास्त वेळ आणि धीर लागू शकतो.", hi: "उदाहरण के लिए, कोई नई चीज़ सीखने में थोड़ा अधिक समय और धैर्य लग सकता है।", en: "For example, learning something new may take a little more time and patience."}
+    reduces: {mr: "यामुळे कधी कधी सुरुवातीचा उत्साह लवकर कमी होऊ शकतो.", hi: "इससे कभी-कभी शुरुआत का उत्साह जल्दी कम हो सकता है।", en: "This can sometimes make the first enthusiasm fade a little early."}
+    improves: {mr: "नियमित सराव आणि घरच्यांच्या पाठिंब्याने ही बाजू हळूहळू भक्कम होते.", hi: "नियमित अभ्यास और घरवालों के सहारे से यह पक्ष धीरे-धीरे मज़बूत होता है।", en: "With regular practice and support at home this side slowly grows firm."}
+    closing: {mr: "छोटी छोटी पावले आणि प्रोत्साहन यांतून पुढची वाट सोपी होते.", hi: "छोटे-छोटे कदम और प्रोत्साहन आगे की राह आसान बनाते हैं।", en: "Small steps and encouragement make the way ahead easier."}
+  adult:
+    what: {mr: "या बाजूला कुंडलीत थोडा कमी आधार आहे, म्हणून तिकडे थोडे जास्त लक्ष द्या.", hi: "इस पक्ष को कुंडली में थोड़ा कम सहारा है, इसलिए उस पर थोड़ा अधिक ध्यान दें।", en: "This side has a little less support in the chart, so give it somewhat more attention."}
+    why: {mr: "हा मुद्दा तुमच्या कुंडलीतील ग्रहस्थितीच्या गणनेवरून आला आहे.", hi: "यह बात आपकी कुंडली की ग्रह स्थिति की गणना से आई है।", en: "This point comes from the calculation of the planetary positions in your chart."}
+    daily: {mr: "उदाहरणार्थ, न सांगितलेल्या अपेक्षेमुळे जवळच्या माणसाशी गैरसमज होऊ शकतो.", hi: "उदाहरण के लिए, अनकही अपेक्षा से किसी नज़दीकी व्यक्ति के साथ गलतफ़हमी हो सकती है।", en: "For example, an unspoken expectation may lead to a misunderstanding with someone close."}
+    reduces: {mr: "यामुळे कधी कधी मनाचे समाधान आणि इतरांची साथ थोडी कमी वाटू शकते.", hi: "इससे कभी-कभी मन का संतोष और दूसरों का साथ थोड़ा कम लग सकता है।", en: "This can sometimes make contentment and the support of others feel a little less."}
+    improves: {mr: "मोकळा संवाद आणि सातत्य यांमुळे ही बाजू हळूहळू भक्कम होते.", hi: "खुली बातचीत और निरंतरता से यह पक्ष धीरे-धीरे मज़बूत होता है।", en: "With open talk and steady effort this side slowly grows firm."}
+    closing: {mr: "तुमच्या निवडी आणि सवयी या बाजूला बळ देतात.", hi: "आपके चुनाव और आदतें इस पक्ष को बल देते हैं।", en: "Your own choices and habits give this side its strength."}
+
+notes:
+  # a question of adult life asked for someone under 18: one of these for each such question of a report
+  later:
+    - {mr: "{name}, हा विषय १८ वर्षांनंतर पाहिला जातो; आत्ताचा काळ शिक्षण, आवडी आणि मैत्री यांचा आहे.", hi: "{name}, यह विषय १८ वर्ष की आयु के बाद देखा जाता है; अभी का समय पढ़ाई, रुचियों और दोस्ती का है।", en: "{name}, this is looked at after 18; the years now belong to studies, interests and friendship."}
+    - {mr: "छान प्रश्न आहे; याचे उत्तर १८ वर्षांनंतर पाहिले जाते, तोपर्यंत शिकण्याचा आणि खेळण्याचा आनंद घ्या.", hi: "प्रश्न अच्छा है; इसका उत्तर १८ वर्ष की आयु के बाद देखा जाता है, तब तक सीखने और खेलने का आनंद लें।", en: "It is a good question; its answer is looked at after 18, so until then enjoy learning and play."}
+    - {mr: "ही गोष्ट मोठेपणीची आहे, म्हणून ती १८ वर्षांनंतर पाहू; सध्या स्वतःला ओळखणे आणि नवीन शिकणे महत्त्वाचे आहे.", hi: "यह बड़े होने के बाद की बात है, इसलिए इसे १८ वर्ष की आयु के बाद देखेंगे; अभी खुद को पहचानना और नया सीखना महत्त्वपूर्ण है।", en: "This belongs to grown-up life, so it is looked at after 18; for now, knowing yourself and learning new things matter most."}
+    - {mr: "याचा विचार १८ वर्षांनंतर करायचा असतो; आज आवडीचे विषय आणि चांगल्या सवयी यांना वेळ द्या.", hi: "इस पर विचार १८ वर्ष की आयु के बाद किया जाता है; आज पसंद के विषयों और अच्छी आदतों को समय दें।", en: "This is thought about after 18; today, give your time to the subjects you enjoy and to good habits."}
+    - {mr: "या प्रश्नासाठी थोडे थांबू या: तो १८ वर्षांनंतर पाहिला जातो, आणि तोपर्यंत घरच्यांचा पाठिंबा सोबत असतो.", hi: "इस प्रश्न के लिए थोड़ा रुकते हैं: इसे १८ वर्ष की आयु के बाद देखा जाता है, और तब तक घरवालों का सहारा साथ रहता है।", en: "Let this question wait a little: it is looked at after 18, and until then the support of your family is with you."}
+  # a period of the dasha tables whose readings all speak of adult life
+  period_later: {mr: "येथील वाचन मोठेपणीच्या विषयांबद्दल आहे, म्हणून ते १८ वर्षांनंतर पाहावे.", hi: "यहाँ का पठन बड़े होने के बाद के विषयों का है, इसलिए उसे १८ वर्ष की आयु के बाद देखें।", en: "What is read here speaks of adult life, so it is to be looked at after 18."}
+  period_later_again: {mr: "हेही १८ वर्षांनंतर पाहावे.", hi: "इसे भी १८ वर्ष की आयु के बाद देखें।", en: "This too is to be looked at after 18."}
+  period_quiet: {mr: "येथे वेगळी सूचना नाही; नेहमीची दिनचर्या आणि नाती सांभाळा.", hi: "यहाँ अलग से कोई सुझाव नहीं है; अपनी रोज़ की दिनचर्या और रिश्ते सँभालें।", en: "There is no separate advice here; look after your daily routine and your ties."}
+  yoga_quiet: {mr: "{yoga} कुंडलीत आहे, पण त्याचे फळ आयुष्याच्या वेगळ्या टप्प्याविषयी बोलते.", hi: "{yoga} कुंडली में है, पर इसका फल जीवन के किसी और पड़ाव की बात करता है।", en: "{yoga} is in the chart, but what it gives speaks of another stage of life."}
+  period_quiet_again: {mr: "येथेही वेगळी सूचना नाही.", hi: "यहाँ भी अलग से कोई सुझाव नहीं है।", en: "There is no separate advice here either."}
+  # a matter that is not dated at the reader's age: one for each such question of a report
+  not_dated:
+    - {mr: "{name}, या विषयाचे काळ या वयासाठी दिले जात नाहीत; जे मनाला आनंद आणि समाधान देते त्याकडे लक्ष द्या.", hi: "{name}, इस विषय के समय इस आयु के लिए नहीं दिए जाते; जो मन को खुशी और संतोष दे उस पर ध्यान दें।", en: "{name}, no dates are given for this matter at this age; give your attention to what brings you joy and contentment."}
+    - {mr: "या वयात या प्रश्नासाठी तारखा सांगितल्या जात नाहीत; तुमचा अनुभव आणि तुमची इच्छा हेच खरे मार्गदर्शक आहेत.", hi: "इस आयु में इस प्रश्न के लिए तारीखें नहीं बताई जातीं; आपका अनुभव और आपकी इच्छा ही सच्चे मार्गदर्शक हैं।", en: "At this age no dates are told for this question; your own experience and wishes are the true guides."}
+    - {mr: "या विषयावर आता काळ न सांगता एवढेच म्हणता येते: सोयीचे आणि मनाला पटेल तेच शांतपणे निवडा.", hi: "इस विषय पर अब समय न बताकर इतना ही कहा जा सकता है: जो सुविधाजनक हो और मन को ठीक लगे वही शांति से चुनें।", en: "No timing is given for this now, only this much: choose calmly what is comfortable and feels right to you."}
+    - {mr: "या प्रश्नाचे उत्तर तारखांमध्ये न शोधता, जवळच्या माणसांशी बोलून आणि स्वतःच्या सोयीने ठरवा.", hi: "इस प्रश्न का उत्तर तारीखों में न खोजकर, अपने नज़दीकी लोगों से बात करके और अपनी सुविधा से तय करें।", en: "Rather than looking for this answer in dates, settle it by talking with those close to you and at your own ease."}
+    - {mr: "हा विषय या वयात काळाच्या गणनेने पाहिला जात नाही; आज जे महत्त्वाचे वाटते त्याला वेळ द्या.", hi: "यह विषय इस आयु में समय की गणना से नहीं देखा जाता; आज जो महत्त्वपूर्ण लगे उसे समय दें।", en: "This matter is not read by the reckoning of time at this age; give your time to what feels important today."}

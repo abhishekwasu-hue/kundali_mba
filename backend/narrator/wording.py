@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+from backend.i18n.inflect import fill
+
 STOPS = ".।"
 
 
@@ -37,4 +39,4 @@ def variant(key: str, seed: str, lang: str, *salt, turn: int = 0, **values) -> s
     """One of the phrasings of `key`; `turn` moves on through them, so that a report does not repeat one."""
     choices = variants()[key][lang]
     text = choices[(rank(seed, key, *salt) + turn) % len(choices)]
-    return text.format(**values) if values else text
+    return fill(text, lang, **values) if values else text

@@ -22,14 +22,10 @@ foreign_rahu_dispositor: {mr: "राहूच्या राशीचा स�
 foreign_link_9_12: {mr: "नवम आणि व्यय स्वामींचा संबंध", hi: "नवम और व्यय स्वामी का संबंध", en: "Link of the ninth and twelfth rulers"}
 foreign_dasha_sequence: {mr: "येणाऱ्या महादशा", hi: "आने वाली महादशा", en: "Coming major periods"}
 no_questions: {mr: "तुम्ही या पत्रिकेसाठी प्रश्न दिलेले नाहीत; पुढील मागणीत पाचपर्यंत प्रश्न लिहू शकता.", hi: "आपने इस पत्रिका के लिए प्रश्न नहीं दिए; अगली बार पाँच तक प्रश्न लिख सकते हैं।", en: "You gave no questions for this report; you can write up to five with your next order."}
-detail_practice: {mr: "तुमचा सराव आराखडा", hi: "आपकी अभ्यास योजना", en: "Your practice plan"}
-practice_intro: {mr: "वरच्या प्रकरणातील लक्ष देण्याचे मुद्दे आणि त्यासाठीची पहिली कृती येथे एकत्र दिली आहे.", hi: "ऊपर के अध्याय में ध्यान देने की बातें और हर एक का पहला अभ्यास यहाँ एक साथ दिया गया है।", en: "The points to tend from the chapter above and the first practice for each are gathered here."}
-col_point: {mr: "मुद्दा", hi: "बात", en: "Point"}
-col_practice: {mr: "पहिली कृती", hi: "पहला अभ्यास", en: "First practice"}
-col_change: {mr: "काय सुधारते", hi: "क्या सुधरता है", en: "What it improves"}
 col_conditions: {mr: "बृहत् पाराशर होराशास्त्रातील अटी", hi: "बृहत् पाराशर होराशास्त्र की शर्तें", en: "Conditions of Brihat Parashara Hora Shastra"}
 phala_met: {mr: "शुभ {good}, काळजीचे {care} ({source})", hi: "शुभ {good}, सावधानी के {care} ({source})", en: "supporting {good}, caution {care} ({source})"}
 detail_phala_other: {mr: "आधीच्या आणि पुढच्या काळातील अंतर्दशा", hi: "पहले और बाद के समय की अंतर्दशाएँ", en: "Earlier and later antardashas"}
+detail_places_ties: {mr: "कुटुंब आणि घरासाठी पाहिलेली स्थाने", hi: "परिवार और घर के लिए देखे गए स्थान", en: "Places read for family and home"}
 detail_places: {mr: "विवाह, अपत्य आणि घरासाठी पाहिलेली स्थाने", hi: "विवाह, संतान और घर के लिए देखे गए स्थान", en: "Places read for marriage, children and home"}
 detail_family_charts: {mr: "नवमांश आणि सप्तमांश कुंडली", hi: "नवांश और सप्तमांश कुंडली", en: "Ninth and seventh divisional charts"}
 col_place: {mr: "स्थान", hi: "स्थान", en: "Place"}

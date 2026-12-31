@@ -260,7 +260,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
                         ),
                       ),
                     ),
-                    if (item['source'] != 'care')
+                    if (!const {'care', 'withheld'}.contains(item['source']))
                       Text(item['source'] == 'ai' ? l.askByAi : l.askByRules, style: context.text.bodySmall),
                   ],
                 ),

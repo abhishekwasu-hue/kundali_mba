@@ -47,9 +47,9 @@ house_weak:
     en: "This is read from the support points the house receives and the strength of the planet that rules it."
 yoga:
   what:
-    mr: "तुमच्या कुंडलीत {y} हा योग आहे; तो त्याच्याशी जोडलेल्या बाबींमध्ये अधिक प्रयत्नांचा काळ सुचवतो."
-    hi: "आपकी कुंडली में {y} योग है; यह उससे जुड़े मामलों में अधिक प्रयास के दौर की ओर संकेत करता है।"
-    en: "Your chart holds the {y} combination, which points to extra effort in the matters it touches."
+    mr: "तुमच्या कुंडलीत {y} आहे; तो त्याच्याशी जोडलेल्या बाबींमध्ये अधिक प्रयत्नांचा काळ सुचवतो."
+    hi: "आपकी कुंडली में {y} है; यह उससे जुड़े मामलों में अधिक प्रयास के दौर की ओर संकेत करता है।"
+    en: "Your chart holds {y}, which points to extra effort in the matters it touches."
   why:
     mr: "वरच्या ओळीत सांगितलेले ग्रह त्यांच्या स्थानांमुळे हा योग तयार करतात."
     hi: "ऊपर की पंक्ति में बताए गए ग्रह अपनी स्थितियों से यह योग बनाते हैं।"

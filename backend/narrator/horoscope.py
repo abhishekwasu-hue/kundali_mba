@@ -11,6 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from backend.audience import Filter
 from backend.narrator.free_texts import document, section, texts
 from engine.models import TransitPlanet
 
@@ -54,8 +55,9 @@ def _support(facts: HoroscopeFacts, planet: str) -> str | None:
     return "high" if bindus >= 5 else "medium" if bindus == 4 else "low"
 
 
-def compose(facts: HoroscopeFacts, lang: str, seen: set[str]) -> tuple[dict, set[str]]:
-    """(document, hashes of the sentences used in it). `seen` is not changed."""
+def compose(facts: HoroscopeFacts, lang: str, seen: set[str], fit: Filter | None = None) -> tuple[dict, set[str]]:
+    """(document, hashes of the sentences used in it). `seen` is not changed. `fit`: whom a
+    horoscope of a saved profile is for; the one of a sign alone is for everybody and is not filtered."""
     t = texts(lang)
     used: set[str] = set()
 
@@ -68,10 +70,12 @@ def compose(facts: HoroscopeFacts, lang: str, seen: set[str]) -> tuple[dict, set
                 text = pool[(start + i) % len(pool)]
                 if facts.period == "week" and ONE_DAY.search(text):
                     continue
+                if fit and not fit.fits(text):
+                    continue
                 digest = sentence_hash(text)
                 if digest not in seen and digest not in used:
                     used.add(digest)
-                    return [text]
+                    return [fit.terms(text) if fit else text]
         return []
 
     def by_house(group: str, planet: str, from_lagna: bool = False) -> list[str]:
@@ -121,5 +125,8 @@ def compose(facts: HoroscopeFacts, lang: str, seen: set[str]) -> tuple[dict, set
     else:
         parts["period"] = pick("saturn", by_house("h_saturn_house", "saturn")) + support("jupiter")
         parts["timing"] = timing("dasha")
+    if fit:  # a part whose every sentence is about another time of life
+        parts |= {name: [fit.advice()] for name in ("work", "people", "care") if not parts[name]}
+        head = head | {name: fit.terms(head[name]) for name in parts}
     sections = [section(name, head[name], items) for name, items in parts.items()]
     return document(t["horoscope"]["title"][period], sections), used

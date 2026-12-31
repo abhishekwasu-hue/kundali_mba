@@ -51,7 +51,8 @@ sudo bash deploy/setup_shared.sh
 ```
 
 It asks for the domain, the admin and privacy emails, the SMTP server and the Caddy sites directory (and the Caddy
-container's name if it cannot tell). It then makes the secrets, builds, starts, loads the place names (about 10
+container's name if it cannot tell). At the end it sends a test mail to the admin address, and asks for the mail
+settings again if that fails: without mail nobody can sign in. It then makes the secrets, builds, starts, loads the place names (about 10
 minutes), and writes `kundli-shared.caddy` into the sites directory. Before reloading Caddy it checks that Caddy
 really reads the file and that `caddy validate` passes; if not, the file is removed (or the previous one put back)
 and Caddy is left as it was. If the Caddyfile is not at `/etc/caddy/Caddyfile` in the container, run with
@@ -76,7 +77,8 @@ visitors share its addresses.
 `.env` holds `COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.shared.yml`, so plain `docker compose` commands
 run **from the repository folder** act on this stack only: `docker compose ps`, `docker compose logs api`,
 `docker compose up -d` after a change in `.env`. `deploy/backup.sh`, `deploy/restore.sh` and `deploy/watch.sh` work
-unchanged; setup adds `/etc/cron.d/kundli-shared` (backup nightly, checks every 5 minutes). Place names are not in
+unchanged (a backup is two files: `.dump.gpg` the database, `.files.gpg` the uploaded proofs and temple papers;
+`restore.sh` takes either); setup adds `/etc/cron.d/kundli-shared` (backup nightly, checks every 5 minutes). Place names are not in
 backups: after a restore into an empty database, run the setup script again to load them.
 
 Do not run `docker system prune` or `docker volume prune` on a shared server to free space without checking what

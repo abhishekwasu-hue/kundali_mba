@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from backend.karma import library, textcheck
 
 
@@ -26,18 +27,19 @@ class FactorCard(BaseModel):
     source: str  # "" when the factor is only a computation
     daily: str
     reduces: str
-    actions: list[str]  # 2 to 4 full sentences; exactly 1 when compact
+    actions: list[str]  # 2 to 4 full sentences; 0 to 4 when compact or already said
     practice: Practice | None = None
     improves: str
     closing: str
     mixed: bool = False  # the rule reads both ways: a softer heading than "What is weak"
-    compact: bool = False  # a repeat of a card already printed: what, one action, a pointer (in `closing`)
+    compact: bool = False  # a later card of the same guidance entry: only what is new here; "" is not printed
+    said: list[str] = Field(default_factory=list)  # layers of a full card left out: an earlier point said them already
 
     @model_validator(mode="after")
     def _actions(self):
-        low, high = (1, 1) if self.compact else (2, 4)
-        if not low <= len(self.actions) <= high:
-            raise ValueError(f"{self.factor_id}: {len(self.actions)} actions, wanted {low} to {high}")
+        low = 0 if self.compact or "actions" in self.said else 2
+        if not low <= len(self.actions) <= 4:
+            raise ValueError(f"{self.factor_id}: {len(self.actions)} actions, wanted {low} to 4")
         return self
 
 
@@ -84,7 +86,7 @@ def _placed_why(rule: dict | None, lang: str) -> str:
         k: i18n.planet(v, lang) if k == "planet" else i18n.sign(v, lang) if k == "sign" else i18n.num(v, lang)
         for k, v in when.items()
     }
-    return template[lang].format(**values)
+    return fill(template[lang], lang, **values)
 
 
 def _localised(source: str, lang: str) -> str:

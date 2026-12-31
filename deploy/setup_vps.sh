@@ -27,18 +27,7 @@ ufw allow "${ssh_port:-22}/tcp" && ufw allow 80/tcp && ufw allow 443/tcp && ufw 
 echo "== Settings (.env) =="
 [[ -f .env ]] || cp .env.example .env
 chmod 600 .env
-value() { grep -E "^$1=" .env | head -1 | cut -d= -f2-; }
-put() {  # put NAME VALUE (the value is written as it is, whatever characters it has)
-  local tmp; tmp=$(mktemp)
-  NAME="$1" VALUE="$2" awk 'BEGIN { n = ENVIRON["NAME"] "=" } index($0, n) == 1 { print n ENVIRON["VALUE"]; next } { print }' .env >"$tmp"
-  cat "$tmp" >.env && rm "$tmp"
-}
-ask() {  # ask NAME "question" [secret]
-  [[ -n "$(value "$1")" && "$(value "$1")" != "kundli.example.com" ]] && return 0
-  local answer
-  if [[ "${3:-}" == secret ]]; then read -rsp "$2: " answer; echo; else read -rp "$2: " answer; fi
-  put "$1" "$answer"
-}
+source deploy/dotenv.sh  # value, put, ask, ask_mail, check_mail
 for name in SECRET_KEY DATA_ENCRYPTION_KEY POSTGRES_PASSWORD; do
   [[ -n "$(value $name)" ]] || put $name "$(openssl rand -hex 32)"
 done
@@ -46,10 +35,7 @@ ask DOMAIN "Domain name pointing to this server"
 ask LETSENCRYPT_EMAIL "Email for the TLS certificate"
 ask ADMIN_EMAILS "Admin email address(es), comma separated"
 ask PRIVACY_CONTACT_EMAIL "Privacy contact email shown to users"
-ask SMTP_HOST "SMTP server for sign-in codes"
-ask SMTP_USER "SMTP user"
-ask SMTP_PASSWORD "SMTP password" secret
-ask SMTP_FROM "Sender address"
+ask_mail
 had_key=$(value ANTHROPIC_API_KEY)
 ask ANTHROPIC_API_KEY "Anthropic API key (empty = rules-based report)" secret
 if [[ -z "$(value ANTHROPIC_API_KEY)" ]]; then
@@ -62,7 +48,6 @@ fi
 if [[ -z "$(value BACKUP_GPG_RECIPIENT)" && -z "$(value BACKUP_PASSPHRASE_FILE)" ]]; then
   key=/root/kundli-backup.passphrase
   [[ -s "$key" ]] || (umask 077 && openssl rand -hex 32 >"$key")
-  grep -q '^BACKUP_PASSPHRASE_FILE=' .env || echo "BACKUP_PASSPHRASE_FILE=" >>.env
   put BACKUP_PASSPHRASE_FILE "$key"
 fi
 
@@ -91,5 +76,6 @@ cat >/etc/cron.d/kundli <<CRON
 CRON
 
 echo "Done: https://$(value DOMAIN)"
+check_mail
 echo "Copy .env AND the backup passphrase (or private key) away from this server: without DATA_ENCRYPTION_KEY the"
 echo "birth details in a backup cannot be read, and without the backup key the backup cannot be opened at all."

@@ -41,7 +41,7 @@ Map<String, dynamic> emptyDraft(String lang) => {
   'year': '',
   'hour': '',
   'minute': '',
-  'pm': false,
+  'pm': null, // chosen by the person: a guessed AM makes a wrong chart
   'time_accuracy': 'exact',
   'place': null,
   'time_standard': null,
@@ -67,13 +67,51 @@ Map<String, dynamic> emptyDraft(String lang) => {
   'consent_improve': false,
 };
 
+/// Whether the hour of this draft was typed on a 24 hour clock. A draft saved before this was noted tells it by the
+/// hour itself, where it can.
+bool _typedIn24h(Map<String, dynamic> draft, bool use24h) {
+  if (draft['h24'] is bool) return draft['h24'] as bool;
+  final hour = int.tryParse(westernDigits('${draft['hour']}'.trim()));
+  if (hour == null) return use24h;
+  return hour == 0 || hour > 12;
+}
+
+/// Brings the hour of a draft to the clock now chosen in the settings, keeping the time itself. True when what is
+/// shown has changed.
+bool adoptClock(Map<String, dynamic> draft, {required bool use24h}) {
+  final was = _typedIn24h(draft, use24h);
+  draft['h24'] = use24h;
+  if (was == use24h) return false;
+  final pm = draft['pm'] as bool?;
+  if (!was && pm == null) return false; // nothing is known yet about the half of the day
+  final hour = '${draft['hour']}'.trim();
+  final time = parseTime(hour, '0', pm: was ? null : pm);
+  if (time == null) return false;
+  final h = int.parse(time.substring(0, 2));
+  draft['hour'] = '${use24h ? h : (h % 12 == 0 ? 12 : h % 12)}';
+  draft['pm'] = h >= 12;
+  return true;
+}
+
+/// The birth time of a draft as HH:MM, or null while it is missing, wrong, or without its AM or PM.
+String? timeOf(Map<String, dynamic> draft, {required bool use24h}) {
+  final in24h = _typedIn24h(draft, use24h);
+  final pm = draft['pm'] as bool?;
+  if (!in24h && pm == null) return null;
+  return parseTime('${draft['hour']}', '${draft['minute']}', pm: in24h ? null : pm);
+}
+
+/// True when the numbers of the time are right and only AM or PM is missing.
+bool halfMissing(Map<String, dynamic> draft, {required bool use24h}) =>
+    !_typedIn24h(draft, use24h) &&
+    draft['pm'] == null &&
+    parseTime('${draft['hour']}', '${draft['minute']}', pm: false) != null;
+
 /// The API birth object, or null while a needed value is missing.
 Map<String, dynamic>? birthOf(Map<String, dynamic> draft, {required bool use24h}) {
   final date = parseDate('${draft['day']}', '${draft['month']}', '${draft['year']}');
   final unknown = draft['time_accuracy'] == 'unknown';
-  final time = unknown
-      ? '12:00'
-      : parseTime('${draft['hour']}', '${draft['minute']}', pm: use24h ? null : draft['pm'] as bool);
+  final time = unknown ? '12:00' : timeOf(draft, use24h: use24h);
   final place = draft['place'] as Map?;
   if (date == null || time == null || place == null) return null;
   return {
@@ -83,6 +121,7 @@ Map<String, dynamic>? birthOf(Map<String, dynamic> draft, {required bool use24h}
     'place_name': place['name'],
     'latitude': place['latitude'],
     'longitude': place['longitude'],
+    if ('${place['country'] ?? ''}'.length == 2) 'country': place['country'],
     if (draft['time_standard'] != null) 'time_standard': draft['time_standard'],
   };
 }
@@ -117,8 +156,14 @@ Map<String, dynamic> draftFromProfile(Map<String, dynamic> profile, String lang,
     'hour': '${use24h ? time[0] : (time[0] % 12 == 0 ? 12 : time[0] % 12)}',
     'minute': time[1].toString().padLeft(2, '0'),
     'pm': time[0] >= 12,
+    'h24': use24h,
     'time_accuracy': birth['time_accuracy'],
-    'place': {'name': birth['place_name'], 'latitude': birth['latitude'], 'longitude': birth['longitude']},
+    'place': {
+      'name': birth['place_name'],
+      'latitude': birth['latitude'],
+      'longitude': birth['longitude'],
+      'country': birth['country'],
+    },
     'time_standard': birth['time_standard'],
     'karma': profile['karma'],
     'questions': profile['questions'],

@@ -10,6 +10,10 @@ table or the timeline.
 import re
 
 from backend.app.complete import phrases
+from backend.app.detailed.builder import settle_of
+from backend.app.detailed.suit import reader
+from backend.audience import Filter, aside
+from backend.narrator import sensitive
 from backend.narrator.questions import classify
 from engine.complete import ChapterContext, CompleteInputs, compute_complete
 from engine.complete.questions import OTHER, TOPICS, facts
@@ -67,6 +71,7 @@ def outside_marriage(text: str) -> bool:
 
 
 def topic_of(text: str, lang: str) -> str | None:
+    """The topic of a question that a chart may answer: `answer` has set the others aside (narrator/sensitive.py)."""
     if outside_marriage(text):
         return "outside_marriage"
     found = None
@@ -87,9 +92,10 @@ def _context(ctx) -> tuple[ChapterContext, dict]:
     inputs = ctx.settings.get("complete") or CompleteInputs()
     gender = ctx.settings.get("gender")
     if "complete" not in ctx.cache:
-        ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, inputs, gender)
+        ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, inputs, gender, reader(ctx).activity,
+                                                 settle_of(ctx))  # fmt: skip
     if "complete_cx" not in ctx.cache:
-        cx = ChapterContext(ctx.chart, ctx.as_of, inputs, gender)
+        cx = ChapterContext(ctx.chart, ctx.as_of, inputs, gender, activity=reader(ctx).activity, settle=settle_of(ctx))
         cx.factors = tuple(ctx.cache["complete"]["validation"]["applied"])
         ctx.cache["complete_cx"] = cx
     return ctx.cache["complete_cx"], ctx.cache["complete"]
@@ -119,11 +125,29 @@ def _direct(found: dict, lang: str) -> str:
     return out
 
 
+def _not_read(ctx, text: str, found: dict, matter: str) -> dict:
+    """The kind answer to a question about a matter that is not read at the person's age, with one thing to do."""
+    lang, fit = ctx.lang, ctx.cache.setdefault("aside", Filter(reader(ctx), ctx.lang))
+    asked = ctx.cache.setdefault("asides", [])
+    if text not in asked:
+        asked.append(text)
+    said = [phrases.action(a, lang) for a in found["actions"]] if found["topic"] == "trading" else []
+    return {"question": text, "topic": "later", "private": found["private"],
+            "direct": aside(reader(ctx), matter, lang, asked.index(text)), "reasons": [], "windows": [],
+            "actions": said or [fit.pool[(2 * asked.index(text) + k) % len(fit.pool)] for k in (0, 1)],
+            "factors": [], "limit_note": None}  # fmt: skip
+
+
 def answer(ctx, text: str) -> dict:
     """`ctx`: the report context (chart, lang, as_of, settings {complete, gender}, cache)."""
     lang = ctx.lang
+    if kind := sensitive.kind_of(text):  # a fixed answer: no topic, no reading of the chart, no dates
+        return {"question": text, "topic": sensitive.WITHHELD, "private": False, "direct": sensitive.answer(kind, lang),
+                "reasons": [], "windows": [], "actions": [], "factors": [], "limit_note": None}  # fmt: skip
     cx, computed = _context(ctx)
     found = facts(cx, computed, topic_of(text, lang))
+    if matter := found.get("not_read"):
+        return _not_read(ctx, text, found, matter)
     limits = [f"limit_{x}" for x in found["limits"]]
     if LAW.search(text):
         limits.append("limit_outside_law")

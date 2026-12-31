@@ -21,7 +21,7 @@
   else_band: null
   text_id: vastu.rule.order_first_stone
   basis: {text: samarangana_sutradhara, chapter: 35, verse: '35.14, 35.27-28', page: 201, quote: āgneyyām ādito nandāṃ sthāpayet,
-    verified: true, variants: [{text: brihat_samhita, ref: '53.112', pages: '41', says: {mr: १८८४ च्या इंग्रजी भाषांतरात ईशान्य आहे, hi: १८८४ के
+    verified: true, variants: [{text: brihat_samhita, ref: '53.112', pages: '41', says: {mr: १८८४च्या इंग्रजी भाषांतरात ईशान्य आहे, hi: १८८४ के
           अंग्रेज़ी अनुवाद में उत्तर-पूर्व (ईशान) है, en: the 1884 English says north-east}, verified: true},
       {text: brihat_samhita, ref: '53.112', says: {mr: संस्कृत पाठात आग्नेय कोपरा आहे, hi: संस्कृत पाठ में दक्षिण-पूर्व
             (आग्नेय) कोना है, en: the Sanskrit reads the south-east corner}, verified: true}]}

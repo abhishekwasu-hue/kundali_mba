@@ -115,7 +115,7 @@ Not done: no live call to Razorpay, SES, Meta, FCM or the stores; no astrologer,
 
 ## Change order 18: complete patrika (PROMPT_18, 2026-12-27)
 
-Built: the complete patrika (95-105 A4 pages, flag `report_complete` off, not on sale until a price is set): chapter
+Built: the complete patrika (at most 105 A4 pages; first built for 95-105, the minimum was dropped at the owner's wish, flag `report_complete` off, not on sale until a price is set): chapter
 generators and one window engine (`engine/complete/`), builder with page budget, question answers, optional order-form
 details in the app, C4 validators, six fictional answer-key charts (`tests/fixtures/complete/`, page count checked in
 CI) and the review pack `docs/review/complete_patrika/`. Contract: `docs/modules/complete.md`.
@@ -130,3 +130,8 @@ the rules and no native speaker the Marathi and Hindi.
 ## UI quality pass (2026-12-29)
 
 Whole-app audit and fixes; see `docs/review/UI_REVIEW.md`.
+
+## Independent review 3 (2026-12-31)
+
+A third review of the whole project, all serious findings fixed; see `docs/review/INDEPENDENT_REVIEW_3.md`. Reports say
+each thing once and are 10 to 24 pages shorter. Questions: B1210-B1225.

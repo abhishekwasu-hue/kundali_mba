@@ -1507,7 +1507,7 @@ Domain: money. Practice: none. Factor ids: 6, such as hr.12.d, hr.12.f, c.house.
 
 Domain: work. Practice: rm.sun. Factor ids: 5, such as c.career.sun.d9.debilitated, c.career.sun.dignity.debilitated, c.sun.dignity.debilitated.
 
-- term: रवि दुर्बल राशीशी जोडलेला आहे, म्हणजे आत्मविश्वास आणि जबाबदारी यासाठी अधिक आधार आणि सराव लागतो.
+- term: रवी दुर्बल राशीशी जोडलेला आहे, म्हणजे आत्मविश्वास आणि जबाबदारी यासाठी अधिक आधार आणि सराव लागतो.
   - en: The Sun is linked with a weak sign, so confidence and responsibility need more support and practice.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1517,7 +1517,7 @@ Domain: work. Practice: rm.sun. Factor ids: 5, such as c.career.sun.d9.debilitat
   - en: You can note your main points before you speak with a senior.
 - actions: रोज सकाळी ठरावीक वेळी उठून तुम्ही दिवसाची आखणी करा.
   - en: You can get up at a fixed time and plan the day each morning.
-- improves: वय आणि परिपक्वता वाढते तशी रवीच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी रवीची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of the Sun with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -1526,7 +1526,7 @@ Domain: work. Practice: rm.sun. Factor ids: 5, such as c.career.sun.d9.debilitat
 
 Domain: work. Practice: rm.sun. Factor ids: 12, such as c.career.sun.combust, c.career.sun.war.lost, c.sun.aspects.
 
-- term: रवि कमी बळाचा आहे, म्हणजे आत्मविश्वास आणि जबाबदारी याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: रवी कमी बळाचा आहे, म्हणजे आत्मविश्वास आणि जबाबदारी यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: The Sun is low in strength, so results in confidence and responsibility come reduced, late or after more effort.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1536,7 +1536,7 @@ Domain: work. Practice: rm.sun. Factor ids: 12, such as c.career.sun.combust, c.
   - en: You can take one clear responsibility each week and finish it openly.
 - actions: आपले झालेले काम तुम्ही महिन्याच्या शेवटी नोंदवून संबंधितांना दाखवा.
   - en: You can record your finished work each month and show it to those concerned.
-- improves: वय आणि परिपक्वता वाढते तशी रवीच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी रवीची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of the Sun with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -1545,7 +1545,7 @@ Domain: work. Practice: rm.sun. Factor ids: 12, such as c.career.sun.combust, c.
 
 Domain: work. Practice: none. Factor ids: 5, such as c.career.sun.avastha.mrita, c.career.sun.avastha.vriddha, c.sun.avastha.
 
-- term: रवि मंद अवस्थेत आहे, म्हणजे आत्मविश्वास आणि जबाबदारी याबाबत तो पूर्ण ताकदीने फळ देत नाही.
+- term: रवी मंद अवस्थेत आहे, म्हणजे आत्मविश्वास आणि जबाबदारी याबाबत तो पूर्ण ताकदीने फळ देत नाही.
   - en: The Sun is in a slow state, so it does not give its full result in confidence and responsibility.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1555,7 +1555,7 @@ Domain: work. Practice: none. Factor ids: 5, such as c.career.sun.avastha.mrita,
   - en: You can record your finished work each month and show it to those concerned.
 - actions: वरिष्ठांशी बोलण्याआधी तुम्ही मुद्दे थोडक्यात लिहून ठेवा.
   - en: You can note your main points before you speak with a senior.
-- improves: सराव आणि अनुभव वाढत जातो तसे रवीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे रवीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Sun come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -1621,7 +1621,7 @@ Domain: work. Practice: rm.sun. Factor ids: 2, such as md.sun.3, md.sun.4.
 
 Domain: work. Practice: none. Factor ids: 6, such as pd.ketu.sun, pd.mercury.sun, pd.rahu.sun.
 
-- term: रवीच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे आत्मविश्वास आणि जबाबदारी याची कसोटी लागते.
+- term: रवीची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे आत्मविश्वास आणि जबाबदारी यांची कसोटी लागते.
   - en: The minor period of the Sun is a short stretch of weeks that tests confidence and responsibility.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1640,7 +1640,7 @@ Domain: work. Practice: none. Factor ids: 6, such as pd.ketu.sun, pd.mercury.sun
 
 Domain: work. Practice: none. Factor ids: 10, such as ph.sun.01.2, ph.sun.02.2, ph.sun.03.2.
 
-- term: तुमच्या कुंडलीत रवि ज्या भावात आहे, तिथून आत्मविश्वास आणि जबाबदारी याबाबत थोडी अधिक काळजी सुचवली जाते.
+- term: तुमच्या कुंडलीत रवी ज्या भावात आहे, तिथून आत्मविश्वास आणि जबाबदारी याबाबत थोडी अधिक काळजी सुचवली जाते.
   - en: The house where the Sun sits in your chart suggests a little more care with confidence and responsibility.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1650,7 +1650,7 @@ Domain: work. Practice: none. Factor ids: 10, such as ph.sun.01.2, ph.sun.02.2, 
   - en: You can note your main points before you speak with a senior.
 - actions: तुम्ही दर आठवड्याला एक जबाबदारी घेऊन ती उघडपणे पूर्ण करा.
   - en: You can take one clear responsibility each week and finish it openly.
-- improves: सराव आणि अनुभव वाढत जातो तसे रवीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे रवीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Sun come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -1659,7 +1659,7 @@ Domain: work. Practice: none. Factor ids: 10, such as ph.sun.01.2, ph.sun.02.2, 
 
 Domain: work. Practice: none. Factor ids: 10, such as ps.sun.aquarius.2, ps.sun.aries.2, ps.sun.cancer.2.
 
-- term: रवि ज्या राशीत आहे तिच्या स्वभावामुळे आत्मविश्वास आणि जबाबदारी याबाबत संतुलन शिकावे लागते.
+- term: रवी ज्या राशीत आहे तिच्या स्वभावामुळे आत्मविश्वास आणि जबाबदारी याबाबत संतुलन शिकावे लागते.
   - en: The nature of the sign that holds the Sun asks you to learn balance in confidence and responsibility.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1669,7 +1669,7 @@ Domain: work. Practice: none. Factor ids: 10, such as ps.sun.aquarius.2, ps.sun.
   - en: You can get up at a fixed time and plan the day each morning.
 - actions: वरिष्ठांशी बोलण्याआधी तुम्ही मुद्दे थोडक्यात लिहून ठेवा.
   - en: You can note your main points before you speak with a senior.
-- improves: वय आणि परिपक्वता वाढते तशी रवीच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी रवीची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of the Sun with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -1678,7 +1678,7 @@ Domain: work. Practice: none. Factor ids: 10, such as ps.sun.aquarius.2, ps.sun.
 
 Domain: work. Practice: none. Factor ids: 2, such as c.career.functional.sun.malefic, c.career.functional.sun.maraka.
 
-- term: तुमच्या लग्नासाठी रवि आव्हान देणारा ग्रह गणला जातो, म्हणून आत्मविश्वास आणि जबाबदारी याबाबत जागरूक राहणे उपयोगी ठरते.
+- term: तुमच्या लग्नासाठी रवी आव्हान देणारा ग्रह गणला जातो, म्हणून आत्मविश्वास आणि जबाबदारी याबाबत जागरूक राहणे उपयोगी ठरते.
   - en: For your rising sign the Sun counts as a testing planet, so it helps to stay alert about confidence and responsibility.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1697,7 +1697,7 @@ Domain: work. Practice: none. Factor ids: 2, such as c.career.functional.sun.mal
 
 Domain: work. Practice: none. Factor ids: 2, such as c.career.varga.sun.d1_debilitated_d9_exalted, c.career.varga.sun.d1_exalted_d9_debilitated.
 
-- term: रवि राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून आत्मविश्वास आणि जबाबदारी याची फळे बदलत राहू शकतात.
+- term: रवी राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून आत्मविश्वास आणि जबाबदारी यांची फळे बदलत राहू शकतात.
   - en: The Sun has unlike strength in the birth chart and the Navamsha, so results in confidence and responsibility may vary.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1707,7 +1707,7 @@ Domain: work. Practice: none. Factor ids: 2, such as c.career.varga.sun.d1_debil
   - en: You can take one clear responsibility each week and finish it openly.
 - actions: वरिष्ठांशी बोलण्याआधी तुम्ही मुद्दे थोडक्यात लिहून ठेवा.
   - en: You can note your main points before you speak with a senior.
-- improves: सराव आणि अनुभव वाढत जातो तसे रवीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे रवीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Sun come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -1716,7 +1716,7 @@ Domain: work. Practice: none. Factor ids: 2, such as c.career.varga.sun.d1_debil
 
 Domain: work. Practice: none. Factor ids: 2, such as c.transit.sun.unfavourable, c.transit.sun.vedha.
 
-- term: सध्याच्या गोचरात रवि आत्मविश्वास आणि जबाबदारी याबाबत थोडा दबाव आणणाऱ्या स्थानी आहे.
+- term: सध्याच्या गोचरात रवी आत्मविश्वास आणि जबाबदारी याबाबत थोडा दबाव आणणाऱ्या स्थानी आहे.
   - en: In the present transits the Sun is in a place that puts some pressure on confidence and responsibility.
 - daily: उदाहरणार्थ, वरिष्ठांसमोर आपले म्हणणे मांडताना संकोच किंवा अहंभाव आड येऊ शकतो.
   - en: For example, hesitation or pride may get in the way when you speak with a senior.
@@ -1745,7 +1745,7 @@ Domain: mind. Practice: rm.moon. Factor ids: 2, such as c.career.moon.combust, c
   - en: You can keep fixed times for sleep and meals every day.
 - actions: मन अस्थिर असताना तुम्ही महत्त्वाचा निर्णय एक दिवस पुढे ढकला.
   - en: When your mood is unsettled, you can wait a day before an important decision.
-- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Moon come more firmly into your hands.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -1764,7 +1764,7 @@ Domain: mind. Practice: rm.moon. Factor ids: 5, such as c.career.moon.d9.debilit
   - en: When your mood is unsettled, you can wait a day before an important decision.
 - actions: दिवसातील दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
   - en: You can spend ten minutes a day on quiet breathing or meditation.
-- improves: वय आणि परिपक्वता वाढते तशी चंद्राच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी चंद्राची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of the Moon with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -1773,7 +1773,7 @@ Domain: mind. Practice: rm.moon. Factor ids: 5, such as c.career.moon.d9.debilit
 
 Domain: mind. Practice: rm.moon. Factor ids: 10, such as c.career.moon.war.lost, c.moon.aspects, c.moon.dasha_in_life.
 
-- term: चंद्र कमी बळाचा आहे, म्हणजे मनाची शांतता आणि स्थिरता याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: चंद्र कमी बळाचा आहे, म्हणजे मनाची शांतता आणि स्थिरता यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: The Moon is low in strength, so results in calm and steadiness of mind come reduced, late or after more effort.
 - daily: उदाहरणार्थ, एखाद्या छोट्या बातमीनेही मन दिवसभर विचलित राहू शकते.
   - en: For example, a small piece of news may unsettle your mind for the whole day.
@@ -1783,7 +1783,7 @@ Domain: mind. Practice: rm.moon. Factor ids: 10, such as c.career.moon.war.lost,
   - en: You can keep fixed times for sleep and meals every day.
 - actions: विश्वासू व्यक्तीशी तुम्ही आठवड्यातून एकदा मनमोकळे बोला.
   - en: You can talk openly with a trusted person once a week.
-- improves: वय आणि परिपक्वता वाढते तशी चंद्राच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी चंद्राची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of the Moon with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -1802,7 +1802,7 @@ Domain: mind. Practice: none. Factor ids: 5, such as c.career.moon.avastha.mrita
   - en: You can talk openly with a trusted person once a week.
 - actions: मन अस्थिर असताना तुम्ही महत्त्वाचा निर्णय एक दिवस पुढे ढकला.
   - en: When your mood is unsettled, you can wait a day before an important decision.
-- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Moon come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -1868,7 +1868,7 @@ Domain: mind. Practice: rm.moon. Factor ids: 2, such as md.moon.3, md.moon.4.
 
 Domain: mind. Practice: none. Factor ids: 4, such as pd.ketu.moon, pd.rahu.moon, pd.saturn.moon.
 
-- term: चंद्राच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे मनाची शांतता आणि स्थिरता याची कसोटी लागते.
+- term: चंद्राची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे मनाची शांतता आणि स्थिरता यांची कसोटी लागते.
   - en: The minor period of the Moon is a short stretch of weeks that tests calm and steadiness of mind.
 - daily: उदाहरणार्थ, एखाद्या छोट्या बातमीनेही मन दिवसभर विचलित राहू शकते.
   - en: For example, a small piece of news may unsettle your mind for the whole day.
@@ -1897,7 +1897,7 @@ Domain: mind. Practice: none. Factor ids: 4, such as ph.moon.01.2, ph.moon.06.2,
   - en: When your mood is unsettled, you can wait a day before an important decision.
 - actions: तुम्ही रोज झोपेची आणि जेवणाची वेळ ठरावीक ठेवा.
   - en: You can keep fixed times for sleep and meals every day.
-- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Moon come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -1916,7 +1916,7 @@ Domain: mind. Practice: none. Factor ids: 9, such as ps.moon.aquarius.2, ps.moon
   - en: You can spend ten minutes a day on quiet breathing or meditation.
 - actions: मन अस्थिर असताना तुम्ही महत्त्वाचा निर्णय एक दिवस पुढे ढकला.
   - en: When your mood is unsettled, you can wait a day before an important decision.
-- improves: वय आणि परिपक्वता वाढते तशी चंद्राच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी चंद्राची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of the Moon with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -1944,7 +1944,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.functional.moon.ma
 
 Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.moon.d1_debilitated_d9_exalted, c.career.varga.moon.d1_exalted_d9_debilitated.
 
-- term: चंद्र राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून मनाची शांतता आणि स्थिरता याची फळे बदलत राहू शकतात.
+- term: चंद्र राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून मनाची शांतता आणि स्थिरता यांची फळे बदलत राहू शकतात.
   - en: The Moon has unlike strength in the birth chart and the Navamsha, so results in calm and steadiness of mind may vary.
 - daily: उदाहरणार्थ, एखाद्या छोट्या बातमीनेही मन दिवसभर विचलित राहू शकते.
   - en: For example, a small piece of news may unsettle your mind for the whole day.
@@ -1954,7 +1954,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.moon.d1_debi
   - en: You can keep fixed times for sleep and meals every day.
 - actions: मन अस्थिर असताना तुम्ही महत्त्वाचा निर्णय एक दिवस पुढे ढकला.
   - en: When your mood is unsettled, you can wait a day before an important decision.
-- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे चंद्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of the Moon come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -1992,7 +1992,7 @@ Domain: effort. Practice: rm.mars. Factor ids: 2, such as c.career.mars.combust,
   - en: You can set the steps and the limits before you start something new.
 - actions: रोज शारीरिक व्यायाम करून तुम्ही ऊर्जेला योग्य वाट द्या.
   - en: You can give your energy a healthy outlet through daily exercise.
-- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mars come more firmly into your hands.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2011,7 +2011,7 @@ Domain: effort. Practice: rm.mars. Factor ids: 5, such as c.career.mars.d9.debil
   - en: You can give your energy a healthy outlet through daily exercise.
 - actions: राग आल्यावर तुम्ही उत्तर द्यायला थोडा वेळ थांबा.
   - en: When anger rises, you can pause a while before you reply.
-- improves: वय आणि परिपक्वता वाढते तशी मंगळाच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी मंगळाची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Mars with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -2020,7 +2020,7 @@ Domain: effort. Practice: rm.mars. Factor ids: 5, such as c.career.mars.d9.debil
 
 Domain: effort. Practice: rm.mars. Factor ids: 8, such as c.mars.aspects, c.mars.dasha_in_life, c.mars.house.dusthana.
 
-- term: मंगळ कमी बळाचा आहे, म्हणजे ऊर्जा, धाडस आणि कृती याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: मंगळ कमी बळाचा आहे, म्हणजे ऊर्जा, धाडस आणि कृती यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Mars is low in strength, so results in energy, courage and action come reduced, late or after more effort.
 - daily: उदाहरणार्थ, घाईत सुरू केलेले काम अर्धवट राहू शकते किंवा वाद वाढू शकतो.
   - en: For example, work started in a rush may stay half done or lead to an argument.
@@ -2030,7 +2030,7 @@ Domain: effort. Practice: rm.mars. Factor ids: 8, such as c.mars.aspects, c.mars
   - en: You can set the steps and the limits before you start something new.
 - actions: हातातले एक काम पूर्ण केल्यावरच तुम्ही पुढचे हाती घ्या.
   - en: You can finish one task before you take up the next one.
-- improves: वय आणि परिपक्वता वाढते तशी मंगळाच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी मंगळाची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Mars with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2049,7 +2049,7 @@ Domain: effort. Practice: none. Factor ids: 5, such as c.career.mars.avastha.mri
   - en: You can finish one task before you take up the next one.
 - actions: रोज शारीरिक व्यायाम करून तुम्ही ऊर्जेला योग्य वाट द्या.
   - en: You can give your energy a healthy outlet through daily exercise.
-- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mars come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2115,7 +2115,7 @@ Domain: effort. Practice: rm.mars. Factor ids: 1, such as md.mars.3.
 
 Domain: effort. Practice: none. Factor ids: 9, such as pd.jupiter.mars, pd.ketu.mars, pd.mars.mars.
 
-- term: मंगळाच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे ऊर्जा, धाडस आणि कृती याची कसोटी लागते.
+- term: मंगळाची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे ऊर्जा, धाडस आणि कृती यांची कसोटी लागते.
   - en: The minor period of Mars is a short stretch of weeks that tests energy, courage and action.
 - daily: उदाहरणार्थ, घाईत सुरू केलेले काम अर्धवट राहू शकते किंवा वाद वाढू शकतो.
   - en: For example, work started in a rush may stay half done or lead to an argument.
@@ -2144,7 +2144,7 @@ Domain: effort. Practice: none. Factor ids: 11, such as ph.mars.01.2, ph.mars.02
   - en: You can give your energy a healthy outlet through daily exercise.
 - actions: नवीन काम सुरू करण्याआधी तुम्ही त्याचे टप्पे आणि मर्यादा ठरवा.
   - en: You can set the steps and the limits before you start something new.
-- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mars come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2163,7 +2163,7 @@ Domain: effort. Practice: none. Factor ids: 10, such as ps.mars.aquarius.2, ps.m
   - en: When anger rises, you can pause a while before you reply.
 - actions: रोज शारीरिक व्यायाम करून तुम्ही ऊर्जेला योग्य वाट द्या.
   - en: You can give your energy a healthy outlet through daily exercise.
-- improves: वय आणि परिपक्वता वाढते तशी मंगळाच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी मंगळाची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Mars with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2191,7 +2191,7 @@ Domain: effort. Practice: none. Factor ids: 2, such as c.career.functional.mars.
 
 Domain: effort. Practice: none. Factor ids: 2, such as c.career.varga.mars.d1_debilitated_d9_exalted, c.career.varga.mars.d1_exalted_d9_debilitated.
 
-- term: मंगळ राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून ऊर्जा, धाडस आणि कृती याची फळे बदलत राहू शकतात.
+- term: मंगळ राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून ऊर्जा, धाडस आणि कृती यांची फळे बदलत राहू शकतात.
   - en: Mars has unlike strength in the birth chart and the Navamsha, so results in energy, courage and action may vary.
 - daily: उदाहरणार्थ, घाईत सुरू केलेले काम अर्धवट राहू शकते किंवा वाद वाढू शकतो.
   - en: For example, work started in a rush may stay half done or lead to an argument.
@@ -2201,7 +2201,7 @@ Domain: effort. Practice: none. Factor ids: 2, such as c.career.varga.mars.d1_de
   - en: You can set the steps and the limits before you start something new.
 - actions: रोज शारीरिक व्यायाम करून तुम्ही ऊर्जेला योग्य वाट द्या.
   - en: You can give your energy a healthy outlet through daily exercise.
-- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे मंगळाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mars come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2239,7 +2239,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 1, such as c.career.mercury.
   - en: You can keep important dealings in writing and check them a second time.
 - actions: निर्णयाआधी तुम्ही आकडे आणि कारणे एका पानावर लिहा.
   - en: Before deciding, you can write the figures and the reasons on one page.
-- improves: सराव आणि अनुभव वाढत जातो तसे बुधाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे बुधाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mercury come more firmly into your hands.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2248,7 +2248,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 1, such as c.career.mercury.
 
 Domain: learning. Practice: rm.mercury. Factor ids: 2, such as c.career.mercury.war.lost, c.mercury.war.lost.
 
-- term: बुध ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे विचार, हिशेब आणि संवाद याचे बळ घटले आहे.
+- term: बुध ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे विचार, हिशेब आणि संवाद यांचे बळ घटले आहे.
   - en: Mercury has lost a planetary war, so a close planet has taken some strength from thinking, accounts and communication.
 - daily: उदाहरणार्थ, संदेश किंवा हिशेबातील लहान चूक नंतर मोठा गोंधळ निर्माण करू शकते.
   - en: For example, a small slip in a message or an account may cause confusion later.
@@ -2258,7 +2258,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 2, such as c.career.mercury.
   - en: You can study for half an hour a day to keep your skill sharp.
 - actions: संदेश पाठवण्याआधी तुम्ही तो एकदा शांतपणे वाचा.
   - en: You can read a message once, calmly, before you send it.
-- improves: सराव आणि अनुभव वाढत जातो तसे बुधाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे बुधाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mercury come more firmly into your hands.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2277,7 +2277,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 5, such as c.career.mercury.
   - en: Before deciding, you can write the figures and the reasons on one page.
 - actions: रोज अर्धा तास अभ्यास करून तुम्ही आपले कौशल्य धारदार ठेवा.
   - en: You can study for half an hour a day to keep your skill sharp.
-- improves: वय आणि परिपक्वता वाढते तशी बुधाच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी बुधाची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Mercury with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -2286,7 +2286,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 5, such as c.career.mercury.
 
 Domain: learning. Practice: rm.mercury. Factor ids: 8, such as c.mercury.aspects, c.mercury.dasha_in_life, c.mercury.house.dusthana.
 
-- term: बुध कमी बळाचा आहे, म्हणजे विचार, हिशेब आणि संवाद याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: बुध कमी बळाचा आहे, म्हणजे विचार, हिशेब आणि संवाद यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Mercury is low in strength, so results in thinking, accounts and communication come reduced, late or after more effort.
 - daily: उदाहरणार्थ, संदेश किंवा हिशेबातील लहान चूक नंतर मोठा गोंधळ निर्माण करू शकते.
   - en: For example, a small slip in a message or an account may cause confusion later.
@@ -2296,7 +2296,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 8, such as c.mercury.aspects
   - en: You can keep important dealings in writing and check them a second time.
 - actions: संदेश पाठवण्याआधी तुम्ही तो एकदा शांतपणे वाचा.
   - en: You can read a message once, calmly, before you send it.
-- improves: वय आणि परिपक्वता वाढते तशी बुधाच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी बुधाची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Mercury with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2315,7 +2315,7 @@ Domain: learning. Practice: none. Factor ids: 5, such as c.career.mercury.avasth
   - en: You can read a message once, calmly, before you send it.
 - actions: निर्णयाआधी तुम्ही आकडे आणि कारणे एका पानावर लिहा.
   - en: Before deciding, you can write the figures and the reasons on one page.
-- improves: सराव आणि अनुभव वाढत जातो तसे बुधाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे बुधाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mercury come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2381,7 +2381,7 @@ Domain: learning. Practice: rm.mercury. Factor ids: 1, such as md.mercury.3.
 
 Domain: learning. Practice: none. Factor ids: 3, such as pd.ketu.mercury, pd.mars.mercury, pd.saturn.mercury.
 
-- term: बुधाच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे विचार, हिशेब आणि संवाद याची कसोटी लागते.
+- term: बुधाची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे विचार, हिशेब आणि संवाद यांची कसोटी लागते.
   - en: The minor period of Mercury is a short stretch of weeks that tests thinking, accounts and communication.
 - daily: उदाहरणार्थ, संदेश किंवा हिशेबातील लहान चूक नंतर मोठा गोंधळ निर्माण करू शकते.
   - en: For example, a small slip in a message or an account may cause confusion later.
@@ -2410,7 +2410,7 @@ Domain: learning. Practice: none. Factor ids: 3, such as ph.mercury.03.2, ph.mer
   - en: Before deciding, you can write the figures and the reasons on one page.
 - actions: महत्त्वाचे व्यवहार तुम्ही लिखित स्वरूपात ठेवा आणि पुन्हा तपासा.
   - en: You can keep important dealings in writing and check them a second time.
-- improves: सराव आणि अनुभव वाढत जातो तसे बुधाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे बुधाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mercury come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2429,7 +2429,7 @@ Domain: learning. Practice: none. Factor ids: 9, such as ps.mercury.aquarius.2, 
   - en: You can study for half an hour a day to keep your skill sharp.
 - actions: निर्णयाआधी तुम्ही आकडे आणि कारणे एका पानावर लिहा.
   - en: Before deciding, you can write the figures and the reasons on one page.
-- improves: वय आणि परिपक्वता वाढते तशी बुधाच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी बुधाची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Mercury with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2457,7 +2457,7 @@ Domain: learning. Practice: none. Factor ids: 2, such as c.career.functional.mer
 
 Domain: learning. Practice: none. Factor ids: 2, such as c.career.varga.mercury.d1_debilitated_d9_exalted, c.career.varga.mercury.d1_exalted_d9_debilitated.
 
-- term: बुध राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून विचार, हिशेब आणि संवाद याची फळे बदलत राहू शकतात.
+- term: बुध राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून विचार, हिशेब आणि संवाद यांची फळे बदलत राहू शकतात.
   - en: Mercury has unlike strength in the birth chart and the Navamsha, so results in thinking, accounts and communication may vary.
 - daily: उदाहरणार्थ, संदेश किंवा हिशेबातील लहान चूक नंतर मोठा गोंधळ निर्माण करू शकते.
   - en: For example, a small slip in a message or an account may cause confusion later.
@@ -2467,7 +2467,7 @@ Domain: learning. Practice: none. Factor ids: 2, such as c.career.varga.mercury.
   - en: You can keep important dealings in writing and check them a second time.
 - actions: निर्णयाआधी तुम्ही आकडे आणि कारणे एका पानावर लिहा.
   - en: Before deciding, you can write the figures and the reasons on one page.
-- improves: सराव आणि अनुभव वाढत जातो तसे बुधाच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे बुधाशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Mercury come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2505,7 +2505,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 2, such as c.career.jupiter.
   - en: You can seek advice from an experienced mentor at regular intervals.
 - actions: शब्द देण्याआधी तुम्ही आपल्या क्षमतेची तपासणी करा.
   - en: You can check your own capacity before you give your word.
-- improves: सराव आणि अनुभव वाढत जातो तसे गुरूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे गुरूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Jupiter come more firmly into your hands.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2514,7 +2514,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 2, such as c.career.jupiter.
 
 Domain: learning. Practice: rm.jupiter. Factor ids: 2, such as c.career.jupiter.war.lost, c.jupiter.war.lost.
 
-- term: गुरू ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे ज्ञान, योग्य सल्ला आणि वाढ याचे बळ घटले आहे.
+- term: गुरू ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे ज्ञान, योग्य सल्ला आणि वाढ यांचे बळ घटले आहे.
   - en: Jupiter has lost a planetary war, so a close planet has taken some strength from knowledge, sound advice and growth.
 - daily: उदाहरणार्थ, अति विश्वासामुळे तपासणी न करता शब्द दिला जाऊ शकतो.
   - en: For example, too much trust may lead you to promise something without checking.
@@ -2524,7 +2524,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 2, such as c.career.jupiter.
   - en: You can learn one new thing in your field every month.
 - actions: आपले ज्ञान इतरांना शिकवून तुम्ही ते पक्के करा.
   - en: You can strengthen your knowledge by teaching it to someone else.
-- improves: सराव आणि अनुभव वाढत जातो तसे गुरूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे गुरूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Jupiter come more firmly into your hands.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2543,7 +2543,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 5, such as c.career.jupiter.
   - en: You can check your own capacity before you give your word.
 - actions: आपल्या विषयातील नवीन गोष्ट तुम्ही दर महिन्याला शिका.
   - en: You can learn one new thing in your field every month.
-- improves: वय आणि परिपक्वता वाढते तशी गुरूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी गुरूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Jupiter with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -2552,7 +2552,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 5, such as c.career.jupiter.
 
 Domain: learning. Practice: rm.jupiter. Factor ids: 8, such as c.jupiter.aspects, c.jupiter.dasha_in_life, c.jupiter.house.dusthana.
 
-- term: गुरू कमी बळाचा आहे, म्हणजे ज्ञान, योग्य सल्ला आणि वाढ याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: गुरू कमी बळाचा आहे, म्हणजे ज्ञान, योग्य सल्ला आणि वाढ यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Jupiter is low in strength, so results in knowledge, sound advice and growth come reduced, late or after more effort.
 - daily: उदाहरणार्थ, अति विश्वासामुळे तपासणी न करता शब्द दिला जाऊ शकतो.
   - en: For example, too much trust may lead you to promise something without checking.
@@ -2562,7 +2562,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 8, such as c.jupiter.aspects
   - en: You can seek advice from an experienced mentor at regular intervals.
 - actions: आपले ज्ञान इतरांना शिकवून तुम्ही ते पक्के करा.
   - en: You can strengthen your knowledge by teaching it to someone else.
-- improves: वय आणि परिपक्वता वाढते तशी गुरूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी गुरूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Jupiter with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2581,7 +2581,7 @@ Domain: learning. Practice: none. Factor ids: 5, such as c.career.jupiter.avasth
   - en: You can strengthen your knowledge by teaching it to someone else.
 - actions: शब्द देण्याआधी तुम्ही आपल्या क्षमतेची तपासणी करा.
   - en: You can check your own capacity before you give your word.
-- improves: सराव आणि अनुभव वाढत जातो तसे गुरूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे गुरूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Jupiter come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2647,7 +2647,7 @@ Domain: learning. Practice: rm.jupiter. Factor ids: 2, such as md.jupiter.3, md.
 
 Domain: learning. Practice: none. Factor ids: 3, such as pd.ketu.jupiter, pd.mars.jupiter, pd.saturn.jupiter.
 
-- term: गुरूच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे ज्ञान, योग्य सल्ला आणि वाढ याची कसोटी लागते.
+- term: गुरूची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे ज्ञान, योग्य सल्ला आणि वाढ यांची कसोटी लागते.
   - en: The minor period of Jupiter is a short stretch of weeks that tests knowledge, sound advice and growth.
 - daily: उदाहरणार्थ, अति विश्वासामुळे तपासणी न करता शब्द दिला जाऊ शकतो.
   - en: For example, too much trust may lead you to promise something without checking.
@@ -2676,7 +2676,7 @@ Domain: learning. Practice: none. Factor ids: 5, such as ph.jupiter.03.2, ph.jup
   - en: You can check your own capacity before you give your word.
 - actions: अनुभवी मार्गदर्शकाचा सल्ला तुम्ही नियमितपणे घ्या.
   - en: You can seek advice from an experienced mentor at regular intervals.
-- improves: सराव आणि अनुभव वाढत जातो तसे गुरूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे गुरूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Jupiter come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2695,7 +2695,7 @@ Domain: learning. Practice: none. Factor ids: 6, such as ps.jupiter.aquarius.2, 
   - en: You can learn one new thing in your field every month.
 - actions: शब्द देण्याआधी तुम्ही आपल्या क्षमतेची तपासणी करा.
   - en: You can check your own capacity before you give your word.
-- improves: वय आणि परिपक्वता वाढते तशी गुरूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी गुरूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Jupiter with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2723,7 +2723,7 @@ Domain: learning. Practice: none. Factor ids: 2, such as c.career.functional.jup
 
 Domain: learning. Practice: none. Factor ids: 2, such as c.career.varga.jupiter.d1_debilitated_d9_exalted, c.career.varga.jupiter.d1_exalted_d9_debilitated.
 
-- term: गुरू राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून ज्ञान, योग्य सल्ला आणि वाढ याची फळे बदलत राहू शकतात.
+- term: गुरू राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून ज्ञान, योग्य सल्ला आणि वाढ यांची फळे बदलत राहू शकतात.
   - en: Jupiter has unlike strength in the birth chart and the Navamsha, so results in knowledge, sound advice and growth may vary.
 - daily: उदाहरणार्थ, अति विश्वासामुळे तपासणी न करता शब्द दिला जाऊ शकतो.
   - en: For example, too much trust may lead you to promise something without checking.
@@ -2733,7 +2733,7 @@ Domain: learning. Practice: none. Factor ids: 2, such as c.career.varga.jupiter.
   - en: You can seek advice from an experienced mentor at regular intervals.
 - actions: शब्द देण्याआधी तुम्ही आपल्या क्षमतेची तपासणी करा.
   - en: You can check your own capacity before you give your word.
-- improves: सराव आणि अनुभव वाढत जातो तसे गुरूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे गुरूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Jupiter come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2771,7 +2771,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.
   - en: You can state your expectations openly and with respect.
 - actions: मोठ्या वाटणाऱ्या खरेदीआधी तुम्ही दोन दिवस थांबा.
   - en: You can wait two days before a purchase that feels significant to you.
-- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Venus come more firmly into your hands.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2780,7 +2780,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.
 
 Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.war.lost, c.venus.war.lost.
 
-- term: शुक्र ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे नातेसंबंध, सुखसोयी आणि समतोल याचे बळ घटले आहे.
+- term: शुक्र ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे नातेसंबंध, सुखसोयी आणि समतोल यांचे बळ घटले आहे.
   - en: Venus has lost a planetary war, so a close planet has taken some strength from relationships, comfort and balance.
 - daily: उदाहरणार्थ, आवडीच्या वस्तूवर अचानक खर्च किंवा नात्यात गैरसमज होऊ शकतो.
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2790,7 +2790,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as c.career.venus.
   - en: You can set aside some hours each week for your family.
 - actions: कला किंवा संगीतासारख्या छंदात तुम्ही नियमित वेळ द्या.
   - en: You can give regular time to a hobby such as art or music.
-- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Venus come more firmly into your hands.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2809,7 +2809,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 5, such as c.career.venus.
   - en: You can wait two days before a purchase that feels significant to you.
 - actions: आठवड्यातील काही वेळ तुम्ही घरच्यांसाठी राखून ठेवा.
   - en: You can set aside some hours each week for your family.
-- improves: वय आणि परिपक्वता वाढते तशी शुक्राच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी शुक्राची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Venus with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -2818,7 +2818,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 5, such as c.career.venus.
 
 Domain: relationship. Practice: rm.venus. Factor ids: 8, such as c.venus.aspects, c.venus.dasha_in_life, c.venus.house.dusthana.
 
-- term: शुक्र कमी बळाचा आहे, म्हणजे नातेसंबंध, सुखसोयी आणि समतोल याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: शुक्र कमी बळाचा आहे, म्हणजे नातेसंबंध, सुखसोयी आणि समतोल यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Venus is low in strength, so results in relationships, comfort and balance come reduced, late or after more effort.
 - daily: उदाहरणार्थ, आवडीच्या वस्तूवर अचानक खर्च किंवा नात्यात गैरसमज होऊ शकतो.
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2828,7 +2828,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 8, such as c.venus.aspects
   - en: You can state your expectations openly and with respect.
 - actions: कला किंवा संगीतासारख्या छंदात तुम्ही नियमित वेळ द्या.
   - en: You can give regular time to a hobby such as art or music.
-- improves: वय आणि परिपक्वता वाढते तशी शुक्राच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी शुक्राची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Venus with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -2847,7 +2847,7 @@ Domain: relationship. Practice: none. Factor ids: 5, such as c.career.venus.avas
   - en: You can give regular time to a hobby such as art or music.
 - actions: मोठ्या वाटणाऱ्या खरेदीआधी तुम्ही दोन दिवस थांबा.
   - en: You can wait two days before a purchase that feels significant to you.
-- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Venus come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2913,7 +2913,7 @@ Domain: relationship. Practice: rm.venus. Factor ids: 2, such as md.venus.3, md.
 
 Domain: relationship. Practice: none. Factor ids: 5, such as pd.ketu.venus, pd.mars.venus, pd.mercury.venus.
 
-- term: शुक्राच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे नातेसंबंध, सुखसोयी आणि समतोल याची कसोटी लागते.
+- term: शुक्राची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे नातेसंबंध, सुखसोयी आणि समतोल यांची कसोटी लागते.
   - en: The minor period of Venus is a short stretch of weeks that tests relationships, comfort and balance.
 - daily: उदाहरणार्थ, आवडीच्या वस्तूवर अचानक खर्च किंवा नात्यात गैरसमज होऊ शकतो.
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2942,7 +2942,7 @@ Domain: relationship. Practice: none. Factor ids: 4, such as ph.venus.03.2, ph.v
   - en: You can wait two days before a purchase that feels significant to you.
 - actions: अपेक्षा तुम्ही मोकळेपणाने आणि आदराने बोलून दाखवा.
   - en: You can state your expectations openly and with respect.
-- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Venus come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -2961,7 +2961,7 @@ Domain: relationship. Practice: none. Factor ids: 7, such as ps.venus.aquarius.2
   - en: You can set aside some hours each week for your family.
 - actions: मोठ्या वाटणाऱ्या खरेदीआधी तुम्ही दोन दिवस थांबा.
   - en: You can wait two days before a purchase that feels significant to you.
-- improves: वय आणि परिपक्वता वाढते तशी शुक्राच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी शुक्राची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Venus with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -2989,7 +2989,7 @@ Domain: relationship. Practice: none. Factor ids: 2, such as c.career.functional
 
 Domain: relationship. Practice: none. Factor ids: 2, such as c.career.varga.venus.d1_debilitated_d9_exalted, c.career.varga.venus.d1_exalted_d9_debilitated.
 
-- term: शुक्र राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून नातेसंबंध, सुखसोयी आणि समतोल याची फळे बदलत राहू शकतात.
+- term: शुक्र राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून नातेसंबंध, सुखसोयी आणि समतोल यांची फळे बदलत राहू शकतात.
   - en: Venus has unlike strength in the birth chart and the Navamsha, so results in relationships, comfort and balance may vary.
 - daily: उदाहरणार्थ, आवडीच्या वस्तूवर अचानक खर्च किंवा नात्यात गैरसमज होऊ शकतो.
   - en: For example, a sudden spend on something you like, or a misunderstanding with someone close.
@@ -2999,7 +2999,7 @@ Domain: relationship. Practice: none. Factor ids: 2, such as c.career.varga.venu
   - en: You can state your expectations openly and with respect.
 - actions: मोठ्या वाटणाऱ्या खरेदीआधी तुम्ही दोन दिवस थांबा.
   - en: You can wait two days before a purchase that feels significant to you.
-- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शुक्राशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Venus come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3037,7 +3037,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 2, such as c.career.saturn.comb
   - en: You can split a long task into small steps and do a little each day.
 - actions: ठरावीक वेळापत्रक तुम्ही लिहून त्याचे पालन करा.
   - en: You can write down a fixed timetable and keep to it.
-- improves: सराव आणि अनुभव वाढत जातो तसे शनीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शनीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Saturn come more firmly into your hands.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -3046,7 +3046,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 2, such as c.career.saturn.comb
 
 Domain: effort. Practice: rm.saturn. Factor ids: 2, such as c.career.saturn.war.lost, c.saturn.war.lost.
 
-- term: शनी ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे संयम, शिस्त आणि सातत्य याचे बळ घटले आहे.
+- term: शनी ग्रहयुद्धात मागे पडला आहे, म्हणजे जवळच्या ग्रहामुळे संयम, शिस्त आणि सातत्य यांचे बळ घटले आहे.
   - en: Saturn has lost a planetary war, so a close planet has taken some strength from patience, discipline and persistence.
 - daily: उदाहरणार्थ, ठरलेले काम लांबल्यामुळे थकवा आणि निराशा वाटू शकते.
   - en: For example, a task that drags on may leave you tired and discouraged.
@@ -3056,7 +3056,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 2, such as c.career.saturn.war.
   - en: You can help older people or manual workers on a regular basis.
 - actions: प्रगती तुम्ही महिन्यागणिक मोजा, रोजच्या चढउतारावरून नको.
   - en: You can measure progress month by month and not by daily ups and downs.
-- improves: सराव आणि अनुभव वाढत जातो तसे शनीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शनीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Saturn come more firmly into your hands.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -3075,7 +3075,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 5, such as c.career.saturn.d9.d
   - en: You can write down a fixed timetable and keep to it.
 - actions: वयस्कर किंवा कष्टकरी व्यक्तींना तुम्ही नियमित मदत करा.
   - en: You can help older people or manual workers on a regular basis.
-- improves: वय आणि परिपक्वता वाढते तशी शनीच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी शनीची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Saturn with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -3084,7 +3084,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 5, such as c.career.saturn.d9.d
 
 Domain: effort. Practice: rm.saturn. Factor ids: 8, such as c.saturn.aspects, c.saturn.dasha_in_life, c.saturn.house.dusthana.
 
-- term: शनी कमी बळाचा आहे, म्हणजे संयम, शिस्त आणि सातत्य याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: शनी कमी बळाचा आहे, म्हणजे संयम, शिस्त आणि सातत्य यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Saturn is low in strength, so results in patience, discipline and persistence come reduced, late or after more effort.
 - daily: उदाहरणार्थ, ठरलेले काम लांबल्यामुळे थकवा आणि निराशा वाटू शकते.
   - en: For example, a task that drags on may leave you tired and discouraged.
@@ -3094,7 +3094,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 8, such as c.saturn.aspects, c.
   - en: You can split a long task into small steps and do a little each day.
 - actions: प्रगती तुम्ही महिन्यागणिक मोजा, रोजच्या चढउतारावरून नको.
   - en: You can measure progress month by month and not by daily ups and downs.
-- improves: वय आणि परिपक्वता वाढते तशी शनीच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी शनीची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Saturn with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -3113,7 +3113,7 @@ Domain: effort. Practice: none. Factor ids: 5, such as c.career.saturn.avastha.m
   - en: You can measure progress month by month and not by daily ups and downs.
 - actions: ठरावीक वेळापत्रक तुम्ही लिहून त्याचे पालन करा.
   - en: You can write down a fixed timetable and keep to it.
-- improves: सराव आणि अनुभव वाढत जातो तसे शनीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शनीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Saturn come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3179,7 +3179,7 @@ Domain: effort. Practice: rm.saturn. Factor ids: 2, such as md.saturn.3, md.satu
 
 Domain: effort. Practice: none. Factor ids: 8, such as pd.ketu.saturn, pd.mars.saturn, pd.mercury.saturn.
 
-- term: शनीच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे संयम, शिस्त आणि सातत्य याची कसोटी लागते.
+- term: शनीची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे संयम, शिस्त आणि सातत्य यांची कसोटी लागते.
   - en: The minor period of Saturn is a short stretch of weeks that tests patience, discipline and persistence.
 - daily: उदाहरणार्थ, ठरलेले काम लांबल्यामुळे थकवा आणि निराशा वाटू शकते.
   - en: For example, a task that drags on may leave you tired and discouraged.
@@ -3208,7 +3208,7 @@ Domain: effort. Practice: none. Factor ids: 10, such as ph.saturn.01.2, ph.satur
   - en: You can write down a fixed timetable and keep to it.
 - actions: मोठे काम तुम्ही लहान टप्प्यांत वाटून रोज थोडे करा.
   - en: You can split a long task into small steps and do a little each day.
-- improves: सराव आणि अनुभव वाढत जातो तसे शनीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शनीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Saturn come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3227,7 +3227,7 @@ Domain: effort. Practice: none. Factor ids: 8, such as ps.saturn.aquarius.2, ps.
   - en: You can help older people or manual workers on a regular basis.
 - actions: ठरावीक वेळापत्रक तुम्ही लिहून त्याचे पालन करा.
   - en: You can write down a fixed timetable and keep to it.
-- improves: वय आणि परिपक्वता वाढते तशी शनीच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी शनीची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Saturn with more understanding.
 - closing: स्थिर पावले टाकत राहा, कारण सातत्याने केलेले काम तुमच्याबरोबर टिकते.
   - en: Keep taking steady steps, because work done consistently stays with you.
@@ -3255,7 +3255,7 @@ Domain: effort. Practice: none. Factor ids: 2, such as c.career.functional.satur
 
 Domain: effort. Practice: none. Factor ids: 2, such as c.career.varga.saturn.d1_debilitated_d9_exalted, c.career.varga.saturn.d1_exalted_d9_debilitated.
 
-- term: शनी राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून संयम, शिस्त आणि सातत्य याची फळे बदलत राहू शकतात.
+- term: शनी राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून संयम, शिस्त आणि सातत्य यांची फळे बदलत राहू शकतात.
   - en: Saturn has unlike strength in the birth chart and the Navamsha, so results in patience, discipline and persistence may vary.
 - daily: उदाहरणार्थ, ठरलेले काम लांबल्यामुळे थकवा आणि निराशा वाटू शकते.
   - en: For example, a task that drags on may leave you tired and discouraged.
@@ -3265,7 +3265,7 @@ Domain: effort. Practice: none. Factor ids: 2, such as c.career.varga.saturn.d1_
   - en: You can split a long task into small steps and do a little each day.
 - actions: ठरावीक वेळापत्रक तुम्ही लिहून त्याचे पालन करा.
   - en: You can write down a fixed timetable and keep to it.
-- improves: सराव आणि अनुभव वाढत जातो तसे शनीच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे शनीशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Saturn come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3295,7 +3295,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 5, such as c.career.rahu.d9.debilit
 
 - term: राहू दुर्बल राशीशी जोडलेला आहे, म्हणजे महत्त्वाकांक्षा आणि नव्या वाटा यासाठी अधिक आधार आणि सराव लागतो.
   - en: Rahu is linked with a weak sign, so ambition and unfamiliar paths need more support and practice.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3303,7 +3303,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 5, such as c.career.rahu.d9.debilit
   - en: You can try new things only within what you can presently manage.
 - actions: निर्णयाआधी तुम्ही दुसऱ्या जाणकाराचे मत घ्या.
   - en: You can ask a second knowledgeable person before you decide.
-- improves: वय आणि परिपक्वता वाढते तशी राहूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी राहूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Rahu with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -3312,9 +3312,9 @@ Domain: mind. Practice: rm.rahu. Factor ids: 5, such as c.career.rahu.d9.debilit
 
 Domain: mind. Practice: rm.rahu. Factor ids: 12, such as c.career.rahu.combust, c.career.rahu.war.lost, c.rahu.aspects.
 
-- term: राहू कमी बळाचा आहे, म्हणजे महत्त्वाकांक्षा आणि नव्या वाटा याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: राहू कमी बळाचा आहे, म्हणजे महत्त्वाकांक्षा आणि नव्या वाटा यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Rahu is low in strength, so results in ambition and unfamiliar paths come reduced, late or after more effort.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3322,7 +3322,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 12, such as c.career.rahu.combust, 
   - en: You can accept an attractive offer only after you see the details in writing.
 - actions: दिवसातील काही वेळ तुम्ही पडद्यापासून दूर शांत घालवा.
   - en: You can spend part of each day quietly, away from screens.
-- improves: वय आणि परिपक्वता वाढते तशी राहूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी राहूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Rahu with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -3333,7 +3333,7 @@ Domain: mind. Practice: none. Factor ids: 5, such as c.career.rahu.avastha.mrita
 
 - term: राहू मंद अवस्थेत आहे, म्हणजे महत्त्वाकांक्षा आणि नव्या वाटा याबाबत तो पूर्ण ताकदीने फळ देत नाही.
   - en: Rahu is in a slow state, so it does not give its full result in ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3341,7 +3341,7 @@ Domain: mind. Practice: none. Factor ids: 5, such as c.career.rahu.avastha.mrita
   - en: You can spend part of each day quietly, away from screens.
 - actions: नवीन प्रयोग तुम्ही सध्याच्या क्षमतेत बसेल इतकाच करा.
   - en: You can try new things only within what you can presently manage.
-- improves: सराव आणि अनुभव वाढत जातो तसे राहूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे राहूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Rahu come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3352,7 +3352,7 @@ Domain: mind. Practice: none. Factor ids: 11, such as ad.jupiter.rahu.1, ad.jupi
 
 - term: हा मुद्दा तुमच्या दशाक्रमातील राहूच्या अंतर्दशेशी जोडलेला आहे, जिथे महत्त्वाकांक्षा आणि नव्या वाटा यांना महत्त्व येते.
   - en: This belongs to the sub-period of Rahu in your Dasha order, where ambition and unfamiliar paths matter.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3371,7 +3371,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 30, such as ad.jupiter.rahu.5, ad.j
 
 - term: राहूच्या अंतर्दशेत कुंडलीतील स्थितीमुळे महत्त्वाकांक्षा आणि नव्या वाटा याबाबत अधिक संयम लागतो.
   - en: In the sub-period of Rahu, its place in your chart calls for more patience with ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3390,7 +3390,7 @@ Domain: mind. Practice: rm.rahu. Factor ids: 2, such as md.rahu.2, md.rahu.3.
 
 - term: राहूच्या महादशेच्या काळात तुमच्या कुंडलीनुसार महत्त्वाकांक्षा आणि नव्या वाटा याकडे विशेष लक्ष द्यावे लागते.
   - en: During the main period of Rahu, your chart asks for special attention to ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3407,9 +3407,9 @@ Domain: mind. Practice: rm.rahu. Factor ids: 2, such as md.rahu.2, md.rahu.3.
 
 Domain: mind. Practice: none. Factor ids: 9, such as pd.jupiter.rahu, pd.ketu.rahu, pd.mars.rahu.
 
-- term: राहूच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे महत्त्वाकांक्षा आणि नव्या वाटा याची कसोटी लागते.
+- term: राहूची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे महत्त्वाकांक्षा आणि नव्या वाटा यांची कसोटी लागते.
   - en: The minor period of Rahu is a short stretch of weeks that tests ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3428,7 +3428,7 @@ Domain: mind. Practice: none. Factor ids: 12, such as ph.rahu.01.2, ph.rahu.02.2
 
 - term: तुमच्या कुंडलीत राहू ज्या भावात आहे, तिथून महत्त्वाकांक्षा आणि नव्या वाटा याबाबत थोडी अधिक काळजी सुचवली जाते.
   - en: The house where Rahu sits in your chart suggests a little more care with ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3436,7 +3436,7 @@ Domain: mind. Practice: none. Factor ids: 12, such as ph.rahu.01.2, ph.rahu.02.2
   - en: You can try new things only within what you can presently manage.
 - actions: आकर्षक प्रस्ताव तुम्ही लिखित माहिती पाहूनच स्वीकारा.
   - en: You can accept an attractive offer only after you see the details in writing.
-- improves: सराव आणि अनुभव वाढत जातो तसे राहूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे राहूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Rahu come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3447,7 +3447,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.functional.rahu.ma
 
 - term: तुमच्या लग्नासाठी राहू आव्हान देणारा ग्रह गणला जातो, म्हणून महत्त्वाकांक्षा आणि नव्या वाटा याबाबत जागरूक राहणे उपयोगी ठरते.
   - en: For your rising sign Rahu counts as a testing planet, so it helps to stay alert about ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3464,9 +3464,9 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.functional.rahu.ma
 
 Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.rahu.d1_debilitated_d9_exalted, c.career.varga.rahu.d1_exalted_d9_debilitated.
 
-- term: राहू राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून महत्त्वाकांक्षा आणि नव्या वाटा याची फळे बदलत राहू शकतात.
+- term: राहू राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून महत्त्वाकांक्षा आणि नव्या वाटा यांची फळे बदलत राहू शकतात.
   - en: Rahu has unlike strength in the birth chart and the Navamsha, so results in ambition and unfamiliar paths may vary.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3474,7 +3474,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.rahu.d1_debi
   - en: You can accept an attractive offer only after you see the details in writing.
 - actions: नवीन प्रयोग तुम्ही सध्याच्या क्षमतेत बसेल इतकाच करा.
   - en: You can try new things only within what you can presently manage.
-- improves: सराव आणि अनुभव वाढत जातो तसे राहूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे राहूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Rahu come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3485,7 +3485,7 @@ Domain: mind. Practice: none. Factor ids: 44, such as c.transit.rahu.unfavourabl
 
 - term: सध्याच्या गोचरात राहू महत्त्वाकांक्षा आणि नव्या वाटा याबाबत थोडा दबाव आणणाऱ्या स्थानी आहे.
   - en: In the present transits Rahu is in a place that puts some pressure on ambition and unfamiliar paths.
-- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती न घेता पुढे ढकलू शकते.
+- daily: उदाहरणार्थ, झटपट लाभाचे आकर्षण पूर्ण माहिती घेण्याआधीच पाऊल टाकायला लावू शकते.
   - en: For example, the pull of a quick gain may push you ahead without full information.
 - reduces: यामुळे दिशा बदलत राहून स्थिर प्रगती मंदावू शकते.
   - en: This can keep changing your direction and slow steady progress.
@@ -3512,7 +3512,7 @@ Domain: mind. Practice: rm.ketu. Factor ids: 5, such as c.career.ketu.d9.debilit
   - en: You can keep a little time each day for quiet reflection.
 - actions: तुमच्या कामातील बारकावे तुम्ही तपासणी यादीने पाहा.
   - en: You can check the fine points of your work with a checklist.
-- improves: वय आणि परिपक्वता वाढते तशी केतूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी केतूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Ketu with more understanding.
 - closing: आजचा एक लहान बदलही पुढच्या महिन्यांत मोठा फरक दाखवू शकतो.
   - en: Even one small change today can make a real difference in the coming months.
@@ -3521,7 +3521,7 @@ Domain: mind. Practice: rm.ketu. Factor ids: 5, such as c.career.ketu.d9.debilit
 
 Domain: mind. Practice: rm.ketu. Factor ids: 12, such as c.career.ketu.combust, c.career.ketu.war.lost, c.ketu.aspects.
 
-- term: केतू कमी बळाचा आहे, म्हणजे अंतर्मुखता आणि बारकावे याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
+- term: केतू कमी बळाचा आहे, म्हणजे अंतर्मुखता आणि बारकावे यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात.
   - en: Ketu is low in strength, so results in inward focus and attention to detail come reduced, late or after more effort.
 - daily: उदाहरणार्थ, काम करताना रस अचानक कमी होऊन लक्ष दुसरीकडे जाऊ शकते.
   - en: For example, your interest may suddenly drop and your attention move elsewhere.
@@ -3531,7 +3531,7 @@ Domain: mind. Practice: rm.ketu. Factor ids: 12, such as c.career.ketu.combust, 
   - en: You can fix the final step of a task, with its date, in advance.
 - actions: अर्धवट कामांची यादी करून तुम्ही एकेक पूर्ण करा.
   - en: You can list unfinished tasks and close them one by one.
-- improves: वय आणि परिपक्वता वाढते तशी केतूच्या बाजू अधिक समजूतदारपणे हाताळता येते.
+- improves: वय आणि परिपक्वता वाढते तशी केतूची बाजू अधिक समजूतदारपणे हाताळता येते.
   - en: As you mature, you can handle the side of Ketu with more understanding.
 - closing: तुम्ही जाणीवपूर्वक घेतलेली काळजी या बाजूला तुमची ताकद बनवू शकते.
   - en: The care you take on purpose can turn this side into a strength of yours.
@@ -3550,7 +3550,7 @@ Domain: mind. Practice: none. Factor ids: 5, such as c.career.ketu.avastha.mrita
   - en: You can list unfinished tasks and close them one by one.
 - actions: रोज थोडा वेळ तुम्ही शांत चिंतनासाठी ठेवा.
   - en: You can keep a little time each day for quiet reflection.
-- improves: सराव आणि अनुभव वाढत जातो तसे केतूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे केतूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Ketu come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3616,7 +3616,7 @@ Domain: mind. Practice: rm.ketu. Factor ids: 1, such as md.ketu.2.
 
 Domain: mind. Practice: none. Factor ids: 9, such as pd.jupiter.ketu, pd.ketu.ketu, pd.mars.ketu.
 
-- term: केतूच्या प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे अंतर्मुखता आणि बारकावे याची कसोटी लागते.
+- term: केतूची प्रत्यंतर दशा हा काही आठवड्यांचा छोटा टप्पा आहे, जिथे अंतर्मुखता आणि बारकावे यांची कसोटी लागते.
   - en: The minor period of Ketu is a short stretch of weeks that tests inward focus and attention to detail.
 - daily: उदाहरणार्थ, काम करताना रस अचानक कमी होऊन लक्ष दुसरीकडे जाऊ शकते.
   - en: For example, your interest may suddenly drop and your attention move elsewhere.
@@ -3645,7 +3645,7 @@ Domain: mind. Practice: none. Factor ids: 10, such as ph.ketu.01.2, ph.ketu.02.2
   - en: You can keep a little time each day for quiet reflection.
 - actions: कामाचा शेवटचा टप्पा तुम्ही आधीच तारखेसह ठरवा.
   - en: You can fix the final step of a task, with its date, in advance.
-- improves: सराव आणि अनुभव वाढत जातो तसे केतूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे केतूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Ketu come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.
@@ -3673,7 +3673,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.functional.ketu.ma
 
 Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.ketu.d1_debilitated_d9_exalted, c.career.varga.ketu.d1_exalted_d9_debilitated.
 
-- term: केतू राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून अंतर्मुखता आणि बारकावे याची फळे बदलत राहू शकतात.
+- term: केतू राशी कुंडलीत आणि नवमांशात वेगळ्या बळाचा आहे, म्हणून अंतर्मुखता आणि बारकावे यांची फळे बदलत राहू शकतात.
   - en: Ketu has unlike strength in the birth chart and the Navamsha, so results in inward focus and attention to detail may vary.
 - daily: उदाहरणार्थ, काम करताना रस अचानक कमी होऊन लक्ष दुसरीकडे जाऊ शकते.
   - en: For example, your interest may suddenly drop and your attention move elsewhere.
@@ -3683,7 +3683,7 @@ Domain: mind. Practice: none. Factor ids: 2, such as c.career.varga.ketu.d1_debi
   - en: You can fix the final step of a task, with its date, in advance.
 - actions: रोज थोडा वेळ तुम्ही शांत चिंतनासाठी ठेवा.
   - en: You can keep a little time each day for quiet reflection.
-- improves: सराव आणि अनुभव वाढत जातो तसे केतूच्या हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
+- improves: सराव आणि अनुभव वाढत जातो तसे केतूशी जोडलेले हे क्षेत्र तुमच्या हातात अधिक स्थिर होते.
   - en: With practice and experience, the matters of Ketu come more firmly into your hands.
 - closing: स्वतःवर विश्वास ठेवा आणि शिकत राहा, तुमची क्षमता वाढतच जाईल अशी दिशा धरा.
   - en: Trust yourself and keep learning, for that is how your ability grows.

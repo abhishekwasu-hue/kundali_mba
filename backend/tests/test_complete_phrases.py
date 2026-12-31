@@ -42,7 +42,7 @@ def test_every_phrase_has_three_languages_and_follows_the_text_rules(name):
         assert len({frozenset(FIELD.findall(t)) for t in entry.values()}) == 1, key
         for lang, text in entry.items():
             filled = FIELD.sub("2", text)
-            if key.startswith("label_"):
+            if key.startswith(("label_", "interest_", "talent_")):  # names put into a list
                 bad += [(key, lang, p) for p in textcheck.scale_words(filled, lang)]
                 continue
             # the names put into a sentence are words too; numbers stand in for them here

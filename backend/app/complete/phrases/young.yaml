@@ -1,0 +1,110 @@
+# The four chapters of life written for someone under 18 (sections/young.py): studies, effort, home and habits take the
+# place of work, income, marriage and wealth. Spoken to the child or teenager and to the family together.
+label_section_career: {mr: "शिक्षण, आवडी आणि कौशल्ये", hi: "पढ़ाई, रुचियाँ और कौशल", en: "Studies, interests and skills"}
+label_section_income: {mr: "मेहनत, गुण आणि जबाबदारी", hi: "मेहनत, गुण और ज़िम्मेदारी", en: "Effort, talents and responsibility"}
+label_section_family: {mr: "घर, मित्र आणि कुटुंब", hi: "घर, मित्र और परिवार", en: "Home, friends and family"}
+label_section_wealth: {mr: "चांगल्या सवयी आणि मूल्ये", hi: "अच्छी आदतें और मूल्य", en: "Good habits and values"}
+intro_career: {mr: "शिकण्याची बैठक कशी आहे, कोणत्या आवडींना वाव द्यावा आणि अभ्यासासाठी कोणते काळ चांगले, हे येथे वाचा.", hi: "सीखने का आधार कैसा है, किन रुचियों को अवसर दें और पढ़ाई के लिए कौन-से समय अच्छे हैं, यह यहाँ पढ़ें।", en: "Read here how learning is supported, which interests to make room for and which spans are good for study."}
+intro_income: {mr: "कोणते गुण ठळक आहेत आणि छोट्या जबाबदाऱ्यांतून ते कसे वाढवावेत, हे या भागात आहे.", hi: "कौन-से गुण उभरकर दिखते हैं और छोटी ज़िम्मेदारियों से उन्हें कैसे बढ़ाएँ, यह इस भाग में है।", en: "This part shows which talents stand out and how small duties can help them grow."}
+intro_family: {mr: "घर, भावंडे, मित्र आणि मोठी माणसे यांच्याशी नाते कसे जपावे, हे या भागात वाचा.", hi: "घर, भाई-बहन, मित्र और बड़ों के साथ रिश्ता कैसे सँभालें, यह इस भाग में पढ़ें।", en: "This part shows how to look after the ties with home, brothers and sisters, friends and elders."}
+intro_wealth: {mr: "लहानपणी लागलेल्या सवयी पुढे आयुष्यभर साथ देतात; त्या कशा लावाव्यात ते येथे वाचा.", hi: "बचपन में पड़ी आदतें आगे जीवन भर साथ देती हैं; उन्हें कैसे डालें, यह यहाँ पढ़ें।", en: "Habits formed when young stay for life; read here how to build them."}
+adult_matters: {mr: "मोठेपणीचे विषय या पत्रिकेत वाचलेले नाहीत; ते १८ वर्षांनंतर पाहिले जातात.", hi: "बड़े होने के बाद के विषय इस पत्रिका में नहीं पढ़े गए हैं; उन्हें १८ वर्ष की आयु के बाद देखा जाता है।", en: "Matters of grown-up life are not read in this report; they are looked at after 18."}
+label_verdict_interests: {mr: "आवडी आणि छंद", hi: "रुचियाँ और शौक", en: "Interests and hobbies"}
+label_verdict_effort: {mr: "मेहनत आणि चिकाटी", hi: "मेहनत और लगन", en: "Effort and perseverance"}
+label_verdict_home: {mr: "घरातील आधार", hi: "घर का सहारा", en: "Support at home"}
+label_verdict_friends: {mr: "मित्र", hi: "मित्र", en: "Friends"}
+label_verdict_habits: {mr: "रोजच्या सवयी", hi: "रोज़ की आदतें", en: "Daily habits"}
+
+label_detail_interests: {mr: "वाव देण्याजोग्या आवडी", hi: "जिन रुचियों को अवसर दें", en: "Interests to make room for"}
+label_col_planet: {mr: "ग्रह", hi: "ग्रह", en: "Planet"}
+label_col_interest: {mr: "आवडी", hi: "रुचियाँ", en: "Interests"}
+label_col_nurture: {mr: "कसे जोपासावे", hi: "कैसे सँवारें", en: "How to nurture it"}
+label_col_talent: {mr: "गुण", hi: "गुण", en: "Talent"}
+interests_note: {mr: "कुंडलीत अधिक बळ असलेला ग्रह आधी दिला आहे. ही यादी सुचवण्यासाठी आहे; मनापासून काय आवडते तेच महत्त्वाचे.", hi: "कुंडली में अधिक बल वाला ग्रह पहले दिया है। यह सूची सुझाव के लिए है; मन से जो अच्छा लगे वही महत्त्वपूर्ण है।", en: "The planet with more strength in the chart comes first. The list is a suggestion; what the young person truly enjoys matters most."}
+interest_sun: {mr: "नाटक, सूत्रसंचालन, गटाचे नेतृत्व", hi: "नाटक, मंच संचालन, समूह का नेतृत्व", en: "drama, hosting an event, leading a group"}
+interest_moon: {mr: "स्वयंपाकात मदत, बागकाम, प्राण्यांची काळजी", hi: "रसोई में मदद, बाग़वानी, जानवरों की देखभाल", en: "helping to cook, gardening, looking after animals"}
+interest_mars: {mr: "मैदानी खेळ, पोहणे, वस्तू जोडणे आणि बनवणे", hi: "मैदानी खेल, तैराकी, चीज़ें जोड़ना और बनाना", en: "outdoor games, swimming, building and mending things"}
+interest_mercury: {mr: "वाचन, लेखन, कोडी, संगणकाची ओळख", hi: "पढ़ना, लिखना, पहेलियाँ, कंप्यूटर की जानकारी", en: "reading, writing, puzzles, getting to know computers"}
+interest_jupiter: {mr: "गोष्टी, इतिहास, भाषा, दुसऱ्याला शिकवणे", hi: "कहानियाँ, इतिहास, भाषाएँ, दूसरों को सिखाना", en: "stories, history, languages, teaching others"}
+interest_venus: {mr: "संगीत, नृत्य, चित्रकला, हस्तकला", hi: "संगीत, नृत्य, चित्रकला, हस्तकला", en: "music, dance, painting, handicrafts"}
+interest_saturn: {mr: "संग्रह करणे, बुद्धिबळ, निसर्गाचे निरीक्षण", hi: "संग्रह करना, शतरंज, प्रकृति का अवलोकन", en: "collecting, chess, watching nature closely"}
+nurture_sun: {mr: "छोट्या कार्यक्रमात पुढे येण्याची संधी द्या.", hi: "छोटे कार्यक्रम में आगे आने का अवसर दें।", en: "Give a chance to step forward at a small gathering."}
+nurture_moon: {mr: "मनातले सांगण्यासाठी रोज थोडा निवांत वेळ द्या.", hi: "मन की बात कहने के लिए रोज़ थोड़ा शांत समय दें।", en: "Keep a little quiet time each day to share feelings."}
+nurture_mars: {mr: "रोज मोकळ्या हवेत खेळू द्या आणि खेळाचे नियम पाळायला शिकवा.", hi: "रोज़ खुली हवा में खेलने दें और खेल के नियम मानना सिखाएँ।", en: "Allow play outdoors every day, and teach fair play."}
+nurture_mercury: {mr: "प्रश्न विचारू द्या आणि उत्तर एकत्र शोधा.", hi: "प्रश्न पूछने दें और उत्तर साथ मिलकर खोजें।", en: "Welcome questions and look for the answers together."}
+nurture_jupiter: {mr: "वाचलेली गोष्ट स्वतःच्या शब्दांत सांगायला सांगा.", hi: "पढ़ी हुई कहानी अपने शब्दों में सुनाने को कहें।", en: "Ask for a story that was read, told again in one's own words."}
+nurture_venus: {mr: "केलेली कलाकृती घरात लावा आणि प्रयत्नांचे कौतुक करा.", hi: "बनाई हुई कलाकृति घर में सजाएँ और प्रयास की सराहना करें।", en: "Put the finished work up at home and praise the effort."}
+nurture_saturn: {mr: "एक काम शांतपणे पूर्ण करायला पुरेसा वेळ द्या, घाई करू नका.", hi: "एक काम शांति से पूरा करने के लिए पर्याप्त समय दें, जल्दी न करें।", en: "Give enough time to finish one thing calmly, without hurry."}
+talent_sun: {mr: "आत्मविश्वास", hi: "आत्मविश्वास", en: "confidence"}
+talent_moon: {mr: "दुसऱ्याच्या भावना समजणे", hi: "दूसरों की भावना समझना", en: "feeling for others"}
+talent_mars: {mr: "धैर्य आणि उत्साह", hi: "साहस और उत्साह", en: "courage and energy"}
+talent_mercury: {mr: "जिज्ञासा आणि संवाद", hi: "जिज्ञासा और बातचीत", en: "curiosity and speech"}
+talent_jupiter: {mr: "समज आणि चांगुलपणा", hi: "समझ और भलाई", en: "understanding and goodness"}
+talent_venus: {mr: "सौंदर्यदृष्टी आणि मिळून राहणे", hi: "सौंदर्यबोध और मिलकर रहना", en: "a sense of beauty and of getting along"}
+talent_saturn: {mr: "चिकाटी आणि शिस्त", hi: "लगन और अनुशासन", en: "patience and discipline"}
+duty_sun: {mr: "घरातील एखाद्या छोट्या कार्यक्रमाची तयारी सांभाळा.", hi: "घर के छोटे कार्यक्रम की तैयारी सँभालें।", en: "Take charge of preparing a small event at home."}
+duty_moon: {mr: "रोपांना किंवा घरातील प्राण्याला वेळेवर पाणी द्या.", hi: "पौधों को या घर के पालतू को समय पर पानी दें।", en: "Give water to the plants or a pet on time."}
+duty_mars: {mr: "आपले खेळाचे सामान स्वतः नीट ठेवा.", hi: "अपना खेल का सामान खुद सँभालकर रखें।", en: "Keep your own sports things in order."}
+duty_mercury: {mr: "घरासाठी आणायच्या वस्तूंची यादी तयार करून लिहा.", hi: "घर के लिए लाने की चीज़ों की सूची लिखें।", en: "Write the list of things needed at home."}
+duty_jupiter: {mr: "लहान भावंडांना किंवा मित्राला एक गोष्ट समजावून सांगा.", hi: "छोटे भाई-बहन या मित्र को एक बात समझाएँ।", en: "Explain one thing to a younger one or a friend."}
+duty_venus: {mr: "सणाच्या दिवशी घर सजवायला मदत करा.", hi: "त्योहार पर घर सजाने में मदद करें।", en: "Help to decorate the home for a festival."}
+duty_saturn: {mr: "रोज एकाच वेळी दप्तर भरून ठेवा.", hi: "रोज़ एक ही समय पर बस्ता तैयार रखें।", en: "Pack the school bag at the same time each day."}
+
+label_detail_study: {mr: "अभ्यासाची पद्धत", hi: "पढ़ाई का तरीका", en: "A way to study"}
+study_1: {mr: "रोज ठरलेल्या वेळी, ठरलेल्या जागी अभ्यासाला बसा; सुरुवात सोपी होते.", hi: "रोज़ तय समय पर, तय जगह पढ़ने बैठें; शुरुआत आसान हो जाती है।", en: "Sit down to study at a fixed time and place each day; it makes starting easy."}
+study_2: {mr: "अर्धा तास अभ्यास झाला की पाच मिनिटे उठून फिरा.", hi: "आधे घंटे की पढ़ाई के बाद पाँच मिनट उठकर टहलें।", en: "After half an hour of study, get up and walk for five minutes."}
+study_3: {mr: "शिकलेले दुसऱ्या दिवशी स्वतःच्या शब्दांत सांगा; ते जास्त काळ लक्षात राहते.", hi: "सीखी हुई बात अगले दिन अपने शब्दों में कहें; वह ज़्यादा समय याद रहती है।", en: "The next day, say what was learnt in your own words; it stays longer that way."}
+study_4: {mr: "जो विषय अवघड वाटतो तो दिवसाच्या ताज्या वेळी घ्या आणि छोट्या भागांत वाटा.", hi: "जो विषय कठिन लगे उसे दिन के ताज़ा समय में लें और छोटे हिस्सों में बाँटें।", en: "Take a hard subject at your freshest hour and break it into small parts."}
+study_5: {mr: "परीक्षेच्या आधी जागरण करू नका; पुरेशी झोप स्मरणाला मदत करते.", hi: "परीक्षा से पहले रात भर न जागें; पूरी नींद याद रखने में मदद करती है।", en: "Do not stay up late before a test; enough sleep helps memory."}
+label_detail_support: {mr: "घरच्यांनी कसा आधार द्यावा", hi: "घरवाले कैसे साथ दें", en: "How the family can support"}
+support_1: {mr: "गुणांपेक्षा प्रयत्नांबद्दल आधी बोला; काय शिकलास, हा प्रश्न रोज विचारा.", hi: "अंकों से पहले प्रयास की बात करें; आज क्या सीखा, यह रोज़ पूछें।", en: "Speak of the effort before the marks, and ask each day what was learnt."}
+support_2: {mr: "एकाच वेळी अनेक वर्ग लावू नका; एक आवड निवडून तिला पुरेसा वेळ द्या.", hi: "एक साथ कई कक्षाएँ न लगाएँ; एक रुचि चुनकर उसे पर्याप्त समय दें।", en: "Do not fill the day with classes; choose one interest and give it enough time."}
+support_3: {mr: "शिक्षकांशी अधूनमधून बोला, म्हणजे अडचण लवकर लक्षात येते.", hi: "शिक्षकों से समय-समय पर बात करें, ताकि कठिनाई जल्दी समझ में आए।", en: "Talk with the teachers now and then, so that a difficulty is noticed early."}
+support_4: {mr: "मोठ्यांनीही वाचताना दिसावे; पाहून शिकणे सोपे असते.", hi: "बड़े भी पढ़ते हुए दिखें; देखकर सीखना आसान होता है।", en: "Let the grown-ups be seen reading too; the young learn by watching."}
+
+label_detail_effort: {mr: "मेहनतीची सवय", hi: "मेहनत की आदत", en: "The habit of effort"}
+effort_1: {mr: "एका महिन्यासाठी एकच छोटे ध्येय लिहा आणि ते भिंतीवर लावा.", hi: "एक महीने के लिए एक ही छोटा लक्ष्य लिखें और उसे दीवार पर लगाएँ।", en: "Write one small goal for the month and put it on the wall."}
+effort_2: {mr: "रोज थोडा सराव करा; एकदम खूप करण्यापेक्षा ते जास्त उपयोगी पडते.", hi: "रोज़ थोड़ा अभ्यास करें; एक साथ बहुत करने से यह ज़्यादा काम आता है।", en: "Practise a little every day; it helps more than a lot at one time."}
+effort_3: {mr: "चूक झाली तर ती लिहून ठेवा आणि पुढच्या वेळी काय बदलायचे ते ठरवा.", hi: "गलती हो तो उसे लिख लें और अगली बार क्या बदलना है, यह तय करें।", en: "When there is a mistake, write it down and decide what to change next time."}
+effort_4: {mr: "सुरू केलेले काम पूर्ण करूनच नवीन काम हातात घ्या.", hi: "शुरू किया हुआ काम पूरा करके ही नया काम हाथ में लें।", en: "Finish what was begun before you take up something new."}
+effort_5: {mr: "महिन्याच्या शेवटी काय जमले ते सर्वांनी मिळून पाहा आणि त्याचे कौतुक करा.", hi: "महीने के अंत में जो हो पाया उसे सब मिलकर देखें और उसकी सराहना करें।", en: "At the end of the month look together at what was done and be glad of it."}
+label_detail_talents: {mr: "ठळक गुण आणि त्यांसाठी छोटी जबाबदारी", hi: "उभरे हुए गुण और उनके लिए छोटी ज़िम्मेदारी", en: "Talents and a small duty for each"}
+label_detail_steps: {mr: "जबाबदारी वाढवण्याची पावले", hi: "ज़िम्मेदारी बढ़ाने के कदम", en: "Steps in taking responsibility"}
+steps_1: {mr: "आधी एकत्र करून दाखवा, मग सोबत राहून करू द्या आणि शेवटी स्वतः करू द्या.", hi: "पहले साथ करके दिखाएँ, फिर साथ रहकर करने दें और अंत में खुद करने दें।", en: "First show how it is done, then do it side by side, and last let it be done alone."}
+steps_2: {mr: "एका वेळी एकच जबाबदारी द्या आणि ती नेमकी काय आहे ते स्पष्ट सांगा.", hi: "एक समय में एक ही ज़िम्मेदारी दें और वह ठीक-ठीक क्या है, यह साफ़ बताएँ।", en: "Give one duty at a time and say clearly what it is."}
+steps_3: {mr: "काम विसरले तर रागावण्याऐवजी आठवण राहण्याची युक्ती एकत्र शोधा.", hi: "काम भूल जाएँ तो डाँटने के बजाय याद रखने का उपाय साथ मिलकर खोजें।", en: "If it is forgotten, look together for a way to remember it instead of scolding."}
+steps_4: {mr: "वय वाढेल तशी निवडीची मोकळीक थोडी थोडी वाढवा.", hi: "उम्र बढ़ने के साथ चुनने की छूट थोड़ी-थोड़ी बढ़ाएँ।", en: "With each year, widen the freedom to choose a little."}
+
+label_detail_home: {mr: "घरातील सवयी", hi: "घर की आदतें", en: "Habits at home"}
+home_1: {mr: "दिवसातून एकदा सर्वांनी एकत्र जेवा आणि दिवस कसा गेला ते एकमेकांना सांगा.", hi: "दिन में एक बार सब साथ खाना खाएँ और दिन कैसा रहा, यह एक-दूसरे को बताएँ।", en: "Eat together once a day and tell each other how the day went."}
+home_2: {mr: "झोपण्याची आणि उठण्याची वेळ सुट्टीच्या दिवशीही साधारण तीच ठेवा.", hi: "सोने और उठने का समय छुट्टी के दिन भी लगभग वही रखें।", en: "Keep about the same hours of sleep on holidays too."}
+home_3: {mr: "मोबाईल आणि टीव्ही यांची वेळ सर्वांनी मिळून ठरवा आणि मोठ्यांनीही ती पाळा.", hi: "मोबाइल और टीवी का समय सब मिलकर तय करें और बड़े भी उसे मानें।", en: "Settle the hours for phones and television together, and let the grown-ups keep to them too."}
+home_4: {mr: "आजी-आजोबांसोबत थोडा वेळ घालवा; त्यांच्या गोष्टींतून खूप शिकता येते.", hi: "दादा-दादी या नाना-नानी के साथ थोड़ा समय बिताएँ; उनकी बातों से बहुत सीख मिलती है।", en: "Sit with grandparents often; there is much to learn from what they tell."}
+label_detail_friends: {mr: "मैत्री", hi: "दोस्ती", en: "Friendship"}
+friends_1: {mr: "मित्राचे म्हणणे मध्येच न तोडता ऐका.", hi: "मित्र की बात बीच में काटे बिना सुनें।", en: "Hear a friend out without breaking in."}
+friends_2: {mr: "भांडण झाले तर आधी शांत व्हा, मग स्वतःहून बोलायला जा.", hi: "झगड़ा हो जाए तो पहले शांत हों, फिर खुद जाकर बात करें।", en: "After a quarrel, calm down first, and then be the one to go and talk."}
+friends_3: {mr: "कोणी त्रास देत असेल तर ते लपवू नका; घरच्यांना किंवा शिक्षकांना सांगा.", hi: "कोई परेशान करता हो तो उसे छिपाएँ नहीं; घरवालों या शिक्षकों को बताएँ।", en: "If someone troubles you, do not hide it; tell your family or a teacher."}
+friends_4: {mr: "वर्गात कोणी एकटे असेल तर त्याला खेळात सामील करून घ्या.", hi: "कक्षा में कोई अकेला हो तो उसे खेल में शामिल करें।", en: "If someone in class is alone, ask them to join the game."}
+label_detail_elders: {mr: "घरच्यांसाठी", hi: "घरवालों के लिए", en: "For the family"}
+elders_1: {mr: "रोज काही मिनिटे फक्त ऐकण्यासाठी ठेवा; सल्ला नंतर द्या.", hi: "रोज़ कुछ मिनट सिर्फ़ सुनने के लिए रखें; सलाह बाद में दें।", en: "Keep a few minutes each day only for listening; advice can come later."}
+elders_2: {mr: "भावंडांशी किंवा वर्गातील इतरांशी तुलना करू नका.", hi: "भाई-बहनों या कक्षा के दूसरों से तुलना न करें।", en: "Do not compare with a brother, a sister or others in class."}
+elders_3: {mr: "नियम थोडे ठेवा, पण ते सर्वांसाठी सारखे असू द्या.", hi: "नियम थोड़े रखें, पर वे सबके लिए एक जैसे हों।", en: "Keep the rules few, and the same for everyone."}
+elders_4: {mr: "झोप, भूक किंवा वागण्यात मोठा बदल दिसला तर डॉक्टरांचा सल्ला घ्या.", hi: "नींद, भूख या व्यवहार में बड़ा बदलाव दिखे तो डॉक्टर की सलाह लें।", en: "If sleep, appetite or behaviour changes sharply, ask a doctor."}
+label_detail_talk: {mr: "घरात एकत्र बोलण्याचे प्रश्न", hi: "घर में साथ बात करने के प्रश्न", en: "Questions to talk over at home"}
+talk_1: {mr: "या आठवड्यात कोणत्या गोष्टीने सर्वात जास्त आनंद दिला?", hi: "इस सप्ताह किस बात ने सबसे ज़्यादा खुशी दी?", en: "What gave the most joy this week?"}
+talk_2: {mr: "कोणत्या विषयात मदत हवी आहे आणि ती कोण करू शकेल?", hi: "किस विषय में मदद चाहिए और वह कौन कर सकता है?", en: "Which subject needs some help, and who could give it?"}
+talk_3: {mr: "पुढच्या सुट्टीत आपण एकत्र काय नवीन शिकू या?", hi: "अगली छुट्टी में हम साथ मिलकर क्या नया सीखें?", en: "What new thing shall we learn together in the next holidays?"}
+talk_4: {mr: "घरातील कोणता नियम बदलावा असे वाटते आणि का?", hi: "घर का कौन-सा नियम बदलना चाहिए और क्यों?", en: "Which rule of the house should change, and why?"}
+
+label_detail_habits: {mr: "रोजच्या सवयी", hi: "रोज़ की आदतें", en: "Daily habits"}
+habits_1: {mr: "प्रत्येक वस्तू वापरल्यावर पुन्हा तिच्या जागी ठेवा.", hi: "चीज़ इस्तेमाल करके उसकी जगह पर रखें।", en: "Put a thing back in its place after using it."}
+habits_2: {mr: "अन्न, पाणी आणि वीज वाया जाऊ देऊ नका.", hi: "खाना, पानी और बिजली व्यर्थ न जाने दें।", en: "Do not let food, water or electricity go to waste."}
+habits_3: {mr: "दिलेला शब्द पाळा; जमणार नसेल तर वेळेवर सांगा.", hi: "दिया हुआ वचन निभाएँ; न हो सके तो समय पर बता दें।", en: "Keep your word, and if you cannot, say so in time."}
+habits_4: {mr: "वापरात नसलेली खेळणी आणि पुस्तके गरजूंना द्या.", hi: "जो खिलौने और किताबें काम में न हों वे ज़रूरतमंदों को दें।", en: "Give toys and books you no longer use to someone who needs them."}
+habits_5: {mr: "रोज झोपण्याआधी एका व्यक्तीचे मनापासून आभार माना.", hi: "रोज़ सोने से पहले एक व्यक्ति का मन से आभार मानें।", en: "Before sleep each day, thank one person from the heart."}
+label_detail_values: {mr: "मूल्ये शिकवणाऱ्या छोट्या गोष्टी", hi: "मूल्य सिखाने वाली छोटी बातें", en: "Small things that teach values"}
+values_1: {mr: "खरे बोलल्यावर शिक्षा नव्हे, विश्वास मिळतो, हे अनुभवू द्या.", hi: "सच बोलने पर सज़ा नहीं, भरोसा मिलता है, यह अनुभव होने दें।", en: "Let it be felt that the truth brings trust, not punishment."}
+values_2: {mr: "आठवड्यातून एकदा शेजाऱ्यांना किंवा वयस्क व्यक्तीला मदत करा.", hi: "सप्ताह में एक बार पड़ोसी या किसी बुज़ुर्ग की मदद करें।", en: "Once a week, help a neighbour or an older person."}
+values_3: {mr: "हवी ती वस्तू लगेच न मागता थोडे थांबण्याची सवय खेळातून लावा.", hi: "मनचाही चीज़ तुरंत न माँगकर थोड़ा रुकने की आदत खेल-खेल में डालें।", en: "Through play, learn to wait a little for what is wanted."}
+label_detail_places: {mr: "या प्रकरणासाठी पाहिलेली स्थाने", hi: "इस अध्याय के लिए देखे गए स्थान", en: "Places read for this chapter"}
+label_detail_chart: {mr: "शिक्षणाची वर्ग कुंडली (D{n})", hi: "शिक्षा की वर्ग कुंडली (D{n})", en: "Chart for learning (D{n})"}

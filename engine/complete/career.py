@@ -94,7 +94,8 @@ def money_place(cx: ChapterContext) -> dict:
 
 
 def career_chapter(cx: ChapterContext) -> dict:
-    """verdicts: career, promotion, foreign. windows: promotion, go_abroad, settle_abroad, return_home.
+    """verdicts: career, promotion, foreign. windows: promotion, go_abroad, settle_abroad, return_home;
+    education for a minor.
     data: livelihood, tenth_sign, karakamsha, a10, d10, strongest, foreign {level, score, factors}, stay, money."""
     chart = cx.chart
     reasons = career_reasons(cx, ["profession_field", "job"])
@@ -121,6 +122,8 @@ def career_chapter(cx: ChapterContext) -> dict:
         # a person who already lives abroad is not told when to go
         windows = {k: [] if k == "go_abroad" and cx.inputs.abroad == "living" else for_purpose(cx, k)
                    for k in windows}  # fmt: skip
+        if cx.reader.minor:  # the one dated matter of a child or teenager
+            windows["education"] = for_purpose(cx, "education")
         verdicts["promotion"] = cx.verdict([10, 11], [lord])
         rows = foreign_factors(cx)
         score = sum(r["points"] for r in rows)
@@ -131,8 +134,12 @@ def career_chapter(cx: ChapterContext) -> dict:
         first = next((w["start"] for w in windows["go_abroad"]), None)
         living = cx.inputs.abroad == "living"
         data["stay"] = stay_tendency(cx, cx.as_of if living or first is None else first)
-        actions += [action("career.prepare_before_window", purpose="promotion"),
-                    action("career.abroad_settle" if living else "career.foreign_prepare")]
+        if cx.reader.at_work:
+            actions.append(action("career.prepare_before_window", purpose="promotion"))
+        else:
+            actions.append(action("career.prepare_start" if cx.reader.works else "career.share_experience"))
+        if living or not cx.reader.past_age_for("travel"):
+            actions.append(action("career.abroad_settle" if living else "career.foreign_prepare"))
     return chapter(cx, "career", verdicts=verdicts, reasons=reasons, windows=windows, actions=actions,
                    factors=factors, data=data,
                    notes=["already_abroad"] if cx.inputs.abroad == "living" else [])  # fmt: skip

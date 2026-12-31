@@ -672,7 +672,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 ## PROMPT 18, builder and product (B1020 on)
 
 - **B1020** C2.8 asks for the BPHS-text ashtakavarga beside the common table where they differ. The repository holds only the BPHS table and no record of the cells the common table changes. Default: the BPHS table alone.
-- **B1021** C2's 95-105 pages assume houses and windows. Without a birth time there are none, and the patrika comes to 72-82 pages (measured over charts of several ages). Default: nothing is padded; its own lower limit is `min_pages_unknown_time` (70) in config/report_complete.yaml.
+- **B1021** C2's 95-105 pages assume houses and windows. Without a birth time there are none, and the patrika comes to about 60 pages. Default: nothing is padded; the lower limits were dropped on 2026-12-31.
 - **B1022** A subscriber's discount applies on gateway and wallet purchases only (a store sells at its own price). With a coupon, the larger of the two applies and the coupon is then not used up.
 - **B1023** A profile saved by an app that does not send the complete-patrika form keeps the form already stored; sending `complete: null` erases it.
 
@@ -686,7 +686,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | # | Question | Default taken | Who |
 |---|---|---|---|
 | B1050 | C6.1 wants expected verdicts and windows per answer-key chart. | The births were found by searching random charts for each situation, and the expected values are what the engine computes by the general rules; they guard against change until an astrologer confirms them. | Astrologer |
-| B1051 | Some chapters hold less than their page budget (career about 4 of 6, family 3 to 4 of 5); personality runs 8 to 12 of 11. | Nothing is padded: the document as a whole is kept within 95-105 pages. | Owner |
+| B1051 | Some chapters hold less than their page budget (career about 4 of 6, family 3 to 4 of 5); personality runs 8 to 12 of 11. | Nothing is padded. Since 2026-12-31 each thing is said once and there is no minimum: about 73 to 80 pages, 60 to 62 without a birth time; the limit stays 105. | Owner |
 | B1052 | What do copies for others hold back, now that PROMPT 17 is merged? | No family view reads a report (orders are the buyer's only; the family board and the astrologer's workspace show nothing of the order form). The copy to share (`?share=true`) is a short one that fails closed (`backend/app/complete/share.py`): only the cover, at a glance, basic details, main charts, friendships and aspects, strength, ashtakavarga, dashas, sade sati, career, income, wealth, timeline and glossary; nothing typed on the order form and no question or answer; every remaining line, list item, row and card with a word of marriage, partners (also business partnership), children, health, illness, daily-health habits or relationships in mr, hi or en is dropped, doubtful words included. A word list cannot catch every indirect wording; house numbers (5, 6, 7) stay as chart facts. The app's plain PDF holds everything. | Owner may widen the list of sections or relax the words. |
 | B1053 | C2.11 asks for every antardasha with its BPHS conditions, in 4 pages. | The running and next 8 to 15 years are written out; earlier and later ones are one table with the count of supporting and caution conditions and the first verse. | Owner |
 | B1105 | C3 gives no ages for dated windows. | `ages` in `config/report_complete.yaml` sets, for each purpose and question topic, the ages at which a window is given (for example promotion 18-65, marriage 21-60, children 21-45); windows are cut to them. A short tail of a list or table can still end a section on a mostly blank page, since each section starts on a new page. | Owner |
@@ -703,3 +703,20 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1201 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
 | B1202 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
 
+## Audit of 2026-12-31 (docs/review/INDEPENDENT_REVIEW_3.md)
+
+| Id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B1210 | Paksha bala of the waning Moon: read literally, BPHS makes the Moon a malefic after the full Moon, so its value falls from about 120 to 0 at once and is highest on Amavasya. Many astrologers count twice the Moon-Sun arc / 3 for the Moon in both halves. | The literal reading, as before. In a sample of 105 waning-Moon charts the other reading changed the Moon's strength verdict in 20. | Astrologer. |
+| B1211 | Lakshmi Puja when Amavasya touches two evenings (2024: 31 October here, 1 November in Maharashtra's holiday list, from memory), and Tulsi Vivah on such days (2024, 2027, 2033, 2034). | Unchanged: Amavasya at pradosh. Taking the second evening whenever Amavasya lasts past its sunset would also move Delhi's 2025 date (see B47). | Astrologer. |
+| B1212 | Sign-in codes are limited to 5 an hour per network address, and many mobile users share one (also B150). | Unchanged; `OTP_LIMIT_PER_HOUR` in `.env` raises it. | Owner, before launch. |
+| B1213 | Are the twelve fixed texts for questions about death, grave illness, a pregnancy's course and a child's sex right (`content/questions/sensitive.yaml`)? | Used as written. On WhatsApp the full text is sent, as in the app. | Counsellor, doctor, native readers. |
+| B1214 | "When will I get pregnant?" | Gets the ordinary answer about children; only the outcome of a pregnancy is withheld. | Owner, astrologer. |
+| B1215 | A classical rule and the dated plan disagree about a period. | The verdict is "mixed" everywhere, and both reasons are printed. | Astrologer. |
+| B1216 | The career rules name Gajakesari and Adhi yoga in some charts where the yoga table says "not formed". | Both definitions stand; the check of stated facts accepts either. | Astrologer. |
+| B1217 | The line on which a dasha text rests calls both planets "lord of this period". | Unchanged. Clearer would be "mahadasha lord" and "antardasha lord". | Astrologer, native reader. |
+| B1218 | The career tables stand twice in the standard report (chart part and career section). | Unchanged. | Owner. |
+| B1222 | The ages at which advice changes: 13, 18, 50 and 60 (`engine/audience.py`). | Used as written. A person whose work is not known is read as working. | Owner, astrologer. |
+| B1223 | May a horoscope match or a marriage muhurta be made for a person under 18? | Refused (`matchingAdults`). Questions about marriage, travel and property asked for a child get "after 18". | Owner, lawyer. |
+| B1224 | Are marriage and children windows printed for a single person who did not ask? | No, only when the person asks. | Owner. |
+| B1225 | The table from planets to a child's interests, and the older sentence on "mother's health, reptiles" that a child still gets. | Used as written. | Astrologer. |

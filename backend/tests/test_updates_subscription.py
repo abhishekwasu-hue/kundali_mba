@@ -12,7 +12,7 @@ from sqlalchemy import select
 
 from backend.app import config, db, deps, privacy
 from backend.app.consult.models import Astrologer
-from backend.app.money import gateway
+from backend.app.money import gateway, reconcile
 from backend.app.money import models as m
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 from backend.tests.test_money import (  # noqa: F401 - fixtures
@@ -1017,6 +1017,25 @@ def test_whatsapp_says_only_that_the_answer_is_ready(client, buyer, notices, rea
     body = whatsapp.FAKE.posted[-1]["text"]["body"]
     assert "https://app.example.com/#/updates/questions" in body and len(body) < 200
     assert answer_text[:40] not in body
+
+
+def test_the_daily_closing_keeps_a_plan_whose_renewal_was_skipped(client, buyer, notices, monkeypatch):
+    sub = buy(client, buyer)
+    end = sub_row(sub).period_end
+    drain()
+    calls(monkeypatch)
+    skip(client, buyer)
+    drain(end + timedelta(days=1, hours=1))
+    nxt = subscription._after(end, {"period_days": 30})
+    with db.session() as s:
+        assert reconcile.daily(s, end + timedelta(days=4))
+    assert sub_row(sub).status == "active"
+    notices.clear()
+    drain(nxt - timedelta(hours=30))
+    assert codes(notices) == ["preDebitNotice"]
+    with db.session() as s:  # the debit never came: now it is over
+        assert reconcile.daily(s, nxt + timedelta(days=4))
+    assert sub_row(sub).status == "expired"
 
 
 def test_after_a_skip_the_next_debit_is_announced_and_can_be_cancelled(client, buyer, notices, monkeypatch):

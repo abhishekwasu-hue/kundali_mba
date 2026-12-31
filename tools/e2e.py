@@ -54,6 +54,7 @@ def run(browser, lang: str) -> None:
     for label, value in ((t["day"], "5"), (t["month"], "11"), (t["year"], "1991"), (t["hour"], "6"),
                          (t["minute"], "20")):  # fmt: skip
         type_into(label, value)
+    press(t["am"], "checkbox")
     type_into(t["birthPlace"], "Nashik")
     press(re.compile("Maharashtra|महाराष्ट्र"))
     expect(page.get_by_text(t["yourLagna"].split("{")[0].strip()).first).to_be_visible(timeout=15000)

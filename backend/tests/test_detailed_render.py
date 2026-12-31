@@ -81,3 +81,26 @@ def test_pdf_contents_links_pages_and_heads():
     # the head of the long table is printed again on every page it runs onto
     assert len(pages_with("REPEATED")) >= 3
     assert len(texts) >= len(document["sections"])
+
+
+def test_the_name_of_a_side_is_not_left_alone_at_the_foot_of_a_page():
+    def claim(n):  # its own words in every section, as what a report has said is not printed again
+        rule = {"type": "rule", "text": f"Reason {n} is long and fills its card. " * 25, "rule_ids": ["r.1"],
+                "source": "S", "polarity": "care"}  # fmt: skip
+        return {"type": "claim", "title": "Verdict", "status": "partly", "label": "Mixed", "against": [rule],
+                "net": f"Net {n}"}  # fmt: skip
+
+    sections = [
+        {"id": f"s{n}", "title": f"T{n}", "intro": [],
+         "blocks": [*({"type": "note", "text": f"Filler line {n}.{i}"} for i in range(n)), claim(n)]}
+        for n in range(26, 42)
+    ]  # fmt: skip
+    document = sample() | {"lang": "en", "sections": sections}
+    side = i18n.t("dpWeakens", "en")
+    seen = 0
+    for page in PdfReader(io.BytesIO(render_pdf(document))).pages:
+        text = page.extract_text()
+        if side in text.split("\n"):
+            seen += 1
+            assert text.index("Reason ") > text.index(side)
+    assert seen == len(sections)

@@ -12,6 +12,7 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from engine.constants import NAKSHATRAS, PLANETS, SIGNS, WEEKDAYS
 from engine.daily import TITHIS, YOGAS
 
@@ -62,7 +63,7 @@ def matching(ashtakoota, manglik, lang: str) -> dict:
     for k in ashtakoota.kootas:
         good = k.points > k.maximum / 2  # half the points is something to talk through, not a strength
         words = t["koota"][k.id]
-        line = t["koota_line"].format(
+        line = fill(t["koota_line"], lang,
             name=words["name"],
             points=_points(k.points, lang),
             max=_points(k.maximum, lang),
@@ -71,17 +72,17 @@ def matching(ashtakoota, manglik, lang: str) -> dict:
             text=words["strong" if good else "care"],
         )
         (strong if good else care).append(line)
-    total = t["total"].format(total=_points(ashtakoota.total, lang), max=_points(ashtakoota.maximum, lang))
+    total = fill(t["total"], lang, total=_points(ashtakoota.total, lang), max=_points(ashtakoota.maximum, lang))
     doshas = []
     for dosha in (ashtakoota.nadi, ashtakoota.bhakoot):
         status = "absent" if not dosha.present else "cancelled" if dosha.cancelled_by else "active"
         reason = "; ".join(t["cancel"][r] for r in dosha.cancelled_by)
-        doshas.append(t["dosha"][status].format(name=t["dosha_name"][dosha.id], reason=reason))
+        doshas.append(fill(t["dosha"][status], lang, name=t["dosha_name"][dosha.id], reason=reason))
     mars = []
     for side, person in (("groom", manglik.groom), ("bride", manglik.bride)):
         reasons = dict.fromkeys(c for r in person.references for c in r.cancelled_by)
         mars.append(
-            t["manglik_person"][person.status].format(
+            fill(t["manglik_person"][person.status], lang,
                 who=t["person"][side], reason="; ".join(t["cancel"][r] for r in reasons)
             )
         )
@@ -139,31 +140,31 @@ def muhurta(result, lang: str) -> dict:
     def reason(id_: str) -> str:
         base, _, person = id_.rpartition("_")
         if person.isdigit():
-            return t["reason"][base] + t["person"].format(n=i18n.num(person, lang))
+            return t["reason"][base] + fill(t["person"], lang, n=i18n.num(person, lang))
         return t["reason"][id_]
 
     windows, parts = [], []
     for w in result.windows:
         good = [reason(r.id) for r in w.reasons if r.points > 0]
         bad = [reason(r.id) for r in w.reasons if r.points < 0]
-        line = t["window"].format(
+        line = fill(t["window"], lang,
             date=i18n.fmt_date(w.date, lang),
             start=i18n.num(w.start.strftime("%H:%M"), lang),
             end=i18n.num(w.end.strftime("%H:%M"), lang),
             reasons=", ".join(good),
         )
         if bad:
-            line += " " + t["caution"].format(reasons=", ".join(bad))
+            line += " " + fill(t["caution"], lang, reasons=", ".join(bad))
         windows.append(line)
         times = f"{i18n.num(w.start.strftime('%H:%M'), lang)} – {i18n.num(w.end.strftime('%H:%M'), lang)}"
         parts.append({"date": w.date.isoformat(), "time": times, "good": good, "bad": bad})
-    summary = [t["found"].format(count=i18n.num(len(windows), lang)) if windows else t["none"], t["note"]]
+    summary = [fill(t["found"], lang, count=i18n.num(len(windows), lang)) if windows else t["none"], t["note"]]
     rejected = [
-        t["rejected_line"].format(reason=t["rejected"][id_], count=i18n.num(days, lang))
+        fill(t["rejected_line"], lang, reason=t["rejected"][id_], count=i18n.num(days, lang))
         for id_, days in sorted(result.rejected_days.items(), key=lambda x: (-x[1], x[0]))
     ]
     return document(
-        t["title"].format(kind=t["kind"][result.kind]),
+        fill(t["title"], lang, kind=t["kind"][result.kind]),
         [
             section("summary", t["head"]["summary"], summary),
             section("windows", t["head"]["windows"], windows),
@@ -188,18 +189,18 @@ def festivals(calendar, lang: str) -> dict:
     sections = [
         section(f"month_{m}", f"{i18n.name('months', m, lang)} {year}", items) for m, items in sorted(months.items())
     ]
-    return document(t["title"].format(year=year), sections)
+    return document(fill(t["title"], lang, year=year), sections)
 
 
 def varshaphal(result, lang: str) -> dict:
     """`result` is engine.varshaphal.Varshaphal."""
     t = texts(lang)["varshaphal"]
     head = t["head"]
-    muntha = t["muntha_line"].format(
+    muntha = fill(t["muntha_line"], lang,
         sign=i18n.sign(result.muntha_sign, lang), house=i18n.house(result.muntha_house, lang)
     )
     mudda = [
-        t["mudda_line"].format(
+        fill(t["mudda_line"], lang,
             planet=i18n.planet(p.lord, lang),
             start=i18n.fmt_date(p.start, lang),
             end=i18n.fmt_date(p.end, lang),
@@ -208,14 +209,14 @@ def varshaphal(result, lang: str) -> dict:
         for p in result.mudda
     ]
     return document(
-        t["title"].format(year=i18n.num(result.year, lang)),
+        fill(t["title"], lang, year=i18n.num(result.year, lang)),
         [
             section("overview", head["overview"], [t["muntha"][result.muntha_house]]),
             section("muntha", head["muntha"], [muntha]),
             section(
                 "year_lord",
                 head["lord"],
-                [t["lord_line"].format(planet=i18n.planet(result.year_lord, lang)), t["planet"][result.year_lord]],
+                [fill(t["lord_line"], lang, planet=i18n.planet(result.year_lord, lang)), t["planet"][result.year_lord]],
             ),
             section("mudda", head["mudda"], mudda),
             section("note", head["note"], [t["time_unknown"]] if result.time_dependent else []),
@@ -244,7 +245,7 @@ def alerts(events, lang: str) -> dict:
         kind, planet, sign = get(event, "kind"), get(event, "planet"), get(event, "sign")
         group = "transit" if kind in TRANSIT_KINDS else "dasha" if kind in DASHA_KINDS else "saturn"
         groups[group].append(
-            t[kind].format(
+            fill(t[kind], lang,
                 date=i18n.fmt_date(_date(get(event, "date")), lang),
                 planet="" if planet is None else i18n.planet(planet, lang),
                 sign="" if sign is None else i18n.sign(sign, lang),

@@ -1315,7 +1315,7 @@
   polarity: care
   themes: [learning, business]
   part: null
-  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पिक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
+  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पीक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
   action: {en: 'Get a second set of eyes on contracts, accounts and lease terms.', mr: 'करार, हिशेब आणि भाडेपट्ट्याच्या अटी दुसऱ्याकडूनही तपासून घ्या.', hi: 'अनुबंध, हिसाब और किरायानामे की शर्तें किसी और से भी जँचवाएँ।'}
   source: {work: BPHS, chapter: 53, verses: 39-46, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.moon.mercury.6
@@ -1326,7 +1326,7 @@
   polarity: care
   themes: [learning, business]
   part: null
-  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पिक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
+  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पीक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
   action: {en: 'Get a second set of eyes on contracts, accounts and lease terms.', mr: 'करार, हिशेब आणि भाडेपट्ट्याच्या अटी दुसऱ्याकडूनही तपासून घ्या.', hi: 'अनुबंध, हिसाब और किरायानामे की शर्तें किसी और से भी जँचवाएँ।'}
   source: {work: BPHS, chapter: 53, verses: 39-46, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.moon.mercury.7
@@ -3185,7 +3185,7 @@
   polarity: care
   themes: [recovery, courage]
   part: null
-  text: {en: 'Low energy and strain can grow where marriage or money matters are bound to this drive, so rest and get checked.', mr: 'विवाह किंवा पैशाचे विषय या धडाडीशी जोडलेले असल्यास थकवा आणि ताण वाढू शकतो, म्हणून विश्रांती आणि तपासणी घ्या.', hi: 'विवाह या धन के विषय इस जोश से बँधे हों तो थकान और तनाव बढ़ सकता है, इसलिए आराम और जाँच कराएँ।'}
+  text: {en: 'Low energy and strain can grow where marriage or money matters are tied to this drive, so rest and get checked.', mr: 'विवाह किंवा पैशाचे विषय या धडाडीशी जोडलेले असल्यास थकवा आणि ताण वाढू शकतो, म्हणून विश्रांती आणि तपासणी घ्या.', hi: 'विवाह या धन के विषय इस जोश से बँधे हों तो थकान और तनाव बढ़ सकता है, इसलिए आराम और जाँच कराएँ।'}
   action: {en: Agree a family rule for cooling off before any heated subject is discussed., mr: तापलेला विषय चर्चिण्याआधी शांत होण्याचा कौटुंबिक नियम ठरवा., hi: गरम विषय पर बात से पहले शांत होने का पारिवारिक नियम तय करें।}
   source: {work: BPHS, chapter: 55, verses: 76-83, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.jupiter.jupiter.1

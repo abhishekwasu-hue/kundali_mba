@@ -57,8 +57,9 @@ services:
       - letsencrypt:/etc/letsencrypt:ro
       - certbot_www:/var/www/certbot:ro
     depends_on:
-      api: {condition: service_healthy}
-      web: {condition: service_healthy}
+      # restarted with them: nginx looks their addresses up only when it starts
+      api: {condition: service_healthy, restart: true}
+      web: {condition: service_healthy, restart: true}
     healthcheck:
       test: ["CMD", "nginx", "-t"]
       interval: 60s

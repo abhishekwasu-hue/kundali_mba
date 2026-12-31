@@ -3,6 +3,8 @@ id "private": the copy made for sharing leaves those blocks out."""
 
 from backend import i18n
 from backend.app.detailed.contract import Note, Rule
+from backend.audience import asked_about
+from backend.narrator.sensitive import WITHHELD
 
 from .. import common as c
 from .. import questions as answers
@@ -17,10 +19,12 @@ def build(ctx):
     lang = ctx.lang
     inputs = ctx.settings.get("complete")
     asked = [q for q in (inputs.questions if inputs else []) if q.strip()]
+    exempt = ctx.cache["asked_about"] = []  # for the last pass over the report (builder._questions)
     blocks: list = [] if asked else [Note(text=c.own("no_questions", lang))]
     for number, text in enumerate(asked, 1):
         found = answers.answer(ctx, text)
-        title = f"{c.common('label_section_questions', lang)} {i18n.num(number, lang)}: {text}"
+        exempt.append(None if found["topic"] == WITHHELD else asked_about(c.reader(ctx), found["topic"]))
+        title = f"{c.common('label_question_number', lang)} {i18n.num(number, lang)}: {text}"
         part: list = [c.heading(title, 2), Note(text=found["direct"])]
         for r in found["reasons"]:
             if r["rule_ids"] and r["source"]:

@@ -31,20 +31,33 @@ final quietProvider = FutureProvider.autoDispose<bool>((ref) async {
 });
 
 /// A calm card with the help numbers, shown after words of acute distress. It diagnoses nothing.
-class WellbeingCard extends ConsumerWidget {
+class WellbeingCard extends ConsumerStatefulWidget {
   const WellbeingCard({super.key, this.sessionId});
 
   final String? sessionId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WellbeingCard> createState() => _WellbeingCardState();
+}
+
+class _WellbeingCardState extends ConsumerState<WellbeingCard> {
+  Future<Json>? _card;
+  String? _lang;
+
+  @override
+  Widget build(BuildContext context) {
     if (!ref.watch(flagProvider('wellbeing_referral'))) return const SizedBox.shrink();
     final l = context.l;
-    final lang = ref.watch(settingsProvider).lang;
-    return FutureBuilder<Json>(
-      future: ref
+    // the language of the page around it: a kundli may be in another one than the app
+    final lang = Localizations.localeOf(context).languageCode;
+    if (_card == null || _lang != lang) {
+      _lang = lang;
+      _card = ref
           .read(apiProvider)
-          .read('/trust/wellbeing-card', query: {'lang': lang, 'session_id': ?sessionId}, auth: true),
+          .read('/trust/wellbeing-card', query: {'lang': lang, 'session_id': ?widget.sessionId}, auth: true);
+    }
+    return FutureBuilder<Json>(
+      future: _card,
       builder: (context, snapshot) {
         final card = snapshot.data;
         if (card == null) return const SizedBox.shrink();

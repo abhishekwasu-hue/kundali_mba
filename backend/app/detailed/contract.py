@@ -60,9 +60,10 @@ class Claim(Block):
     status: Literal["met", "partly", "not_met"]
     for_: list[Rule] = Field(default_factory=list, alias="for")
     against: list[Rule | Factor] = Field(default_factory=list)  # a weakening rule with guidance is its card
-    net: str
+    net: str  # "" when the same closing words were already printed
     label: str | None = None  # replaces the status wording of a tempered care verdict (K3.2)
     notes: list[str] = Field(default_factory=list)  # conditions of the tempering, years of practice
+    see: list[str] = Field(default_factory=list)  # every reason stands in these sections already (backend/app/once.py)
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
@@ -120,7 +121,13 @@ class Collapse(Block):
     blocks: list["AnyBlock"]
 
 
-AnyBlock = Heading | Note | Factor | Rule | Claim | KV | Table | ChartBlock | Grid | Bars | Legend | Collapse
+class See(Block):
+    """Under a heading whose whole content was already said: the ids of the sections that explain it."""
+    type: Literal["see"] = "see"
+    sections: list[str] = Field(min_length=1)
+
+
+AnyBlock = See | Heading | Note | Factor | Rule | Claim | KV | Table | ChartBlock | Grid | Bars | Legend | Collapse
 Collapse.model_rebuild()
 
 
@@ -141,6 +148,7 @@ class Document(_Base):
     chart_style: Literal["north", "south", "east"] = "north"
     modules: dict[str, bool]
     sections: list[Section]
+    once: bool = False  # the reader's form: each sentence at its first mention only (backend/app/once.py)
 
 
 def dump(document: Document) -> dict:

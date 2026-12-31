@@ -453,7 +453,7 @@
   themes: [authority, north]
   part: null
   text: {en: 'Authority or gains from a northern side may come, with a small loss to watch.', mr: 'उत्तरेकडून अधिकार वा लाभ येऊ शकतो, थोड्या नुकसानीकडे लक्ष ठेवा.', hi: 'उत्तर की ओर से अधिकार या लाभ आ सकता है, छोटी हानि पर नज़र रखें।'}
-  action: {en: Accept the new charge but list every asset handed to you., mr: नवी जबाबदारी स्वीकारा पण सुपूर्द वस्तूंची यादी करा., hi: नई ज़िम्मेदारी लें पर मिले सामान की सूची बनाएँ।}
+  action: {en: Accept the new charge but list every asset handed to you., mr: नवी जबाबदारी स्वीकारा पण सुपूर्द वस्तूंची यादी करा., hi: 'नई ज़िम्मेदारी लें, पर मिले सामान की सूची बनाएँ।'}
   source: {work: BPHS, chapter: 61, verses: '58', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mercury.sun
   when: {ad: mercury, pd: sun}

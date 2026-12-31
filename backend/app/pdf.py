@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 from backend import i18n
 from backend.app import charts_svg
 from backend.app.config import get_settings
+from backend.i18n.inflect import fill_known
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "report_templates"
 _FONTS = [
@@ -79,10 +80,7 @@ def render_html(document: dict, lang: str, theme: str = "light") -> str:
         return i18n.num(value, lang)
 
     def t(key: str, **values) -> str:
-        text = i18n.t(key, lang)
-        for k, v in values.items():
-            text = text.replace("{" + k + "}", str(v))
-        return text
+        return fill_known(i18n.t(key, lang), lang, **values)
 
     charts = {k: Markup(charts_svg.north_chart(v, lang)) for k, v in part1["charts"].items()}  # noqa: S704
     html = _environment().get_template("report.html").render(

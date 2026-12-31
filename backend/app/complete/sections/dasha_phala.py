@@ -7,6 +7,7 @@ from backend import i18n
 from backend.app.detailed import rules
 from backend.app.detailed.contract import Note
 from backend.app.detailed.sections.dashas import _claim
+from backend.i18n.inflect import fill
 from engine.depth import rules as classical
 
 from .. import common as c
@@ -32,8 +33,8 @@ def _brief(ctx, rows: list[dict]) -> list:
         said = rules.say("dashas", "no_rule", lang)
         if found:
             source = rules.localise_source(rules.source_line(found[0]), lang)
-            said = c.own("phala_met", lang).format(good=i18n.num(good, lang), care=i18n.num(len(found) - good, lang),
-                                                   source=source)  # fmt: skip
+            said = fill(c.own("phala_met", lang), lang, good=i18n.num(good, lang),
+                        care=i18n.num(len(found) - good, lang), source=source)  # fmt: skip
         out.append([phrases.period_text(r, lang), c.day(r["start"], ctx), c.day(r["end"], ctx),
                     c.mark_cell(r["mark"], lang), said])  # fmt: skip
     head = [c.col(k, lang) for k in ("period", "from", "to", "mark")] + [c.own("col_conditions", lang)]
@@ -57,7 +58,8 @@ def build(ctx):
             if not found:
                 blocks.append(Note(text=f"{title}. {rules.say('dashas', 'no_rule', lang)}"))
                 continue
-            claim = _claim(ctx, title, found, SimpleNamespace(start=r["start"], end=r["end"]), lang)
+            claim = _claim(ctx, title, found, SimpleNamespace(start=r["start"], end=r["end"]), lang,
+                           (r["md"], r["ad"]), r["verdict"])  # fmt: skip
             claim.dense = c.limit(ctx, "phala_dense")
             blocks.append(claim)
     blocks += _brief(ctx, [r for r in rows if not _written_out(ctx, r)])

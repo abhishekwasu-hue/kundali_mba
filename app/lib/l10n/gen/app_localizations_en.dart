@@ -5820,6 +5820,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get upd_noQuestions => 'Your account has no written questions now. Some plans include them.';
 
   @override
+  String get matchingAdults =>
+      'Matching and a marriage muhurta are read only for people who have completed 18 years. Please check the birth date.';
+
+  @override
   String get p17Ai => 'AI';
 
   @override
@@ -7654,4 +7658,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuFindExpert => 'Find an astrologer';
+
+  @override
+  String get signInAgain => 'You have been signed out. Please sign in again.';
 }

@@ -19,7 +19,7 @@ values:
     cycle: 12
     text_id: vastu.ayadi.aya
     basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबीऐवजी लांबी + रुंदी धरतात, hi: लंबाई की जगह लंबाई + चौड़ाई
-          लेते हैं, en: uses length + breadth instead of length}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ ने भागून उरणाऱ्या बाकीला आय
+          लेते हैं, en: uses length + breadth instead of length}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ने भागून उरणाऱ्या बाकीला आय
                 म्हणतात, hi: क्षेत्रफल को ८ से भाग देने पर बचे शेष को आय कहते हैं, en: uses area mod 8 and calls the result
                 aya}, verified: true}]}
     remainders_basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V3, says: no text read gives names or results for the 12 values;
@@ -44,7 +44,7 @@ values:
     cycle: 10
     text_id: vastu.ayadi.vyaya
     basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
-          length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.35-37, pages: '144', says: {mr: घराच्या नक्षत्राला ८ ने भागतात, hi: घर के
+          length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.35-37, pages: '144', says: {mr: घराच्या नक्षत्राला ८ने भागतात, hi: घर के
                 नक्षत्र को ८ से भाग देते हैं, en: house nakshatra mod 8}, verified: true}]}
     remainders_basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V3, says: no names or results for the 10 values found, internal: true,
           verified: false}]}
@@ -105,9 +105,9 @@ values:
     multiply: 3
     cycle: 8
     text_id: vastu.ayadi.yoni
-    basis: {text: manasara, chapter: 9, verse: '71', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 26.203-204, pages: '212', says: {mr: 'इथेही रुंदी × ३, भागिले ८ ची बाकी', hi: यहाँ भी चौड़ाई
+    basis: {text: manasara, chapter: 9, verse: '71', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 26.203-204, pages: '212', says: {mr: 'इथेही रुंदी × ३, भागिले ८ची बाकी', hi: यहाँ भी चौड़ाई
           × ३ को ८ से भाग देने का शेष, en: breadth x 3 mod 8 as well}, verified: true}, {text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
-                length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ ने भागतात, hi: क्षेत्रफल को
+                length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ने भागतात, hi: क्षेत्रफल को
                 ८ से भाग देते हैं, en: area mod 8}, verified: true}]}
     remainders_basis: {text: mayamata, chapter: 9, verse: '9.22', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 26.17-23, pages: '143', says: {mr: आठ योनी पूर्वेपासून घड्याळाच्या दिशेने; त्याच
           चार पसंत, hi: आठ योनियाँ पूर्व से घड़ी की दिशा में; वही चार पसंदीदा, en: the eight placed clockwise from the
@@ -127,7 +127,7 @@ values:
     multiply: 9
     cycle: 7
     text_id: vastu.ayadi.vara
-    basis: {text: manasara, chapter: 9, verse: '72', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: 'परिमितीवरूनच, पण ९ ने न गुणता', hi: 'परिमाप से ही, पर ९ से
+    basis: {text: manasara, chapter: 9, verse: '72', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: 'परिमितीवरूनच, पण ९ने न गुणता', hi: 'परिमाप से ही, पर ९ से
           गुणा किए बिना', en: 'from the perimeter too, without the factor 9'}, verified: true}]}
     remainders_basis: {text: mayamata, chapter: 33, verse: '33.63', page: 279, quote: null, verified: true, variants: [
         {text: manasara, ref: 9.81-85, says: {mr: 'शुक्रवार, गुरुवार, सोमवार आणि बुधवार पसंत', hi: 'शुक्रवार, गुरुवार, सोमवार
@@ -146,7 +146,7 @@ values:
     multiply: 9
     cycle: 30
     text_id: vastu.ayadi.tithi
-    basis: {text: manasara, chapter: 9, verse: '73', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: परिमितीला ९ ने न गुणता ३० ने भागतात, hi: परिमाप को ९ से गुणा
+    basis: {text: manasara, chapter: 9, verse: '73', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: परिमितीला ९ने न गुणता ३०ने भागतात, hi: परिमाप को ९ से गुणा
           किए बिना ३० से भाग देते हैं, en: 'perimeter mod 30, without the factor 9'}, verified: true}]}
     remainders_basis: {text: manasara, chapter: 9, verse: 86-87, page: null, quote: null, verified: false, variants: []}
     remainders:

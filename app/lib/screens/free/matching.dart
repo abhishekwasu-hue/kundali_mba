@@ -7,6 +7,7 @@ import '../../form_model.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/time_standard.dart';
 import '../pages.dart';
 import '../place_field.dart';
 import '../vastu/common.dart';
@@ -46,7 +47,7 @@ class _Side {
     if (profile != null) return {'profile_id': profile};
     if (wrong(use24h: use24h).isNotEmpty) return null;
     // AM or PM is not read when the time is not known
-    final birth = birthOf({...draft, 'pm': draft['pm'] ?? false}, use24h: use24h);
+    final birth = birthOf(draft, use24h: use24h);
     return {'name': '${draft['name']}'.trim(), 'birth': birth, 'permission_confirmed': true};
   }
 }
@@ -62,7 +63,7 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
   late final _a = _side(), _b = _side();
 
   /// AM or PM is not chosen for the person: a silent AM would change the chart.
-  _Side _side() => _Side(ref.read(settingsProvider).lang)..draft['pm'] = null;
+  _Side _side() => _Side(ref.read(settingsProvider).lang);
   List<Map<String, dynamic>> _profiles = const [], _saved = const [];
   bool _errors = false;
 
@@ -128,6 +129,7 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
     final l = context.l;
     final use24h = ref.watch(settingsProvider).use24h;
     final d = side.draft;
+    adoptClock(d, use24h: use24h);
     final wrong = _errors ? side.wrong(use24h: use24h) : const <String>[];
     Widget error(String text) => Padding(
       padding: const EdgeInsets.only(top: 4),
@@ -217,6 +219,11 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
                 errorText: wrong.contains('place') ? l.placeNeeded : null,
                 onSelected: (p) => setState(() => d['place'] = p),
               ),
+            ),
+            TimeStandardAsk(
+              birth: birthOf(d, use24h: use24h),
+              selected: d['time_standard'] as String?,
+              onChanged: (id) => setState(() => d['time_standard'] = id),
             ),
             CheckboxListTile(
               key: side.at['permission'],

@@ -295,7 +295,13 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
         if (user) const SafetyNote(),
         // the astrologer sees only the note to respond with care; the server decides which this is
         // the card shows itself only when the server says so (a matched message or session-request question)
-        WellbeingCard(key: ValueKey('care${_link.care}'), sessionId: widget.id),
+        // with the keyboard open it scrolls, so that the message box stays in view
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+          child: SingleChildScrollView(
+            child: WellbeingCard(key: ValueKey('care${_link.care}'), sessionId: widget.id),
+          ),
+        ),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(8),

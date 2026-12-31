@@ -83,7 +83,7 @@ class Api {
       request.bodyBytes = bytes;
     }
     if (key != null) request.headers['idempotency-key'] = key;
-    final sent = token;
+    final sent = token, account = signedIn;
     if (sent != null) request.headers['authorization'] = 'Bearer $sent';
     http.Response response;
     try {
@@ -92,8 +92,10 @@ class Api {
       throw ApiException('offline');
     }
     if (response.statusCode == 401 && auth && !retried) {
-      // the token is revoked or expired: carry on as a new guest (another request may have made one already)
+      // the token is revoked or expired. A guest carries on as a new guest (another request may have made one
+      // already). Somebody with an account is told: the same request as a new guest would act on the wrong account.
       if (token == sent) await _forget(const ['token', 'signedIn']);
+      if (account) throw ApiException('signInAgain', 401);
       return _raw(
         method,
         path,
@@ -200,7 +202,7 @@ class Api {
   Future<Map<String, dynamic>> kundli(String id) async {
     try {
       final document = await _send('GET', '/kundli/$id', auth: true);
-      await prefs.setString('doc_$id', jsonEncode(document));
+      await keep('doc_$id', jsonEncode(document));
       return document;
     } on ApiException catch (e) {
       final cached = prefs.getString('doc_$id');
@@ -208,6 +210,35 @@ class Api {
         return jsonDecode(cached) as Map<String, dynamic>;
       }
       rethrow;
+    }
+  }
+
+  /// Keeps a copy on the device. When the storage is full, the kundlis opened longest ago make room; if there is
+  /// still none, there is simply no copy.
+  Future<void> keep(String key, String text) async {
+    final opened = [...?prefs.getStringList('docOrder')]..remove(key);
+    if (key.startsWith('doc_')) opened.add(key);
+    final old = [
+      for (final k in prefs.getKeys())
+        if (k.startsWith('doc_') && !opened.contains(k)) k,
+      ...opened.where((k) => k != key),
+    ];
+    while (true) {
+      try {
+        await prefs.setString(key, text);
+        await prefs.setStringList('docOrder', opened);
+        return;
+      } catch (_) {
+        if (old.isEmpty) {
+          try {
+            await prefs.remove(key);
+          } catch (_) {}
+          return;
+        }
+        final first = old.removeAt(0);
+        opened.remove(first);
+        await prefs.remove(first);
+      }
     }
   }
 
@@ -381,7 +412,7 @@ class Api {
   /// Personal copies kept on this device (the sign-in, language and theme stay).
   Future<void> clearDevice() => _forget([
     for (final key in prefs.getKeys())
-      if (key.startsWith('doc_') || key == 'draft' || key == 'people') key,
+      if (key.startsWith('doc_') || key == 'docOrder' || key == 'draft' || key == 'people') key,
   ]);
 
   /// A guest has no account to keep: the server deletes at once.

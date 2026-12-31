@@ -4,6 +4,7 @@ from datetime import datetime, time, timedelta
 
 from backend import i18n
 from backend.app.part1 import _chart_data
+from backend.i18n.inflect import fill
 from backend.narrator.transit_section import phrases as themes
 from engine.timezones import jd_to_datetime
 from engine.varshaphal import Varshaphal, varshaphal
@@ -32,13 +33,13 @@ def build(ctx) -> Section:
     offset = timedelta(minutes=ctx.chart.time.utc_offset_minutes)
     start, end = ((jd_to_datetime(j) + offset).date() for j in (v.start_jd, v.end_jd))
     rows = [
-        (kv["period"][lang], said["range"][lang].format(a=i18n.fmt_date(start, lang), b=i18n.fmt_date(end, lang))),
+        (kv["period"][lang], fill(said["range"][lang], lang, a=i18n.fmt_date(start, lang), b=i18n.fmt_date(end, lang))),
         (kv["age"][lang], i18n.num(v.completed_years, lang)),
         (kv["return"][lang], kv["day" if v.day_return else "night"][lang]),
         (kv["lagna"][lang], i18n.sign(v.chart.lagna.sign, lang)),
         (
             kv["muntha"][lang],
-            kv["muntha_value"][lang].format(
+            fill(kv["muntha_value"][lang], lang,
                 sign=i18n.sign(v.muntha_sign, lang), house=i18n.num(v.muntha_house, lang)
             ),
         ),
