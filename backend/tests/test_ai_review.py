@@ -304,7 +304,7 @@ def test_a_sentence_printed_twice_is_sent_once_and_repaired_in_both_places():
 
 def test_an_edit_of_what_is_read_reaches_the_stored_report():
     """The reader's copy leaves out a sentence said before, so its text may be a part of the stored one."""
-    known, other, bad = "Saturn asks for a steady pace.", "Keep one evening free each week.", "Your work grow slowly now."
+    known, other, bad = "Saturn asks for a steady pace.", "Keep one evening free.", "Your work grow slowly now."
     stored = {"blocks": [{"text": f"{known} {bad} {other}"}, {"text": f"{other} {bad}"}, {"source": bad}]}
     assert rules.replace(stored, f"{bad} {other}", f"Your work grows slowly now. {other}") == 2
     assert stored["blocks"][0]["text"] == f"{known} Your work grows slowly now. {other}"

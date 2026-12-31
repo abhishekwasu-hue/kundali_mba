@@ -104,7 +104,7 @@ def requests(given: Digest, about: str) -> list[str]:
 
 
 def reader_copy(document: dict) -> dict:
-    """What the buyer reads: a patrika is stored whole and says each thing once when it is read (backend/app/once.py)."""
+    """What the buyer reads: a patrika is stored whole and says each thing once when read (once.py)."""
     return once.once(document) if document.get("kind") in ("complete", "detailed") else document
 
 
