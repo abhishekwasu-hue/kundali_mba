@@ -90,6 +90,7 @@ def test_the_persons_own_words_are_cut_out_whole():
     question = "Will a teacher get 5 lakh by March 2027?"
     assert without_own(f"Question 1: {question}", ("teacher", question)).strip() == "Question 1:"
     assert without_own("PR in the PRESS", ("PR",)) == "  in the PRESS"
+    assert without_own("आपका काम: PR।", ("PR",)) == "आपका काम:  ।"  # a danda ends the word
 
 
 def test_our_own_dates_are_still_checked():

@@ -92,7 +92,7 @@ def without_own(text: str, private: tuple[str, ...]) -> str:
         if len(own) > 2:
             text = text.replace(own, " ")
         else:
-            text = re.sub(rf"(?<![\w\u0900-\u097f]){re.escape(own)}(?![\w\u0900-\u097f])", " ", text)
+            text = re.sub(rf"(?<![\w\u0900-\u0963]){re.escape(own)}(?![\w\u0900-\u0963])", " ", text)
     return text
 
 

@@ -450,7 +450,7 @@ k.hard.none_yet:
 x.start:
   mr: '{period} {when} पासून सुरू होते; तोपर्यंत तुमच्याकडे साधारण {years} वर्षांचा अनुभव असेल.'
   hi: '{period} {when} से शुरू होती है; तब तक आपके पास लगभग {years} वर्षों का अनुभव होगा।'
-  en: '{period} begins in {when}; by then you will have about {years} years of practice.'
+  en: '{period} begins on {when}; by then you will have about {years} years of practice.'
 x.now:
   mr: '{period} सध्या सुरू आहे; आज तुमच्याकडे साधारण {years} वर्षांचा अनुभव आहे.'
   hi: '{period} अभी चल रही है; आज आपके पास लगभग {years} वर्षों का अनुभव है।'
