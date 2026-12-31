@@ -710,3 +710,11 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1210 | Paksha bala of the waning Moon: read literally, BPHS makes the Moon a malefic after the full Moon, so its value falls from about 120 to 0 at once and is highest on Amavasya. Many astrologers count twice the Moon-Sun arc / 3 for the Moon in both halves. | The literal reading, as before. In a sample of 105 waning-Moon charts the other reading changed the Moon's strength verdict in 20. | Astrologer. |
 | B1211 | Lakshmi Puja when Amavasya touches two evenings (2024: 31 October here, 1 November in Maharashtra's holiday list, from memory), and Tulsi Vivah on such days (2024, 2027, 2033, 2034). | Unchanged: Amavasya at pradosh. Taking the second evening whenever Amavasya lasts past its sunset would also move Delhi's 2025 date (see B47). | Astrologer. |
 | B1212 | Sign-in codes are limited to 5 an hour per network address, and many mobile users share one (also B150). | Unchanged; `OTP_LIMIT_PER_HOUR` in `.env` raises it. | Owner, before launch. |
+
+## The AI check of premium reports (docs/AI_REVIEW.md)
+
+| Id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B1213 | Which way and model pays for itself: the API at once, the API in batches, or Claude Code on the server? | Off. When switched on: Haiku in batches first, about ₹1 a report. Claude Code on the server needs the same API key and costs the same as the API; a personal subscription is not allowed for customers' reports. | Owner, after ten checked reports. |
+| B1214 | Is a separate consent needed before a bought report is sent for the check? | The privacy notice names it; no separate consent, as for the report text itself. | Lawyer. |
+| B1215 | Should a report with a serious finding wait for a person? | No: it goes out at once and the finding is shown to staff, so that a paid report is never held up. | Owner. |

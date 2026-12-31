@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     llm_model_simple: str = "claude-sonnet-5-6"
     llm_effort: str = "medium"
     usd_inr: float = 85.0
+    # The check of premium reports (docs/AI_REVIEW.md) is switched on and priced in the admin web app; it needs the key
+    # above. This is Claude Code on this server, for its mode "cli".
+    claude_cli_path: str = "claude"
     # "Ask about my kundli". The model is used only with a key above, a monthly cap above zero and the user's consent.
     assistant_model: str = "claude-opus-5-6"
     assistant_effort: str = "low"
