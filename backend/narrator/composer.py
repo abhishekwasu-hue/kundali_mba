@@ -30,7 +30,7 @@ from backend.findings.windows import (
     window_horizon,
     year_tones,
 )
-from backend.narrator import career_section, depth_section, guidance, karma_cards, qa
+from backend.narrator import career_section, depth_section, guidance, karma_cards, qa, sensitive
 from backend.narrator import questions as topics_of
 from backend.narrator.library import BANDS, ROOT, library, sentence_tags
 from backend.narrator.rules import tips_in
@@ -736,6 +736,11 @@ class _Composer:
 
     def question(self, question: Question, number: int = 1) -> Section:
         lang = self.lang
+        if withheld := sensitive.kind_of(question.text):  # before any topic, also one the user chose
+            title = f"{self.phrase('titles', 'question')}: {question.text}"
+            section = sensitive.section(withheld, number, title, lang)
+            self.trace.add(section.paragraphs[0].text, [f"c.question.{sensitive.WITHHELD}"])
+            return section
         chosen = question.topic or topics_of.classify(question.text, lang)
         choices: list[str] = []
         if chosen is None:
@@ -1254,6 +1259,8 @@ class _Composer:
         """No sentence appears twice in one report."""
         seen: set[str] = set()
         for section in sections:
+            if section.qtype == sensitive.WITHHELD:  # two such questions get the same fixed answer in full
+                continue
             kept = []
             for paragraph in section.paragraphs:
                 fresh = []
@@ -1290,6 +1297,8 @@ class RulesNarrator:
         if chart.time_dependent:  # said once, at the first dated section; the others carry it on their basis line
             told = False
             for s in sections:
+                if s.qtype == sensitive.WITHHELD:  # it speaks of no date
+                    continue
                 if s.id in ("plan_12m", "coming_years", "planets_now") or s.id.startswith("question_"):
                     if not told:
                         note = composer.trace.add(composer.phrase("text", "unknown_dates"), ["c.time_unknown"])

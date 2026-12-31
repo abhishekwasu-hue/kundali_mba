@@ -11,6 +11,7 @@ from backend.findings import Report
 from backend.findings.windows import sign_changes
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import Analysis, Person, section_ids
+from backend.narrator.sensitive import WITHHELD
 from backend.narrator.trace import sentences
 from engine.models import Chart, Transits
 from engine.transits import DAYS_AHEAD, DAYS_BACK
@@ -375,7 +376,7 @@ def _discipline(analysis: Analysis, lang: str) -> dict[str, list[str]]:
     seen: set[str] = set()
     tips: set[str] = set()
     for section in analysis.sections:
-        if section.id == "planets_now":
+        if section.id == "planets_now" or section.qtype == WITHHELD:  # a fixed text, which may name a helpline
             continue
         sentences = [x for p in section.paragraphs if p.kind != "basis" for x in _END.split(p.text.strip()) if x]
         problems = []

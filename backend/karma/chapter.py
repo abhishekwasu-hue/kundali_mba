@@ -568,7 +568,7 @@ class _Writer:
                 if row["start"] <= self.as_of:
                     text = self.p("x.now", **values)
                 else:
-                    text = self.p("x.start", when=i18n.month_year(row["start"], self.lang), **values)
+                    text = self.p("x.start", when=i18n.fmt_date(row["start"], self.lang), **values)
                 out.append(self.para(f"experience.{row['md']}.{row['ad']}.{row['start']}", [text]))
         phase = cap["naisargika"]
         record = _by_id("strength")["pers.naisargika"]

@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
-from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section
+from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section, sensitive
 from backend.narrator.composer import fingerprint, matter_windows, phrases
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
@@ -34,7 +34,7 @@ def build_part1(
     """`vastu`: whether the Vastu module is switched on (B10). `person`: whose questions choose the houses read in
     detail. `trace` collects the chart conditions behind every interpretive line (change order 11, S10)."""
     trace = Trace() if trace is None else trace
-    questions = person.questions if person else []
+    questions = [q for q in person.questions if not sensitive.kind_of(q.text)] if person else []
     today = report.as_of
     horizon = today + timedelta(days=int(10 * 365.25))
     # without a birth time the dasha can be off by years: no current dasha and no dated table

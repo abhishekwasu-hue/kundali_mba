@@ -85,6 +85,17 @@ def resolver() -> Callable[[str], bool]:
     return resolves
 
 
+def without_own(text: str, private: tuple[str, ...]) -> str:
+    """The text without the person's own words, the longest first: an occupation that is also a word of a question
+    must not break the question up. A word of one or two letters goes only where it stands alone."""
+    for own in sorted(filter(None, private), key=len, reverse=True):
+        if len(own) > 2:
+            text = text.replace(own, " ")
+        else:
+            text = re.sub(rf"(?<![\w\u0900-\u097f]){re.escape(own)}(?![\w\u0900-\u097f])", " ", text)
+    return text
+
+
 def _blocks(blocks: list[dict]) -> Iterator[dict]:
     for block in blocks:
         yield block
@@ -154,9 +165,7 @@ def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[
         banned = {p for x in {lang, "en"} for p in word_list("banned", x)}
         found = set()
         for text in _strings(section):
-            for own in filter(None, private):
-                text = text.replace(own, " ")
-            text = _SIGN.sub("Karka", text)
+            text = _SIGN.sub("Karka", without_own(text, private))
             found |= {p for p in banned if contains(text, p)}
         problems += [f"{where}: banned wording: {p}" for p in sorted(found)]
     return problems

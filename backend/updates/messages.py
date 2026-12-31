@@ -103,6 +103,12 @@ def _span(e: Event, lang: str) -> str:
     return f"{_day(e.date, lang)} – {_day(e.end, lang)}" if e.end and e.end > e.date else _day(e.date, lang)
 
 
+def finish_by(day: date, sent: date | None) -> date:
+    """The day a to-do line names: `day` when it lies after the day the message goes out, else the end of that month
+    (a week later when the month is nearly over). A task is never due on the day it is read."""
+    return day if sent is None or day > sent else max(month_end(sent), sent + timedelta(days=7))
+
+
 def _day(d: date, lang: str) -> str:
     return i18n.fmt_date(d, lang)
 
@@ -114,6 +120,7 @@ class Writer:
         """`person`: whose chart it is, named in the message when the account has more than one."""
         self.chart, self.lang, self.name, self.seed, self.person = chart, lang, name, seed, person
         self.moon = moon_based(chart)
+        self.sent: date | None = None  # the day the message being written goes out
 
     @cached_property
     def depth(self) -> Context:
@@ -187,7 +194,8 @@ class Writer:
         planet = planet or lord_of(self.chart, 1)
         home, other = self._home(planet), self._linked(planet)
         key = "shared.plain_action" if home != other else "shared.plain_action_one"
-        return say(key, self.lang, date=_day(day, self.lang), theme=self._theme(home), other=self._theme(other))
+        return say(key, self.lang, date=_day(finish_by(day, self.sent), self.lang), theme=self._theme(home),
+                   other=self._theme(other))
 
     def _support(self, actions: list[tuple[str, bool]], planet: str,
                  key: str = "shared.why_dasha") -> list[tuple[str, bool]]:  # fmt: skip
@@ -449,13 +457,14 @@ class Writer:
         else:
             key, touched, source = "short.natal", self._home(planet), cite(NATAL_SOURCE, lang)
         meaning = say(key, lang, planet=name, theme=theme(touched))
-        action = say("short.action", lang, date=_day(day, lang), theme=theme(self._home(planet)))
+        action = say("short.action", lang, date=_day(finish_by(day, self.sent), lang), theme=theme(self._home(planet)))
         return (f"{meaning} ({say('shared.reading_after', lang, source=source)})",
                 f"{action} ({say('shared.ours', lang)})")  # fmt: skip
 
     def message(self, slot: Slot, events: list[Event], message_id: str) -> Message:
         """`events`: every event detected for the profile, for the digest and the birthday outline."""
         lang, kind = self.lang, slot.kind
+        self.sent = slot.send_on
         month = slot.send_on.replace(day=1)
         blocks: list[Block] = []
         if self.person:
@@ -490,7 +499,7 @@ class Writer:
         if lead and lead.kind != "birthday":
             meaning, action = self.said(lead.planet, lead.date, lead)
         else:
-            meaning, action = self.said("", slot.send_on)
+            meaning, action = self.said("", lead.date if lead else month_end(month))
         if kind == "monthly_digest":
             first = say("monthly_digest.change", lang, month=i18n.month_year(month, lang))
         else:

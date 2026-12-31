@@ -72,4 +72,4 @@ class CompleteInputs(_Base):
         business = self.family_business
         typed = [self.education, self.profession, self.current_role, self.country, self.spouse_profession,
                  business.kind if business else "", business.run_by if business else "", *self.questions]  # fmt: skip
-        return [t.strip() for t in typed if len(t.strip()) > 2]
+        return [t.strip() for t in typed if t.strip()]
