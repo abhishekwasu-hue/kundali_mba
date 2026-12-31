@@ -237,7 +237,7 @@ def _computed(ctx) -> None:
 
 
 ADJUST = {
-    "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped, "saturn": _saturn, "planets": _capped,
+    "nature": _nature, "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped, "saturn": _saturn, "planets": _capped,
     "vargas": _sensitivity, "basic": _compare,
 }  # fmt: skip
 
@@ -269,6 +269,7 @@ def compose(ctx, level: int = 0, whole: bool = False) -> Document:
         if section.id in (*ctx.settings["fit"]["house_size"], *short):
             _house_size(section)
     _money_habits(sections, ctx.lang)
+    whole_cards(sections, ctx.lang)
     suit.apply(ctx, sections, skip=("questions",))
     _questions(ctx, sections)
     document = Document(kind="complete", name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(),

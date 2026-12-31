@@ -14,6 +14,7 @@ from backend.app.once import refill
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
+from backend.audience import Filter
 from backend.findings import build
 from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator

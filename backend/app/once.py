@@ -100,6 +100,24 @@ class _Reader:
         return f"[{i18n.num(self.sources.setdefault(text, len(self.sources) + 1), self.lang)}]"
 
 
+def whole_cards(sections, lang: str) -> None:
+    """Before a patrika is stored: a card written short gets the layers of its library entry, so that it can be the
+    complete first mention where the full card is missing. Done before the texts are kept to what suits the reader."""
+    for section in sections:
+        for one in _short_cards(section.blocks):
+            if whole := _library(one.model_dump(), lang):
+                one.practice = type(one).model_validate(one.model_dump() | {"practice": whole["practice"]}).practice
+                one.closing, one.actions = whole["closing"], list(dict.fromkeys(one.actions + whole["actions"]))[:4]
+
+
+def _short_cards(blocks: list) -> Iterator:
+    for block in blocks:
+        if block.type == "factor" and block.compact:
+            yield block
+        for inner in (getattr(block, "blocks", None), getattr(block, "against", None)):
+            yield from _short_cards(inner or [])
+
+
 # -- the blocks of a patrika ---------------------------------------------------------------------------------------
 
 
@@ -119,7 +137,7 @@ def _card(card: dict, reader: _Reader, before: str = "", cite: bool = True) -> d
     source becomes a number of the source list."""
     source = reader.source if cite else str
     if card.get("compact") and cite and card["factor_id"] not in reader.cards and (
-            whole := reader.full.get(card["factor_id"]) or _library(card, reader.lang)):  # fmt: skip
+            whole := reader.full.get(card["factor_id"]) or (card if len(card["actions"]) > 1 else None)):  # fmt: skip
         # written short because another section explains it: the first mention is the one that is complete
         card = card | {"compact": False, "practice": whole["practice"], "closing": whole["closing"],
                        "actions": list(dict.fromkeys(card["actions"] + whole["actions"]))[:4]}  # fmt: skip
@@ -333,7 +351,7 @@ def once_report(part1: dict, sections: list, lang: str) -> None:
         block["groups"] = [g for g in block["groups"] if any(v for k, v in g.items() if k != "heading")]
 
 
-def refill(sections: list[dict], composed: list[dict], lang: str) -> None:
+def refill(sections: list[dict], composed: list[dict], lang: str, suit=None) -> None:
     """Before `once_report` runs again on changed sections: a card gets back what it left to a paragraph that may be
     gone now. The layers are the guidance library's fixed text; a card that was left out as a whole comes from
     `composed`, the same sections as the rules write them."""
@@ -347,6 +365,7 @@ def refill(sections: list[dict], composed: list[dict], lang: str) -> None:
     for one in cards_of(sections):
         if (whole := _library(one, lang)) is None:
             continue
+        whole = suit(whole) if suit else whole  # the library is written for every reader
         for name in ("what", *LAYERS):
             if name == "actions":
                 one[name] = list(dict.fromkeys([*one[name], *whole[name]]))[:4]
