@@ -18,69 +18,69 @@ Vinay, mixing with people moves you ahead, even if you tire of staying in one pl
 > Your choices and habits play a large part in the direction this area takes.
 
 
-Flexibility about method protects the goal you are so firmly committed to. Keep January 2028 - November 2028; October 2029 - August 2030 in mind for taking a personal initiative.
+Flexibility about method protects the goal you are so firmly committed to. Keep January 2028 - November 2028; October 2029 - August 2030 in mind for a personal initiative.
 
 Settle the duties of any important partnership on paper first (for your house of self).
 
 Based on: lord of the house of self in the house of partnership; Moon: Capricorn sign; Mars: house of self; Sun: Taurus sign.
 
-## Career and work direction
+## Responsibilities and useful work
 
 <!-- section: career -->
 
-Vinay, by earning a name through your talent you can prosper (Mars, lord of your house of work, in the house of self; 27 bindus). There is a light support for advancement that needs persistence behind it (Venus in the house of gains). Your power to rise after a fall is unusual (Mars in the house of self). Starting a small recurring saving shows that progress has begun.
+Vinay, by earning a name through your talent you can prosper (Mars, lord of your house of work, in the house of self; 27 bindus). Your effort and your good fortune can work together, opening doors to positions of trust (Venus in the house of gains). Lead a project that serves others, since responsibility tends to bring out your finest abilities (Saturn in the house of gains). Recognition can follow naturally when you pair sound action with principles you truly believe in (Mars in the house of self).
 
-Begin work with the task that needs thought and leave easy items for later. You are backed on career direction through July 2028 - November 2028; October 2029 - August 2030.
+You advance well when each practical step is checked against your longer sense of purpose (Moon in the house of partnership). Your power to rise after a fall is unusual (Mars in the house of self).
 
 Build a public portfolio that carries your name (for your house of work).
 
-Based on: Raja yoga: Venus-Jupiter; Neecha-bhanga Raja yoga: Mars-Moon; Saturn: house of gains; your work and routine; birth time still to be confirmed.
+Based on: Raja yoga: Venus-Jupiter; Raja yoga: Saturn-Jupiter; Raja yoga: Mars; Raja yoga: Moon-Mars; Neecha-bhanga Raja yoga: Mars-Moon; birth time still to be confirmed.
 
 ## Money and financial growth
 
 <!-- section: money -->
 
-Vinay, place what you have wisely and it can raise further income (Sun, lord of your house of wealth, in the house of gains; 26 bindus). Channel extra income into a clear goal before new wishes claim it. Keeping clear accounts is your first gain (Venus in the house of gains). Your capacity to gather support and income is a remarkable asset.
+Vinay, place what you have wisely and it can raise further income (Sun, lord of your house of wealth, in the house of gains; 26 bindus). Channel extra income into a clear goal before new wishes claim it. Keeping clear accounts is your first gain (Venus in the house of gains). Gains compound when you resist spending them on appearances.
 
-Gains in this period follow well-chosen goals and faithful tending of contacts (Venus Mahadasha). You are backed on money and savings through December 2014 - October 2027, running now; July 2028 - November 2028; October 2029 - August 2030.
+Your capacity to gather support and income is a remarkable asset. Gains in this period follow well-chosen goals and faithful tending of contacts (Venus Mahadasha).
 
 Move part of each month's surplus into long-term savings (for your house of wealth).
 
-Based on: lord of the house of wealth in the house of gains; Dhana yoga: Venus-Jupiter; lord of the house of gains in the house of gains; Venus Mahadasha.
+Based on: lord of the house of wealth in the house of gains; Dhana yoga: Venus-Jupiter; Saturn: house of gains; lord of the house of gains in the house of gains; Venus Mahadasha.
 
 ## Learning and education
 
 <!-- section: learning -->
 
-Vinay, scholarship and joy from children are yours, yet stinginess or shortcuts can dim your image (Mars, lord of your house of intellect, in the house of self; 23 bindus). Analysis joined with confidence makes your case persuasive (Sun in the house of gains). Long-term study may bear excellent fruit and lead to positions of counsel. Trading your knowledge, through advice or products, can turn into steady gain.
-> **What to watch:** Scholarship and joy from children are yours, yet stinginess or shortcuts can dent your image.
-> **Why the chart says so:** In your chart the ruler of house 5 sits in house 1 and Jupiter sits in house 5, and this point is read from that. [BPHS 24, v. 49]
-> **In daily life:** For example, you may begin a course and find it hard to keep on.
-> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
-> **What you can do:** Share knowledge freely and credit others for their ideas. You can reserve a fixed time every day for study. You can talk with children or students patiently and regularly.
-> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
-> Your choices and habits play a large part in the direction this area takes.
-
-> **What is weak:** The house of intellect has less support, so matters of thinking, study and matters of children may ask for more effort from you.
+Vinay, your habits decide the result where thinking, study and creative work is concerned (Mars, lord of your house of intellect, in the house of self; 23 bindus). Analysis joined with confidence makes your case persuasive (Sun in the house of gains). Long-term study may bear excellent fruit and lead to positions of counsel. Trading your knowledge, through advice or products, can turn into steady gain.
+> **What is weak:** The house of intellect has less support, so matters of thinking, study and creative work may ask for more effort from you.
 > **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
 > **In daily life:** For example, you may begin a course and find it hard to keep on.
 > **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
-> **What you can do:** You can talk with children or students patiently and regularly. You can reserve a fixed time every day for study.
+> **What you can do:** You can reserve a fixed time every day for study. Keep important papers in one place and let someone you trust know where they are.
 > **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
 > Less support is not a closed door, it is an invitation to prepare a little more.
 
 
-Curiosity returns when you read a few pages daily on something you truly enjoy (Mars in the house of self). Trust the methods that have worked for you, then teach them to someone who is still learning (Venus in the house of gains).
+Curiosity returns when you read a few pages daily on something you truly enjoy (Mars in the house of self). Keep July 2028 - November 2028; October 2029 - August 2030 in mind for study.
 
 Share knowledge freely and credit others for their ideas (for your house of intellect).
+> **What to watch:** This side has a little less support in the chart, so give it somewhat more attention.
+> **Why the chart says so:** In your chart the ruler of house 5 sits in house 1 and Jupiter sits in house 5, and this point is read from that. [BPHS 24, v. 49]
+> **In daily life:** For example, you may begin a course and find it hard to keep on.
+> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
+> **What you can do:** Share knowledge freely and credit others for their ideas. You can reserve a fixed time every day for study.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
 
-Based on: Budha-Aditya yoga: Sun-Mercury; Jupiter: house of intellect; Mercury: house of gains; house of intellect: Sarvashtakavarga strength; Venus: own sign.
+
+Based on: Budha-Aditya yoga: Sun-Mercury; Jupiter: house of intellect; Mercury: house of gains; house of intellect: Sarvashtakavarga strength.
 
 ## Family and relationships
 
 <!-- section: family -->
 
-Vinay, while running about for others, remember not to neglect yourself (Venus, lord of your house of home and comfort, in the house of gains; 32 bindus). Your home can be a genuine source of strength, so invest care in making it welcoming (Venus in the house of gains). Family life can grow warmer and fuller, especially when you host and include. You can put fierce concentration into this area while still leaving room for other voices (Venus in the house of gains).
+Vinay, while running about for others, remember not to neglect yourself (Venus, lord of your house of home and comfort, in the house of gains; 32 bindus). Your home can be a genuine source of strength, so invest care in making it welcoming (Venus in the house of gains). Family life can grow warmer and fuller, especially when you host and include. You feel at home with the matters of this area and can manage them in your own way (Venus in the house of gains).
 > **What to watch:** Generosity and helpfulness draw people to you, and any private worry about health deserves to be spoken.
 > **Why the chart says so:** In your chart the ruler of house 4 sits in house 11 and Mars looks at house 4, and this point is read from that. [BPHS 24, v. 47]
 > **In daily life:** For example, household tasks may pile up and leave your mind no rest.
@@ -90,29 +90,29 @@ Vinay, while running about for others, remember not to neglect yourself (Venus, 
 > Your choices and habits play a large part in the direction this area takes.
 
 
-Family matters flow better when you speak gently and make shared plans in advance (Sun in the house of gains). You can act on home and family with ease during July 2028 - November 2028.
+Family matters flow better when you speak gently and make shared plans in advance (Sun in the house of gains). With home and family, you can act with ease during July 2028 - November 2028.
 
 Keep routine check-ups and set a time limit on volunteer work (for your house of home and comfort).
 
-Based on: house of home and comfort: Sarvashtakavarga strength; Jupiter passing through the house of wealth; Venus close to the Sun; house of wealth: Sarvashtakavarga strength.
+Based on: house of home and comfort: Sarvashtakavarga strength; Jupiter passing through the house of wealth; Venus: own sign; house of wealth: Sarvashtakavarga strength.
 
-## Marriage and partnership
+## Close ties and companionship
 
 <!-- section: partnership -->
 
-Vinay, income may rise after marriage, and a daughter's company warms the heart (Saturn, lord of your house of partnership, in the house of gains; 24 bindus). Trust in partnership grows through small reliable actions more than grand declarations (Saturn in the house of gains). Cooperation works especially well for you here, so invite partners into your plans (Saturn in the house of gains). Patient love from you makes others feel secure and treasured.
-> **What is weak:** The house of partnership has less support, so matters of partner, partnerships and agreements may ask for more effort from you.
+Vinay, move through close ties, partnerships and agreements with small targets (Saturn, lord of your house of partnership, in the house of gains; 24 bindus). Trust in partnership grows through small reliable actions more than grand declarations (Saturn in the house of gains). Cooperation works especially well for you here, so invite partners into your plans (Saturn in the house of gains). Patient love from you makes others feel secure and treasured.
+> **What is weak:** The house of partnership has less support, so matters of close ties, partnerships and agreements may ask for more effort from you.
 > **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
-> **In daily life:** For example, unspoken expectations may create distance with a partner.
+> **In daily life:** For example, an unspoken expectation may lead to a misunderstanding with someone close.
 > **What it can reduce or delay:** This can delay understanding and trust in shared matters.
-> **What you can do:** You can hear your partner out fully without interrupting. You can agree the terms of a partnership in writing at the start.
+> **What you can do:** You can agree the terms of a partnership in writing at the start. Do not hesitate to ask for help, and keep a list of the people to call close by.
 > **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
 > Less support is not a closed door, it is an invitation to prepare a little more.
 
 
-Updating old methods occasionally keeps your reliability valuable. Moving on marriage and partnership comes easier during January 2028 - November 2028.
+Updating old methods occasionally keeps your reliability valuable.
 
-Once a week, listen to your partner fully without interrupting (Saturn in the house of gains).
+Spend a little time each day in open talk with the people close to you.
 
 Based on: house of partnership: Sarvashtakavarga strength; Saturn: friendly sign; Venus: Taurus sign; Saturn: Taurus sign; birth time still to be confirmed.
 
@@ -120,12 +120,12 @@ Based on: house of partnership: Sarvashtakavarga strength; Saturn: friendly sign
 
 <!-- section: health_mind -->
 
-Vinay, laying the base first matters in your energy, confidence and way of being (Moon, lord of your house of self, in the house of partnership; 28 bindus). What was noted in "Your personality and strengths" is useful here (lord of the house of self in the house of partnership). Ask a neighbour or colleague to walk with you and keep each other going. Writing down your thoughts for a few minutes is a friendly doorway to meditation.
+Vinay, laying the base first matters in your energy, confidence and way of being (Moon, lord of your house of self, in the house of partnership; 28 bindus). What was noted in "Your personality and strengths" is useful here (lord of the house of self in the house of partnership). A few minutes of walking after a meal is an easy way to begin moving. Writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
 A tidy routine helps your natural vitality stay available for the things you care about (Moon in the house of partnership). Balanced meals and movement help you stay steady while handling demanding work (Jupiter in the house of intellect).
 
 Skip speculative bets and keep money dealings with friends small (for your house of service and routine).
-> **What is weak:** Money may swing and differences with children or friends can arise, though kindness remains in you.
+> **What is weak:** This side has a little less support in the chart, so give it somewhat more attention.
 > **Why the chart says so:** In your chart the ruler of house 6 sits in house 5, and this point is read from that. [BPHS 24, v. 65]
 > **In daily life:** For example, small troubles may collect and feel like heavy strain.
 > **What it can reduce or delay:** This can slow your work and add to tiredness.
@@ -142,9 +142,9 @@ Based on: lord of the house of self in the house of partnership, as seen earlier
 
 The signs are good for study, and fixed study hours and regular revision will help (Mars in the house of self). This matter has firm support (Mars is well placed in the D24 chart). Your efforts have a firm base to stand on (Mars, lord of the house of intellect, is strong). There is one more support for this (your chart holds Budha-Aditya yoga).
 
-Keep July 2028 - November 2028; October 2029 - August 2030 in mind for study.
+Once more, July 2028 - November 2028; October 2029 - August 2030 is the helpful stretch for study.
 
-Your plan has been weighed in this setting - Student; a goal of Education, New skill (Mars, lord of your house of intellect, in the house of self). Strength for this plan comes through thinking, study and matters of children (Mars, lord of your house of intellect, in the house of self); prepare home, mother and peace of mind first, then move ahead (Venus, lord of your house of home and comfort, in the house of gains); openings and snags both show just now; stay patient (Venus Mahadasha – Ketu Antardasha).
+Your plan has been weighed in this setting - Student; a goal of Education, New skill (Mars, lord of your house of intellect, in the house of self). Strength for this plan comes through thinking, study and creative work (Mars, lord of your house of intellect, in the house of self); prepare home and peace of mind first, then move ahead (Venus, lord of your house of home and comfort, in the house of gains); openings and snags both show just now; stay patient (Venus Mahadasha – Ketu Antardasha).
 
 Keep routine check-ups and set a time limit for volunteer work (Venus, lord of your house of home and comfort, in the house of gains).
 
@@ -154,9 +154,9 @@ Based on: D24 chart: Mars; Mars, lord of the house of intellect; Budha-Aditya yo
 
 <!-- section: plan_12m -->
 
-December 2026: a favourable time to move ahead; things to attend to are partner, partnerships and agreements; also your energy, confidence and way of being (On 22 December 2026, Venus Mahadasha – Ketu Antardasha – Moon Pratyantar dasha is running).
+December 2026: a favourable time to move ahead; things to attend to are close ties, partnerships and agreements; also your energy, confidence and way of being (On 22 December 2026, Venus Mahadasha – Ketu Antardasha – Moon Pratyantar dasha is running).
 
-January 2027: for partner, partnerships and agreements; also your energy, confidence and way of being, a favourable time to move ahead (Venus Mahadasha – Ketu Antardasha – Moon Pratyantar dasha; From 3 January 2027, Venus Mahadasha – Ketu Antardasha – Mars Pratyantar dasha begins; From 28 January 2027, Venus Mahadasha – Ketu Antardasha – Rahu Pratyantar dasha begins).
+January 2027: for close ties, partnerships and agreements; also your energy, confidence and way of being, a favourable time to move ahead (Venus Mahadasha – Ketu Antardasha – Moon Pratyantar dasha; From 3 January 2027, Venus Mahadasha – Ketu Antardasha – Mars Pratyantar dasha begins; From 28 January 2027, Venus Mahadasha – Ketu Antardasha – Rahu Pratyantar dasha begins).
 
 February 2027: a favourable time to move ahead, with the main weight on faith, teachers and long journeys (Venus Mahadasha – Ketu Antardasha – Rahu Pratyantar dasha).
 
@@ -164,13 +164,13 @@ March 2027: this month brings up faith, teachers and long journeys; a favourable
 
 April 2027: a favourable time to move ahead; set time aside for faith, teachers and long journeys (Venus Mahadasha – Ketu Antardasha – Rahu Pratyantar dasha; From 2 April 2027, Venus Mahadasha – Ketu Antardasha – Jupiter Pratyantar dasha begins).
 
-May 2027: a favourable time to move ahead; things to attend to are thinking, study and matters of children; daily work, service and routine; also faith, teachers and long journeys (Venus Mahadasha – Ketu Antardasha – Jupiter Pratyantar dasha; From 29 May 2027, Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha begins).
+May 2027: a favourable time to move ahead; things to attend to are thinking, study and creative work; daily work, service and routine; also faith, teachers and long journeys (Venus Mahadasha – Ketu Antardasha – Jupiter Pratyantar dasha; From 29 May 2027, Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha begins).
 
-June 2027: for income, friends and wishes fulfilled; partner, partnerships and agreements; also change, research and shared money, a favourable time to move ahead (Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha).
+June 2027: for income, friends and wishes fulfilled; close ties, partnerships and agreements; also change, research and shared money, a favourable time to move ahead (Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha).
 
-July 2027: a favourable time to move ahead, with the main weight on income, friends and wishes fulfilled; partner, partnerships and agreements; also change, research and shared money (Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha).
+July 2027: a favourable time to move ahead, with the main weight on income, friends and wishes fulfilled; close ties, partnerships and agreements; also change, research and shared money (Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha).
 
-August 2027: this month brings up income, friends and wishes fulfilled; partner, partnerships and agreements; also change, research and shared money; a favourable time to move ahead (Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha; From 4 August 2027, Venus Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha begins).
+August 2027: this month brings up income, friends and wishes fulfilled; close ties, partnerships and agreements; also change, research and shared money; a favourable time to move ahead (Venus Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha; From 4 August 2027, Venus Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha begins).
 
 September 2027: a favourable time to move ahead; set time aside for income, friends and wishes fulfilled; courage, contacts and your own effort; also spending, rest and quiet time (Venus Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha).
 
@@ -184,15 +184,15 @@ November 2027: for faith, teachers and long journeys, a time to prepare and plan
 
 October 2027 to January 2028: a time to prepare and plan; income, friends and wishes fulfilled; also money, savings and family talk come to the front (Sun Mahadasha – Sun Antardasha).
 
-January 2028 to July 2028: for partner, partnerships and agreements; also your energy, confidence and way of being, a favourable time to move ahead (Sun Mahadasha – Moon Antardasha).
+January 2028 to July 2028: for close ties, partnerships and agreements; also your energy, confidence and way of being, a favourable time to move ahead (Sun Mahadasha – Moon Antardasha).
 
-July 2028 to November 2028: a favourable time to move ahead, and attention turns to your energy, confidence and way of being; thinking, study and matters of children; also career, responsibility and public standing (Sun Mahadasha – Mars Antardasha).
+July 2028 to November 2028: a favourable time to move ahead, and attention turns to your energy, confidence and way of being; thinking, study and creative work; also responsibility, experience and public standing (Sun Mahadasha – Mars Antardasha).
 
 November 2028 to October 2029: faith, teachers and long journeys matter most; a time to prepare and plan (Sun Mahadasha – Rahu Antardasha).
 
-October 2029 to August 2030: a favourable time to move ahead; plan around thinking, study and matters of children; daily work, service and routine; also faith, teachers and long journeys (Sun Mahadasha – Jupiter Antardasha).
+October 2029 to August 2030: a favourable time to move ahead; plan around thinking, study and creative work; daily work, service and routine; also faith, teachers and long journeys (Sun Mahadasha – Jupiter Antardasha).
 
-August 2030 to July 2031: a time to prepare and plan; income, friends and wishes fulfilled; partner, partnerships and agreements; also change, research and shared money come to the front (Sun Mahadasha – Saturn Antardasha).
+August 2030 to July 2031: a time to prepare and plan; income, friends and wishes fulfilled; close ties, partnerships and agreements; also change, research and shared money come to the front (Sun Mahadasha – Saturn Antardasha).
 
 July 2031 to May 2032: for income, friends and wishes fulfilled; courage, contacts and your own effort; also spending, rest and quiet time, a time to prepare and plan (Sun Mahadasha – Mercury Antardasha).
 
@@ -212,7 +212,7 @@ An old sense of who you are may fall away (Ketu now in your house of self, at 29
 
 ### Saturn: an important planet for you now
 
-Care of your father or a mentor may fall to you (Saturn now in your house of fortune, at 13.81 degrees of the Pisces sign). Keep time for elders and plan study over the long haul (for Saturn).
+Keep time for elders and plan study over the long haul (for Saturn). Pass your experience and memories on to the next generation by writing or telling them.
 
 Based on: Jupiter: placed in the house of intellect, rules the house of service and routine and house of fortune; Ketu: placed in the house of courage; Saturn: placed in the house of gains, rules the house of partnership and house of transformation; Sun: house of service and routine; Moon: house of gains; Mars: house of wealth; Mercury: house of service and routine; Venus: house of home and comfort; Rahu: house of partnership.
 

@@ -9,7 +9,7 @@ import subprocess
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-import httpx
+import httpx2
 import pytest
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -31,7 +31,8 @@ def test_an_image_upload_that_waits_for_a_lock_does_not_stop_the_server(client, 
     pid = new_property(client, user)
 
     async def run():
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=main.app), base_url="http://testserver") as web:
+        transport = httpx2.ASGITransport(app=main.app)
+        async with httpx2.AsyncClient(transport=transport, base_url="http://testserver") as web:
             with db.session() as holder:
                 holder.scalars(select(v.VastuProperty).where(v.VastuProperty.id == pid).with_for_update()).one()
                 upload = asyncio.create_task(web.post(f"{V}/properties/{pid}/plans/0/image", content=PNG,

@@ -28,7 +28,7 @@ Meera, the goodwill of elders and a pleasant tongue smooth your road (Mercury, l
 > The care you take on purpose can turn this side into a strength of yours.
 
 
-Treat this short phase as time to recharge and regain a sense of yourself (Mercury Antardasha). You are backed on taking a personal initiative through March 2026 - November 2028, running now.
+Treat this short phase as time to recharge and regain a sense of yourself (Mercury Antardasha). You have support for a personal initiative through March 2026 - November 2028, running now.
 
 Once a month, talk over your direction with an experienced mentor (for your house of self).
 
@@ -38,19 +38,19 @@ Based on: lord of the house of self in the house of fortune; Moon: Scorpio sign;
 
 <!-- section: career -->
 
-Meera, your profession brings money and honour, a giving nature and support from your father (Jupiter, lord of your house of work, in the house of wealth; 25 bindus). Keep family informed about career changes that affect the budget. In hard moments you find the way and can even turn a loss to gain (Saturn in the house of transformation). Your position can rise gradually, with dependable work as the ladder (Jupiter in the house of wealth).
+Meera, your habits decide the result where career, responsibility and public standing is concerned (Jupiter, lord of your house of work, in the house of wealth; 25 bindus). Keep family informed about career changes that affect the budget. In hard moments you find the way and can even turn a loss to gain (Saturn in the house of transformation). Your position can rise gradually, with dependable work as the ladder (Jupiter in the house of wealth).
 
-Progress may be slow, yet it rests in your hands (Moon in the house of service and routine). You are backed on career direction through January 2015 - May 2032 [continues], running now.
+Progress may be slow, yet it rests in your hands (Moon in the house of service and routine). Pair a course of study with hands-on work to test what you learn.
 
 Spend 20 minutes a day building one skill your work needs (Jupiter in the house of wealth).
 
-Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga: Saturn; Raja yoga: Jupiter-Saturn; Neecha-bhanga Raja yoga: Moon-Mars; birth time still to be confirmed.
+Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga: Saturn; Raja yoga: Jupiter-Saturn; Neecha-bhanga Raja yoga: Moon-Mars; lord of the house of service and routine in the house of fortune; birth time still to be confirmed.
 
 ## Money and financial growth
 
 <!-- section: money -->
 
-Meera, you can make money by contesting for it; read loans and contracts closely (Moon, lord of your house of wealth, in the house of service and routine; 27 bindus). Disciplined service can bring reliable earnings, and your knack for solving problems increases their value. Review shared finances periodically with those concerned so that nothing stays unclear (Saturn Mahadasha). Fortunate contacts can bring gains through learning, travel or publishing.
+Meera, you can make money by contesting for it; read loans and contracts closely (Moon, lord of your house of wealth, in the house of service and routine; 27 bindus). Disciplined service can bring reliable earnings, and your knack for solving problems increases their value. Review shared finances periodically with those concerned so that nothing stays unclear (Saturn Mahadasha). Savings improve with attention, so check your spending on the same day each week (Moon in the house of service and routine).
 > **What is weak:** Rivalry can bring money, but under harsh influence the same opponents can cost you.
 > **Why the chart says so:** In your chart the ruler of house 2 sits in house 6 and Jupiter sits in house 2, and this point is read from that. [BPHS 24, v. 18]
 > **In daily life:** For example, money may come in and yet little is left at the month's end.
@@ -60,27 +60,27 @@ Meera, you can make money by contesting for it; read loans and contracts closely
 > Your choices and habits play a large part in the direction this area takes.
 
 
-Savings improve with attention, so check your spending on the same day each week (Moon in the house of service and routine). You can act on money and savings with ease during March 2023 - November 2028, running now; January 2030 - May 2032 [continues].
+Your aims have good backing, and friends may connect you with worthwhile openings (Mars in the house of fortune). You have a talent for recovering ground, which makes you valuable when others lose heart (Moon in the house of service and routine).
 
 Keep loans, contracts and dues in writing with their dates (for your house of wealth).
 
-Based on: lord of the house of wealth in the house of service and routine; Saturn Mahadasha; lord of the house of gains in the house of fortune; house of wealth: Sarvashtakavarga strength.
+Based on: lord of the house of wealth in the house of service and routine; Saturn Mahadasha; house of wealth: Sarvashtakavarga strength; house of gains: Sarvashtakavarga strength; Moon: Neecha-bhanga Raja yoga.
 
 ## Learning and education
 
 <!-- section: learning -->
 
 Meera, a marked rise at work, with enjoyment and wide recognition, is possible (Venus, lord of your house of intellect, in the house of work; 23 bindus). Roles in advising, education or creative direction may fit you excellently. Interest in ancestry, old places or inner study may nourish you deeply. Review lessons soon after learning them, and your memory will serve you better (Venus in the house of work).
-> **What is weak:** The house of intellect has less support, so matters of thinking, study and matters of children may ask for more effort from you.
+> **What is weak:** The house of intellect has less support, so matters of thinking, study and creative work may ask for more effort from you.
 > **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
 > **In daily life:** For example, you may begin a course and find it hard to keep on.
 > **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
-> **What you can do:** You can talk with children or students patiently and regularly. You can reserve a fixed time every day for study.
+> **What you can do:** You can reserve a fixed time every day for study. Get in touch with old friends at least once a week.
 > **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
 > Less support is not a closed door, it is an invitation to prepare a little more.
 
 
-A private notebook helps you hear your own view before stronger opinions take over (Mercury in the house of fortune). Moving on study comes easier during July 2018 - May 2032 [continues], running now.
+A private notebook helps you hear your own view before stronger opinions take over (Mercury in the house of fortune). Progress with study comes easier during July 2018 - May 2032 [continues], running now.
 
 Put your name forward as soon as a leadership opening appears (for your house of intellect).
 
@@ -90,33 +90,33 @@ Based on: lord of the house of intellect in the house of work; Ketu: house of ho
 
 <!-- section: family -->
 
-Meera, popularity, faith, virtue and many kinds of comfort gather in your fortune (Mercury, lord of your house of home and comfort, in the house of fortune; 30 bindus). Matters of family comfort and living space may respond nicely to thoughtful planning (Mercury in the house of fortune). Use what difficulty has taught you, because your lived experience can now guide other people (Moon in the house of service and routine).
+Meera, popularity, faith, virtue and many kinds of comfort gather in your fortune (Mercury, lord of your house of home and comfort, in the house of fortune; 30 bindus). Matters of family comfort and living space may respond nicely to thoughtful planning (Mercury in the house of fortune).
 
-You can act on home and family with ease during March 2026 - May 2032 [continues], running now.
+With home and family, you can act with ease during March 2026 - May 2032 [continues], running now.
 
 Keep one evening a week fully for your family (Mercury in the house of fortune).
 
-Based on: house of home and comfort: Sarvashtakavarga strength; Moon: Neecha-bhanga Raja yoga.
+Based on: house of home and comfort: Sarvashtakavarga strength.
 
-## Marriage and partnership
+## Close ties and companionship
 
 <!-- section: partnership -->
 
-Meera, money grows for both of you, so long as tasks are not left for tomorrow (Jupiter, lord of your house of partnership, in the house of wealth; 33 bindus). Your feel for form, colour and arrangement can lift you at work (Venus in the house of work). Partnerships are well supported, so collaborate where each person brings a clear strength (Jupiter in the house of wealth). You have fine potential here, and a regular practice helps it show up on ordinary days too (Jupiter in the house of wealth).
-> **What to watch:** A partner can add to your wealth, while procrastination may let chances slip.
+Meera, taking the lead on close ties, partnerships and agreements makes good sense (Jupiter, lord of your house of partnership, in the house of wealth; 33 bindus). Your feel for form, colour and arrangement can lift you at work (Venus in the house of work). Partnerships are well supported, so collaborate where each person brings a clear strength (Jupiter in the house of wealth). You have fine potential here, and a regular practice helps it show up on ordinary days too (Jupiter in the house of wealth).
+
+Reworking an old idea can bring you more here than chasing a new one (Jupiter in the house of wealth). Loving wisely means seeing people as they are and caring still.
+
+Give joint money chores a firm deadline together (for your house of partnership).
+> **What to watch:** This side has a little less support in the chart, so give it somewhat more attention.
 > **Why the chart says so:** In your chart the ruler of house 7 sits in house 2, and this point is read from that. [BPHS 24, v. 74]
-> **In daily life:** For example, unspoken expectations may create distance with a partner.
+> **In daily life:** For example, an unspoken expectation may lead to a misunderstanding with someone close.
 > **What it can reduce or delay:** This can delay understanding and trust in shared matters.
-> **What you can do:** Give joint money tasks a firm deadline together. You can agree the terms of a partnership in writing at the start. You can hear your partner out fully without interrupting.
+> **What you can do:** Give joint money tasks a firm deadline together. You can agree the terms of a partnership in writing at the start.
 > **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
 > Your choices and habits play a large part in the direction this area takes.
 
 
-Loving wisely means seeing people as they are and caring still. Moving on marriage and partnership comes easier during January 2030 - May 2032 [continues].
-
-Give joint money chores a firm deadline together (for your house of partnership).
-
-Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; Jupiter: exalted; Venus: Pisces sign; birth time still to be confirmed.
+Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; Jupiter: exalted; Jupiter retrograde; Venus: Pisces sign; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 
@@ -142,88 +142,21 @@ Based on: lord of the house of self in the house of fortune, as seen earlier; yo
 
 <!-- section: question_1 -->
 
-Go ahead with business, on one condition: extra preparation and patience (Jupiter in the house of wealth). Keep building the skill (Jupiter is weaker in the D10 chart). What helps here: Trade in wood or stone is named, with a livelihood that rises and falls; The same mutual angle or trine between the two padas helps harmony with the partner. What holds it back: A house that its own lord does not aspect gets less support, so its matters need closer attention.
-> **What is weak:** Keep building the skill (Jupiter is weaker in the D10 chart).
-> **Why the chart says so:** This point comes from the calculation of the planetary positions in your chart.
-> **In daily life:** For example, an early success may need extra care to keep.
-> **What it can reduce or delay:** This can delay the point where the result becomes steady.
-> **What you can do:** You can build one work skill through regular practice. You can review your progress once a month and choose the next step.
-> **What improves it over time:** As practice and experience grow, this side steadily becomes stronger.
-> One small step taken today lays the ground for later progress.
+Meera, no dates are given for this matter at this age; give your attention to what brings you joy and contentment. Spend a little time each day in open talk with the people close to you. Pass your experience and memories on to the next generation by writing or telling them.
 
-> **What is weak:** A house that its own lord does not aspect gets less support, so its matters need closer attention.
-> **Why the chart says so:** A birth combination in the classical texts asks for more care with job and professional duties. [BPHS 11, v. 14-16]
-> **In daily life:** For example, your duties may grow while recognition comes later.
-> **What it can reduce or delay:** This can ask for more effort before position and security arrive.
-> **What you can do:** You can build one work skill through regular practice. You can review your progress once a month and choose the next step.
-> **What improves it over time:** As practice and experience grow, this side steadily becomes stronger.
-> Your sincere effort is the most reliable strength that you have.
-
-
-You can act on business with ease during January 2015 - May 2032 [continues], running now. Work reads as one to go carefully in Saturn Mahadasha – Mercury Antardasha (March 2026 - November 2028); do not rest a large expansion on a window inside it.
-> **What is weak:** Gains may appear early and then give way to worry, stalled work and anxious thought.
-> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [BPHS 57, v. 8-15]
-> **In daily life:** For example, a small slip in a message or an account may cause confusion later.
-> **What it can reduce or delay:** This can reduce the clarity of your agreements and dealings.
-> **What you can do:** Bank early gains and keep a written worry list to tackle once a week. You can keep important dealings in writing and check them a second time. You can study for half an hour a day to keep your skill sharp.
-> **What improves it over time:** As this period moves on, experience builds up and the next stage gets easier.
-> Keep taking steady steps, because work done consistently stays with you.
-
-> **What is weak:** Saturn-Mercury: ventures fail in the middle and last parts.
-> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [BPHS 57, v. 12-14.5]
-> **In daily life:** For example, earnings may be fair and yet little stays with you.
-> **What it can reduce or delay:** This can slow the building of savings and financial safety.
-> **What you can do:** You can hear the view of an experienced person before you decide. You can set aside a reserve that covers a few months of expenses.
-> **What improves it over time:** The situation eases as this phase moves on and your experience grows.
-> Patience and regularity can carry you through this phase with more ability.
-
-> **What is weak:** In Saturn's main period, plan for possible losses in farming or property and for staff leaving.
-> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [Phaladeepika 19, v. 13]
-> **In daily life:** For example, an expected gain may arrive later than the planned date.
-> **What it can reduce or delay:** This can keep the growth of earnings slow and uneven.
-> **What you can do:** You can hear the view of an experienced person before you decide. You can build one work skill through regular practice.
-> **What improves it over time:** The situation eases as this phase moves on and your experience grows.
-> Patience and regularity can carry you through this phase with more ability.
-
-
-The advice below is meant for your position - Farming; a goal of Business start, Health and fitness (Jupiter, lord of your house of partnership, in the house of wealth). Put partner, partnerships and agreements to work as you go ahead (Jupiter, lord of your house of partnership, in the house of wealth); this plan asks you to watch income, friends and wishes fulfilled closely (Mars, lord of your house of gains, in the house of fortune); some things will work in this stretch and others will have to wait (Saturn Mahadasha – Mercury Antardasha).
-
-Give joint money tasks a firm deadline together (Jupiter in the house of wealth).
-
-Based on: D10 chart: Jupiter; classical rules weighed for business, question 1; timing from Jupiter Mahadasha, Saturn Mahadasha with Jupiter and Saturn transits.
-
-### Preparation first (learning, working with experienced people, practice, your own method), then results
-
-| Stage | Dates | Antardasha reading for the same dates |
-| --- | --- | --- |
-| Preparation | December 2026 - November 2028 | Saturn Mahadasha – Mercury Antardasha: go carefully |
-| Preparation | November 2028 - January 2030 | Saturn Mahadasha – Ketu Antardasha: mixed |
-| Results | January 2030 - March 2033 | Saturn Mahadasha – Venus Antardasha: supportive |
-| Results | March 2033 - February 2034 | Saturn Mahadasha – Sun Antardasha: supportive |
-| Results | February 2034 - September 2035 | Saturn Mahadasha – Moon Antardasha: supportive |
-
-### Double transit of Jupiter and Saturn (a modern method, K. N. Rao), with the Antardasha of the same dates
-
-| House | Dates | Antardasha reading for the same dates | Note |
-| --- | --- | --- | --- |
-| house of partnership | December 2026 - January 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
-| house of work | January 2027 - June 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
-| house of gains | June 2027 - October 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
-| house of partnership | October 2027 - November 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
-| house of work | November 2027 - February 2028 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
-| house of gains | February 2028 - July 2028 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
+Keep important papers in one place and let someone you trust know where they are.
 
 ## Your next 12 months
 
 <!-- section: plan_12m -->
 
-December 2026: a favourable time to move ahead; set time aside for career, responsibility and public standing; thinking, study and matters of children; also spending, rest and quiet time (On 22 December 2026, Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha is running).
+December 2026: a favourable time to move ahead; set time aside for career, responsibility and public standing; thinking, study and creative work; also spending, rest and quiet time (On 22 December 2026, Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha is running).
 
-January 2027: a favourable time to move ahead; things to attend to are career, responsibility and public standing; thinking, study and matters of children; also spending, rest and quiet time (Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha).
+January 2027: a favourable time to move ahead; things to attend to are career, responsibility and public standing; thinking, study and creative work; also spending, rest and quiet time (Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha).
 
-February 2027: for career, responsibility and public standing; thinking, study and matters of children; also spending, rest and quiet time, a favourable time to move ahead (Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha).
+February 2027: for career, responsibility and public standing; thinking, study and creative work; also spending, rest and quiet time, a favourable time to move ahead (Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha).
 
-March 2027: a favourable time to move ahead, with the main weight on career, responsibility and public standing; thinking, study and matters of children; also spending, rest and quiet time (Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha; From 17 March 2027, Saturn Mahadasha – Mercury Antardasha – Sun Pratyantar dasha begins).
+March 2027: a favourable time to move ahead, with the main weight on career, responsibility and public standing; thinking, study and creative work; also spending, rest and quiet time (Saturn Mahadasha – Mercury Antardasha – Venus Pratyantar dasha; From 17 March 2027, Saturn Mahadasha – Mercury Antardasha – Sun Pratyantar dasha begins).
 
 April 2027: this month brings up faith, teachers and long journeys; also courage, contacts and your own effort; a favourable time to move ahead (Saturn Mahadasha – Mercury Antardasha – Sun Pratyantar dasha).
 
@@ -245,13 +178,13 @@ November 2027: a favourable time to move ahead; things to attend to are career, 
 
 <!-- section: coming_years -->
 
-March 2026 to November 2028: faith, teachers and long journeys; your energy, confidence and way of being; also home, mother and peace of mind matter most; a favourable time to move ahead (Saturn Mahadasha – Mercury Antardasha).
+March 2026 to November 2028: faith, teachers and long journeys; your energy, confidence and way of being; also home and peace of mind matter most; a favourable time to move ahead (Saturn Mahadasha – Mercury Antardasha).
 
-November 2028 to January 2030: a favourable time to move ahead; plan around home, mother and peace of mind (Saturn Mahadasha – Ketu Antardasha).
+November 2028 to January 2030: a favourable time to move ahead; plan around home and peace of mind (Saturn Mahadasha – Ketu Antardasha).
 
-January 2030 to May 2032: a favourable time to move ahead; career, responsibility and public standing; thinking, study and matters of children; also spending, rest and quiet time come to the front (Saturn Mahadasha – Venus Antardasha).
+January 2030 to May 2032: a favourable time to move ahead; career, responsibility and public standing; thinking, study and creative work; also spending, rest and quiet time come to the front (Saturn Mahadasha – Venus Antardasha).
 
-May 2032 to March 2033: for career, responsibility and public standing; thinking, study and matters of children; also spending, rest and quiet time, a time to prepare and plan (Saturn Mahadasha – Venus Antardasha).
+May 2032 to March 2033: for career, responsibility and public standing; thinking, study and creative work; also spending, rest and quiet time, a time to prepare and plan (Saturn Mahadasha – Venus Antardasha).
 
 March 2033 to February 2034: a time to prepare and plan, and attention turns to faith, teachers and long journeys; also courage, contacts and your own effort (Saturn Mahadasha – Sun Antardasha).
 
@@ -279,11 +212,11 @@ Based on: Saturn: placed in the house of transformation, rules the house of tran
 
 | Planet | Where it is now | What it means for you |
 | --- | --- | --- |
-| Sun | Sagittarius 6.18, house of partnership | Pride may clash with a partner or associate, so listen. |
+| Sun | Sagittarius 6.18, house of partnership | Do not hesitate to ask for help, and keep a list of the people to call close by. |
 | Moon | Taurus 10.77, house of spending and rest | Staying away from noise feels right. |
 | Mars | Leo 14.03, house of courage | Nerve and action peak, so take up the hard job now. |
 | Mercury | Sagittarius 0.30, house of partnership | Business ties with new people can form. |
-| Venus | Libra 19.93, house of intellect | Do not squander money on a passing attraction. |
+| Venus | Libra 19.93, house of intellect | Do a little each day of what you enjoy, such as reading, devotional songs or gardening. |
 | Rahu | Capricorn 29.12, house of transformation | Stay alert to sudden events, secrets and deception. |
 | Ketu | Cancer 29.12, house of wealth | Family talk may feel clipped. |
 
