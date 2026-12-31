@@ -7654,4 +7654,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuFindExpert => 'Find an astrologer';
+
+  @override
+  String get signInAgain => 'You have been signed out. Please sign in again.';
 }

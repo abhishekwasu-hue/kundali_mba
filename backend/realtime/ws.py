@@ -84,8 +84,8 @@ async def _handle(session_id: str, side: str, data: dict, send) -> None:
         client_id, text = str(data.get("client_id", "")), str(data.get("text", ""))
         message = await _db(lambda s: chat.send(s, session_id, side, client_id, text, at))
         get_bus().publish(session_id, message)
-        held = {"held": True} if message.get("held") else {}
-        await send({"type": "ack", "client_id": client_id, "seq": message["seq"]} | held)
+        marks = {key: True for key in ("held", "care") if message.get(key)}
+        await send({"type": "ack", "client_id": client_id, "seq": message["seq"]} | marks)
     elif kind == "typing":
         get_bus().publish(session_id, {"type": "typing", "from": side})
     elif kind in ("delivered", "read"):
@@ -185,6 +185,7 @@ async def _serve(socket: WebSocket, session_id: str) -> None:
             if len(text) > MAX_FRAME or not limiter.allow(f"ws:{session_id}:{side}", 20_000):
                 await socket.close(4429)
                 break
+            data = None
             try:
                 await _db(_presence(session_id, side, True))  # every frame is a sign of life
                 data = json.loads(text)
@@ -192,7 +193,9 @@ async def _serve(socket: WebSocket, session_id: str) -> None:
                     raise ValueError
                 await _handle(session_id, side, data, send)
             except HTTPException as error:
-                await send({"type": "error", "code": error.detail})
+                known = isinstance(data, dict) and "client_id" in data
+                which = {"client_id": str(data["client_id"])[:40]} if known else {}
+                await send({"type": "error", "code": error.detail} | which)
             except ValueError:
                 await send({"type": "error", "code": "badMessage"})
     except (WebSocketDisconnect, RuntimeError):

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,6 +82,9 @@ final metaProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   try {
     return await ref.watch(apiProvider).meta();
   } on ApiException {
+    // everything the server can switch on is missing meanwhile: ask again until it answers
+    final again = Timer(const Duration(seconds: 15), ref.invalidateSelf);
+    ref.onDispose(again.cancel);
     return {'max_questions': 5, 'free_sections': '*'};
   }
 });

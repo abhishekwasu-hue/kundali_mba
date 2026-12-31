@@ -2223,5 +2223,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'vastuPropertyGone' => l.vastuPropertyGone,
       'vastuAllProperties' => l.vastuAllProperties,
       'vastuFindExpert' => l.vastuFindExpert,
+      'signInAgain' => l.signInAgain,
       _ => l.somethingWrong,
     };

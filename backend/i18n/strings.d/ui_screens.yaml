@@ -20,3 +20,4 @@ vastuGoToPlan: ["नकाशा काढा", "नक्शा बनाएँ
 vastuPropertyGone: ["ही जागा सापडली नाही. ती काढून टाकली असेल.", "यह जगह नहीं मिली। शायद इसे हटा दिया गया है।", "This property was not found. It may have been deleted."]
 vastuAllProperties: ["सर्व जागा पाहा", "सभी जगहें देखें", "See all properties"]
 vastuFindExpert: ["ज्योतिषी शोधा", "ज्योतिषी खोजें", "Find an astrologer"]
+signInAgain: ["तुमचे साइन-इन संपले आहे. कृपया पुन्हा साइन इन करा.", "आपका साइन-इन समाप्त हो गया है। कृपया फिर से साइन इन करें।", "You have been signed out. Please sign in again."]

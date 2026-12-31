@@ -99,14 +99,21 @@ class CatalogueScreen extends ConsumerWidget {
   }
 }
 
-class OrderScreen extends ConsumerWidget {
+class OrderScreen extends ConsumerStatefulWidget {
   const OrderScreen({super.key, required this.reportId});
 
   final String reportId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
+  ConsumerState<OrderScreen> createState() => _OrderScreenState();
+}
+
+class _OrderScreenState extends ConsumerState<OrderScreen> {
+  int _version = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, reportId = widget.reportId;
     return Shell(
       title: lookup(l, itemKey('report', reportId)) == l.somethingWrong
           ? l.paidReports
@@ -116,7 +123,7 @@ class OrderScreen extends ConsumerWidget {
         children: [
           AccountGate(
             builder: (context) => Loader<(Map<String, dynamic>, List<Map<String, dynamic>>, int)>(
-              id: reportId,
+              id: '$reportId$_version',
               load: () async {
                 final api = ref.read(apiProvider);
                 final items = ((await api.read('/reports/catalogue'))['items'] as List).cast<Map<String, dynamic>>();
@@ -127,7 +134,16 @@ class OrderScreen extends ConsumerWidget {
                 final wallet = await api.read('/me/wallet', auth: true);
                 return (item, await api.profiles(), reportCredit(wallet, ref.read(platformProvider)));
               },
-              builder: (context, data) => _OrderForm(item: data.$1, profiles: data.$2, balance: data.$3),
+              builder: (context, data) => _OrderForm(
+                key: ValueKey(_version),
+                item: data.$1,
+                profiles: data.$2,
+                balance: data.$3,
+                onAddProfile: () async {
+                  await context.push('/profiles/new');
+                  if (mounted) setState(() => _version++);
+                },
+              ),
             ),
           ),
         ],
@@ -137,7 +153,15 @@ class OrderScreen extends ConsumerWidget {
 }
 
 class _OrderForm extends ConsumerStatefulWidget {
-  const _OrderForm({required this.item, required this.profiles, required this.balance});
+  const _OrderForm({
+    super.key,
+    required this.item,
+    required this.profiles,
+    required this.balance,
+    required this.onAddProfile,
+  });
+
+  final VoidCallback onAddProfile;
 
   final Map<String, dynamic> item;
   final List<Map<String, dynamic>> profiles;
@@ -152,6 +176,10 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
   final _questions = [TextEditingController()];
   final _coupon = TextEditingController();
   Map<String, dynamic>? _quote;
+
+  /// What the price was asked for. An order is sent once for each price, so another choice needs a new one.
+  String _quotedFor = '';
+  String get _choices => jsonEncode([_profile, _asked, _coupon.text.trim(), _style, _kp, _lalkitab]);
   String _style = 'north';
   bool _kp = true, _lalkitab = true;
   bool get _complete => widget.item['id'] == 'complete';
@@ -210,7 +238,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
 
   Future<void> _price() async {
     if (_missing case final missing?) return toast(missing);
-    final api = ref.read(apiProvider);
+    final api = ref.read(apiProvider), choices = _choices;
     await run(() async {
       if (!await confirmAdult(context, api)) return;
       if (!await _saveDetails(api) || !mounted) return;
@@ -220,6 +248,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
         'product_id': widget.item['id'],
         'coupon': _coupon.text.trim(),
       });
+      _quotedFor = choices;
       if (mounted) setState(() => _quote = quote);
     });
   }
@@ -227,6 +256,14 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
   /// [provider] is null when the wallet pays.
   Future<void> _order(PaymentProvider? provider) async {
     if (_missing case final missing?) return toast(missing);
+    if (_quotedFor != _choices) {
+      final shown = jsonEncode({..._quote!}..removeWhere((k, _) => k == 'id' || k == 'expires_at'));
+      setState(() => _quote = null);
+      await _price();
+      if (!mounted || _quote == null) return;
+      // another price is shown first; the person presses again
+      if (jsonEncode({..._quote!}..removeWhere((k, _) => k == 'id' || k == 'expires_at')) != shown) return;
+    }
     final quote = _quote!;
     await run(() async {
       final api = ref.read(apiProvider);
@@ -267,11 +304,12 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
               if (widget.profiles.isEmpty) ...[
                 Text(l.noProfileForReport),
                 const SizedBox(height: 8),
-                OutlinedButton(onPressed: () => context.push('/profiles/new'), child: Text(l.profiles)),
+                OutlinedButton(onPressed: widget.onAddProfile, child: Text(l.profiles)),
               ] else
                 DropdownButtonFormField<String>(
                   initialValue: _profile,
                   isExpanded: true,
+                  itemHeight: null, // a long name takes a second line instead of being cut
                   decoration: InputDecoration(labelText: l.chooseProfile),
                   items: [
                     for (final p in widget.profiles) DropdownMenuItem(value: '${p['id']}', child: Text('${p['name']}')),

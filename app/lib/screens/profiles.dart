@@ -280,8 +280,7 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     if ('${d['name']}'.trim().isEmpty) return _nameKey;
     if (_relation != 'self' && !_permission) return _permissionKey;
     if (parseDate('${d['day']}', '${d['month']}', '${d['year']}') == null) return _dateKey;
-    final pm = use24h ? null : d['pm'] as bool;
-    if (d['time_accuracy'] != 'unknown' && parseTime('${d['hour']}', '${d['minute']}', pm: pm) == null) return _timeKey;
+    if (d['time_accuracy'] != 'unknown' && timeOf(d, use24h: use24h) == null) return _timeKey;
     return birthOf(d, use24h: use24h) == null ? _placeKey : null;
   }
 
@@ -302,6 +301,7 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
             s.lang,
             use24h: s.use24h,
           );
+    adoptClock(d, use24h: s.use24h);
     _initial = _snapshot();
   }
 
@@ -351,7 +351,19 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
         prefs,
         (p) => personKey(p) == was,
         update: {
-          for (final k in ['name', 'gender', 'day', 'month', 'year', 'hour', 'minute', 'pm', 'time_accuracy', 'place'])
+          for (final k in [
+            'name',
+            'gender',
+            'day',
+            'month',
+            'year',
+            'hour',
+            'minute',
+            'pm',
+            'h24',
+            'time_accuracy',
+            'place',
+          ])
             k: d[k],
         },
       );
@@ -431,7 +443,8 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     final lang = ref.watch(settingsProvider).lang;
     final use24h = ref.watch(settingsProvider).use24h;
     final date = parseDate('${d['day']}', '${d['month']}', '${d['year']}');
-    final time = parseTime('${d['hour']}', '${d['minute']}', pm: use24h ? null : d['pm'] as bool);
+    if (adoptClock(d, use24h: use24h)) _version++;
+    final time = timeOf(d, use24h: use24h);
     final content = <Widget>[
       // the pages about this person come first: they are what is opened again and again
       if (widget.profile != null) ProfileTools(id: '${widget.profile!['id']}'),
@@ -528,10 +541,11 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
                 children: [
                   _field('hour', l.hour, width: 90, maxLength: 2),
                   _field('minute', l.minute, width: 90, maxLength: 2),
-                  if (!use24h) _chips<bool>([false, true], d['pm'] as bool, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
+                  if (!use24h)
+                    _chips<bool?>([false, true], d['pm'] as bool?, (v) => v! ? l.pm : l.am, (v) => d['pm'] = v),
                 ],
               ),
-              if (time == null && _showErrors) _warning(l.badTime),
+              if (time == null && _showErrors) _warning(halfMissing(d, use24h: use24h) ? l.chooseAmPm : l.badTime),
             ],
             const SizedBox(height: 16),
             PlaceField(

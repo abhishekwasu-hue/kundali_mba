@@ -7630,4 +7630,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuFindExpert => 'ज्योतिषी शोधा';
+
+  @override
+  String get signInAgain => 'तुमचे साइन-इन संपले आहे. कृपया पुन्हा साइन इन करा.';
 }

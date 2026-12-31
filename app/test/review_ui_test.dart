@@ -18,7 +18,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'consult_test.dart' as consult;
 
 const place = {'name': 'Pune', 'latitude': 18.52, 'longitude': 73.86, 'district': 'Pune'};
-const draft = {'name': 'Asha', 'day': '15', 'month': '8', 'year': '1990', 'hour': '10', 'minute': '30', 'place': place};
+const draft = {
+  'name': 'Asha',
+  'day': '15',
+  'month': '8',
+  'year': '1990',
+  'hour': '10',
+  'minute': '30',
+  'pm': false,
+  'place': place,
+};
 const birth = {
   'birth_date': '1990-08-15',
   'birth_time': '10:30:00',

@@ -2931,5 +2931,6 @@
  "vastuGoToPlan": "Draw the plan",
  "vastuPropertyGone": "This property was not found. It may have been deleted.",
  "vastuAllProperties": "See all properties",
- "vastuFindExpert": "Find an astrologer"
+ "vastuFindExpert": "Find an astrologer",
+ "signInAgain": "You have been signed out. Please sign in again."
 }

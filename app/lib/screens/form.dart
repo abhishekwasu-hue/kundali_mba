@@ -166,8 +166,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       return showProblem(_nameKey);
     }
     if (parseDate('${d['day']}', '${d['month']}', '${d['year']}') == null) return showProblem(_dateKey);
-    final pm = use24h ? null : d['pm'] as bool;
-    if (d['time_accuracy'] != 'unknown' && parseTime('${d['hour']}', '${d['minute']}', pm: pm) == null) {
+    if (d['time_accuracy'] != 'unknown' && timeOf(d, use24h: use24h) == null) {
       return showProblem(_timeKey);
     }
     showProblem(_placeKey);
@@ -192,7 +191,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         // a namesake born on another day or elsewhere is another person
         ..removeWhere((p) => samePerson(p, d))
         ..add({...d, 'report_date': null, 'consent_age': false, 'consent_storage': false});
-      await prefs.setString('people', jsonEncode(people));
+      await api.keep('people', jsonEncode(people)); // the kundli exists: a full device must not look like a failure
       if (api.signedIn) {
         final profile = requestOf(d, use24h: use24h)
           ..removeWhere((k, _) => k == 'lang' || k == 'report_date' || k.startsWith('consent'));
@@ -278,7 +277,9 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     final lang = ref.watch(settingsProvider).lang;
     final use24 = ref.watch(settingsProvider).use24h;
     final date = parseDate('${d['day']}', '${d['month']}', '${d['year']}');
-    final time = parseTime('${d['hour']}', '${d['minute']}', pm: use24 ? null : d['pm'] as bool);
+    if (adoptClock(d, use24h: use24)) _version++; // the setting was changed since the hour was typed
+    final time = timeOf(d, use24h: use24);
+    final half = halfMissing(d, use24h: use24);
     final dateTyped = '${d['year']}'.length >= 4;
     final options = (_preview?['options'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
     return [
@@ -385,10 +386,10 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           children: [
             _field('hour', l.hour, width: 90, maxLength: 2, keyboard: TextInputType.number),
             _field('minute', l.minute, width: 90, maxLength: 2, keyboard: TextInputType.number),
-            if (!use24) _choice<bool>([false, true], d['pm'] as bool, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
+            if (!use24) _choice<bool>([false, true], d['pm'] as bool?, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
           ],
         ),
-        if (time == null && ('${d['minute']}'.length >= 2 || _showErrors)) _warning(l.badTime),
+        if (time == null && ('${d['minute']}'.length >= 2 || _showErrors)) _warning(half ? l.chooseAmPm : l.badTime),
       ],
       _gap(null),
       PlaceField(

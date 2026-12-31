@@ -2931,5 +2931,6 @@
  "vastuGoToPlan": "नक्शा बनाएँ",
  "vastuPropertyGone": "यह जगह नहीं मिली। शायद इसे हटा दिया गया है।",
  "vastuAllProperties": "सभी जगहें देखें",
- "vastuFindExpert": "ज्योतिषी खोजें"
+ "vastuFindExpert": "ज्योतिषी खोजें",
+ "signInAgain": "आपका साइन-इन समाप्त हो गया है। कृपया फिर से साइन इन करें।"
 }

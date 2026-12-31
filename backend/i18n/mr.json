@@ -2931,5 +2931,6 @@
  "vastuGoToPlan": "नकाशा काढा",
  "vastuPropertyGone": "ही जागा सापडली नाही. ती काढून टाकली असेल.",
  "vastuAllProperties": "सर्व जागा पाहा",
- "vastuFindExpert": "ज्योतिषी शोधा"
+ "vastuFindExpert": "ज्योतिषी शोधा",
+ "signInAgain": "तुमचे साइन-इन संपले आहे. कृपया पुन्हा साइन इन करा."
 }

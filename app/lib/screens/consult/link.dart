@@ -108,7 +108,9 @@ class ChatLink extends ChangeNotifier {
     try {
       final next = await api.read('/sessions/$id', auth: true);
       if (_closed) return;
+      final resumed = state != 'active' && next['state'] == 'active';
       view = next;
+      if (resumed && connected) _resend();
       error = null;
       billedSeconds = next['billed_seconds'] as int? ?? 0;
       costPaise = next['cost_paise'] as int? ?? 0;
@@ -188,6 +190,13 @@ class ChatLink extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// The server takes a message once, however often it is sent with the same id.
+  void _resend() {
+    for (final e in pending.entries) {
+      _write({'type': 'message', 'client_id': e.key, 'text': e.value});
+    }
+  }
+
   void _on(Map<String, dynamic> frame) {
     switch (frame['type']) {
       case 'state':
@@ -197,9 +206,9 @@ class ChatLink extends ChangeNotifier {
         if (!connected) {
           connected = true;
           _attempt = 0;
-          for (final e in pending.entries) {
-            _write({'type': 'message', 'client_id': e.key, 'text': e.value});
-          }
+          _resend();
+        } else if (changed && state == 'active') {
+          _resend(); // written while the session was paused
         }
         if (changed) unawaited(refresh());
       case 'message':
@@ -253,6 +262,8 @@ class ChatLink extends ChangeNotifier {
         unawaited(refresh());
       case 'error':
         failure = '${frame['code']}';
+        // refused for good; one written during a pause waits for the session to go on
+        if (failure != 'sessionNotActive') pending.remove(frame['client_id']);
     }
     notifyListeners();
   }
@@ -283,7 +294,7 @@ class ChatLink extends ChangeNotifier {
       if (m['care'] == true) care = true;
     } on ApiException catch (e) {
       // offline: it stays pending and goes when the socket is back
-      if (e.code != 'offline') {
+      if (e.code != 'offline' && !(e.code == 'sessionNotActive' && open)) {
         pending.remove(clientId);
         failure = e.code;
       }

@@ -199,7 +199,7 @@ class _FormState extends ConsumerState<_Form> with Busy {
     if (widget.id == null) {
       context.pushReplacement('/vastu/property/$saved');
     } else {
-      context.pop();
+      context.canPop() ? context.pop() : context.go('/vastu'); // opened by its address: nothing to go back to
     }
   }
 
