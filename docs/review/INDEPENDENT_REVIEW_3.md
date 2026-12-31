@@ -11,7 +11,7 @@ again by the integrator before it was fixed, and each fix has a test unless note
 | Money | no paise created or lost in the attack runs | 3 | 3 | 0 |
 | Security, deployment | no access to another person's data | 7 | 7 | 0 |
 | Engine | positions, vargas and dashas match an independent calculation | 8 | 6 | 2 (B1210, B1211) |
-| Report texts | 3 critical | 9 | 9 | 0; questions B1213-B1218 |
+| Report texts | 3 critical | 9 | 9 | 0; questions B1213-B1218, B1222-B1225 |
 | App | 3 serious | 11 | 11 | 0 |
 | Reader's complaint | the same sentences repeated, reports too long | 1 | 1 | 0 |
 

@@ -32,7 +32,9 @@ def _places(ctx, data: dict) -> list:
     found = [("seventh", data["seventh"]["sign"]), ("upapada", data["upapada"]["sign"]),
              ("second_from_ul", data["second_from_ul"]["sign"]), ("fifth", chart.houses[4].sign),
              ("fourth", chart.houses[3].sign)]  # fmt: skip
-    return c.places(ctx, found, c.own("detail_places", ctx.lang))
+    who = c.reader(ctx)
+    title = "detail_places" if who.married or who.may_marry else "detail_places_ties"
+    return c.places(ctx, found, c.own(title, ctx.lang))
 
 
 def _given(ctx, notes: list[str]) -> list:
@@ -96,7 +98,9 @@ def build(ctx):
               c.heading(c.own("detail_reasons", lang), 3), *c.reasons(ctx, chapter["reasons"]),
               *_facts(ctx, chapter["data"]), *_given(ctx, chapter["notes"])]  # fmt: skip
     if not c.result(ctx)["provisional"]:
-        blocks += [*_places(ctx, chapter["data"]), *_charts(ctx), Note(text=say("window_note"))]
+        blocks += [*_places(ctx, chapter["data"]), *_charts(ctx)]
+        if who.married or who.may_marry:
+            blocks.append(Note(text=say("window_note")))
         for purpose in PURPOSES:
             if purpose == "marriage" and who.married:
                 blocks.append(Note(text=say("married_no_window")))

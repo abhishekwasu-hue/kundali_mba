@@ -716,3 +716,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1216 | The career rules name Gajakesari and Adhi yoga in some charts where the yoga table says "not formed". | Both definitions stand; the check of stated facts accepts either. | Astrologer. |
 | B1217 | The line on which a dasha text rests calls both planets "lord of this period". | Unchanged. Clearer would be "mahadasha lord" and "antardasha lord". | Astrologer, native reader. |
 | B1218 | The career tables stand twice in the standard report (chart part and career section). | Unchanged. | Owner. |
+| B1222 | The ages at which advice changes: 13, 18, 50 and 60 (`engine/audience.py`). | Used as written. A person whose work is not known is read as working. | Owner, astrologer. |
+| B1223 | May a horoscope match or a marriage muhurta be made for a person under 18? | Refused (`matchingAdults`). Questions about marriage, travel and property asked for a child get "after 18". | Owner, lawyer. |
+| B1224 | Are marriage and children windows printed for a single person who did not ask? | No, only when the person asks. | Owner. |
+| B1225 | The table from planets to a child's interests, and the older sentence on "mother's health, reptiles" that a child still gets. | Used as written. | Astrologer. |

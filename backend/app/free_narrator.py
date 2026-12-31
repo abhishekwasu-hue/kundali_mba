@@ -20,7 +20,8 @@ def compose_horoscope(facts: dict, lang: str, seen: set[str], reader=None) -> tu
     from backend.audience import Filter
 
     module = _load("horoscope")
-    document, used = module.compose(module.HoroscopeFacts(**facts), lang, seen, Filter(reader, lang) if reader else None)
+    fit = Filter(reader, lang) if reader else None
+    document, used = module.compose(module.HoroscopeFacts(**facts), lang, seen, fit)
     return document, sorted(used)
 
 

@@ -106,7 +106,7 @@ def build(ctx):
     lang, chapter = ctx.lang, c.result(ctx)["chapters"]["income"]
     used = {f["condition_id"] for f in chapter["data"]["trading"]["weak_factors"]}
     rest = [f for f in chapter["factors"] if f["condition_id"] not in used]
-    trades = ctx.settings["complete"].trading not in (None, "none")
+    trades = ctx.settings["complete"].trades
     verdicts = {k: v for k, v in chapter["verdicts"].items() if who.works or k == "income" or k == "trading" and trades}
     blocks = [*c.provisional(ctx), *c.verdict_table(ctx, verdicts),
               c.heading(c.own("detail_reasons", lang), 3), *c.reasons(ctx, chapter["reasons"], c.limit(ctx, "reasons")),

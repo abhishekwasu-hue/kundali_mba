@@ -79,7 +79,7 @@ label_detail_home: {mr: "घरातील सवयी", hi: "घर की �
 home_1: {mr: "दिवसातून एकदा सर्वांनी एकत्र जेवा आणि दिवस कसा गेला ते एकमेकांना सांगा.", hi: "दिन में एक बार सब साथ खाना खाएँ और दिन कैसा रहा, यह एक-दूसरे को बताएँ।", en: "Eat together once a day and tell each other how the day went."}
 home_2: {mr: "झोपण्याची आणि उठण्याची वेळ सुट्टीच्या दिवशीही साधारण तीच ठेवा.", hi: "सोने और उठने का समय छुट्टी के दिन भी लगभग वही रखें।", en: "Keep about the same hours of sleep on holidays too."}
 home_3: {mr: "मोबाईल आणि टीव्ही यांची वेळ सर्वांनी मिळून ठरवा आणि मोठ्यांनीही ती पाळा.", hi: "मोबाइल और टीवी का समय सब मिलकर तय करें और बड़े भी उसे मानें।", en: "Settle the hours for phones and television together, and let the grown-ups keep to them too."}
-home_4: {mr: "आजी-आजोबांसोबत थोडा वेळ घालवा; त्यांच्या गोष्टींतून खूप शिकता येते.", hi: "दादा-दादी या नाना-नानी के साथ थोड़ा समय बिताएँ; उनकी बातों से बहुत सीख मिलती है।", en: "Spend some time with grandparents; there is much to learn from what they tell."}
+home_4: {mr: "आजी-आजोबांसोबत थोडा वेळ घालवा; त्यांच्या गोष्टींतून खूप शिकता येते.", hi: "दादा-दादी या नाना-नानी के साथ थोड़ा समय बिताएँ; उनकी बातों से बहुत सीख मिलती है।", en: "Sit with grandparents often; there is much to learn from what they tell."}
 label_detail_friends: {mr: "मैत्री", hi: "दोस्ती", en: "Friendship"}
 friends_1: {mr: "मित्राचे म्हणणे मध्येच न तोडता ऐका.", hi: "मित्र की बात बीच में काटे बिना सुनें।", en: "Hear a friend out without breaking in."}
 friends_2: {mr: "भांडण झाले तर आधी शांत व्हा, मग स्वतःहून बोलायला जा.", hi: "झगड़ा हो जाए तो पहले शांत हों, फिर खुद जाकर बात करें।", en: "After a quarrel, calm down first, and then be the one to go and talk."}
@@ -107,3 +107,4 @@ values_1: {mr: "खरे बोलल्यावर शिक्षा नव�
 values_2: {mr: "आठवड्यातून एकदा शेजाऱ्यांना किंवा वयस्क व्यक्तीला मदत करा.", hi: "सप्ताह में एक बार पड़ोसी या किसी बुज़ुर्ग की मदद करें।", en: "Once a week, help a neighbour or an older person."}
 values_3: {mr: "हवी ती वस्तू लगेच न मागता थोडे थांबण्याची सवय खेळातून लावा.", hi: "मनचाही चीज़ तुरंत न माँगकर थोड़ा रुकने की आदत खेल-खेल में डालें।", en: "Through play, learn to wait a little for what is wanted."}
 label_detail_places: {mr: "या प्रकरणासाठी पाहिलेली स्थाने", hi: "इस अध्याय के लिए देखे गए स्थान", en: "Places read for this chapter"}
+label_detail_chart: {mr: "शिक्षणाची वर्ग कुंडली (D{n})", hi: "शिक्षा की वर्ग कुंडली (D{n})", en: "Chart for learning (D{n})"}

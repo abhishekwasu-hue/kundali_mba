@@ -113,10 +113,13 @@ def facts(cx: ChapterContext, computed: dict, topic: str | None) -> dict:
         elif topic in ("trading", "business"):
             stream = next((s for s in chapter["data"]["streams"] if s["stream"] == "trading"), None)
             if topic == "trading":
-                reasons, factors = stream["reasons"], chapter["data"]["trading"]["weak_factors"]
+                factors = chapter["data"]["trading"]["weak_factors"]
+                if stream:  # not listed for someone past the working years (Audience.earns_by)
+                    reasons = stream["reasons"]
+        acts = [a for a in chapter["actions"] if a["id"].startswith(prefix)][:3] or chapter["actions"][:2]
         out |= {"verdicts": {n: chapter["verdicts"][n]["level"] for n in names if n in chapter["verdicts"]},
                 "reasons": _pick(reasons), "windows": _upcoming(cx, found), "factors": factors,
-                "actions": [a for a in chapter["actions"] if a["id"].startswith(prefix)][:3]}  # fmt: skip
+                "actions": acts}  # fmt: skip
     else:
         career, income = chapters["career"], chapters["income"]
         found = [w for w in computed["timeline"] if w["mark"] == "opportunity"]

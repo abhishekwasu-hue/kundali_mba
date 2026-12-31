@@ -26,6 +26,8 @@ def _rows(ctx) -> list:
     gone = set() if who.works else {"career", "promotion", "business", "trading"}
     if not who.at_work:
         gone.add("promotion")
+    if who.past_age_for("travel"):
+        gone.add("foreign")
     if not (who.married or who.may_marry):
         gone.add("marriage")
     if not (who.has_children or who.marital in (None, "married") and not who.past_age_for("children")):
@@ -38,7 +40,8 @@ def _young(ctx) -> list:
     found, lang = c.result(ctx), ctx.lang
     spans = found["chapters"]["career"]["windows"].get("education", [])
     ahead = next((w for w in spans if w["end"] > ctx.as_of), None)
-    return [[c.label("verdict", k, lang), c.level_cell(v["level"], lang), _date(ctx, ahead if k == "education" else None)]
+    return [[c.label("verdict", k, lang), c.level_cell(v["level"], lang),
+             _date(ctx, ahead if k == "education" else None)]
             for k, v in found["young"].items()]  # fmt: skip
 
 
