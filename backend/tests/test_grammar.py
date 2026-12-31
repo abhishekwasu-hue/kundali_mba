@@ -135,8 +135,8 @@ def test_the_scan_accepts_correct_sentences(text, lang):
 NOT_REPORT_TEXT = ("moderation", "keywords", "subjects", "legal", "fixtures", "banned", "purity")
 # keys that hold regular expressions for reading a question or a sentence; the texts beside them are scanned
 PATTERNS = {"content/audience.yaml": ("tags",),
-            "content/questions/sensitive.yaml": ("person", "person_dev", "asks_something", "outcome", "child_sex", "death",
-                                                    "pregnancy", "illness")}  # fmt: skip
+            "content/questions/sensitive.yaml": ("person", "person_dev", "asks_something", "outcome", "child_sex",
+                                                    "death", "pregnancy", "illness")}  # fmt: skip
 SLOT = re.compile(r"\{\w+\}")
 
 
