@@ -25,19 +25,23 @@ from .validator import section_page_problems, section_pages
 log = logging.getLogger(__name__)
 OWN = ("glance", "dasha_phala", "career", "income", "family", "wealth", "health", "questions", "timeline")
 MAX_RENDERS = 4
-# The list lengths of each fit level, from the longest (-3) to the shortest (3). Level 0 is printed first; the page
+# The list lengths of each fit level, from the longest (-4) to the shortest (3). Level 0 is printed first; the page
 # count moves it. `house_size`: sections printed in the body size instead of the small print. The body font itself
-# never changes.
+# never changes. Level -4 is for a reader whose patrika is short because subjects are left out (audience.py): nothing
+# is added to fill pages, the small print is only printed in the body size.
 _SHORT = ("nature", "planets", "remedies")
+_LONG = (*_SHORT, "houses", "yogas", "dashas", "jaimini", "varshaphal", "transits")
+UNKNOWN_TIME_LEVEL = -3
 # sections fitted to their own budget, apart from the document's level: the level each starts at
 _ADAPTIVE = {"dasha_phala": 0, "income": -2, "career": 0}
 # `phala_years`: antardashas starting within this many years are written out; the rest (past and far) are one table
 _BASE = {"phala_years": 8, "reasons": 10, "stream_reasons": 3, "windows": 6, "cards": 12, "phala_rules": 2,
          "phala_dense": 1, "timeline_dense": 1, "house_rules": 6, "house_size": _SHORT}  # fmt: skip
+_LONGEST = _BASE | dict(reasons=30, stream_reasons=8, phala_years=99, phala_rules=5, phala_dense=0, house_rules=20)
 FIT = {
-    -3: _BASE | dict(reasons=30, stream_reasons=8, phala_years=99, phala_rules=5, phala_dense=0,
-                     house_rules=20,
-                     house_size=(*_SHORT, "houses", "yogas", "dashas", "jaimini", "varshaphal", "transits")),
+    -4: _LONGEST | dict(timeline_dense=0, house_size=(*_LONG, "vargas", "relations", "strength", "ashtakavarga",
+                                                      "saturn", "kp", "glossary")),
+    -3: _LONGEST | dict(house_size=_LONG),
     -2: _BASE | dict(phala_years=15, reasons=20, stream_reasons=5, phala_rules=3, house_rules=10,
                      house_size=(*_SHORT, "houses", "yogas")),
     -1: _BASE | dict(phala_years=12, reasons=15, stream_reasons=4, house_rules=8),
@@ -206,7 +210,8 @@ def _saturn(ctx, section: Section) -> None:
     """C4.5: the episodes of the reused section by full date."""
     lang = ctx.lang
     spans = [x for e in saturn_table(ctx.chart)["episodes"] for x in (e, *e["stays"])]
-    words = {i18n.month_year(x[k], lang): phrases.date_text(x[k], lang) for x in spans for k in ("start", "end")}
+    days = {max(x[k], ctx.chart.birth.birth_date) for x in spans for k in ("start", "end")}
+    words = {i18n.month_year(d, lang): phrases.date_text(d, lang) for d in sorted(days)}
     for block in _walk(section.blocks):
         for name in ("text", "title", "summary", "caption"):
             if isinstance(value := getattr(block, name, None), str):
@@ -337,7 +342,7 @@ def build(ctx, fit: bool = True) -> Document:
     unknown = ctx.cache["complete"]["provisional"]
     low = load()["min_pages_unknown_time"] if unknown else load()["pages"]["min"]
     high = load()["pages"]["max"]
-    level, tried = min(FIT) if unknown else 0, ctx.cache.setdefault("fit", [])
+    level, tried = UNKNOWN_TIME_LEVEL if unknown else 0, ctx.cache.setdefault("fit", [])
     ctx.cache["own_levels"] = dict(_ADAPTIVE)
     best = None
     for _ in range(MAX_RENDERS):

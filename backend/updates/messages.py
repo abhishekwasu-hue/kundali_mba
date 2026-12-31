@@ -442,6 +442,8 @@ class Writer:
         for b in blocks:
             if b.part in INTERPRETIVE:
                 text, source = self.fit.clean(b.text, reading=b.part != "action"), b.source
+                if text != b.text and textcheck.too_short(text, self.lang):
+                    text = ""  # only a stump is left
                 if not text and (b.part == "outline" or not any(x.part == b.part for x in out)):
                     text, source = self.fit.advice(), say("shared.ours", self.lang)
                 if text != b.text:

@@ -24,7 +24,7 @@ def _document(title: str, items: list[str]) -> dict:
     return {"title": title, "sections": [{"id": "s", "heading": title, "items": items}]}
 
 
-def compose(facts, lang, seen):
+def compose(facts, lang, seen, fit=None):
     CALLS.append(("horoscope", facts, set(seen)))
     line = f"{facts.period} {facts.date} {lang}"
     return _document("horoscope", [line]), {hashlib.sha256(line.encode()).hexdigest()}

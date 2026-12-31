@@ -52,30 +52,33 @@ def build(ctx) -> Section:
     )
     blocks += cards.words_note(("bindu",), lang)
     running = None
+    born = chart.birth.birth_date  # a stay that was on at birth is dated from the birth
     carded: set[str] = set()  # one card of each kind, under its first period not yet over
     for episode in data["episodes"]:
         title = said["episode_heading"][lang].format(
             kind=said["kind"][episode["kind"]][lang],
-            start=i18n.month_year(episode["start"], lang),
+            start=i18n.month_year(max(episode["start"], born), lang),
             end=i18n.month_year(episode["end"], lang),
             a=i18n.num(int(episode["age_start"]), lang),
             b=i18n.num(int(episode["age_end"]), lang),
         )
         rows, marked = [], []
-        for k, stay in enumerate(episode["stays"]):
+        for stay in episode["stays"]:
+            if stay["end"] <= born:
+                continue
             phase = said["phase"][stay["phase"] if episode["kind"] == "sade_sati" else 8][lang]
             if stay["returned"]:
                 phase = f"{phase} {said['returned'][lang]}"
-            day = max(stay["start"], chart.birth.birth_date)
+            day = max(stay["start"], born)
             dasha = [] if chart.time_dependent else [d.lord for d in chart.running_dasha(day)][:2]
             if stay["start"] <= ctx.as_of < stay["end"]:
-                marked.append(k)
+                marked.append(len(rows))
                 running = stay
             rows.append(
                 [
                     phase,
                     i18n.sign(stay["sign"], lang),
-                    i18n.fmt_date(stay["start"], lang),
+                    i18n.fmt_date(max(stay["start"], born), lang),
                     i18n.fmt_date(stay["end"], lang),
                     {"v": i18n.num(stay["bav"], lang), "tone": bindu_tone(stay["bav"])},
                     i18n.dasha_label(dasha, lang) if dasha else "-",

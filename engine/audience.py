@@ -117,6 +117,17 @@ class Audience:
         name = MATTER_AGES.get(matter)
         return bool(self.minor and name and load()["ages"][name][0] >= load()["reader_ages"]["adult"])
 
+    def earns_by(self, stream: str, trades: bool = False) -> bool:
+        """Whether a way of earning (config `streams`) or a kind of asset is weighed for this reader. Trading is not put
+        before someone whose working years are over unless they told us that they trade."""
+        if self.works:
+            return not (stream == "profession" and self.activity == "homemaker")  # no post in which to make progress
+        if stream in ("profession", "business_capital"):
+            return False
+        if stream in ("trading", "market_as_trade") and not trades:
+            return False
+        return stream == "teaching_writing" or stream not in load()["ages"] or self.age <= load()["ages"][stream][1]
+
     def dated(self, purpose: str) -> bool:
         """Whether windows of a purpose of config/report_complete.yaml are worked out for this reader at all."""
         if self.minor:

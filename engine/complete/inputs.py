@@ -67,6 +67,10 @@ class CompleteInputs(_Base):
     def has_children(self) -> bool:
         return bool(self.children_count or self.children_birth_years)
 
+    @property
+    def trades(self) -> bool:
+        return self.trading not in (None, "none")
+
     def own_words(self) -> list[str]:
         """What the person typed, which the wording checks do not read."""
         business = self.family_business

@@ -147,7 +147,8 @@ def build_part1(
         ],  # fmt: skip
         # why each focus planet matters, in plain words; the scores behind it are for the astrologer only (A5)
         "focus": [] if report.transit is None else [
-            {"id": s.planet, "why": fit.text(" ".join(plain_why(s.reasons, _now(transits, s.planet), lang)), reading=True)}
+            {"id": s.planet,
+             "why": fit.text(" ".join(plain_why(s.reasons, _now(transits, s.planet), lang)), reading=True)}
             for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
         ],  # fmt: skip
         "saturn_status": None if status is None else

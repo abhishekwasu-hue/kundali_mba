@@ -94,7 +94,8 @@ def money_place(cx: ChapterContext) -> dict:
 
 
 def career_chapter(cx: ChapterContext) -> dict:
-    """verdicts: career, promotion, foreign. windows: promotion, go_abroad, settle_abroad, return_home; education for a minor.
+    """verdicts: career, promotion, foreign. windows: promotion, go_abroad, settle_abroad, return_home;
+    education for a minor.
     data: livelihood, tenth_sign, karakamsha, a10, d10, strongest, foreign {level, score, factors}, stay, money."""
     chart = cx.chart
     reasons = career_reasons(cx, ["profession_field", "job"])

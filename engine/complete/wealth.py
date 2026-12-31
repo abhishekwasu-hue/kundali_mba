@@ -8,6 +8,8 @@ from engine.detailed.saturn import saturn_table
 def assets(cx: ChapterContext) -> list[dict]:
     out = []
     for name, spec in cx.cfg["assets"].items():
+        if not (cx.reader.minor or cx.reader.earns_by(name, cx.inputs.trades)):
+            continue
         lean = 0.25 * cx.career["domains"]["trade"]["score"] if name == "market_as_trade" else 0.0
         v = cx.verdict(spec["houses"], spec["karakas"], lean)
         reasons = [planet_reason(cx, f"asset.{name}.karaka", p) for p in spec["karakas"]]
