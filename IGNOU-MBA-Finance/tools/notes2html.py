@@ -51,6 +51,8 @@ if "```mermaid" in md:
         return '\n\n<div class="dg"><img alt="diagram" src="data:image/svg+xml;base64,' + base64.b64encode(open(f, "rb").read()).decode() + '"></div>\n\n'
     md = re.sub(r"!\[[^\]]*\]\(([^)]+\.svg)\)", svgimg, md)
 
+# keep neighbouring boxes (green / In short / tip) separate
+md = re.sub(r"(\n>[^\n]*)\n[ \t]*\n(?=> \*\*(?:मराठीत|In short|Exam tip|Remember|Caution))", r"\1\n\n<!-- -->\n\n", md)
 # 2. blank line before lists (python-markdown needs it)
 L, outl = md.split("\n"), []
 isl = lambda s: re.match(r"\s*([-*+]|\d+\.)\s", s)
