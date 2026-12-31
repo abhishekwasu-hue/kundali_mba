@@ -47,7 +47,7 @@ def test_every_section_is_complete(lang, accuracy):
         assert rule["rule_ids"] and all(resolves(i) for i in rule["rule_ids"]), (where, rule["text"])
         assert rule["source"], (where, rule["text"])
     for where, claim in walk(document, "claim"):
-        assert claim["for"] or claim["against"], (where, claim["title"])
+        assert claim["for"] or claim["against"] or claim["see"], (where, claim["title"])
     assert validate(document, private=("Sample", "Testgaon")) == []
 
 

@@ -960,7 +960,8 @@ class _Composer:
                 self.trace.add(self.fit.advice(), asked))  # fmt: skip
         labels = [self.say("basis", "planet").format(p=self.planet("jupiter"))] if notes else []
         return Section(id=f"question_{number}", title=f"{self.phrase('titles', 'question')}: {question.text}",
-                       paragraphs=self.assemble(answer, body, step, labels, notes=notes), topic=chosen)  # fmt: skip
+                       paragraphs=self.assemble(answer, body, step, labels, notes=notes), topic=chosen,
+                       qtype=audience.NOT_READ)  # fmt: skip
 
     # -- work and trade (change order 13) ------------------------------------------------------------------------
     def work_route(self, text: str, topic: str) -> str:
@@ -1286,7 +1287,7 @@ class _Composer:
                 if not kept and p.kind != "basis":
                     kept = self.trace.add(self.fit.advice(), ["c.reader.age"])
                 elif kept != p.text:
-                    self.follow(p.text, kept)
+                    self.trace.follow(p.text, kept)
                 p.text = kept
             section.paragraphs = [p for p in section.paragraphs if p.text]
             for table in section.tables:
@@ -1302,14 +1303,6 @@ class _Composer:
                 more = self.trace.add(self.fit.advice(), ["c.reader.age"])
                 section.paragraphs[0].text += f" {more}"
                 count += len(more.split())
-
-    def follow(self, before: str, after: str) -> None:
-        """A sentence said in the reader's words rests on what it rested on before."""
-        links = [self.trace.find(x) for x in split_sentences(before)]
-        found = [x for x in links if x]
-        for one in split_sentences(after):
-            if not self.trace.find(one) and found:
-                self.trace.add(one, found[0][0], found[0][1])
 
     def attach_links(self, sections: list[Section]) -> None:
         """Every reading sentence with what it rests on; one with nothing behind it keeps empty ids (S10)."""

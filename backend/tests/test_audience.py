@@ -127,6 +127,8 @@ def unsuitable(who: str, lang: str, document) -> list[str]:
     for text in strings(document):
         for own in QUESTIONS[lang]:
             text = text.replace(own, " ")
+        if "pregnant women" in text or "गर्भवती महिल" in text:  # who should not fast: a warning for every reader
+            continue
         out += [f"{m.group()!r}: {text[:140]}" for words in UNSUITABLE[who] if (m := pattern(words[lang]).search(text))]
     return out
 

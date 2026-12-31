@@ -109,6 +109,9 @@ summary:
     - {mr: "{h} हे तुमच्या कुंडलीत सर्वाधिक आधार मिळालेले क्षेत्र आहे: {meaning}.", hi: "{h} आपकी कुंडली में सबसे अधिक सहारा पाने वाला क्षेत्र है: {meaning}।", en: "The {h} has the most support in your chart; it stands for this: {meaning}."}
     - {mr: "त्यानंतर {h} बळकट दिसते; यात {meaning} येतात.", hi: "इसके बाद {h} मज़बूत दिखता है; इसमें {meaning} आते हैं।", en: "Next comes the {h}, which covers {meaning}."}
     - {mr: "तिसरा आधार {h} देते, म्हणजेच {meaning}.", hi: "तीसरा सहारा {h} से मिलता है, यानी {meaning}।", en: "A third support is the {h}, meaning {meaning}."}
+  young_house:  # the traditional second name (kutumba bhava), and the twelfth house as rest
+    2: {mr: "कुटुंब स्थान", hi: "परिवार भाव", en: "house of family"}
+    12: {mr: "विश्रांती स्थान", hi: "विश्राम भाव", en: "house of rest"}
   now_head: {mr: "सध्याचा काळ", hi: "अभी का समय", en: "The time you are in"}
   maha: {mr: "{name} {end} पर्यंत चालू आहे.", hi: "{name} {end} तक चल रही है।", en: "The {name} runs until {end}."}
   antar: {mr: "तिच्यातील {name} {end} रोजी संपेल.", hi: "इसके भीतर की {name} {end} को पूरी होगी।", en: "Inside it, the {name} ends on {end}."}

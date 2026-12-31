@@ -16,6 +16,7 @@ from backend.app.detailed.contract import Rule
 from backend.app.detailed.facts import without_own
 from backend.app.detailed.validator import _blocks, _strings
 from backend.app.detailed.validator import validate as validate_blocks
+from backend.audience import stands_in
 from backend.karma import textcheck
 from backend.narrator import promises
 from engine.complete.config import load
@@ -105,10 +106,12 @@ def _factor_cards(document: dict, computed: dict) -> list[str]:
     for cid, chapter in computed["chapters"].items():
         so_far = document["sections"][: ids.index(cid) + 1] if cid in ids else []
         printed = {b["factor_id"] for s in so_far for b in _blocks(s["blocks"]) if b["type"] == "factor"}
+        general = any(stands_in(b["what"], lang) for s in so_far for b in _blocks(s["blocks"]) if b["type"] == "factor")
         found = list(chapter["factors"]) + chapter["data"].get("trading", {}).get("weak_factors", [])
         for f in found:
             card = cards.factor([f["condition_id"], *f["rule_ids"]], lang)
-            if card and card.factor_id not in printed:
+            # a general card stands for every point that does not suit the reader, and is printed once
+            if card and card.factor_id not in printed and not general:
                 out.append(f"{cid}: factor card missing: {card.factor_id}")
     return list(dict.fromkeys(out))
 

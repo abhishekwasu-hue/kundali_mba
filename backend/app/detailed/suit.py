@@ -73,7 +73,7 @@ def _one(block, fit: Filter, exempt) -> list[Block]:
         case Heading():
             block.text = fit.terms(block.text)
             return [] if fit.unfit(block.text, exempt, True) else [block]
-        case Note():
+        case Note() if block.id != "typed":  # what the person told is given back as it was
             block.text = fit.clean(block.text, exempt, True)
             return [block] if block.text else []
         case Factor():
@@ -144,6 +144,8 @@ def section(part: Section, fit: Filter) -> None:
 
 def apply(ctx, sections: list[Section], skip: tuple[str, ...] = ()) -> None:
     """`skip`: sections whose words are not swept as a whole (the person's own questions)."""
+    if not sections:
+        return
     fit = Filter(reader(ctx), ctx.lang)
     for part in sections:
         if part.id not in skip:

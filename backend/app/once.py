@@ -187,9 +187,9 @@ def _sections(reader: _Reader) -> list[str]:
 def _claim(claim: dict, reader: _Reader) -> dict:
     out = dict(claim)
     for side in ("for", "against"):
-        out[side] = [kept for r in claim[side]
+        out[side] = [kept for r in claim.get(side) or []
                      if (kept := (_card if r["type"] == "factor" else _rule)(r, reader)) is not None]  # fmt: skip
-    if claim["for"] + claim["against"] and not out["for"] + out["against"]:
+    if (claim.get("for") or claim.get("against")) and not out["for"] + out["against"]:
         out["see"] = _sections(reader)
     out["net"] = reader.fresh(claim.get("net") or "")
     out["notes"] = [kept for t in claim.get("notes") or [] if (kept := reader.fresh(t))]

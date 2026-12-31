@@ -315,7 +315,7 @@ class FactReader:
         """The planets a place or dignity at `at` belongs to: the nearest before it, with those it is joined to."""
         before = [s for s in subjects if s[1] <= at]
         if not before:
-            lead = {"en": r"^\W*(?:.{0,40}\b)?it\b", "mr": r"^\W*(?:.{0,30}\s)?(?:तो|ती|"
+            lead = {"en": r"^\W*(?:.{0,40}\b)?(?<!against )it\b", "mr": r"^\W*(?:.{0,30}\s)?(?:तो|ती|"
                                                            r"ते)\s", "hi": r"^\W*(?:.{0,40}\s)?(?:वह|यह)\s"}[self.lang]
             return [carried] if carried and re.match(lead, clause[:at] + " ", re.I) else []
         start, end, planet = before[-1]
