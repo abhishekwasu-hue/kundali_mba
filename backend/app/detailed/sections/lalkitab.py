@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from engine.constants import PLANETS
 from engine.detailed.lalkitab import lalkitab
 
@@ -51,9 +52,9 @@ def build(ctx) -> Section | None:
             Rule(
                 text=f"{i18n.planet(when['planet'], lang)}: {r['result'][lang]}",
                 rule_ids=[r["id"]],
-                source=said["page"][lang].format(edition=r["edition"], page=i18n.num(r["page"], lang)),
+                source=fill(said["page"][lang], lang, edition=r["edition"], page=i18n.num(r["page"], lang)),
                 polarity=r.get("polarity", "mixed"),
-                detail=said["optional"][lang].format(remedy=remedy) if remedy else None,
+                detail=fill(said["optional"][lang], lang, remedy=remedy) if remedy else None,
             )
         )
     return Section(id="lalkitab", title=said["title"][lang], intro=intro(said, lang), system="lalkitab", blocks=blocks)

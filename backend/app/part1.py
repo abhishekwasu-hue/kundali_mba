@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
+from backend.i18n.inflect import fill
 from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section
 from backend.narrator.composer import fingerprint, matter_windows, phrases
 from backend.narrator.schema import Person
@@ -78,7 +79,7 @@ def build_part1(
         reason = _house_lead(chart, owner, lang)
         band = _house_band(chart.sav_by_sign[_sign_of(chart, n)])
         if band == "strength" and verdicts[n] == "mild":  # many bindus, a weak lord: say what "good" rests on
-            reason = depth_section.phrases()["line"]["by_bindus"][lang].format(lead=reason)
+            reason = fill(depth_section.phrases()["line"]["by_bindus"][lang], lang, lead=reason)
         line = variant(f"house_{band}", seed, lang, n, theme=transit_phrases()["houses"][n][lang])
         line = because(line[:1].upper() + line[1:], reason, lang)
         trace.add(line, [f"c.house.{n}.lord.{owner}", f"c.house.{n}.sav.{chart.sav_by_sign[_sign_of(chart, n)]}"])
@@ -264,7 +265,7 @@ def _house_lead(chart: Chart, planet: str, lang: str) -> str:
     """"With Saturn in the house of courage": where the planet stands, from the lagna (the Moon without a time)."""
     base = chart.moon_sign if chart.analysis_reference == "moon" else chart.lagna.sign
     house = (chart.planets[planet].sign - base) % 12 + 1
-    return depth_section.phrases()["line"]["placed_reason"][lang].format(
+    return fill(depth_section.phrases()["line"]["placed_reason"][lang], lang,
         p=i18n.planet(planet, lang), placed=i18n.house(house, lang))  # fmt: skip
 
 

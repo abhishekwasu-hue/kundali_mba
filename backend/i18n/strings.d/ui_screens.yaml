@@ -1,7 +1,7 @@
 # Screens of the UI audit (panchang, festivals, matching, muhurta, sign-in, help, Vastu): [Marathi, Hindi, English].
 changePlace: ["ठिकाण बदला", "स्थान बदलें", "Change place"]
 nextFestival: ["पुढील सण", "अगला त्योहार", "Next festival"]
-festivalsOfYear: ["{year} चे सण पाहा", "{year} के त्योहार देखें", "See the festivals of {year}"]
+festivalsOfYear: ["{year}चे सण पाहा", "{year} के त्योहार देखें", "See the festivals of {year}"]
 birthPlaceShort: ["जन्मस्थान", "जन्म स्थान", "Place of birth"]
 chooseAmPm: ["AM की PM ते निवडा.", "AM या PM चुनें।", "Choose AM or PM."]
 matchFrom: ["तपशील कुठून घ्यायचे", "विवरण कहाँ से लें", "Where to take the details from"]

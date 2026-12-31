@@ -12,7 +12,7 @@
   polarity: care
   themes: *id002
   part: null
-  text: {mr: तसेच अस्वस्थता आणि तीव्र स्वभाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही बेचैनी और तीखा स्वभाव पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to restlessness and a fierce temper.}
+  text: {mr: तसेच अस्वस्थता आणि तीव्र स्वभाव याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही बेचैनी और तीखे स्वभाव पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to restlessness and a fierce temper.}
   action: *id003
   source: *id004
 - id: ps.sun.taurus.1
@@ -52,7 +52,7 @@
   polarity: care
   themes: *id002
   part: null
-  text: {mr: तसेच हाती घेतलेल्या कामात मन स्थिर ठेवणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही कामों में मन स्थिर रखना पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to keeping a steady mind in undertakings.}
+  text: {mr: तसेच हाती घेतलेल्या कामात मन स्थिर ठेवणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही कामों में मन स्थिर रखने पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to keeping a steady mind in undertakings.}
   action: *id003
   source: *id008
 - id: ps.sun.leo.1
@@ -76,7 +76,7 @@
   polarity: good
   themes: *id002
   part: null
-  text: {mr: 'ही स्थिती विद्वत्ता, लेखनकौशल्य, मृदू भाषा आणि गुरुजनांचा आदर यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्वत्ता, लेखन-कौशल, मधुर भाषा और गुरुजनों का सम्मान से जोड़ा गया है।', en: 'This placement is linked with scholarship, skilful writing, gentle speech and respect for teachers.'}
+  text: {mr: 'ही स्थिती विद्वत्ता, लेखनकौशल्य, मृदू भाषा आणि गुरुजनांचा आदर यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्वत्ता, लेखन-कौशल, मधुर भाषा और गुरुजनों के सम्मान से जोड़ा गया है।', en: 'This placement is linked with scholarship, skilful writing, gentle speech and respect for teachers.'}
   action: *id003
   source: &id012 {work: Saravali, chapter: 22 (Santhanam translation), verses: 42-43, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.sun.virgo.2
@@ -84,7 +84,7 @@
   polarity: care
   themes: *id002
   part: null
-  text: {mr: तसेच शारीरिक क्षमता वाढवणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही शारीरिक क्षमता बढ़ाना पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to building physical stamina.}
+  text: {mr: तसेच शारीरिक क्षमता वाढवणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही शारीरिक क्षमता बढ़ाने पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to building physical stamina.}
   action: *id003
   source: *id012
 - id: ps.sun.libra.1
@@ -92,7 +92,7 @@
   polarity: good
   themes: *id002
   part: null
-  text: {mr: ही स्थिती व्यापारात आणि घरापासून दूरच्या ठिकाणी प्रयत्न यांच्याशी जोडली आहे., hi: इस स्थिति को व्यापार और घर से दूर के जगहों में प्रयास से जोड़ा गया है।, en: This placement is linked with effort in commerce and in places away from home.}
+  text: {mr: ही स्थिती व्यापारात आणि घरापासून दूरच्या ठिकाणी प्रयत्न यांच्याशी जोडली आहे., hi: इस स्थिति को व्यापार और घर से दूर की जगहों में प्रयास से जोड़ा गया है।, en: This placement is linked with effort in commerce and in places away from home.}
   action: *id003
   source: &id014 {work: Saravali, chapter: 22 (Santhanam translation), verses: 44-45, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.sun.libra.2
@@ -132,7 +132,7 @@
   polarity: good
   themes: *id002
   part: null
-  text: {mr: ही स्थिती विविध कामे करण्याची क्षमता यांच्याशी जोडली आहे., hi: इस स्थिति को विविध काम करने की क्षमता से जोड़ा गया है।, en: This placement is linked with a capacity for varied work.}
+  text: {mr: ही स्थिती विविध कामे करण्याची क्षमता या गोष्टीशी जोडली आहे., hi: इस स्थिति को विविध काम करने की क्षमता से जोड़ा गया है।, en: This placement is linked with a capacity for varied work.}
   action: *id003
   source: &id018 {work: Saravali, chapter: 22 (Santhanam translation), verses: 56-57, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.sun.capricorn.2
@@ -196,7 +196,7 @@
   polarity: good
   themes: *id024
   part: null
-  text: {mr: 'ही स्थिती मोठे मन, दानशीलता, कीर्ती आणि उत्तरायुष्यातील सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बड़ा हृदय, दानशीलता, यश और जीवन के उत्तरार्ध का सुख से जोड़ा गया है।', en: 'This placement is linked with a large heart, charity, fame and happiness in the later part of life.'}
+  text: {mr: 'ही स्थिती मोठे मन, दानशीलता, कीर्ती आणि उत्तरायुष्यातील सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बड़े हृदय, दानशीलता, यश और जीवन के उत्तरार्ध के सुख से जोड़ा गया है।', en: 'This placement is linked with a large heart, charity, fame and happiness in the later part of life.'}
   action: *id025
   source: {work: Saravali, chapter: 23 (Santhanam translation), verses: '8', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.moon.gemini.1
@@ -236,7 +236,7 @@
   polarity: good
   themes: *id024
   part: null
-  text: {mr: 'ही स्थिती पराक्रम, कर्तव्य, औदार्य आणि आईचा आदर यांच्याशी जोडली आहे.', hi: 'इस स्थिति को पराक्रम, कर्तव्य, उदारता और माता का आदर से जोड़ा गया है।', en: 'This placement is linked with valour, duty, generosity and respect for the mother.'}
+  text: {mr: 'ही स्थिती पराक्रम, कर्तव्य, औदार्य आणि आईचा आदर यांच्याशी जोडली आहे.', hi: 'इस स्थिति को पराक्रम, कर्तव्य, उदारता और माता के आदर से जोड़ा गया है।', en: 'This placement is linked with valour, duty, generosity and respect for the mother.'}
   action: *id025
   source: &id032 {work: Saravali, chapter: 23 (Santhanam translation), verses: '30', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.moon.leo.2
@@ -260,7 +260,7 @@
   polarity: care
   themes: *id024
   part: null
-  text: {mr: तसेच इतरांच्या बाबींत अति रस टाळणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही दूसरों के मामलों में अधिक न पड़ना पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to keeping out of others' affairs.}
+  text: {mr: तसेच इतरांच्या बाबींत अति रस टाळणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही दूसरों के मामलों में अधिक न पड़ने पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to keeping out of others' affairs.}
   action: *id025
   source: *id034
 - id: ps.moon.libra.1
@@ -268,7 +268,7 @@
   polarity: good
   themes: *id024
   part: null
-  text: {mr: 'ही स्थिती कामातील कौशल्य, ज्ञानी लोकांचा आदर आणि विविध संपत्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को काम में कुशलता, ज्ञानियों का आदर और विविध संपत्ति से जोड़ा गया है।', en: 'This placement is linked with skill in work, respect for the wise and varied wealth.'}
+  text: {mr: 'ही स्थिती कामातील कौशल्य, ज्ञानी लोकांचा आदर आणि विविध संपत्ती यांच्याशी जोडली आहे.', hi: 'इस स्थिति को काम में कुशलता, ज्ञानियों के आदर और विविध संपत्ति से जोड़ा गया है।', en: 'This placement is linked with skill in work, respect for the wise and varied wealth.'}
   action: *id025
   source: {work: Saravali, chapter: 23 (Santhanam translation), verses: '44', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.moon.scorpio.1
@@ -308,7 +308,7 @@
   polarity: care
   themes: *id024
   part: null
-  text: {mr: तसेच उत्साह टिकवणे आणि इतरांविषयी सहृदयता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही उत्साह बनाए रखना और दूसरों के प्रति सहृदयता पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to keeping enthusiasm alive and to kindness towards others.}
+  text: {mr: तसेच उत्साह टिकवणे आणि इतरांविषयी सहृदयता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही उत्साह बनाए रखने और दूसरों के प्रति सहृदयता पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to keeping enthusiasm alive and to kindness towards others.}
   action: *id025
   source: *id038
 - id: ps.moon.aquarius.1
@@ -324,7 +324,7 @@
   polarity: care
   themes: *id024
   part: null
-  text: {mr: तसेच ऊर्जा व पैसा खर्च करणाऱ्या सवयी याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही ऊर्जा और धन घटाने वाली आदतें पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to habits that drain energy and money.}
+  text: {mr: तसेच ऊर्जा व पैसा खर्च करणाऱ्या सवयी याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही ऊर्जा और धन घटाने वाली आदतों पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to habits that drain energy and money.}
   action: *id025
   source: *id040
 - id: ps.moon.pisces.1
@@ -340,7 +340,7 @@
   polarity: care
   themes: *id024
   part: null
-  text: {mr: तसेच चिडचिड याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही चिड़चिड़ापन पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to irritability.}
+  text: {mr: तसेच चिडचिड याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही चिड़चिड़ेपन पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to irritability.}
   action: *id025
   source: *id042
 - id: ps.mars.aries.1
@@ -364,7 +364,7 @@
   polarity: good
   themes: *id044
   part: null
-  text: {mr: ही स्थिती अनेकांचे पालन करण्याची वृत्ती आणि संगीताची आवड यांच्याशी जोडली आहे., hi: इस स्थिति को अनेक लोगों का पोषण और संगीत-रुचि से जोड़ा गया है।, en: This placement is linked with the will to support many people and a liking for music.}
+  text: {mr: ही स्थिती अनेकांचे पालन करण्याची वृत्ती आणि संगीताची आवड यांच्याशी जोडली आहे., hi: इस स्थिति को अनेक लोगों के पोषण और संगीत-रुचि से जोड़ा गया है।, en: This placement is linked with the will to support many people and a liking for music.}
   action: *id045
   source: &id048 {work: Saravali, chapter: 25 (Santhanam translation), verses: 3-4, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.mars.taurus.2
@@ -412,7 +412,7 @@
   polarity: care
   themes: *id044
   part: null
-  text: {mr: तसेच अधीरता आणि परस्वाबद्दल आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही अधीरता और दूसरों की संपत्ति का सम्मान पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to impatience and respect for others' property.}
+  text: {mr: तसेच अधीरता आणि दुसऱ्याच्या मालमत्तेबद्दल आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही अधीरता और दूसरों की संपत्ति के सम्मान पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to impatience and respect for others' property.}
   action: *id045
   source: *id052
 - id: ps.mars.virgo.1
@@ -428,7 +428,7 @@
   polarity: care
   themes: *id044
   part: null
-  text: {mr: तसेच विरोधाची भीती आणि विखुरलेला खर्च याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही विरोध का भय और बिखरा खर्च पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to fear of opposition and scattered expenses.}
+  text: {mr: तसेच विरोधाची भीती आणि विखुरलेला खर्च याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही विरोध के भय और बिखरे खर्च पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to fear of opposition and scattered expenses.}
   action: *id045
   source: *id054
 - id: ps.mars.libra.1
@@ -460,7 +460,7 @@
   polarity: care
   themes: *id044
   part: null
-  text: {mr: तसेच आक्रमकता आणि विश्वास पाळणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही आक्रामकता और विश्वास निभाना पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to aggression and keeping faith with others.}
+  text: {mr: तसेच आक्रमकता आणि विश्वास पाळणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही आक्रामकता और विश्वास निभाने पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to aggression and keeping faith with others.}
   action: *id045
   source: *id058
 - id: ps.mars.sagittarius.1
@@ -476,7 +476,7 @@
   polarity: care
   themes: *id044
   part: null
-  text: {mr: तसेच राग आणि वडीलधाऱ्यांचा आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही क्रोध और बड़ों का आदर पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to anger and respect for elders.}
+  text: {mr: तसेच राग आणि वडीलधाऱ्यांचा आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही क्रोध और बड़ों के आदर पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to anger and respect for elders.}
   action: *id045
   source: *id060
 - id: ps.mars.capricorn.1
@@ -492,7 +492,7 @@
   polarity: good
   themes: *id044
   part: null
-  text: {mr: ही स्थिती कठीण परिस्थितीत काम करण्याची क्षमता यांच्याशी जोडली आहे., hi: इस स्थिति को कठिन परिस्थिति में काम करने की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity to work through difficult conditions.}
+  text: {mr: ही स्थिती कठीण परिस्थितीत काम करण्याची क्षमता या गोष्टीशी जोडली आहे., hi: इस स्थिति को कठिन परिस्थिति में काम करने की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity to work through difficult conditions.}
   action: *id045
   source: &id062 {work: Saravali, chapter: 25 (Santhanam translation), verses: 21-22, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.mars.aquarius.2
@@ -500,7 +500,7 @@
   polarity: care
   themes: *id044
   part: null
-  text: {mr: 'तसेच पैशाच्या जोखमीच्या सवयी, मत्सर आणि बेपर्वा बोलणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही धन की जोखिम भरी आदतें, ईर्ष्या और लापरवाह वाणी पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to risky money habits, envy and careless words.'}
+  text: {mr: 'तसेच पैशाच्या जोखमीच्या सवयी, मत्सर आणि बेपर्वा बोलणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही धन की जोखिम भरी आदतों, ईर्ष्या और लापरवाह वाणी पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to risky money habits, envy and careless words.'}
   action: *id045
   source: *id062
 - id: ps.mars.pisces.1
@@ -508,7 +508,7 @@
   polarity: good
   themes: *id044
   part: null
-  text: {mr: ही स्थिती दूरच्या ठिकाणी राहून काम करण्याची तयारी यांच्याशी जोडली आहे., hi: इस स्थिति को दूर स्थानों पर रहकर काम करने की तत्परता से जोड़ा गया है।, en: This placement is linked with readiness to live and work in far places.}
+  text: {mr: ही स्थिती दूरच्या ठिकाणी राहून काम करण्याची तयारी या गोष्टीशी जोडली आहे., hi: इस स्थिति को दूर स्थानों पर रहकर काम करने की तत्परता से जोड़ा गया है।, en: This placement is linked with readiness to live and work in far places.}
   action: *id045
   source: &id064 {work: Saravali, chapter: 25 (Santhanam translation), verses: 23-24, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.mars.pisces.2
@@ -516,7 +516,7 @@
   polarity: care
   themes: *id044
   part: null
-  text: {mr: 'तसेच निरुत्साह, धूर्तपणा आणि वडीलधाऱ्यांशी सौजन्य याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही निराशा, चतुराई का दुरुपयोग और बड़ों से शिष्टता पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to low spirits, cunning and courtesy to elders.'}
+  text: {mr: 'तसेच निरुत्साह, धूर्तपणा आणि वडीलधाऱ्यांशी सौजन्य याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही निराशा, चतुराई के दुरुपयोग और बड़ों से शिष्टता पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to low spirits, cunning and courtesy to elders.'}
   action: *id045
   source: *id064
 - id: ps.mercury.aries.1
@@ -548,7 +548,7 @@
   polarity: good
   themes: *id066
   part: null
-  text: {mr: 'ही स्थिती गोड व प्रभावी वाणी, काव्य, अनेक मित्र आणि स्वावलंबन यांच्याशी जोडली आहे.', hi: 'इस स्थिति को मधुर व प्रभावी वाणी, काव्य, अनेक मित्र और स्वावलंबन से जोड़ा गया है।', en: 'This placement is linked with sweet, able speech, poetry, many friends and independence.'}
+  text: {mr: 'ही स्थिती गोड व प्रभावी वाणी, काव्य, अनेक मित्र आणि स्वावलंबन यांच्याशी जोडली आहे.', hi: 'इस स्थिति को मधुर व प्रभावी वाणी, काव्य, अनेक मित्रों और स्वावलंबन से जोड़ा गया है।', en: 'This placement is linked with sweet, able speech, poetry, many friends and independence.'}
   action: *id067
   source: &id070 {work: Saravali, chapter: 26 (Santhanam translation), verses: 5-6, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.mercury.gemini.2
@@ -620,7 +620,7 @@
   polarity: good
   themes: *id066
   part: null
-  text: {mr: ही स्थिती अडचणींतून शिकण्याची क्षमता यांच्याशी जोडली आहे., hi: इस स्थिति को कठिनाइयों से सीखने की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity to learn from troubles.}
+  text: {mr: ही स्थिती अडचणींतून शिकण्याची क्षमता या गोष्टीशी जोडली आहे., hi: इस स्थिति को कठिनाइयों से सीखने की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity to learn from troubles.}
   action: *id067
   source: &id078 {work: Saravali, chapter: 26 (Santhanam translation), verses: 15-16, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.mercury.scorpio.2
@@ -628,7 +628,7 @@
   polarity: care
   themes: *id066
   part: null
-  text: {mr: 'तसेच कर्ज, सत्यता आणि संगतीची निवड याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही ऋण, सत्यता और संगति का चयन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to debts, truthfulness and choice of company.'}
+  text: {mr: 'तसेच कर्ज, सत्यता आणि संगतीची निवड याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही ऋण, सत्यता और संगति के चयन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to debts, truthfulness and choice of company.'}
   action: *id067
   source: *id078
 - id: ps.mercury.sagittarius.1
@@ -644,7 +644,7 @@
   polarity: good
   themes: *id066
   part: null
-  text: {mr: ही स्थिती इतरांच्या कामात सेवाभाव यांच्याशी जोडली आहे., hi: इस स्थिति को दूसरों के काम में सेवा-भाव से जोड़ा गया है।, en: This placement is linked with service in others' work.}
+  text: {mr: ही स्थिती इतरांच्या कामात सेवाभाव या गोष्टीशी जोडली आहे., hi: इस स्थिति को दूसरों के काम में सेवा-भाव से जोड़ा गया है।, en: This placement is linked with service in others' work.}
   action: *id067
   source: &id080 {work: Saravali, chapter: 26 (Santhanam translation), verses: 19-20, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.mercury.capricorn.2
@@ -668,7 +668,7 @@
   polarity: care
   themes: *id066
   part: null
-  text: {mr: तसेच भित्रेपणा आणि महत्त्वाची कामे पूर्ण करणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही संकोच और महत्त्वपूर्ण काम पूरे करना पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to timidity and finishing worthwhile tasks.}
+  text: {mr: तसेच भित्रेपणा आणि महत्त्वाची कामे पूर्ण करणे याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही संकोच और महत्त्वपूर्ण काम पूरे करने पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to timidity and finishing worthwhile tasks.}
   action: *id067
   source: *id082
 - id: ps.mercury.pisces.1
@@ -693,7 +693,7 @@
   themes: &id086 [growth]
   part: null
   text: {mr: 'ही स्थिती बळ, स्वकष्टाचे धन आणि मानाचा व्यवसाय यांच्याशी जोडली आहे.', hi: 'इस स्थिति को बल, परिश्रम से धन और प्रतिष्ठित व्यवसाय से जोड़ा गया है।', en: 'This placement is linked with strength, wealth through effort and a distinguished profession.'}
-  action: &id087 {mr: अभ्यास आणि कुणाला मार्गदर्शन यासाठी आठवड्याचा ठरावीक तास ठेवा., hi: अध्ययन और किसी को मार्गदर्शन के लिए साप्ताहिक समय तय करें।, en: Set a weekly hour for study and for guiding someone.}
+  action: &id087 {mr: अभ्यासासाठी आणि कुणाला मार्गदर्शन करण्यासाठी आठवड्याचा ठरावीक तास ठेवा., hi: अध्ययन और किसी को मार्गदर्शन देने के लिए साप्ताहिक समय तय करें।, en: Set a weekly hour for study and for guiding someone.}
   source: &id088 {work: Saravali, chapter: 27 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.jupiter.aries.2
   when: *id085
@@ -732,7 +732,7 @@
   polarity: good
   themes: *id086
   part: null
-  text: {mr: 'ही स्थिती धैर्य, विद्या, घनिष्ठ मैत्री आणि नामवंत नातेसंबंध यांच्याशी जोडली आहे.', hi: 'इस स्थिति को साहस, विद्या, गहरी मित्रता और प्रतिष्ठित संबंध से जोड़ा गया है।', en: 'This placement is linked with courage, learning, warm friendships and eminent relations.'}
+  text: {mr: 'ही स्थिती धैर्य, विद्या, घनिष्ठ मैत्री आणि नामवंत नातेसंबंध यांच्याशी जोडली आहे.', hi: 'इस स्थिति को साहस, विद्या, गहरी मित्रता और प्रतिष्ठित संबंधों से जोड़ा गया है।', en: 'This placement is linked with courage, learning, warm friendships and eminent relations.'}
   action: *id087
   source: &id090 {work: Saravali, chapter: 27 (Santhanam translation), verses: 9-10, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.jupiter.leo.2
@@ -740,7 +740,7 @@
   polarity: care
   themes: *id086
   part: null
-  text: {mr: तसेच दीर्घकाळचे वैर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही लंबे समय का वैर पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to long-held enmity.}
+  text: {mr: तसेच दीर्घकाळचे वैर याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही लंबे समय के वैर पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to long-held enmity.}
   action: *id087
   source: *id090
 - id: ps.jupiter.virgo.1
@@ -788,7 +788,7 @@
   polarity: good
   themes: *id086
   part: null
-  text: {mr: ही स्थिती अडचणींतही सेवा करण्याची क्षमता यांच्याशी जोडली आहे., hi: इस स्थिति को कठिनाई में भी सेवा की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity to serve others through hardship.}
+  text: {mr: ही स्थिती अडचणींतही सेवा करण्याची क्षमता या गोष्टीशी जोडली आहे., hi: इस स्थिति को कठिनाई में भी सेवा की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity to serve others through hardship.}
   action: *id087
   source: &id094 {work: Saravali, chapter: 27 (Santhanam translation), verses: 19-20, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.jupiter.capricorn.2
@@ -804,7 +804,7 @@
   polarity: good
   themes: *id086
   part: null
-  text: {mr: ही स्थिती स्वसमाजातील पुढारपण यांच्याशी जोडली आहे., hi: इस स्थिति को अपने समाज में अगुआई से जोड़ा गया है।, en: This placement is linked with leadership within one's own community.}
+  text: {mr: ही स्थिती स्वसमाजातील पुढारपण या गोष्टीशी जोडली आहे., hi: इस स्थिति को अपने समाज में अगुआई से जोड़ा गया है।, en: This placement is linked with leadership within one's own community.}
   action: *id087
   source: &id096 {work: Saravali, chapter: 27 (Santhanam translation), verses: 21-22, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.jupiter.aquarius.2
@@ -812,7 +812,7 @@
   polarity: care
   themes: *id086
   part: null
-  text: {mr: 'तसेच चहाडी, कृपणता, संगत आणि महागात पडणारे शब्द याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही चुगली, कंजूसी, संगति और महँगे पड़ने वाले शब्द पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to gossip, miserliness, company kept and words that cost money.'}
+  text: {mr: 'तसेच चहाडी, कृपणता, संगत आणि महागात पडणारे शब्द याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही चुगली, कंजूसी, संगति और महँगे पड़ने वाले शब्दों पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to gossip, miserliness, company kept and words that cost money.'}
   action: *id087
   source: *id096
 - id: ps.jupiter.pisces.1
@@ -852,7 +852,7 @@
   polarity: good
   themes: *id100
   part: null
-  text: {mr: 'ही स्थिती विद्या, शेती, दान आणि नातेवाईकांचे पालन यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, कृषि, दान और संबंधियों का पोषण से जोड़ा गया है।', en: 'This placement is linked with learning, agriculture, charity and care for relatives.'}
+  text: {mr: 'ही स्थिती विद्या, शेती, दान आणि नातेवाईकांचे पालन यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, कृषि, दान और संबंधियों के पोषण से जोड़ा गया है।', en: 'This placement is linked with learning, agriculture, charity and care for relatives.'}
   action: *id101
   source: {work: Saravali, chapter: 28 (Santhanam translation), verses: 3-4, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.venus.gemini.1
@@ -876,7 +876,7 @@
   polarity: care
   themes: *id100
   part: null
-  text: {mr: तसेच कौटुंबिक चिंता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही पारिवारिक चिंताएँ पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to family worries.}
+  text: {mr: तसेच कौटुंबिक चिंता याकडे सातत्याने लक्ष देणे उपयोगी ठरते., hi: साथ ही पारिवारिक चिंताओं पर नियमित ध्यान देना उपयोगी रहता है।, en: It also asks for steady attention to family worries.}
   action: *id101
   source: *id104
 - id: ps.venus.leo.1
@@ -884,7 +884,7 @@
   polarity: good
   themes: *id100
   part: null
-  text: {mr: 'ही स्थिती स्त्रिया व गुरुजनांचा आदर, मदतीची वृत्ती आणि समृद्धी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को स्त्रियों व बड़ों का आदर, सहायता-भाव और समृद्धि से जोड़ा गया है।', en: 'This placement is linked with respect for women and elders, helpfulness and prosperity.'}
+  text: {mr: 'ही स्थिती स्त्रिया व गुरुजनांचा आदर, मदतीची वृत्ती आणि समृद्धी यांच्याशी जोडली आहे.', hi: 'इस स्थिति को स्त्रियों व बड़ों के आदर, सहायता-भाव और समृद्धि से जोड़ा गया है।', en: 'This placement is linked with respect for women and elders, helpfulness and prosperity.'}
   action: *id101
   source: &id106 {work: Saravali, chapter: 28 (Santhanam translation), verses: 9-10, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.venus.leo.2
@@ -916,7 +916,7 @@
   polarity: good
   themes: *id100
   part: null
-  text: {mr: 'ही स्थिती कष्टाचे धन, विद्वत्ता, कौशल्य आणि भाग्य यांच्याशी जोडली आहे.', hi: 'इस स्थिति को परिश्रम का धन, विद्वत्ता, कौशल और भाग्य से जोड़ा गया है।', en: 'This placement is linked with hard-won money, scholarship, skill and fortune.'}
+  text: {mr: 'ही स्थिती कष्टाचे धन, विद्वत्ता, कौशल्य आणि भाग्य यांच्याशी जोडली आहे.', hi: 'इस स्थिति को परिश्रम के धन, विद्वत्ता, कौशल और भाग्य से जोड़ा गया है।', en: 'This placement is linked with hard-won money, scholarship, skill and fortune.'}
   action: *id101
   source: {work: Saravali, chapter: 28 (Santhanam translation), verses: 13-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.venus.scorpio.1
@@ -924,7 +924,7 @@
   polarity: good
   themes: *id100
   part: null
-  text: {mr: ही स्थिती शिस्तीत आणता येणारा अभिमान आणि ऊर्जा यांच्याशी जोडली आहे., hi: इस स्थिति को अनुशासित किया जा सकने वाला स्वाभिमान और ऊर्जा से जोड़ा गया है।, en: This placement is linked with pride and energy that can be disciplined.}
+  text: {mr: ही स्थिती शिस्तीत आणता येणारा अभिमान आणि ऊर्जा यांच्याशी जोडली आहे., hi: इस स्थिति को अनुशासित किए जा सकने वाले स्वाभिमान और ऊर्जा से जोड़ा गया है।, en: This placement is linked with pride and energy that can be disciplined.}
   action: *id101
   source: &id110 {work: Saravali, chapter: 28 (Santhanam translation), verses: 15-16, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.venus.scorpio.2
@@ -964,7 +964,7 @@
   polarity: good
   themes: *id100
   part: null
-  text: {mr: ही स्थिती विविध प्रयत्न यांच्याशी जोडली आहे., hi: इस स्थिति को विविध प्रयास से जोड़ा गया है।, en: This placement is linked with wide-ranging attempts.}
+  text: {mr: ही स्थिती विविध प्रयत्न या गोष्टीशी जोडली आहे., hi: इस स्थिति को विविध प्रयास से जोड़ा गया है।, en: This placement is linked with wide-ranging attempts.}
   action: *id101
   source: &id114 {work: Saravali, chapter: 28 (Santhanam translation), verses: 21-22, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.venus.aquarius.2
@@ -972,7 +972,7 @@
   polarity: care
   themes: *id100
   part: null
-  text: {mr: 'तसेच भीती, अस्वस्थता, कामातील सातत्य आणि वडीलधाऱ्यांचा आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही भय, बेचैनी, काम में निरंतरता और बड़ों का आदर पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to fear, restlessness, follow-through and respect for elders.'}
+  text: {mr: 'तसेच भीती, अस्वस्थता, कामातील सातत्य आणि वडीलधाऱ्यांचा आदर याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही भय, बेचैनी, काम में निरंतरता और बड़ों के आदर पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to fear, restlessness, follow-through and respect for elders.'}
   action: *id101
   source: *id114
 - id: ps.venus.pisces.1
@@ -988,7 +988,7 @@
   polarity: good
   themes: &id116 [discipline]
   part: null
-  text: {mr: ही स्थिती कठोर परिश्रमाची क्षमता यांच्याशी जोडली आहे., hi: इस स्थिति को कठिन परिश्रम की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity for hard labour.}
+  text: {mr: ही स्थिती कठोर परिश्रमाची क्षमता या गोष्टीशी जोडली आहे., hi: इस स्थिति को कठिन परिश्रम की क्षमता से जोड़ा गया है।, en: This placement is linked with capacity for hard labour.}
   action: &id117 {mr: दीर्घ काम लहान रोजच्या टप्प्यांत विभागा आणि पाळा., hi: लंबे काम को छोटे दैनिक चरणों में बाँटें और निभाएँ।, en: Break long work into small daily steps and keep them.}
   source: &id118 {work: Saravali, chapter: 29 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.saturn.aries.2
@@ -1004,7 +1004,7 @@
   polarity: good
   themes: *id116
   part: null
-  text: {mr: ही स्थिती अनेक जबाबदाऱ्या पेलण्याची क्षमता यांच्याशी जोडली आहे., hi: इस स्थिति को अनेक दायित्व सँभालने की क्षमता से जोड़ा गया है।, en: This placement is linked with ability to carry many assignments.}
+  text: {mr: ही स्थिती अनेक जबाबदाऱ्या पेलण्याची क्षमता या गोष्टीशी जोडली आहे., hi: इस स्थिति को अनेक दायित्व सँभालने की क्षमता से जोड़ा गया है।, en: This placement is linked with ability to carry many assignments.}
   action: *id117
   source: &id120 {work: Saravali, chapter: 29 (Santhanam translation), verses: 3-4, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.saturn.taurus.2
@@ -1028,7 +1028,7 @@
   polarity: care
   themes: *id116
   part: null
-  text: {mr: 'तसेच कर्ज, दिखावा आणि भटकंती याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही ऋण, दिखावा और भटकाव पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to debts, vanity and wandering.'}
+  text: {mr: 'तसेच कर्ज, दिखावा आणि भटकंती याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही ऋण, दिखावे और भटकाव पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to debts, vanity and wandering.'}
   action: *id117
   source: *id122
 - id: ps.saturn.cancer.1
@@ -1036,7 +1036,7 @@
   polarity: good
   themes: *id116
   part: null
-  text: {mr: 'ही स्थिती विद्या, मृदू वाणी, लौकिक आणि मध्यायुष्यात वाढते सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, मृदु वाणी, विशिष्टता और मध्य आयु में बढ़ता सुख से जोड़ा गया है।', en: 'This placement is linked with learning, soft speech, distinction and growing comfort in mid-life.'}
+  text: {mr: 'ही स्थिती विद्या, मृदू वाणी, लौकिक आणि मध्यायुष्यात वाढते सुख यांच्याशी जोडली आहे.', hi: 'इस स्थिति को विद्या, मृदु वाणी, विशिष्टता और मध्य आयु में बढ़ते सुख से जोड़ा गया है।', en: 'This placement is linked with learning, soft speech, distinction and growing comfort in mid-life.'}
   action: *id117
   source: &id124 {work: Saravali, chapter: 29 (Santhanam translation), verses: 7-8, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
 - id: ps.saturn.cancer.2
@@ -1060,7 +1060,7 @@
   polarity: care
   themes: *id116
   part: null
-  text: {mr: 'तसेच राग, अतिश्रम आणि एकटेपणा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही क्रोध, अतिश्रम और अकेलापन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to temper, overwork and isolation.'}
+  text: {mr: 'तसेच राग, अतिश्रम आणि एकटेपणा याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही क्रोध, अतिश्रम और अकेलेपन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to temper, overwork and isolation.'}
   action: *id117
   source: *id126
 - id: ps.saturn.virgo.1
@@ -1132,7 +1132,7 @@
   polarity: care
   themes: *id116
   part: null
-  text: {mr: 'तसेच असत्य, घातक सवयी, राग आणि कठोर शब्द याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही असत्य, हानिकारक आदतें, क्रोध और कठोर वचन पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to untruthfulness, harmful habits, temper and harsh words.'}
+  text: {mr: 'तसेच असत्य, घातक सवयी, राग आणि कठोर शब्द याकडे सातत्याने लक्ष देणे उपयोगी ठरते.', hi: 'साथ ही असत्य, हानिकारक आदतों, क्रोध और कठोर वचनों पर नियमित ध्यान देना उपयोगी रहता है।', en: 'It also asks for steady attention to untruthfulness, harmful habits, temper and harsh words.'}
   action: *id117
   source: *id132
 - id: ps.saturn.pisces.1
@@ -1140,6 +1140,6 @@
   polarity: good
   themes: *id116
   part: null
-  text: {mr: 'ही स्थिती कला, शांतपणा, वाढती संपत्ती, धोरणकौशल्य आणि विनय यांच्याशी जोडली आहे.', hi: 'इस स्थिति को कला, शांति, बढ़ता धन, नीति-कौशल और विनय से जोड़ा गया है।', en: 'This placement is linked with the arts, calmness, growing wealth, policy skill and modesty.'}
+  text: {mr: 'ही स्थिती कला, शांतपणा, वाढती संपत्ती, धोरणकौशल्य आणि विनय यांच्याशी जोडली आहे.', hi: 'इस स्थिति को कला, शांति, बढ़ते धन, नीति-कौशल और विनय से जोड़ा गया है।', en: 'This placement is linked with the arts, calmness, growing wealth, policy skill and modesty.'}
   action: *id117
   source: {work: Saravali, chapter: 29 (Santhanam translation), verses: 23-24, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}

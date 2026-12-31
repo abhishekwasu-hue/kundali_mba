@@ -16,7 +16,7 @@
   polarity: care
   themes: [self]
   part: null
-  text: {mr: 'लग्नेश ६, ८ किंवा १२ व्या स्थानी असल्याने शरीरस्वास्थ्यासाठी नियमित दिनचर्या हवी.', hi: 'लग्नेश के ६, ८ या १२वें भाव में होने से शारीरिक सुख के लिए नियमित दिनचर्या चाहिए।', en: 'The lagna lord in the 6th, 8th or 12th asks for a steady routine to keep physical comfort up.'}
+  text: {mr: 'लग्नेश सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने शरीरस्वास्थ्यासाठी नियमित दिनचर्या हवी.', hi: 'लग्नेश के छठे, आठवें या बारहवें भाव में होने से शारीरिक सुख के लिए नियमित दिनचर्या चाहिए।', en: 'The lagna lord in the 6th, 8th or 12th asks for a steady routine to keep physical comfort up.'}
   action: *id001
   source: {work: BPHS, chapter: 12 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.01.c
@@ -86,7 +86,7 @@
   polarity: care
   themes: [wealth]
   part: null
-  text: {mr: 'धनेश ६, ८ किंवा १२ व्या स्थानी असल्याने लेखी अंदाजपत्रक आणि पैशाबाबत सावधपणा हवा.', hi: 'धनेश के ६, ८ या १२वें भाव में होने से लिखित बजट और धन में सावधानी चाहिए।', en: 'The 2nd lord in the 6th, 8th or 12th asks for a written budget and caution with money.'}
+  text: {mr: 'धनेश सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने लेखी अंदाजपत्रक आणि पैशाबाबत सावधपणा हवा.', hi: 'धनेश के छठे, आठवें या बारहवें भाव में होने से लिखित बजट और धन में सावधानी चाहिए।', en: 'The 2nd lord in the 6th, 8th or 12th asks for a written budget and caution with money.'}
   action: *id002
   source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 1-2, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.02.d
@@ -236,7 +236,7 @@
   polarity: care
   themes: [children]
   part: null
-  text: {mr: 'पंचमेश ६, ८ किंवा १२ व्या स्थानी असल्याने मुले आणि सर्जनशील कामात संयम व पाठिंबा हवा.', hi: 'पंचमेश के ६, ८ या १२वें भाव में होने से संतान और रचनात्मक कार्य में धैर्य व सहयोग चाहिए।', en: 'The 5th lord in the 6th, 8th or 12th asks for patience and support around children and creative work.'}
+  text: {mr: 'पंचमेश सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने मुले आणि सर्जनशील कामात संयम व पाठिंबा हवा.', hi: 'पंचमेश के छठे, आठवें या बारहवें भाव में होने से संतान और रचनात्मक कार्य में धैर्य व सहयोग चाहिए।', en: 'The 5th lord in the 6th, 8th or 12th asks for patience and support around children and creative work.'}
   action: *id005
   source: {work: BPHS, chapter: 16 (Santhanam translation), verses: 1-3, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.05.c
@@ -282,7 +282,7 @@
   polarity: care
   themes: [health]
   part: null
-  text: {mr: 'षष्ठेश १, ६ किंवा ८ व्या स्थानी असल्याने लहान इजांपासून जपावे आणि दिनचर्या पाळावी.', hi: 'षष्ठेश के १, ६ या ८वें भाव में होने से छोटी चोटों से बचें और दिनचर्या रखें।', en: 'The 6th lord in the 1st, 6th or 8th asks you to protect skin and body from small injuries and to keep routines.'}
+  text: {mr: 'षष्ठेश १, ६ किंवा आठव्या स्थानी असल्याने लहान इजांपासून जपावे आणि दिनचर्या पाळावी.', hi: 'षष्ठेश के १, ६ या आठवें भाव में होने से छोटी चोटों से बचें और दिनचर्या रखें।', en: 'The 6th lord in the 1st, 6th or 8th asks you to protect skin and body from small injuries and to keep routines.'}
   action: {mr: नियमित तपासणी आणि शांत व्यायामाची सवय ठेवा., hi: नियमित जाँच और शांत व्यायाम की आदत रखें।, en: Keep a routine check-up and a calm exercise habit.}
   source: {work: BPHS, chapter: 17 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.07.a
@@ -302,7 +302,7 @@
   polarity: care
   themes: [partnership]
   part: null
-  text: {mr: 'सप्तमेश ६, ८ किंवा १२ व्या स्थानी असल्याने जोडीदाराच्या स्वास्थ्याकडे आणि सामायिक दिनचर्येकडे लक्ष द्या.', hi: 'सप्तमेश के ६, ८ या १२वें भाव में होने से साथी के स्वास्थ्य और साझा दिनचर्या पर ध्यान दें।', en: 'The 7th lord in the 6th, 8th or 12th asks you to care for your partner''s wellbeing and your shared routine.'}
+  text: {mr: 'सप्तमेश सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने जोडीदाराच्या स्वास्थ्याकडे आणि सामायिक दिनचर्येकडे लक्ष द्या.', hi: 'सप्तमेश के छठे, आठवें या बारहवें भाव में होने से साथी के स्वास्थ्य और साझा दिनचर्या पर ध्यान दें।', en: 'The 7th lord in the 6th, 8th or 12th asks you to care for your partner''s wellbeing and your shared routine.'}
   action: *id006
   source: {work: BPHS, chapter: 18 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.07.c

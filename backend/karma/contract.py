@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from backend.karma import library, textcheck
 
 
@@ -84,7 +85,7 @@ def _placed_why(rule: dict | None, lang: str) -> str:
         k: i18n.planet(v, lang) if k == "planet" else i18n.sign(v, lang) if k == "sign" else i18n.num(v, lang)
         for k, v in when.items()
     }
-    return template[lang].format(**values)
+    return fill(template[lang], lang, **values)
 
 
 def _localised(source: str, lang: str) -> str:

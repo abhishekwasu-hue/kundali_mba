@@ -1,6 +1,7 @@
 """All nine planets today and the sign changes of the coming year (change order 14, D1.12)."""
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from backend.narrator.transit_section import phrases as themes
 from engine.detailed.gochara import gochara
 
@@ -22,7 +23,7 @@ def build(ctx) -> Section:
             vedha = dash
         elif p["vedha_by"]:
             names = ", ".join(i18n.planet(x, lang) for x in p["vedha_by"])
-            vedha = said["vedha_by"][lang].format(planets=names)
+            vedha = fill(said["vedha_by"][lang], lang, planets=names)
         else:
             vedha = said["vedha_free"][lang]
         bav = p["bav"]

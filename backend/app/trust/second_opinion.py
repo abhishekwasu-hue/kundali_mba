@@ -8,6 +8,7 @@ from functools import cache
 from backend import i18n
 from backend.app.trust.guard import normal
 from backend.findings.scoring import planet_strength
+from backend.i18n.inflect import fill_known
 from backend.karma.contract import MissingGuidance, card
 from engine.models import Chart
 from engine.partb.doshas import kalsarpa, mangal_dosha
@@ -117,10 +118,7 @@ def _practices(ids: list[str], lang: str) -> list[str]:
 
 
 def _say(key: str, lang: str, **values) -> str:
-    text = i18n.t(f"p17So_{key}", lang)
-    for name, value in values.items():
-        text = text.replace("{" + name + "}", str(value))
-    return text
+    return fill_known(i18n.t(f"p17So_{key}", lang), lang, **values)
 
 
 def _result(factor, label, status, strength, cite, explanation, practices=()):

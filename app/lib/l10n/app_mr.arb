@@ -2487,7 +2487,7 @@
    }
   }
  },
- "upd_in_receipt": "{amount} ची पावती तयार आहे (क्रमांक {number}).",
+ "upd_in_receipt": "{amount}ची पावती तयार आहे (क्रमांक {number}).",
  "@upd_in_receipt": {
   "placeholders": {
    "amount": {
@@ -2712,7 +2712,7 @@
  "cpCompare": "दुसऱ्या अहवालाशी तुलना",
  "cpCompareHelp": "दुसरीकडे मिळालेली मूल्ये द्या; जुळणी आणि फरकाचे कारण अहवालात दाखवले जाते.",
  "cpLagnaSign": "लग्न राशी",
- "cpLagnaDegree": "लग्न अंश (० ते ३० च्या आत)",
+ "cpLagnaDegree": "लग्न अंश (० ते ३०च्या आत)",
  "cpNakshatra": "चंद्र नक्षत्र",
  "cpBalanceLord": "जन्मवेळची महादशा",
  "cpNeedLord": "शिल्लक दशेसाठी ग्रह निवडा.",
@@ -3801,7 +3801,7 @@
  "uiNotPartner": "तुम्ही अजून सेवा भागीदार म्हणून सामील झालेले नाही.",
  "changePlace": "ठिकाण बदला",
  "nextFestival": "पुढील सण",
- "festivalsOfYear": "{year} चे सण पाहा",
+ "festivalsOfYear": "{year}चे सण पाहा",
  "@festivalsOfYear": {
   "placeholders": {
    "year": {

@@ -1,8 +1,8 @@
 # C3.3: marriage and family, from the native's chart.
 spouse_judged_from_native_chart: {mr: "जोडीदाराविषयीचे हे वाचन केवळ तुमच्या कुंडलीवरून आहे; जोडीदाराची कुंडली येथे पाहिलेली नाही.", hi: "जीवनसाथी के बारे में यह पठन केवल आपकी कुंडली से है; उनकी कुंडली यहाँ नहीं देखी गई।", en: "This reading about your spouse comes from your chart alone; the spouse's own chart is not read here."}
-place_supporting: {mr: "{name} येथे शुभ प्रभाव अधिक आहे, त्यामुळे नात्याला आधार मिळतो.", hi: "{name} पर शुभ प्रभाव अधिक है, इसलिए रिश्ते को सहारा मिलता है।", en: "The helpful influences are greater on {name}, which supports the bond."}
-place_weakening: {mr: "{name} येथे लक्ष देण्याजोगा प्रभाव आहे; मोकळा संवाद आणि संयम उपयोगी पडतो.", hi: "{name} पर ध्यान देने योग्य प्रभाव है; खुली बातचीत और धैर्य काम आता है।", en: "There is an influence on {name} that asks for care; open talk and patience help."}
-place_neutral: {mr: "{name} येथे दोन्ही बाजूंचे प्रभाव साधारण समान आहेत.", hi: "{name} पर दोनों तरह के प्रभाव लगभग बराबर हैं।", en: "The influences on {name} are much the same on both sides."}
+place_supporting: {mr: "{place}: येथे शुभ प्रभाव अधिक आहे, त्यामुळे नात्याला आधार मिळतो.", hi: "{place} पर शुभ प्रभाव अधिक है, इसलिए रिश्ते को सहारा मिलता है।", en: "The helpful influences are greater on {place}, which supports the bond."}
+place_weakening: {mr: "{place}: येथे लक्ष देण्याजोगा प्रभाव आहे; मोकळा संवाद आणि संयम उपयोगी पडतो.", hi: "{place} पर ध्यान देने योग्य प्रभाव है; खुली बातचीत और धैर्य काम आता है।", en: "There is an influence on {place} that asks for care; open talk and patience help."}
+place_neutral: {mr: "{place}: येथे दोन्ही बाजूंचे प्रभाव साधारण समान आहेत.", hi: "{place} पर दोनों तरह के प्रभाव लगभग बराबर हैं।", en: "The influences on {place} are much the same on both sides."}
 label_seventh_house: {mr: "सातवा भाव", hi: "सातवाँ भाव", en: "the seventh house"}
 label_second_from_ul: {mr: "उपपदापासून दुसरे स्थान", hi: "उपपद से दूसरा स्थान", en: "the second place from the upapada"}
 darakaraka: {mr: "तुमच्या कुंडलीत {planet} दारकारक आहे; जोडीदाराच्या स्वभावात त्याचे गुण दिसू शकतात.", hi: "आपकी कुंडली में {planet} दारकारक है; जीवनसाथी के स्वभाव में उसके गुण दिख सकते हैं।", en: "In your chart {planet} is the significator of the spouse, whose nature may show its qualities."}

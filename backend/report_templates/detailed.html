@@ -63,6 +63,9 @@ tr.marked td:first-child::before { content: "● "; }
 .claim h4 { margin-top: .3em; }
 .sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .net { font-weight: 700; }
+/* the top of a claim box and the name of a side stay with the first card under them */
+.side { font-weight: 700; margin: 0; }
+.side, .domain > p { break-after: avoid; }
 .dense { font-size: {{ "8.6pt" if lang == "en" else "9.6pt" }}; line-height: 1.3; }
 .dense.cols2 { column-count: 2; column-gap: 6mm; }
 .dense.cols3 { column-count: 3; column-gap: 5mm; }
@@ -200,13 +203,13 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
   {{ factor(b) }}
 {% elif b.type == "claim" and (b.label or b.notes or b.against | selectattr("type", "eq", "factor") | list) %}
   {# the order of a domain: verdict, strengths, weak points each with its card #}
-  <div class="claim">
+  <div class="claim domain">
     <h4><span class="badge">{{ statuses[b.status][0] }} {{ b.label or statuses[b.status][1] }}</span>{{ b.title }}</h4>
     <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
     {% for line in b.notes %}<p>{{ line }}</p>{% endfor %}
     {% set shown = [] %}
-    {% if b["for"] %}<b>{{ t("dpSupports") }}</b>{% for r in b["for"] %}{% if b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
-    {% if b.against %}<b>{{ t("dpWeakens") }}</b>{% for r in b.against %}{% if r.type == "factor" %}{{ factor(r) }}{% elif b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
+    {% if b["for"] %}<p class="side">{{ t("dpSupports") }}</p>{% for r in b["for"] %}{% if b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
+    {% if b.against %}<p class="side">{{ t("dpWeakens") }}</p>{% for r in b.against %}{% if r.type == "factor" %}{{ factor(r) }}{% elif b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
   </div>
 {% elif b.type == "claim" and b.dense %}
   {% set shown = [] %}
@@ -226,8 +229,8 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
   <div class="claim">
     <h4><span class="badge">{{ statuses[b.status][0] }} {{ statuses[b.status][1] }}</span>{{ b.title }}</h4>
     <div class="sides">
-      <div><b>{{ t("dpSupports") }}</b>{% for r in b["for"] %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
-      <div><b>{{ t("dpWeakens") }}</b>{% for r in b.against %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
+      <div><p class="side">{{ t("dpSupports") }}</p>{% for r in b["for"] %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
+      <div><p class="side">{{ t("dpWeakens") }}</p>{% for r in b.against %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
     </div>
     <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
   </div>

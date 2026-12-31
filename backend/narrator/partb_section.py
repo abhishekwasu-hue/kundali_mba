@@ -15,6 +15,7 @@ from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, planet_strength
 from backend.findings.windows import window_horizon
+from backend.i18n.inflect import fill
 from backend.narrator import depth_section, guidance
 from backend.narrator.composer import _Composer, capital, fingerprint, window_text
 from backend.narrator.qa import Facts
@@ -57,7 +58,7 @@ class _Writer:
         for key in path:
             node = node[key]
         text = node[self.lang]
-        return text.format(**values) if values else text
+        return fill(text, self.lang, **values) if values else text
 
     def p(self, planet: str) -> str:
         return i18n.planet(planet, self.lang)
@@ -116,7 +117,7 @@ class _Writer:
         meaning = meaning[:1].lower() + meaning[1:] if self.lang == "en" else meaning
         text = phrases()["summary"]["strength"][i][self.lang]
         h = i18n.house(house, self.lang)
-        return self.placed(lord_of(self.chart, house), text.format(h=h, meaning=meaning))
+        return self.placed(lord_of(self.chart, house), fill(text, self.lang, h=h, meaning=meaning))
 
     def birth_line(self) -> str:
         """Without a birth time only what holds all day is named, as in the panchang table below it."""
@@ -167,7 +168,7 @@ class _Writer:
         that placement in brackets."""
         house = guidance.ACTION_HOUSES[area]
         lord, placed, found, text = guidance.house_step(self.chart, house, self.lang, fingerprint(self.chart))
-        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
+        reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
         line = because(text or self.say("summary", "action", area), reason, self.lang)
         if self.trace is not None:
@@ -179,7 +180,7 @@ class _Writer:
         """`text`, then where the planet it turns on stands (change order 11, S10)."""
         base = self.chart.moon_sign if self.chart.time_dependent else self.chart.houses[0].sign
         house = (self.chart.planets[planet].sign - base) % 12 + 1
-        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
+        reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(planet), placed=i18n.house(house, self.lang))  # fmt: skip
         line = because(text, reason, self.lang)
         if self.trace is not None:

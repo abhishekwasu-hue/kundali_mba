@@ -21,20 +21,20 @@ why_vriddha:
   hi: "{planet} वृद्ध अवस्था में है, यानी राशि में अपने अंशों के अनुसार उसका फल धीमी गति से मिलता है।"
   en: "{planet} is in the vriddha (old) age-state, that is, by its degree in the sign its results come slowly."
 why_shadbala:
-  mr: "षड्बळ या सहा प्रकारच्या बळाच्या गणनेत {planet} चे बळ आवश्यक प्रमाणापेक्षा कमी आहे."
+  mr: "षड्बळ या सहा प्रकारच्या बळाच्या गणनेत {planet}चे बळ आवश्यक प्रमाणापेक्षा कमी आहे."
   hi: "षड्बल नाम की छह प्रकार के बल की गणना में {planet} का बल आवश्यक मात्रा से कम है।"
   en: "In the six-fold strength calculation (shadbala), {planet} has less than the required strength."
 why_sav:
-  mr: "{n} भावाला सर्वाष्टकवर्गात {bindus} बिंदू आहेत; साधारण २८ पेक्षा कमी म्हणजे त्या क्षेत्राला आधार कमी."
-  hi: "{n} भाव को सर्वाष्टकवर्ग में {bindus} बिंदु हैं; लगभग २८ से कम यानी उस क्षेत्र को सहारा कम है।"
+  mr: "{n}व्या भावाला सर्वाष्टकवर्गात {bindus} बिंदू आहेत; साधारण २८ पेक्षा कमी म्हणजे त्या क्षेत्राला आधार कमी."
+  hi: "{n}वें भाव को सर्वाष्टकवर्ग में {bindus} बिंदु हैं; लगभग २८ से कम यानी उस क्षेत्र को सहारा कम है।"
   en: "House {n} holds {bindus} Sarvashtakavarga points; fewer than about 28 means this area has less support."
 why_lord:
-  mr: "{n} भावाचा स्वामी {planet} गणनेत कमी बळाचा आहे, म्हणून त्या क्षेत्राला अधिक प्रयत्न लागतात."
-  hi: "{n} भाव का स्वामी {planet} गणना में कम बल वाला है, इसलिए उस क्षेत्र में अधिक प्रयास लगता है।"
+  mr: "{n}व्या भावाचा स्वामी {planet} गणनेत कमी बळाचा आहे, म्हणून त्या क्षेत्राला अधिक प्रयत्न लागतात."
+  hi: "{n}वें भाव का स्वामी {planet} गणना में कम बल वाला है, इसलिए उस क्षेत्र में अधिक प्रयास लगता है।"
   en: "{planet}, the lord of house {n}, has low strength in the calculation, so this area takes more effort."
 why_malefic:
-  mr: "{n} भावात किंवा त्यावर दृष्टी टाकणारे पापग्रह ({planets}) असल्याने त्या क्षेत्रात घर्षण वाढू शकते."
-  hi: "{n} भाव में या उस पर दृष्टि डालने वाले पाप ग्रह ({planets}) होने से उस क्षेत्र में घर्षण बढ़ सकता है।"
+  mr: "{n}व्या भावात किंवा त्यावर दृष्टी टाकणारे पापग्रह ({planets}) असल्याने त्या क्षेत्रात घर्षण वाढू शकते."
+  hi: "{n}वें भाव में या उस पर दृष्टि डालने वाले पाप ग्रह ({planets}) होने से उस क्षेत्र में घर्षण बढ़ सकता है।"
   en: "Malefic planets ({planets}) sit in or look at house {n}, which can add friction in this area."
 why_mangal:
   mr: "मंगळ अशा स्थानात आहे जे मांगलिक नियम गणतो; परंपरांत याविषयी मतभेद आहेत."
@@ -42,26 +42,26 @@ why_mangal:
   en: "Mars stands in a house that the Manglik rule counts; the traditions differ about this."
 why_kalsarpa:
   mr: "सात ग्रहांपैकी सर्व किंवा बहुतेक राहू-केतूच्या एका बाजूला आहेत; ही नंतरच्या परंपरेची संकल्पना आहे."
-  hi: "सात ग्रहों में सब या अधिकतर राहु-केतु की एक ओर हैं; यह बाद की परंपरा की अवधारणा है।"
+  hi: "सात ग्रहों में सब या अधिकतर राहु-केतु के एक ओर हैं; यह बाद की परंपरा की अवधारणा है।"
   en: "All or most of the seven planets lie on one side of Rahu and Ketu, a later-tradition idea."
 why_birth:
   mr: "जन्माच्या क्षणी पंचांगातील ही विशेष स्थिती होती, असे गणनेत आढळते."
   hi: "गणना में पाया गया कि जन्म के क्षण पंचांग की यह विशेष स्थिति थी।"
   en: "The calculation shows that this special condition of the panchang was present at your birth."
 why_sade_sati:
-  mr: "या काळात गोचरीचा शनी तुमच्या चंद्रराशीपासून १२, १ किंवा २ ऱ्या राशीत असतो."
-  hi: "इस अवधि में गोचर का शनि आपकी चंद्र राशि से १२वीं, पहली या दूसरी राशि में रहता है।"
+  mr: "या काळात गोचरीचा शनी तुमच्या चंद्रराशीपासून बाराव्या, पहिल्या किंवा दुसऱ्या राशीत असतो."
+  hi: "इस अवधि में गोचर का शनि आपकी चंद्र राशि से बारहवीं, पहली या दूसरी राशि में रहता है।"
   en: "In this period Saturn moves through the 12th, 1st or 2nd sign from your Moon sign."
 why_ashtama_shani:
   mr: "या काळात गोचरीचा शनी तुमच्या चंद्रराशीपासून आठव्या राशीत असतो."
   hi: "इस अवधि में गोचर का शनि आपकी चंद्र राशि से आठवीं राशि में रहता है।"
   en: "In this period Saturn moves through the 8th sign from your Moon sign."
 why_transit:
-  mr: "{planet} सध्या तुमच्या चंद्रापासून {house} स्थानातून जात आहे; गोचर नियम हे स्थान अनुकूल मानत नाही."
-  hi: "{planet} अभी आपके चंद्र से {house}वें भाव से गुज़र रहा है; गोचर नियम इस भाव को अनुकूल नहीं मानता।"
+  mr: "{planet} सध्या तुमच्या जन्मचंद्रापासून {house}व्या स्थानातून जात आहे; गोचर नियम हे स्थान अनुकूल मानत नाही."
+  hi: "{planet} अभी आपके जन्म के चंद्र से {house}वें भाव से गुज़र रहा है; गोचर नियम इस भाव को अनुकूल नहीं मानता।"
   en: "{planet} is passing through house {house} from your Moon, which the transit rule does not count as helpful."
 why_vedha:
-  mr: "{planet} चे अनुकूल गोचर दुसऱ्या ग्रहाच्या वेधामुळे अडवले गेले आहे."
+  mr: "{planet}चे अनुकूल गोचर दुसऱ्या ग्रहाच्या वेधामुळे अडवले गेले आहे."
   hi: "{planet} का अनुकूल गोचर दूसरे ग्रह के वेध से रुका हुआ है।"
   en: "The helpful transit of {planet} is blocked for now by another planet (called vedha)."
 
@@ -96,7 +96,7 @@ word:
   partly: {mr: "अंशतः: अटी पूर्ण होतात पण बळ कमी आहे, म्हणून फळ हळू किंवा प्रयत्नाने मिळते.", hi: "आंशिक: शर्तें पूरी होती हैं पर बल कम है, इसलिए फल धीरे या प्रयास से मिलता है।", en: "Partly formed: the conditions are met but the strength is low, so results come slowly."}
   not_formed: {mr: "बनत नाही: या योगाच्या अटी पूर्ण होत नाहीत; हा दोष किंवा उणीव नाही.", hi: "नहीं बनता: इस योग की शर्तें पूरी नहीं होतीं; यह कोई दोष या कमी नहीं है।", en: "Not formed: the conditions are not met; this is not a fault or a lack."}
   strong: {mr: "बलवान: योग देणारे ग्रह चांगल्या स्थितीत असल्याने त्याचा आधार स्पष्ट दिसतो.", hi: "बलवान: योग बनाने वाले ग्रह अच्छी स्थिति में हैं, इसलिए सहारा साफ़ दिखता है।", en: "Strong: the planets forming the yoga are well placed, so its support shows clearly."}
-  moderate: {mr: "मध्यम: योगाचा आधार मिळतो, पण तो वापरायला नियमित प्रयत्न लागतो.", hi: "मध्यम: योग का सहारा मिलता है, पर उसे काम में लेने को नियमित प्रयास चाहिए।", en: "Moderate: the yoga gives support, but regular effort is needed to use it."}
+  moderate: {mr: "मध्यम: योगाचा आधार मिळतो, पण तो वापरायला नियमित प्रयत्न लागतो.", hi: "मध्यम: योग का सहारा मिलता है, पर उसे काम में लेने के लिए नियमित प्रयास चाहिए।", en: "Moderate: the yoga gives support, but regular effort is needed to use it."}
   weak: {mr: "सौम्य: योगाचा आधार हलका आहे, म्हणून तो तुमच्या कृतीने वाढवावा लागतो.", hi: "हल्का: योग का सहारा कम है, इसलिए उसे अपने कर्म से बढ़ाना होता है।", en: "Mild: the support of the yoga is light, so your own action has to build on it."}
   sav: {mr: "सर्वाष्टकवर्ग बिंदू: त्या भावाला सर्व ग्रहांकडून मिळणारा आधार; साधारण २८ म्हणजे सरासरी.", hi: "सर्वाष्टकवर्ग बिंदु: उस भाव को सब ग्रहों से मिलने वाला सहारा; लगभग २८ औसत है।", en: "Sarvashtakavarga points: the support a house gets from all planets; about 28 is average."}
   lord_karaka: {mr: "भावेश म्हणजे त्या भावाच्या राशीचा स्वामी ग्रह आणि कारक म्हणजे त्या विषयाचा नैसर्गिक प्रतिनिधी.", hi: "भावेश उस भाव की राशि का स्वामी ग्रह है और कारक उस विषय का स्वाभाविक प्रतिनिधि।", en: "The lord is the planet that rules the house's sign; the karaka is its natural representative."}

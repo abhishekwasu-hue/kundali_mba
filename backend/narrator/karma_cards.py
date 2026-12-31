@@ -13,7 +13,8 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
-from backend.karma import library, textcheck
+from backend.i18n.inflect import fill
+from backend.karma import library
 from backend.karma.contract import MissingGuidance, card
 from backend.narrator import depth_section
 from backend.narrator.career_section import SPECULATION
@@ -80,7 +81,7 @@ class Deck:
         node = phrases()
         for key in path:
             node = node[key]
-        return textcheck.ordinals(node[self.lang].format(**values), self.lang)
+        return fill(node[self.lang], self.lang, **values)
 
     # -- cards ----------------------------------------------------------------------------------------------------
     def chart_why(self, conditions) -> str:
@@ -117,7 +118,7 @@ class Deck:
     def planet_factor(self, planet: str, kind: str) -> dict | None:
         key = _WEAKNESS[kind]
         name = i18n.planet(planet, self.lang)
-        weak = i18n.t("karmaWeakPlanet", self.lang).replace("{planet}", name)
+        weak = fill(i18n.t("karmaWeakPlanet", self.lang), self.lang, planet=name)
         what = self.say(key, "what", p=name, weak=weak)
         m, extra = self.maturity[planet], ""
         if m["weak"]:
@@ -220,7 +221,7 @@ class Deck:
         if years is None or start <= self.today:
             return []
         total = years_of_practice(years, self.today, start)
-        return [i18n.t("karmaExperienceNote", self.lang).replace("{years}", i18n.num(total, self.lang))]
+        return [fill(i18n.t("karmaExperienceNote", self.lang), self.lang, years=i18n.num(total, self.lang))]
 
 
 def unique(cards: list[dict]) -> list[dict]:
