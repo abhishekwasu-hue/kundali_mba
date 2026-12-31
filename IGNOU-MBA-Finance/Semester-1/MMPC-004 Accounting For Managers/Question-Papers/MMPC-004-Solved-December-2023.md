@@ -1,391 +1,871 @@
 # MMPC-004: Accounting for Managers — Solved Paper, December 2023
 
-**Programme:** Master of Business Administration (MBA)
-**Term-End Examination:** December 2023
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+*3 hours · 100 marks · attempt any five of eight questions · all questions carry equal marks (20 each) · weightage 70%*
 
-**Instructions:** (i) Attempt any **five** questions. (ii) All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> Model answers prepared from the IGNOU MMPC-004 study material (Blocks 1–5). All eight questions are answered; the material variance numerical (Q8) has been checked by calculation (the standard mix, missing from the paper, is stated as an assumption).
-
----
-
-## Q1. Explain the following: (a) Concept of conservatism (b) Cost concept (c) Money measurement concept (d) Periodicity concept
-
-### (a) Concept of conservatism (prudence)
-- *"Anticipate no profit, but provide for all possible losses."* When there is uncertainty, the accountant chooses the option that is **least likely to overstate assets and income**.
-- Applications:
-  - closing stock is valued at **cost or net realisable value, whichever is lower**;
-  - **provision for doubtful debts** and for discounts on debtors is created;
-  - contingent liabilities are provided for or disclosed, while contingent gains are not recognised;
-  - intangible assets are amortised and preliminary expenses written off.
-- **Merits:** protects creditors and investors against over-optimistic accounts; adds a margin of safety.
-- **Limitations:**
-  - Excessive conservatism creates **secret reserves** and understates profit, so the accounts no longer show a true and fair view.
-  - It conflicts with consistency, because a lower profit in one year means a higher profit later.
-
-Modern standards (AS 1 / Ind AS) prefer **prudence** in moderation, together with neutrality.
-
-### (b) Cost concept
-- Assets are recorded in the books at the **price paid to acquire them (historical cost)**, not at market value.
-- Cost is the basis for all subsequent accounting of the asset; depreciation is charged on cost, so the book value (cost − accumulated depreciation) need not equal market value.
-- *Example:* land bought for ₹10 lakh remains at ₹10 lakh in the books even if its market value rises to ₹25 lakh.
-- **Merits:** objective and verifiable (supported by invoices), avoids personal bias.
-- **Limitation:** in times of inflation the balance sheet does not show current values; hence the need for inflation/fair-value accounting in some cases (Ind AS permits fair value for certain items).
-
-### (c) Money measurement concept
-Only those transactions and events that can be expressed in money are recorded. Money provides a common unit to add up diverse items (land, stock, cash). **Limitations:** (i) non-monetary facts such as employee skill, management quality, a strike or a dispute among directors are not recorded, though they affect the business; (ii) it assumes the value of money is stable, but inflation changes purchasing power – a rupee of the 1980s is worth far less today, so historical-cost figures across years are not strictly comparable.
-
-### (d) Periodicity (accounting period) concept
-- Although a business is assumed to have an indefinite life (going concern), its life is divided into **short, equal periods** (usually one year — in India the financial year 1 April to 31 March) to measure profit and financial position.
-- Income statements are prepared for the period; the balance sheet is prepared at the end of the period.
-- Needed for taxation, dividend decisions, comparison and timely information to owners and creditors.
-- It gives rise to accruals, prepayments, outstanding expenses and the matching of revenue and expenses of the same period. Listed companies also publish quarterly results.
-
-Source: Block 1, Unit 1 – Introduction to Accounting (1.7 Accounting Framework – accounting concepts and conventions)
-
----
-
-## Q2. What is a Journal? Explain the process of Journalizing and discuss the advantages of using Journal.
-
-### Meaning
-The Journal is the **book of original (prime) entry** in which business transactions are recorded for the first time in **chronological order**, showing the accounts to be debited and credited with amounts and a brief explanation (narration). The word comes from the French *jour* (day). Format: Date | Particulars | L.F. | Debit (₹) | Credit (₹).
-
-### Advantages of a Journal
-1. **Chronological record** – complete date-wise history of transactions.
-2. **Double-entry check** – both aspects (debit and credit) of each transaction are recorded together, reducing errors.
-3. **Narration** explains each transaction – useful for later reference and audit.
-4. **Basis for ledger posting** – ledger folio links entries to accounts.
-5. **Reduces chances of errors and fraud**; easy to locate mistakes.
-6. **Legal evidence** – serves as documentary proof.
-7. Records **unusual transactions** – opening, closing, adjustment and rectification entries.
-
-### Process of journalising
-1. **Identify the transaction** from source documents (invoice, voucher, receipt).
-2. **Identify the accounts involved** – usually two or more.
-3. **Classify the accounts** – personal, real, nominal (traditional) or assets, liabilities, capital, revenue, expenses (modern/accounting-equation approach).
-4. **Apply the rules of debit and credit**:
-   - Personal: debit the receiver, credit the giver.
-   - Real: debit what comes in, credit what goes out.
-   - Nominal: debit all expenses and losses, credit all incomes and gains.
-   - (Modern: increase in assets/expenses – debit; increase in liabilities/capital/income – credit.)
-5. **Record the entry** – date, debit account (with "Dr."), credit account (with "To"), amounts, narration.
-6. **Post to the ledger** and later prepare the trial balance.
-
-### Illustration
-Purchased goods from Ramesh on credit for ₹20,000 (1 April):
-
-| Date | Particulars | L.F. | Dr (₹) | Cr (₹) |
+| Q | Topic | Unit | Type | Asked in how many papers |
 |---|---|---|---|---|
-| Apr 1 | Purchases A/c ... Dr | | 20,000 | |
-| | To Ramesh A/c | | | 20,000 |
-| | *(Being goods purchased on credit)* | | | |
+| 1 (a) | Conservatism concept | U1 | Short theory | 1 of 10 |
+| 1 (b) | Cost concept | U1 | Short theory | 2 of 10 |
+| 1 (c) | Money measurement concept | U1 | Short theory | 3 of 10 |
+| 1 (d) | Periodicity concept | U1 | Short theory | 2 of 10 |
+| 2 | Journal: meaning, process, advantages | U2 | Theory with entries | 2 of 10 |
+| 3 | Marginal costing; difference, utility, limitations | U7 | Theory with small sum | 4 of 10 |
+| 4 | Budget, budgetary control, installation | U10 | Theory | 5 of 10 (installation 3 of 10) |
+| 5 | Annual report; contents; narrative items | U12 | Theory | 7 of 10 (non-audited part 3 of 10) |
+| 6 | DuPont analysis; Altman's Z-score | U14 | Theory with small sums | 3 of 10 each |
+| 7 | Human Resource Accounting as a decision tool | U15 | Theory | 5 of 10 (decision tool 2 of 10) |
+| 8 | Material variances with mix and yield | U11 | Numerical | 4 of 10 (mix and yield 1 of 10) |
 
-Source: Block 1, Unit 2 – Preparation of Books of Accounting (2.2 Analysis of Business Transactions; 2.3 Journal)
+*Table: Counted from the 10 question papers, December 2021 to June 2026.*
 
----
+> **परीक्षेत लिहिताना:** Q1 मध्ये चार छोटे भाग आहेत आणि Q6 मध्ये सूत्रे व छोटी गणिते आहेत, म्हणून हे दोन आधी निवडा. त्यानंतर Q2, Q3, Q4, Q5, Q7 यांतून नीट येणारे तीन घ्या. Q8 मध्ये एक माहिती (प्रमाणित मिश्रण) पेपरमध्ये छापलेली नाही; गृहीत धरून सोडवावे लागते, म्हणून सराव असेल तरच घ्या. वेळ अशी वाटा: पेपर वाचणे १० मिनिटे, पाच उत्तरे × ३३ मिनिटे = १६५ मिनिटे, शेवटची तपासणी ५ मिनिटे; एकूण १८० मिनिटे.
 
-## Q3. What is Marginal Costing? Discuss the differences between Marginal and Absorption costing. Explain the utility and limitations of marginal costing.
+## Q1. Explain the following: (a) Concept of conservation (b) Cost concept (c) Money measurement concept (d) Periodicity concept (हिशेबाचे चार मूलभूत नियम) [20 marks]
 
-### Meanings
-**Absorption (full) costing** charges **all manufacturing costs – variable and fixed** – to products. Fixed production overheads are absorbed using predetermined rates; inventory is valued at full production cost. It is required for external reporting (AS 2).
+> **In short:** These four concepts decide what is recorded, at what value and for which period. They keep accounts careful, provable, simple to add and regular.
 
-**Marginal (variable) costing** charges only **variable costs** to products; **fixed costs are treated as period costs** and written off in full against contribution in the period incurred. Marginal cost = cost of producing one more unit. Key relations: Sales – Variable cost = Contribution; Contribution – Fixed cost = Profit.
+### Introduction
 
-### Differences
-| Basis | Absorption costing | Marginal costing |
+Accounting concepts are basic ideas that all accountants accept. Without them, two accountants could show two different profits for the same shop. "Conservation" in the paper means the **conservatism** (prudence) concept.
+
+```mermaid
+flowchart TD
+    A["Accounting concepts"] --> B["Conservatism: be careful"]
+    A --> C["Cost: price paid"]
+    A --> D["Money measurement: only money facts"]
+    A --> E["Periodicity: fixed periods"]
+```
+
+*Figure: Four concepts in one line each (draw this in the exam)*
+
+### (a) Concept of conservatism (संभाव्य तोटा धरा, संभाव्य नफा धरू नका)
+
+**Rule:** "Anticipate no profit, but provide for all possible losses."
+
+The accountant takes a careful view when the future is not certain.
+
+- A gain is recorded only when it is realised (नफा प्रत्यक्षात मिळाला किंवा मिळणे जवळजवळ नक्की झाले).
+- A likely loss is recorded at once, even if the exact amount is only an estimate.
+
+*Where it is used:*
+
+1. Closing stock is valued at cost or net realisable value (विक्री किंमत वजा विकण्याचा खर्च), whichever is lower.
+2. A provision for doubtful debts (न येण्याची शक्यता असलेल्या उधारीसाठी बाजूला ठेवलेली रक्कम) is made.
+3. A likely loss in a court case is provided for. A likely gain is not recorded.
+
+*Example (hypothetical):* A cloth shop values its stock.
+
+| Item | Cost (₹) | Net realisable value (₹) | Value taken (₹) |
+|---|---|---|---|
+| Shirts | 80,000 | 72,000 | 72,000 |
+| Jeans | 50,000 | 65,000 | 50,000 |
+| **Total** | **1,30,000** | **1,37,000** | **1,22,000** |
+
+The expected loss of ₹8,000 on shirts is recorded. The expected gain of ₹15,000 on jeans is ignored.
+
+*Limitation:* Too much caution is also wrong. It hides the true profit and creates secret reserves (हिशेबात न दाखवलेला लपलेला नफा).
+
+### (b) Cost concept (विकत घेतलेल्या किमतीलाच नोंद करणे)
+
+**Rule:** An asset is recorded at the price paid to get it. This cost is the base for all later accounting.
+
+- The amount shown in the books is the **book value** (वहीत दिसणारी किंमत, बाजारभाव नव्हे). It need not be equal to the market value.
+- Cost does not stay the same for ever. An asset with a limited life is reduced each year by depreciation (वापरामुळे दरवर्षी घटणारी किंमत).
+- Depreciation spreads the cost over the useful life. It does not measure the fall in market price.
+
+*Why cost is used:* It is a fact, proved by a bill. Market value is only an estimate, and two valuers may give two figures.
+
+*Example (hypothetical):* A machine is bought for ₹5,00,000, and its life is 10 years with no scrap value. Depreciation = 5,00,000 ÷ 10 = ₹50,000 a year. After 3 years the book value is 5,00,000 − 1,50,000 = **₹3,50,000**, even if its market price is ₹4,20,000.
+
+*Limitation:* When prices rise fast, old costs do not show today's value of land and buildings.
+
+### (c) Money measurement concept (पैशात मोजता येते तेच लिहायचे)
+
+**Rule:** Only facts that can be expressed in money are recorded.
+
+Money is a common unit. "Five buildings, ten machines and six trucks" cannot be added. But their values in rupees can be added.
+
+*Limitations:*
+
+1. **Important facts are left out.** The health of the managing director, a quarrel between two senior officers, or a rival's better product are not recorded. Yet they affect the business.
+2. **The rupee is taken as stable.** In fact its buying power falls with inflation (महागाई). A rupee of the 1980s bought much more than a rupee today. So figures of different years are not fully comparable.
+
+*Example (hypothetical):* A coaching class loses its best teacher. The number of students may fall next year. No entry is made today, because the loss cannot be measured in money. But the ₹2,00,000 paid to him at the time of leaving is recorded.
+
+### (d) Periodicity concept (धंद्याचे आयुष्य वर्षावर्षांत विभागून निकाल काढणे)
+
+**Rule:** The life of the business is divided into short, equal periods, and results are found for each period.
+
+The true result is known only when the business closes for ever. But owners, banks and the government cannot wait so long. So accounts are prepared for each period, usually one year.
+
+- Companies in India follow the financial year, 1 April to 31 March.
+- Listed companies also publish results every quarter.
+- Managers often use monthly reports.
+
+*Effect on accounts:* Income and expense must be put in the right year. So adjustments are needed for outstanding expenses, prepaid expenses and depreciation.
+
+*Example (hypothetical):* Insurance of ₹12,000 is paid on 1 January for one year. The accounts close on 31 March.
+
+| Part | Working | ₹ |
 |---|---|---|
-| Cost charged to products | Variable + fixed production costs | Only variable costs |
-| Fixed overheads | Absorbed into product cost; part carried in stock | Charged to P&L as period cost |
-| Stock valuation | At full production cost (higher) | At variable cost (lower) |
-| Profit when production > sales | Higher (fixed cost carried forward in stock) | Lower |
-| Profit when sales > production | Lower | Higher |
-| Key measure | Gross profit, net profit | Contribution, P/V ratio, BEP |
-| Under/over-absorption | Arises | Does not arise |
-| Decision-making | Less useful for short-term decisions | Very useful – make or buy, product mix, pricing, key factor, shut-down |
-| Acceptance | Required for financial reporting and tax | Internal management tool |
+| Expense of this year (3 months) | 12,000 × 3 ÷ 12 | 3,000 |
+| Prepaid, for next year (9 months) | 12,000 × 9 ÷ 12 | 9,000 |
+| Check | 3,000 + 9,000 | 12,000 ✔ |
 
-### Utility (advantages) of marginal costing
-1. **Simple and easy to understand.** No arbitrary apportionment or under/over-absorption of fixed overheads.
-2. **Cost control.** Separating fixed and variable costs helps control. Variable costs are controlled by operating managers, and fixed costs by top management through budgets.
-3. **Profit planning and CVP analysis.** Contribution, P/V ratio, break-even point and margin of safety help plan profits at different volumes.
-4. **Decision making.** Marginal costing is especially useful for:
-   - make or buy;
-   - accepting special or export orders below normal price (if price exceeds marginal cost);
-   - choosing the product mix and the optimum mix under a **key (limiting) factor**, ranking by contribution per unit of that factor;
-   - shut-down or continue decisions;
-   - pricing in a depression;
-   - choosing between methods of production.
-5. **Realistic stock valuation in the short run.** Fixed costs are not carried forward in inventory, so profit is not inflated by building up stock.
-6. **Profit moves with sales.** Managers find this easy to interpret, and it prevents manipulation of profit through production levels.
-7. **Responsibility accounting and flexible budgeting** are made easier.
+*Limitation:* The profit of one year is partly an estimate, because the lives of assets and bad debts are only guessed.
 
-*Example:* selling price ₹50, marginal cost ₹30, fixed cost ₹1,00,000. Contribution is ₹20 per unit (P/V ratio 40%). BEP = 1,00,000 ÷ 20 = 5,000 units (₹2,50,000). A special order at ₹35 adds ₹5 per unit of contribution if there is spare capacity.
+### Conclusion
 
-### Limitations of marginal costing
-1. **Separating fixed and variable costs is difficult.** Many costs are semi-variable, and segregation methods (high-low, scatter graph, least squares) are approximate.
-2. **Fixed costs are not always fixed** and variable costs are not always linear. Assumptions of a constant selling price and variable cost per unit may not hold.
-3. **Undervaluation of stock.** Excluding fixed overheads understates inventory and may show losses when production is seasonal. The method is not accepted for external financial reporting (AS 2 / Ind AS 2 require absorption of fixed production overheads).
-4. **Ignores the time factor.** Two jobs with the same marginal cost but different durations look equal, though the longer one consumes more fixed resources.
-5. **Pricing danger.** Prices based only on marginal cost may not recover fixed costs in the long run. This can cause losses or price wars.
-6. **Less useful in capital-intensive industries** where fixed costs dominate, and for long-term decisions.
-7. Sales are emphasised, while production efficiency gets less attention.
+The four concepts work together. Money measurement decides *what* is recorded, cost decides the *value*, periodicity decides the *time*, and conservatism decides how *careful* to be. Because all firms follow them, their accounts can be trusted and compared.
 
-### How marginal costing improves on absorption costing
-Absorption costing charges fixed overheads to products using predetermined rates. This leads to under- or over-absorption, profits that vary with production rather than sales, and misleading unit costs for decisions. Marginal costing removes these distortions and gives contribution-based information for short-term decisions. Management therefore uses marginal costing internally, alongside absorption costing for statutory accounts.
+> **मराठीत समजून घ्या:** भाजीवाली रोज संध्याकाळी हिशेब करते; पूर्ण आयुष्याचा हिशेब शेवटी करत नाही, हा काळाचा नियम. तिने गाडा ८,००० रुपयांना घेतला तर वहीत तीच किंमत राहते. तिचे गोड बोलणे ग्राहक आणते, पण ते पैशात लिहिता येत नाही. उद्या भाव वाढेल म्हणून ती आज नफा लिहीत नाही, पण टोमॅटो खराब होणार असे दिसले तर तो तोटा लगेच धरते.
 
-Source: Block 2, Unit 7 – Absorption and Marginal Costing (7.2 Absorption Costing; 7.3 Marginal Costing; 7.4 Absorption vs Marginal Costing; utility and limitations of marginal costing); Block 3, Unit 9 – CVP Analysis
+<!-- -->
 
----
+> **परीक्षेत लिहिताना:** (१) प्रत्येक भागासाठी नियम, अर्थ, एक आकडेवारीचे उदाहरण आणि एक मर्यादा लिहा. (२) चारही भागांना सारखा वेळ द्या, प्रत्येकी सुमारे ८ मिनिटे. (३) पेपरमध्ये conservation छापले असले तरी conservatism वरच लिहा. नेहमीची चूक: घसारा म्हणजे बाजारभाव कमी होणे असे लिहिणे.
 
-## Q4. What is a Budget? Describe Budgetary Control and discuss the steps involved in installing a Budgetary Control System.
+*📘 Source: Block 1, Unit 1 "Introduction to Accounting" — §1.7.1*
 
-### Budget
-A budget is a **financial and/or quantitative statement**, prepared and approved prior to a defined period, of the policy to be pursued during that period for attaining given objectives (CIMA). It is a plan expressed in numbers – sales, production, cash, capital expenditure, master budget.
+## Q2. What is a Journal? Explain the process of Journalizing and discuss the advantages of using Journal. (व्यवहार पहिल्यांदा लिहायची वही, नोंदीच्या पायऱ्या आणि फायदे) [20 marks]
 
-**Budgetary control** is the establishment of budgets relating the responsibilities of executives to the requirements of policy, and the continuous comparison of actual with budgeted results, either to secure the objective of that policy or to provide a basis for its revision.
+> **In short:** The journal is the first book of accounts. Every transaction is written in it date-wise, with a debit, a credit and a short explanation.
 
-### Significance of budgetary control
-1. **Planning** – forces management to plan ahead and set goals.
-2. **Coordination** – integrates sales, production, purchase and finance budgets.
-3. **Control** – compares actual with budget; deviations are corrected (management by exception).
-4. **Responsibility and accountability** – each manager is responsible for his budget centre.
-5. **Efficient use of resources** and cost reduction.
-6. **Motivation** – targets act as goals; participation in budgeting raises commitment.
-7. **Communication** of plans and policies across the organisation.
-8. **Performance evaluation** – basis for rewards.
-9. Helps avoid cash shortages and plan capital expenditure.
+### Introduction
 
-### Process of installing a budgetary control system
-1. **Define objectives** and organisational responsibilities; prepare an organisation chart.
-2. **Establish budget centres** – departments or sections responsible for budgets.
-3. **Budget committee** – chaired by the CEO with heads of functions; coordinates and approves budgets.
-4. **Budget controller/officer** – administers the system.
-5. **Budget manual** – document setting out procedures, forms, responsibilities and timetable.
-6. **Budget period** – usually one year, broken into months/quarters.
-7. **Determine the key (limiting/principal budget) factor** – e.g., sales demand, raw material, capacity, cash; budgets begin with it.
-8. **Prepare functional budgets** – sales, production, materials, labour, overheads, cash, capital expenditure.
-9. **Prepare the master budget** – budgeted P&L and balance sheet; approval by the board.
-10. **Record actual performance**, compare with budget, report variances, take corrective action, and revise budgets if needed (flexible budgets).
+Accounting begins when a transaction is written down for the first time. This first record is made in the journal. From the journal, the entry later goes to the ledger (प्रत्येक खात्याचे वेगळे पान असलेली वही).
 
-### Control ratios
-These ratios compare actual with budgeted performance; **100% or more is favourable**.
-1. **Efficiency ratio** = (Standard hours for actual output / Actual hours worked) × 100 – shows how efficiently the hours were used.
-2. **Activity ratio** = (Standard hours for actual output / Budgeted hours) × 100 – shows the level of activity achieved compared with budget.
-3. **Capacity ratio** = (Actual hours worked / Budgeted hours) × 100 – shows the extent to which budgeted capacity was used.
-**Relationship:** Activity ratio = Efficiency ratio × Capacity ratio.
+### Meaning of a Journal (व्यवहार पहिल्यांदा लिहायची वही)
 
-**Illustration (IGNOU activity):** A factory produces 2 units per standard hour. Actual output 34,000 units; budgeted output 40,000 units; actual hours 16,000.
-- Standard hours for actual output = 34,000 / 2 = 17,000; budgeted hours = 40,000 / 2 = 20,000.
-- Efficiency ratio = 17,000 / 16,000 × 100 = **106.25%** (favourable)
-- Activity ratio = 17,000 / 20,000 × 100 = **85%** (unfavourable)
-- Capacity ratio = 16,000 / 20,000 × 100 = **80%** (unfavourable)
-- Check: 106.25% × 80% = 85% ✔
-*Comment:* workers were efficient, but only 80% of budgeted hours were worked, so activity fell short – investigate idle capacity (orders, breakdowns, absenteeism).
+The word comes from the French *jour*, which means day. The **journal** (रोजकीर्द — व्यवहार तारखेनुसार पहिल्यांदा लिहायची वही) is the book of original or prime entry. Each transaction is written in date order, before it goes to any other book.
 
-Source: Block 3, Unit 10 – Budgeting and Budgetary Control (10.3 What is a Budget; 10.4 Budgetary Control; 10.5 Classification of Budgets; 10.6 Control Ratios)
+| Date | Particulars | L.F. | Debit (₹) | Credit (₹) |
+|---|---|---|---|---|
+| 2023 Apr 1 | Cash A/c ............ Dr. | 1 | 5,00,000 | |
+| | To Capital A/c | 15 | | 5,00,000 |
+| | (Being business started with cash) | | | |
 
----
+*Table: Format of a journal, with one entry (draw this in the exam)*
 
-## Q5. What is an Annual Report of a Company? List the contents of an annual report and describe the information contained in Narrative items.
+- **Particulars** shows the account debited, the account credited and the narration (व्यवहार का झाला याचे थोडक्यात स्पष्टीकरण).
+- **L.F.** means ledger folio (खातेवहीतील पान क्रमांक). It is filled when the entry is posted to the ledger.
 
-### Annual report
-An **annual report** is the comprehensive document a company publishes every year. It tells shareholders and other stakeholders about its activities, performance, financial position, strategy and governance during the year. It combines audited financial statements with management's narrative, often with graphics. Under the Companies Act, 2013 (Sections 134–136) and the SEBI (LODR) Regulations, 2015, it is sent to members before the Annual General Meeting and placed on the company's website.
+### Process of Journalizing (नोंद करण्याच्या पायऱ्या)
 
-### Contents of an annual report
-The IGNOU text groups the contents into four broad parts:
+```mermaid
+flowchart LR
+    A["1. Read the transaction"] --> B["2. Find the accounts"]
+    B --> C["3. Find their type"]
+    C --> D["4. Apply the rule"]
+    D --> E["5. Write Dr and Cr"]
+    E --> F["6. Write the narration"]
+```
 
-1. **Non-audited information**
-   - (a) **Narrative items:** chairman's statement, directors' report, operating and financial review, corporate governance statement, statement of directors' responsibilities, sustainability report, Management Discussion and Analysis. The auditors' report is also usually placed here.
-   - (b) **Non-narrative items:** financial highlights, five- or ten-year summaries, key ratios, charts, shareholder information, share price data, value-added statements.
-2. **Balance sheet**, with schedules.
-3. **Profit and loss account (statement of profit and loss).**
-4. **Cash flow statement.**
+*Figure: Steps in journalizing (draw this in the exam)*
 
-The audited statements are accompanied by **notes to accounts** (significant accounting policies and explanatory notes) and the **auditor's report**. Consolidated financial statements are included where the company has subsidiaries. Other items: corporate information, notice of AGM, BRSR, secretarial audit report, CSR report.
+1. **Find the accounts.** Read the transaction and find the two or more accounts in it.
+2. **Find the type of each account.** It may be personal (व्यक्ती किंवा संस्था यांचे), real (मालमत्तेचे) or nominal (खर्च-उत्पन्नाचे).
+3. **Apply the golden rule** from the table below.
+4. **Write the debit line.** Put the date, the account name with "Dr." and the amount in the debit column.
+5. **Write the credit line.** On the next line write "To", the account name and the amount in the credit column.
+6. **Write the narration** in brackets. Then draw a line to close the entry.
 
-### Information contained in narrative items
-1. **Chairman's statement.**
-   - A personal overview of the year: economic and industry conditions, main achievements, corporate activities, strategy, research, labour relations, financial performance and future goals and prospects.
-   - It is not mandatory and is sometimes issued separately.
-2. **Directors' (Board's) report** (Section 134). It supplements the financial statements with information needed for a full appreciation of the company's activities:
-   - principal activities and a fair review of the business and its prospects;
-   - financial results, recommended dividend, transfer to reserves;
-   - information on sale, purchase or valuation of assets;
-   - employee statistics and managerial remuneration;
-   - names of directors and their interests;
-   - political or charitable donations and CSR;
-   - energy conservation, technology absorption, foreign exchange earnings and outgo;
-   - related-party contracts, risk management and internal financial controls.
-3. **Operating and financial review.** A formal, structured explanation of performance.
-   - The *operating review* covers operating results, profit and dividends.
-   - The *financial review* covers capital structure, treasury policy, liquidity and borrowings.
-4. **Statement of corporate governance.**
-   - Procedures and compliance, board composition and independence, committees, meetings, remuneration, shareholder information.
-   - Compliance with best practice under SEBI LODR.
-   - Good governance lowers agency costs and the cost of capital and raises firm value and reputation.
-5. **Auditor's report.**
-   - The independent auditor's opinion, addressed to the shareholders, on whether the financial statements give a true and fair view.
-   - Includes key audit matters and CARO observations. Banks and creditors rely on it.
-6. **Statement of directors' responsibilities.** The directors confirm that:
-   - applicable accounting standards were followed;
-   - policies were applied consistently and prudent judgements made;
-   - proper accounting records were maintained and assets safeguarded;
-   - accounts were prepared on a going-concern basis;
-   - internal financial controls are adequate and laws complied with.
+| Type of account | Debit (नावे) | Credit (जमा) |
+|---|---|---|
+| Personal | The receiver | The giver |
+| Real | What comes in | What goes out |
+| Nominal | All expenses and losses | All incomes and gains |
 
-   This is the Directors' Responsibility Statement under **Section 134(5)** of the Companies Act, 2013. *(The study material cites Section 135(5); 134(5) is the correct reference.)*
-7. **Sustainability report / Business Responsibility and Sustainability Report (BRSR).** The economic, environmental and social impacts of the company's activities: energy, emissions, water, waste, employees, community. The BRSR is mandatory for the top 1,000 listed companies.
-8. **Management Discussion and Analysis (MD&A).**
-   - Industry structure and developments, opportunities and threats.
-   - Segment and product-wise performance, outlook, risks and concerns.
-   - Internal control systems, discussion of financial and operational performance with key ratios.
-   - Human resources and industrial relations.
+*Table: The three golden rules*
 
-### Significance of narrative items
-- They explain the "why" behind the numbers.
-- They show strategy, risks, governance quality and management credibility.
-- They provide non-financial and ESG information that investors increasingly use.
+### Advantages of using a Journal (रोजकीर्द ठेवल्याने काय सोपे होते)
 
-Because they are not audited, they should be read critically and cross-checked against the audited statements and the notes.
+1. **Date-wise record.** All transactions are kept in the order of their dates. Any old transaction can be found quickly.
+2. **Complete information in one place.** The debit, the credit and the reason for one transaction are together.
+3. **Fewer errors.** The debit and credit are decided once, at the start. For example, it settles whether a bicycle bought is goods or an asset.
+4. **No omission.** One part of a transaction cannot easily be left out or written twice.
+5. **Easy posting.** The ledger can be written later, at a convenient time, from the journal.
+6. **The reason is not forgotten.** The narration explains the entry even after many years. This helps the auditor.
 
-Source: Block 4, Unit 12 – Understanding Annual Reports (12.1 Introduction; 12.2 Contents of Annual Report – non-audited information: narrative and non-narrative items)
+*Limitation:* A big firm has hundreds of transactions a day. One journal then becomes too long. So the firm keeps special books, such as a cash book, a purchases book and a sales book. The journal is then used only for special entries.
 
----
+### Example
 
-## Q6. Explain the following: (a) DuPont Analysis (b) Altman's Z-score model
+*Hypothetical:* Meena starts a stationery shop. First decide the accounts and the rules.
 
-### (a) Altman's Z-score
-Edward Altman (1968) studied failed and non-failed US manufacturing companies and, using **multiple discriminant analysis**, combined five ratios into a single score to **predict bankruptcy** (financial distress) about two years in advance.
+| Transaction (April 2023) | Debit, and why | Credit, and why |
+|---|---|---|
+| 1: Started business with cash ₹2,00,000 | Cash: comes in | Capital: owner is the giver |
+| 3: Bought goods from Ravi on credit ₹40,000 | Purchases: expense | Ravi: he is the giver |
+| 8: Sold goods for cash ₹25,000 | Cash: comes in | Sales: income |
+| 10: Paid Ravi ₹39,000 in full settlement | Ravi: receiver | Cash: goes out; Discount received: gain |
+| 30: Paid rent ₹6,000 | Rent: expense | Cash: goes out |
 
-**Z = 1.2 X₁ + 1.4 X₂ + 3.3 X₃ + 0.6 X₄ + 1.0 X₅**
-- X₁ = Working capital / Total assets (liquidity)
-- X₂ = Retained earnings / Total assets (cumulative profitability, age)
-- X₃ = EBIT / Total assets (operating productivity of assets)
-- X₄ = Market value of equity / Book value of total liabilities (solvency cushion)
-- X₅ = Sales / Total assets (asset turnover)
+**Journal of Meena Stationery**
 
-**Interpretation:**
-| Z-score | Zone |
+| Date | Particulars | L.F. | Debit (₹) | Credit (₹) |
+|---|---|---|---|---|
+| Apr 1 | Cash A/c ............ Dr. | 1 | 2,00,000 | |
+| | To Capital A/c | 2 | | 2,00,000 |
+| | (Being business started with cash) | | | |
+| Apr 3 | Purchases A/c ............ Dr. | 3 | 40,000 | |
+| | To Ravi's A/c | 4 | | 40,000 |
+| | (Being goods bought on credit) | | | |
+| Apr 8 | Cash A/c ............ Dr. | 1 | 25,000 | |
+| | To Sales A/c | 5 | | 25,000 |
+| | (Being goods sold for cash) | | | |
+| Apr 10 | Ravi's A/c ............ Dr. | 4 | 40,000 | |
+| | To Cash A/c | 1 | | 39,000 |
+| | To Discount Received A/c | 6 | | 1,000 |
+| | (Being Ravi paid in full settlement) | | | |
+| Apr 30 | Rent A/c ............ Dr. | 7 | 6,000 | |
+| | To Cash A/c | 1 | | 6,000 |
+| | (Being rent paid for April) | | | |
+| | **Total** | | **3,11,000** | **3,11,000** |
+
+*Check:* 2,00,000 + 40,000 + 25,000 + 40,000 + 6,000 = ₹3,11,000 on both sides ✔
+
+The entry of 10 April has one debit and two credits. It is called a **compound entry** (एकाच नोंदीत दोनपेक्षा जास्त खाती).
+
+### Conclusion
+
+The journal gives a clear, date-wise and complete first record of business. The process is simple when the type of account and its rule are known. A correct journal makes the ledger and the final accounts correct.
+
+> **मराठीत समजून घ्या:** रोजकीर्द म्हणजे धंद्याची रोजनिशी. दुकानदार दिवसभरात जे घडते ते आधी एका वहीत तारखेनुसार लिहितो आणि मग प्रत्येक ग्राहकाच्या पानावर नेतो. प्रत्येक व्यवहारात एक खाते नावे आणि दुसरे जमा होते. भाडे रोख दिले तर भाडे हा खर्च, म्हणून तो नावे; रोख बाहेर गेली, म्हणून ती जमा. खाली कारण लिहिले की सहा महिन्यांनीही ती नोंद का केली हे कळते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) रोजकीर्दीचा पाच रकान्यांचा नमुना आणि तीन नियमांचा तक्ता द्या. (२) किमान तीन नोंदी रकमेसह लिहा; प्रत्येक नोंदीखाली "Being..." ने सुरू होणारे स्पष्टीकरण द्या. (३) नेहमीची चूक: "To" नावे बाजूच्या खात्यापुढे लिहिणे, आणि उधारीच्या खरेदीत रोख खाते घेणे.
+
+*📘 Source: Block 1, Unit 2 "Preparation of Books of Accounts" — §2.2.2, §2.3–2.3.2*
+
+## Q3. What is Marginal Costing? Discuss the differences between Marginal and Absorption costing. Explain the utility and limitations of marginal costing. (फक्त बदलता खर्च वस्तूवर टाकून निर्णय घेणे) [20 marks]
+
+> **In short:** Marginal costing charges only variable cost to a product. Fixed cost is charged to the year. It is very useful for short-run decisions but not for published accounts.
+
+### Introduction
+
+Should a shop accept a low-price order? Should it make a part or buy it? The full cost often gives a wrong answer to such questions. Marginal costing helps, because it separates the cost that changes from the cost that does not.
+
+### Meaning of Marginal Costing (एक नग जास्त बनवला तर किती खर्च वाढतो यावर आधारित पद्धत)
+
+**Marginal cost** is the extra cost of making one more unit. It is made up of direct material, direct labour and variable overheads (उत्पादनाबरोबर बदलणारे इतर खर्च). **Marginal costing** is a technique in which only variable costs (उत्पादनाबरोबर वाढणारा-घटणारा खर्च) are charged to the product. Fixed cost (उत्पादन कमी-जास्त झाले तरी तेवढाच राहणारा खर्च) is written off in full in the same period.
+
+- Contribution (विक्रीतून बदलता खर्च वजा जाता उरणारी रक्कम) = Sales − Variable cost
+- Profit = Contribution − Fixed cost
+- P/V ratio (शंभर रुपयांच्या विक्रीतून किती योगदान मिळते) = Contribution ÷ Sales × 100
+
+```mermaid
+flowchart LR
+    S["Sales"] --> V["Less variable cost"]
+    V --> C["Contribution"]
+    C --> F["Less fixed cost"]
+    F --> P["Profit"]
+```
+
+*Figure: Flow of marginal costing (draw this in the exam)*
+
+*Main features:*
+
+1. All costs are divided into fixed and variable.
+2. Stock is valued at variable cost only.
+3. Products are compared by contribution, not by net profit.
+
+### Differences between Marginal and Absorption costing (दोन पद्धतींतील फरक)
+
+In **absorption costing**, both fixed and variable costs are charged to the product.
+
+| Basis | Marginal costing | Absorption costing |
+|---|---|---|
+| Cost charged to product | Variable only | Fixed and variable |
+| Fixed overheads | Charged fully in the same period | Part is carried forward in stock |
+| Stock value | Lower, at variable cost | Higher, at full cost |
+| Key figure | Contribution | Gross profit |
+| Profit depends on | Sales only | Production and sales |
+| Sharing of fixed cost | Not needed | Needed; it uses estimates |
+| Main use | Short-run decisions and control | Financial statements |
+
+*Table: Marginal costing and absorption costing (draw this in the exam)*
+
+**How profits differ:**
+
+- Production more than sales (stock rises): absorption costing shows more profit.
+- Production less than sales (stock falls): marginal costing shows more profit.
+- Production equal to sales: both profits are the same, if costs do not change.
+
+### Example
+
+*Hypothetical:* A bag maker sells at ₹200. Variable cost is ₹120 and fixed cost is ₹60,000 a year. Normal output is 2,000 bags, so fixed cost is ₹30 per bag. This year it makes 2,000 bags and sells 1,500.
+
+| Particulars | Marginal costing (₹) | Absorption costing (₹) |
+|---|---|---|
+| Sales: 1,500 × 200 | 3,00,000 | 3,00,000 |
+| Less: Cost of bags sold | 1,500 × 120 = 1,80,000 | 1,500 × 150 = 2,25,000 |
+| Balance | 1,20,000 (contribution) | 75,000 |
+| Less: Fixed cost | 60,000 | Already included |
+| **Profit** | **60,000** | **75,000** |
+| Closing stock: 500 bags | 500 × 120 = 60,000 | 500 × 150 = 75,000 |
+
+*Check:* Difference in profit = 75,000 − 60,000 = ₹15,000. Fixed cost inside closing stock = 500 × 30 = ₹15,000 ✔
+
+### Utility of marginal costing (कोणत्या निर्णयांत ही पद्धत कामी येते)
+
+1. **Volume of production.** It shows how profit changes at each level of output.
+2. **Product mix** (कोणती वस्तू किती बनवायची). When capacity is limited, products with better contribution are chosen.
+3. **Make or buy.** Buy the part if the outside price is lower than the marginal cost of making it.
+4. **Special orders.** In the above case there is spare capacity. A school offers ₹140 for each of 200 extra bags. The full cost is ₹150, so the order looks bad. But the extra profit is 200 × (140 − 120) = **₹4,000**. The order should be accepted.
+5. **Shut down or continue.** In a slump, continue as long as the price is above marginal cost. The contribution pays a part of the fixed cost.
+6. **Method of manufacture.** Hand work and machine work can be compared by their marginal cost.
+7. **Cost control.** Variable costs are watched by the shop floor, and fixed costs by top management.
+
+### Limitations of marginal costing (ही पद्धत कुठे कमी पडते)
+
+1. **Difficult division.** Many costs, such as electricity and telephone, are partly fixed and partly variable.
+2. **Not suitable everywhere.** In contracts and long jobs, fixed cost is large and work remains incomplete for months.
+3. **Stock is undervalued.** So it is not accepted for published accounts.
+4. **Danger in pricing.** If prices are based only on marginal cost for long, fixed cost may never be recovered.
+5. **Ignores time.** Two products with the same contribution may need very different machine hours.
+6. **Assumptions may fail.** Selling price and variable cost per unit may change at high output.
+
+### Conclusion
+
+Marginal costing is simple and strong for short-run decisions, because it looks only at costs that change. It cannot replace absorption costing in published accounts. A wise manager uses both, and makes sure that prices cover the full cost in the long run.
+
+> **मराठीत समजून घ्या:** मेस चालवणाऱ्या बाईंचे भाडे आणि स्वयंपाक्याचा पगार ठरलेला असतो. एका जादा डब्यासाठी फक्त धान्य, भाजी आणि इंधन लागते, समजा ४० रुपये. कोणी ५५ रुपयांत २० डबे मागितले आणि स्वयंपाकघरात वेळ असेल, तर प्रत्येक डब्यामागे १५ रुपये उरतात. पण सगळे डबे ५५ ला विकले तर भाडे आणि पगार निघणार नाहीत. हाच या पद्धतीचा फायदा आणि हीच मर्यादा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) योगदानाची दोन सूत्रे आणि फरकाचा तक्ता नक्की द्या. (२) छोटे गणित करून दोन नफ्यांतील फरक शिल्लक मालातील स्थिर खर्चाएवढा आहे हे दाखवा. (३) उपयोग आणि मर्यादा वेगळ्या शीर्षकांखाली लिहा. नेहमीची चूक: विशेष मागणीचा निर्णय पूर्ण खर्चावरून घेणे.
+
+*📘 Source: Block 2, Unit 7 "Absorption and Marginal Costing" — §7.2–7.5, §7.7, §7.9–7.10*
+
+## Q4. What is a Budget? Describe Budgetary Control and discuss the steps involved in installing a Budgetary Control System. (आकड्यांतील योजना, तिच्यावर आधारित नियंत्रण आणि ते सुरू करण्याच्या पायऱ्या) [20 marks]
+
+> **In short:** A budget is a plan in figures for a future period. Budgetary control prepares budgets, compares actual results with them and takes action. It is installed in eight steps.
+
+### Introduction
+
+A plan without control is only a wish. The budget gives the plan. Budgetary control checks whether the plan is being followed.
+
+### Meaning of a budget (पुढील काळाची आकड्यांत लिहिलेली योजना)
+
+A **budget** is a plan expressed in quantity, in money or in both, for a specific future period, usually one year. Its main features are:
+
+1. It is prepared in advance and follows the long-term goals of the organisation.
+2. It relates to a definite future period.
+3. It is written in figures.
+4. Separate functional budgets (प्रत्येक विभागाची वेगळी योजना) are joined into one master budget (सर्व विभागांच्या योजना एकत्र केलेली).
+
+A *capital budget* plans big projects and machines. An *operating budget* plans day-to-day sales, production and cost.
+
+### What budgetary control means (योजनेशी प्रत्यक्षाची तुलना करून चूक सुधारणे)
+
+**Budgetary control** is a system of controlling the business through budgets. It has three parts:
+
+1. **Prepare** the various budgets and fix responsibility for each.
+2. **Compare** actual performance with the budget continuously.
+3. **Act or revise.** Correct the weak performance, or revise the budget when conditions change.
+
+| Basis | Budget | Budgetary control |
+|---|---|---|
+| What it is | A plan in figures | A system that uses this plan |
+| Time | Made before the period starts | Works before, during and after the period |
+| Purpose | Sets the target | Keeps the work near the target |
+
+*Table: Budget and budgetary control*
+
+*Benefits of budgetary control:*
+
+- **Coordination:** sales, production and finance work on one common plan.
+- **Fixed responsibility:** each head answers for his own budget.
+- **Cost control:** waste and losses are seen in time.
+- **Motivation:** people work towards clear targets.
+- **Evaluation:** the budget is a yardstick (मोजमापाचा आधार) for judging managers.
+
+The system must not become rigid. It should leave room for a manager's own ideas.
+
+### Steps in installing a budgetary control system (ही पद्धत सुरू करण्याच्या पायऱ्या)
+
+Before starting, management should ask four questions. What is likely to happen? What can be made to happen? What objectives must be achieved? What are the limits, and how can they be reduced? Then it takes these steps.
+
+```mermaid
+flowchart TD
+    A["1. Organisation and manual"] --> B["2. Controller and committee"]
+    B --> C["3. Budget period"]
+    C --> D["4. Key factor"]
+    D --> E["5. Forecast"]
+    E --> F["6. Functional and master budgets"]
+    F --> G["7. Fixed or flexible"]
+    G --> H["8. Compare, act, revise"]
+```
+
+*Figure: Steps in installing budgetary control (draw this in the exam)*
+
+1. **Organisation and budget manual.** The duties and powers of each executive are fixed. They are written in a budget manual (कोणी, काय, कधी करायचे हे सांगणारी पुस्तिका) with the forms to be used.
+2. **Budget controller and committee.** The chief executive is finally responsible, but a budget controller runs the system. The heads of production, sales, finance, personnel and purchase form a budget committee. The controller is its chairman.
+3. **Budget period.** Usually one year. A seasonal industry may budget season-wise. An industry with long projects may budget for four or five years.
+4. **Key factor.** The key factor (कंपनीची वाढ अडवणारी मुख्य गोष्ट) limits the activity of the firm. Its budget is made first, and the others follow it.
+5. **Forecast.** Likely future conditions are estimated. A forecast says what may happen; a budget is a target that management commits to achieve.
+6. **Prepare the budgets.** Work starts with the sales budget. Production, cost and cash budgets come next. All are joined in the master budget.
+7. **Choose fixed or flexible.** A fixed budget is for one level of activity. A flexible budget (प्रत्यक्ष उत्पादनाप्रमाणे खर्च बदलणारी योजना) adjusts to the actual level.
+8. **Compare, act and revise.** Actual results are reported against the budget. Differences are corrected, or the budget is revised.
+
+| Industry | Key factor |
 |---|---|
-| Above 2.99 | Safe zone – low probability of failure |
-| 1.81 – 2.99 | Grey zone – uncertain; needs watching |
-| Below 1.81 | Distress zone – high probability of bankruptcy |
+| Motor cars | Sales demand |
+| Aluminium | Power |
+| Petroleum refinery | Supply of crude oil |
+| Hydel power | Monsoon |
 
-*Illustration:* X₁ = 0.20, X₂ = 0.30, X₃ = 0.15, X₄ = 1.20, X₅ = 1.10 → Z = 0.24 + 0.42 + 0.495 + 0.72 + 1.10 = **2.975** (grey zone, close to safe).
-**Uses:** credit appraisal by banks, investment screening, early warning for management, auditors' going-concern assessment. **Limitations:** developed for US manufacturing firms; coefficients may not suit Indian firms, service companies or private firms (modified Z′ and Z″ models exist); relies on accounting data that can be manipulated.
+*Table: Key factors in different industries (from the book)*
 
-### (b) Du Pont Analysis
-Developed by the Du Pont Company (1920s), it breaks down return ratios into their components to show the **drivers of profitability**.
+### Example
 
-**ROA (ROI) = Net profit margin × Total asset turnover = (PAT/Sales) × (Sales/Total assets)**
+*Hypothetical:* Budget report of a small factory for April.
 
-**ROE (three-step) = Net profit margin × Asset turnover × Equity multiplier**
-= (PAT / Sales) × (Sales / Total assets) × (Total assets / Equity)
+| Item | Budget (₹) | Actual (₹) | Difference (₹) |
+|---|---|---|---|
+| Sales | 10,00,000 | 9,50,000 | 50,000 (A) |
+| Material | 4,00,000 | 4,30,000 | 30,000 (A) |
+| Wages | 2,00,000 | 1,95,000 | 5,000 (F) |
+| Overheads | 2,50,000 | 2,50,000 | Nil |
+| **Profit** | **1,50,000** | **75,000** | **75,000 (A)** |
 
-The **five-step** version further splits margin into tax burden (PAT/PBT), interest burden (PBT/EBIT) and operating margin (EBIT/Sales).
+*(A) means adverse (नफा कमी करणारा फरक); (F) means favourable (नफा वाढवणारा फरक).*
 
-*Illustration:* Sales ₹1,000 crore, PAT ₹80 crore, total assets ₹800 crore, equity ₹400 crore.
-Net margin = 8%; asset turnover = 1.25 times; equity multiplier = 2.0.
-ROE = 8% × 1.25 × 2.0 = **20%** (check: 80/400 = 20% ✔).
+Profit fell to half. The sales head must explain ₹50,000 and the purchase or production head ₹30,000. Without a budget, the owner would only know that profit is low. He would not know why.
 
-**Significance:** shows whether high ROE comes from profitability (pricing, cost control), efficiency (asset use) or leverage (borrowing – which adds risk); helps compare firms (e.g., a retailer with low margin but high turnover vs a jeweller with high margin and low turnover); helps management target the weak component. **Limitations:** based on book values; leverage-driven ROE may hide risk; seasonal factors distort asset figures.
+### Conclusion
 
-Source: Block 4, Unit 14 – Comparative, Common-size and Trend Analysis (14.6 DuPont Analysis; 14.7 Using Financial Ratios to Predict Failure – Altman's Z-score)
+A budget sets the target, and budgetary control keeps the work close to it. The system succeeds only with a clear organisation, the support of top management and the right key factor. It should guide managers, not tie their hands.
 
----
+> **मराठीत समजून घ्या:** लग्नाच्या खर्चाची यादी आधीच बनवतात: मंडप, जेवण, कपडे यांना किती. ही यादी म्हणजे अंदाजपत्रक. लग्नाची तयारी चालू असताना प्रत्यक्ष खर्च यादीशी जुळवतात. जेवणाचा खर्च वाढत असेल तर कपड्यांचा कमी करतात; हे नियंत्रण. प्रत्येक खर्चाची जबाबदारी घरातल्या एका माणसाकडे असते, तशीच कंपनीत ती विभागप्रमुखाकडे असते.
 
-## Q7. What is Human Resource Accounting? How can it be used as a management decision tool?
+<!-- -->
 
-### Meaning
-Human Resource Accounting is the process of **identifying, measuring and reporting the investment in and value of human resources** of an organisation to internal and external users (American Accounting Association, 1973). Conventional accounting treats expenditure on recruitment, training and development as expenses, so the most valuable asset – people – does not appear in the balance sheet. HRA tries to correct this.
+> **परीक्षेत लिहिताना:** (१) आठ पायऱ्यांची आकृती त्याच क्रमाने काढा. (२) अंदाजपत्रक आणि अंदाजपत्रकीय नियंत्रण यांतील फरक तक्त्यात दाखवा. (३) मुख्य अडथळा ठरवणाऱ्या घटकाची किमान दोन उदाहरणे द्या. नेहमीची चूक: forecast आणि budget एकच आहेत असे लिहिणे; पहिला फक्त अंदाज, दुसरे ठरवलेले ध्येय.
 
-**Approaches/models:**
-- *Cost-based* – historical cost (Brummet, Flamholtz and Pyle), replacement cost (Likert, Flamholtz), opportunity cost (Hekimian and Jones – competitive bidding).
-- *Value-based* – present value of future earnings (**Lev and Schwartz, 1971**), reward valuation/stochastic model (Flamholtz, 1972), Morse's net benefit model (1973), Hermanson's unpurchased goodwill method.
-In India, BHEL (1973–74) was the pioneer; Infosys, SAIL, ONGC, NTPC and others disclosed HR values (Infosys used Lev & Schwartz). Disclosure is voluntary in India.
+*📘 Source: Block 3, Unit 10 "Budgeting and Budgetary Control" — §10.3–10.5*
 
-### HRA as a management decision tool
-Wealth maximisation requires proper allocation of resources, which requires quantification; without it, decisions about intangible human resources may be sub-optimal.
+## Q5. What is an Annual Report of a Company? List the contents of an annual report and describe the information contained in Narrative items. (कंपनीचा वर्षाचा अहवाल, त्यातील भाग आणि शब्दांत लिहिलेली माहिती) [20 marks]
 
-1. **Investment decisions** – HRA information in financial form influences investors, creditors and banks when assessing a company's performance (especially for knowledge-based firms where people are the main asset). Managers can treat training and development as investments and compare expected returns, e.g., whether to train existing staff or hire trained staff.
-2. **Human resource planning** – HRA provides a **cost matrix** for recruitment, selection, training and development; helps choose the best selection process, plan manpower, manage internal staffing, turnover and layoffs. It shows the cost of attrition (lost investment and replacement cost), supporting retention programmes.
-3. **Performance management** – HRA measures investments in recruitment, hiring, orientation, training and integration, providing inputs for **replacement cost** and for evaluating performance; supports decisions on training, career development and layoffs.
-4. **Return on human capital** – ratios such as revenue per employee, value added per employee, ROI on training.
-5. **Compensation and reward decisions** – value of employees helps design pay and retention bonuses.
-6. **Layoff/retrenchment and restructuring decisions** – shows the loss of human asset value, not just salary savings.
-7. **Mergers and acquisitions** – valuation of the acquired company's human capital.
-8. **Budgeting and control** – HR budgets and variance analysis.
-9. **Social reporting and investor relations** – shows the company's commitment to people.
+> **In short:** An annual report describes a company's work and finances for one year. Its narrative items are the parts in words, such as the chairman's statement and the directors' report.
 
-### Limitations
-No accepted standard or legal requirement; difficulty in measuring value objectively (value is subjective and known mainly to the immediate work group); people are not owned and can leave; risk of manipulation; cost of the system; empirical evidence on its decision usefulness is still unclear.
+### Introduction
 
-Source: Block 5, Unit 15 – Human Resource Accounting (15.1–15.2 Approaches; 15.3 HRA as Management Decision Tool – 15.3.1 Investment Decisions, 15.3.2 Human Resource Planning, 15.3.3 Performance Management System)
+Lakhs of people may own shares in one company, but they cannot visit its office. The annual report brings the information to them. It has figures and also words that explain the figures.
 
----
+### Meaning of an Annual Report (कंपनीच्या वर्षभराच्या कामाचा व पैशाचा हिशेब)
 
-## Q8. The following information contains cost, material mix and yield data for production of a compound ABC: Standard price: Raw material A ₹2 per kg, Raw material B ₹10 per kg; Standard yield: 90%. The actual cost, mix and output are as follows: Used: 2,200 kgs of A costing ₹4,650; 800 kgs of B costing ₹7,850. Output: 2,850 kgs of compound ABC. Calculate material cost variance, material price variance, material wage (usage) variance, material mix variance and material yield variance.
+An **annual report** is a yearly document that describes a company's operations, its financial performance for the year and its financial position at the year end. It is sent to shareholders before the annual general meeting (सभासदांची वार्षिक सभा). In India it is governed by the Companies Act, 2013. Listed companies also follow SEBI's LODR Regulations.
 
-**Note on data:** The question paper does not state the **standard mix** of A and B, which is needed for the mix and yield variances. The usual version of this problem uses a standard mix of **A 75% : B 25%**, and that assumption is made below. "Material wage variance" in the question is a misprint for **material usage variance**.
+*Who uses it:* shareholders, banks, employees, suppliers, the government and analysts.
 
-**Standard data (assumed mix):**
+### Contents of an Annual Report (अहवालातील चार भाग)
 
-- A: 75% at ₹2 per kg; B: 25% at ₹10 per kg.
-- Standard yield 90%.
-- Standard cost per kg of input = 0.75 × 2 + 0.25 × 10 = ₹4.00.
-- Standard cost per kg of output = 4 ÷ 0.90 = ₹4.444.
+```mermaid
+flowchart TD
+    A["Annual report"] --> B["1. Non-audited information"]
+    A --> C["2. Financial statements"]
+    A --> D["3. Notes to accounts"]
+    A --> E["4. Accounting policies"]
+```
 
-**Actual data:**
+*Figure: Four parts of an annual report (draw this in the exam)*
 
-- A 2,200 kg costing ₹4,650; B 800 kg costing ₹7,850.
-- Total input 3,000 kg; actual cost ₹12,500.
-- Output 2,850 kg.
+| Part | What it contains |
+|---|---|
+| **1. Non-audited information** (लेखापरीक्षकाने न तपासलेली माहिती) | Narrative items (in words) and non-narrative items (highlights, shareholder information) |
+| **2. Financial statements** | Balance sheet, statement of profit and loss, cash flow statement |
+| **3. Notes to accounts** (आकड्यांमागचा तपशील) | Depreciation, inventories, revenue, fixed assets and capital, directors' pay, earnings per share |
+| **4. Accounting policies** (हिशेबासाठी निवडलेले नियम) | Methods chosen for stock, depreciation, revenue and so on |
 
-**Step 1 – Standard quantity (SQ) for actual output**
+*Table: Contents of an annual report*
 
-- Input required for 2,850 kg of output = 2,850 ÷ 0.90 = 3,166.67 kg.
-- A = 3,166.67 × 75% = **2,375 kg**; B = 3,166.67 × 25% = **791.67 kg**.
+The *non-narrative items* are financial highlights of five or ten years, highlights of the year, and shareholder information such as meeting and dividend dates.
 
-**Step 2 – Revised standard quantity (RSQ)**
+### Information contained in Narrative items (शब्दांत लिहिलेल्या आठ भागांत काय असते)
 
-Actual total input of 3,000 kg in the standard mix: A = 2,250 kg; B = 750 kg.
+**Narrative items** are written mostly in sentences. They give the background, the reasons and the plans behind the figures. The book gives eight items.
 
-**Working table**
+1. **Chairman's statement.** It is a personal letter to shareholders.
+    - It covers the main achievements, the strategy, industry conditions and future goals.
+    - It is not compulsory. It is usually positive in tone, so it must be read with care.
+2. **Directors' report.** Section 134 of the Companies Act, 2013 requires it.
+    - It covers the main activities, a review of business, results and dividend (नफ्यातून सभासदांना दिलेला वाटा).
+    - It also covers changes in assets, employees and the names of directors.
+3. **Operating and financial review.** It has two parts.
+    - The *operating review* explains sales, costs, profit and dividend.
+    - The *financial review* explains capital structure (कर्ज व मालकांचा पैसा यांचे प्रमाण), borrowing and treasury policy (कंपनीची रोख व चलन सांभाळण्याचे धोरण).
+4. **Corporate governance report** (कंपनी किती पारदर्शक चालते याची माहिती). It gives board members, independent directors, committees, meetings and attendance. Good governance builds trust with investors and lenders.
+5. **Auditor's report.** An independent auditor says whether the accounts give a true and fair view (कंपनीची खरी स्थिती). A qualified report (काही बाबींवर आक्षेप असलेला अहवाल) is a warning to the reader.
+6. **Statement of directors' responsibilities.** The directors confirm five main things:
+    - accounting standards were followed;
+    - policies were used consistently and judgements were careful;
+    - proper records were kept and assets were protected;
+    - accounts were made on a going concern basis (धंदा पुढेही चालू राहणार असे धरून);
+    - internal financial controls and systems for obeying laws were working.
+7. **Sustainability report.** It shows the effect of the company on the economy, environment and society: energy, water, waste and community work. For the top 1,000 listed companies, SEBI requires the BRSR, the Business Responsibility and Sustainability Report.
+8. **Management Discussion and Analysis (MD&A)** (व्यवसायाची स्थिती व धोके व्यवस्थापनाच्या शब्दांत). It moves from the economy to the industry and then to the company. It covers opportunities, threats, segment results, outlook, risks and internal control.
+
+*Note:* The book lists the auditor's report here only because it is a written section. It is the auditor's own opinion, not the management's.
+
+### How a reader should use the narrative items (हा भाग कसा वाचायचा)
+
+- Look for **reasons**. Why did profit rise or fall?
+- Look for **risks and plans** in the MD&A, because the accounts show only the past.
+- **Compare** this year's words with last year's promises.
+- **Check** each claim with the audited figures and the notes.
+
+### Example
+
+*Hypothetical:* A tractor company's report for the year.
+
+| Narrative item | What it says | What the reader learns |
+|---|---|---|
+| Chairman's statement | "Sales crossed ₹500 crore" | Growth is the main message |
+| MD&A | Demand depends on a good monsoon | The main risk |
+| Directors' report | No dividend this year | Cash is being kept for a new plant |
+| Auditor's report | Slow recovery from dealers is pointed out | Some debts may be doubtful |
+
+The chairman's statement alone looks very good. The other items show the risks. So all of them should be read together.
+
+### Conclusion
+
+The annual report is the main link between a company and its owners. The statements show the result, and the narrative items tell the story behind it. They are useful for judging plans, risks and management, but they must be checked with the audited accounts.
+
+> **मराठीत समजून घ्या:** शाळेच्या प्रगतिपुस्तकात गुण असतात आणि शेजारी शिक्षकांचा शेरा असतो. गुण कमी का झाले, मूल कशात चांगले आहे, पुढे काय करायचे हे शेऱ्यातून कळते. वार्षिक अहवालातही तसेच आहे: आकडे म्हणजे गुण आणि शब्दांत लिहिलेले भाग म्हणजे शेरा. फक्त एक फरक आहे. इथे बहुतेक शेरा कंपनी स्वतःबद्दल लिहिते, म्हणून तो आकड्यांशी पडताळून पाहावा लागतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) आधी चार भागांची आकृती काढा, मग शब्दांत लिहिलेले आठ भाग क्रमाने लिहा. (२) प्रत्येक भागात कोणती माहिती असते ते दोन ओळींत द्या; फक्त नावे पुरेशी नाहीत. (३) नेहमीची चूक: आर्थिक ठळक आकडे किंवा सभासदांची माहिती यांना narrative मध्ये टाकणे. ते non-narrative भागात येतात.
+
+*📘 Source: Block 4, Unit 12 "Understanding Annual Report" — §12.1–12.2*
+
+## Q6. Explain the following: (a) DuPont Analysis (b) Altman's Z-score model (मालकांचा परतावा कशामुळे; दिवाळखोरीचा आधीच इशारा) [20 marks]
+
+> **In short:** DuPont analysis splits return on equity into margin, asset use and debt to show its cause. The Z-score joins five ratios to warn of bankruptcy.
+
+### Introduction
+
+One ratio alone tells only a small part of the story. DuPont and Altman both join several ratios. The first explains the owners' return, and the second warns about failure.
+
+### (a) DuPont Analysis (मालकांचा परतावा तीन कारणांत विभागणे)
+
+#### Meaning
+
+**Return on equity (ROE)** (मालकांच्या पैशावर मिळालेला नफा) is the most important ratio for shareholders. The DuPont company of the USA first broke ROE into three parts. This shows *why* ROE is high, low or changing.
+
+**ROE = Net profit margin × Total asset turnover × Equity multiplier**
+
+ROE = (PAT ÷ Sales) × (Sales ÷ Total assets) × (Total assets ÷ Equity)
+
+```mermaid
+flowchart TD
+    R["ROE"] --> N["Net profit margin"]
+    R --> T["Total asset turnover"]
+    R --> M["Equity multiplier"]
+    N --> N1["PAT ÷ Sales"]
+    T --> T1["Sales ÷ Total assets"]
+    M --> M1["Total assets ÷ Equity"]
+```
+
+*Figure: Three parts of ROE (draw this in the exam)*
+
+1. **Net profit margin** shows profitability (प्रत्येक रुपयाच्या विक्रीतून किती नफा). It improves with better prices or lower costs.
+2. **Total asset turnover** shows efficiency (मालमत्ता वापरून किती विक्री केली). It improves when idle assets are reduced.
+3. **Equity multiplier** shows financial leverage (कर्जाच्या आधाराने मालकांचा परतावा वाढवणे). A high figure means more debt and more risk.
+
+#### Example
+
+*Hypothetical, ₹ lakh:* Both firms have sales of 1,000 and total assets of 800. Firm A has PAT 80 and equity 400. Firm B has PAT 40 and equity 200.
+
+| Part | Firm A | Firm B |
+|---|---|---|
+| Net profit margin | 80 ÷ 1,000 = 8% | 40 ÷ 1,000 = 4% |
+| Total asset turnover | 1,000 ÷ 800 = 1.25 | 1,000 ÷ 800 = 1.25 |
+| Equity multiplier | 800 ÷ 400 = 2 | 800 ÷ 200 = 4 |
+| **ROE (product)** | 8% × 1.25 × 2 = **20%** | 4% × 1.25 × 4 = **20%** |
+| Check: PAT ÷ Equity | 80 ÷ 400 = 20% ✔ | 40 ÷ 200 = 20% ✔ |
+
+**Answer:** Both give 20%, but Firm A is better. Its return comes from a good profit margin. Firm B earns only half the margin and depends on heavy debt. If its sales fall, the interest must still be paid, so its owners carry more risk.
+
+#### Uses and limits
+
+- *Uses:* It shows management where to act: margin, asset use or debt. It explains the difference between two firms with the same ROE. It also joins the profit statement and the balance sheet in one formula.
+- *Limits:* It depends on accounting figures and year-end balances. It does not measure risk or the cost of equity.
+
+> **मराठीत समजून घ्या:** रिक्षावाल्याची कमाई तीन कारणांनी वाढू शकते: प्रत्येक फेरीत जास्त पैसे उरणे, दिवसाला जास्त फेऱ्या, किंवा कर्ज काढून दुसरी रिक्षा घेणे. पहिली दोन कारणे चांगली, तिसऱ्यात हप्त्याचा धोका असतो. कंपनीतही तसेच आहे. म्हणून मालकांचा परतावा फक्त किती वाढला हे न पाहता तो कशामुळे वाढला हे पाहावे.
+
+### (b) Altman's Z-score model (पाच गुणोत्तरांवरून दिवाळखोरीचा इशारा)
+
+#### Meaning
+
+Edward Altman (1968) studied **66 US manufacturing companies**: 33 had gone bankrupt and 33 had not. He tested 22 ratios with a statistical method called Multiple Discriminant Analysis (बुडणाऱ्या व टिकणाऱ्या कंपन्या वेगळ्या करणारी सांख्यिकी पद्धत). He kept the best five and gave each a weight (महत्त्वानुसार दिलेला आकडा). The total is the Z-score.
+
+**Z = 1.2 X1 + 1.4 X2 + 3.3 X3 + 0.6 X4 + 1.0 X5**
+
+| Ratio | Formula | What it measures |
+|---|---|---|
+| X1 | Working capital ÷ Total assets | Liquidity (देणी लगेच देण्याची ताकद) |
+| X2 | Retained earnings ÷ Total assets | Profits saved over the years |
+| X3 | EBIT ÷ Total assets | Earning power of assets |
+| X4 | Market value of equity ÷ Total liabilities | Safety for lenders |
+| X5 | Sales ÷ Total assets | Sales made from assets |
+
+*Table: Five ratios of the Z-score. Retained earnings (वाटप न करता कंपनीत ठेवलेला नफा); EBIT (व्याज व कर वजा करण्याआधीचा नफा)*
+
+| Z-score | Zone | Meaning |
+|---|---|---|
+| Above 2.99 | Safe | Low chance of failure |
+| 1.81 to 2.99 | Grey | Cannot say clearly; watch the firm |
+| Below 1.81 | Distress | High chance of bankruptcy |
+
+*Table: Decision zones (draw this in the exam)*
+
+Three points help to read the formula:
+
+- X3 has the highest weight, because a firm survives only if its assets earn enough.
+- A young firm has low retained earnings, so its X2 is low. New firms fail more often.
+- A firm with regular losses sees its current assets shrink, so its X1 falls.
+
+#### Example
+
+*Hypothetical company, ₹ lakh:* total assets 500; working capital 100; retained earnings 150; EBIT 60; market value of equity 300; total liabilities 300; sales 550.
+
+| Ratio | Working | Value | Weight | Value × weight |
+|---|---|---|---|---|
+| X1 | 100 ÷ 500 | 0.20 | 1.2 | 0.240 |
+| X2 | 150 ÷ 500 | 0.30 | 1.4 | 0.420 |
+| X3 | 60 ÷ 500 | 0.12 | 3.3 | 0.396 |
+| X4 | 300 ÷ 300 | 1.00 | 0.6 | 0.600 |
+| X5 | 550 ÷ 500 | 1.10 | 1.0 | 1.100 |
+| **Z-score** | Total | | | **2.756** |
+
+**Answer:** Z = 2.76. It lies between 1.81 and 2.99, so the company is in the grey zone and must be watched. The weak point is X3. If EBIT rises to 100, X3 becomes 0.20 and Z becomes 3.02, which is just inside the safe zone.
+
+#### Uses and limits
+
+- *Uses:* Banks use it before giving loans. Investors and managers use it as an early warning.
+- *Limits:* It is based on old US manufacturing data. It depends on honest accounts and cannot foresee sudden shocks such as fraud.
+- *Revised model:* For non-manufacturing firms, the Z″ model uses only four ratios and drops X5.
+
+> **मराठीत समजून घ्या:** डॉक्टर रक्तदाब, साखर, वजन असे अनेक तपास एकत्र पाहून आजाराचा धोका सांगतात. Z-score तसेच काम करतो: पाच गुणोत्तरे एकत्र करून कंपनीच्या तब्येतीचा एक आकडा देतो. २.९९ च्या वर धोका कमी, १.८१ च्या खाली धोका जास्त, आणि मधे असेल तर नक्की सांगता येत नाही, म्हणून सतत लक्ष ठेवावे लागते.
+
+### Conclusion
+
+DuPont answers "Where does the owners' return come from?" The Z-score answers "Will this firm survive?" Used together, they give lenders, investors and managers a fuller picture of the company.
+
+> **परीक्षेत लिहिताना:** (१) DuPont ची तीन फांद्यांची आकृती काढा. (२) Z-score ची पाचही वजने (1.2, 1.4, 3.3, 0.6, 1.0) आणि 1.81 व 2.99 या मर्यादा अचूक लिहा. (३) दोन्ही भागांना सारखा वेळ द्या, प्रत्येकी सुमारे १६ मिनिटे. नेहमीची चूक: X4 मध्ये भागभांडवलाची बाजारातील किंमत न घेता वहीतील किंमत घेणे.
+
+*📘 Source: Block 4, Unit 14 "Comparative, Common Size, and Trend Statement" — §14.6–14.7*
+
+## Q7. What is Human Resource Accounting? How can it be used as a management decision tool? (कर्मचाऱ्यांचे मूल्य पैशात मोजून निर्णय कसे घ्यायचे) [20 marks]
+
+> **In short:** HRA measures the cost and value of employees in money. Managers use these figures to decide on investment, manpower planning, performance, training and pay.
+
+### Introduction
+
+**Human Resource Accounting (HRA)** gives a money value to the people of a firm. In a bank, a hospital or an IT company, the real wealth is the skill of the people. But normal accounts show machines as assets and people only as expenses. HRA tries to correct this.
+
+### Meaning of Human Resource Accounting (कर्मचाऱ्यांना मालमत्ता मानून त्यांचे मूल्य मोजणे)
+
+The American Accounting Association describes **HRA** as the process of identifying and measuring data about human resources and communicating this information to interested parties. So it has three steps: identify, measure and communicate.
+
+*Basic idea:*
+
+- Normal accounting treats recruitment and training as revenue expenditure (त्याच वर्षीच्या नफ्यातून पूर्ण वजा होणारा खर्च).
+- HRA treats it as capital expenditure (अनेक वर्षे फायदा देणारा खर्च). It is written off slowly over the years of expected service.
+
+*Two groups of methods:*
+
+| Approach | Question asked | Models |
+|---|---|---|
+| Cost-based (कर्मचाऱ्यावर किती खर्च झाला) | What did we spend on people? | Historical cost, replacement cost, opportunity cost, standard cost |
+| Value-based (कर्मचारी पुढे किती कमावून देईल) | What will people give us in future? | Lev and Schwartz, Flamholtz, Morse, Hermanson |
+
+*Table: Two approaches to measuring human resources*
+
+### HRA as a management decision tool (कर्मचाऱ्यांच्या आकड्यांवरून कोणते निर्णय सुधारतात)
+
+The goal of a firm is wealth maximisation (मालकांची संपत्ती जास्तीत जास्त वाढवणे). For this, money must be put to its best use, and this needs figures. Without figures, spending on people may be too little or in the wrong place. HRA gives these figures.
+
+```mermaid
+flowchart TD
+    H["HRA information"] --> I["Investment decisions"]
+    H --> P["Human resource planning"]
+    H --> M["Performance management"]
+    H --> T["Training and development"]
+    H --> C["Compensation management"]
+```
+
+*Figure: Five uses of HRA in decisions (draw this in the exam)*
+
+1. **Investment decisions.** Investors and banks judge a company better when it reports the value of its people. This matters most when outsiders know less than insiders. HR information in money terms influences them more than information in words.
+2. **Human resource planning** (किती व कसे कर्मचारी लागतील हे आधी ठरवणे). HRA gives a cost table for recruitment. It helps to choose the best selection method. It also helps in decisions on transfers, employee turnover (कर्मचारी नोकरी सोडून जाणे) and layoffs.
+3. **Performance management system** (ध्येय ठरवून कामाची नियमित तपासणी). HRA adds up the cost of recruiting, hiring, orientation and training. This gives the replacement cost (गेलेल्या माणसाच्या जागी नवा तयार करण्याचा खर्च) at each level. It supports decisions on promotion, career development and layoffs.
+4. **Training and development.** HRA measures the cost and the expected return of each training programme. Management can then choose the best one. If training does not help one person, the money can be used for others with more potential.
+5. **Compensation management** (पगार, भत्ते व बक्षिसे ठरवणे). Pay can be linked to the value of a person to the firm. The pay structure becomes fair and open. HRA data is also used in wage revision.
+
+### Example
+
+*Hypothetical:* A company must choose one of two training programmes.
+
+| Programme | Cost (₹) | Benefit per year (₹) | Years | Total benefit (₹) | Net gain (₹) |
+|---|---|---|---|---|---|
+| A: Classroom course | 4,00,000 | 1,50,000 | 4 | 6,00,000 | **2,00,000** |
+| B: On-the-job coaching | 3,00,000 | 1,40,000 | 3 | 4,20,000 | **1,20,000** |
+
+- Total benefit = Benefit per year × Years. Net gain = Total benefit − Cost.
+- Programme A costs more, but its net gain is higher. So management should choose A (the time value of money is ignored here).
+
+Without HRA figures, the manager may choose B only because it is cheaper.
+
+### Limitations to remember (HRA वापरताना येणाऱ्या अडचणी)
+
+1. There is no single accepted method, so figures of two firms cannot be compared.
+2. The value of an employee is known mostly to his own work group, and it is subjective (व्यक्तीनुसार बदलणारे मत).
+3. People are not owned by the firm. They can leave at any time.
+4. The book notes that research has not yet fully proved that HRA improves decisions.
+
+In India HRA is voluntary. BHEL is commonly cited as the first Indian company to report it, in the 1970s. Infosys has also reported such values. *(Not in the IGNOU book — addition.)*
+
+### Conclusion
+
+HRA changes the view of employees from a cost to an investment. It gives managers figures for planning, training, performance and pay. The figures are estimates, so they should support good judgement and not replace it.
+
+> **मराठीत समजून घ्या:** शेतकरी बैलजोडी घेताना ती किती वर्षे काम देईल याचा विचार करतो, फक्त आजची किंमत पाहत नाही. कंपनीने कर्मचाऱ्यावर केलेला खर्चही तसाच असतो; प्रशिक्षित माणूस अनेक वर्षे फायदा देतो. त्याचे मूल्य पैशात कळले तर कोणाला शिकवायचे, कोणाला बढती द्यायची आणि किती पगार द्यायचा हे ठरवणे सोपे होते. अनुभवी माणूस गेला तर किती नुकसान होते तेही कळते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) व्याख्येत identify, measure, communicate हे तीन शब्द हवेत. (२) पाच उपयोगांची आकृती काढा आणि प्रत्येक उपयोगात कोणता निर्णय घेता येतो ते लिहा. (३) नेहमीची चूक: Lev and Schwartz वगैरे पद्धतींवर पाने भरणे. इथे मुख्य प्रश्न निर्णयासाठी होणारा उपयोग हा आहे.
+
+*📘 Source: Block 5, Unit 15 "Human Resource Accounting" — §15.1–15.5*
+
+## Q8. The following information contains cost, material mix and yield data for production of a compound ABC. Calculate material cost variance, material price variance, material wage variance, material mix variance and material yield variance. (दोन माल मिसळून बनवलेल्या वस्तूच्या खर्चातील फरक शोधणे) [20 marks]
+
+**The case (as given in the paper):**
+
+| Standard data | |
+|---|---|
+| Raw material A | ₹2 per kg |
+| Raw material B | ₹10 per kg |
+| Standard yield | 90% |
+
+| Actual data | |
+|---|---|
+| Used: raw material A | 2,200 kg costing ₹4,650 |
+| Used: raw material B | 800 kg costing ₹7,850 |
+| Output | 2,850 kg of compound ABC |
+
+> **In short:** With an assumed standard mix of 75% A and 25% B, cost variance is ₹166.67 (F). Price is adverse by ₹100, and usage is favourable by ₹266.67.
+
+### Introduction
+
+When two materials are mixed, the cost can differ for three reasons. The price may change, the mix may change, or the output may change. The variances below separate these reasons.
+
+### Two points about the question (प्रश्नातील छपाईच्या दोन अडचणी)
+
+1. **The standard mix is not given in the paper.** It is needed for every variance except the price variance. So this answer **assumes a standard mix of A 75% and B 25%** (3 : 1). It is close to the actual mix of 73% and 27%. This assumption must be written in the exam.
+2. **"Material wage variance" is a misprint.** Wages belong to labour. The word should be **usage** variance.
+
+The IGNOU book covers cost, price and usage variances. Mix and yield variances are not in the IGNOU book — addition.
+
+### Formulae (सर्व सूत्रे एका ठिकाणी)
+
+```mermaid
+flowchart TD
+    C["Material cost variance"] --> P["Price variance"]
+    C --> U["Usage variance"]
+    U --> M["Mix variance"]
+    U --> Y["Yield variance"]
+```
+
+*Figure: How the five variances are linked (draw this in the exam)*
+
+| Variance | Formula |
+|---|---|
+| Cost (एकूण खर्चातील फरक) | (SQ × SP) − (AQ × AP) |
+| Price (दरामुळे पडलेला फरक) | (AQ × SP) − (AQ × AP) |
+| Usage (माल कमी-जास्त वापरल्याचा फरक) | (SQ × SP) − (AQ × SP) |
+| Mix (मिश्रणाचे प्रमाण बदलल्याचा फरक) | (RSQ × SP) − (AQ × SP) |
+| Yield (अपेक्षेपेक्षा कमी-जास्त माल तयार झाल्याचा फरक) | (SQ × SP) − (RSQ × SP) |
+
+- **SQ** = standard quantity for the actual output.
+- **RSQ** = revised standard quantity: actual total input divided in the standard mix.
+- **AQ** = actual quantity. **SP** and **AP** = standard and actual price.
+- (F) = favourable (नफा वाढवणारा फरक); (A) = adverse (नफा कमी करणारा फरक).
+
+### Step 1: Find SQ and RSQ (प्रमाणित वजन काढणे)
+
+| Item | Working | Total (kg) | A: 75% (kg) | B: 25% (kg) |
+|---|---|---|---|---|
+| SQ: input needed for actual output | 2,850 ÷ 0.90 | 3,166.67 | 2,375.00 | 791.67 |
+| RSQ: actual input in standard mix | 2,200 + 800 | 3,000 | 2,250 | 750 |
+| AQ: actual input | Given | 3,000 | 2,200 | 800 |
+
+### Step 2: Working table (सर्व उत्तरे या तक्त्यातून निघतात)
 
 | Material | SQ × SP (₹) | RSQ × SP (₹) | AQ × SP (₹) | AQ × AP (₹) |
 |---|---|---|---|---|
-| A | 2,375 × 2 = 4,750.00 | 2,250 × 2 = 4,500 | 2,200 × 2 = 4,400 | 4,650 |
-| B | 791.67 × 10 = 7,916.67 | 750 × 10 = 7,500 | 800 × 10 = 8,000 | 7,850 |
+| A at ₹2 | 4,750.00 | 4,500 | 4,400 | 4,650 |
+| B at ₹10 | 7,916.67 | 7,500 | 8,000 | 7,850 |
 | **Total** | **12,666.67** | **12,000** | **12,400** | **12,500** |
 
-**Variances** (F = favourable, A = adverse)
+### Step 3: Calculate the variances
 
-1. **Material Cost Variance (MCV)** = SQ × SP − AQ × AP = 12,666.67 − 12,500 = **₹166.67 (F)**
-2. **Material Price Variance (MPV)** = AQ × (SP − AP) = 12,400 − 12,500 = **₹100 (A)**
-   - A: 4,400 − 4,650 = ₹250 (A)
-   - B: 8,000 − 7,850 = ₹150 (F)
-3. **Material Usage (Quantity) Variance (MUV)** = SP × (SQ − AQ) = 12,666.67 − 12,400 = **₹266.67 (F)**
-   - A: (2,375 − 2,200) × 2 = ₹350 (F)
-   - B: (791.67 − 800) × 10 = ₹83.33 (A)
-4. **Material Mix Variance (MMV)** = SP × (RSQ − AQ) = 12,000 − 12,400 = **₹400 (A)**
-   - A: (2,250 − 2,200) × 2 = ₹100 (F)
-   - B: (750 − 800) × 10 = ₹500 (A)
-   - More of the costlier material B was used than the standard mix allows.
-5. **Material Yield Variance (MYV)** = SP × (SQ − RSQ) = 12,666.67 − 12,000 = **₹666.67 (F)**
-   - Alternatively: (actual output − standard output from actual input) × standard cost per kg of output = (2,850 − 2,700) × 4.444 = ₹666.67 (F).
+| Variance | Substitution | Answer |
+|---|---|---|
+| (i) Material cost variance | 12,666.67 − 12,500 | **₹166.67 (F)** |
+| (ii) Material price variance | 12,400 − 12,500 | **₹100 (A)** |
+| (iii) Material usage variance | 12,666.67 − 12,400 | **₹266.67 (F)** |
+| (iv) Material mix variance | 12,000 − 12,400 | **₹400 (A)** |
+| (v) Material yield variance | 12,666.67 − 12,000 | **₹666.67 (F)** |
 
-**Checks**
+**Material-wise details**
 
-- MMV + MYV = −400 + 666.67 = 266.67 = MUV ✓
-- MPV + MUV = −100 + 266.67 = 166.67 = MCV ✓
+| Variance | A (₹) | B (₹) | Total (₹) |
+|---|---|---|---|
+| Price | 4,400 − 4,650 = 250 (A) | 8,000 − 7,850 = 150 (F) | 100 (A) |
+| Usage | 4,750 − 4,400 = 350 (F) | 7,916.67 − 8,000 = 83.33 (A) | 266.67 (F) |
+| Mix | 4,500 − 4,400 = 100 (F) | 7,500 − 8,000 = 500 (A) | 400 (A) |
+| Yield | 4,750 − 4,500 = 250 (F) | 7,916.67 − 7,500 = 416.67 (F) | 666.67 (F) |
 
-**Interpretation**
+### Step 4: Check (ताळा — बेरीज जुळते का)
 
-- Prices paid were slightly above standard for A and below standard for B.
-- The mix was richer in costly B, which is adverse.
-- But yield was better than standard: 2,850 kg against an expected 2,700 kg. This more than offset the adverse items.
+| Check | Working | Result |
+|---|---|---|
+| Price + Usage = Cost | −100 + 266.67 | 166.67 (F) ✔ |
+| Mix + Yield = Usage | −400 + 666.67 | 266.67 (F) ✔ |
+| Yield, second way: extra output × standard cost per kg | (2,850 − 2,700) × 400 ÷ 90 | 666.67 (F) ✔ |
 
-*(All figures verified by calculation.)*
+*Working for the second way:*
 
-Source: Block 3, Unit 11 – Variance Analysis (11.4 Direct Material Variances – cost, price, usage, mix and yield)
+- Expected output = 3,000 × 90% = 2,700 kg.
+- Standard cost of 100 kg of input = 75 × 2 + 25 × 10 = ₹400. It gives 90 kg of output.
+- Standard cost per kg of output = 400 ÷ 90 = ₹4.4444.
+
+**Final answer:** Cost variance ₹166.67 (F); price variance ₹100 (A); usage variance ₹266.67 (F); mix variance ₹400 (A); yield variance ₹666.67 (F). All except the price variance depend on the assumed mix of 75 : 25.
+
+### What the result tells (या फरकांवरून काय कळते)
+
+| Variance | Possible cause | Who should explain |
+|---|---|---|
+| Price: A adverse, B favourable | A was bought at a higher rate; B was bought at a good rate | Purchase manager |
+| Mix: adverse | More of the costly material B was used | Production manager |
+| Yield: favourable | 150 kg extra output; less loss in the process | Production manager gets credit |
+
+The gain in yield is bigger than the loss in mix. Perhaps the extra B improved the quality of the mixture. So management should study whether the new mix is better, before blaming anyone.
+
+### Conclusion
+
+The total variance of ₹166.67 looks small, but it hides larger movements. The mix cost ₹400 more, and the better yield saved ₹666.67. This is why the total must always be divided.
+
+> **मराठीत समजून घ्या:** लाडू करताना बेसन स्वस्त आणि तूप महाग. ठरलेल्या प्रमाणापेक्षा तूप जास्त घातले तर खर्च वाढतो; हा मिश्रणाचा फरक. पण तूप जास्त असल्यामुळे लाडू फुटले नाहीत आणि अपेक्षेपेक्षा जास्त लाडू हाती आले; हा तयार मालाचा फरक. बेसनाचा दर वाढला तर तो दराचा फरक. तिन्ही वेगळे पाहिले तरच जास्त तूप घालणे फायद्याचे होते की नाही हे ठरवता येते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) पहिल्याच ओळीत गृहीत धरलेले ७५ : २५ प्रमाण आणि wage म्हणजे usage हे स्पष्ट लिहा. (२) चार रकान्यांचा तक्ता आधी पूर्ण करा; पाचही उत्तरे त्यातून फक्त वजाबाकीने निघतात. (३) शेवटी दोन ताळे दाखवा. नेहमीची चूक: 2,850 ला 90% ने गुणणे. लागणारा माल काढायला 0.90 ने भागायचे असते.
+
+*📘 Source: Block 3, Unit 11 "Variance Analysis" — §11.2–11.4*

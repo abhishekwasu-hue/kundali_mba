@@ -1,16 +1,27 @@
 # MMPC-004: Accounting for Managers — Solved Paper, December 2022
 
-**Programme:** Master of Business Administration (MBA/MBF)
-**Term-End Examination:** December 2022
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+*3 hours · 100 marks · attempt any five of eight questions · all questions carry equal marks (20 each) · weightage 70%*
 
-**Instructions:** Answer any **five** questions. All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> Model answers prepared from the IGNOU MMPC-004 study material (Blocks 1–5). All eight questions are answered; the final accounts (Q1) and all illustrations have been checked by calculation.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| 1 | Trading A/c, Profit and Loss A/c and Balance Sheet with six adjustments | U3 | Numerical | 4 of 10 |
+| 2 | Cash flow: three activities and the indirect method | U5 | Theory with statement | 7 of 10 (indirect method 2 of 10) |
+| 3 | Cost and its classification by variability | U6 | Theory with small sum | 4 of 10 |
+| 4 | Activity Based Costing: merits, demerits, process | U8 | Theory with small sum | 5 of 10 |
+| 5 | CVP analysis, profit graph and its assumptions | U9 | Theory with graph | 8 of 10 (profit graph 2 of 10) |
+| 6 | Budget, budgetary control and its installation | U10 | Theory | 5 of 10 (installation 3 of 10) |
+| 7 | Annual report: non-audited information | U12 | Theory | 7 of 10 (non-audited part 3 of 10) |
+| 8 | Human Resource Accounting: developments behind HR accountability | U15 | Theory | 5 of 10 (developments 2 of 10) |
 
----
+*Table: Counted from the 10 question papers, December 2021 to June 2026.*
 
-## Q1. From the following balances, prepare Trading A/c and Profit & Loss A/c and Balance Sheet of M/s. Calcutta Trading for the year ending 31st March, 2022:
+> **परीक्षेत लिहिताना:** Q1 चा ताळेबंद दोन्ही बाजूंनी जुळला की उत्तर बरोबर आहे हे स्वतःला कळते, म्हणून सराव असेल तर तो आधी सोडवा. त्यानंतर Q2 आणि Q5 घ्या; त्यांत नमुना आणि आलेख यांवर गुण मिळवणे सोपे जाते. उरलेले दोन प्रश्न Q3, Q4, Q6, Q7, Q8 यांतून नीट येणारे निवडा. वेळ अशी वाटा: पेपर वाचणे १० मिनिटे, पाच उत्तरे × ३३ मिनिटे = १६५ मिनिटे, शेवटची तपासणी ५ मिनिटे; एकूण १८० मिनिटे.
+
+## Q1. From the following balances, prepare Trading A/c and Profit & Loss A/c and Balance Sheet of M/s. Calcutta Trading for the year ending 31st March, 2022 (वर्षाचा नफा काढणे आणि शेवटच्या दिवसाचा ताळेबंद) [20 marks]
+
+**The case (as given in the paper):**
 
 | Debit | ₹ | Credit | ₹ |
 |---|---|---|---|
@@ -33,501 +44,800 @@
 | Salaries | 2,200 | | |
 | **Total** | **1,92,000** | **Total** | **1,92,000** |
 
-Adjustments: (a) Closing Stock ₹16,000 (b) Interest on Capital @ 5% per annum (c) Charge Depreciation @ 10% on Machinery and 5% on Building (d) Outstanding Salary ₹400 (e) Prepaid Insurance ₹100 (f) Create reserve of 5% on sundry debtors for bad and doubtful debts.
+Make the following adjustments:
 
-**Working notes**
+- (a) Closing Stock ₹16,000
+- (b) Interest on Capital @ 5% per annum
+- (c) Charge Depreciation @ 10% on Machinery and 5% on Building
+- (d) Outstanding Salary ₹400
+- (e) Prepaid Insurance ₹100
+- (f) Create reserve of 5% on sundry debtors for bad and doubtful debts
 
-1. **Net purchases:** 36,000 − 2,000 returns outward = ₹34,000.
-2. **Insurance:** 1,200 − 100 prepaid = ₹1,100.
-3. **Salaries:** 2,200 + 400 outstanding = ₹2,600.
-4. **Interest on capital:** 60,000 × 5% = ₹3,000. This is debited to P&L and credited to capital.
-5. **Depreciation:**
-   - Machinery: 20,000 × 10% = 2,000
-   - Building: 32,000 × 5% = 1,600
-6. **Reserve for bad and doubtful debts:** 5% × 30,000 = ₹1,500. No opening reserve exists. The bad debts of ₹1,000 already appear in the trial balance, so debtors are already net of them.
+> **In short:** Gross profit is ₹16,000 and net profit is ₹600. The Balance Sheet agrees at ₹1,34,000 on both sides.
 
-### Trading and Profit & Loss Account of M/s Calcutta Trading for the year ended 31 March 2022
+### Introduction
+
+Final accounts have two parts. The Trading and Profit and Loss Account gives the profit of the year. The Balance Sheet (ताळेबंद — ठरावीक दिवशी काय मालकीचे व काय देणे) shows the position on the last day.
+
+### Step 1: Decide the two effects of each adjustment (प्रत्येक जादा माहिती दोन ठिकाणी लिहायची)
+
+An adjustment (तेरीज पत्रकात नसलेली जादा माहिती) is outside the trial balance. So it must be written **twice**.
+
+| Adjustment | Trading or P&L Account | Balance Sheet |
+|---|---|---|
+| (a) Closing stock ₹16,000 | Credit side of Trading A/c | Asset |
+| (b) Interest on capital | Debit P&L | Add to capital |
+| (c) Depreciation (वापरामुळे दरवर्षी घटणारी किंमत) | Debit P&L | Deduct from the asset |
+| (d) Outstanding salary (झालेला पण न दिलेला पगार) | Add to salaries | Liability |
+| (e) Prepaid insurance (पुढच्या वर्षासाठी आधीच भरलेला विमा) | Deduct from insurance | Asset |
+| (f) Reserve for doubtful debts (न येण्याची शक्यता असलेल्या उधारीची तरतूद) | Debit P&L | Deduct from debtors |
+
+*Table: Two effects of each adjustment (draw this in the exam)*
+
+### Step 2: Working notes (आधी छोटी गणिते)
+
+| No. | Item | Working | ₹ |
+|---|---|---|---|
+| 1 | Net purchases | 36,000 − 2,000 | 34,000 |
+| 2 | Interest on capital | 60,000 × 5% | 3,000 |
+| 3 | Depreciation on machinery | 20,000 × 10% | 2,000 |
+| 4 | Depreciation on building | 32,000 × 5% | 1,600 |
+| 5 | Salaries | 2,200 + 400 | 2,600 |
+| 6 | Insurance | 1,200 − 100 | 1,100 |
+| 7 | Reserve for doubtful debts | 30,000 × 5% | 1,500 |
+
+**Points on treatment**
+
+- Bad debts of ₹1,000 are already in the trial balance. So they go only to the P&L Account and are not deducted from debtors again.
+- There is no old reserve, so the full ₹1,500 is charged this year.
+- The paper gives no interest rate on loans or income from investment. So nothing is added for them.
+
+### Step 3: Trading and Profit and Loss Account (नफा दोन टप्प्यांत काढणे)
+
+**Trading and Profit and Loss Account of M/s. Calcutta Trading for the year ending 31st March, 2022**
 
 | Dr. Particulars | ₹ | Cr. Particulars | ₹ |
 |---|---|---|---|
 | To Opening stock | 14,000 | By Sales | 60,000 |
-| To Purchases 36,000 | | By Closing stock | 16,000 |
-| Less: Return outward 2,000 | 34,000 | | |
+| To Purchases 36,000 − Return outward 2,000 | 34,000 | By Closing stock | 16,000 |
 | To Wages | 10,000 | | |
 | To Carriage on purchases | 2,000 | | |
-| To Gross profit c/d | 16,000 | | |
+| **To Gross profit c/d** | **16,000** | | |
 | **Total** | **76,000** | **Total** | **76,000** |
-| To Salaries 2,200 + O/s 400 | 2,600 | By Gross profit b/d | 16,000 |
+| To Salaries 2,200 + 400 | 2,600 | By Gross profit b/d | 16,000 |
 | To Sales expenses | 1,400 | | |
-| To Insurance 1,200 − Prepaid 100 | 1,100 | | |
+| To Insurance 1,200 − 100 | 1,100 | | |
 | To Rent and rates | 600 | | |
-| To Discount allowed | 600 | | |
+| To Discount given | 600 | | |
 | To Bad debts | 1,000 | | |
-| To Reserve for doubtful debts (5% of 30,000) | 1,500 | | |
-| To Depreciation: Machinery 2,000; Building 1,600 | 3,600 | | |
-| To Interest on capital (5% of 60,000) | 3,000 | | |
-| To Net profit (transferred to capital) | 600 | | |
+| To Reserve for doubtful debts | 1,500 | | |
+| To Depreciation: machinery 2,000 + building 1,600 | 3,600 | | |
+| To Interest on capital | 3,000 | | |
+| **To Net profit (transferred to capital)** | **600** | | |
 | **Total** | **16,000** | **Total** | **16,000** |
 
-### Balance Sheet of M/s Calcutta Trading as on 31 March 2022
-
-| Liabilities | ₹ | Assets | ₹ |
+| Result | Formula | Substitution | Answer |
 |---|---|---|---|
-| **Capital** 60,000 | | **Building** 32,000 − 1,600 | 30,400 |
-| Add: Interest on capital 3,000 | | **Machinery** 20,000 − 2,000 | 18,000 |
-| Add: Net profit 600 | 63,600 | Investment | 16,000 |
-| Loans | 20,000 | **Sundry debtors** 30,000 | |
-| Bills payable | 30,000 | Less: Reserve for doubtful debts (1,500) | 28,500 |
-| Sundry creditors | 20,000 | Bills receivable | 6,000 |
-| Outstanding salary | 400 | Closing stock | 16,000 |
-| | | Cash at bank | 14,000 |
-| | | Cash in hand | 5,000 |
-| | | Prepaid insurance | 100 |
-| **Total** | **1,34,000** | **Total** | **1,34,000** |
-
-**Results**
-
-- Gross profit ₹16,000.
-- Net profit ₹600, after charging interest on capital of ₹3,000. Before that interest, the business earned ₹3,600.
-- Both sides of the balance sheet agree at ₹1,34,000. The trial balance totals ₹1,92,000 on each side.
-
-*(Verified by calculation.)*
-
-Source: Block 1, Unit 3 – Financial Statements (3.7 Preparing a Trading and Profit and Loss Account; 3.8–3.9 Balance Sheet; adjustments – closing stock, interest on capital, depreciation, outstanding and prepaid expenses, provision for doubtful debts)
-
----
-
-## Q2. How are the business activities classified for the purpose of cash flow classification? Explain the indirect method of preparation of cash flow statement.
-
-### Basic structure (AS 3 / Ind AS 7 – indirect method)
-| Particulars | ₹ |
-|---|---|
-| **A. Cash flows from operating activities** | |
-| Net profit before tax and extraordinary items | xxx |
-| Adjustments for non-cash and non-operating items: + Depreciation and amortisation, + Interest expense, – Interest/dividend income, ± Loss/profit on sale of fixed assets, + provisions | xxx |
-| Operating profit before working capital changes | xxx |
-| Adjustments for working capital: – Increase in receivables/inventories, + Increase in payables (and vice versa) | xxx |
-| Cash generated from operations | xxx |
-| Less: Income tax paid | (xxx) |
-| **Net cash from operating activities (A)** | **xxx** |
-| **B. Cash flows from investing activities** – purchase/sale of fixed assets and investments, interest and dividends received | **xxx** |
-| **C. Cash flows from financing activities** – issue/buy-back of shares, borrowings/repayments, interest and dividends paid | **xxx** |
-| **Net increase/(decrease) in cash and cash equivalents (A + B + C)** | xxx |
-| Add: Opening cash and cash equivalents | xxx |
-| **Closing cash and cash equivalents** | **xxx** |
-
-Under the **direct method**, operating cash flows are shown as gross receipts from customers and gross payments to suppliers and employees. Non-cash transactions are disclosed separately.
-
-**Meaning**
-A cash flow statement shows the **inflows and outflows of cash and cash equivalents** of an enterprise during a period, classified into operating, investing and financing activities. It explains why cash changed between two balance-sheet dates even when profits were earned. It is prepared under **AS 3 / Ind AS 7** and is a mandatory part of financial statements for companies (Sec. 2(40), Companies Act, 2013), except certain small companies. *Cash equivalents* are short-term, highly liquid investments readily convertible into known amounts of cash with insignificant risk of change in value – generally maturing within three months (e.g., treasury bills, short-term deposits).
-
-**Objectives**
-1. To help make future financial policies.
-2. To identify the extent of major expenses and cash uses.
-3. To determine the cash requirement for a period.
-4. To find the reasons for net cash inflow or outflow.
-5. To predict the financial strength and solvency of the company.
-
-**Benefits**
-- **Highlights liquidity position** – ability to meet obligations as they fall due.
-- **Helps cash management** – estimating future receipts and payments.
-- **Maintains optimal cash balance** – reveals idle cash to invest or shortage to borrow.
-- **Comparability** – cash figures are less affected by accounting policy choices (depreciation methods, provisions), so firms can be compared.
-- **Indicates the future** – past cash flows help forecast the amount, timing and certainty of future cash flows.
-- **Quality of earnings** – reveals whether profits are converted into cash (useful to detect manipulation).
-- Useful to lenders for assessing repayment capacity.
-
-**Classification of cash flows**
-
-**1. Operating activities** – principal revenue-producing activities and other activities that are not investing or financing. Derived mainly from transactions that enter into profit.
-- Cash receipts from sale of goods and rendering of services (e.g., ₹40 lakh collected from customers).
-- Cash payments to suppliers and employees (e.g., wages ₹8 lakh, purchase of raw materials).
-- Also: income tax paid (unless identifiable with investing/financing), royalties and commission received.
-Can be computed by the **direct method** (gross receipts and payments) or the **indirect method** (net profit adjusted for non-cash items such as depreciation and for changes in working capital).
-
-**2. Investing activities** – acquisition and disposal of long-term assets and investments not included in cash equivalents.
-- Payment for purchase of machinery, land or building (outflow) – e.g., buying a plant for ₹25 lakh.
-- Receipt from sale of fixed assets or long-term investments (inflow) – e.g., selling an old truck for ₹3 lakh.
-- Also: interest and dividend received (for non-financial companies), loans given to third parties.
-
-**3. Financing activities** – activities that change the size and composition of owners' capital and borrowings.
-- Proceeds from issue of shares or debentures (inflow) – e.g., rights issue of ₹50 lakh.
-- Repayment of long-term loans / redemption of preference shares (outflow) – e.g., repaying a term loan of ₹10 lakh.
-- Also: dividends paid and interest paid (for non-financial companies), buy-back of shares.
-
-*Note:* For a financial enterprise like a bank, interest and dividends paid/received are operating activities. Non-cash transactions (e.g., purchase of assets by issue of shares, conversion of debentures) are excluded but disclosed.
-
-**Format (summary)**: Net cash from operating activities ± net cash from investing activities ± net cash from financing activities = Net increase/decrease in cash and cash equivalents; + Opening cash = Closing cash.
-
-**Indirect method – procedure**
-
-Start with **net profit before tax and extraordinary items**, then make the following adjustments.
-
-1. **Add back non-cash and non-operating charges:**
-   - depreciation and amortisation;
-   - provisions;
-   - loss on sale of fixed assets or investments;
-   - interest expense (shown under financing);
-   - preliminary expenses written off.
-2. **Deduct non-cash and non-operating income:**
-   - profit on sale of assets;
-   - interest and dividend received (shown under investing).
-
-   The result is **operating profit before working capital changes**.
-3. **Adjust for changes in working capital:**
-   - deduct increases in current assets (debtors, stock, prepaid);
-   - add decreases in current assets;
-   - add increases in current liabilities (creditors, outstanding expenses);
-   - deduct decreases in current liabilities.
-
-   The result is **cash generated from operations**.
-4. **Deduct income tax paid** to get the **net cash from operating activities**.
-5. Investing and financing sections are then prepared as under the direct method.
-
-*Illustration (checked):*
-
-| Particulars | ₹ |
-|---|---|
-| Net profit before tax | 1,00,000 |
-| Add: Depreciation | 20,000 |
-| Add: Loss on sale of machinery | 5,000 |
-| Add: Interest expense | 10,000 |
-| **Operating profit before working capital changes** | **1,35,000** |
-| Less: Increase in debtors | (15,000) |
-| Add: Decrease in stock | 8,000 |
-| Add: Increase in creditors | 6,000 |
-| **Cash generated from operations** | **1,34,000** |
-| Less: Income tax paid | (25,000) |
-| **Net cash from operating activities** | **1,09,000** |
-
-The indirect method is the one most used by Indian companies. It shows why profit differs from operating cash flow.
-
-Source: Block 1, Unit 5 – Cash Flow Statement (5.2 Objectives and Benefits; 5.3 Cash and Cash Equivalents; 5.4 Types of Activities; 5.5 Preparation of Cash Flow Statement)
-
----
-
-## Q3. What do you understand by cost? Explain the classification of costs based upon the variability of operations.
-
-### Meaning of cost
-**Cost** is the amount of expenditure (actual or notional) incurred on, or attributable to, a given thing or activity. CIMA describes it as the amount of resources given up in exchange for some goods or services.
-
-- It is measured in money and relates to a **cost object**: a product, service, job, process, department or customer.
-- Cost differs from **expense**. A cost becomes an expense when it is used up in earning revenue; unexpired costs are assets such as inventory.
-- The **elements of cost** are material, labour and expenses, each either direct or indirect. Together they build up prime cost, factory cost, cost of production and cost of sales in a cost sheet.
-
-Costs are classified in many ways:
-
-- by element;
-- by function (production, administration, selling and distribution);
-- by traceability (direct, indirect);
-- by controllability;
-- by normality;
-- by time (historical, predetermined);
-- for decision-making (relevant, sunk, opportunity, differential, marginal);
-- **by variability (behaviour)**, which is the basis of marginal costing, CVP analysis and flexible budgeting.
-
-### Classification of costs by variability (behaviour with volume of operations)
-
-**1. Fixed costs**
-- Remain **constant in total** within a relevant range of activity and a given period, whatever the output.
-- **Fixed cost per unit falls** as output rises.
-- Examples: rent, insurance, salaries of managers, straight-line depreciation, property taxes.
-- Types:
-  - *committed* fixed costs, arising from past decisions, e.g. depreciation;
-  - *discretionary* fixed costs, set by management, e.g. advertising, training.
-- Fixed costs are fixed only in the short run and within the relevant range. Beyond that they may change.
-
-**2. Variable costs**
-- **Vary in total in direct proportion** to output. **Variable cost per unit is constant.**
-- Examples: direct materials, direct (piece-rate) wages, power for machines, packing, sales commission.
-
-**3. Semi-variable (mixed) costs**
-- Partly fixed and partly variable. A fixed minimum is incurred even at zero output, and the cost rises with activity.
-- Examples: telephone (rental plus call charges), electricity (fixed charge plus units), maintenance, supervision.
-- For marginal costing they must be **segregated** into fixed and variable parts by one of these methods:
-  - high–low points;
-  - analytical / comparison of periods;
-  - scatter graph;
-  - least squares regression.
-- *High–low illustration (checked):*
-  - Cost ₹30,000 at 10,000 units and ₹40,000 at 15,000 units.
-  - Variable rate = 10,000 ÷ 5,000 = ₹2 per unit.
-  - Fixed part = 30,000 − 20,000 = ₹10,000.
-
-**4. Step (semi-fixed) costs**
-- Remain fixed over a range of output and then **jump to a higher level** when capacity is exceeded.
-- Example: one supervisor per 20 workers; adding a second shift requires another supervisor.
-
-**Summary of behaviour**
-
-| Cost | Total cost as output rises | Cost per unit as output rises |
-|---|---|---|
-| Fixed | Constant | Decreases |
-| Variable | Increases proportionately | Constant |
-| Semi-variable | Increases, but less than proportionately | Decreases |
-| Step | Constant within steps, then jumps | Falls within a step |
-
-### Importance of this classification
-- **Marginal costing and CVP analysis:** contribution, break-even point, margin of safety.
-- **Flexible budgets:** allowed costs at different activity levels.
-- **Decision-making:** pricing, special orders, make or buy, shut-down.
-- **Cost control:** variable costs are controlled per unit by operating managers; fixed costs are controlled in total through budgets by senior management.
-
-Source: Block 2, Unit 6 – Understanding and Classifying Costs (6.3 Costs; 6.4 Elements of Cost; 6.7 Classification of Costs – by variability); Block 2, Unit 7 (segregation of semi-variable costs)
-
----
-
-## Q4. What is Activity Based Costing (ABC)? Discuss the merits and demerits of this system of costing. Explain the application process of this system of costing.
-
-**Meaning**
-**Activity Based Costing** assigns overheads first to **activities** (cost pools) that consume resources and then to products/services in proportion to the **cost drivers** (activities) they consume. Products consume activities; activities consume resources. It was popularised by Cooper and Kaplan in the late 1980s. **Traditional costing** allocates overheads to departments and then absorbs them into products using a single volume-based rate (direct labour hours, machine hours or units).
-
-**ABC vs Traditional costing**
-| Basis | Traditional Costing | Activity Based Costing |
-|---|---|---|
-| Cost pools | Departments / cost centres | Activities (set-ups, ordering, inspection) |
-| Absorption base | One or few volume-based rates | Multiple cost drivers (number of set-ups, orders, inspections) |
-| Overhead treatment | Assumes overheads vary with volume | Recognises non-volume (batch, product-sustaining) costs |
-| Accuracy | Over-costs high-volume and under-costs low-volume/complex products (cross-subsidisation) | More accurate product and customer costs |
-| Focus | Costs | Activities and their causes |
-| Suitability | Few products, low overheads | Diverse products, high and rising overheads |
-| Complexity and cost | Simple, cheap | Complex, costly |
-| Use | Stock valuation, external reporting | Pricing, product mix, cost management, ABM |
-
-**Merits of ABC**
-1. **Removes cross-subsidisation** – more accurate product costs; avoids over- and under-costing.
-2. **Deals with complex processes** and many product variants/customisation.
-3. **Identifies cost-saving opportunities** – non-value-added activities become visible (Activity Based Management).
-4. Costs are managed by **managing activities and cost drivers**, giving long-term cost control.
-5. Better **pricing, product-mix, make-or-buy and customer profitability** decisions.
-6. Useful in service organisations (banks, hospitals) where overheads dominate.
-7. Supports performance measurement through cost-driver rates.
-
-**Limitations (critical evaluation)**
-1. **Complex system** – many cost pools and drivers; selection is difficult.
-2. Requires **thorough knowledge of products and processes**.
-3. **Costly to implement and maintain** – needs IT systems and much data; small firms may not benefit.
-4. Some costs (facility-sustaining costs such as factory rent, CEO salary) still need **arbitrary allocation**.
-5. Not accepted for external reporting in some respects; may need two systems.
-6. Benefits may not exceed cost where overheads are small or products homogeneous.
-7. More useful when the firm uses **cost-plus pricing**; less relevant where prices are market-determined.
-8. Resistance from staff and the risk of information overload.
-
-**Stages in designing and implementing ABC**
-1. **Form a cross-functional team and gain top-management support**; define objectives and scope.
-2. **Identify the major activities** through process analysis and interviews (e.g., purchasing, set-ups, machining, quality inspection, despatch).
-3. **Classify activities** in the cost hierarchy – unit-level, batch-level, product-sustaining, facility-sustaining.
-4. **Assign resource costs to activity cost pools** using resource drivers (e.g., floor area, time spent).
-5. **Select cost drivers** for each activity (number of purchase orders, number of set-ups, inspection hours).
-6. **Calculate cost-driver rates** = cost of activity pool ÷ total quantity of driver.
-7. **Assign activity costs to products** = driver rate × drivers consumed by each product.
-8. **Compute product costs** and compare with traditional costs; analyse profitability.
-9. **Use the information** for decisions and Activity Based Management (eliminate non-value-added activities).
-10. **Review and update** periodically; integrate with the accounting system.
-
-*Illustration:* Set-up costs of ₹1,20,000 for 60 set-ups → ₹2,000 per set-up. A low-volume custom product needing 20 set-ups carries ₹40,000, while a high-volume standard product with 10 set-ups carries ₹20,000 – a difference that a labour-hour rate would hide.
-
-**Objectives of ABC (IGNOU):** to recognise the various activities in production, including value-adding ones; to eliminate non-value-adding activities; to focus on high-cost activities; to include distribution and other overheads on an activity basis; to help decide suitable prices of products and services; to ensure accurate and precise cost determination; and to find options for process improvement and cost reduction.
-
-Source: Block 2, Unit 8 – Activity Based Costing (8.1–8.8)
-
----
-
-## Q5. What is Cost-Volume-Profit (CVP) Analysis? Explain the concept of Profit Graph and discuss the assumptions on which construction of profit graph is based.
-
-### Cost-Volume-Profit (CVP) Analysis
-CVP analysis studies the relationship between **cost, volume (output/sales), selling price and profit**. It answers questions such as:
-
-- How many units must be sold to break even?
-- What will profit be if sales fall by 10%?
-- What sales are needed for a target profit?
-- What happens if price or cost changes?
-
-It is a short-term **decision and planning model** based on marginal costing.
-
-**Key relationships**
-
-- Sales − Variable cost = **Contribution (marginal income)**
-- Contribution − Fixed cost = Profit
-- **P/V ratio** = Contribution ÷ Sales = 1 − Variable cost ratio. It is *not* sales ÷ profit.
-- **Break-even point** = Fixed cost ÷ P/V ratio
-- **Margin of safety** = Actual sales − BE sales = Profit ÷ P/V ratio
-- Sales for target profit = (Fixed cost + Target profit) ÷ P/V ratio
-
-**Uses:**
-
-- profit planning and budgeting;
-- pricing;
-- effect of changes in price, volume and cost;
-- product-mix and key-factor decisions;
-- make or buy;
-- shut-down and expansion decisions.
-
-### Profit graph (profit–volume graph)
-A firm plans around a **profit objective**. Its operating and overall plans are built on forecasts of cost, volume and profit, and the critical variable is usually the **sales volume forecast**. A question managers often face is *"What will happen to profit if forecast sales change?"* The **profit graph** answers this by showing the **direct relationship between profit and volume** in one picture.
-
-**Construction**
-
-1. The **X-axis (OX)** shows sales volume (₹ or units). The X-axis is drawn at the zero-profit level.
-2. The **Y-axis** shows **profit above zero and loss below zero**.
-3. At zero sales the loss equals the total **fixed cost**, so the point **FC** is plotted below the origin at a distance equal to fixed cost.
-4. The **planned profit P** is plotted at the planned sales volume X.
-5. The line **FC–P** joining them is the **profit (contribution / P/V) line**. Its slope is the P/V ratio.
-6. Where this line crosses the sales axis is the **break-even point (BE)**.
-7. The area beyond BE is the **profit area**, and the area before it is the loss area. The distance between BE and planned sales X is the **margin of safety**.
-8. If sales fall from X to X′, the profit area shrinks. Further falls are absorbed by the margin of safety until losses begin.
-
-```
- Profit ▲                         • P (planned profit)
-        │                    •
-        │               •   ← profit area
- 0 ─────┼──────────•─────────────────► Sales
-        │      • BE        │←MoS→│ X
-        │  •   ← loss area
-   FC • │ (loss = fixed cost at zero sales)
- Loss   ▼
+| Gross profit (माल विकून मिळालेला पहिला नफा) | Credit side − Direct items | 76,000 − (14,000 + 34,000 + 10,000 + 2,000) | **₹16,000** |
+| Net profit (सगळे खर्च वजा जाता उरलेला नफा) | Gross profit − Indirect expenses | 16,000 − 15,400 | **₹600** |
+
+### Step 4: Balance Sheet (दोन्ही बाजू सारख्या यायलाच हव्यात)
+
+**Balance Sheet of M/s. Calcutta Trading as on 31st March, 2022**
+
+| Liabilities | ₹ | ₹ | Assets | ₹ | ₹ |
+|---|---|---|---|---|---|
+| Capital | 60,000 | | Building | 32,000 | |
+| Add: Interest on capital | 3,000 | | Less: Depreciation | (1,600) | 30,400 |
+| Add: Net profit | 600 | 63,600 | Machinery | 20,000 | |
+| Loans | | 20,000 | Less: Depreciation | (2,000) | 18,000 |
+| Sundry creditors | | 20,000 | Investment | | 16,000 |
+| Bills payable | | 30,000 | Closing stock | | 16,000 |
+| Outstanding salary | | 400 | Sundry debtors | 30,000 | |
+| | | | Less: Reserve for doubtful debts | (1,500) | 28,500 |
+| | | | Bills receivable | | 6,000 |
+| | | | Prepaid insurance | | 100 |
+| | | | Cash at bank | | 14,000 |
+| | | | Cash in hand | | 5,000 |
+| **Total** | | **1,34,000** | **Total** | | **1,34,000** |
+
+*Check:* 63,600 + 20,000 + 20,000 + 30,000 + 400 = ₹1,34,000. Assets: 30,400 + 18,000 + 16,000 + 16,000 + 28,500 + 6,000 + 100 + 14,000 + 5,000 = ₹1,34,000 ✔
+
+**Final answer:** Gross profit ₹16,000; net profit ₹600; Balance Sheet total ₹1,34,000.
+
+### What the result tells (या आकड्यांतून काय समजते)
+
+- The gross profit is 16,000 ÷ 60,000 = 26.67% of sales, but almost all of it goes into office, selling and finance expenses.
+- Before interest on capital, the profit is 600 + 3,000 = ₹3,600. The owner thus gets ₹3,600 in all on his capital of ₹60,000, which is 6%.
+- Debtors are ₹30,000 on sales of ₹60,000. So half the year's sales are still not collected. The owner should recover the money faster.
+
+### Conclusion
+
+Every adjustment was entered twice, so the Balance Sheet agrees. The firm made only a small profit. It needs better control over expenses and quicker collection from customers.
+
+> **मराठीत समजून घ्या:** किराणा दुकानदार वर्षअखेरीस दोन गोष्टी पाहतो: वर्षभरात किती कमावले, आणि आज आपल्याकडे काय आहे व कोणाचे किती देणे आहे. पहिल्यासाठी नफा-तोटा खाते, दुसऱ्यासाठी ताळेबंद. नोकराचा मार्चचा पगार द्यायचा राहिला असेल तर तो या वर्षाचा खर्चही आहे आणि देणेही आहे, म्हणून दोन ठिकाणी लिहावा लागतो. या गणितात सगळे खर्च वजा जाता फक्त ६०० रुपये नफा उरला.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) आधी सहा जादा गोष्टींची छोटी गणिते लिहा आणि प्रत्येकीसमोर दोन ठिकाणी नोंद झाल्याची खूण करा. (२) तिन्ही पत्रकांना संस्थेचे नाव व तारीख असलेले पूर्ण शीर्षक द्या. (३) नेहमीची चूक: आधीच नोंदलेली बुडीत उधारी ₹1,000 ग्राहकांकडील उधारीतून पुन्हा वजा करणे, किंवा भांडवलावरील व्याज भांडवलात मिळवायचे विसरणे.
+
+*📘 Source: Block 1, Unit 3 "Financial Statements" — §3.6–3.9*
+
+## Q2. How are the business activities classified for the purpose of cash flow classification? Explain the indirect method of preparation of cash flow statement. (रोखीचे तीन गट आणि नफ्यापासून रोख काढण्याची पद्धत) [20 marks]
+
+> **In short:** Cash flows are grouped as operating, investing and financing. The indirect method starts from net profit before tax and adjusts it to find operating cash.
+
+### Introduction
+
+A company may show profit and still have no cash to pay salaries. The cash flow statement explains this. It shows how cash and cash equivalents (तीन महिन्यांत सहज रोख होणारी सुरक्षित गुंतवणूक) changed during the year. In India it follows AS 3 or Ind AS 7.
+
+### Classification of business activities (रोख प्रवाहाचे तीन गट)
+
+```mermaid
+flowchart TD
+    CF["Cash Flow Statement"] --> OA["Operating activities"]
+    CF --> IA["Investing activities"]
+    CF --> FA["Financing activities"]
 ```
 
-*Illustration (checked):*
+*Figure: Three activities in a cash flow statement (draw this in the exam)*
 
-- Fixed cost ₹50,000; P/V ratio 50%; planned sales ₹2,00,000.
-- Plotted points: (0, −50,000) and (2,00,000, +50,000).
-- Break-even at ₹1,00,000; margin of safety ₹1,00,000; planned profit = 2,00,000 × 50% − 50,000 = ₹50,000.
+1. **Operating activities** (रोजच्या मुख्य धंद्यातील पैशाची ये-जा) are the main revenue-earning activities of the firm. They show whether the core business itself produces enough cash.
+2. **Investing activities** (यंत्र, जमीन, शेअर यांची खरेदी-विक्री) are the buying and selling of long-term assets and investments. They show how much is spent today to earn in future.
+3. **Financing activities** (भांडवल व कर्ज घेणे आणि परत करणे) change the owners' capital and the borrowings. They show who funds the business.
 
-The profit graph is simpler than the break-even chart because it shows profit directly and does not draw separate cost and revenue lines. It is useful for presenting to management and for comparing alternative plans, such as a price cut or a new cost structure, by drawing several profit lines.
+| Activity | Cash inflows | Cash outflows |
+|---|---|---|
+| Operating | Cash from customers; royalties, fees, commission | Cash to suppliers and employees; income tax |
+| Investing | Sale of machinery or shares; interest and dividend received | Purchase of machinery, land or shares; loans given to others |
+| Financing | Issue of shares or debentures; loans taken | Repayment of loans; buy-back of shares; interest and dividend paid |
 
-### Assumptions on which the profit graph is based
-1. **Variable cost per unit is constant**, so total variable cost rises in direct proportion to volume.
-2. **Total fixed costs remain constant** throughout the planned range of activity.
-3. **Efficiency of operations is unchanged** within the planned range.
-4. All costs, including semi-variable and mixed costs, **can be separated into fixed and variable** elements.
-5. **Selling price per unit is constant** at all volumes.
-6. The **sales mix is constant** in a multi-product firm.
-7. **Volume is the only factor** affecting cost.
-8. **Factor prices** (material prices, wage rates) remain unchanged.
-9. Costs and revenues are compared on a **single activity base**, e.g. sales value or units produced.
-10. **Changes in opening and closing inventory are insignificant**, so production equals sales.
+*Table: Examples of the three activities for a non-financial company*
 
-**Implications.** Cost behaviour is linear over a **relevant range**, prices are unchanged, and costs can be clearly classified. In reality, discounts, overtime, economies of scale, changes in sales mix and step costs make the relationships non-linear. CVP and profit-graph results should therefore be used within the relevant range and the short term, and revised when conditions change.
+Two points need care:
 
-Source: Block 3, Unit 9 – Cost-Volume-Profit Analysis (9.2–9.3 CVP relationships; 9.4 Profit Graph – construction and assumptions)
+- **The nature of the business matters.** Buying shares is an investing activity for a factory, but an operating activity for a share broker. For a bank, interest paid and received is operating.
+- **Non-cash deals are left out.** Machinery bought by issuing shares does not move cash. It is only disclosed in the notes.
 
----
+### The indirect method (नफ्यापासून सुरू करून रोख काढणे)
 
-## Q6. What is a budget? Discuss the concept of budgetary control and explain the process of installing a budgetary control system.
+The indirect method is used only for **operating activities**. It begins with net profit before tax and removes everything that did not bring or use operating cash. Investing and financing parts are the same in the direct and indirect methods. Most Indian companies use the indirect method, because its figures come straight from the profit statement and two balance sheets.
 
-### Budget
-A budget is a **financial and/or quantitative statement**, prepared and approved prior to a defined period, of the policy to be pursued during that period for attaining given objectives (CIMA). It is a plan expressed in numbers – sales, production, cash, capital expenditure, master budget.
+```mermaid
+flowchart LR
+    P["Net profit before tax"] --> N["Adjust non-cash, non-operating items"]
+    N --> W["Adjust working capital changes"]
+    W --> T["Deduct income tax paid"]
+    T --> O["Net operating cash"]
+```
 
-**Budgetary control** is the establishment of budgets relating the responsibilities of executives to the requirements of policy, and the continuous comparison of actual with budgeted results, either to secure the objective of that policy or to provide a basis for its revision.
+*Figure: Steps of the indirect method (draw this in the exam)*
 
-### Significance of budgetary control
-1. **Planning** – forces management to plan ahead and set goals.
-2. **Coordination** – integrates sales, production, purchase and finance budgets.
-3. **Control** – compares actual with budget; deviations are corrected (management by exception).
-4. **Responsibility and accountability** – each manager is responsible for his budget centre.
-5. **Efficient use of resources** and cost reduction.
-6. **Motivation** – targets act as goals; participation in budgeting raises commitment.
-7. **Communication** of plans and policies across the organisation.
-8. **Performance evaluation** – basis for rewards.
-9. Helps avoid cash shortages and plan capital expenditure.
+**Step 1: Remove non-cash and non-operating items.**
 
-### Process of installing a budgetary control system
-1. **Define objectives** and organisational responsibilities; prepare an organisation chart.
-2. **Establish budget centres** – departments or sections responsible for budgets.
-3. **Budget committee** – chaired by the CEO with heads of functions; coordinates and approves budgets.
-4. **Budget controller/officer** – administers the system.
-5. **Budget manual** – document setting out procedures, forms, responsibilities and timetable.
-6. **Budget period** – usually one year, broken into months/quarters.
-7. **Determine the key (limiting/principal budget) factor** – e.g., sales demand, raw material, capacity, cash; budgets begin with it.
-8. **Prepare functional budgets** – sales, production, materials, labour, overheads, cash, capital expenditure.
-9. **Prepare the master budget** – budgeted P&L and balance sheet; approval by the board.
-10. **Record actual performance**, compare with budget, report variances, take corrective action, and revise budgets if needed (flexible budgets).
+- *Add back:* depreciation, goodwill written off, loss on sale of assets and interest expense.
+- *Deduct:* profit on sale of assets, interest received and dividend received.
+- The result is **operating profit before working capital changes**.
 
-### Control ratios
-These ratios compare actual with budgeted performance; **100% or more is favourable**.
-1. **Efficiency ratio** = (Standard hours for actual output / Actual hours worked) × 100 – shows how efficiently the hours were used.
-2. **Activity ratio** = (Standard hours for actual output / Budgeted hours) × 100 – shows the level of activity achieved compared with budget.
-3. **Capacity ratio** = (Actual hours worked / Budgeted hours) × 100 – shows the extent to which budgeted capacity was used.
-**Relationship:** Activity ratio = Efficiency ratio × Capacity ratio.
+**Step 2: Adjust working capital changes** (माल, उधारी, देणी यांत अडकलेला किंवा सुटलेला पैसा).
 
-**Illustration (IGNOU activity):** A factory produces 2 units per standard hour. Actual output 34,000 units; budgeted output 40,000 units; actual hours 16,000.
-- Standard hours for actual output = 34,000 / 2 = 17,000; budgeted hours = 40,000 / 2 = 20,000.
-- Efficiency ratio = 17,000 / 16,000 × 100 = **106.25%** (favourable)
-- Activity ratio = 17,000 / 20,000 × 100 = **85%** (unfavourable)
-- Capacity ratio = 16,000 / 20,000 × 100 = **80%** (unfavourable)
-- Check: 106.25% × 80% = 85% ✔
-*Comment:* workers were efficient, but only 80% of budgeted hours were worked, so activity fell short – investigate idle capacity (orders, breakdowns, absenteeism).
+| Change | What happens to cash | Treatment |
+|---|---|---|
+| Current asset increases | Cash is locked in stock or debtors | Deduct |
+| Current asset decreases | Cash is released | Add |
+| Current liability increases | Payment is postponed | Add |
+| Current liability decreases | Old dues are paid | Deduct |
 
-Source: Block 3, Unit 10 – Budgeting and Budgetary Control (10.3 What is a Budget; 10.4 Budgetary Control; 10.5 Classification of Budgets; 10.6 Control Ratios)
+**Step 3: Deduct income tax paid.** The balance is net cash from operating activities.
 
----
+### Example
 
-## Q7. What is an Annual Report of a company? Explain the various heads in which non-audited information is provided in annual report and discuss the significance of such information.
+*Hypothetical:* Sahyadri Traders Ltd, year ended 31 March 2026. Profit before tax is ₹82,000.
 
-### Annual Report
-An annual report is the comprehensive document a company publishes every year to communicate its performance, financial position, strategy and governance to shareholders and other stakeholders. Under the Companies Act, 2013 and SEBI (LODR) Regulations, 2015, listed companies send it to shareholders before the AGM. It contains **audited** contents (auditor's report, financial statements, notes and accounting policies) and **non-audited** contents.
+| Particulars | ₹ | ₹ |
+|---|---|---|
+| **A. Operating activities:** Net profit before tax | | 82,000 |
+| Add: Depreciation | 25,000 | |
+| Add: Interest on debentures | 12,000 | |
+| Less: Dividend received | (5,000) | |
+| Less: Profit on sale of machinery | (4,000) | 28,000 |
+| **Operating profit before working capital changes** | | **1,10,000** |
+| Less: Increase in inventory | (15,000) | |
+| Add: Decrease in trade receivables | 8,000 | |
+| Add: Decrease in prepaid expenses | 1,000 | |
+| Add: Increase in trade payables | 6,000 | |
+| Less: Decrease in outstanding salaries | (2,000) | (2,000) |
+| **Cash generated from operations** | | **1,08,000** |
+| Less: Income tax paid | | (20,000) |
+| **Net cash from operating activities (A)** | | **88,000** |
+| **B. Investing:** machinery bought (1,10,000) + machine sold 20,000 + dividend received 5,000 | | (85,000) |
+| **C. Financing:** shares issued 50,000 − debentures redeemed 20,000 − interest paid 12,000 − dividend paid 20,000 | | (2,000) |
+| **Net increase in cash (A + B + C)** | | **1,000** |
+| Add: Opening cash and cash equivalents | | 30,000 |
+| **Closing cash and cash equivalents** | | **31,000** |
 
-### Non-audited contents
-1. **Corporate information and highlights** – company profile, vision, mission, key financial and operational highlights (e.g., ten-year summary, revenue, EBITDA, EPS, dividends), board of directors, bankers, auditors.
-2. **Chairman's/CEO's letter to shareholders** – review of the year, strategic direction, major events and future outlook.
-3. **Directors' (Board's) Report** (Sec. 134) – financial results, dividend, transfer to reserves, state of affairs, material changes, subsidiaries, CSR report (Annexure), conservation of energy and technology absorption, foreign exchange earnings/outgo, particulars of employees and managerial remuneration, related-party contracts, risk management, internal financial controls, directors' responsibility statement, secretarial audit report.
-4. **Management Discussion and Analysis (MD&A)** – industry structure and developments, opportunities and threats, segment-wise performance, outlook, risks and concerns, internal control systems, financial and operational performance with key ratios, human resources.
-5. **Corporate Governance Report** – board composition and independence, meetings and attendance, committees (audit, nomination and remuneration, stakeholders' relationship, CSR, risk), remuneration of directors, general meetings, means of communication, shareholding pattern and market price data, compliance certificate.
-6. **Business Responsibility and Sustainability Report (BRSR)** – mandatory for the top 1,000 listed companies: ESG performance, energy, emissions, water, waste, employee well-being, community.
-7. **Notice of AGM**, shareholder information, and sometimes a green/integrated report.
+*Table: Cash flow statement by the indirect method*
 
-### Significance for investors
-1. **Understanding strategy and future prospects** – MD&A and the chairman's letter explain where the company is going and how management views risks.
-2. **Assessing management quality and credibility** – comparing past promises with results.
-3. **Governance and ethics** – board independence, related-party transactions, remuneration and audit committee functioning reveal governance standards.
-4. **Risk assessment** – risks, contingencies, litigation, internal controls.
-5. **Non-financial value drivers** – human resources, R&D, brand, customer base, technology.
-6. **ESG information** – increasingly used by institutional investors and ESG funds.
-7. **Dividend and capital allocation policy**.
-8. **Early warning signals** – auditor changes, resignation of independent directors, qualified secretarial audit, rising pledges.
-Since these parts are not audited, investors should read them critically and cross-check them with the audited statements.
+*Reading the result:* The business produced ₹88,000 of operating cash. It used most of it to buy machinery. The closing cash must equal the cash shown in the balance sheet; this is the final check.
 
-Source: Block 4, Unit 12 – Understanding Annual Reports (12.2 Contents of Annual Report; 12.3 Difference between Annual Report and Financial Statements; 12.5 Green Annual Report)
+### Conclusion
 
----
+The three activities show where cash came from and where it went. The indirect method also explains why profit and cash are different. A firm with steady operating cash is usually healthier than one that lives on loans.
 
-## Q8. What is Human Resource Accounting? Discuss the major developments that have led to an increasing focus on HR accountability.
+> **मराठीत समजून घ्या:** भाजीवाल्याने उधारीवर माल विकला तर वहीत नफा दिसतो, पण खिशात पैसे नसतात. म्हणून नफ्यापासून सुरुवात करून प्रत्यक्ष रोख काढावी लागते. घसारा मिळवायचा, कारण तो खर्च दाखवला तरी कोणाला पैसे दिलेले नसतात. उधारी वाढली तर पैसे अडकले, म्हणून वजा करायचे. पुरवठादाराचे देणे वाढले तर पैसे अजून आपल्याकडेच आहेत, म्हणून मिळवायचे.
 
-### Meaning
-Human Resource Accounting is the process of **identifying, measuring and reporting the investment in and value of human resources** of an organisation to internal and external users (American Accounting Association, 1973). Conventional accounting treats expenditure on recruitment, training and development as expenses, so the most valuable asset – people – does not appear in the balance sheet. HRA tries to correct this.
+<!-- -->
 
-**Approaches/models:**
-- *Cost-based* – historical cost (Brummet, Flamholtz and Pyle), replacement cost (Likert, Flamholtz), opportunity cost (Hekimian and Jones – competitive bidding).
-- *Value-based* – present value of future earnings (**Lev and Schwartz, 1971**), reward valuation/stochastic model (Flamholtz, 1972), Morse's net benefit model (1973), Hermanson's unpurchased goodwill method.
-In India, BHEL (1973–74) was the pioneer; Infosys, SAIL, ONGC, NTPC and others disclosed HR values (Infosys used Lev & Schwartz). Disclosure is voluntary in India.
+> **परीक्षेत लिहिताना:** (१) तीन गटांचा आवक-जावक तक्ता काढा. (२) अप्रत्यक्ष पद्धतीचा नमुना छोट्या रकमांसह लिहा आणि शेवटची रोख शिल्लक दाखवा. (३) नेहमीची चूक: करानंतरच्या नफ्यापासून सुरुवात करणे, आणि दिलेले व्याज व लाभांश रोजच्या धंद्याच्या गटात टाकणे. बँक नसलेल्या कंपनीत ते तिसऱ्या गटात येतात.
 
-### Major developments that have led to an increasing focus on HR accountability
-Since World War II, economies have shifted from manufacturing to **services**: first the USA, then Europe and Japan, and now India. People have become the key asset. Management increasingly wants to see a link between HR programmes and the **bottom line**. But HR spending is treated as revenue expenditure and its benefits are intangible, so it is hard to decide which programmes to fund, how much to spend and whether they add value. Resource allocation for HR has often been sporadic. Demands for accountability led to techniques for measuring HR's contribution. The IGNOU text identifies these developments:
+*📘 Source: Block 1, Unit 5 "Cash Flow Statement" — §5.1–5.5*
 
-1. **The triple bottom line (people, planet, prosperity).** Business success is now judged by social and environmental impact as well as profit. The "people" dimension (employee health, well-being, social impact) must be measured and reported.
-2. **"Best place to work" / employer-of-choice rankings** (since the 1990s). Firms run HR programmes (benefits, perks, work environment) to get on these lists, retain talent and attract new recruits. These programmes are costly, so their **payoff** (lower attrition, lower recruiting cost) must be measured.
-3. **Macro-level studies of HR investment.** Studies tried to link HR investment with profitability and productivity but could not establish a clear cause-and-effect relationship. A profitable firm can afford HR programmes, but that does not prove the programmes caused the profit. This created a need for better **firm-level measurement**.
-4. **Human capital management focus.** High-tech and service industries made human capital the main driver of value. The focus moved from HR accounting (valuing people in financial statements) to **benchmarking key HR indicators**: compliance, compensation, safety, retention, attrition and absenteeism.
-5. **Accountability demands from management.** Divisions compete for resources, and management asks each to show its value-creation potential, or face budget cuts. This is hardest for HR because its outputs are intangible. Failure to show value has even led to **outsourcing** of HR functions. Managers now want data before committing resources.
-6. **HR disasters.** Crises such as strikes, mass attrition, safety failures, harassment scandals and failed restructuring show that HR practices have long-term consequences. HR's role is amplified in a crisis, so its risks and contribution must be monitored.
-7. **HR technology.** Automation of payroll, records, recruitment and training removed some HR roles and moved some functions to finance and IT. It also gives HR **large amounts of integrated employee and performance data**, so HR can measure the impact of its interventions (HR analytics and dashboards).
+## Q3. What do you understand by cost? Explain the classification of costs based upon the variability of operations. (खर्च म्हणजे काय, उत्पादन बदलले की तो कसा वागतो) [20 marks]
 
-Other drivers:
+> **In short:** Cost is the amount spent on a thing. By variability, costs are fixed, variable, semi-variable or step costs, depending on how they react when output changes.
 
-- the growing importance of intangibles in market value;
-- investor and ESG disclosure requirements (e.g. human capital and employee data in BRSR);
-- the need to justify training and development spending.
+### Introduction
 
-**Approaches to HR accountability.** These developments led to tools such as:
+A manager often asks, "If I produce more, how much will my cost rise?" All costs do not rise in the same way. So costs are grouped by their behaviour when output changes.
 
-- HR accounting (cost-based and value-based models);
-- HR key performance indicators and benchmarking;
-- HR audit and HR scorecards;
-- return on investment of HR programmes;
-- HR analytics.
+### Meaning of cost (एखाद्या वस्तूसाठी झालेला खर्च)
 
-### Limitations
-No accepted standard or legal requirement; difficulty in measuring value objectively (value is subjective and known mainly to the immediate work group); people are not owned and can leave; risk of manipulation; cost of the system; empirical evidence on its decision usefulness is still unclear.
+**Cost** is the amount of expenditure, actual or notional (रोख न देता हिशेबात धरलेला), incurred on a given thing. If a furniture maker spends ₹500 on wood, ₹200 on wages and ₹100 on workshop rent for one table, the table costs ₹800.
 
-Source: Block 5, Unit 15 – Human Resource Accounting (15.1 Introduction – developments leading to focus on HR accountability; 15.2 Approaches to Human Resources Accountability)
+- The meaning of cost changes with the nature of the business and with the purpose. So we speak of prime cost, factory cost, total cost and so on.
+- Every cost has three elements: material, labour and expenses. Each may be direct (वस्तूला थेट जोडता येणारा) or indirect.
+- There is no single "true" cost for every purpose. For example, two methods of depreciation give two different costs.
+
+### Classification based on variability (उत्पादनानुसार खर्चाचे चार प्रकार)
+
+```mermaid
+flowchart TD
+    C["Costs by variability"] --> F["Fixed cost"]
+    C --> V["Variable cost"]
+    C --> S["Semi-variable cost"]
+    C --> T["Step cost"]
+```
+
+*Figure: Costs by variability (draw this in the exam)*
+
+#### 1. Fixed costs (उत्पादन कमी-जास्त झाले तरी तेवढाच खर्च)
+
+Fixed costs stay the same **in total** within the existing capacity. Examples are rent, insurance and salaries of managers. The fixed cost **per unit** falls when output rises. They are also called period costs, because they depend on time.
+
+Fixed costs are of two kinds:
+
+- *Committed fixed costs* (कारखाना उभारल्यावर टाळता न येणारा खर्च) come from having a plant and basic staff. Examples: depreciation and property tax.
+- *Discretionary fixed costs* (व्यवस्थापन दरवर्षी ठरवते, गरज पडल्यास कमी करता येतो) are decided by management each year. Examples: advertising and research.
+
+#### 2. Variable costs (उत्पादनाबरोबर वाढणारा-घटणारा खर्च)
+
+Variable costs change in total in direct proportion to output. If output doubles, they double. Examples are direct material, direct labour and power. The variable cost per unit stays the same.
+
+#### 3. Semi-variable costs (काही भाग ठरलेला, काही वापराप्रमाणे वाढणारा)
+
+These costs have a fixed part and a variable part. A telephone bill has a fixed rental plus call charges. An electricity bill and repairs behave in the same way. For planning, the two parts must be separated.
+
+#### 4. Step costs (ठरावीक मर्यादेनंतर एकदम वाढणारा खर्च)
+
+Step costs stay fixed over a range and then jump. Suppose one foreman can supervise 20 workers. When the 21st worker joins, a second foreman is needed, and the cost rises at once.
+
+| Type | Total cost when output rises | Cost per unit when output rises | Shape on a graph |
+|---|---|---|---|
+| Fixed | Same | Falls | Flat line |
+| Variable | Rises in proportion | Same | Straight line from zero |
+| Semi-variable | Rises, but less than proportion | Falls | Rising line that starts above zero |
+| Step | Same, then jumps | Falls within a step | Staircase |
+
+*Table: Behaviour of the four types*
+
+This gives a well-known statement: **fixed costs are variable per unit, and variable costs are fixed per unit.**
+
+### Example
+
+*Hypothetical:* A factory pays rent of ₹6,000 a month. Material costs ₹1 per unit.
+
+| Output (units) | Total rent (₹) | Rent per unit (₹) | Total material (₹) | Material per unit (₹) |
+|---|---|---|---|---|
+| 800 | 6,000 | 7.50 | 800 | 1.00 |
+| 1,000 | 6,000 | 6.00 | 1,000 | 1.00 |
+| 1,200 | 6,000 | 5.00 | 1,200 | 1.00 |
+
+**Separating a semi-variable cost (high-low method):** A maintenance bill is ₹30,000 at 10,000 units and ₹40,000 at 15,000 units.
+
+| Step | Working | Answer |
+|---|---|---|
+| Variable cost per unit | (40,000 − 30,000) ÷ (15,000 − 10,000) | **₹2** |
+| Fixed part | 30,000 − (10,000 × 2) | **₹10,000** |
+| Check at 15,000 units | 10,000 + (15,000 × 2) | ₹40,000 ✔ |
+
+### Why this classification is useful (या गटांचा व्यवस्थापकाला उपयोग)
+
+1. **Break-even analysis.** Contribution and the break-even point (ना नफा ना तोटा होणारी विक्री) can be found only after costs are split.
+2. **Flexible budgets.** The manager can work out the cost allowed at any level of output.
+3. **Decisions.** Pricing, special orders and make-or-buy decisions depend mainly on variable cost.
+4. **Control.** Variable costs are controlled per unit by the shop floor. Fixed costs are controlled in total by top management.
+
+### Conclusion
+
+Cost is the amount spent on a thing, and its behaviour matters more to a manager than its name. When fixed, variable, semi-variable and step costs are separated, the effect of any change in output can be known in advance. No cost is fixed for ever; the grouping holds only for a short period and a normal range of output.
+
+> **मराठीत समजून घ्या:** वडापावच्या गाडीचा विचार करा. जागेचे भाडे रोज तेवढेच, मग पन्नास वडे विकले काय आणि पाचशे काय. बटाटे आणि पाव मात्र प्रत्येक वड्यामागे लागतातच, म्हणून तो खर्च विक्रीबरोबर वाढतो. फोनच्या बिलात थोडा भाग ठरलेला आणि थोडा वापराप्रमाणे असतो. गिऱ्हाईक खूप वाढले की एक मदतनीस ठेवावा लागतो आणि खर्च एकदम एक पायरी वर जातो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) चारही प्रकारांसाठी एकूण खर्च आणि प्रति नग खर्च यांचा तक्ता काढा. (२) प्रत्येक प्रकाराचा छोटा आलेख किंवा त्याचा आकार लिहा. (३) नेहमीची चूक: स्थिर खर्च प्रति नगही स्थिर असतो असे लिहिणे. एकूण स्थिर राहतो, प्रति नग बदलतो.
+
+*📘 Source: Block 2, Unit 6 "Understanding and Classifying Costs" — §6.3, §6.4, §6.7; Unit 7 "Absorption and Marginal Costing" — §7.6*
+
+## Q4. What is Activity Based Costing (ABC)? Discuss the merits and demerits of this system of costing. Explain the application process of this system of costing. (खर्च आधी कामांवर, मग वस्तूंवर वाटण्याची पद्धत) [20 marks]
+
+> **In short:** ABC charges overheads first to activities and then to products through cost drivers. It gives accurate product costs, but it is complex and costly.
+
+### Introduction
+
+Material and wages can be traced to a product easily. Overheads (एका वस्तूला थेट न जोडता येणारे खर्च) cannot. Old costing shares them with one rate, such as a rate per labour hour. When a firm makes many different products, this one rate gives wrong costs. ABC solves this problem.
+
+### Meaning of ABC (कामानुसार खर्च वस्तूंवर वाटणे)
+
+**Activity Based Costing** is a system in which costs are first traced to activities and then to products, according to each product's use of each activity. Robert Kaplan and William Bruns first described it in the 1980s.
+
+- An **activity** is a task that uses resources, such as machine set-up, purchasing or inspection.
+- A **cost pool** (एका कामाचा सगळा खर्च गोळा केलेली टोपली) is the total cost of one activity.
+- A **cost driver** (खर्च वाढवणारे कारण व त्याचे माप) is a factor that changes the cost of an activity, such as the number of set-ups.
+
+| Basis | Traditional costing | ABC |
+|---|---|---|
+| Overhead pools | One, or one per department | Many activity pools |
+| Rate | One volume rate, such as labour hours | Many cost drivers |
+| Accuracy | Lower for special, low-volume products | High |
+| Cost and effort | Simple and cheap | Complex and costly |
+
+*Table: Traditional costing and ABC*
+
+### Merits of ABC (या पद्धतीचे फायदे)
+
+1. **Removes cross-subsidisation** (एका वस्तूचा खर्च चुकून दुसरीवर पडणे). Traditional costing charges too much to simple, high-volume products and too little to special ones. ABC makes each product bear its own cost.
+2. **Handles complex processes.** Modern production has many linked activities, and ABC can follow each of them.
+3. **Supports many designs and sizes.** Each variety gets its own correct cost, so its price can be fixed properly.
+4. **Shows chances to save cost.** Costs become visible by activity. Non-value-adding activities (ग्राहकाला फायदा न देणारी कामे), such as needless movement of material, can be removed.
+5. **Manages the cause of cost.** The manager controls the activity and its driver, and does not only cut the budget.
+
+### Demerits of ABC (या पद्धतीच्या अडचणी)
+
+1. **Complex.** It has many pools, drivers and rates.
+2. **Needs full knowledge.** The designer must know the products and processes deeply.
+3. **Depends on good IT.** Much data must be collected and processed. Small firms often cannot do this.
+4. **Takes time and effort.** It involves many steps, so it is useful mainly for large manufacturing firms.
+5. **Adds to overheads.** The system itself needs staff and technology.
+6. **Some costs still need judgement.** The cost of a supervisor who looks after many activities is hard to divide.
+
+### Application process of ABC (ही पद्धत लागू करण्याच्या पाच पायऱ्या)
+
+```mermaid
+flowchart LR
+    A["1. Identify activities"] --> B["2. Form cost pools"]
+    B --> C["3. Choose cost drivers"]
+    C --> D["4. Find driver rate"]
+    D --> E["5. Charge to products"]
+```
+
+*Figure: Steps in applying ABC (draw this in the exam)*
+
+1. **Identify the activities.** Study the process and list every activity, such as purchasing, set-up, machining, inspection and packing.
+2. **Form cost pools.** Collect the overhead cost of each activity in one pool.
+3. **Choose the cost driver.** Select the factor that causes the cost of each activity. For purchasing it may be the number of orders.
+4. **Calculate the driver rate.** Driver rate = Cost in the pool ÷ Total quantity of the driver.
+5. **Charge the products.** Activity cost of a product = Driver rate × Driver units used by it. Add direct material and direct labour to get the full cost.
+
+Top management must support the change, and staff must be trained. The rates should be reviewed regularly.
+
+### Example
+
+*Hypothetical:* A firm makes 10,000 Standard units and 2,000 Deluxe units. Overheads are ₹5,20,000. Labour hours are 20,000 for Standard and 6,000 for Deluxe.
+
+**Step A: Driver rates and overheads under ABC**
+
+| Activity | Cost (₹) | Driver quantity (Standard + Deluxe) | Rate (₹) | Standard (₹) | Deluxe (₹) |
+|---|---|---|---|---|---|
+| Set-up | 1,60,000 | 10 + 30 = 40 set-ups | 4,000 | 40,000 | 1,20,000 |
+| Purchasing | 1,00,000 | 40 + 60 = 100 orders | 1,000 | 40,000 | 60,000 |
+| Machining | 2,60,000 | 10,000 + 6,000 = 16,000 hours | 16.25 | 1,62,500 | 97,500 |
+| **Total** | **5,20,000** | | | **2,42,500** | **2,77,500** |
+
+**Step B: Overhead per unit under both methods**
+
+| Method | Standard (₹) | Deluxe (₹) |
+|---|---|---|
+| Traditional: 5,20,000 ÷ 26,000 = ₹20 per labour hour | 2 hours × 20 = **40.00** | 3 hours × 20 = **60.00** |
+| ABC | 2,42,500 ÷ 10,000 = **24.25** | 2,77,500 ÷ 2,000 = **138.75** |
+
+*Meaning:* Traditional costing over-charges Standard by ₹15.75 a unit. It under-charges Deluxe by ₹78.75 a unit, because Deluxe needs many more set-ups and orders.
+
+### Conclusion
+
+ABC gives a truer cost because it follows the real cause of overheads. It suits large firms with many products and high overheads. A small firm with one simple product may stay with traditional costing.
+
+> **मराठीत समजून घ्या:** मिठाईच्या दुकानात रोजचे साधे लाडू हजारोंनी बनतात. लग्नासाठी खास मिठाई थोडीच बनते, पण तिच्यासाठी वेगळे साहित्य मागवावे लागते, भट्टी पुन्हा लावावी लागते आणि जास्त तपासणी करावी लागते. हा जादा खर्च सगळ्या मिठाईंवर सारखा वाटला तर साध्या लाडवावर अन्याय होतो. ABC पद्धत कोणत्या कामामुळे खर्च झाला ते पाहून तो त्या वस्तूवरच टाकते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) पाच पायऱ्यांची आकृती काढा आणि दराचे सूत्र लिहा. (२) फायदे व तोटे वेगळ्या शीर्षकांखाली किमान पाच-पाच द्या. (३) छोट्या गणितात ABC आणि जुनी पद्धत यांचा प्रति नग फरक दाखवा. नेहमीची चूक: cost pool आणि cost driver यांचा अर्थ उलटा लिहिणे.
+
+*📘 Source: Block 2, Unit 8 "Activity Based Costing" — §8.1, §8.4, §8.5, §8.8*
+
+## Q5. What is Cost-Volume-Profit (CVP) Analysis? Explain the concept of Profit Graph and discuss the assumptions on which construction of profit graph is based. (खर्च-विक्री-नफा यांचे नाते आणि नफा दाखवणारी रेषा) [20 marks]
+
+> **In short:** CVP analysis shows how profit changes with price, volume and cost. The profit graph shows this as one line, drawn on the assumption that costs and price behave steadily.
+
+### Introduction
+
+A manager plans a certain sale and a certain profit. But actual sales may be more or less. He wants a quick answer: what will happen to profit? CVP analysis and the profit graph give this answer.
+
+### Meaning of CVP Analysis (एक घटक बदलला की नफा किती बदलतो)
+
+**CVP analysis** measures the effect of changes in volume, cost, price and product mix (कोणता माल किती प्रमाणात विकला) on profit. It is a decision model, because it helps the manager to choose between alternatives. It answers questions such as:
+
+1. How will a price cut affect profit?
+2. What is the break-even point if costs change?
+3. Which products are most and least profitable?
+4. What will a plant expansion do to costs and profit?
+
+| Formula | Meaning |
+|---|---|
+| Contribution = Sales − Variable cost | What is left from sales after variable cost |
+| Profit = Contribution − Fixed cost | What is left after fixed cost is covered |
+| P/V ratio = Contribution ÷ Sales × 100 | Contribution from every ₹100 of sales |
+| Break-even sales = Fixed cost ÷ P/V ratio | Sales with no profit and no loss (ना नफा ना तोटा होणारी विक्री) |
+
+*Table: Main CVP formulae*
+
+Break-even analysis is only one part of CVP. CVP studies profit at **all** levels of sales, not only at the no-profit, no-loss point.
+
+### Concept of Profit Graph (प्रत्येक विक्रीला किती नफा हे दाखवणारी रेषा)
+
+The **profit graph** shows the relationship between sales volume and profit in one line. It is also called the profit-volume or P/V graph.
+
+*Example (figures of the book's illustration):* sales 2,00,000 units at ₹2 = ₹4,00,000; variable cost ₹1 per unit; fixed cost ₹1,60,000.
+
+| Step | Working | Answer |
+|---|---|---|
+| Contribution | 4,00,000 − 2,00,000 | ₹2,00,000 |
+| P/V ratio | 2,00,000 ÷ 4,00,000 × 100 | 50% |
+| Profit | 2,00,000 − 1,60,000 | ₹40,000 |
+| Break-even sales | 1,60,000 ÷ 0.50 | ₹3,20,000 |
+| Margin of safety (तोटा सुरू होण्याआधी विक्री किती घटू शकते) | 4,00,000 − 3,20,000 | ₹80,000 |
+
+**Points for the graph:** Profit = 50% × Sales − 1,60,000
+
+| Sales (₹) | Profit or (Loss) (₹) | Position on the graph |
+|---|---|---|
+| 0 | (1,60,000) | Point FC: loss equals fixed cost |
+| 1,60,000 | (80,000) | Loss zone |
+| 3,20,000 | 0 | Break-even point BE |
+| 4,00,000 | 40,000 | Planned profit P |
+| 4,80,000 | 80,000 | Profit zone |
+
+```mermaid
+xychart-beta
+    x-axis "Sales (₹ thousand)" ["0 (FC)", "80", "160", "240", "320 (BE)", "400 (P)", "480"]
+    y-axis "Profit or loss (₹ thousand)" -160 --> 80
+    line [-160, -120, -80, -40, 0, 40, 80]
+    line [0, 0, 0, 0, 0, 0, 0]
+```
+
+*Figure: Profit graph; the sloping line is profit or loss, and the flat line at zero is the sales axis (draw this in the exam)*
+
+**How to draw and read it**
+
+1. Show sales on the X-axis. Show profit above it and loss below it on the Y-axis.
+2. At zero sales, the loss is equal to the fixed cost. Mark this point FC below the axis.
+3. Mark the planned profit P at the planned sales. Join FC and P. The slope of the line is the P/V ratio.
+4. The line cuts the X-axis at the **break-even point**. Left of it is loss; right of it is profit.
+5. The distance from the break-even point to planned sales is the **margin of safety**.
+6. If sales fall, the profit area becomes smaller. A further fall eats up the margin of safety, and then losses start.
+
+### Assumptions of the profit graph (कोणत्या गोष्टी बदलत नाहीत असे धरले आहे)
+
+1. **Variable cost per unit is constant**, so total variable cost rises in proportion to volume.
+2. **Total fixed cost is constant** in the planned range.
+3. **Efficiency does not change** in the planned range.
+4. **All costs can be divided** into fixed and variable parts, including semi-variable costs.
+5. **Selling price per unit is constant** at every volume.
+6. **Sales mix is constant** when there are many products.
+7. **Volume is the only factor** that affects cost.
+8. **Factor prices do not change**, such as material prices and wage rates.
+9. **One common base** is used for cost and revenue, such as units or sales value.
+10. **Opening and closing stocks are almost equal**, so production equals sales.
+
+These assumptions make the line straight. They hold only within the **relevant range** (ज्या मर्यादेत खर्च नेहमीसारखाच वागतो). In real life, discounts, overtime or a new machine can bend the line. Middleton (1980) argued that a straight line is still reasonable, because most decisions are taken within this range.
+
+### Conclusion
+
+CVP analysis joins cost, volume, price and profit in one study. The profit graph turns it into a simple picture that even a non-accountant can read. The manager should remember its assumptions and redraw it when costs or prices change.
+
+> **मराठीत समजून घ्या:** रिक्षावाल्याचा रोजचा हप्ता ठरलेला असतो. एकही फेरी झाली नाही तर तेवढा तोटा. प्रत्येक फेरीतून इंधन वजा जाता काही पैसे उरतात आणि तोटा कमी होत जातो. ज्या फेरीला हप्ता भरून निघतो ती ना नफा ना तोटा होणारी जागा; त्यानंतरची प्रत्येक फेरी नफा देते. आलेखातली रेषा हेच दाखवते. मात्र भाडे आणि इंधनाचा दर बदलला तर रेषा नव्याने काढावी लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) मोजपट्टीने आलेख काढा आणि FC, BE, P, नफ्याचा भाग, तोट्याचा भाग व सुरक्षिततेचे अंतर यांना नावे द्या. (२) पाच बिंदूंचा तक्ता द्या. (३) किमान आठ गृहीत गोष्टी लिहा. नेहमीची चूक: रेषा शून्यापासून सुरू करणे. ती स्थिर खर्चाएवढ्या तोट्यापासून सुरू होते.
+
+*📘 Source: Block 3, Unit 9 "Cost-Volume-Profit Analysis" — §9.2–9.4, §9.6*
+
+## Q6. What is a budget? Discuss the concept of budgetary control and explain the process of installing a budgetary control system. (आकड्यांतील योजना, तिच्याशी तुलना आणि ही पद्धत सुरू करणे) [20 marks]
+
+> **In short:** A budget is a plan in figures for a future period. Budgetary control prepares budgets, compares actual results with them and takes action. It is installed in eight steps.
+
+### Introduction
+
+A plan without control is only a wish. The budget gives the plan. Budgetary control checks whether the plan is being followed.
+
+### Meaning of a budget (पुढील काळाची आकड्यांत लिहिलेली योजना)
+
+A **budget** is a plan expressed in quantity, in money or in both, for a specific future period, usually one year. Its main features are:
+
+1. It is prepared in advance and follows the long-term goals of the organisation.
+2. It relates to a definite future period.
+3. It is written in figures.
+4. Separate functional budgets (प्रत्येक विभागाची वेगळी योजना) are joined into one master budget (सर्व विभागांच्या योजना एकत्र केलेली).
+
+A *capital budget* plans big projects and machines. An *operating budget* plans day-to-day sales, production and cost.
+
+### Concept of budgetary control (योजनेशी प्रत्यक्षाची तुलना करून चूक सुधारणे)
+
+**Budgetary control** is a system of controlling the business through budgets. It has three parts:
+
+1. **Prepare** the various budgets and fix responsibility for each.
+2. **Compare** actual performance with the budget continuously.
+3. **Act or revise.** Correct the weak performance, or revise the budget when conditions change.
+
+| Basis | Budget | Budgetary control |
+|---|---|---|
+| What it is | A plan in figures | A system that uses this plan |
+| Time | Made before the period starts | Works before, during and after the period |
+| Purpose | Sets the target | Keeps the work near the target |
+
+*Table: Budget and budgetary control*
+
+*Benefits of budgetary control:*
+
+- **Coordination:** sales, production and finance work on one common plan.
+- **Fixed responsibility:** each head answers for his own budget.
+- **Cost control:** waste and losses are seen in time.
+- **Motivation:** people work towards clear targets.
+- **Evaluation:** the budget is a yardstick (मोजमापाचा आधार) for judging managers.
+
+The system must not become rigid. It should leave room for a manager's own ideas.
+
+### Process of installing a budgetary control system (ही पद्धत सुरू करण्याच्या पायऱ्या)
+
+Before starting, management should ask four questions. What is likely to happen? What can be made to happen? What objectives must be achieved? What are the limits, and how can they be reduced? Then it takes these steps.
+
+```mermaid
+flowchart TD
+    A["1. Organisation and manual"] --> B["2. Controller and committee"]
+    B --> C["3. Budget period"]
+    C --> D["4. Key factor"]
+    D --> E["5. Forecast"]
+    E --> F["6. Functional and master budgets"]
+    F --> G["7. Fixed or flexible"]
+    G --> H["8. Compare, act, revise"]
+```
+
+*Figure: Steps in installing budgetary control (draw this in the exam)*
+
+1. **Organisation and budget manual.** The duties and powers of each executive are fixed. They are written in a budget manual (कोणी, काय, कधी करायचे हे सांगणारी पुस्तिका) with the forms to be used.
+2. **Budget controller and committee.** The chief executive is finally responsible, but a budget controller runs the system. The heads of production, sales, finance, personnel and purchase form a budget committee. The controller is its chairman.
+3. **Budget period.** Usually one year. A seasonal industry may budget season-wise. An industry with long projects may budget for four or five years.
+4. **Key factor.** The key factor (कंपनीची वाढ अडवणारी मुख्य गोष्ट) limits the activity of the firm. Its budget is made first, and the others follow it.
+5. **Forecast.** Likely future conditions are estimated. A forecast says what may happen; a budget is a target that management commits to achieve.
+6. **Prepare the budgets.** Work starts with the sales budget. Production, cost and cash budgets come next. All are joined in the master budget.
+7. **Choose fixed or flexible.** A fixed budget is for one level of activity. A flexible budget (प्रत्यक्ष उत्पादनाप्रमाणे खर्च बदलणारी योजना) adjusts to the actual level.
+8. **Compare, act and revise.** Actual results are reported against the budget. Differences are corrected, or the budget is revised.
+
+| Industry | Key factor |
+|---|---|
+| Motor cars | Sales demand |
+| Aluminium | Power |
+| Petroleum refinery | Supply of crude oil |
+| Hydel power | Monsoon |
+
+*Table: Key factors in different industries (from the book)*
+
+### Example
+
+*Hypothetical:* Budget report of a small factory for April.
+
+| Item | Budget (₹) | Actual (₹) | Difference (₹) |
+|---|---|---|---|
+| Sales | 10,00,000 | 9,50,000 | 50,000 (A) |
+| Material | 4,00,000 | 4,30,000 | 30,000 (A) |
+| Wages | 2,00,000 | 1,95,000 | 5,000 (F) |
+| Overheads | 2,50,000 | 2,50,000 | Nil |
+| **Profit** | **1,50,000** | **75,000** | **75,000 (A)** |
+
+*(A) means adverse (नफा कमी करणारा फरक); (F) means favourable (नफा वाढवणारा फरक).*
+
+Profit fell to half. The sales head must explain ₹50,000 and the purchase or production head ₹30,000. Without a budget, the owner would only know that profit is low. He would not know why.
+
+### Conclusion
+
+A budget sets the target, and budgetary control keeps the work close to it. The system succeeds only with a clear organisation, the support of top management and the right key factor. It should guide managers, not tie their hands.
+
+> **मराठीत समजून घ्या:** लग्नाच्या खर्चाची यादी आधीच बनवतात: मंडप, जेवण, कपडे यांना किती. ही यादी म्हणजे अंदाजपत्रक. लग्नाची तयारी चालू असताना प्रत्यक्ष खर्च यादीशी जुळवतात. जेवणाचा खर्च वाढत असेल तर कपड्यांचा कमी करतात; हे नियंत्रण. प्रत्येक खर्चाची जबाबदारी घरातल्या एका माणसाकडे असते, तशीच कंपनीत ती विभागप्रमुखाकडे असते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) आठ पायऱ्यांची आकृती त्याच क्रमाने काढा. (२) अंदाजपत्रक आणि अंदाजपत्रकीय नियंत्रण यांतील फरक तक्त्यात दाखवा. (३) मुख्य अडथळा ठरवणाऱ्या घटकाची किमान दोन उदाहरणे द्या. नेहमीची चूक: forecast आणि budget एकच आहेत असे लिहिणे; पहिला फक्त अंदाज, दुसरे ठरवलेले ध्येय.
+
+*📘 Source: Block 3, Unit 10 "Budgeting and Budgetary Control" — §10.3–10.5*
+
+## Q7. What is an Annual Report of a company? Explain the various heads in which non-audited information is provided in annual report and discuss the significance of such information. (अहवालातील लेखापरीक्षकाने न तपासलेला भाग आणि त्याचा उपयोग) [20 marks]
+
+> **In short:** An annual report tells how a company performed in the year. Its non-audited part has narrative and non-narrative items, which explain the story behind the audited figures.
+
+### Introduction
+
+Shareholders own a company, but directors run it. Once a year the directors must report how they used the owners' money. This report has figures and also words. Many readers start with the words.
+
+### Meaning of an Annual Report (कंपनीच्या वर्षभराच्या कामाचा व पैशाचा हिशेब)
+
+An **annual report** is a yearly document that describes a company's operations, its financial performance for the year and its financial position at the year end. In India it is governed by the Companies Act, 2013. Listed companies also follow SEBI's LODR Regulations. It has four parts:
+
+1. Non-audited information
+2. Financial statements
+3. Notes to accounts
+4. Accounting policies (हिशेबासाठी कंपनीने निवडलेले नियम)
+
+### Heads of non-audited information (शब्दांत व ठळक आकड्यांत दिलेली माहिती)
+
+**Non-audited information** (लेखापरीक्षकाने न तपासलेली माहिती) is written by the management. The auditor does not certify it. The book divides it into two groups.
+
+```mermaid
+flowchart TD
+    N["Non-audited information"] --> A["Narrative items"]
+    N --> B["Non-narrative items"]
+    A --> A1["Chairman, directors, MD&A"]
+    A --> A2["Governance, sustainability"]
+    B --> B1["Financial highlights"]
+    B --> B2["Highlights of the year"]
+    B --> B3["Shareholder information"]
+```
+
+*Figure: Heads of non-audited information (draw this in the exam)*
+
+#### (A) Narrative items (शब्दांत लिहिलेले भाग)
+
+1. **Chairman's statement.** A personal letter to shareholders on achievements, strategy and future goals. It is not compulsory and is usually positive in tone.
+2. **Directors' report.** It covers main activities, a review of business, dividend, changes in assets, employees and directors. Section 134 of the Companies Act, 2013 requires it.
+3. **Operating and financial review.** It explains operating results, capital structure (कर्ज व मालकांचा पैसा यांचे प्रमाण) and treasury policy.
+4. **Corporate governance report.** It tells how openly the company is run: board members, independent directors, committees and meetings.
+5. **Auditor's report.** An independent auditor gives his opinion on whether the accounts are true and fair.
+6. **Directors' responsibility statement.** The directors confirm that they followed accounting standards and kept proper records.
+7. **Sustainability report.** It shows the effect of the company on environment and society. For the top 1,000 listed companies, SEBI requires the BRSR, the Business Responsibility and Sustainability Report.
+8. **Management Discussion and Analysis (MD&A)** (व्यवसायाची स्थिती व धोके व्यवस्थापनाच्या शब्दांत). It moves from the economy to the industry and then to the company, with its opportunities and risks.
+
+*Note:* The book lists the auditor's report here only because it is a written section. It is the auditor's own opinion, not the management's.
+
+#### (B) Non-narrative items (आकडे, तक्ते व याद्या)
+
+1. **Financial highlights.** Revenue, EBITDA, profit after tax and return on equity are compared over five or ten years on one page.
+2. **Highlights of the year.** New products, new plants, awards and purchases of other firms.
+3. **Shareholder information.** Date of the annual meeting, dividend dates, monthly share price and shareholding pattern (प्रवर्तक, संस्था व लोकांकडे किती शेअर).
+
+### Significance of non-audited information (ही माहिती का वाचायची)
+
+1. **Explains the figures.** The statements show that profit fell. The review tells why it fell.
+2. **Shows the future.** Audited accounts look back. The chairman's statement and MD&A speak of plans, demand and risks ahead.
+3. **Helps to judge management.** Last year's promises can be compared with this year's results.
+4. **Shows the quality of governance.** Good governance reduces the agency cost (मालक व व्यवस्थापक यांचे हित वेगळे असल्याने होणारा खर्च). It also builds the trust of lenders.
+5. **Covers non-financial matters.** Employees, environment and social work do not appear in the balance sheet.
+6. **Gives a quick view.** A busy reader gets the main picture from the highlights in a few minutes.
+7. **Serves many users.** Banks, employees, suppliers and customers also get useful information.
+
+*Limit:* This part gives the management's own view. Good news is often stressed more than bad news. So its claims must be checked with the audited statements and the notes.
+
+### Example
+
+*Hypothetical:* The chairman of a textile company writes, "It was a year of strong growth." The reader checks this claim.
+
+| Item | Last year | This year | Change |
+|---|---|---|---|
+| Sales (₹ crore) | 200 | 230 | +15% |
+| Profit after tax (₹ crore) | 20 | 16 | −20% |
+| Profit as % of sales | 10% | 6.96% | Lower |
+
+Sales grew, but profit fell. The MD&A gives the reason: cotton prices rose sharply. So the words and the figures must be read together.
+
+### Conclusion
+
+The annual report is the main link between a company and its owners. Its non-audited part gives the background, the plans and the risks, which figures alone cannot show. It is useful, but the reader should trust it only after checking it with the audited accounts.
+
+> **मराठीत समजून घ्या:** गावातील दूध संस्थेच्या वार्षिक सभेत अध्यक्ष भाषण करतात: वर्ष कसे गेले, कोणत्या अडचणी आल्या, पुढे काय करायचे. त्यानंतर हिशेब वाचून दाखवतात. भाषणामुळे आकड्यांमागची कारणे कळतात, पण भाषण हे अध्यक्षांचे स्वतःचे मत असते. म्हणून हुशार सभासद भाषण ऐकतो आणि मग हिशेबाशी ते जुळते का हे पाहतो. वार्षिक अहवालाचा हा भाग तसाच वाचायचा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) दोन गटांची आकृती काढा: शब्दांत लिहिलेले आठ भाग आणि आकड्यांतील तीन भाग. (२) उपयोगाचे किमान पाच मुद्दे वेगळ्या शीर्षकाखाली लिहा. (३) लेखापरीक्षकाचा अहवाल पुस्तकात याच गटात आहे, पण ते बाहेरच्या तज्ज्ञाचे मत आहे हे सांगा. नेहमीची चूक: ताळेबंद व नफा-तोटा पत्रकावर जास्त लिहिणे.
+
+*📘 Source: Block 4, Unit 12 "Understanding Annual Report" — §12.1–12.2*
+
+## Q8. What is Human Resource Accounting? Discuss the major developments that have led to an increasing focus on HR accountability. (कर्मचाऱ्यांचे मूल्य मोजणे, आणि मनुष्यबळ विभागाला हिशेब का द्यावा लागतो) [20 marks]
+
+> **In short:** HRA measures the cost and value of employees in money. Seven developments made managers ask the HR department to prove the value of its spending.
+
+### Introduction
+
+After the Second World War, big economies slowly moved from factories to services. In a bank, a hospital or an IT company, people create most of the value. So managers now ask what they get back from the money spent on people.
+
+### Meaning of Human Resource Accounting (कर्मचाऱ्यांना मालमत्ता मानून त्यांचे मूल्य मोजणे)
+
+The American Accounting Association describes **HRA** as the process of identifying and measuring data about human resources and communicating this information to interested parties.
+
+- Normal accounts treat recruitment and training as an expense of the same year.
+- HRA treats them as an investment. The cost is written off slowly over the years of expected service.
+- *Cost-based methods* ask how much was spent on people. *Value-based methods* ask how much people will earn for the firm in future.
+
+### Why HR accountability is needed (मनुष्यबळ विभागाने फायदा का दाखवावा)
+
+**HR accountability** (खर्चाचा फायदा दाखवण्याची जबाबदारी) means that the HR department must show the result of the money it uses. Managers believe that spending on people raises profit. But there is no direct, visible link between an HR programme and profit. So three questions are hard to answer: which programme to fund, how much to spend, and whether it adds value.
+
+### Major developments (ही मागणी वाढवणाऱ्या सात घडामोडी)
+
+```mermaid
+flowchart TD
+    H["Focus on HR accountability"] --> A["1. Triple bottom line"]
+    H --> B["2. Best place to work"]
+    H --> C["3. Macro-level studies"]
+    H --> D["4. Human capital focus"]
+    H --> E["5. Demand from management"]
+    H --> F["6. HR disasters"]
+    H --> G["7. HR technology"]
+```
+
+*Figure: Seven developments behind HR accountability (draw this in the exam)*
+
+1. **Triple bottom line** (नफ्यासोबत माणसे व पर्यावरणही मोजणे). Success is now measured under three heads: people, planet and profit (or prosperity). HR is the "people" part, so its work must also be measured and reported.
+2. **"Best place to work" lists.** Since about 1990, magazines have published lists of the best employers. Firms start new benefits to enter these lists. The benefits may reduce attrition (कर्मचारी नोकरी सोडून जाण्याचे प्रमाण), but they also cost money. So the payoff must be measured.
+3. **Macro-level studies.** Studies tried to link HR spending with profit in many firms. They could not prove cause and effect. A firm may spend more on HR because it is already profitable. So each firm needs its own measurement.
+4. **Human capital focus.** With high-tech and service industries, people became the main source of value. Firms first tried HR accounting in financial reports. Later they compared key indicators such as pay, safety, retention and absenteeism (कर्मचारी गैरहजर राहण्याचे प्रमाण) with other firms.
+5. **Demand from management.** All departments compete for a limited budget. HR results are intangible (डोळ्यांना न दिसणारे, मोजायला अवघड). So HR is the first to face budget cuts, and some of its work may be given to outside firms. Managers now want data before giving money.
+6. **HR disasters.** In a crisis such as a strike, a layoff or a scandal, HR practices have long-lasting effects. One poor HR decision can damage the whole organisation, so its quality must be watched.
+7. **HR technology.** Payroll, records, recruitment and training are now automated. Some HR work has moved to finance and IT. At the same time, the new systems collect a large amount of employee data. This makes it possible to measure the effect of HR work.
+
+| Development | What HR must now show |
+|---|---|
+| Triple bottom line | Effect of the firm on people |
+| Best place to work | Payoff of employee benefits |
+| Macro-level studies | Results inside its own firm |
+| Human capital focus | Key indicators against other firms |
+| Demand from management | Data to support its budget |
+| HR disasters | Quality of its decisions |
+| HR technology | Effect of programmes, using data |
+
+*Table: What each development asks from HR*
+
+### How firms measure HR work (मनुष्यबळ विभागाचे काम मोजण्याचे मार्ग)
+
+The developments led to many tools: targets for HR, attitude surveys (कर्मचाऱ्यांचे मत जाणून घेणे), HR audit, cost monitoring, benchmarking, key indicators and HRA itself.
+
+### Example
+
+*Hypothetical:* A company has 500 employees on average. In the year 40 left. It spent ₹24,00,000 to hire 60 people.
+
+| Indicator | Working | Result | Other firms |
+|---|---|---|---|
+| Employee turnover rate | 40 ÷ 500 × 100 | **8%** | 12% |
+| Cost per hire | 24,00,000 ÷ 60 | **₹40,000** | ₹30,000 |
+
+The company keeps its people better than others, but its hiring is costly. The HR head can now defend one result and improve the other. This is accountability.
+
+### Conclusion
+
+HRA gives a money value to people, and HR accountability asks what the spending on them achieves. Service growth, tight budgets, social reporting and technology have all increased this demand. HR must therefore speak in figures as well as in words.
+
+> **मराठीत समजून घ्या:** घरात मुलाच्या शिकवणीला फी भरली की पालक विचारतात: गुण वाढले का? शिकवणी बंद केली तर काय होईल? कंपनीतही तसेच आहे. प्रशिक्षण, सहली, आरोग्य सुविधा यांवर पैसा खर्च होतो, पण फायदा लगेच दिसत नाही. पैसा मर्यादित असल्याने व्यवस्थापन प्रत्येक विभागाला पुरावा मागते. म्हणून किती जण नोकरी सोडून गेले, एका भरतीला किती खर्च आला, असे आकडे ठेवावे लागतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) सात घडामोडींची आकृती काढा आणि प्रत्येकीवर दोन-तीन वाक्ये लिहा. (२) प्रत्येक घडामोडीमुळे मोजमाप का लागते हे सांगा; फक्त नावे पुरेशी नाहीत. (३) नेहमीची चूक: सगळे उत्तर HRA च्या खर्च व मूल्य पद्धतींवर लिहिणे. इथे मुख्य भाग घडामोडींचा आहे.
+
+*📘 Source: Block 5, Unit 15 "Human Resource Accounting" — §15.1–15.2, §15.4–15.5*

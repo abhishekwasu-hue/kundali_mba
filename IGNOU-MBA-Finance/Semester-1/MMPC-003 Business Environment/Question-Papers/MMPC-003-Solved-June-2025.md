@@ -1,288 +1,713 @@
 # MMPC-003: Business Environment — Solved Paper, June 2025
 
-**Programme:** MBA / MBA (Banking & Finance)
-**Term-End Examination:** June 2025
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
 
-**Instructions:** Attempt any **five** questions. All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> Model answers prepared from the IGNOU MMPC-003 study material (Blocks 1–4). All seven questions are answered so that you can choose any five.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Business environment: types, internal and external | 1 | Theory | 5 of 10 |
+| Q2 | Social environment; business and society | 3 | Theory | 2 of 10 |
+| Q3 | Money market: structure and instruments | 5 | Theory | 5 of 10 |
+| Q4 | Evolution of farm policies | 7 | Theory | 2 of 10 |
+| Q5 | Financial sector reforms | 9 | Theory | 3 of 10 |
+| Q6 | Balance of Payments: importance and components | 11 | Theory | 8 of 10 |
+| Q7 (a) | Foreign Direct Investment (FDI) | 13 | Short notes | 2 of 10 |
+| Q7 (b) | Foreign Portfolio Investment (FPI) | 13 | Short notes | 2 of 10 |
 
----
+*Counted from all 10 papers, December 2021 to June 2026. A topic is counted once per paper, as a long question or a short note.*
 
-## Q1. Explain the types of Business Environment. Differentiate between Internal and External Environment, giving examples.
+> **परीक्षेत लिहिताना:** आधी ५ मिनिटे सगळे प्रश्न वाचा आणि सातपैकी पाच प्रश्न निवडा. मग प्रत्येक उत्तराला ३५ मिनिटे द्या: ५ + ५ × ३५ = १८० मिनिटे. या पेपरमध्ये Q1, Q3 आणि Q6 यांचे विषय इतर पेपरमध्येही वारंवार आले आहेत, त्यामुळे ते आधी पाहा. Q7 मध्ये दोनच टिपा आहेत; प्रत्येकीला साधारण १७ मिनिटे द्या आणि त्या मोठ्या लिहा.
 
-### Meaning
-Business environment is the sum total of all forces, factors and institutions – internal and external – that affect the functioning and performance of a business. It is dynamic, complex, multi-faceted and has both short- and long-term impact.
+## Q1. Explain the types of Business Environment. Differentiate between Internal and External Environment, giving examples. (आतल्या व बाहेरच्या घटकांचे प्रकार आणि त्यांतील फरक) [20 marks]
+
+> **In short:** Business environment is internal or external. The firm can control internal factors such as staff and culture. It must adapt to external factors such as rivals, laws and inflation.
+
+### Introduction
+
+**Business environment** (व्यवसायावर परिणाम करणाऱ्या सर्व गोष्टी) means all the forces that affect how a business works. The forces inside the firm form the internal environment. The forces outside the firm form the external environment. The external part is again divided into micro and macro.
+
+```mermaid
+flowchart TD
+    B["Business environment"] --> I["Internal: controllable"]
+    B --> E["External: uncontrollable"]
+    E --> M["Micro: direct effect"]
+    E --> A["Macro: affects all firms"]
+```
+
+*Figure: Types of business environment (draw this in the exam)*
 
 ### Types of business environment
 
-**1. Internal environment** – factors within the organisation; largely **controllable**.
-- **Value system** – ethical beliefs set by top management (e.g., Tata group's trusteeship values).
-- **Mission and objectives** – purpose of existence; guide decisions.
-- **Organisation structure** – board composition, professionalism of management, hierarchy.
-- **Corporate culture** – shared values and beliefs; rigid or flexible.
-- **Human resources** – skills, attitudes, commitment; resistance can block modernisation.
-- **Physical resources and financial capabilities** – plant, technology, R&D, funds; determine competitive strength.
+#### 1. Internal environment (कंपनीच्या आतले, सुधारता येणारे घटक)
 
-**2. External environment** – factors outside the organisation; largely **uncontrollable**.
+1. **Values.** Ethical beliefs that guide the firm. Top management sets them.
+2. **Mission and objectives.** They tell why the firm exists and what it wants to achieve.
+3. **Organisation structure** (कोणाचे काय काम, कोण कोणाच्या हाताखाली). It shows roles, authority and reporting.
+4. **Corporate culture** (संस्थेत रुजलेल्या सवयी, मूल्ये व वागण्याची पद्धत). It decides how people behave at work. Very strict control makes employees unhappy.
+5. **Human resources.** Skilled and committed employees are a strength. Employees who resist change are a weakness.
+6. **Physical and financial resources.** Machines, funds and research decide cost, quality and new products.
 
-*(a) Micro (task/operating) environment* – direct impact on a particular firm:
-- **Suppliers** – timely, quality inputs; firms keep multiple suppliers.
-- **Customers** – survival depends on them.
-- **Marketing intermediaries** – wholesalers, retailers, e-commerce platforms, logistics firms.
-- **Competitors** – e.g., Zomato and Swiggy shaping each other's strategies.
-- **Public** – media, consumer groups, NGOs, environmentalists (e.g., PETA India asking Amul to produce vegan milk).
+#### 2. External micro environment (कंपनीच्या जवळचे, थेट परिणाम करणारे घटक)
 
-*(b) Macro (general/remote) environment* – affects all firms:
-- **Economic** – GDP growth, inflation, interest rates, fiscal and monetary policy, economic system.
-- **Political-legal** – government stability, laws (Companies Act, Competition Act, GST).
-- **Technological** – innovation, automation, digital platforms.
-- **Socio-cultural** – values, lifestyles, education, attitudes.
-- **Demographic** – population size, age structure, urbanisation.
-- **Natural/ecological** – climate, resources, pollution norms.
-- **Global/international** – trade policies, exchange rates, WTO, geopolitical events.
+1. **Suppliers** give inputs. More than one supplier is safer.
+2. **Customers** decide whether the firm survives.
+3. **Marketing intermediaries** (माल ग्राहकापर्यंत पोहोचवणारे व्यापारी) carry goods to the buyer.
+4. **Competitors** affect price and strategy. Zomato and Swiggy watch each other's offers.
+5. **Public** means groups that can put pressure, such as the media and consumer groups. PETA India asked Amul to produce vegan milk.
 
-### Internal vs External environment
+#### 3. External macro environment (सर्व व्यवसायांवर परिणाम करणारी मोठी परिस्थिती)
+
+1. **Economic:** income, prices, interest rates, monetary and fiscal policy.
+2. **Politico-legal** (सरकारी धोरणे, कायदे, न्यायालये): policies and laws, such as GST.
+3. **Technological:** new machines and methods, such as digital payments.
+4. **Global:** trade rules and world oil prices.
+5. **Socio-cultural** (चालीरीती, श्रद्धा, जीवनशैली): customs, religion and lifestyle. McDonald's sells no beef burgers in India.
+6. **Demographic** (लोकसंख्येचे वय, संख्या, शिक्षण): size, age and location of people.
+7. **Natural:** climate, water and minerals. Hot regions buy more coolers.
+
+### Difference between internal and external environment (दोन्हींतील मुख्य फरक)
+
 | Basis | Internal environment | External environment |
 |---|---|---|
-| Location | Inside the firm | Outside the firm |
-| Control | Controllable | Largely uncontrollable (can only adapt or influence) |
-| Elements | Values, mission, structure, culture, HR, resources | Suppliers, customers, competitors, public; economic, political, social, technological, global forces |
-| Analysis gives | Strengths and weaknesses | Opportunities and threats (SWOT) |
-| Effect | Specific to the firm | Micro – specific; macro – all firms |
-| Change | Through management decisions | Through outside forces; firm must respond |
-| Example | Infosys redesigning its structure; HDFC Bank's customer-service culture | RBI raising repo rate; GST introduction (2017); COVID-19; US tariffs (2025) |
+| Meaning | Factors inside the firm | Factors outside the firm |
+| Control | Controllable | Largely uncontrollable |
+| Shows | Strengths and weaknesses | Opportunities and threats |
+| Elements | Values, mission, structure, culture, staff, machines, funds | Suppliers, customers, rivals, laws, economy, technology, nature |
+| Who is affected | Only that firm | One firm (micro) or all firms (macro) |
+| Response of the firm | Change and improve | Study, adapt and prepare |
+| Example | A shoe company trains its workers | GST changes the price of shoes |
+
+*Table: Internal and external environment (draw this in the exam)*
+
+Two points need care:
+
+- **Micro forces can be influenced.** Good service can win customers. A long contract can keep a supplier. But the firm still cannot order them.
+- **The two types are linked.** The study of both together is called **SWOT analysis** (आपले बळ-उणिवा आणि बाहेरच्या संधी-धोके तपासणे). Strengths and weaknesses come from inside. Opportunities and threats come from outside.
+
+### Examples
+
+**1. COVID-19 (2020).** The lockdown was an external macro force. No firm could stop it. Shops with trained staff and a phone-order system started home delivery quickly. So a strong internal environment helped them face an external shock.
+
+**2. A dairy in Kolhapur** *(hypothetical)*.
+
+| Factor | Type | What the dairy does |
+|---|---|---|
+| Old cooling machine | Internal weakness | Buys a new machine |
+| Trained staff | Internal strength | Starts making paneer |
+| New rival brand | External micro threat | Improves quality and service |
+| Rising health awareness | External macro opportunity | Sells low-fat milk |
+
+*Table: One firm, two kinds of environment*
 
 ### Conclusion
-Environmental scanning (SWOT/PESTLE) helps a firm match internal strengths with external opportunities and guard against threats.
 
-Source: Block 1, Unit 1 – Introduction to Business and Environment (1.5 Types of Business Environment; 1.7 Environmental Analysis)
+Internal factors are in the firm's hands, so it should improve them all the time. External factors are not in its hands, so it should watch them and adapt early. Success comes when inside strengths match outside opportunities.
 
----
+> **मराठीत समजून घ्या:** शेतकऱ्याची जमीन, बैलजोडी आणि मेहनत ही त्याच्या हातातली गोष्ट आहे. तो नांगरट सुधारू शकतो. पण पाऊस, बाजारभाव आणि सरकारी नियम त्याच्या हातात नसतात. हुशार शेतकरी हवामानाचा अंदाज पाहून पीक निवडतो. कंपनीही तसेच करते: आतल्या उणिवा दूर करते आणि बाहेरच्या बदलांशी जुळवून घेते. हातातले घटक सुधारणे आणि हाताबाहेरचे घटक ओळखणे, हाच मुख्य फरक आहे.
 
-## Q2. Identify the various critical elements of social environment and the reciprocal relationship between the business and society.
+<!-- -->
 
-### Meaning
-Social environment is part of the macro environment. It comprises social institutions, relationships, beliefs, customs, practices and social structure of the society in which the business operates, along with the social values of the workforce. In a diverse country like India it is complex; social media has widened its influence.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: प्रकार आणि फरक. फरक तक्त्यातच लिहा; किमान ६ मुद्दे द्या.
+> - Internal आणि External या दोन्हींना वेगवेगळी उदाहरणे द्या.
+> - External म्हणजे फक्त macro नव्हे; ग्राहक, पुरवठादार आणि स्पर्धक हे micro घटकही लिहा.
 
-### Critical elements of social environment
-1. **Attitudes and beliefs** – perceptions towards products and practices shape demand (e.g., preference for low-sugar diets raised demand for sugar-free products; growing acceptance of online shopping).
-2. **Social class** – income and caste-based inequalities influence purchasing power and markets (luxury vs mass products; "bottom of the pyramid" strategies like sachet packs).
-3. **Lifestyle** – nuclear families, working women and urbanisation increase demand for ready-to-eat food, quick commerce and ride-hailing.
-4. **Preferences** – taste for vegetarian food, regional and religious preferences (McDonald's no-beef menu in India).
-5. **Social communities** – communities based on religion, region, language influence products, festivals (Diwali sales) and entrepreneurship (Marwari, Gujarati business communities).
-6. **Social institutions** – family, marriage, religion, caste; joint family affects savings and consumption.
-7. **Education and culture** – literacy and skills determine quality of workforce and consumer awareness.
-8. **Role of government** – socio-economic order, welfare schemes, reservations, consumer protection.
-9. Also: **demographics** (young population, urbanisation), **social problems** (poverty, unemployment), **gender roles** and **ethics**.
+*📘 Source: Block 1, Unit 1 "Introduction to Business and Environment" — §1.4–1.5, §1.7*
 
-### Reciprocal relationship between business and society
-**What business gets from society**
-- Manpower, capital, infrastructure, raw materials, markets and legitimacy ("licence to operate").
-- Social values decide what can be produced and sold.
+## Q2. Identify the various critical elements of social environment and the reciprocal relationship between the business and society. (समाजातील महत्त्वाचे घटक आणि व्यवसाय-समाज यांची देवाणघेवाण) [20 marks]
 
-**What business gives to society (its obligations)**
-- Goods and services of quality at fair prices; employment and income.
-- Payment of taxes; contribution to economic growth.
-- **Corporate Social Responsibility** – education, health, environment; mandatory CSR of 2% of average net profit under Sec. 135 of the Companies Act, 2013.
-- Ethical conduct, environmental protection, respect for local culture.
+> **In short:** The social environment includes attitudes, class, lifestyle, institutions, education and government. Society gives business people, customers and capital; business gives back goods, jobs, taxes and welfare.
 
-**How society influences business**
-- Consumer movements, social activism and media pressure (e.g., boycott campaigns; protests against Sterlite Copper).
-- Changing social norms force product changes (plastic bans, demand for organic food).
-- Social expectations lead to laws (POSH Act, Consumer Protection Act, 2019).
+### Introduction
 
-**How business influences society**
-- Shapes lifestyles and values through products and advertising (smartphones, digital payments).
-- Creates employment and social mobility; can also cause negative effects (pollution, consumerism).
+The **social environment** (लोक कसे जगतात व विचार करतात याचा व्यवसायावर परिणाम) is a part of the macro environment. It includes social institutions, relationships, beliefs, customs and social structure. For a firm, it also includes the social values of its own workers. India has many religions, languages and castes, so its social environment is very complex. Social media has made social influence even faster.
 
-Thus business and society are interdependent: a business prospers only in a healthy society, and society benefits from responsible business.
+### Critical elements of the social environment (व्यवसाय व समाज यांना जोडणारे घटक)
 
-Source: Block 1, Unit 3 – Socio-Cultural and Politico-Legal Environment (3.2 Social Environment; 3.3 Elements of Social Environment)
+The IGNOU book puts the critical elements into three groups:
 
----
+1. **Social problems and prospects,** social institutions, and their values and attitudes.
+2. **Education and culture,** and their effect on social groups.
+3. **The socio-economic order** and the matching role of the government.
 
-## Q3. Explain the structure of the money market. Briefly discuss the main instruments traded in the money market and its sub-markets.
+These groups can be studied through eight elements:
 
-### Meaning
-The money market is a market for **short-term funds** (maturity up to one year) and financial assets that are close substitutes for money. Major participants are scheduled commercial banks (excluding RRBs), co-operative banks, primary dealers, financial institutions, mutual funds, corporates and the RBI.
+| Element | Meaning | Effect on business |
+|---|---|---|
+| Attitudes and beliefs (लोकांचे मत व विश्वास) | How people see a product or situation | Health awareness raises demand for sugar-free food |
+| Social class (उत्पन्न व प्रतिष्ठेनुसार पडलेले गट) | Groups based on income and status | Premium brands for some, economy packs for others |
+| Lifestyle | How people live and spend | Busy families buy ready-to-cook food |
+| Preferences | Personal likes, shaped by family and income | Television was once a luxury; now it is a need |
+| Social communities (मित्र, सहकारी यांचे वर्तुळ) | Friends and co-workers | People buy on the advice of their circle |
+| Social institutions (कुटुंब, धर्म यांसारख्या टिकून असलेल्या व्यवस्था) | Family, economy, religion, education, government | Elders in a joint family influence big purchases |
+| Education and culture | Knowledge, skills and customs | Skilled workers and informed customers |
+| Role of government | Keeps social order and welfare | Rules, schemes and consumer protection |
 
-**Objectives:** balance short-term surpluses and deficits; maintain liquidity; provide short-term funds at reasonable cost; enable RBI to influence liquidity and interest rates (monetary policy transmission).
+*Table: Eight elements of the social environment*
 
-### Structure of the Indian money market
-**1. Organised sector** – regulated by RBI:
-- **Reserve Bank of India** – apex; controls liquidity through repo, reverse repo, SDF, MSF, CRR, OMOs.
-- Commercial banks (public, private, foreign), co-operative banks.
-- Financial institutions, primary dealers, mutual funds (MMMFs), NBFCs.
-- **Discount and Finance House of India (DFHI)** – set up in 1988 to develop a secondary market in money-market instruments.
+The government is called the "apex social institution". India is a **welfare state** (लोकांच्या कल्याणाची जबाबदारी घेणारे सरकार). So business and government play complementary roles.
 
-**2. Unorganised sector** – outside RBI control:
-- **Indigenous bankers** (Shroffs, Multanis, Chettiars) and **money-lenders**.
-- Non-bank financial intermediaries such as chit funds and nidhis.
-- Features: high interest rates, informal procedures, lack of transparency; important in rural areas but declining with financial inclusion (Jan Dhan, microfinance).
+### Reciprocal relationship between business and society (दोन्ही बाजूंनी देवाणघेवाण)
 
-### Instruments / sub-markets
-1. **Call/notice money market** – funds lent/borrowed for **one day (call money)** or **2 to 14 days (notice money)** without collateral; participants: banks and primary dealers. The rate is the **call rate**; the weighted average call rate (WACR) is RBI's operating target.
-2. **Treasury Bills market** – short-term borrowing by the Government of India; **91-day, 182-day and 364-day** T-bills issued at a **discount** and redeemed at face value through RBI auctions (weekly, on Wednesdays). *Example:* a ₹100 T-bill issued at ₹98.20 yields a discount of ₹1.80. Risk-free and highly liquid. (Cash Management Bills for very short gaps.)
-3. **Commercial Paper (CP)** – unsecured promissory note issued by highly rated corporates, primary dealers and FIs; introduced in **1990**; maturity **7 days to 1 year**; denomination ₹5 lakh and multiples; issued at a discount; requires a credit rating (minimum A2).
-4. **Certificates of Deposit (CDs)** – negotiable, unsecured money-market instruments issued by scheduled commercial banks (except RRBs) and select all-India FIs against deposits; maturity 7 days to 1 year for banks (1–3 years for FIs); minimum ₹5 lakh.
-5. **Commercial bills market** – trade bills drawn by sellers on buyers, accepted and discounted/rediscounted by banks; provides self-liquidating working-capital finance. Now supported by **TReDS** platforms for MSME invoices.
-6. **Money Market Mutual Funds (MMMFs)** – introduced in April 1991; invest in money-market instruments, allowing individuals to participate.
-7. **Repo and reverse repo; Tri-party repo** (which replaced CBLO in 2018) – collateralised borrowing and lending against government securities; also **inter-corporate deposits**.
+**Reciprocal** means that both sides give and both sides receive. Business cannot live without society. Society also needs business for goods and jobs.
 
-### Conclusion
-A deep and efficient money market helps RBI transmit policy rates, provides liquidity to banks and corporates and lowers the cost of short-term finance.
+```mermaid
+flowchart LR
+    S["Society"] -->|"workers, capital, customers"| B["Business"]
+    B -->|"goods, jobs, taxes, CSR"| S
+```
 
-Source: Block 2, Unit 5 – Indian Financial System (5.2 Financial System and Working of Financial Markets; 5.3 Structure of Money Market)
+*Figure: Two-way relationship between business and society (draw this in the exam)*
 
----
+#### What society gives to business
 
-## Q4. Explain the framework of evolution of Farm Policies in India with special emphasis on Domestic Agricultural Policies.
+1. **Manpower.** Workers and managers come from society.
+2. **Capital.** People's savings reach firms through banks and share markets.
+3. **Customers.** Society buys the goods.
+4. **Facilities.** Roads, schools and law and order support business.
+5. **Licence to operate** (स्थानिक लोकांनी व्यवसायाला दिलेली मान्यता). A factory cannot run well if local people oppose it.
 
-### Constitutional framework
-Agriculture is a **State subject** under the Seventh Schedule; states legislate on it, while the Centre has residual and concurrent powers (e.g., trade and commerce in foodstuffs, price control). Hence farm policy is shared between Centre and states.
+#### What business gives to society
 
-### Evolution of domestic agricultural policies
+1. **Useful products** of good quality at a fair price.
+2. **Jobs and income** for families.
+3. **Taxes,** which the government uses for public services.
+4. **New technology** that makes life easier.
+5. **Welfare work.** Under Section 135 of the Companies Act, 2013, large companies spend 2% of their average net profit on CSR.
 
-**1. 1947–1965: Institutional reforms and self-sufficiency**
-- Aim: food security and removal of exploitative intermediaries.
-- **Zamindari Abolition Acts (1950s)**, tenancy reforms (security of tenure, fair rent), **land ceiling** laws and redistribution of surplus land; consolidation of holdings.
-- Community Development Programme (1952); emphasis on irrigation (Bhakra-Nangal) in the Five-Year Plans; PL-480 food imports.
+#### How each one controls and changes the other
 
-**2. 1965–1980: Green Revolution**
-- High-yielding varieties (HYV) of wheat and rice, chemical fertilisers, pesticides and irrigation – led by M.S. Swaminathan and C. Subramaniam.
-- Institutions set up in **1965**: **Agricultural Prices Commission** (now CACP) to recommend MSPs and the **Food Corporation of India (FCI)** for procurement and storage.
-- Credit: bank nationalisation (**1969**), Regional Rural Banks (1975), **NABARD (1982)**.
-- Result: India became self-sufficient in food grains.
+- **Society controls business** through public opinion, consumer movements and trade unions. A customer **boycott** (ठरवून खरेदी बंद करणे) can hurt sales quickly.
+- **Business changes society** through products and advertising. Mobile phones and digital payments have changed our daily habits.
+- **Harm also travels both ways.** If a factory pollutes a river, people suffer first. Then protests and court cases hurt the factory.
 
-**3. 1980–1991: Spread and diversification**
-- Green Revolution extended to other crops and regions (eastern India, oilseeds – Technology Mission on Oilseeds 1986).
-- Diversification into high-value products – milk (**Operation Flood / White Revolution**), poultry, fish (Blue Revolution), fruits and vegetables.
+### Example
 
-**4. 1991 onwards: Liberalisation and reforms**
-- Agricultural reforms lagged behind industrial reforms, but trade policies were gradually relaxed; WTO Agreement on Agriculture (1995).
-- **Targeted PDS (1997)** to give subsidised food to the poor.
-- **National Agriculture Policy (July 2000)** – targeted over 4% annual growth, rural employment, agro-business growth, better living standards and reduced rural–urban migration.
-- **National Policy for Farmers (2007)** – focus on farmers' income, not just production.
-- **National Food Security Act (2013)** – legal right to subsidised food grains for up to 75% rural and 50% urban population; now free grain under PM Garib Kalyan Anna Yojana.
-- Recent schemes: PM-KISAN (₹6,000 per year income support, 2019), PM Fasal Bima Yojana (2016), Soil Health Cards, e-NAM (2016), Agriculture Infrastructure Fund (2020), FPO promotion, doubling farmers' income goal. The **three Farm Acts (2020)** were repealed in 2021 after protests.
-
-### Marketing and pricing policies (instruments)
-- **Essential Commodities Act, 1955** – controls production, supply, distribution and prices; stock limits to prevent hoarding (amended in 2020 to deregulate cereals, pulses, oilseeds, onions and potatoes except in extraordinary situations).
-- **APMC Acts (1960s–70s)** – regulated wholesale mandis through Agricultural Produce Market Committees; mandi tax; restricted private markets. **Model APMC Act (2003)**, model rules (2007) and Model APLM Act (2017) sought reform.
-- **Minimum Support Price (MSP)** – announced for 22–24 crops on CACP's recommendations; procurement by FCI and state agencies is effective mainly for wheat, rice and cotton in a few states.
-- Input subsidies (fertiliser, power, irrigation) and institutional credit (Kisan Credit Card).
+A sugar factory works in a small town *(hypothetical)*. Farmers give it cane, local youth work in it, and the cooperative bank gives it loans. In return, the factory pays for the cane on time, gives jobs and runs a clinic. One year it releases dirty water into the river. People protest and the factory must stop for some days. It then installs a water treatment plant. Trust returns and work starts again. This shows a complete two-way relationship.
 
 ### Conclusion
-Indian farm policy has moved from land reform to technology-led productivity, then to food security and now towards farmers' income, markets and sustainability. Challenges remain – small holdings, MSP coverage, water stress and climate change.
 
-Source: Block 2, Unit 7 – Agri-business Environment (7.3 Evolution of Farm Policies in India; 7.4 Farm Reforms 2020)
+The social environment decides what people want, how they work and what they accept. Business and society depend on each other like two hands. A firm that respects society gets loyal customers, good workers and long life.
 
----
+> **मराठीत समजून घ्या:** गावातील पिठाची गिरणी पाहा. गावकरी धान्य दळायला आणतात, गावातीलच मुलगा तिथे काम करतो आणि जागाही गावानेच दिली आहे. गिरणी त्या बदल्यात चांगले पीठ, रोजगार आणि सेवा देते. गिरणीवाल्याने वजनात फसवले तर लोक दुसरीकडे जातात. म्हणजे दोघांनाही एकमेकांची गरज आहे. व्यवसाय आणि समाज यांचे नाते असेच दोन्ही बाजूंचे असते.
 
-## Q5. Explain the reforms undertaken by the Government to strengthen and stabilise the financial sector.
+<!-- -->
 
-### Background
-Before 1991 the financial system suffered from financial repression – administered interest rates, high CRR (15%) and SLR (38.5%), directed credit, low profitability, rising NPAs and weak regulation. Reforms began in 1991 and continue.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: elements आणि reciprocal relationship. दोन्हींना जवळजवळ सारखी जागा द्या.
+> - दोन बाणांची आकृती काढा: समाज → व्यवसाय आणि व्यवसाय → समाज.
+> - "Reciprocal" म्हणजे दोन्ही बाजूंनी. फक्त CSR लिहून थांबू नका; समाज व्यवसायाला काय देतो तेही लिहा.
 
-### A. Banking sector reforms (Narasimham Committee I, 1991 and II, 1998)
-1. **Deregulation of interest rates** – rates determined by market forces.
-2. **Reduction of SLR and CRR** – SLR to 25% over 5 years; CRR reduced in phases (today CRR about 3–4%, SLR 18%).
-3. **Prudential norms** – income recognition, asset classification (standard, sub-standard, doubtful, loss) and provisioning; NPA definition tightened from 180 days to **90 days** (2004).
-4. **Capital adequacy** – Basel norms (4% initially, then 8%, now Basel III with 9% CRAR plus buffers in India).
-5. **Entry of new private banks** (ICICI, HDFC, Axis in 1994) and foreign banks; competition.
-6. **Autonomy** of public sector banks; professional appointments; access to capital markets.
-7. **Recovery mechanisms** – Debt Recovery Tribunals (1993), **SARFAESI Act (2002)** and Asset Reconstruction Companies.
-8. Redefinition of priority-sector lending; mergers of weak banks (Narasimham II).
+*📘 Source: Block 1, Unit 3 "Socio-Cultural and Politico-Legal Environment" — §3.2–3.3*
 
-### B. Wider financial sector reforms
-1. **Financial Stability and Development Council (FSDC), 2010** – non-statutory apex body chaired by the Finance Minister with RBI Governor, SEBI, IRDAI, PFRDA chiefs; macro-prudential supervision and inter-regulatory coordination.
-2. **Merger of Forward Markets Commission with SEBI (2015)** – unified regulation of securities and commodity derivatives.
-3. **Insolvency and Bankruptcy Code, 2016** – time-bound resolution (180 days, extendable; overall 330 days after the 2019 amendment); NCLT for companies and DRT for individuals; Insolvency and Bankruptcy Board of India.
-4. **Banking Regulation (Amendment) Ordinance/Act, 2017** – RBI empowered to direct banks to start insolvency proceedings against defaulters; oversight committees for resolution.
-5. **Banking Regulation (Amendment) Act, 2020** – co-operative banks brought under RBI supervision after the PMC Bank crisis.
-6. **Recapitalisation and consolidation of PSBs** – ₹2.11 lakh crore recapitalisation (2017); mergers reducing PSBs from 27 to 12 (2017–2020); "4R" strategy (recognition, resolution, recapitalisation, reforms); NARCL "bad bank" (2021).
-7. **Monetary policy framework** – flexible inflation targeting and Monetary Policy Committee (2016).
-8. **Capital market reforms** – SEBI (statutory 1992), demat and electronic trading, T+1 settlement (2023), stricter disclosure norms.
-9. **Insurance and pension reforms** – IRDA (1999) and opening to private players; FDI in insurance raised to 49% (2015), 74% (2021) and 100% (announced 2025); NPS and PFRDA (2013); Atal Pension Yojana (2015); Ayushman Bharat PM-JAY (2018).
-10. **Financial inclusion and digital finance** – Jan Dhan accounts (2014), MUDRA, payments and small finance banks, UPI, Account Aggregators.
+## Q3. Explain the structure of money market. Briefly discuss the main instruments traded in the money market and the submarket. (अल्प मुदतीच्या पैशाच्या बाजाराचे भाग आणि त्यातील साधने) [20 marks]
 
-### Results
-Gross NPAs of scheduled banks fell from about 11% (2018) to around 2.5% (2025); banks are well capitalised and profitable; the system withstood COVID-19.
+> **In short:** The money market deals in funds for less than one year. It has an organised and an unorganised part, and six main instruments or sub-markets.
 
-Source: Block 3, Unit 9 – Financial Sector and Fiscal Sector Reforms (9.2 Banking Sector Reforms 1991; 9.3 Reforms in Financial Sector; 9.4 Reforms in the Insurance Sector)
+### Introduction
 
----
+The **money market** (एक वर्षाच्या आतील पैशाची देवघेव होते तो बाजार) is the market for short-term financial assets. Their maturity is less than one year. They can be turned into cash quickly, with little cost and little loss of value. It is not one place. It is a network of banks, companies and dealers.
 
-## Q6. What is the importance of Balance of Payments? Explain the main components of Balance of Payments.
+It helps to:
 
-### Meaning
-The Balance of Payments (BoP) is a **systematic record of all economic transactions** between the residents of a country and the rest of the world during a given period (usually a year). It is based on double-entry: every credit has a matching debit, so the BoP always balances in an accounting sense.
+1. balance the daily surplus and shortage of cash;
+2. keep enough **liquidity** (गरज पडताच लगेच रोख मिळण्याची सोय) in the system;
+3. give short-term funds at a fair cost;
+4. let the RBI carry out its monetary policy.
 
-### Importance of BoP
-1. **Reflects the economic and financial status** of a country and its strength in world trade.
-2. **Indicator of currency movement** – a persistent deficit puts pressure on the exchange rate to depreciate; a surplus causes appreciation.
-3. **Guides government policies** – fiscal, trade, exchange-rate and monetary decisions (e.g., import curbs on gold in 2013).
-4. **Shows economic relations** with the rest of the world – dependence on imports, export competitiveness, capital inflows.
-5. **Warns of crises** – India's 1991 BoP crisis (reserves for about two weeks of imports) led to reforms.
-6. Helps investors and credit-rating agencies assess **external vulnerability** (current account deficit, external debt, reserves).
-7. Helps the central bank manage **foreign exchange reserves**.
+### Structure of the Indian money market (बँकांचा भाग आणि सावकारांचा भाग)
 
-### Components of BoP
+```mermaid
+flowchart TD
+    M["Indian money market"] --> O["Organised sector"]
+    M --> U["Unorganised sector"]
+    O --> O1["RBI"]
+    O --> O2["Banks: commercial, cooperative"]
+    O --> O3["DFHI, LIC, mutual funds"]
+    U --> U1["Indigenous bankers"]
+    U --> U2["Moneylenders"]
+```
 
-**1. Current account** – transactions in goods, services, income and transfers.
-- **Merchandise (visible trade)** – exports and imports of goods; the difference is the **balance of trade**. India normally has a large trade deficit (oil, gold, electronics).
-- **Services (invisibles)** – software and IT services, travel, transport, insurance, banking; India has a big services surplus.
-- **Primary income (earnings)** – interest, dividends, profits, wages.
-- **Secondary income (transfers)** – gifts, grants, **remittances** (India is the world's largest recipient, over US$ 125 billion in 2024).
-Current account balance = (exports – imports of goods and services) + net income + net transfers. India's CAD has usually been 1–2% of GDP.
+*Figure: Structure of the Indian money market (draw this in the exam)*
 
-**2. Capital account (and financial account)** – transactions in assets and liabilities.
-- **Foreign investment** – FDI and portfolio investment (FPI).
-- **Loans and borrowings** – external commercial borrowings, external assistance, short-term trade credit.
-- **Banking capital** – NRI deposits.
-- **Other capital** – rupee debt service, etc.
-- (In IMF's BPM6 format, a small "capital account" covers capital transfers and non-produced assets; the "financial account" covers investment and loans.)
+**1. Organised sector** (RBI च्या नियमांखाली चालणारा भाग). It works under RBI rules. It includes the RBI, commercial banks, cooperative banks, the Discount and Finance House of India (DFHI), financial institutions and mutual funds.
 
-**3. Errors and omissions** – a balancing item for statistical discrepancies.
+**2. Unorganised sector** (RBI च्या नियंत्रणाबाहेर चालणारा भाग). It includes **indigenous bankers** (पिढीजात पेढीवाले) and moneylenders. It serves villages and small traders, but interest is often very high.
 
-**4. Change in foreign exchange reserves (official reserve account)** – the overall surplus or deficit is settled by an increase or decrease in RBI's reserves (foreign currency assets, gold, SDRs, reserve tranche at IMF).
+| Basis | Organised | Unorganised |
+|---|---|---|
+| Control | RBI regulates | Mostly outside RBI |
+| Interest rate | Lower, nearly uniform | High, differs widely |
+| Records | Formal and clear | Few records |
+| Users | Banks, companies, government | Small traders, farmers |
 
-**BoP identity:** Current account + Capital/Financial account + Errors & omissions = Change in reserves. A current account deficit must be financed by a capital account surplus or use of reserves.
+*Table: Organised and unorganised money market*
+
+### Main instruments and their sub-markets (अल्प मुदतीचा पैसा उभारण्याचे सहा मार्ग)
+
+Each instrument has its own small market, so we call it a **sub-market** (नाणेबाजाराचा एक लहान भाग). Many are sold at a **discount** (दर्शनी किमतीपेक्षा कमी किमतीला विक्री).
+
+1. **Call and notice money.** Banks lend to each other for very short periods. Call money is for one day. Notice money is for 2 to 14 days. No **collateral** (कर्जासाठी गहाण ठेवलेली वस्तू) is needed. The interest is the *call rate*. It rises when banks are short of cash.
+2. **Treasury Bills (T-bills).** The Government of India borrows through them for 91, 182 or 364 days. The RBI sells them by auction. They pay no separate interest. The investor buys below face value and gets full face value later. They are free from default risk.
+3. **Commercial Paper (CP).** Large companies issue this **unsecured** (तारण नसलेले) promise to pay. It began in India in 1990. Its period is 7 days to one year, in lots of ₹5 lakh. A **credit rating** (कर्ज फेडण्याच्या क्षमतेला दिलेले गुण) is necessary.
+4. **Certificate of Deposit (CD).** A bank issues it against a deposit for 7 days to one year. Unlike a fixed deposit, it can be sold before maturity. The book gives a minimum of ₹1 lakh; the RBI raised it to ₹5 lakh in 2021. (update not in the IGNOU book — addition)
+5. **Commercial bills.** A seller gives goods on credit and draws a **bill of exchange** (ठरलेल्या तारखेला पैसे देण्याचा लेखी आदेश) on the buyer. The bank pays him early after a small cut. The bank can sell the bill again. This is **rediscounting**.
+6. **Money Market Mutual Funds (MMMFs).** They collect small savings and invest in the above instruments. They began in 1991 and are now regulated by SEBI.
+
+| Instrument | Issuer | Period |
+|---|---|---|
+| Call / notice money | Banks, primary dealers | 1 day / 2–14 days |
+| Treasury Bill | Government, through RBI | 91, 182, 364 days |
+| Commercial Paper | Large companies, primary dealers, FIs | 7 days to 1 year |
+| Certificate of Deposit | Banks, selected FIs | 7 days to 1 year |
+| Commercial bill | Traders | Usually up to 90 days |
+| MMMF | Mutual funds | Units of short-term funds |
+
+*Table: Six instruments at a glance (draw this in the exam)*
+
+### Example: yield on a Treasury Bill
+
+A 91-day T-bill of face value ₹200 is sold at ₹198.20 (IGNOU book figures).
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1 | Discount = FV − P | 200 − 198.20 | ₹1.80 |
+| 2 | Yield = Discount ÷ P × 365 ÷ days × 100 | 1.80 ÷ 198.20 × 365 ÷ 91 × 100 | 3.64% a year |
+
+*Table: Working of the yield*
+
+**Final answer:** the investor earns ₹1.80 in 91 days, which is about 3.64% a year.
 
 ### Conclusion
-The BoP is a mirror of a country's external health; India's strategy is to finance a modest CAD with stable capital flows (FDI) while keeping adequate reserves (around US$ 650–700 billion).
 
-Source: Block 4, Unit 11 – Balance of Payments (11.2 Importance of BoP; 11.3 Components of BoP; 11.9 Trends in India's BoP)
+The money market keeps short-term cash moving between those who have it and those who need it. The organised part follows RBI rules, while the unorganised part still serves some villages. Its six instruments help banks, companies, the government and small savers.
 
----
+> **मराठीत समजून घ्या:** दुकानदाराला आठवडाभरासाठी पैसे कमी पडले, तर तो घर गहाण ठेवून मोठे कर्ज घेत नाही; ओळखीच्या व्यापाऱ्याकडून चार दिवसांसाठी उसने घेतो. बँका, कंपन्या आणि सरकारही असेच थोड्या दिवसांसाठी पैसे घेतात. त्यांचा हा बाजार म्हणजे नाणेबाजार. ज्याच्याकडे आज जास्त पैसा आहे तो देतो आणि ठरलेल्या दिवशी थोड्या जास्त रकमेसह परत घेतो.
 
-## Q7. Write short notes on the following: (a) Foreign Direct Investment (FDI) (b) Foreign Portfolio Investment (FPI)
+<!-- -->
 
-### (a) Foreign Direct Investment (FDI)
-FDI is investment by a non-resident entity in an enterprise of another country with the aim of acquiring a **lasting interest and management control**. In India, investment of **10% or more** of the post-issue paid-up equity of a listed company (or any investment in an unlisted company) is treated as FDI.
-- **Forms:** greenfield investment (new plant – e.g., Hyundai, Kia), brownfield/mergers and acquisitions (Walmart–Flipkart), joint ventures, wholly owned subsidiaries.
-- **Routes in India:** **automatic route** (no prior approval; most sectors, up to 100%) and **government route** (approval of the concerned ministry; e.g., defence beyond 74%, print media). Prohibited: lottery, gambling, chit funds, atomic energy, real estate business (with exceptions), tobacco products. Neighbouring countries sharing land borders need government approval (Press Note 3, 2020).
-- **Benefits:** long-term, stable capital; technology and management know-how; employment; exports; infrastructure; competition.
-- **Concerns:** profit repatriation, crowding out of domestic firms, control of strategic sectors.
-- **Trend:** India received about US$ 80 billion of gross FDI inflows in 2024-25; top sources include Singapore, Mauritius and the USA; top sectors – services, computer software and hardware, trading, automobiles.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी Organised आणि Unorganised अशी आकृती काढा. मग सहा साधने क्रमाने लिहा.
+> - T-bill चे ९१, १८२, ३६४ दिवस आणि call money चा १ दिवस हे आकडे चुकवू नका.
+> - CP कंपनी काढते आणि CD बँक काढते; यांची अदलाबदल करू नका.
 
-### (b) Foreign Portfolio Investment (FPI)
-FPI is investment by non-residents in financial assets – shares, bonds, government securities, mutual fund units – **without seeking management control**; in India, holdings of **less than 10%** of a listed company's equity.
-- **Regulation:** SEBI (Foreign Portfolio Investors) Regulations, 2019; FPIs registered through Designated Depository Participants; categories I and II based on risk. Investment in debt also via the Fully Accessible Route (FAR).
-- **Benefits:** deepens capital markets, increases liquidity, lowers cost of capital, finances CAD.
-- **Concerns:** "hot money" – volatile, can exit quickly, causing stock market falls and rupee depreciation (e.g., large FPI outflows in 2022 and late 2024).
-- **Trend:** inclusion of Indian government bonds in global bond indices (JP Morgan, 2024) increased debt FPI inflows.
+*📘 Source: Block 2, Unit 5 "Indian Financial System" — §5.3*
 
-**FDI vs FPI**
+## Q4. Explain the framework of evolution of Farm Policies in India with special emphasis on Domestic Agricultural Policies. (१९४७ पासून शेतीची सरकारी धोरणे कशी बदलत गेली) [20 marks]
+
+> **In short:** Domestic farm policy moved in four phases: land reforms, the Green Revolution, diversification and, after 1991, market reforms. Marketing and price policies supported these phases.
+
+### Introduction
+
+**Farm policy** (शेती व शेतकऱ्यांसाठी सरकारने ठरवलेली दिशा) means the laws, schemes and price decisions of the government for farming. Its goals are enough food, fair income for farmers and fair prices for consumers.
+
+**Who makes farm policy?** Under the Seventh Schedule of the Constitution, agriculture is a **State subject** (ज्यावर मुख्यतः राज्ये कायदे करतात). So states make most farm laws. The Centre acts through related subjects, such as trade in food items and essential commodities.
+
+```mermaid
+flowchart LR
+    A["1947–65: Land reforms"] --> B["1965–80: Green Revolution"]
+    B --> C["1980–91: Diversification"]
+    C --> D["1991 onwards: Reforms"]
+```
+
+*Figure: Four phases of domestic farm policy (draw this in the exam)*
+
+### Domestic agricultural policies: four phases (देशांतर्गत शेती धोरणाचे चार टप्पे)
+
+#### Phase 1: 1947–1965, self-sufficiency and land reforms (अन्नधान्यात स्वावलंबन आणि जमीन सुधारणा)
+
+- The main aim was to grow enough food at home.
+- **Zamindari abolition** (शेतकरी व सरकारमधील जमीनदार हटवणे) laws were passed by the states in the 1950s.
+- A **ceiling** (जमीन किती ठेवता येईल याची कमाल मर्यादा) was put on land holdings. Extra land was given to poor families.
+- Tenants got security, so owners could not remove them easily.
+
+#### Phase 2: 1965–1980, Green Revolution (सुधारित बियाणे, खत, पाण्याने उत्पादनात मोठी वाढ)
+
+- India imported **high-yielding varieties (HYV)** (जास्त पीक देणारे बियाणे) of wheat and rice.
+- Use of fertiliser, pesticide and irrigation increased. Foodgrain output rose sharply.
+- In 1965, two bodies were set up. One was the Agricultural Prices Commission, now called **CACP**. The other was the **Food Corporation of India (FCI)**.
+- For farm credit, 14 large banks were nationalised in 1969. Regional Rural Banks came in 1975 and NABARD in 1982.
+
+#### Phase 3: 1980–1991, spread and diversification (शेतीबरोबर दूध, फळे, मासे)
+
+- Green Revolution methods reached more crops and more regions.
+- Farmers also moved to high-value items: milk, eggs, fish, fruits and vegetables.
+
+#### Phase 4: 1991 onwards, reforms (शेती व्यापारावरील नियंत्रणे सैल करणे)
+
+- Farm reforms were slower than industrial reforms. But controls on farm trade were slowly reduced.
+- In 1997, the ration system became the **Targeted Public Distribution System (TPDS)** (गरीब कुटुंबांना जास्त स्वस्त रेशन).
+- In July 2000, India announced its first **National Agriculture Policy**. It aimed at farm growth above 4% a year, more rural jobs, faster growth of agro-business and less migration to cities.
+
+| Phase | Main aim | Key step | Result |
+|---|---|---|---|
+| 1947–65 | Food and fairness | Land reforms | Tenants became safer |
+| 1965–80 | More grain | HYV seeds, FCI, bank credit | Large rise in foodgrains |
+| 1980–91 | Spread and variety | New crops and regions | Growth in milk, fish, fruits |
+| 1991 on | Market and growth | TPDS, National Agriculture Policy | Wider goals, freer trade |
+
+*Table: Domestic farm policy at a glance*
+
+### Marketing and price policies that support farm policy (विक्री व भाव यांची धोरणे)
+
+1. **Essential Commodities Act, 1955.** It controls supply and price of essential goods. Governments can fix stock limits to stop **hoarding** (भाव वाढावा म्हणून माल दडवून ठेवणे).
+2. **APMC Acts, 1960s and 1970s.** States set up regulated markets called mandis. The Centre sent a model Act to states in 2003.
+3. **Minimum Support Price (MSP)** (सरकारने आधीच जाहीर केलेला किमान भाव). It protects farmers from a price crash. In practice, it works mostly for wheat, rice and cotton, and only in some states.
+4. **National Policy for Farmers, 2007.** The focus moved from production alone to the farmer's income.
+5. **National Food Security Act, 2013.** Eligible people got a legal right to cheap foodgrains.
+6. **Farm Acts, 2020.** Three laws allowed trade outside mandis, contract farming and fewer stock limits. After long protests, Parliament repealed all three in November 2021. (repeal: not in the IGNOU book — addition)
+
+### Evaluation
+
+**Successes:** India moved from food shortage to food surplus. Bank credit reached villages, and support prices reduced risk.
+
+**Weak points:** benefits were uneven. States with irrigation gained more. MSP purchase is weak in eastern India. Small farmers still sell at low prices.
+
+### Example
+
+A farmer has 40 quintals of wheat *(hypothetical)*. MSP is ₹2,400 and the local trader offers ₹2,150 per quintal. If a purchase centre is near, he gets 40 × 2,400 = ₹96,000. From the trader he gets 40 × 2,150 = ₹86,000. The policy gives him **₹10,000 more**. If no centre is near, he loses this benefit.
+
+### Conclusion
+
+Farm policy began with land and food. It then moved to technology, variety and markets. Today the main goal is the income of the farmer. Good policy must now reach small farmers in every state, not only a few regions.
+
+> **मराठीत समजून घ्या:** एका शेतकरी कुटुंबाच्या चार पिढ्या पाहा. पणजोबांना कुळकायद्यामुळे जमिनीची सुरक्षितता मिळाली. आजोबांनी सुधारित बियाणे आणि खत वापरून जास्त गहू पिकवला. वडिलांनी जोडीला गाई आणि भाजीपाला सुरू केला. आता मुलगा बाजारभाव पाहून माल विकतो आणि थेट ग्राहक शोधतो. देशाचे शेती धोरणही याच चार टप्प्यांतून गेले: आधी जमीन, मग उत्पादन, मग विविधता आणि आता बाजार व उत्पन्न.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - चार टप्प्यांची वर्षांसह आकृती काढा: 1947–65, 1965–80, 1980–91, 1991 नंतर.
+> - प्रश्नात "domestic agricultural policies" वर भर आहे, म्हणून चार टप्पे सविस्तर आणि ECA, APMC, MSP थोडक्यात लिहा.
+> - 2020 चे कृषी कायदे रद्द झाले आहेत; ते आजही लागू असल्यासारखे लिहू नका.
+
+*📘 Source: Block 2, Unit 7 "Agri-Business Environment" — §7.3–7.4*
+
+## Q5. Explain the reforms undertaken by the Government to strengthen and stabilize the financial sector. (बँका व वित्तीय बाजार मजबूत आणि सुरक्षित करणारे बदल) [20 marks]
+
+> **In short:** After 1991, the government freed and strengthened banks. After 2010, it added FSDC, a merged SEBI, a bankruptcy law and stronger RBI powers to keep the system stable.
+
+### Introduction
+
+The **financial sector** (बँका, विमा, शेअर बाजार यांची व्यवस्था) carries people's savings to those who invest. If banks are weak, business cannot get loans and savers lose trust. So reforms had two aims. To **strengthen** means to make banks strong, with enough capital and few bad loans. To **stabilise** means to prevent a crisis that spreads through the system.
+
+### Why reforms were needed (१९९१ पूर्वी बँका का कमजोर होत्या)
+
+1. Banks had to lock a large part of deposits: **CRR** (ठेवींचा RBI कडे रोख ठेवायचा भाग) of 15% and **SLR** (ठेवींचा रोखे, सोने, रोखीत ठेवायचा भाग) of 38.5%.
+2. The government fixed many interest rates.
+3. A big share of loans had to go to selected sectors.
+4. Banks did not show bad loans honestly. There was little competition.
+
+```mermaid
+flowchart LR
+    A["1991, 1998: Narasimham"] --> B["2010: FSDC"]
+    B --> C["2015: FMC joins SEBI"]
+    C --> D["2016: IBC"]
+    D --> E["2017, 2020: Banking law"]
+```
+
+*Figure: Steps in financial sector reform (draw this in the exam)*
+
+### Part A: Banking reforms, 1991 and 1998 (नरसिंहम समितीच्या शिफारशी)
+
+| Point | Narasimham Committee I (1991) | Narasimham Committee II (1998) |
+|---|---|---|
+| Main aim | Free banks from controls | Make banks strong and safe |
+| Funds | Cut SLR to 25%; reduce CRR | Merge strong banks |
+| Interest rates | Let the market decide | — |
+| Bank's own capital | 4%, then 8% by March 1996 | 9% by 2000, 10% by 2002 |
+| Bad loans | Clear rules to identify NPAs and set aside money | Gross NPAs down to 3% by 2002 |
+| Competition | Allow new private and foreign banks | Small local banks |
+
+*Table: Two Narasimham Committees*
+
+Two terms are important here:
+
+- **NPA** (९० दिवसांहून जास्त हप्ता थकलेले कर्ज) means a loan that does not bring interest or repayment. The committee said 180 days. The RBI later made it 90 days, from March 2004.
+- **Capital adequacy** (कर्जातील तोटा सोसण्यासाठी बँकेचे स्वतःचे भांडवल) means the bank's own capital as a percentage of its risky assets.
+
+### Part B: Recent reforms to strengthen and stabilise (२०१० नंतरच्या मोठ्या सुधारणा)
+
+1. **Financial Stability and Development Council (FSDC), 2010.** The Finance Minister is its head. The RBI Governor and the heads of SEBI, IRDAI and PFRDA are members. It watches the risk of the whole system and brings the regulators together.
+2. **Merger of the Forward Markets Commission with SEBI, 2015.** The FMC controlled **commodity futures** (भविष्यातील तारखेला ठरलेल्या भावाने माल खरेदी-विक्रीचे करार). Now SEBI regulates shares and commodity contracts together, with one set of rules.
+3. **Insolvency and Bankruptcy Code (IBC), 2016.** Earlier, recovery from a failed company took many years. The IBC joined many laws into one and fixed a time limit:
+    - 180 days, which can be extended;
+    - an outer limit of 330 days, set in 2019;
+    - company cases go to the **NCLT**, and cases of individuals to the **DRT**.
+4. **Banking Regulation (Amendment) Ordinance, 2017.** It gave the RBI power to direct a bank to start IBC action against a big defaulter. So banks could not keep delaying.
+5. **Pre-pack scheme for MSMEs, 2021.** The small company and its lenders agree on a rescue plan first. Then they go to the tribunal. It is quicker and cheaper.
+6. **Banking Regulation (Amendment) Act, 2020.** Cooperative banks came under stronger RBI supervision. The RBI can merge or restructure a weak bank to protect depositors. It can also remove an unfit chairman.
+
+### Other supporting reforms
+
+- **Insurance** was opened to private firms by the IRDA Act, 1999. Low-cost accident, life and pension schemes began in 2015.
+- **Mergers of public sector banks** reduced their number to 12 from April 2020.
+
+### Effect of the reforms
+
+1. Banks got more money to lend and more freedom to fix rates.
+2. Bad loans became visible, so action became possible.
+3. Competition improved service and technology.
+4. Depositors got better protection.
+
+**Remaining issues:** some cases still take longer than the IBC limit. Small borrowers still find bank loans difficult. Supervision must keep pace with digital finance.
+
+### Example
+
+A bank has a doubtful loan of ₹10 lakh. The security is worth ₹6 lakh *(hypothetical)*.
+
+| Step | Working | Provision |
+|---|---|---|
+| Part without security | (10 − 6) × 100% | ₹4 lakh |
+| Part with security, at 20% | 6 × 20% | ₹1.2 lakh |
+| **Total** | 4 + 1.2 | **₹5.2 lakh** |
+
+*Table: Provision for a doubtful loan under the 1991 norms*
+
+The bank keeps aside ₹5.2 lakh from its profit. If the loan fails, the bank does not collapse. This is how a rule brings stability.
+
+### Conclusion
+
+The first stage of reform made banks free and competitive. The second stage made the whole system safer through FSDC, IBC and stronger RBI powers. Reform must continue, because new risks appear as finance changes.
+
+> **मराठीत समजून घ्या:** एका पतसंस्थेचा विचार करा. आधी थकलेली कर्जे वहीत लपवली जात आणि कोणावर कारवाई होत नसे. नवीन नियम आले: थकबाकी उघड लिहा, नफ्यातून काही रक्कम बाजूला ठेवा आणि कर्ज बुडवणाऱ्याचा निर्णय ठरलेल्या दिवसांत लावा. वर एक तपासनीसही नेमला. आता ठेवीदार निर्धास्त झाले. देशातील बँकांसाठी १९९१ नंतर असेच बदल झाले: आधी मजबुती आणि मग सुरक्षितता.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन भाग करा: १९९१–९८ च्या बँक सुधारणा आणि २०१० नंतरच्या सुधारणा. वर्षांची रांग आकृतीत दाखवा.
+> - "Strengthen" आणि "stabilize" या दोन्ही शब्दांचा अर्थ सुरुवातीला लिहा.
+> - IBC चे १८० दिवस आणि ३३० दिवस, तसेच NPA चे ९० दिवस हे आकडे चुकवू नका.
+
+*📘 Source: Block 3, Unit 9 "Financial Sector and Fiscal Sector Reforms" — §9.1–9.4*
+
+## Q6. What is the importance of Balance of Payments? Explain the main components of Balance of Payments. (देशाच्या जगाशी जमा-खर्चाचे महत्त्व आणि त्याचे भाग) [20 marks]
+
+> **In short:** The BoP records all dealings of a country with the world. It shows economic health and guides policy. Its two main parts are the current account and the capital account.
+
+### Introduction
+
+The **Balance of Payments** (देशाचा जगाशी वर्षभराचा जमा-खर्च) is a record of all economic transactions between the residents of a country and the rest of the world in a period, usually one year. Money coming in is a **credit** (पैसा देशात आल्याची नोंद). Money going out is a **debit** (पैसा देशाबाहेर गेल्याची नोंद). Exports, imports, gifts, loans and investments are all included.
+
+### Importance of the Balance of Payments (व्यवहारतोल पाहून काय कळते)
+
+1. **It shows economic status.** A small deficit or a surplus shows strength. A large and growing deficit is a warning.
+2. **It shows where the currency may go.** With a big deficit, demand for dollars is more than supply. So the rupee may **depreciate** (रुपयाची किंमत डॉलरच्या तुलनेत घसरणे).
+3. **It guides government policy.** It helps the government decide import duty, export support and borrowing rules.
+4. **It shows the pattern of dealings.** It tells what we sell, what we buy, who invests here and how much we borrow.
+5. **It gives early warning.** In 1991, India's reserves were enough for only about three weeks of imports. This crisis led to big reforms.
+6. **It helps the RBI.** The RBI plans its foreign exchange reserves and its action in the currency market.
+
+### Main components of the BoP (व्यवहारतोलाचे दोन मुख्य भाग)
+
+```mermaid
+flowchart TD
+    B["Balance of Payments"] --> C["Current account"]
+    B --> K["Capital account"]
+    C --> C1["Goods and services"]
+    C --> C2["Income and transfers"]
+    K --> K1["FDI and FPI"]
+    K --> K2["Loans, NRI deposits"]
+    K --> K3["Change in reserves"]
+```
+
+*Figure: Components of the BoP (draw this in the exam)*
+
+#### 1. Current account (माल, सेवा, उत्पन्न यांची आवक-जावक)
+
+It records the flow of goods, services, income and transfers in the current period.
+
+- **Merchandise trade** (डोळ्यांनी दिसणाऱ्या वस्तूंची आयात-निर्यात). These are goods such as oil, gold, machines and medicines. Exports minus imports of goods is the **balance of trade**.
+- **Services.** Software, tourism, transport, banking and insurance. They are called **invisibles** (वस्तू न दिसता होणारे व्यवहार).
+- **Income.** Interest, dividends and salaries earned across borders.
+- **Transfers.** One-way payments with nothing in return, such as gifts, aid and **remittances** (परदेशात काम करणाऱ्यांनी घरी पाठवलेला पैसा).
+
+**Current account balance = Net exports of goods and services + Net income + Net transfers**
+
+The book uses a shorter form: Net exports + Net transfers.
+
+#### 2. Capital account (गुंतवणूक व कर्जामुळे होणारी पैशाची आवक-जावक)
+
+It records transactions in assets, such as shares, bonds, loans and property.
+
+- **Investments.** FDI brings control over a business. FPI is money in shares and bonds without control.
+- **Loans.** ECBs taken by companies, World Bank loans and short-term trade credit.
+- **Banking capital.** Deposits kept in Indian banks by non-resident Indians.
+- **Foreign exchange reserves** (RBI कडील डॉलर, सोने इत्यादी साठा). Any rise or fall in the RBI's stock is recorded here.
+
+In the newer IMF manual, this part is called the *financial account*. In the exam, use the book's term, capital account.
+
+#### 3. Errors and omissions (निसटलेल्या नोंदींचा फरक जुळवणारी रक्कम)
+
+Some transactions are missed or valued wrongly. This item adjusts the difference, so that the accounts match.
+
+| Basis | Current account | Capital account |
+|---|---|---|
+| Records | Goods, services, income, transfers | Investments, loans, reserves |
+| Nature | Regular flow of the year | Change in assets and debts |
+| Effect in future | Usually no repayment | May create repayment or profit outflow |
+| Indian example | Software exports, remittances | A foreign firm builds a plant in India |
+
+*Table: Current account and capital account*
+
+### Relation between the two accounts
+
+**BoP = Current account balance + Capital account balance**
+
+A deficit in one account can be covered by a surplus in the other. India usually has a current account deficit and a capital account surplus. If the total is positive, the RBI's reserves rise. If it is negative, they fall. After the reserve change is recorded, the BoP always balances in accounting terms.
+
+### Example
+
+The figures below are in ₹ crore *(hypothetical)*.
+
+| Item | Amount |
+|---|---|
+| Goods: exports 500 − imports 700 | −200 |
+| Net services | +110 |
+| Net income | −20 |
+| Net transfers | +60 |
+| **Current account balance** | **−50** |
+| FDI and FPI | +55 |
+| Loans and NRI deposits | +25 |
+| **Capital account balance (before reserves)** | **+80** |
+| **Overall BoP** (−50 + 80) | **+30** |
+
+*Table: Finding the overall BoP*
+
+**Final answer:** the overall BoP is a surplus of ₹30 crore, so the RBI's reserves rise by ₹30 crore.
+
+### Conclusion
+
+The BoP is a health report of a country's foreign dealings. The current account shows what the country earns and spends. The capital account shows how it invests and borrows. Together they help the government and the RBI take action in time.
+
+> **मराठीत समजून घ्या:** घराची डायरी पाहा. पगार, किराणा, विजेचे बिल आणि मुलाने पाठवलेले पैसे ही रोजची आवक-जावक; देशासाठी हे चालू खाते. घरासाठी कर्ज घेणे, जमीन विकणे किंवा ठेव मोडणे ही मालमत्तेची देवाणघेवाण; देशासाठी हे भांडवली खाते. रोजच्या खर्चात तूट आली तर आपण कर्ज घेतो किंवा शिल्लक वापरतो. देशही तसेच करतो, आणि तो हिशेब व्यवहारतोलात दिसतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी महत्त्वाचे ५–६ मुद्दे, मग दोन फांद्यांची आकृती आणि प्रत्येक घटकाला एक भारतीय उदाहरण द्या.
+> - Remittances चालू खात्यात येतात आणि FDI भांडवली खात्यात; हे उलट लिहू नका.
+> - शेवटी BoP = Current + Capital हे सूत्र आणि लहान आकडेमोड दाखवा.
+
+*📘 Source: Block 4, Unit 11 "Balance of Payments (BoP)" — §11.2–11.5*
+
+## Q7. Write short notes on the following: (a) Foreign Direct Investment (FDI) (b) Foreign Portfolio Investment (FPI) (परदेशी गुंतवणुकीचे दोन प्रकार: मालकीसह आणि मालकीशिवाय) [20 marks]
+
+> **In short:** FDI is long-term foreign investment with a say in management, at 10% or more of equity. FPI is foreign money in shares and bonds, only for returns, below 10%.
+
+### (a) Foreign Direct Investment (FDI) (मालकी व कारभारात सहभाग घेणारी परदेशी गुंतवणूक)
+
+#### Meaning
+
+FDI is investment by a person or firm of one country in a business in another country. The investor has a lasting interest and a say in management. Under the IMF and OECD rule, a stake of **10% or more** of equity is FDI. The investor may open a new company, buy an existing one or join a local partner.
+
+#### Forms of entry
+
+1. **Greenfield investment** (मोकळ्या जागेवर नवा कारखाना उभारणे).
+2. **Merger or acquisition** (चालू कंपनीत सामील होणे किंवा ती विकत घेणे).
+3. **Joint venture** (दोन कंपन्यांनी मिळून काढलेला व्यवसाय).
+
+#### Types of FDI
+
+```mermaid
+flowchart TD
+    F["Types of FDI"] --> H["Horizontal: same business"]
+    F --> V["Vertical: supply chain"]
+    F --> C["Conglomerate: unrelated business"]
+```
+
+*Figure: Three types of FDI (draw this in the exam)*
+
+- **Horizontal FDI.** The firm does the same business abroad. *Example:* Suzuki makes cars in Japan and in India.
+- **Vertical FDI.** The firm enters another stage of its own supply chain. *Example:* a car company buys a parts maker abroad *(hypothetical)*.
+- **Conglomerate FDI.** The firm enters an unrelated business abroad. It usually takes a local partner, because it has no experience in that field.
+
+#### Two routes in India
+
+- **Automatic route** (आधी परवानगी न घेता). No prior approval is needed. Most sectors come under it.
+- **Government route** (सरकारची आधी परवानगी घेऊन). Prior approval is needed in some sensitive sectors.
+
+#### Benefits and problems
+
+| Benefits | Problems |
+|---|---|
+| Long-term and stable capital | Profits go back to the foreign country |
+| New technology and management skill | Small local firms may lose business |
+| Jobs and exports | Foreign control in sensitive sectors |
+| Better quality and choice for buyers | Most plants go to already developed areas |
+
+*Table: Benefits and problems of FDI*
+
+**Example.** Hyundai built a car plant near Chennai. It brought capital and technology. It also gave work to many Indian parts suppliers.
+
+**Takeaway:** FDI brings money together with skill, so it is the most useful form of foreign capital.
+
+*📘 Source: Block 4, Unit 13 "Sources of Global Financing" — §13.2 (routes: §13.10)*
+
+### (b) Foreign Portfolio Investment (FPI) (कारभारात सहभाग न घेता शेअर व रोखे घेणे)
+
+#### Meaning
+
+FPI is investment by residents of one country in the **financial securities** (शेअर, रोखे यांसारखी गुंतवणुकीची साधने) of another country. The investor wants only a return, such as dividend, interest or a price gain. He takes no part in management. This is called **passive ownership** (फक्त पैसे लावणे, कारभार न पाहणे). In India, a holding **below 10%** of a company's equity is FPI.
+
+#### Where FPI money goes
+
+1. Shares of listed companies.
+2. Government and company bonds.
+3. **Convertible securities** (पुढे शेअरमध्ये बदलता येणारे रोखे).
+4. Infrastructure securities.
+
+#### What moves FPI
+
+- Share prices and expected company growth.
+- Difference in interest rates between countries. A higher rate in India attracts money.
+- Expected change in the rupee.
+- World events. In times of fear, investors move money to safer countries.
+
+#### Benefits and problems
+
+1. **Benefit:** it gives more buyers and more money to the share market.
+2. **Benefit:** Indian companies can raise funds more easily.
+3. **Benefit:** it brings foreign exchange, which helps to cover a current account deficit.
+4. **Problem:** it is **"hot money"** (धोका दिसताच लगेच बाहेर जाणारा पैसा). It comes and goes quickly.
+5. **Problem:** a sudden exit pulls down share prices and the rupee.
+6. **Problem:** it brings no technology or management skill.
+
+**Example** *(hypothetical)*. A US fund buys 2% of the shares of an Indian bank for ₹500 crore. Six months later, interest rates rise in the USA. The fund sells the shares and takes the money back. The bank's branches are not affected, but its share price falls and demand for dollars rises.
+
+**Takeaway:** FPI is useful for the market, but a country should not depend on it for long-term needs.
+
+*📘 Source: Block 4, Unit 13 "Sources of Global Financing" — §13.3*
+
+### Difference between FDI and FPI
+
 | Basis | FDI | FPI |
 |---|---|---|
-| Objective | Control and long-term business interest | Financial return |
-| Stake | 10% or more | Less than 10% |
-| Nature | Stable, long-term | Volatile, short-term |
-| Exit | Difficult | Easy (sell in market) |
-| Brings | Capital + technology + management | Only capital |
-| Regulator | DPIIT/RBI (FEMA) | SEBI/RBI |
+| Purpose | Control and long-term business | Financial return only |
+| Stake | 10% or more | Below 10% |
+| Role in management | Active | Passive |
+| Brings | Capital, technology, skill | Only capital |
+| Stability | Stable, slow to leave | Volatile, quick to leave |
 
-Source: Block 4, Unit 13 – Sources of Global Financing (13.2 Foreign Direct Investment; 13.3 Foreign Portfolio Investment)
+*Table: FDI and FPI compared (draw this in the exam)*
+
+### Conclusion
+
+Both FDI and FPI bring foreign capital and both appear in the capital account of the BoP. FDI builds factories and skills, while FPI builds active financial markets. India needs both, but steady growth depends more on FDI.
+
+> **मराठीत समजून घ्या:** गावात नवे हॉटेल सुरू होते. एक पाहुणा भागीदार होऊन येतो, स्वयंपाकाची नवी पद्धत शिकवतो आणि रोज कारभार पाहतो. तो सहज सोडून जात नाही; हे FDI सारखे आहे. दुसरा फक्त पैसे गुंतवतो. हॉटेल चालेल का अशी शंका येताच तो पैसे काढून घेतो; हे FPI सारखे आहे. दोघांमुळे भांडवल मिळते, पण पहिल्यामुळे कौशल्यही मिळते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - ही दोन मोठी टिपा आहेत, प्रत्येकी १० गुणांच्या. प्रत्येकीत अर्थ, प्रकार किंवा वैशिष्ट्ये, फायदे-तोटे आणि उदाहरण द्या.
+> - शेवटी फरकाचा तक्ता काढा; 10% ही सीमा नक्की लिहा.
+> - FPI मध्ये व्यवस्थापनाचा अधिकार मिळतो असे लिहू नका.
+
