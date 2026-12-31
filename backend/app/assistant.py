@@ -36,6 +36,7 @@ from backend.app.schemas import BirthData, Karma
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
 from backend.app.trust import guard
+from backend.narrator import sensitive
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import PRICES, Usage
 from backend.narrator.questions import classify, closest
@@ -255,6 +256,9 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
             message += " " + i18n.t("careHelpline", body.lang).replace("{helpline}", helpline)
         return {"question": text, "topic": None, "choices": [], "answer": [message], "source": "care",
                 **_status(db, me)}  # fmt: skip
+    if kind := sensitive.kind_of(text):  # a fixed answer: not counted, not stored, never sent to a model
+        return {"question": text, "topic": None, "choices": [], "answer": [sensitive.answer(kind, body.lang)],
+                "source": sensitive.WITHHELD, **_status(db, me)}  # fmt: skip
     _need_storage(db, me)
     topic = body.topic or classify(text, body.lang)
     if topic is None:  # nothing is counted until there is an answer

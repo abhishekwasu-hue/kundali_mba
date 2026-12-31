@@ -13,7 +13,7 @@ from pypdf import PdfReader
 from backend import i18n
 from backend.app.detailed import cards
 from backend.app.detailed.contract import Rule
-from backend.app.detailed.validator import _blocks, _strings
+from backend.app.detailed.validator import _blocks, _strings, without_own
 from backend.app.detailed.validator import validate as validate_blocks
 from backend.karma import textcheck
 from engine.complete.config import load
@@ -78,8 +78,7 @@ def _wording(document: dict, private: tuple[str, ...]) -> list[str]:
     out = []
     for section in document["sections"]:
         for text in _texts(section):
-            for mine in filter(None, private):
-                text = text.replace(mine, " ")
+            text = without_own(text, private)
             for name, pattern in (("guarantee", _GUARANTEE), ("visa advice", _VISA), ("money amount", _MONEY)):
                 if found := pattern.search(text):
                     out.append(f"{section['id']}: {name}: {found.group()}")
@@ -184,8 +183,7 @@ def _language(document: dict, private: tuple[str, ...]) -> list[str]:
         where = section["id"]
         found = set()
         for text in _texts(section):
-            for mine in filter(None, private):
-                text = text.replace(mine, " ")
+            text = without_own(text, private)
             found |= set(textcheck.scale_words(text, lang))
         out += [f"{where}: scale word: {p}" for p in sorted(found)]
         out += [f"{where}: intro is not a full sentence: {t}" for t in section["intro"]
@@ -221,9 +219,10 @@ def _remedies(document: dict) -> list[str]:
     return out
 
 
-def _dates(document: dict) -> list[str]:
+def _dates(document: dict, private: tuple[str, ...] = ()) -> list[str]:
     """C4.5: a dated row has DD-MM-YYYY and its dasha period, or says that it rests on a transit; it does not end
-    before it starts; phases follow each other in time; no other way of writing a date is used."""
+    before it starts; phases follow each other in time; no other way of writing a date is used, save in the person's
+    own words ("Will I get the job by March 2027?")."""
     lang, out = document["lang"], []
     date_form = re.compile(rf"{_DIGIT}{{2}}-{_DIGIT}{{2}}-{_DIGIT}{{4}}")
     head = {k: phrases.say("common", f"label_col_{k}", lang) for k in ("from", "to", "period", "source")}
@@ -239,8 +238,9 @@ def _dates(document: dict) -> list[str]:
     )
     for section in document["sections"]:
         where = section["id"]
+        texts = [without_own(t, private) for t in _texts(section)]
         for pattern in (spelled, english, other):
-            out += [f"{where}: date not in DD-MM-YYYY: {m.group()}" for t in _texts(section)
+            out += [f"{where}: date not in DD-MM-YYYY: {m.group()}" for t in texts
                     if (m := pattern.search(t))]  # fmt: skip
         for block in _blocks(section["blocks"]):
             if block["type"] != "table" or head["from"] not in block["head"] or head["to"] not in block["head"]:
@@ -272,8 +272,7 @@ def _private(document: dict, private: tuple[str, ...] = ()) -> list[str]:
         if section["id"] == "questions":
             continue
         for text in _texts(section):
-            for mine in filter(None, private):
-                text = text.replace(mine, " ")
+            text = without_own(text, private)
             if outside_marriage(text):
                 found = PRIVATE_WORDS.search(text)
                 out.append(f"{section['id']}: private subject: {found.group() if found else text[:60]}")
@@ -324,4 +323,4 @@ def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[
     out += _wording(document, private) + _repeats(document) + _glance(document) + _marks(document)
     if computed:
         out += _factor_cards(document, computed)
-    return out + _remedies(document) + _dates(document) + _private(document, private)
+    return out + _remedies(document) + _dates(document, private) + _private(document, private)

@@ -10,6 +10,7 @@ table or the timeline.
 import re
 
 from backend.app.complete import phrases
+from backend.narrator import sensitive
 from backend.narrator.questions import classify
 from engine.complete import ChapterContext, CompleteInputs, compute_complete
 from engine.complete.questions import OTHER, TOPICS, facts
@@ -67,6 +68,7 @@ def outside_marriage(text: str) -> bool:
 
 
 def topic_of(text: str, lang: str) -> str | None:
+    """The topic of a question that a chart may answer: `answer` has set the others aside (narrator/sensitive.py)."""
     if outside_marriage(text):
         return "outside_marriage"
     found = None
@@ -122,6 +124,9 @@ def _direct(found: dict, lang: str) -> str:
 def answer(ctx, text: str) -> dict:
     """`ctx`: the report context (chart, lang, as_of, settings {complete, gender}, cache)."""
     lang = ctx.lang
+    if kind := sensitive.kind_of(text):  # a fixed answer: no topic, no reading of the chart, no dates
+        return {"question": text, "topic": sensitive.WITHHELD, "private": False, "direct": sensitive.answer(kind, lang),
+                "reasons": [], "windows": [], "actions": [], "factors": [], "limit_note": None}  # fmt: skip
     cx, computed = _context(ctx)
     found = facts(cx, computed, topic_of(text, lang))
     limits = [f"limit_{x}" for x in found["limits"]]

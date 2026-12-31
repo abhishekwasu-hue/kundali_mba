@@ -24,6 +24,7 @@ from backend.narrator.composer import SENTENCE_END, connectives, phrases
 from backend.narrator.library import BANDS, library, sentence_tags
 from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import SITUATION, Person
+from backend.narrator.sensitive import WITHHELD
 from backend.narrator.validator import contains, word_list
 from engine.depth import rules as classical
 from engine.models import Chart, Transits
@@ -615,7 +616,9 @@ def other_subjects(sentence: str, topic: str, lang: str) -> list[str]:
 
 
 def question_sections(doc: Doc) -> list[tuple[int, dict]]:
-    return [(int(s["id"].split("_")[1]), s) for s in doc.sections if s["id"].startswith("question_")]
+    """The answered questions; one that gets a fixed text (narrator/sensitive.py) is no reading to check."""
+    return [(int(s["id"].split("_")[1]), s) for s in doc.sections
+            if s["id"].startswith("question_") and s.get("qtype") != WITHHELD]  # fmt: skip
 
 
 def _reading(section: dict) -> list[str]:
@@ -736,6 +739,8 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
     label = qa.phrases()["basis"]["label"][lang]
     timing = [_template(qa.phrases()["basis"][k][lang]) for k in ("dasha", "transit", "provisional", "back", "confirm")]
     for s in doc.sections:
+        if s.get("qtype") == WITHHELD:
+            continue
         sentences = _reading(s)
         total += len(sentences)
         links: Counter = Counter()

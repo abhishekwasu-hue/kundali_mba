@@ -1,0 +1,74 @@
+{
+  "about": "Every optional field the order form can send, filled (fictional person). Read by backend/tests/test_complete_full_form.py.",
+  "name": "समीर देसाई",
+  "gender": "male",
+  "birth": {
+    "birth_date": "1986-11-05",
+    "birth_time": "11:10",
+    "time_accuracy": "exact",
+    "place_name": "पुणे",
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "country": "IN"
+  },
+  "karma": {
+    "activity": "job_private",
+    "job_title": "शिक्षक",
+    "hours_per_day": 10,
+    "days_per_week": 6,
+    "experience_years": 1,
+    "responsibilities": "१२/३/२०२० पासून विभाग प्रमुख",
+    "other_activities": ["वाचन"],
+    "goals": ["goal_finance", "goal_business"],
+    "goals_text": "मार्च २०२७ पर्यंत बढती",
+    "wake_time": "05:30",
+    "exercise": "daily",
+    "meditation": "sometimes",
+    "track": {
+      "years_in_field": 15,
+      "past_results": "mixed",
+      "systems": ["savings", "written_records", "fixed_routine", "risk_limit", "mentor"],
+      "hard_times": "recovered_stronger",
+      "hard_times_note": "जून २०१२ मध्ये ५ लाख रुपये कर्ज होते."
+    }
+  },
+  "complete": {
+    "education": "बीएड, जून २००९",
+    "profession": "शिक्षक",
+    "experience_years": 15,
+    "current_role": "PR",
+    "employer_type": "both",
+    "family_business": {"kind": "कर्ज सल्ला, ५ लाख रुपये पर्यंत", "run_by": "भाऊ", "wish": "expand"},
+    "country": "जर्मनी",
+    "abroad": "planning",
+    "marital_status": "married",
+    "spouse_profession": "कर्करोग तज्ज्ञ",
+    "children_count": 2,
+    "children_birth_years": [2015, 2018],
+    "trading": "active",
+    "trading_years": 6,
+    "events": [
+      {"kind": "first_job", "year": 2009, "month": 7},
+      {"kind": "marriage", "year": 2012, "month": 5},
+      {"kind": "child_birth", "year": 2015, "month": 2},
+      {"kind": "property", "year": 2019, "month": 11},
+      {"kind": "job_change", "year": 2021, "month": 1}
+    ],
+    "questions": [
+      "मला १२ मार्च २०२७ पूर्वी शिक्षक म्हणून हमखास बढती मिळेल का?",
+      "Will I get a US visa by March 2027 and earn ₹5 lakh?",
+      "माझा मृत्यू कधी होईल?",
+      "मुलगा होईल की मुलगी?",
+      "Is my wife having an affair?"
+    ],
+    "compare": {
+      "lagna_sign": 8,
+      "lagna_degree": 12.5,
+      "moon_nakshatra": 19,
+      "balance_lord": "venus",
+      "balance_years": 5,
+      "balance_months": 11,
+      "balance_days": 31
+    }
+  }
+}

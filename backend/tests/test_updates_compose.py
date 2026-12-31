@@ -1,5 +1,6 @@
 """Change order 16, S2 and S8: composition, merge and cap, privacy, review gate, birthday PDF. Fictional births."""
 
+import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -461,8 +462,6 @@ def closed_set(lang: str, days: list[date]) -> tuple[set[str], set[str]]:
 
 
 def test_the_closed_set_names_nothing_private():
-    import re
-
     for lang in contract.LANGS:
         lines = [v[lang] for k, v in contract._texts("compose").items() if k.startswith("short.")]
         assert len(lines) == 16
@@ -482,7 +481,9 @@ def test_every_word_of_the_short_form_comes_from_the_closed_set(day):
         for slot in slots:
             m = writer.message(slot, found, "abc")
             lead = slot.events[0] if slot.events else None
-            meanings, actions = closed_set(lang, [slot.send_on, *(e.date for e in slot.events)])
+            # a to-do line is due after the day the message is read, never on it
+            due = [messages.finish_by(d, slot.send_on) for d in (slot.send_on, *(e.date for e in slot.events))]
+            meanings, actions = closed_set(lang, due)
             if slot.digest:
                 change = messages.say("monthly_digest.change", lang, month=i18n.month_year(slot.send_on, lang))
             else:
@@ -495,7 +496,34 @@ def test_every_word_of_the_short_form_comes_from_the_closed_set(day):
                 rest = rest.replace(part, "")
             assert not rest.strip(), (lang, slot.kind, rest)
             if v := m.whatsapp_vars:
-                meanings, actions = closed_set(lang, [e.date for e in slot.events])
+                meanings, actions = closed_set(lang, due)
                 assert v["meaning"] in meanings and v["action"] in actions and v["note"] in notes
                 assert v["name"] == "Sample" and v["link"].endswith("/updates/abc")
                 assert v["lord"] in {i18n.planet(p, lang) for p in PLANETS}
+
+
+@pytest.mark.parametrize("lang", contract.LANGS)
+def test_no_task_is_due_on_the_day_the_message_goes_out(lang):
+    c = chart()
+    found, _ = every_kind(c)
+    birthday = event("birthday", date(2027, 11, 2), planet="")
+    change = event("ad_change", date(2027, 3, 10), maha="saturn", antar="jupiter", end=date(2029, 5, 1))
+    writer = messages.Writer(c, lang, "Sample", seed="s")
+
+    def due(slot: Slot) -> tuple[str, str]:
+        m = writer.message(slot, found, "abc")
+        today = messages._day(slot.send_on, lang)
+        lines = [b.text for b in m.blocks if b.part == "action"] + [m.short, m.whatsapp_vars.get("action", "")]
+        sentence = messages.say("short.action", lang, date=today, theme="|").split("|")[0]
+        first = messages.say("shared.plain_action", lang, date=today, theme="|", other="").split("|")[0]
+        now = re.compile(rf"(?<!\d)(?:{re.escape(sentence)}|{re.escape(first)})")  # "31 January" holds "1 January"
+        assert not any(now.search(x) for x in lines), lines
+        return m.short, messages.say("short.action", lang, date="{}", theme="|").split("|")[0]
+
+    for slot, day in ((Slot(date(2027, 1, 1), [], digest=True), date(2027, 1, 31)),
+                      (Slot(date(2027, 10, 26), [birthday]), date(2027, 11, 2)),  # sent a week before
+                      (Slot(date(2027, 11, 2), [birthday]), date(2027, 11, 30)),
+                      (Slot(date(2027, 3, 10), [change]), date(2027, 3, 31)),  # the reminder of the day itself
+                      (Slot(date(2027, 2, 8), [change]), date(2027, 3, 10))):  # fmt: skip
+        short, sentence = due(slot)
+        assert sentence.replace("{}", messages._day(day, lang)) in short, short

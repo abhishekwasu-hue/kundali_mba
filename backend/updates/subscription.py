@@ -32,6 +32,7 @@ from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 from backend.app.service import compute
 from backend.app.trust import guard
 from backend.app.trust.models import WellbeingHold
+from backend.narrator import sensitive
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.questions import classify
 from backend.narrator.schema import Person, Question
@@ -871,6 +872,9 @@ def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | N
     if screen.distress or in_distress(text):  # before anything else: not counted, not stored, never sent anywhere
         db.commit()
         return "care", i18n.t("careMessage", lang), None
+    if kind := sensitive.kind_of(text):  # a fixed answer: not counted, not stored, never sent to a model
+        db.commit()
+        return sensitive.WITHHELD, sensitive.answer(kind, lang), None
     user = db.get(User, user_id)
     if user is None or user.delete_after is not None:
         return "noPlan", _t("q_noPlan", lang), None

@@ -220,14 +220,18 @@ def _house_size(section: Section) -> None:
             block.dense = 0
 
 
-def _numeric_dates(document: Document) -> Document:
-    """C4.5: every full date of the reused sections as DD-MM-YYYY in the report's digits."""
+def _numeric_dates(document: Document, own: tuple[str, ...] = ()) -> Document:
+    """C4.5: every full date of the reused sections as DD-MM-YYYY in the report's digits. `own`: the person's own words,
+    printed as they were typed."""
     lang = document.lang
     months = {i18n.name("months", m, lang): m for m in range(1, 13)}
     digits = r"[0-9०-९]"
-    pattern = re.compile(rf"(?<!{digits})({digits}{{1,2}}) ({'|'.join(months)}) ({digits}{{4}})")
+    typed = "".join(rf"{re.escape(x)}|" for x in sorted(own, key=len, reverse=True) if len(x) > 2)
+    pattern = re.compile(rf"{typed}(?<!{digits})({digits}{{1,2}}) ({'|'.join(months)}) ({digits}{{4}})")
 
     def numeric(found: re.Match) -> str:
+        if not found[1]:
+            return found[0]
         d, m, y = int(found[1]), months[found[2]], int(found[3])
         return i18n.num(f"{d:02d}-{m:02d}-{y}", lang)
 
@@ -288,7 +292,7 @@ def compose(ctx, level: int = 0) -> Document:
     _money_habits(sections, ctx.lang)
     document = Document(kind="complete", name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(),
                         chart_style=ctx.chart_style, modules=on, sections=sections)  # fmt: skip
-    return _numeric_dates(document)
+    return _numeric_dates(document, (ctx.name, *ctx.settings["complete"].own_words()))
 
 
 def _refit(levels: dict[str, int], sections: dict[str, int]) -> tuple[dict[str, int], int]:
