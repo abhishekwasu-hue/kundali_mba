@@ -1,528 +1,757 @@
-# MMPC-002: Human Resource Management — Solved Paper, Term-End Examination June 2026
+# MMPC-002: Human Resource Management — Solved Paper, June 2026
 
-**Programme:** MBA / MBA (Banking & Finance) / MBAHCHM / MBALS / MBACN
-**Term-End Examination:** June 2026
-**Time:** 3 hours | **Maximum Marks:** 100 | **Weightage:** 70%
-**Instructions:** Attempt any **five** questions. All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
 
-> Model answers prepared from the IGNOU MMPC-002 study material (Blocks 1–4). All seven questions are answered so you can choose any five. Each answer is written in simple words, with a diagram you can redraw in the exam, a real-life example and a conclusion.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | HRM: concept, evolution, scope, objectives | 1 | Theory | 3 of 10 (evolution) |
+| Q2 | HR managers: functions, roles, challenges | 2 | Theory | 5 of 10 |
+| Q3 (a) | 4th Industrial Revolution and HRM | 3 | Short notes | 5 of 10 |
+| Q3 (b) | HR analytics | 3 | Short notes | 2 of 10 |
+| Q4 | Human resource planning: process | 4 | Theory + small numerical | 3 of 10 |
+| Q5 (a) | Job design | 5 | Short notes | 1 of 10 |
+| Q5 (b) | Job evaluation | 5 | Short notes | 1 of 10 |
+| Q6 | Methods of recruitment | 6 | Theory | 5 of 10 (recruitment) |
+| Q7 | AI in HRM: benefits and ethics | 3 | Theory | 2 of 10 |
+
+*Counted from all 10 papers, December 2021 to June 2026. A topic is counted once per paper, as a long question or a short note.*
+
+> **परीक्षेत लिहिताना:** आधी ५ मिनिटे सगळे प्रश्न वाचा आणि सातपैकी पाच निवडा. मग प्रत्येक उत्तराला ३५ मिनिटे द्या: ५ + ५ × ३५ = १८० मिनिटे. Q1 ते Q4 आणि Q6 हे नेहमीचे विषय आहेत, त्यामुळे ते आधी पाहा. Q3 आणि Q5 मध्ये निवड नाही; दोन्ही टिपा येत असतील तरच ते घ्या आणि प्रत्येक टिपेला साधारण १७ मिनिटे द्या.
+
+## Q1. Explain the concept of HRM. Trace the evolution of HRM and describe its scope and objectives. (HRM म्हणजे काय, ते कसे घडले, त्यात काय येते आणि कशासाठी) [20 marks]
+
+> **In short:** HRM gets, develops and keeps people. It grew from treating labour as a commodity to a partner. It covers personnel, welfare and industrial relations work.
+
+### Introduction
+
+Every organisation is run by people. In early factories, workers were treated like goods. Today they are seen as partners. HRM is the result of this long change.
+
+### Concept of HRM (माणसे मिळवणे, घडवणे, सांभाळणे व टिकवणे)
+
+HRM is the process of **acquiring, developing, maintaining and retaining** people so that organisational goals are achieved.
+
+- **Edwin B. Flippo:** HRM is the planning, organising, directing and controlling of the procurement, development, compensation, integration, maintenance and separation of people. Its aim is to meet individual, organisational and social objectives.
+- **Gary Dessler:** HRM is the set of policies and practices needed to carry out the "people" side of a manager's job.
+
+**Nature.** HRM is found in every organisation and at every level. It is continuous and people-centred. It is also a **staff function** (मुख्य काम न करता सल्ला व मदत देणारा विभाग), because HR advises and helps line managers.
+
+### Evolution of HRM (कामगार ही वस्तू ते कामगार हा भागीदार)
+
+**Early contributors.** Robert Owen improved conditions in his mills in the early 1800s. F. W. Taylor gave **scientific management** (मोजून, अभ्यास करून कामाची सर्वोत्तम पद्धत ठरवणे). Elton Mayo's Hawthorne studies showed the value of human relations.
+
+```mermaid
+flowchart TD
+    A["1. Commodity"] --> B["2. Factor of production"]
+    B --> C["3. Paternalistic"]
+    C --> D["4. Humanitarian"]
+    D --> E["5. Behavioural"]
+    E --> F["6. Emerging: partner"]
+```
+
+*Figure: Six stages in the evolution of HRM (draw this in the exam)*
+
+1. **Commodity concept** (श्रम म्हणजे विकत घ्यायची वस्तू). Labour was bought and sold at a price, like goods.
+2. **Factor of production concept** (कामगार म्हणजे यंत्रासारखे एक साधन). Workers were treated like land and machines. The aim was maximum output.
+3. **Paternalistic concept** (मालक वडिलांसारखी काळजी घेतो). Workers formed unions. Employers started welfare schemes and took a fatherly attitude.
+4. **Humanitarian concept** (कामगारालाही भावना आणि हक्क आहेत). Workers have basic rights. Respect matters as much as money.
+5. **Behavioural concept** (माणूस असे का वागतो हे समजून घेणे). Managers studied motivation, groups and conflict. Employees were seen as assets.
+6. **Emerging concept** (कर्मचारी म्हणजे फायद्यात वाटा असलेला सहकारी). Employees are partners. Many firms give them company shares.
+
+**Result of this change.** Old **personnel management** (हजेरी, पगार, शिस्त यांपुरते पाहणारी जुनी पद्धत) was short-term and acted after a problem came. HRM is long-term and plans in advance. It is linked with business strategy.
+
+**In India,** firms first had an industrial relations department. It became the personnel department and later the HRD or HR department. Prof. Udai Pareek and Prof. T. V. Rao led the HRD movement. They prepared an HRD system for Larsen & Toubro in 1975.
+
+### Scope of HRM (HRM मध्ये कोणकोणती कामे येतात)
+
+The Indian Institute of Personnel Management (IIPM) divides the scope into three aspects.
+
+| Aspect | What it covers |
+|---|---|
+| Personnel or labour | Manpower planning, recruitment, selection, transfer, promotion, training, wages, retrenchment |
+| Welfare (उपाहारगृह, पाळणाघर अशा सोयी) | Canteen, crèche, rest room, housing, transport, medical help, safety |
+| Industrial relations (मालक, कामगार व संघटना यांचे नाते) | Unions, joint consultation, collective bargaining, grievances, discipline |
+
+*Table: Scope of HRM (IIPM)*
+
+Dale Yoder also adds policy making, self-development of employees, motivation by incentives, review of manpower management, and research.
+
+### Objectives of HRM (समाज, संस्था, HR विभाग व कर्मचारी यांना काय मिळते)
+
+Werther and Davis give four types of objectives.
+
+1. **Societal.** The firm must be fair to society and follow the law. *Supported by:* legal compliance, benefits and union relations.
+2. **Organisational.** HRM helps the firm to reach its goals. It is a means, not an end. *Supported by:* HR planning, selection, training and appraisal.
+3. **Functional** (HR विभागाचे काम गरजेइतकेच ठेवणे). The HR department should be neither too big nor too weak. *Supported by:* appraisal, placement and assessment.
+4. **Personal.** HRM helps employees to reach their own goals. If it does not, they leave. *Supported by:* training, compensation and placement.
+
+### Example
+
+*(Hypothetical)* A sugar factory in Kolhapur shows the whole journey. Forty years ago it only kept attendance and paid wages. Then it opened a canteen and a school for workers' children (paternalistic stage). Now it trains workers on new machines, asks for their ideas and shares part of the profit (partner stage). Its HR work covers all three aspects of scope. It also serves all four objectives: society, firm, HR department and employee.
+
+### Conclusion
+
+HRM has moved from buying labour to building partnership. Its scope covers work, welfare and relations. Its objectives keep a balance between society, the organisation, the HR department and the employee.
+
+> **मराठीत समजून घ्या:** पूर्वी सालगड्याकडे "किती पैशांत किती काम" एवढ्याच नजरेने पाहिले जाई. पुढे मालक त्याच्या घराची आणि आजारपणाची काळजी घेऊ लागला. आज काही शेतकरी त्याला उत्पन्नात वाटा देतात. HRM चा प्रवासही असाच आहे. आता मालक त्याला काम देतो आणि शिकवतो; पाणी, राहण्याची सोय बघतो; आणि वाद झाला तर बसून मिटवतो. कामगारविषयक कामे, कल्याण आणि संबंध या HRM च्या तीन बाजू याच आहेत.
 
 <!-- -->
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे चार भाग आहेत: concept, evolution, scope, objectives. प्रत्येकाला वेगळे शीर्षक द्या.
+> - सहा टप्प्यांची आकृती आणि IIPM च्या तीन बाजूंचा तक्ता काढा. Werther and Davis हे नाव लिहा.
+> - Evolution वर फार वेळ घालवून objectives राहून जाणे ही नेहमीची चूक आहे.
 
----
+*📘 Source: Block 1, Unit 1 "Concept and Evolution of HRM" — §1.2–1.7*
 
-## Q1. Explain the concept of HRM. Trace the evolution of HRM and describe its scope and objectives.
+## Q2. Explain the functions and roles of HR managers. Citing examples, discuss the challenges faced by them in changing business scenarios. (HR व्यवस्थापक काय करतो, कोणत्या भूमिका घेतो आणि त्याला काय अडते) [20 marks]
+
+> **In short:** HR managers perform managerial and operative functions. They play administrative, employee-advocate and strategic roles. Their challenges come from the organisation, the environment and individual employees.
 
 ### Introduction
-**HRM (मनुष्यबळ व्यवस्थापन) is the process of acquiring (मिळवणे), developing (विकसित करणे), maintaining and retaining (टिकवून ठेवणे) people so that the organisation reaches its goals and the people grow too.**
-Machines and money can be copied; skilled and committed people cannot. That is why HRM has moved from a back-office "personnel" job to a strategic function (धोरणात्मक कार्य).
 
-### Concept
-- **Edwin B. Flippo:** HRM is the planning, organising, directing and controlling of the **procurement (कर्मचारी मिळवणे), development (विकास), compensation (मोबदला), integration (एकात्मता), maintenance (टिकवणे) and separation (सेवेतून मुक्तता)** of human resources, so that individual, organisational and social goals are met.
-- **Gary Dessler:** the policies and practices for the **"people" side** of a manager's job — recruiting, screening, training, rewarding and appraising.
+Earlier, the HR manager only kept records and paid wages on time. Today he also helps to plan the future of the business. As markets, laws and technology change, his work becomes wider and harder.
 
-**Nature:** pervasive (सर्वव्यापी), **people-centred**, continuous, action-oriented, **development-oriented**, interdisciplinary; a **line responsibility** (प्रत्येक विभागप्रमुखाची जबाबदारी) with staff (HR department) support.
+### Functions of HR managers (HR व्यवस्थापकाची रोजची कामे)
 
-### Evolution of HRM
+**A. Managerial functions.** Like every manager, he does four things:
 
-```mermaid
-timeline
-    title How the view of the worker changed
-    Commodity concept : Labour bought and sold like goods
-    Factor of production : Worker treated like a machine - Taylor
-    Paternalistic concept : Employer as a protective father - welfare
-    Humanitarian concept : Workers have rights and social needs - Mayo
-    Human resource concept : Employees as valuable assets
-    Emerging concept : Employees as partners - strategic HRM
-```
-*Figure: Six stages in the evolution of HRM (draw as a ladder or time line in the exam)*
+1. **Planning:** decides how many people are needed and when.
+2. **Organising:** divides work and fixes relationships.
+3. **Directing:** guides and motivates people.
+4. **Controlling** (ठरल्याप्रमाणे काम होते का ते तपासून सुधारणे): compares results with plans, for example labour turnover.
 
-1. **Commodity concept (वस्तू संकल्पना)** – labour sold like goods; guild system.
-2. **Factor of production (उत्पादनाचा घटक)** – workers like machines; **scientific management (Taylor)**.
-3. **Paternalistic concept (पालकत्वाची संकल्पना)** – employer as a father; **welfare** (कल्याण) schemes; unions appear.
-4. **Humanitarian concept (मानवतावादी संकल्पना)** – workers have rights and social needs (**Elton Mayo**, Hawthorne).
-5. **Human resource concept (मनुष्यबळ संकल्पना)** – people as **assets** (संपत्ती); motivation, MBO, quality circles.
-6. **Emerging concept (उदयोन्मुख संकल्पना)** – employees as **partners** (भागीदार); stock ownership; **strategic HRM**.
+**B. Operative functions.** These are the special tasks of HR:
 
-Early contributors: **Robert Owen** (welfare), **F.W. Taylor** (scientific selection and pay) and **Elton Mayo** (human relations).
+1. **Sourcing** (योग्य माणसे शोधून कामावर आणणे): job analysis, HR planning, recruitment, selection, placement and induction.
+2. **Performance and development:** appraisal, training, career planning, promotion and transfer.
+3. **Compensation:** job evaluation, wages, incentives, benefits and social security.
+4. **Integration** (कर्मचाऱ्याला संस्था आपली वाटेल असे करणे): motivation, communication, counselling and grievance handling.
+5. **Employee relations:** unions, collective bargaining and workers' participation.
 
-| Personnel Management | HRM |
-|---|---|
-| Short-term, reactive | Long-term, **proactive** (आधीच तयारी करणारा) |
-| Cost to be minimised | **Asset** to be developed |
-| Rules and procedures | Flexibility and commitment |
-| Separate HR function | **Integrated** with business strategy |
+The book also gives **seven personal functions**. A good HR manager is an intellectual, educator, discriminator (योग्य-अयोग्य नीट पारखणारा), executive, leader, humanist and visionary.
 
-*Table: From personnel management to HRM*
+### Roles of HR managers (नोंदी ठेवणारा, बाजू मांडणारा, धोरण ठरवणारा)
 
-**In India:** the **HRD movement** began in the late 1970s–80s, led by **Udai Pareek and T.V. Rao**. Departments moved from IR → Personnel & IR → HRM/HRD. The service sector and a young, educated workforce sped up the change.
+Mathis and Jackson (2010) give three main roles.
 
-### Scope
-**IIPM's three aspects:**
-1. **Personnel aspect (कर्मचारीविषयक बाजू)** – HRP, recruitment, selection, induction, transfer, promotion, training, pay, incentives, lay-off.
-2. **Welfare aspect (कल्याणकारी बाजू)** – working conditions, canteens, crèches, housing, transport, medical care, safety.
-3. **Industrial relations aspect (औद्योगिक संबंधांची बाजू)** – union relations, joint consultation, **collective bargaining** (सामूहिक सौदाशक्ती), grievance and discipline.
-
-**Dale Yoder** adds: policy, staffing, self-development, incentives, **HR audit** (मनुष्यबळ लेखापरीक्षण) and research.
-
-### Objectives
-**Scott, Clothier and Spriegel:** maximum individual development, good working relationships and moulding of human resources.
-
-| Objective | Meaning | Supporting functions |
+| Role | What he does | Example |
 |---|---|---|
-| **Societal** (सामाजिक) | Be ethical and socially responsible | Legal compliance, benefits, union relations |
-| **Organisational** (संस्थात्मक) | Help the firm reach its goals | HRP, selection, training, appraisal |
-| **Functional** (कार्यात्मक) | Keep HR's cost matched to its contribution | Appraisal, placement, assessment |
-| **Personal** (वैयक्तिक) | Help employees meet their own goals | Training, compensation, career growth |
+| Administrative | Keeps records, legal papers and policies | Leave and payroll records on a portal |
+| Operational and employee advocate (कर्मचाऱ्यांची बाजू मांडणारा) | Runs daily HR work and speaks for employees | Solves a safety complaint |
+| Strategic (कंपनीचे पुढचे निर्णय ठरवण्यात सहभाग) | Helps to plan the future of the business | Studies labour supply before a new plant is opened |
 
-*Table: Four-fold objectives of HRM*
+*Table: Three roles of HR managers*
 
-> **Example:** **Tata Steel** introduced the **eight-hour day in 1912** and **maternity benefit (प्रसूती लाभ) in 1928**, long before Indian law required them (Tata Steel corporate history) — the paternalistic/humanitarian stage in action. In **1975**, **Larsen & Toubro** set up one of India's first integrated **HRD systems**, designed with **Pareek and Rao** — the start of the HRD movement.
+He also acts as a **change agent** (बदल घडवून आणण्यासाठी पुढाकार घेणारी व्यक्ती), a team builder and a mediator between the company and the employee. Pat McLagan lists nine roles for HR professionals, such as strategic adviser, career counsellor and researcher.
 
-### Conclusion
-HRM has travelled from treating labour as a commodity to treating people as partners. Its scope covers personnel, welfare and industrial relations. Its objectives balance society, the organisation, the HR function and the individual. In the AI era, this people-as-partners view matters more than ever.
-
-> **मराठीत समजून घ्या:** HRM म्हणजे संस्थेतील माणसांचे व्यवस्थापन – योग्य माणसे मिळवणे, त्यांना प्रशिक्षण देणे, योग्य मोबदला देणे आणि त्यांना टिकवून ठेवणे, ज्यामुळे संस्थेचे ध्येयही पूर्ण होते आणि कर्मचाऱ्यांचीही प्रगती होते.
-> कामगाराकडे पाहण्याचा दृष्टिकोन सहा टप्प्यांत बदलला: आधी कामगार म्हणजे विकत घेण्याची वस्तू, मग यंत्रासारखा उत्पादनाचा घटक, मग मालक वडिलांसारखा काळजी घेणारा, मग कामगाराला हक्क व भावना आहेत हे मान्य, मग कर्मचारी म्हणजे संपत्ती आणि आज कर्मचारी म्हणजे भागीदार.
-> व्याप्ती तीन भागांत: कर्मचारीविषयक कामे (भरती, प्रशिक्षण, पगार), कल्याण (कॅन्टीन, आरोग्य, सुरक्षा) आणि औद्योगिक संबंध (कामगार संघटना, वाटाघाटी). उद्दिष्टे चार: समाज, संस्था, HR विभाग आणि कर्मचारी – चौघांचे हित.
-> साधे उदाहरण: एखादा समजूतदार दुकानदार नोकराला फक्त पगारी माणूस न मानता घरच्यासारखे वागवतो, त्याला व्यवहार शिकवतो – तो नोकर वर्षानुवर्षे टिकतो आणि दुकानही वाढते. हाच HRM चा विचार.
-> **परीक्षेत लिहिताना:** (1) Flippo ची व्याख्या आणि स्वरूपाचे मुद्दे लिहा. (2) सहा टप्प्यांची आकृती आणि Personnel vs HRM तक्ता काढा. (3) IIPM च्या तीन बाजू, चार उद्दिष्टांचा तक्ता आणि Tata Steel चे उदाहरण द्या.
-
-Source: Block 1, Unit 1 – Concept and Evolution of HRM
-
----
-
-## Q2. Explain the functions and roles of HR managers. Citing examples, discuss the challenges faced by them in changing business scenarios.
-
-### Introduction
-**HR managers plan, run and improve all the people processes (कर्मचाऱ्यांशी संबंधित प्रक्रिया) of an organisation — from hiring to exit.**
-Their job has changed from keeping records to being a **strategic partner** (धोरणात्मक भागीदार) of the business. Changing technology, laws and workforce expectations make the role harder every year.
-
-### Functions of HRM
+### Challenges in changing business scenarios (आतून, बाहेरून आणि व्यक्तीकडून येणाऱ्या अडचणी)
 
 ```mermaid
 flowchart TD
-    A["HRM functions"] --> B["Managerial"]
-    A --> C["Operative"]
-    B --> B1["Plan, organise, direct, control"]
-    C --> C1["Sourcing"]
-    C --> C2["Performance and development"]
-    C --> C3["Compensation"]
-    C --> C4["Integration and maintenance"]
-    C --> C5["Employee relations"]
+    C["Challenges for HR managers"] --> O["Organisational"]
+    C --> E["Environmental"]
+    C --> I["Individual"]
+    O --> O1["Restructuring, culture, downsizing"]
+    E --> E1["Laws, globalisation, diversity"]
+    I --> I1["Job insecurity, growth, rewards"]
 ```
-*Figure: Managerial and operative functions of HRM (draw this as a simple box diagram in the exam)*
 
-| Area | Activities |
-|---|---|
-| **HR sourcing** (कर्मचारी मिळवणे) | Job analysis (कामाचे विश्लेषण), HRP, recruitment, selection, placement, induction |
-| **Performance and development** (कामगिरी व विकास) | Appraisal (कामगिरी मूल्यमापन), training, career planning, transfer |
-| **Compensation** (मोबदला) | Job evaluation (कामाचे मूल्यांकन), wage and salary, incentives, benefits, social security |
-| **Integration / maintenance** (एकात्मता व टिकवणे) | Engagement (कामात मनापासून गुंतणे), morale (मनोबल), counselling, welfare |
-| **Employee relations** (कर्मचारी संबंध) | Grievance (तक्रार), discipline (शिस्त), unions, collective bargaining, participation |
+*Figure: Three types of HR challenges (draw this in the exam)*
 
-### Roles of HR managers
-- **IGNOU list:** understand corporate culture and plans; act as **change agent** (बदल घडवून आणणारा) and internal consultant (अंतर्गत सल्लागार); take part in **strategy**; keep communication open; build teams; diagnose people problems; evaluate HRD programmes.
-- **Pat McLagan** – nine roles for HRD professionals (e.g., analyst, designer, instructor, career counsellor, change consultant, researcher).
-- **Mathis and Jackson** – **administrative** (प्रशासकीय), **operational** (employee advocate – दैनंदिन कामकाज व कर्मचाऱ्यांची बाजू मांडणे) and **strategic** (धोरणात्मक) roles.
-- **Dave Ulrich's model:**
+#### 1. Organisational challenges
 
-| | **Process focus** | **People focus** |
-|---|---|---|
-| **Strategic / future** | Strategic partner | Change agent |
-| **Operational / day-to-day** | Administrative expert (प्रशासकीय तज्ज्ञ) | Employee champion (कर्मचाऱ्यांचा पाठीराखा) |
+These arise inside the firm. They include restructuring, change of culture, outsourcing, decentralisation and **downsizing** (खर्च वाचवण्यासाठी कर्मचारी कमी करणे).
 
-*Table: Ulrich's four HR roles as a 2×2 grid*
+*Example:* two banks merge. HR must join two pay systems, two promotion lists and two work cultures.
 
-### Challenges in changing business scenarios
-1. **Organisational (internal)** – restructuring, **mergers** (विलीनीकरण), downsizing (कर्मचारी कपात), outsourcing (काम बाहेरच्या संस्थेकडून करून घेणे), culture change.
-   *Example:* integrating staff of different pay scales and cultures after the **2020 public sector bank mergers**.
-2. **Environmental (external)** – new **labour laws** (कामगार कायदे), globalisation, demand–supply of skills, **diversity** (विविधता), technology.
-   *Example:* Indian IT firms reskilling large numbers of staff for **cloud and generative AI**.
-3. **Individual** – matching people to jobs, **job insecurity** (नोकरी जाण्याची भीती), fair rewards, ethics, **work-life balance** (काम व खासगी आयुष्य यांचा समतोल).
+#### 2. Environmental challenges
 
-**New-age challenges:** hybrid work, **gig workers** (कामानुसार मोबदला घेणारे तात्पुरते कामगार), attrition (कर्मचारी नोकरी सोडून जाणे) and talent wars, AI and automation, **mental health**, data privacy and a multi-generation workforce.
+These come from outside the firm.
 
-> **Data point:** Parliament consolidated 29 central labour laws into **four Labour Codes** (Wages 2019; Industrial Relations, Social Security, and Occupational Safety 2020), which the Government brought into force in **November 2025** (Ministry of Labour and Employment). HR managers must now revise wage definitions, gig-worker coverage and compliance systems.
+- **Laws.** *Example:* four Labour Codes are in force from 21 November 2025, so HR must check wage and leave rules again. (not in the IGNOU book — addition)
+- **Globalisation.** *Example:* a firm opens an office in Dubai and must train its staff in local laws and culture.
+- **Technology.** *Example:* a bank's cashiers must learn digital work.
+- **Labour supply and diversity.** *Example:* young and old employees expect different benefits.
+
+#### 3. Individual challenges
+
+These come from employees' own needs: fair treatment, growth, rewards and **job insecurity** (नोकरी कधीही जाईल अशी भीती).
+
+*Example:* a young software engineer leaves, because he sees no path to a higher post.
+
+### How HR managers can meet these challenges
+
+1. Watch changes early and plan for them.
+2. Train employees again before their skills become old.
+3. Talk openly during a merger or restructuring.
+4. Build clear career paths and fair rewards.
+5. Learn finance and data skills, so that top management listens.
+
+### Example: one HR manager, three roles
+
+*(Hypothetical)* Godavari Agro Foods, Nashik, grew from 150 to 900 employees in five years.
+
+- **Administrative role:** the HR head put leave and payslips on an online portal.
+- **Employee advocate role:** she started a grievance cell and counselling.
+- **Strategic role:** before a new plant opened, she studied labour supply and made a three-year hiring plan.
+- **Challenge faced:** trained supervisors were leaving. She showed that losing one supervisor cost nearly two years of his salary. The board then approved a better career plan.
 
 ### Conclusion
-HR managers today wear many hats at once — administrator, employee champion, change agent and strategic partner. Challenges like mergers, new labour codes, technology and diversity will keep growing. HR managers who plan ahead, reskill people and treat employees fairly turn these challenges into competitive advantage (स्पर्धात्मक फायदा).
 
-> **मराठीत समजून घ्या:** HR मॅनेजर कर्मचाऱ्याच्या भरतीपासून तो नोकरी सोडेपर्यंत सगळे सांभाळतो. त्याची कामे दोन प्रकारची: व्यवस्थापकीय (नियोजन, संघटन, मार्गदर्शन, नियंत्रण) आणि प्रत्यक्ष कामकाजाची (भरती, प्रशिक्षण, पगार, कल्याण, कर्मचारी संबंध).
-> भूमिका: पूर्वी फक्त कागदपत्रे सांभाळणारा; आज उलरिचच्या मॉडेलनुसार चार भूमिका – धोरणात्मक भागीदार, बदल घडवणारा, प्रशासकीय तज्ज्ञ आणि कर्मचाऱ्यांचा पाठीराखा.
-> आव्हाने तीन प्रकारची: संस्थेतील (विलीनीकरण, कपात), बाहेरील (नवे कामगार कायदे, तंत्रज्ञान, AI) आणि व्यक्तिगत (नोकरीची असुरक्षितता, काम व घर यांचा समतोल).
-> साधे उदाहरण: दोन बँका एकत्र झाल्या की दोन्हीकडच्या कर्मचाऱ्यांचे पगार, पदे आणि कामाच्या सवयी वेगळ्या असतात – त्या जुळवणे हे HR चे मोठे आव्हान.
-> **परीक्षेत लिहिताना:** (1) कार्यांची आकृती व तक्ता काढा. (2) उलरिचचा 2×2 तक्ता नक्की लिहा. (3) आव्हाने तीन गटांत, प्रत्येकाला उदाहरण देऊन (बँक विलीनीकरण, चार Labour Codes) लिहा.
+An HR manager is a record-keeper, a voice of employees and a partner in strategy. Change in business makes each role harder. Those who plan early and treat people fairly can turn a challenge into a gain.
 
-Source: Block 1, Unit 2 – Functions of HRM
+> **मराठीत समजून घ्या:** मोठ्या एकत्र कुटुंबातील कर्त्या बाईचा विचार करा. ती खर्चाची वही ठेवते, हे नोंदीचे काम. सुनेची अडचण आजोबांपुढे मांडते, ही बाजू मांडण्याची भूमिका. पुढच्या वर्षी मुलाच्या शिक्षणासाठी काय करायचे ते ठरवते, हे धोरण. अडचणीही तीन प्रकारच्या: घरातले वाद, बाहेरची महागाई आणि प्रत्येकाची वेगळी अपेक्षा. कंपनीत HR व्यवस्थापक हेच सगळे सांभाळतो.
 
----
+<!-- -->
 
-## Q3. Write notes on: (a) 4th Industrial Revolution and HRM (b) HR analytics
+> **परीक्षेत लिहिताना:**
+>
+> - Functions, roles आणि challenges अशी तीन शीर्षके द्या; प्रश्नात तिन्ही विचारले आहेत.
+> - Challenges चे तीन गट आकृतीत दाखवा आणि प्रत्येक गटाला उदाहरण द्या; "citing examples" त्यासाठीच आहे.
+> - Discriminator म्हणजे भेदभाव करणारा नव्हे, तर योग्य-अयोग्य पारखणारा. हा अर्थ उलटा लिहू नका.
 
-### (a) 4th Industrial Revolution and HRM
-**The Fourth Industrial Revolution (Industry 4.0) is the blend of physical, digital and biological technologies (भौतिक, डिजिटल व जैविक तंत्रज्ञानांचे एकत्रीकरण) — robotics, AI, IoT, 3-D printing, quantum computing and driverless vehicles.**
+*📘 Source: Block 1, Unit 2 "Functions of HRM" — §2.2–2.6*
 
-```mermaid
-timeline
-    title Four industrial revolutions
-    1st : Steam power, mechanisation
-    2nd : Electricity, mass production
-    3rd : Computers, internet
-    4th : AI, robotics, IoT, 3-D printing
-```
-*Figure: The four industrial revolutions (draw as a four-step staircase in the exam)*
+## Q3. Write notes on the following: (a) 4th Industrial revolution and HRM (b) HR analytics (नव्या यंत्रयुगाचा HR वर परिणाम; आणि आकड्यांवरून घेतलेले निर्णय) [20 marks]
 
-**Impact on HRM**
-- **Automation** (स्वयंचलन) of repetitive, risky jobs; HR must weigh costs and benefits for both firm and workers.
-- **Resistance and fear** (विरोध व भीती) – HR must explain, sensitise and support.
-- **New jobs, new skills** – continuous **reskilling** (नवी कौशल्ये शिकवणे).
+> **In short:** 4IR brings robots, AI and connected machines, so HR must reskill people. HR analytics uses people data to take better and less biased decisions.
 
-**HR 4.0 (World Economic Forum, 2019) – new HR roles:** Digital HR lead / culture ambassador; head of **reinvention and reskilling**; employee-experience specialist (कर्मचाऱ्यांचा अनुभव सुधारणारा तज्ज्ञ, with "bot monitors"); **Chief Learning Officer** (प्रशिक्षण व शिक्षण प्रमुख); head of insights with **HR data scientists**; diversity and inclusion officer (विविधता व समावेशन अधिकारी).
+### (a) 4th Industrial revolution and HRM (यंत्रमानव व बुद्धिमान यंत्रांमुळे HR चे काम कसे बदलते)
 
-> **Data point:** The WEF **Future of Jobs Report 2025** expects about **170 million new jobs** and **92 million jobs displaced** (नष्ट होणाऱ्या नोकऱ्या) worldwide by **2030** — a net gain of about 78 million, but with massive reskilling needs.
+**Meaning.** The **Fourth Industrial Revolution (4IR)** is the present age of robots, artificial intelligence (AI), quantum computing, the **Internet of Things** (इंटरनेटने एकमेकांशी जोडलेली उपकरणे), 3-D printing and driverless vehicles.
 
-```mermaid
-pie showData
-    title "Jobs change by 2030, millions - WEF 2025"
-    "New jobs created" : 170
-    "Jobs displaced" : 92
-```
-*Figure: Jobs created vs displaced (draw as a simple pie chart in the exam)*
+| Revolution | Period | Main technology |
+|---|---|---|
+| First | Late 18th to mid-19th century | Steam power, factories |
+| Second | Late 19th to early 20th century | Electricity, steel, assembly line |
+| Third | Second half of the 20th century | Computers, internet |
+| Fourth | 21st century | AI, robots, Internet of Things |
 
-**Takeaway:** Industry 4.0 makes HR the engine of reskilling and change.
+*Table: The four industrial revolutions*
 
-> **मराठीत समजून घ्या:** चौथी औद्योगिक क्रांती म्हणजे AI, रोबो, इंटरनेटने जोडलेली यंत्रे (IoT), 3-D प्रिंटिंग अशा तंत्रज्ञानांचे एकत्र येणे. पहिली क्रांती वाफेची, दुसरी विजेची, तिसरी संगणकाची आणि चौथी AI ची.
-> HR वर परिणाम: एकसारखी, धोकादायक कामे यंत्रे करू लागतात; कर्मचाऱ्यांना नोकरी जाण्याची भीती वाटते, म्हणून HR ने त्यांना समजावणे आणि नवी कौशल्ये शिकवणे गरजेचे आहे. WEF ने HR मध्ये नव्या भूमिका सांगितल्या – डिजिटल HR प्रमुख, पुनर्कौशल्य प्रमुख, HR डेटा तज्ज्ञ इत्यादी.
-> साधे उदाहरण: बँकेत पूर्वी पासबुक हाताने भरले जायचे; आता यंत्र ते छापते. तो कर्मचारी आता ग्राहकांना कर्ज व गुंतवणुकीचा सल्ला देण्याचे काम शिकतो – हेच reskilling.
-> **परीक्षेत लिहिताना:** (1) चार क्रांतींची पायऱ्यांची आकृती काढा. (2) HR वरचे तीन परिणाम आणि WEF च्या नव्या भूमिका लिहा. (3) WEF 2025 चे आकडे (17 कोटी नव्या, 9.2 कोटी जाणाऱ्या नोकऱ्या) द्या.
+#### Impact on HRM
 
-### (b) HR analytics
-**HR analytics is the use of data, statistics and models to make people decisions that are evidence-based (पुराव्यावर आधारित) and predictive (भविष्याचा अंदाज देणारे), not just intuitive (मनाच्या अंदाजावर आधारित).**
+1. **Automation of work.** Robots do repeated, dangerous and slow tasks. This lowers cost and raises output. HR must decide which jobs to automate, after studying costs and benefits for both sides.
+2. **Fear and resistance.** Employees may feel that machines will take their jobs. HR must explain the change early and honestly.
+3. **Reskilling** (नव्या कामासाठी नवी कौशल्ये शिकवणे). People need new skills again and again. So learning becomes a regular part of work.
+4. **Change in HR's own work.** Software now helps in hiring, training and records. HR staff get more time for people and strategy.
 
-- **Why needed:** a wrong hire or poor policy is costly; analytics reduces biases like **confirmation bias** (आपल्या मताला पूरक तेवढेच पाहण्याचा पूर्वग्रह) and **groupthink** (गटाच्या दबावाखाली सर्वांनी एकच विचार करणे).
-- **Three phases (Bhattacharya, 2017):**
+#### New roles of HR (HR विभागाच्या नव्या भूमिका)
 
-```mermaid
-flowchart LR
-    A["Descriptive: what happened"] --> B["Predictive: what will happen"]
-    B --> C["Prescriptive: what should we do"]
-```
-*Figure: Maturity path of HR analytics (draw this as a simple box diagram in the exam)*
+The World Economic Forum paper "HR4.0" (2019) describes six areas:
 
-- **Process:** identify critical HR areas → check current competencies → find gaps in data → analyse with statistics → share insights → decide action.
-- **Applications:** **attrition prediction** (कोण नोकरी सोडेल याचा अंदाज), quality of hire (भरती केलेल्या व्यक्तीची गुणवत्ता), workforce planning, **training ROI** (प्रशिक्षणावरील खर्चाचा परतावा), engagement and pay benchmarking (बाजारातील पगाराशी तुलना).
-- **Limits:** poor data, managers' habit of intuition, **privacy** (खासगीपणा) concerns.
+1. **Culture and leadership:** HR acts as a digital leader and builds the culture.
+2. **Technology integration:** HR leads the reskilling of people.
+3. **Employee experience:** HR improves the daily experience of staff.
+4. **Learning:** a Chief Learning Officer guides personal learning.
+5. **Human capital metrics:** data experts study people data.
+6. **Diversity and inclusion** (वेगवेगळ्या लोकांना सामावून घेणे): every group gets a fair place.
 
-> **Example (hypothetical):** A firm finds that employees with a commute over 90 minutes leave twice as often. It offers hybrid work to them and cuts attrition — a predictive-to-prescriptive use of analytics.
+**Example** *(hypothetical)*. A car-parts factory in Pune buys welding robots. Of its 50 welders, 30 learn to operate the robots and 10 learn to repair them. Ten move to quality checking. No one is removed, because HR started training six months earlier.
 
-**Takeaway:** Analytics turns HR from opinion-based to evidence-based.
+**Takeaway:** 4IR replaces tasks more than people. HR's main duty is to prepare people for the new tasks.
 
-> **मराठीत समजून घ्या:** HR analytics म्हणजे कर्मचाऱ्यांविषयीचे निर्णय मनाच्या अंदाजाने न घेता आकडेवारी व माहितीच्या आधारे घेणे.
-> तीन टप्पे: (1) वर्णनात्मक – काय घडले (गेल्या वर्षी किती जणांनी नोकरी सोडली), (2) भाकीत करणारे – काय घडेल (पुढे कोण सोडू शकेल), (3) मार्गदर्शक – आता काय करावे (त्यांना थांबवण्यासाठी कोणते उपाय).
-> उपयोग: नोकरी सोडणाऱ्यांचा अंदाज, भरतीची गुणवत्ता, प्रशिक्षणाचा फायदा मोजणे. मर्यादा: अपुरी माहिती, अंदाजाने निर्णय घेण्याची जुनी सवय आणि खासगीपणाचा प्रश्न.
-> साधे उदाहरण: शेतकरी दरवर्षीच्या पावसाच्या नोंदी पाहून पेरणीची वेळ ठरवतो – तसेच HR कर्मचाऱ्यांच्या नोंदी पाहून निर्णय घेते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि "का गरज" लिहा. (2) तीन टप्प्यांची आकृती आणि प्रक्रिया क्रमाने लिहा. (3) उपयोग, मर्यादा आणि प्रवासाच्या वेळेचे उदाहरण द्या.
+*📘 Source: Block 1, Unit 3 "Environment and HRM" — §3.6*
 
-Source: Block 1, Unit 3 – Environment and HRM
+### (b) HR analytics (अंदाजाने नव्हे, आकडे पाहून माणसांबाबत निर्णय)
 
----
+**Meaning.** HR analytics applies statistics and scientific methods to people data. It helps HR to take better decisions. It also helps to predict the result of a decision before it is taken.
 
-## Q4. What is Human Resource Planning? Explain its process with the help of examples.
+**Why it is needed.** A wrong HR decision is costly. Poor selection can bring in a person who does not suit the job or the culture. Decisions based only on feeling are often wrong.
 
-### Introduction
-**Human Resource Planning (HRP; मनुष्यबळ नियोजन) is the process of forecasting (पूर्वानुमान) future manpower needs (भविष्यातील मनुष्यबळाची गरज) and making sure that the right number and kind of people are available at the right place and the right time.**
-It turns the business plan into a **people plan** (कर्मचाऱ्यांची योजना). It is continuous, because both business and people keep changing.
-
-### Objectives / need
-Avoid **shortages and surpluses** (कर्मचाऱ्यांची कमतरता व अतिरिक्तता); prepare for expansion and new technology; control **labour cost** (कामगार खर्च); support training and **succession** (उत्तराधिकार – पुढचे नेतृत्व तयार करणे); meet legal needs (e.g., reservations (आरक्षण)).
-
-### Process of HRP
+#### Growth of HR analytics (काय घडले ते पुढे काय घडेल असा प्रवास)
 
 ```mermaid
 flowchart LR
-    A["1 Corporate plans"] --> B["2 HR inventory"]
-    B --> C["3 Demand forecast"]
-    C --> D["4 Supply forecast"]
-    D --> E["5 Gap analysis"]
-    E --> F["6 Action plans"]
-    F --> G["7 Monitor and review"]
-    G -->|"Revise"| A
+    A["What happened?"] --> B["What is linked?"]
+    B --> C["Why did it happen?"]
+    C --> D["What will happen?"]
 ```
-*Figure: Seven-step HRP process (draw this as a simple box diagram in the exam)*
 
-Running example (*hypothetical*): a bank plans **200 new branches** in three years.
+*Figure: Growth of HR analytics, after Bhattacharya, 2017 (draw this in the exam)*
 
-1. **Analyse corporate plans** – goals, technology, finance and expansion plans.
-2. **HR inventory** (सध्याच्या कर्मचाऱ्यांची माहिती-यादी) – skills, age, performance and potential of present staff.
-3. **Demand forecasting** (मागणीचा अंदाज)
-   - *Quantitative:* **trend analysis** (प्रवृत्ती विश्लेषण), ratio analysis (गुणोत्तर विश्लेषण – business factor ÷ productivity), regression.
-   - *Qualitative:* managerial judgement (व्यवस्थापकांचा अनुभवजन्य अंदाज), **Delphi technique** (तज्ज्ञांची मते फेरी-फेरीने जुळवणे), nominal group.
-   - *Example:* 12 staff per branch × 200 branches = **2,400 staff** needed.
-4. **Supply forecasting** (पुरवठ्याचा अंदाज) – internal: staffing tables, **skill inventories** (कौशल्यांची नोंद), replacement charts (बदली व्यक्तींचा तक्ता), **Markov analysis** (कर्मचारी टिकणे, बढती, सोडणे यांच्या शक्यतेवर आधारित अंदाज); external: labour market.
+At first it was **descriptive**: it only showed figures, such as absence. Then it studied links between figures (**correlation**) and causes (**causation**). Now it is becoming **predictive** (पुढे काय होईल ते आधी सांगणारी).
 
-| Category (start of year) | Stay | Promoted | Leave |
+#### Process
+
+1. Find the important HR problem.
+2. Study the organisation's data and find the gap.
+3. Give the result to HR managers, who choose the right action.
+4. Later, check the effect of that action.
+
+#### Benefits and limits
+
+| Benefits | Limits |
+|---|---|
+| Decisions become more accurate | Data may be wrong or incomplete |
+| Less **confirmation bias** (आपल्या मताला जुळणारीच माहिती पाहण्याची सवय) | Many managers still trust feeling |
+| Problems are seen early | HR staff may lack analytical skill |
+| HR is linked with business results | Privacy of employees must be protected |
+
+*Table: Benefits and limits of HR analytics*
+
+**Example** *(hypothetical)*. A firm has 500 employees on average, and 60 leave in a year.
+
+| Step | Formula | Substitution | Answer |
 |---|---|---|---|
-| 1,000 Clerks | 80% = 800 | 5% = 50 | 15% = 150 |
-| 500 Officers | 85% = 425 | 5% = 25 | 10% = 50 |
+| Attrition rate (नोकरी सोडणाऱ्यांचे प्रमाण) | Leavers ÷ average staff × 100 | 60 ÷ 500 × 100 | 12% |
+| Leavers without promotion for 3 years | Such leavers ÷ all leavers × 100 | 42 ÷ 60 × 100 | 70% |
 
-*Table: Markov analysis — probabilities of staying, moving or leaving (hypothetical)*
+Seven out of ten leavers had no growth. So HR starts a career-path plan, and does not simply raise everyone's pay.
 
-5. **Gap analysis** (तफावत विश्लेषण) – demand minus supply, by category. *Example:* **shortage of 800 officers**, **surplus of 150 clerks**.
-6. **Action plans**
+**Takeaway:** HR analytics replaces guesswork with facts, but the final decision still needs human judgement.
 
-| Situation | Actions |
-|---|---|
-| **Shortage** | Campus recruitment, promotion after training, overtime, contract staff |
-| **Surplus** | Hiring freeze, **redeployment** (दुसऱ्या कामावर बदली), retraining, VRS (स्वेच्छा निवृत्ती योजना) |
-| **Future leaders** | **Succession planning**, retention schemes |
-
-*Example:* recruit 500 officers from campuses, promote 300 trained clerks, redeploy surplus clerks to new branches.
-
-7. **Monitor and review** (देखरेख व आढावा) – compare actual with plan and revise.
-
-### Problems and guidelines
-- **Problems:** wrong forecasts, uncertainty, poor data, weak top-management support, resistance from line managers.
-- **Guidelines:** link HRP to business plans, keep a good **HRIS** (मनुष्यबळ माहिती प्रणाली), plan short and long term, involve line managers, review often.
-
-> **Data point:** **State Bank of India** had over **2.3 lakh employees** (SBI Annual Report 2023-24). With thousands retiring every year, SBI must plan recruitment of probationary officers and clerks well in advance through IBPS/SBI exams — HRP on a national scale.
+*📘 Source: Block 1, Unit 3 "Environment and HRM" — §3.5*
 
 ### Conclusion
-HRP is the bridge between business strategy and people. By forecasting demand and supply and closing the gap in time, it prevents both shortages and surpluses. It is the base for recruitment, training, succession and cost control.
 
-> **मराठीत समजून घ्या:** मनुष्यबळ नियोजन म्हणजे पुढे किती आणि कोणत्या प्रकारचे कर्मचारी लागतील याचा आधीच अंदाज घेऊन ते योग्य वेळी, योग्य ठिकाणी उपलब्ध करणे – माणसे कमीही पडू नयेत आणि जास्तही होऊ नयेत.
-> सात पायऱ्या: संस्थेची योजना पाहणे → आत्ताचे कर्मचारी मोजणे → किती लागतील (मागणी) → किती उपलब्ध होतील (पुरवठा) → फरक काढणे → कृती योजना → आढावा.
-> बँकेचे उदाहरण: 200 नव्या शाखा × प्रत्येकी 12 कर्मचारी = 2,400 कर्मचारी लागतील (मागणी). Markov तक्त्यातून दिसते की 1,000 लिपिकांपैकी 150 सोडून जातील आणि 50 जणांना बढती मिळेल (पुरवठा). मागणीतून पुरवठा वजा केल्यावर अधिकारी कमी आणि लिपिक जास्त दिसतात – म्हणून अधिकाऱ्यांची भरती, लिपिकांना प्रशिक्षण देऊन बढती आणि जादा लिपिकांची नव्या शाखांत बदली.
-> साधे उदाहरण: लग्नाआधी किती पाहुणे येतील याचा अंदाज घेऊनच आचारी व वाढपी ठरवतात – हेच नियोजन.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि उद्दिष्टे लिहा. (2) सात पायऱ्यांची आकृती काढून प्रत्येक पायरीत बँकेचे उदाहरण द्या. (3) Markov तक्ता, कमतरता/अतिरिक्ततेवरील उपायांचा तक्ता आणि SBI चे उदाहरण देऊन निष्कर्ष लिहा.
+Both topics show the same change. Technology is entering HR work. 4IR changes the jobs, and analytics changes the way HR decides. In both, people must stay at the centre.
 
-Source: Block 2, Unit 4 – Human Resource Planning
+> **मराठीत समजून घ्या:** गावात ट्रॅक्टर आला तेव्हा बैलजोडीने नांगरणाऱ्याचे काम कमी झाले; पण जो ट्रॅक्टर चालवायला शिकला त्याला जास्त काम मिळाले. यंत्रयुगात HR माणसाला असेच नवे काम शिकवते. दुसरी गोष्ट: अनुभवी शेतकरी पाच वर्षांच्या पावसाच्या नोंदी पाहून पेरणीची वेळ ठरवतो, फक्त मनाला वाटले म्हणून नाही. कर्मचाऱ्यांच्या नोंदी पाहून असाच निर्णय घेणे म्हणजे HR analytics.
 
----
+<!-- -->
 
-## Q5. Write notes on: (a) Job design (b) Job evaluation
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही टिपांना समान वेळ द्या; प्रत्येकी साधारण १७ मिनिटे.
+> - (a) मध्ये चार क्रांतींचा तक्ता आणि WEF "HR4.0" च्या भूमिका लिहा. फक्त यंत्रांची यादी नको, HR वरचा परिणाम सांगा.
+> - (b) मध्ये descriptive ते predictive ही आकृती आणि attrition rate चे छोटे गणित द्या.
 
-### (a) Job design
-**Job design (कामाची रचना) is the arrangement of tasks, duties and responsibilities into a job so that the organisation's goals are met and the jobholder is satisfied.** It aims to cut stress (ताण) and raise motivation and performance.
+## Q4. What is Human Resource Planning? Explain its process with the help of examples. (पुढे किती आणि कोणती माणसे लागतील हे आधी ठरवून तयारी करणे) [20 marks]
 
-- **Evolution:** **scientific management** (Taylor, Gilbreth – maximum efficiency) → **job engineering** (कामाची तांत्रिक आखणी – layout, methods; ignored people) → **behavioural approaches** (वर्तनवादी दृष्टिकोन).
+> **In short:** HRP matches the people needed with the people available. It studies plans, forecasts demand and supply, finds the gap, acts on it and reviews.
+
+### Introduction
+
+A firm cannot get trained people in one day. Selection and training take months. If it starts late, work suffers. If it hires too many, cost rises. Human resource planning avoids both problems.
+
+### Meaning of Human Resource Planning (माणसांची गरज आणि उपलब्धता यांचा मेळ)
+
+**Human Resource Planning (HRP)** is a strategy for getting, using, developing and keeping the people of an enterprise. Its aim is to have the **right number and right kind of people, at the right place and the right time**. It is a part of the overall business plan.
+
+It has four activities: forecasting, **inventorying** (आज किती माणसे, कोणत्या कौशल्यांची, याची यादी करणे), anticipating the shortage or surplus, and planning the action.
+
+#### Main objectives
+
+1. Assess future needs of people and skills.
+2. Avoid both shortage and surplus.
+3. Control wage cost.
+4. Prepare for new technology.
+5. Support training, career and succession planning.
+
+### Process of HRP (गरज, उपलब्धता, फरक, कृती, आढावा)
 
 ```mermaid
 flowchart TD
-    A["Job design techniques"] --> B["Job rotation: move across jobs"]
-    A --> C["Job enlargement: more tasks, same level"]
-    A --> D["Job enrichment: more responsibility"]
-    A --> E["Autonomous teams and flexi-time"]
+    A["1. Study company plans"] --> B["2. Forecast demand"]
+    B --> C["3. Forecast supply"]
+    C --> D["4. Find the gap"]
+    D --> E["5. Make action plans"]
+    E --> F["6. Control and review"]
+    F --> A
 ```
-*Figure: Main job design techniques (draw this as a simple box diagram in the exam)*
 
-- **Job rotation** (कामांवर आलटून-पालटून नेमणूक) – reduces boredom, builds multi-skills; may disrupt work.
-- **Job enlargement** (कामाची व्याप्ती वाढवणे) – **horizontal loading** (त्याच पातळीवरील अधिक कामे); adds variety (IBM's programmes in the 1950s).
-- **Job enrichment (Herzberg)** (कामाचे समृद्धीकरण) – **vertical loading** (वरच्या पातळीची जबाबदारी जोडणे): more autonomy, control and responsibility.
-- **Job characteristics model** (कामाच्या वैशिष्ट्यांचे प्रतिमान) – **skill variety (कौशल्यांची विविधता), task identity (पूर्ण कामाची ओळख), task significance (कामाचे महत्त्व), autonomy (स्वायत्तता), feedback (कामाबद्दल प्रतिसाद)**.
+*Figure: Process of HRP (draw this in the exam)*
 
-> **Example:** Banks rotate officers between cash, loans and forex desks every few years — job rotation that also helps internal control (अंतर्गत नियंत्रण).
+One example is used in all steps *(hypothetical)*. Sahyadri Agro Foods, a snack maker in Pune, has 230 employees in 2025. It will open a plant in Nashik in 2027.
 
-**Takeaway:** Well-designed jobs make people both productive and satisfied.
+**Step 1: Study the organisational plans.** HR studies the goals, technology, finance and production plans. *Example:* the firm wants to raise sales to ₹65 crore in 2027.
 
-> **मराठीत समजून घ्या:** Job design म्हणजे एका नोकरीत कोणती कामे, कर्तव्ये आणि जबाबदाऱ्या असतील हे असे ठरवणे की संस्थेचे काम चांगले होईल आणि कर्मचारीही समाधानी राहील.
-> मुख्य पद्धती: job rotation – कर्मचाऱ्याला वेगवेगळ्या कामांवर फिरवणे; job enlargement – त्याच पातळीवरची आणखी कामे देणे; job enrichment – अधिक अधिकार व जबाबदारी देणे. Job characteristics model चे पाच गुण: कौशल्यांची विविधता, पूर्ण कामाची ओळख, कामाचे महत्त्व, स्वायत्तता आणि प्रतिसाद.
-> साधे उदाहरण: बँकेत अधिकाऱ्याला काही वर्षे रोख विभाग, मग कर्ज विभाग, मग परकीय चलन विभाग – हे job rotation; त्याला स्वतः कर्ज मंजूर करण्याचा अधिकार दिला तर ते job enrichment.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि विकासाचे तीन टप्पे लिहा. (2) तंत्रांची आकृती काढून rotation, enlargement, enrichment यांतील फरक स्पष्ट करा. (3) पाच गुण आणि बँकेचे उदाहरण द्या.
+**Step 2: Forecast demand** (पुढे किती माणसे लागतील याचा अंदाज). There are two kinds of methods:
 
-### (b) Job evaluation
-**Job evaluation (कामाचे मूल्यांकन) is a systematic way of finding the relative worth (तुलनात्मक मूल्य) of jobs so that pay is fair inside the organisation.** It rates the **job, not the person** (व्यक्तीचे नव्हे, कामाचे मूल्य), using data from job analysis.
+- **Quantitative:** **trend analysis** (मागच्या वर्षांच्या आकड्यांवरून पुढचा अंदाज) and models with many factors.
+- **Qualitative:** expert forecasts and the **Delphi technique** (तज्ज्ञांना वेगवेगळे, पुन्हा पुन्हा विचारून एकमत काढणे).
 
-- **Objectives:** **internal equity** (संस्थेतील अंतर्गत न्याय्यता), a rational wage structure (तर्कशुद्ध वेतन रचना), fewer pay disputes.
-- **Process:** win acceptance → form committee → select jobs → analyse jobs → choose method → rate jobs → fix grades and pay → review.
+*Example:* past figures show that sales per employee will be ₹26 lakh in 2027. The demand is worked out in the table below.
 
-| | **Whole job compared** | **Factor by factor** |
-|---|---|---|
-| **Non-quantitative** (संख्यात्मक नसलेल्या) | Ranking (क्रमवारी) | Job classification / grading (वर्गीकरण / श्रेणी) |
-| **Quantitative** (संख्यात्मक) | — | **Point rating** (गुण पद्धत), **Factor comparison** (घटक तुलना) |
+**Step 3: Forecast supply** (पुढे किती माणसे मिळू शकतील). First HR looks inside. It uses four tools: staffing tables, **Markov analysis** (दरवर्षी किती टक्के राहतात, बढती घेतात, सोडतात), skill inventories and replacement charts. Then it studies the outside labour market. *Example:* 12 people will retire and 18 may resign by 2027.
 
-*Table: Four methods of job evaluation*
+**Step 4: Find the manpower gap** (हवी असलेली आणि मिळणारी माणसे यांतील फरक). HR compares demand with supply.
 
-**Point-rating illustration (hypothetical, ₹100 per point):**
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| Demand | Sales ÷ sales per employee | ₹6,500 lakh ÷ ₹26 lakh | 250 people |
+| Supply | Present staff − retirements − resignations | 230 − 12 − 18 | 200 people |
+| Gap | Demand − supply | 250 − 200 | 50 people short |
 
-| Job | Skill | Effort | Responsibility | Conditions | Total points | Monthly pay |
+*Table: Manpower gap of Sahyadri Agro Foods in 2027 (₹65 crore = ₹6,500 lakh)*
+
+**Final answer:** the firm will be short of 50 people.
+
+**Step 5: Make the operative plans.** The action depends on the gap.
+
+| If there is a shortage | If there is a surplus |
+|---|---|
+| Recruit from outside | Stop new hiring |
+| Train and promote present staff | Transfer or retrain staff (**redeployment**) |
+| Try to retain good people | Offer voluntary retirement |
+
+*Table: Action for shortage and surplus*
+
+The book names seven plans: recruitment, redeployment, redundancy, training, productivity, retention and control points. *Example:* the firm trains 10 packing workers as machine operators. It recruits 50 new people, mostly for packing. It also starts a retention plan, because many people resign.
+
+**Step 6: Control and review.** Plans can go wrong, so HR checks them regularly. *Example:* every six months, HR compares actual sales and resignations with the forecast. Then it changes the hiring number.
+
+### A second example: supply by Markov analysis
+
+*(Hypothetical)* A bank has 100 clerks and 40 officers. In a year, 80 clerks stay, 10 become officers and 10 leave. Of the officers, 34 stay, 2 become managers and 4 leave.
+
+- Clerks next year = **80**.
+- Officers next year = 34 + 10 = **44**.
+
+If the bank again needs 100 clerks, it must recruit 100 − 80 = **20 clerks**.
+
+### Problems and remedies
+
+1. **Forecasts can be wrong.** So review them often.
+2. **Employees may resist.** They fear job cuts. So involve them in planning.
+3. **Data may be weak.** So build a good **HRIS** (कर्मचाऱ्यांची सर्व माहिती ठेवणारी संगणक व्यवस्था).
+4. **It takes time and money.** So get the support of top management first.
+
+### Conclusion
+
+HRP connects the business plan with people. It tells the firm how many people it needs, how many it has and what to do about the gap. It must continue every year, because business never stands still.
+
+> **मराठीत समजून घ्या:** घरात लग्न आहे. किती पाहुणे येणार त्यावरून किती वाढपी लागतील ते ठरवतो, ही मागणी. घरातले किती जण काम करू शकतील ते पाहतो, हा पुरवठा. समजा दहा हवेत आणि घरचे सहा आहेत, तर फरक चारचा; म्हणून चार जणांना आधीच सांगून ठेवतो. पाहुणे वाढले तर आकडा बदलतो, हा आढावा. कंपनीही पुढच्या वर्षांसाठी असाच हिशोब करते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सहा पायऱ्यांचे चक्र काढा आणि प्रत्येक पायरीला एकाच कंपनीचे उदाहरण द्या.
+> - Gap = Demand − Supply हे सूत्र आणि आकड्यांचा छोटा तक्ता नक्की लिहा.
+> - Gap धन असेल तर कमतरता, ऋण असेल तर जादा माणसे. यांची अदलाबदल करू नका.
+
+*📘 Source: Block 2, Unit 4 "Human Resource Planning" — §4.2–4.13*
+
+## Q5. Write notes on the following: (a) Job design (b) Job evaluation (कामाची रचना कशी करायची; आणि कोणत्या कामाचे मोल किती) [20 marks]
+
+> **In short:** Job design decides which tasks form a job, so that work is efficient and satisfying. Job evaluation compares jobs, not people, to fix fair pay.
+
+### (a) Job design (एका कामात कोणती कामे, कशी करायची हे ठरवणे)
+
+**Meaning.** Job design means deciding the content of a job, the methods of doing it and its relation with other jobs. A good design gives good output and also satisfies the worker.
+
+**How it developed.**
+
+1. **Scientific management.** Taylor and Gilbreth studied time and motion to find the fastest way of working.
+2. **Job engineering.** Engineers planned tools, layout and work standards. Output rose, but workers felt bored. Absence and poor quality increased.
+3. **Behavioural approach.** From the 1950s, firms began to think of the worker's satisfaction too. IBM was an early user of job rotation and job enlargement.
+
+```mermaid
+flowchart TD
+    A["Job design"] --> B["Job rotation"]
+    A --> C["Job enlargement"]
+    A --> D["Job enrichment"]
+```
+
+*Figure: Three approaches to job design (draw this in the exam)*
+
+| Basis | Job rotation (सारख्या दर्जाची कामे आलटून पालटून करणे) | Job enlargement (त्याच दर्जाची आणखी कामे जोडणे) | Job enrichment (कामात जबाबदारी व निर्णयाची संधी वाढवणे) |
+|---|---|---|---|
+| Meaning | Move between similar jobs | Add more tasks of the same level | Add responsibility and control |
+| Direction | Job itself does not change | Horizontal | Vertical |
+| Merit | Less boredom; many skills | More variety | Challenge, growth and motivation |
+| Limit | Work is disturbed; no real challenge | "More work for the same pay" | Not everyone wants responsibility |
+| Example | A clerk works at cash, loans and savings desks in turn | A worker fits the screws, blades and also tests the fan | A sales executive may give up to 10% discount on her own |
+
+*Table: Three approaches compared*
+
+Herzberg supported job enrichment. He said that people are motivated by responsibility, achievement and growth.
+
+**Steps to enrich a job.**
+
+1. Add a variety of responsible tasks.
+2. Let employees set their own standards.
+3. Give **autonomy** (काम कसे करायचे हे स्वतः ठरवण्याची मोकळीक).
+4. Let them check their own results.
+5. Allow them to decide in problem situations.
+
+**Takeaway:** rotation changes the job, enlargement widens it, and enrichment deepens it.
+
+*📘 Source: Block 2, Unit 5 "Job Analysis, Design and Evaluation" — §5.9*
+
+### (b) Job evaluation (इतर कामांच्या तुलनेत कामाचे मोल ठरवणे)
+
+**Meaning.** Job evaluation is a systematic way of finding the relative value of each job in an organisation. Its main purpose is a fair pay structure. A job of higher worth gets higher pay.
+
+**Important point.** It rates the *job*, not the *person*. Rating the person is performance appraisal.
+
+**Process.**
+
+1. Study jobs through job analysis and write job descriptions.
+2. Choose a method and compare the jobs.
+3. Put the jobs into grades.
+4. Fix pay for each grade and review it from time to time.
+
+**Four methods.**
+
+1. **Ranking.** Whole jobs are placed from highest to lowest. It is simple, but rough.
+2. **Job grading or classification.** Jobs are fitted into grades that are fixed earlier. Offices often use it.
+3. **Factor comparison.** Jobs are compared with **key jobs** (तुलनेसाठी आधार मानलेली ओळखीची कामे), one factor at a time.
+4. **Point method.** Points are given to skill, effort, responsibility and working conditions. The total shows the worth of the job.
+
+**Example of the point method** *(hypothetical)*. The firm pays ₹100 a month for each point.
+
+| Job | Skill | Effort | Responsibility | Conditions | Total points | Pay = points × ₹100 |
 |---|---|---|---|---|---|---|
 | Clerk | 60 | 30 | 40 | 20 | 150 | ₹15,000 |
 | Machine operator | 80 | 50 | 50 | 40 | 220 | ₹22,000 |
 | Supervisor | 100 | 40 | 80 | 20 | 240 | ₹24,000 |
 
-- **Limitations:** subjective, slow, may ignore **market rates** (बाजारातील पगाराचे दर); unions may resist.
+*Table: Job evaluation by points*
 
-**Takeaway:** Job evaluation brings fairness and logic to pay structures.
+The supervisor's job has the most points, so it gets the highest pay. The operator is close behind, because his work needs more effort and has harder conditions.
 
-> **मराठीत समजून घ्या:** Job evaluation म्हणजे संस्थेतील प्रत्येक कामाची किंमत इतर कामांच्या तुलनेत ठरवणे, म्हणजे पगार न्याय्य होतो. यात व्यक्ती किती हुशार आहे हे नाही, तर काम किती अवघड व जबाबदारीचे आहे हे पाहतात.
-> चार पद्धती: क्रमवारी, वर्गीकरण, गुण पद्धत आणि घटक तुलना. गुण पद्धतीत कौशल्य, श्रम, जबाबदारी आणि कामाची परिस्थिती यांना गुण देतात आणि एकूण गुणांनुसार पगार ठरतो.
-> तक्त्यातील हिशोब: लिपिकाला 60 + 30 + 40 + 20 = 150 गुण; प्रत्येक गुणाला ₹100 म्हणून पगार ₹15,000. पर्यवेक्षकाचे गुण 240, म्हणून ₹24,000. ज्या कामाची जबाबदारी जास्त, त्याचे गुण आणि पगारही जास्त.
-> साधे उदाहरण: कार्यालयात शिपाई, लिपिक आणि अधिकारी यांचे पगार वेगळे असतात, कारण त्यांच्या कामाची अवघडता व जबाबदारी वेगळी आहे.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, उद्दिष्टे आणि प्रक्रिया लिहा. (2) चार पद्धतींचा 2×2 तक्ता काढा. (3) गुण पद्धतीचा छोटा तक्ता आणि मर्यादा लिहा.
+**Merits.**
 
-Source: Block 2, Unit 5 – Job Analysis, Design and Evaluation
+- Pay becomes fair and consistent.
+- Pay disputes become fewer.
+- Wage talks with the union get a logical base.
 
----
+**Limits.**
 
-## Q6. State, explain and evaluate various methods of recruitment highlighting their advantages and disadvantages.
+- It takes time and money.
+- Some personal judgement always remains.
+- Market pay may differ from the evaluated worth.
+
+**Takeaway:** job evaluation answers one question: "What is this job worth compared with other jobs?"
+
+*📘 Source: Block 2, Unit 5 "Job Analysis, Design and Evaluation" — §5.10 (four methods: standard textbooks; point values are hypothetical)*
+
+### Conclusion
+
+Job design makes the job good, and job evaluation prices it fairly. Both use the facts given by job analysis. When a job is enriched, it should also be evaluated again, because its responsibility has grown.
+
+> **मराठीत समजून घ्या:** उपाहारगृहात एक मुलगा रोज फक्त टेबल पुसतो आणि कंटाळतो. त्याला कधी टेबल, कधी गल्ला दिला, हे rotation. टेबलासोबत पाणी देणेही जोडले, हे enlargement. चार टेबलांची पूर्ण जबाबदारी देऊन निर्णय घेऊ दिले, हे enrichment. आता आचाऱ्याला जास्त आणि वाढप्याला कमी पगार का? कारण आचाऱ्याच्या कामाला कौशल्य जास्त लागते. माणूस नव्हे, काम तोलणे म्हणजे job evaluation.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये rotation, enlargement, enrichment यांचा तुलनेचा तक्ता काढा; horizontal आणि vertical हे शब्द लिहा.
+> - (b) मध्ये चार पद्धती आणि point method चा छोटा तक्ता द्या.
+> - Job evaluation कामाचे मोल ठरवते; performance appraisal माणसाचे काम तपासते. ही गल्लत करू नका.
+
+## Q6. State, explain and evaluate various methods of recruitment highlighting their advantages and disadvantages. (उमेदवारांपर्यंत पोहोचण्याचे मार्ग, त्यांचे फायदे आणि तोटे) [20 marks]
+
+> **In short:** Recruitment methods are direct, indirect and third-party. Direct methods are cheap, indirect ones reach far, and third-party ones bring expert help. Most firms need a mix.
 
 ### Introduction
-**Recruitment (भरती) is the process of searching for suitable candidates (उमेदवार) and encouraging them to apply for jobs.**
-It is the first gate of HRM: a weak pool (अपुरे व कमकुवत अर्जदार) means weak selection (निवड). Recruitment **sources** (स्रोत; internal or external) are different from recruitment **methods** (पद्धती; how we reach candidates).
 
-### Sources at a glance
+Recruitment means finding suitable people and encouraging them to apply. It is a **positive process** (लोकांना नाकारणे नव्हे, आमंत्रण देणे), because it invites people. Its result is a pool of applicants. The quality of this pool depends on the method used to reach people.
 
-| | Internal sources (अंतर्गत स्रोत) | External sources (बाह्य स्रोत) |
-|---|---|---|
-| **Examples** | Promotion (बढती), transfer (बदली), rehiring, job posting (अंतर्गत जागेची सूचना) | Ads, campus, agencies, portals, walk-ins |
-| **Advantages** | Morale, known performance, cheap, fast | Fresh ideas, wide choice, new skills |
-| **Disadvantages** | Limited choice, inbreeding (नव्या विचारांचा अभाव), jealousy | Costly, slow, risk of poor fit |
+**Source and method are different.** A **source** tells where people come from, inside or outside the firm. A **method** tells how the firm reaches them.
 
-*Table: Internal vs external sources*
-
-### Methods of recruitment
+### Statement of the methods (तीन मुख्य गट)
 
 ```mermaid
 flowchart TD
-    A["Recruitment methods"] --> B["Direct"]
-    A --> C["Indirect"]
-    A --> D["Third-party"]
-    A --> E["E-recruitment"]
-    B --> B1["Campus, job fairs, waiting lists"]
-    C --> C1["Newspaper, journal, online ads"]
-    D --> D1["Agencies, head hunters, exchanges"]
-    E --> E1["Career sites, portals, LinkedIn"]
+    R["Recruitment methods"] --> A["Direct"]
+    R --> B["Indirect"]
+    R --> C["Third-party"]
+    A --> A1["Colleges, job fairs, referrals"]
+    B --> B1["Advertisements, portals"]
+    C --> C1["Agencies, exchanges, deputation"]
 ```
-*Figure: Classification of recruitment methods (draw this as a simple box diagram in the exam)*
 
-**A. Direct methods** (प्रत्यक्ष पद्धती)
+*Figure: Three groups of recruitment methods (draw this in the exam)*
 
-| Method | Advantages | Disadvantages |
-|---|---|---|
-| **Campus recruitment** (शिक्षणसंस्थेत जाऊन भरती) | Fresh, trainable talent; employer branding (नियोक्ता म्हणून प्रतिमा) | No experience; seasonal |
-| Employees' public contacts | Cheap, trusted | Limited reach; favouritism |
-| **Job fairs / manned exhibits** (रोजगार मेळावे) | Meet many candidates | Costly; generic |
-| Waiting lists (प्रतीक्षा यादी) | Ready, low cost | Data get outdated |
+### A. Direct methods (कंपनी स्वतः उमेदवारांपर्यंत जाते)
 
-**B. Indirect methods** (अप्रत्यक्ष पद्धती)
+1. **Campus recruitment.** The firm visits schools, colleges and institutes such as IITs and IIMs. Placement officers arrange the interviews.
+2. **Employees' contacts.** Employees tell their friends and relatives about vacancies. It is now called employee referral.
+3. **Manned exhibits** (मेळावे व परिषदांत कंपनीचा कक्ष). The firm puts up a stall at a job fair or seminar.
+4. **Waiting lists.** The firm keeps the names of people who asked for a job earlier.
 
 | Method | Advantages | Disadvantages |
 |---|---|---|
-| **Advertising** (जाहिरात – newspapers, journals, radio, social media) | Wide reach; good ads filter applicants | Costly; many unsuitable applications |
+| Campus | Young, trained talent at one place | Freshers need training |
+| Employees' contacts | Cheap and quick | May lead to favouritism |
+| Job fairs | Firm meets many people face to face | Travel and stall cost money |
+| Waiting lists | Very low cost | Names become old if not updated |
 
-**C. Third-party methods** (तिसऱ्या पक्षामार्फत पद्धती)
+*Table: Evaluation of direct methods*
 
-| Method | Advantages | Disadvantages |
-|---|---|---|
-| Private agencies / consultants | Expert screening; saves time | Fee; may not know culture |
-| **Employment exchanges** (सरकारी रोजगार केंद्रे) | Free; good for lower jobs | Slow; limited quality |
-| **Executive search ("head hunters")** (वरिष्ठ पदांसाठी उमेदवार शोधणाऱ्या संस्था) | Access to senior, passive talent | Very expensive |
-| **Employee referrals** (कर्मचाऱ्यांनी सुचवलेले उमेदवार) / friends | Quick, reliable | Nepotism (वशिलेबाजी) |
-| Trade unions | Goodwill, quick supply | Limits management's choice |
-| Professional societies | Specialised candidates | Small pool |
-| Temporary help agencies | Flexibility at peaks | Low commitment |
-| Gate hiring (casual labour) | Immediate | Most uncertain |
-| Deputation (प्रतिनियुक्ती) | Ready expertise | Temporary; split loyalty |
+### B. Indirect methods (जाहिरात देऊन उमेदवारांना बोलावणे)
 
-**D. E-recruitment** – career sites, job portals, **LinkedIn**, AI screening: fast and wide, but risk of overload and **algorithmic bias** (संगणकीय पद्धतीतील पक्षपात).
+The firm advertises in newspapers, radio and professional journals. Today it also uses job portals and its own website. General posts go in newspapers. Special posts, such as engineers, go in professional journals.
 
-### Evaluation
-- Choice depends on **job level, urgency, cost, labour market** and employer brand.
-- Measure **yield ratios (प्रत्येक टप्प्यावर पुढे गेलेल्यांचे प्रमाण), cost per hire (प्रति भरती खर्च), time to fill (जागा भरायला लागलेला वेळ), quality of hire** and early attrition.
+| Advantages | Disadvantages |
+|---|---|
+| Reaches people in the whole country | Newspaper advertisements are costly |
+| Many applicants to choose from | Many unsuitable people may apply |
+| A clear advertisement lets people judge their own fitness | Checking many applications takes time |
 
-| Stage | Number | Yield ratio |
-|---|---|---|
-| Applications received | 1,000 | — |
-| Shortlisted | 200 | 20% |
-| Interviewed | 60 | 30% |
-| Offers made | 15 | 25% |
-| Joined | 12 | 80% |
+*Table: Evaluation of indirect methods*
 
-*Table: Recruitment yield pyramid (hypothetical) — to hire 12, the firm needed about 1,000 applicants*
+### C. Third-party methods (दुसऱ्या संस्थेमार्फत माणसे मिळवणे)
 
-> **Example:** **TCS** runs the **National Qualifier Test (NQT)**, an online test that lets lakhs of graduates apply at once, while **HDFC Bank** and others use employee-referral bonuses for experienced hires — a mix of e-recruitment, campus and referral methods.
+| Method | How it works | Advantages | Disadvantages |
+|---|---|---|---|
+| Private agencies | Match firms with candidates | Expert help; saves time | They charge fees |
+| Employment exchanges | Government offices list job seekers | Low cost; useful for general posts | Choice may be limited for special skills |
+| Executive search or **head hunters** (मोठ्या पदांसाठी अनुभवी माणसे शोधून आणणाऱ्या संस्था) | Find people for top posts | Reach experienced leaders | Very costly |
+| Trade unions | Supply extra workers | Goodwill with the union | Management's choice is limited |
+| Professional societies | Suggest engineers and experts | Good for special skills | Small number of people |
+| Temporary help agencies | Lend staff for a short time | Useful in busy seasons | Staff may feel less loyal |
+| Casual labour | People come to the factory gate | Immediate and cheap | The most uncertain method |
+| **Deputation** (दुसऱ्या संस्थेतील माणूस ठरावीक काळासाठी घेणे) | An expert is borrowed for a period | Ready skill | He rarely becomes a true part of the firm |
+
+*Table: Evaluation of third-party methods*
+
+The book also lists friends and relatives of employees in this group. This is a good source, but it can lead to **nepotism** (गुण न पाहता नातलगांना नोकरी देणे).
+
+### Overall evaluation (कोणत्या वेळी कोणती पद्धत योग्य)
+
+| Need of the firm | Suitable method |
+|---|---|
+| Fresh graduates for training | Campus recruitment |
+| A large number of posts | Advertisement and job portals |
+| A finance director | Executive search |
+| Extra hands for the festival season | Temporary agency or casual labour |
+
+*Table: Choosing the right method*
+
+Before choosing, the firm should ask four questions:
+
+1. How high is the post?
+2. How soon is the person needed?
+3. How much money can be spent?
+4. How many suitable people did this method bring last time?
+
+No method is best for every job. Depending on only one method is risky. A single method may bring only one type of people.
+
+### Example
+
+*(Hypothetical)* A dairy company in Kolhapur opens a new plant.
+
+- It visits two colleges and gets 10 trainee technicians (direct).
+- It advertises on a job portal and gets 25 machine operators (indirect).
+- A search agency finds an experienced plant head (third-party).
+
+Later, HR compares cost and quality. College trainees were cheap but needed three months of training. The plant head was costly but started work at once. So each method was right for its own purpose.
 
 ### Conclusion
-No single method is best. Direct methods suit fresh talent, indirect methods give reach, and third-party methods give speed and specialist access. Smart firms combine them, measure results with yield ratios and cost per hire, and keep improving the mix.
 
-> **मराठीत समजून घ्या:** भरती म्हणजे योग्य उमेदवार शोधणे आणि त्यांना अर्ज करायला प्रोत्साहन देणे; त्यानंतर त्यांच्यातून निवड होते. स्रोत म्हणजे माणसे कुठून मिळतात (संस्थेच्या आतून – बढती, बदली; किंवा बाहेरून), तर पद्धत म्हणजे त्यांच्यापर्यंत कसे पोहोचायचे.
-> चार प्रकारच्या पद्धती: प्रत्यक्ष (कॉलेजमध्ये जाऊन भरती, रोजगार मेळावे), अप्रत्यक्ष (वर्तमानपत्र, सोशल मीडियावर जाहिरात), तिसऱ्या पक्षामार्फत (एजन्सी, रोजगार केंद्र, कर्मचाऱ्यांची शिफारस) आणि ई-भरती (जॉब पोर्टल, LinkedIn). प्रत्येकाचे फायदे-तोटे वेगळे.
-> मूल्यमापनाचा तक्ता: 1,000 अर्जांतून 200 निवडले, 60 मुलाखती, 15 जणांना नोकरीची ऑफर आणि 12 जण रुजू – म्हणजे 12 जण मिळवायला सुमारे 1,000 अर्ज लागले. प्रत्येक टप्प्यावरची टक्केवारी म्हणजे yield ratio.
-> साधे उदाहरण: दुकानदाराला नोकर हवा असेल तर तो ओळखीच्या माणसाला विचारतो (शिफारस), दुकानावर पाटी लावतो (जाहिरात) किंवा एजन्सीकडे जातो (तिसरा पक्ष).
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि स्रोत व पद्धत यांतील फरक लिहा. (2) पद्धतींची आकृती आणि फायदे-तोटे तक्ते द्या. (3) yield तक्ता आणि TCS NQT चे उदाहरण देऊन निष्कर्ष लिहा.
+Direct methods are cheap, indirect methods reach many people, and third-party methods bring expert help. Each has a weak side also. A wise firm mixes methods according to the post, time and cost, and checks the results.
 
-Source: Block 2, Unit 6 – Recruitment and Selection
+> **मराठीत समजून घ्या:** मुलीसाठी स्थळ शोधताना आपण तीन मार्ग वापरतो. ओळखीच्या लोकांना स्वतः भेटतो, हा थेट मार्ग. वर्तमानपत्रात जाहिरात देतो, हा जाहिरातीचा मार्ग; स्थळे खूप येतात, पण जुळणारी थोडीच. विवाह मंडळात नाव नोंदवतो, हा मध्यस्थाचा मार्ग; शुल्क लागते, पण वेळ वाचतो. प्रत्येकात फायदा आहे आणि तोटाही. म्हणून बहुतेक घरे दोन-तीन मार्ग एकत्र वापरतात. कंपनीही तसेच करते.
 
----
+<!-- -->
 
-## Q7. The rise of AI in HR processes, such as recruitment and employee monitoring, has sparked debates about efficiency versus ethics. Critically analyse the benefits and ethical dilemmas of AI adoption in HRM. Propose a balanced approach that leverages AI while ensuring fairness, transparency and employee trust.
+> **परीक्षेत लिहिताना:**
+>
+> - Direct, indirect, third-party ही झाडासारखी आकृती आधी काढा.
+> - प्रत्येक गटासाठी फायदे-तोटे तक्त्यात लिहा. "Evaluate" म्हणजे कोणती पद्धत कधी योग्य हेही सांगा.
+> - Internal आणि external ही sources आहेत, methods नाहीत. त्यांच्यावर संपूर्ण उत्तर लिहिणे ही नेहमीची चूक आहे.
+
+*📘 Source: Block 2, Unit 6 "Recruitment and Selection" — §6.2–6.4*
+
+## Q7. The rise of artificial intelligence (AI) in HR processes, such as recruitment and employee monitoring, has sparked debates about efficiency versus ethics. Critically analyze the benefits and ethical dilemmas of AI adoption in HRM. Propose a balanced approach that leverages AI while ensuring fairness, transparency, and employee trust. (बुद्धिमान संगणकाचा फायदा, धोके आणि दोन्हींचा मेळ) [20 marks]
+
+> **In short:** AI makes HR faster and cheaper, but it can be biased, secret and intrusive. The balance is simple: AI suggests, humans decide, and employees are told.
 
 ### Introduction
-**Artificial Intelligence (AI; कृत्रिम बुद्धिमत्ता) is the ability of machines to learn from data, solve problems and recognise patterns (आकृतिबंध ओळखणे)** — a term coined by **John McCarthy in 1956**.
-In HR, AI now screens CVs, runs chatbots and tracks productivity. It promises **efficiency** (कार्यक्षमता), but it also raises serious questions of **fairness (न्याय्यता), privacy (खासगीपणा) and trust (विश्वास)**.
 
-### Benefits of AI in HRM
-1. **Recruitment** – screens thousands of CVs in minutes, rediscovers talent in old databases, cuts **time and cost to hire** (भरतीसाठी लागणारा वेळ व खर्च).
-2. **Onboarding** (नव्या कर्मचाऱ्याला संस्थेत रुळवणे) – chatbots answer joiners' questions anytime.
-3. **Retention and mobility** (कर्मचारी टिकवणे व अंतर्गत बदली) – pulse surveys (छोटी, वारंवार सर्वेक्षणे), **attrition prediction** (कोण नोकरी सोडेल याचा अंदाज), matching staff to internal openings.
-4. **Automation** – payroll queries, leave and records handled automatically; HR focuses on strategy.
-5. **Learning** – personalised course recommendations.
-6. **Analytics** – data-based decisions with less personal bias, *if* the model is fair.
+A computer can now read thousands of applications in minutes. It can also watch how employees work. This saves time and money. But is it fair? This question is the heart of the debate between efficiency and ethics.
 
-### Ethical dilemmas
+### Meaning of AI in HRM (माहितीवरून शिकून माणसासारखे सुचवणारी संगणक प्रणाली)
 
-| Efficiency gain | Ethical risk |
-|---|---|
-| Fast CV screening | **Algorithmic bias** (संगणकीय पक्षपात) repeats past discrimination (gender, caste, age, college) |
-| Automated decisions | **Black box** (निर्णय कसा झाला ते दिसत नाही) — candidates cannot know why they were rejected |
-| Productivity monitoring | **Surveillance** (सतत पाळत), loss of privacy, stress |
-| Large data use | **Consent** (संमती) and data-ownership issues |
-| Fewer HR staff needed | **Job displacement** (नोकऱ्या जाणे), loss of human touch |
-| Faster outcomes | Unclear **accountability** (चुकीची जबाबदारी कोणाची) for wrong decisions |
+**Artificial intelligence (AI)** is technology that studies past data and gives results that look like human thinking. It can learn, solve problems and find patterns. John McCarthy coined the term in 1956. AI is not truly wise. It is only as good as the data given to it.
 
-*Table: Efficiency vs ethics — the two sides of AI in HR*
+### Benefits of AI: the efficiency side (AI मुळे काय सोपे व जलद होते)
 
-**Legal risk:** India's **Digital Personal Data Protection Act, 2023** requires consent and purpose limitation (ठरलेल्या कारणासाठीच माहितीचा वापर); the **EU AI Act (2024)** treats AI used for hiring and managing workers as **"high-risk"** (उच्च धोक्याचे).
+1. **Recruitment.** AI removes unsuitable applications quickly. It also finds suitable people in old records. Time and cost of hiring fall.
+2. **Onboarding** (नव्या माणसाला संस्थेत रुळवणे). A **chatbot** (प्रश्नांना आपोआप उत्तर देणारी संगणक सेवा) answers a newcomer's questions at any time.
+3. **Employee retention.** Short surveys and timely feedback show who is unhappy, so HR can act early.
+4. **Internal mobility.** AI matches present staff with new openings.
+5. **Automation of routine work.** Leave, records and simple queries are handled by machines. HR gets more time for people and strategy.
+6. **Monitoring.** Data shows workload and delays, so managers can give help where it is needed.
 
-> **Example:** **Amazon** scrapped an experimental AI recruiting tool after finding that it downgraded CVs containing the word "women's", because it had learned from ten years of mostly male hiring data (Reuters, 2018). Efficiency without fairness checks backfired.
+### Ethical dilemmas: the other side (न्याय, खासगीपणा, विश्वास यांना असलेले धोके)
 
-### A balanced approach: "AI assists, humans decide"
+1. **Bias.** AI learns from past data. If the past was unfair, AI repeats it. This is called **algorithmic bias** (जुन्या चुकीच्या माहितीमुळे संगणकानेही भेदभाव करणे).
+2. **No explanation.** Many tools work like a **black box** (निर्णय कसा झाला ते बाहेरून कळत नाही). A rejected candidate does not know why.
+3. **Loss of privacy.** Constant watching of screens, messages or location creates stress and fear.
+4. **No human touch.** A machine cannot understand illness or a family problem. This is dangerous in dismissal or appraisal.
+5. **Unclear responsibility.** If AI makes a wrong decision, who will answer: HR, the manager or the software company?
+6. **Fear of job loss.** Employees may see AI as an enemy.
+
+### Critical analysis: efficiency versus ethics
+
+| AI use | Efficiency gained | Ethical risk | Safeguard |
+|---|---|---|---|
+| Screening of applications | Thousands checked quickly | Copies old bias | Regular bias check |
+| Chatbot for new staff | Help at any time | No human touch | A human guide for each newcomer |
+| Employee monitoring | Work problems seen early | Loss of privacy, stress | Clear notice; only needed data |
+| Automatic decisions | Quick and same for all | No reason given | Human decision; right to appeal |
+
+*Table: Two sides of AI in HRM*
+
+The analysis shows three things:
+
+- AI is strong in repeated work and weak in human judgement.
+- Speed is useless if good people are rejected unfairly.
+- Trust once lost is hard to win back. So ethics also protects efficiency in the long run.
+
+So the choice is not "AI or no AI". The real question is how to control it.
+
+### A balanced approach: AI suggests, humans decide (फायदा घ्यायचा, पण लगाम माणसाच्या हातात)
 
 ```mermaid
-flowchart LR
-    A["Define job-related purpose"] --> B["Collect minimum data with consent"]
-    B --> C["Test for bias before use"]
-    C --> D["AI recommends"]
-    D --> E["Human reviews and decides"]
-    E --> F["Explain decision and allow appeal"]
-    F --> G["Regular audit"]
-    G -->|"Fix and improve"| C
+flowchart TD
+    A["1. Fix a clear purpose"] --> B["2. Collect only needed data"]
+    B --> C["3. Test for bias"]
+    C --> D["4. AI suggests"]
+    D --> E["5. Human decides"]
+    E --> F["6. Explain, allow appeal"]
+    F --> G["7. Audit regularly"]
+    G --> A
 ```
-*Figure: Human-in-the-loop responsible AI cycle (draw this as a simple box diagram in the exam)*
 
-| Principle | Practice |
-|---|---|
-| **Purpose limitation** | Use AI only for clear, job-related purposes |
-| **Fairness** | Bias tests before and after launch; diverse training data; audits |
-| **Transparency** (पारदर्शकता) | Tell people when AI is used and what it considers; explain decisions |
-| **Human oversight** (माणसाची देखरेख) | Final hiring, promotion, discipline and exit decisions by humans |
-| **Privacy** | Minimum data, consent, secure storage; measure outcomes, not keystrokes |
-| **Accountability** | AI ethics committee (HR, legal, IT, employees); appeal channel |
-| **Capability** | Data-literacy training for HR; reskilling for affected staff |
-| **Phased adoption** (टप्प्याटप्प्याने स्वीकार) | Pilot → evaluate → scale; track both efficiency and **trust** |
+*Figure: Balanced use of AI in HRM (draw this in the exam)*
 
-*Table: Eight principles of responsible AI in HR*
+#### To ensure fairness
+
+1. Test the tool for bias before use and then regularly.
+2. Use data of men and women, and of all regions and colleges.
+3. Keep a human in every final decision on hiring, promotion or dismissal.
+
+#### To ensure transparency (काय, कशासाठी आणि कसे हे उघड सांगणे)
+
+1. Tell candidates and employees when AI is used.
+2. Give the main reason for a decision in simple words.
+3. Give a right to appeal to a person.
+
+#### To build employee trust
+
+1. Collect only the data needed for work, with proper notice or **consent** (माहिती वापरण्यासाठी आधी घेतलेली परवानगी). In India, the Digital Personal Data Protection Act, 2023 gives the legal frame.
+2. Watch the work, not the person's private life.
+3. Form a committee of HR, IT and employees to review AI use.
+4. Train HR staff to use AI wisely, and reskill people whose work changes.
+5. Start with a small trial, and expand only when results are good and fair.
+
+### Examples
+
+1. **Amazon (reported by Reuters, 2018).** The company stopped an experimental hiring tool. The tool gave low marks to applications of women, because it had learned from old applications that came mostly from men. (not in the IGNOU book — addition)
+2. **Konkan Coastal Bank** *(hypothetical)*. The bank receives 8,000 applications. AI makes a first list of 400. HR officers also check a sample of the rejected ones and find that rural colleges got low marks. They correct the tool. An interview panel then makes the final selection. The bank saves time and is still fair.
 
 ### Conclusion
-AI can make HR faster, cheaper and more data-driven, but left unchecked it can be unfair, opaque and intrusive. The answer is not to reject AI but to **govern** it (नियमांच्या चौकटीत ठेवणे): AI assists, humans decide, with bias audits, transparency and privacy safeguards. Then organisations gain efficiency **and** keep employee trust.
 
-> **मराठीत समजून घ्या:** AI मुळे HR ची कामे खूप जलद होतात – हजारो बायोडेटा काही मिनिटांत तपासणे, चॅटबॉटने नव्या कर्मचाऱ्यांच्या शंका सोडवणे, कोण नोकरी सोडेल याचा अंदाज. पण त्याचबरोबर नैतिक प्रश्नही उभे राहतात.
-> मुख्य धोके: AI जुन्या माहितीतील भेदभाव (स्त्री-पुरुष, जात, वय) पुढे चालू ठेवते; उमेदवाराला कळत नाही की तो का नाकारला गेला; सतत पाळत ठेवल्याने खासगीपणा जातो; चूक झाल्यास जबाबदार कोण हे स्पष्ट नसते. Amazon च्या AI ने महिलांच्या अर्जांना कमी गुण दिले, हे याचे उदाहरण.
-> संतुलित मार्ग: "AI मदत करेल, निर्णय माणूस घेईल" – कमीत कमी माहिती संमतीने घेणे, वापरापूर्वी पक्षपाताची तपासणी, निर्णयाचे कारण सांगणे, अपील करण्याची सोय आणि नियमित तपासणी.
-> साधे उदाहरण: बँकेत संगणक कर्ज अर्जाला गुण देतो, पण अंतिम मंजुरी शाखा व्यवस्थापकच देतो – हीच पद्धत HR मध्ये हवी.
-> **परीक्षेत लिहिताना:** (1) AI ची व्याख्या (John McCarthy, 1956) आणि सहा फायदे लिहा. (2) Efficiency vs Ethics तक्ता, कायदे (DPDP Act 2023, EU AI Act) आणि Amazon चे उदाहरण द्या. (3) human-in-the-loop आकृती आणि आठ तत्त्वांचा तक्ता देऊन निष्कर्ष लिहा.
+AI can make HR quick and data-based, but it cannot carry moral responsibility. People must do that. With clear purpose, bias checks, open information and a human final decision, a firm can gain both efficiency and trust.
 
-Source: Block 1, Unit 3 – Environment and HRM (AI and HRM, HR analytics)
+> **मराठीत समजून घ्या:** बँकेत कर्जाच्या अर्जाला संगणक गुण देतो. काम झटपट होते. पण एखाद्या शेतकऱ्याला गुण कमी मिळाले, कारण जुन्या नोंदीत त्याच्या गावाला फारसे कर्ज दिलेलेच नव्हते. चूक शेतकऱ्याची नाही, जुन्या माहितीची आहे. म्हणून शाखा व्यवस्थापक स्वतः कागद पाहतो, त्याच्याशी बोलतो आणि मग निर्णय घेतो. HR मध्येही तसेच हवे: संगणकाने सुचवायचे, माणसाने ठरवायचे आणि कारण स्पष्ट सांगायचे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे तीन भाग आहेत: benefits, ethical dilemmas आणि balanced approach. तिसऱ्या भागाला सर्वाधिक जागा द्या.
+> - Fairness, transparency, employee trust ही प्रश्नातील तीन शीर्षके जशीच्या तशी वापरा.
+> - "Critically analyze" म्हणजे दोन्ही बाजू मांडून स्वतःचे मत द्या. फक्त AI चे कौतुक करणे ही नेहमीची चूक आहे.
+
+*📘 Source: Block 1, Unit 3 "Environment and HRM" — §3.6–3.7 (ethical concerns and the balanced approach are not in the IGNOU book)*
