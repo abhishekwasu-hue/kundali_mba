@@ -12,6 +12,7 @@ from backend.app.complete.validator import validate as validate_complete
 from backend.app.db import User, now
 from backend.app.detailed import builder as detailed_builder
 from backend.app.detailed.contract import dump
+from backend.app.detailed.facts import without_wrong_text
 from backend.app.detailed.validator import validate as validate_detailed
 from backend.app.money import billing
 from backend.app.money.core import abandon_report_order, alert
@@ -24,6 +25,7 @@ from backend.app.vastu import report as vastu_report
 from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import section_ids
+from backend.narrator.validator import drop_wrong_statements
 from engine import compute_chart
 
 log = logging.getLogger(__name__)
@@ -40,6 +42,8 @@ def compose(data: dict, lang: str, sections: list[str], vastu: bool = False) -> 
     analysis = RulesNarrator().narrate(chart, report, person, lang, only=wanted)
     birth = profile.birth.model_dump(mode="json")
     part1 = build_part1(chart, transits, report, lang, vastu, person)
+    if dropped := drop_wrong_statements(analysis, part1, lang, chart, transits, report, person):
+        log.error("sentences the chart does not bear out were taken out: %s", dropped)
     karma_cards.compact_document(part1, analysis.sections, lang)
     return {
         "name": profile.name, "lang": lang, "status": "ready",
@@ -76,7 +80,9 @@ def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) 
     """The stored document of a detailed patrika: rules only, no language model."""
     ctx, profile = _patrika_ctx(db, order, item)
     document = dump(detailed_builder.build(ctx))
-    if problems := validate_detailed(document, private=(profile.name, ctx.birth.place_name)):
+    private = (profile.name, ctx.birth.place_name)
+    without_wrong_text(document, ctx.chart, private=private)
+    if problems := validate_detailed(document, private=private, chart=ctx.chart):
         log.error("a detailed report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document
@@ -88,8 +94,9 @@ def compose_complete(db: Session, order: ReportOrder, item: dict | None = None) 
     ctx.settings |= {"complete": profile.complete, "gender": profile.gender}
     document = dump(complete_builder.build(ctx))
     own = profile.complete.own_words() if profile.complete else []
-    if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own),
-                                     computed=ctx.cache["complete"]):
+    private = (profile.name, ctx.birth.place_name, *own)
+    without_wrong_text(document, ctx.chart, private=private)
+    if problems := validate_complete(document, private=private, computed=ctx.cache["complete"], chart=ctx.chart):
         log.error("a complete report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document

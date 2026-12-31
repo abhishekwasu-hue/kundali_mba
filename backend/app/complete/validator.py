@@ -16,7 +16,9 @@ from backend.app.detailed.contract import Rule
 from backend.app.detailed.validator import _blocks, _strings
 from backend.app.detailed.validator import validate as validate_blocks
 from backend.karma import textcheck
+from backend.narrator import promises
 from engine.complete.config import load
+from engine.models import Chart, Transits
 
 from . import phrases
 from .questions import PRIVATE_WORDS, outside_marriage
@@ -28,19 +30,9 @@ _LATIN = str.maketrans("०१२३४५६७८९", "0123456789")
 # K3: the personality chapter comes before every verdict on an area of life (the at-a-glance table of C2 excepted)
 VERDICT_SECTIONS = ("career", "income", "family", "wealth", "health", "houses", "planets", "questions", "timeline")
 _DIGIT = "[0-9०-९]"
-# no promise of an outcome, no advice on entry papers of a country, no sum of money
+# no advice on entry papers of a country, no sum of money
 _DEV = "\u0900-\u0963\u0966-\u097f"  # Devanagari without the dandas, which end a sentence
-_SURE_MR = r"(नक्की|निश्चितच|निश्चितपणे|हमखास|खात्रीने)(च)?"
-_SURE_HI = "(अवश्य|\u091c\u093c?रूर|\u095bरूर|निश्चित रूप से|निश्चय ही|पक्का)"
-_OUTCOME = r"(यश|सफलता|नोकरी|नौकरी|विवाह|लग्न|शादी|लाभ|फायदा|प्रगती|तरक्की|पदोन्नती|पदोन्नति|प्रमोशन)"
-_GUARANTEE = re.compile(
-    r"\b(will (definitely|surely|certainly)|(definitely|certainly|surely) will)\b|(?<!no )(?<!not )\bguarantee[sd]?\b|"
-    r"\bassured\b|\b(success|job|marriage|promotion|profit) is (sure|certain)\b|"
-    rf"{_SURE_MR}\s+([{_DEV}]+\s+){{0,3}}?[{_DEV}]+(ईल|एल|ेल|तील|शील|णार)(?![{_DEV}])|"
-    rf"{_SURE_HI}\s+([{_DEV}]+\s+){{0,3}}?(होगा|होगी|होंगे|होंगी|[{_DEV}]*(ेगा|ेगी|एँगे|एंगे|ओगे|ओगी))(?![{_DEV}])|"
-    rf"{_OUTCOME}\s+(निश्चित|नक्की|पक्की|पक्का|पक्के|अटळ|तय)\s+(आहे|है|हैं)(?![{_DEV}])",
-    re.I,
-)
+_GUARANTEE = promises.GUARANTEE  # one list for every report; the shared block checks apply it
 _VISA = re.compile(
     r"\b(visa|immigration|green card|work permit|residence permit|citizenship|H-?1B)\b|"
     r"\b(permanent residen(cy|ce)|PR) (application|petition|file)\b|"
@@ -74,13 +66,13 @@ def _texts(section: dict) -> Iterator[str]:
 
 
 def _wording(document: dict, private: tuple[str, ...]) -> list[str]:
-    """Promises, entry-paper advice and sums of money. The person's own words are not scanned."""
+    """Entry-paper advice and sums of money. The person's own words are not scanned."""
     out = []
     for section in document["sections"]:
         for text in _texts(section):
             for mine in filter(None, private):
                 text = text.replace(mine, " ")
-            for name, pattern in (("guarantee", _GUARANTEE), ("visa advice", _VISA), ("money amount", _MONEY)):
+            for name, pattern in (("visa advice", _VISA), ("money amount", _MONEY)):
                 if found := pattern.search(text):
                     out.append(f"{section['id']}: {name}: {found.group()}")
     return list(dict.fromkeys(out))
@@ -316,10 +308,13 @@ def page_problems(pages: int, timed: bool = True, sections: dict[str, int] | Non
 
 
 def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,
-             computed: dict | None = None) -> list[str]:  # fmt: skip
+             computed: dict | None = None, chart: Chart | None = None,
+             transits: Transits | None = None) -> list[str]:  # fmt: skip
     """`private` holds the person's own words (name, place, questions, form answers), which are not scanned for
-    wording. `computed` (compute_complete) adds the check that every weak factor of a chapter has its card."""
-    out = validate_blocks(document, private, resolves, section_ids=SECTION_IDS, optional=OPTIONAL)
+    wording. `computed` (compute_complete) adds the check that every weak factor of a chapter has its card,
+    `chart` the check that every fact printed is the chart's."""
+    out = validate_blocks(document, private, resolves, section_ids=SECTION_IDS, optional=OPTIONAL,
+                          chart=chart, transits=transits)
     out += _cards(document) + _language(document, private) + _order(document) + _sensitivity(document)
     out += _wording(document, private) + _repeats(document) + _glance(document) + _marks(document)
     if computed:

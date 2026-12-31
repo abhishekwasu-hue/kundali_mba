@@ -9,10 +9,13 @@ from pathlib import Path
 
 import yaml
 
+from backend.narrator import promises
 from backend.narrator.validator import contains, word_list
 from engine.career import rules as career_rules
 from engine.depth import rules as depth_rules
+from engine.models import Chart, Transits
 
+from . import facts
 from .contract import SECTION_IDS
 from .sections.lalkitab import ready_rules
 
@@ -120,9 +123,10 @@ def _empty(block: dict) -> bool:
 
 def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,
              section_ids: tuple[str, ...] = SECTION_IDS,
-             optional: tuple[str, ...] = ("lalkitab",)) -> list[str]:  # fmt: skip
+             optional: tuple[str, ...] = ("lalkitab",), chart: Chart | None = None,
+             transits: Transits | None = None) -> list[str]:  # fmt: skip
     """`document` is contract.dump(...). `private` holds the person's own words (name, place), which are not
-    scanned."""
+    scanned. With the `chart` it was written from, every fact it states is compared with that chart."""
     resolves = resolves or resolver()
     lang, problems = document["lang"], []
     present = [s["id"] for s in document["sections"]]
@@ -156,7 +160,10 @@ def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[
         for text in _strings(section):
             for own in filter(None, private):
                 text = text.replace(own, " ")
+            problems += [f"{where}: {p}" for p in promises.problems(text)]
             text = _SIGN.sub("Karka", text)
             found |= {p for p in banned if contains(text, p)}
         problems += [f"{where}: banned wording: {p}" for p in sorted(found)]
-    return problems
+    if chart is not None:
+        problems += facts.problems(document, chart, transits, private)
+    return list(dict.fromkeys(problems))
