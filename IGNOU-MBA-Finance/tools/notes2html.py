@@ -152,6 +152,11 @@ if cm:
              '<div class="cvst">' + "".join(f"<div><b>{n}</b><span>{l}</span></div>" for n, l in st) + f'</div><div class="cvi">{cm.group(3)}</div>'
              '<div class="cvk"><span class="k1">Key idea</span><span class="k2">In short</span><span class="k3">मराठीत समजून घ्या</span><span class="k4">Example</span><span class="k5">Exam</span><span class="k6">Revision</span></div></header>'
              f'<nav class="ptoc"><div class="pth">Contents <span class="gl">(काय कुठे आहे)</span></div>{tocprint}</nav>')
+    if not nu:  # a report, not notes: no unit counts or card key on the cover
+        cover = re.sub(r'<div class="cvs">.*?</div>', f'<div class="cvs">{cm.group(2)}</div>', cover, flags=re.S)
+        cover = re.sub(r'<div class="cvst">.*?</div>(?=<div class="cvi">)', '', cover, flags=re.S)
+        cover = re.sub(r'<div class="cvk">.*?</div></header>', '</header>', cover, flags=re.S)
+        title = "IGNOU MBA Notes - Audit Report"
     body = cover + body[cm.end():]
 
 font = base64.b64encode(open(S + "/fonts/sakal.ttf", "rb").read()).decode()
