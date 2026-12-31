@@ -40,7 +40,10 @@ def _finder():
     return TimezoneFinder(in_memory=True)
 
 
-def zone_for(lat: float, lon: float) -> str:
+def zone_for(lat: float, lon: float, country: str = "") -> str:
+    """`country` (when known) decides near a border, where the zone map is too coarse."""
+    if country == "IN":
+        return "Asia/Kolkata"
     name = _finder().timezone_at(lat=lat, lng=lon)
     if not name:
         raise TimeZoneError("no time zone for these coordinates")
@@ -85,7 +88,7 @@ def jd_to_datetime(jd: float) -> datetime:
 def resolve_time(birth: BirthInput) -> ResolvedTime:
     clock = time(12, 0) if birth.time_accuracy == "unknown" else birth.birth_time
     local = datetime.combine(birth.birth_date, clock.replace(tzinfo=None))
-    zone = zone_for(birth.latitude, birth.longitude)
+    zone = zone_for(birth.latitude, birth.longitude, birth.country)
     notes: list[str] = []
     options: list[TimeStandard] = []
     if birth.utc_offset_minutes is not None:

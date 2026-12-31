@@ -83,6 +83,7 @@ Map<String, dynamic>? birthOf(Map<String, dynamic> draft, {required bool use24h}
     'place_name': place['name'],
     'latitude': place['latitude'],
     'longitude': place['longitude'],
+    if ('${place['country'] ?? ''}'.length == 2) 'country': place['country'],
     if (draft['time_standard'] != null) 'time_standard': draft['time_standard'],
   };
 }
@@ -118,7 +119,7 @@ Map<String, dynamic> draftFromProfile(Map<String, dynamic> profile, String lang,
     'minute': time[1].toString().padLeft(2, '0'),
     'pm': time[0] >= 12,
     'time_accuracy': birth['time_accuracy'],
-    'place': {'name': birth['place_name'], 'latitude': birth['latitude'], 'longitude': birth['longitude']},
+    'place': {'name': birth['place_name'], 'latitude': birth['latitude'], 'longitude': birth['longitude'], 'country': birth['country']},
     'time_standard': birth['time_standard'],
     'karma': profile['karma'],
     'questions': profile['questions'],

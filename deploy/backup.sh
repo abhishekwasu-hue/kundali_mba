@@ -23,8 +23,10 @@ else
   echo "$(date -Is) no backup: set BACKUP_GPG_RECIPIENT or BACKUP_PASSPHRASE_FILE" >&2
   exit 1
 fi
-file="$target/kundli-$(date +%Y%m%d-%H%M%S).dump.gpg"
-trap 'rm -f "$file.part"' EXIT
+stamp=$(date +%Y%m%d-%H%M%S)
+file="$target/kundli-$stamp.dump.gpg"
+files="$target/kundli-$stamp.files.gpg"
+trap 'rm -f "$file.part" "$files.part"' EXIT
 # the place names are public data and can be loaded again, so they are left out
 options=(--format=custom --exclude-table-data=place_names --exclude-table-data=places)
 dump() {
@@ -36,23 +38,39 @@ dump() {
 }
 dump | gpg --batch --yes --quiet "${seal[@]}" --output "$file.part"
 mv "$file.part" "$file"
+# files kept outside the database: proofs of bookings and temple authorisations (each one is encrypted already)
+if [[ -n "$(docker compose ps --status running -q api 2>/dev/null || true)" ]]; then
+  docker compose exec -T api python -c '
+import pathlib, sys, tarfile
+root = pathlib.Path("/srv/backend/data")
+with tarfile.open(fileobj=sys.stdout.buffer, mode="w|") as tar:
+    for name in ("booking_proofs", "partner_docs"):
+        if (root / name).is_dir():
+            tar.add(root / name, arcname=name)
+' </dev/null | gpg --batch --yes --quiet "${seal[@]}" --output "$files.part"
+  mv "$files.part" "$files"
+else
+  files=""
+  echo "$(date -Is) the api container is not running: uploaded files were not backed up" >&2
+fi
 # an hour of slack: tonight's run must remove the file written exactly $keep days ago
 age=$((keep * 1440 - 60))
 find "$target" -name 'kundli-*.dump.gpg' -mmin +"$age" -delete
+find "$target" -name 'kundli-*.files.gpg' -mmin +"$age" -delete
 # unencrypted dumps written by the earlier script
 find "$target" -name 'kundli-*.sql.gz' -mmin +"$age" -delete
 echo "$(date -Is) wrote $file"
 if [[ -n "${BACKUP_OFFSITE:-}" ]]; then
   away="$BACKUP_OFFSITE"
   [[ "$away" == */ || "$away" == *: ]] || away="$away/"
-  rsync -a "$file" "$away"
+  rsync -a "$file" ${files:+"$files"} "$away"
   # the destination expires like the local folder, by the date in the file name; no shell is needed there
-  limit="kundli-$(date -d "-$age minutes" +%Y%m%d-%H%M%S).dump.gpg"
+  limit="kundli-$(date -d "-$age minutes" +%Y%m%d-%H%M%S)."
   listing=$(rsync --list-only "$away")
   old=()
   while read -r name; do
     [[ "$name" < "$limit" ]] && old+=(--include="$name")
-  done < <(awk '{print $NF}' <<<"$listing" | grep -E '^kundli-[0-9]{8}-[0-9]+\.dump\.gpg$' || true)
+  done < <(awk '{print $NF}' <<<"$listing" | grep -E '^kundli-[0-9]{8}-[0-9]+\.(dump|files)\.gpg$' || true)
   if [[ ${#old[@]} -gt 0 ]]; then
     empty=$(mktemp -d)
     rsync -r --delete "${old[@]}" --exclude='*' "$empty/" "$away"

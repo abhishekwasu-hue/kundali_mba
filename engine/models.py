@@ -23,6 +23,7 @@ class BirthInput(BaseModel):
     place_name: str = ""
     latitude: float = Field(ge=-66.5, le=66.5)
     longitude: float = Field(ge=-180, le=180)
+    country: str = ""  # ISO code of the chosen place, when known
     utc_offset_minutes: float | None = Field(None, ge=-840, le=900)
     time_standard: str | None = None
     time_accuracy: TimeAccuracy = "exact"

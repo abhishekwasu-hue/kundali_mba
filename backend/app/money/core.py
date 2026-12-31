@@ -815,7 +815,10 @@ def chargeback(db: Session, provider: str, payment_ref: str, dispute_id: str, am
                        .execution_options(populate_existing=True)).first()  # fmt: skip
     if known is None:
         alert(db, "chargeback", payment.id)
-        if stage == "won":
+        if stage == "won":  # remembered as closed, so that a late "created" does not freeze the credit
+            db.add(Refund(id=new_id(), user_id=payment.user_id, payment_id=payment.id, provider_refund_id=ref,
+                          amount_paise=min(amount or payment.amount_paise, payment.amount_paise), status="failed",
+                          reason_enc=encrypt("chargeback")))  # fmt: skip
             return
         left = payment.amount_paise - refunded_total(db, payment.id)
         amount = min(amount or left, left)
@@ -828,6 +831,8 @@ def chargeback(db: Session, provider: str, payment_ref: str, dispute_id: str, am
     if stage == "lost" and known.status == "pending":
         alert(db, "chargebackLost", payment.id)
         complete_refund(db, payment, known, ref)
+    elif stage == "lost" and known.status == "failed":  # lost after it was closed for us: finance looks at it
+        alert(db, "chargebackLost", payment.id)
     elif stage == "won" and known.status != "failed":
         alert(db, "chargebackWon", payment.id)
         if known.status == "pending":

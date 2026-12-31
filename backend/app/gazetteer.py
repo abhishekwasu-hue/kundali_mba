@@ -145,7 +145,7 @@ def search(db: Session, q: str, lang: str = "en", limit: int = 10) -> list[dict]
                 **extra,
                 "id": p.id, "name": local or p.name, "name_en": p.name, "district": p.district, "state": p.state,
                 "country": p.country, "latitude": p.latitude, "longitude": p.longitude,
-                "timezone": zone_for(p.latitude, p.longitude),
+                "timezone": zone_for(p.latitude, p.longitude, p.country),
             }  # fmt: skip
         )
     return out

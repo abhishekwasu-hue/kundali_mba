@@ -184,6 +184,16 @@ def dispute_event(client, stage, paid, amount=30000, dispute_id="disp_1", expect
         "id": dispute_id, "payment_id": paid["pay_id"], "amount": amount}}, expect=expect)  # fmt: skip
 
 
+def test_a_dispute_won_before_it_was_announced_takes_nothing(client, user):
+    paid = recharge(client, user, 30000)
+    dispute_event(client, "won", paid)
+    dispute_event(client, "created", paid)
+    dispute_event(client, "won", paid)
+    assert balance(client, user) == 30000
+    dispute_event(client, "lost", paid)
+    assert balance(client, user) == 30000 and "chargebackLost" in alerts()
+
+
 def test_a_chargeback_freezes_then_takes_the_credit_once(client, user, admin):
     paid = recharge(client, user, 30000)
     dispute_event(client, "created", paid)
@@ -228,11 +238,11 @@ def test_a_chargeback_won_releases_the_credit_and_one_of_used_credit_waits_for_t
 def test_chargebacks_that_arrive_out_of_order_or_too_late(client, user, admin):
     paid = recharge(client, user, 30000)
     dispute_event(client, "won", paid, dispute_id="disp_0")  # nothing was taken
-    assert balance(client, user) == 30000 and count(m.Refund) == 0
+    assert balance(client, user) == 30000 and count(m.Refund) == 1  # only the record that it is closed
     dispute_event(client, "lost", paid, amount=0, dispute_id="disp_3")  # no amount: the whole payment
     assert balance(client, user) == 0 and payment_of(paid["pay_id"]).status == "refunded"
     dispute_event(client, "created", paid, dispute_id="disp_4")
-    assert "refundTooLarge" in alerts() and count(m.Refund) == 1
+    assert "refundTooLarge" in alerts() and count(m.Refund) == 2
     with db.session() as s:
         with pytest.raises(core.Retry):
             core.chargeback(s, "razorpay", "pay_unknown", "disp_5", 100, "open")

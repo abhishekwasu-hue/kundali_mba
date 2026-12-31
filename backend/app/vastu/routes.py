@@ -5,6 +5,7 @@ from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
@@ -181,6 +182,7 @@ def put_plan(property_id: str, floor: PlanFloor, db: DB, me: Me, body: PlanIn, l
     row = writable(db, me, property_id)
     plan = _plan_row(db, row, floor)
     if (plan.version if plan else 0) != body.version:
+        db.rollback()
         raise HTTPException(409, "vastuVersionConflict")
     plan = plan or _new_plan_row(db, row, floor)
     try:
@@ -219,6 +221,11 @@ async def put_image(property_id: str, floor: PlanFloor, request: Request, db: DB
         raise HTTPException(413, "vastuBadFile")
     if kind not in IMAGE_KINDS or not body.startswith(IMAGE_KINDS[kind]):
         raise HTTPException(415, "vastuBadFile")
+    # off the event loop: waiting for a row lock there would stop every other request, the lock's holder included
+    return await run_in_threadpool(_store_image, db, me, property_id, floor, kind, body)
+
+
+def _store_image(db, me: User, property_id: str, floor: int, kind: str, body: bytes) -> dict:
     property_of(db, me, property_id)
     need_storage(db, me.id)
     # the account's limits hold for two uploads at once

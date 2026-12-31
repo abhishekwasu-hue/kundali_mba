@@ -703,3 +703,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1201 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
 | B1202 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
 
+## Audit of 2026-12-31 (docs/review/OPUS_AUDIT.md)
+
+| Id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B1210 | Paksha bala of the waning Moon: read literally, BPHS makes the Moon a malefic after the full Moon, so its value falls from about 120 to 0 at once and is highest on Amavasya. Many astrologers count twice the Moon-Sun arc / 3 for the Moon in both halves. | The literal reading, as before. In a sample of 105 waning-Moon charts the other reading changed the Moon's strength verdict in 20. | Astrologer. |
+| B1211 | Lakshmi Puja when Amavasya touches two evenings (2024: 31 October here, 1 November in Maharashtra's holiday list, from memory), and Tulsi Vivah on such days (2024, 2027, 2033, 2034). | Unchanged: Amavasya at pradosh. Taking the second evening whenever Amavasya lasts past its sunset would also move Delhi's 2025 date (see B47). | Astrologer. |
+| B1212 | Sign-in codes are limited to 5 an hour per network address, and many mobile users share one (also B150). | Unchanged; `OTP_LIMIT_PER_HOUR` in `.env` raises it. | Owner, before launch. |

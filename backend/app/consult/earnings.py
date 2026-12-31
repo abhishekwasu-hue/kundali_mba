@@ -620,7 +620,8 @@ def bank_file_rows(db: Session, payouts: list[Payout]) -> list[tuple[Payout, dic
 def scheduled(db: Session, at: datetime) -> None:
     """Called by the worker: create payouts on schedule, and send them when the owner chose automatic release."""
     cfg = consult(db)["payout"]
-    last = db.scalar(select(func.max(Payout.created_at)))
+    # the final settlement of one leaving astrologer is not a run for everybody
+    last = db.scalar(select(func.max(Payout.created_at)).where(Payout.final.is_(False)))
     if not last or at - last >= timedelta(days=cfg["every_days"]):
         create_payouts(db, at)
         db.commit()

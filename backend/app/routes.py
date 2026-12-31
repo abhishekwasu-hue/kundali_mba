@@ -1,6 +1,8 @@
 """HTTP endpoints under /api/v1."""
 
 import json
+import logging
+import smtplib
 from datetime import UTC, timedelta
 from zoneinfo import ZoneInfo
 
@@ -46,6 +48,7 @@ from engine.career import project
 from engine.ephemeris import EphemerisRangeError
 from engine.timezones import TimeZoneError, resolve_time, zone_for
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
 
 
@@ -158,7 +161,11 @@ def otp_request(request: Request, db: DB, body: OtpRequest):
         sender = get_sender()
     except RuntimeError as error:  # no SMTP relay configured outside development
         raise HTTPException(503, "somethingWrong") from error
-    sender.send(address, otp.issue(db, identity))
+    try:
+        sender.send(address, otp.issue(db, identity))
+    except (OSError, smtplib.SMTPException) as error:  # the relay is down or refuses us
+        log.error("a sign-in code was not mailed: %s", type(error).__name__)
+        raise HTTPException(503, "somethingWrong") from error
     return {"sent": True}
 
 

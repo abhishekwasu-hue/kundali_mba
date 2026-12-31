@@ -28,8 +28,8 @@
         proxy_read_timeout 120s;
     }
 
-    # a kundli the person already has (photo or PDF, at most 5 MB); the same rule
-    location = /api/v1/uploads {
+    # a kundli the person already has, the proof of a booking, a temple's authorisation (photo or PDF, at most 5 MB)
+    location ~ "^/api/v1/(uploads|partners/me/temple-authorisations|bookings/[^/]+/proof)$" {
         client_max_body_size 6m;
         limit_req zone=api burst=30 nodelay;
         proxy_pass http://kundli_api;
@@ -68,7 +68,7 @@
     }
 
     # the public site (flag `public_site`) is rendered by the API
-    location ~ ^/((mr|hi|en|site)(/.*)?|sitemap\.xml|robots\.txt)$ {
+    location ~ ^/((mr|hi|en|site)(/.*)?|join|(astrologers|purohits)/[^/]+|sitemap\.xml|robots\.txt)$ {
         limit_req zone=api burst=30 nodelay;
         proxy_pass http://kundli_api;
         proxy_set_header Host $host;

@@ -5,7 +5,7 @@ import logging
 from contextlib import suppress
 from datetime import datetime, timedelta
 
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.consult import earnings, retention
@@ -29,6 +29,7 @@ from backend.app.money.models import (
 from backend.app.security import new_id
 from backend.app.store import payouts
 from backend.app.store.models import LiveSession, StoreOrder
+from backend.updates.models import RenewalCycle
 
 log = logging.getLogger(__name__)
 
@@ -209,9 +210,16 @@ def daily(db: Session, at: datetime | None = None) -> bool:
     last = db.scalar(select(func.max(ReconciliationRun.at)))
     if last and current - last < timedelta(days=1):
         return False
-    db.execute(update(Subscription).where(Subscription.status == "active",
-                                          Subscription.period_end < current - timedelta(days=3))
-               .values(status="expired"))  # fmt: skip
+    ended = current - timedelta(days=3)
+    # after a skipped renewal the paid period is over, but the mandate will charge again: that plan is not finished
+    coming = select(RenewalCycle.id).where(RenewalCycle.subscription_id == Subscription.id, or_(
+        RenewalCycle.debit_at > ended,
+        and_(RenewalCycle.skip_requested_at.is_not(None), RenewalCycle.receipt_at.is_(None))))  # fmt: skip
+    db.execute(update(Subscription).where(
+        Subscription.status == "active", Subscription.period_end < ended,
+        ~and_(Subscription.path == "gateway", Subscription.mandate_live, Subscription.mandate_cancel == "",
+              Subscription.cancel_at_period_end.is_(False), coming.exists()))
+        .values(status="expired").execution_options(synchronize_session=False))  # fmt: skip
     run(db, current)
     return True
 

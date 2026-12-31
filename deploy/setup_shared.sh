@@ -13,22 +13,7 @@ die() { echo "$*" >&2; exit 1; }
 [[ $EUID -eq 0 ]] || die "Run with sudo."
 
 site_name=kundli-shared.caddy
-value() { grep -E "^$1=" .env 2>/dev/null | head -1 | cut -d= -f2- || true; }
-put() {  # put NAME VALUE (the value is written as it is, whatever characters it has)
-  if ! grep -q "^$1=" .env; then
-    [[ -z "$(tail -c1 .env)" ]] || echo >>.env
-    echo "$1=" >>.env
-  fi
-  local text
-  text=$(NAME="$1" VALUE="$2" awk 'BEGIN { n = ENVIRON["NAME"] "=" } index($0, n) == 1 { print n ENVIRON["VALUE"]; next } { print }' .env)
-  printf '%s\n' "$text" >.env
-}
-ask() {  # ask NAME "question" [secret]
-  [[ -n "$(value "$1")" && "$(value "$1")" != "kundli.example.com" ]] && return 0
-  local answer
-  if [[ "${3:-}" == secret ]]; then read -rsp "$2: " answer; echo; else read -rp "$2: " answer; fi
-  put "$1" "$answer"
-}
+source deploy/dotenv.sh  # value, put, ask, ask_mail, check_mail
 caddy() { docker exec "$container" caddy "$@"; }
 reload_caddy() { caddy reload --config "$caddyfile" --adapter caddyfile; }
 valid_caddy() { caddy validate --config "$caddyfile" --adapter caddyfile; }
@@ -92,10 +77,7 @@ domain=$(value DOMAIN | tr '[:upper:]' '[:lower:]')
 put DOMAIN "$domain"
 ask ADMIN_EMAILS "Admin email address(es), comma separated"
 ask PRIVACY_CONTACT_EMAIL "Privacy contact email shown to users"
-ask SMTP_HOST "SMTP server for sign-in codes"
-ask SMTP_USER "SMTP user"
-ask SMTP_PASSWORD "SMTP password" secret
-ask SMTP_FROM "Sender address"
+ask_mail
 ask CADDY_SITES_DIR "Directory on this server whose *.caddy files the Caddy container imports"
 sites=$(value CADDY_SITES_DIR)
 [[ "$sites" == /* && -d "$sites" ]] || { put CADDY_SITES_DIR ""; die "'$sites' is not an existing directory (full path). Run again."; }
@@ -216,5 +198,6 @@ if [[ -n "$ready" ]]; then
 else
   echo "Set up, but https://$domain/api/health/ready does not answer yet. Check the DNS A record and the Caddy log."
 fi
+check_mail
 echo "Copy .env AND the backup passphrase (or private key) away from this server: without DATA_ENCRYPTION_KEY the"
 echo "birth details in a backup cannot be read, and without the backup key the backup cannot be opened at all."

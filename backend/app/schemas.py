@@ -1,6 +1,6 @@
 """Request bodies, with size limits on every free-text field."""
 
-from datetime import date, time
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
@@ -24,6 +24,7 @@ class BirthData(BaseModel):
     place_name: str = Field("", max_length=200)
     latitude: float = Field(ge=-66.5, le=66.5)
     longitude: float = Field(ge=-180, le=180)
+    country: str = Field("", pattern="^([A-Z]{2})?$")
     utc_offset_minutes: float | None = Field(None, ge=-840, le=900)
     time_standard: str | None = Field(None, max_length=32)
 
@@ -31,7 +32,8 @@ class BirthData(BaseModel):
     @classmethod
     def not_in_future(cls, value: date) -> date:
         # years outside the ephemeris range pass here, so the engine answers with its translatable code
-        if date.today() < value and value.year <= 2149:
+        # "today" where the day begins first, so that a baby born after midnight in India is not refused
+        if (datetime.now(UTC) + timedelta(hours=14)).date() < value and value.year <= 2149:
             raise ValueError("birth date is in the future")
         return value
 

@@ -18,6 +18,7 @@ COPY docs/KUNDLI_RULES.md docs/KUNDLI_RULES.md
 COPY docs/language docs/language
 COPY content content
 COPY config config
+COPY data data
 # NASA JPL DE440s, checked against its SHA-256
 RUN python engine/tools/download_ephe.py
 

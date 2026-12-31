@@ -2,7 +2,7 @@
 
 from datetime import UTC, date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, String, Text, create_engine
+from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, String, Text, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 from backend.app.config import get_settings
@@ -328,7 +328,18 @@ def init_engine(url: str | None = None) -> sessionmaker[Session]:
     else:  # more connections than request threads, or threads waiting for one starve those that hold one
         size = get_settings().db_pool_size
         args = {"pool_pre_ping": True, "pool_size": size, "max_overflow": 2 * size}
-    _factory = sessionmaker(create_engine(url, **args), expire_on_commit=False)
+    engine = create_engine(url, **args)
+    if engine.dialect.name == "postgresql":
+
+        @event.listens_for(engine, "connect")
+        def limits(connection, _):  # a stuck transaction ends by itself instead of blocking everyone after it
+            cursor = connection.cursor()
+            cursor.execute("SET lock_timeout = '30s'")
+            cursor.execute("SET idle_in_transaction_session_timeout = '10min'")
+            cursor.close()
+            connection.commit()
+
+    _factory = sessionmaker(engine, expire_on_commit=False)
     return _factory
 
 

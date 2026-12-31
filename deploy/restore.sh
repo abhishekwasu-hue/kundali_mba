@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Restore an encrypted backup:  bash deploy/restore.sh FILE.dump.gpg [--replace]
+# Uploaded files (proofs, temple authorisations) are in a file of their own: bash deploy/restore.sh FILE.files.gpg
 # Without --replace the database must be empty. --replace DELETES everything in it first.
 # The file is decrypted and turned into SQL completely before the database is touched, and the old data is dropped
 # and the new loaded in one transaction: a backup that cannot be restored, or a connection that drops, leaves the database as it was.
@@ -12,6 +13,21 @@ file=$(realpath "${1:?usage: restore.sh FILE.dump.gpg [--replace]}")
 replace="${2:-}"
 cd "$(dirname "$0")/.."
 source deploy/env.sh
+
+if [[ "$file" == *.files.gpg ]]; then
+  unlock=()
+  [[ -s "${BACKUP_PASSPHRASE_FILE:-}" ]] && unlock=(--pinentry-mode loopback --passphrase-file "$BACKUP_PASSPHRASE_FILE")
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  gpg --batch --yes --quiet "${unlock[@]}" --output "$work/files.tar" --decrypt "$file"  # whole, before anything is written
+  docker compose exec -T api python -c '
+import sys, tarfile
+with tarfile.open(fileobj=sys.stdin.buffer, mode="r|") as tar:
+    tar.extractall("/srv/backend/data", filter="data")
+' <"$work/files.tar"
+  echo "restored $file"
+  exit 0
+fi
 
 if [[ -n "${RESTORE_DB_URL:-}" ]]; then
   echo "target: $(sed -E 's#(//[^:/@]+):[^@]*@#\1:***@#; s#(password=)[^&]*#\1***#g' <<<"$RESTORE_DB_URL")"
