@@ -1,610 +1,852 @@
-# MMPC-014: Financial Management — Term-End Examination, June 2024 (Solved)
+# MMPC-014: Financial Management — Solved Paper, June 2024
 
-| Item | Details |
+*3 hours · 100 marks · attempt any five of eight questions · all questions carry equal marks (20 each) · weightage 70%*
+
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| 1 | Finance function; financial decisions | U1 | Theory | 4 of 8 (finance function 3 of 8) |
+| 2 | Risk; risk and uncertainty; sources of risk | U3 | Theory | 4 of 8 (uncertainty 1 of 8) |
+| 3 | Valuation; its need; business valuation approaches | U4 | Theory | 6 of 8 (approaches 4 of 8) |
+| 4 | Investment decisions; payback method | U6 | Theory with sum | 6 of 8 (payback 5 of 8) |
+| 5 | Managing cash; techniques for cash flows | U7 | Theory | 2 of 8 |
+| 6 | Equity shares and debentures compared | U9 | Theory | 3 of 8 |
+| 7 | Dividend decision; relevance theories | U12 | Theory with small sums | 4 of 8 |
+| 8 | Restructuring; buyback under Companies Act, 2013 | U15 | Theory | 3 of 8 (buyback 2 of 8) |
+
+*Table: Counted from the 8 question papers available, June 2022 to June 2026.*
+
+> **परीक्षेत लिहिताना:** या पेपरमध्ये मोठे गणित नाही. Q4 मध्ये payback चे छोटे गणित आहे, म्हणून तो आधी घ्या. त्यानंतर Q1, Q3 आणि Q6 घ्या; त्यांत आकृती किंवा तक्ता सहज देता येतो. पाचवा प्रश्न Q2, Q5, Q7, Q8 यांतून निवडा. वेळ अशी वाटा: पेपर वाचणे व निवड १० मिनिटे, पाच उत्तरे × ३४ मिनिटे = १७० मिनिटे; एकूण १८० मिनिटे.
+
+## Q1. What is the nature and significance of 'Finance Function'? Discuss different financial decisions that are taken in a business organization. (पैशाचे काम कसे असते, का महत्त्वाचे आणि त्यातील तीन निर्णय) [20 marks]
+
+> **In short:** The finance function raises money, uses it well and pays a return on it. It works through three decisions: investment, financing and dividend.
+
+### Introduction
+
+Every business produces, sells and employs people. All these activities need money. So the book calls finance the lifeblood of business.
+
+### Nature of the finance function (पैशाचे काम सगळ्या विभागांशी कसे जोडलेले)
+
+The **finance function** (पैसा मिळवणे आणि वापरणे हे काम) is the work of raising capital, using it to earn profit, and paying a return to those who gave it. It answers three questions: how much money is needed, where to use it, and from where to get it.
+
+1. **It is linked with every department.** Production, marketing and human resources all use funds.
+2. **It comes first.** Finance people check whether a project is worthwhile before a factory is built.
+3. **It has routine work** (रोजची नोंदी आणि कागदपत्रांची कामे). This covers watching cash, keeping documents safe, completing the papers for new finance, and keeping records.
+4. **It has managerial work** (विचार करून घ्यायचे मोठे निर्णय). This covers raising funds, using funds, and handling a surplus or a shortage. These tasks need judgement and affect the value of the firm.
+5. **Its scope has grown.** The *traditional approach* was only about raising money. The *modern approach* is about raising it and using it well.
+
+### Significance of the finance function (हे काम का महत्त्वाचे)
+
+- Without enough funds, even a good idea cannot start.
+- It makes money available on time, so that work does not stop.
+- It puts money in the assets that earn the most for the risk.
+- It keeps enough cash to pay bills and so prevents failure.
+- It balances risk and return, and so raises the wealth of shareholders.
+
+### Financial decisions in a business (पैशाबाबतचे तीन मोठे निर्णय)
+
+The value of the firm depends on three decisions:
+
+**V = f (I, F, D)**
+
+where V = value of the firm, I = investment, F = financing and D = dividend decision.
+
+```mermaid
+flowchart TD
+    A["Financial decisions"] --> B["Investment decision"]
+    A --> C["Financing decision"]
+    A --> D["Dividend decision"]
+    B --> E["Capital budgeting"]
+    B --> F["Liquidity decision"]
+    C --> G["Debt-equity mix"]
+    D --> H["Pay or retain"]
+```
+
+*Figure: The three financial decisions (draw this in the exam)*
+
+#### 1. Investment decision (कोणत्या मालमत्तेत पैसा लावायचा हे ठरवणे)
+
+This is the most important decision. It has two parts.
+
+- **Capital budgeting** (मोठ्या दीर्घकालीन प्रकल्पात पैसा लावावा का हे तपासणे). The firm chooses long-term assets, such as a plant or a machine. Large money is locked in for years. Future benefits are brought to present value and compared with the cost. The cut-off rate is usually the **cost of capital** (पैसा वापरण्याचा किमान मोबदला).
+- **Liquidity decision** (रोजच्या व्यवहारात किती पैसा अडकवायचा हे ठरवणे). The firm decides how much cash, stock and credit to keep. Too little may stop the work. Too much lies idle.
+
+#### 2. Financing decision (पैसा कर्जातून की शेअरमधून आणायचा)
+
+The firm decides the mix of debt and equity, called the **capital structure**. Debt is usually cheaper, but interest must be paid even in a bad year. Equity is safer for the firm but costlier. The best mix gives the lowest cost of capital and the highest value of shares.
+
+#### 3. Dividend decision (नफा वाटायचा की कंपनीतच ठेवायचा)
+
+The firm decides how much profit to pay and how much to keep for growth. The best policy is the one that raises the market value of the share. It depends on cash, growth plans and the wishes of shareholders.
+
+The three decisions are linked. A big project needs more finance, and a high dividend leaves less money for it.
+
+### Example
+
+*(Hypothetical)* Sahyadri Agro Ltd. earns a net profit of ₹10 crore and plans a cold-storage plant of ₹40 crore.
+
+| Decision | What the firm decides |
 |---|---|
-| Course | MMPC-014: Financial Management |
-| Term | June 2024 |
-| Time / Max. Marks | 3 hours / 100 (weightage 70%) |
-| Instructions | Attempt any **five** questions. All questions carry equal marks (20 each). |
+| Investment | Build the plant for ₹40 crore |
+| Financing | Loan ₹25 crore; equity ₹15 crore, including retained profit |
+| Dividend | Pay ₹4 crore and keep ₹6 crore |
 
-> All eight questions are answered for practice; in the exam, answer any five. Numerical answers have been checked with Python. Always attempt the numerical, because full marks are easy to score there.
+If it paid the whole profit as dividend, it would need ₹6 crore more from outside.
 
----
+### Conclusion
 
-## Q1. What is the nature and significance of 'Finance Function'? Discuss different financial decisions that are taken in a business organization.
+The finance function is not only record-keeping; it guides the whole business. Through the investment, financing and dividend decisions, it balances risk and return. Its final aim is to maximise the wealth of shareholders.
 
-**Meaning and nature of the finance function**
+> **मराठीत समजून घ्या:** शरीरात रक्त सगळ्या अवयवांपर्यंत पोहोचते, तसा कंपनीत पैसा सगळ्या विभागांपर्यंत पोहोचतो. शेतकऱ्याने बाजारातून आलेले पैसे वहीत लिहिणे हे रोजचे काम. पण विहीर खोदायची का, त्यासाठी कर्ज घ्यायचे का आणि यंदाच्या नफ्यातून घरखर्चाला किती द्यायचे, हे तीन मोठे निर्णय आहेत. कंपनीचा वित्त विभागही रोजची नोंद ठेवतो आणि असेच तीन मोठे निर्णय घेतो.
 
-The finance function is the managerial activity of **planning, raising, allocating and controlling** a firm's funds so that it earns adequate returns and maximises shareholders' wealth. It answers three questions:
-- How much money is needed?
-- Where should it be invested (asset mix)?
-- How should it be financed (financing mix)?
+<!-- -->
 
-Its nature:
-1. **Pervasive.** Every activity, whether production, marketing or HR, involves acquiring or using funds, so finance is linked to all functions.
-2. **Routine and managerial.**
-   - *Routine (clerical) functions:* supervising cash receipts and payments, safe custody of securities and documents, record-keeping and reporting, and handling the paperwork of new financing.
-   - *Managerial functions:* raising funds, deploying funds, managing surpluses and deficits, cost control and tax planning.
-3. **Shift from the traditional to the modern approach.**
-   - The traditional approach (up to the mid-1950s) dealt only with *procuring* funds and episodic events such as mergers and liquidations, seen from an outsider's viewpoint. It ignored working capital.
-   - The modern approach is analytical. It covers both raising and **efficient use** of funds through the investment, financing and dividend decisions (Van Horne).
-4. **Centralised.** Finance is usually controlled by top management through the CFO, Treasurer and Controller.
-5. **Value-oriented.** The goal is wealth maximisation. Value of the firm V = f(I, F, D).
+> **परीक्षेत लिहिताना:** (१) प्रश्नाचे तीन भाग आहेत: nature, significance आणि decisions. तिघांना वेगळी शीर्षके द्या. (२) V = f (I, F, D) आणि आकृती काढा. (३) नेहमीची चूक: routine आणि managerial कामे यांतील फरक न सांगणे.
 
-**Significance**
-- Finance is the "lifeblood" of business. No plan can be carried out without funds.
-- It ensures funds are available in the right amount, at the right time and at minimum cost.
-- It ensures funds are used profitably, which raises the firm's value.
-- It keeps the balance between liquidity and profitability, and between risk and return.
-- It supports planning and control through budgets, ratios and EVA.
-- It provides information to investors, lenders and regulators, and supports growth, expansion and survival.
+*📘 Source: Block 1, Unit 1 "Financial Management: An Introduction" — §1.1–1.4*
 
-**Financial decisions**
+## Q2. Define 'Risk'. Differentiate it with 'Uncertainty'. Briefly discuss the different sources of Risk. (धोका आणि अनिश्चितता यांतील फरक; धोका कुठून येतो) [20 marks]
 
-*A. Investment decision*: how funds are allocated to assets.
-- (i) **Capital budgeting:** long-term projects such as new plant, expansion or replacement. It involves estimating cash flows, assessing risk and comparing returns with the cost of capital (the hurdle rate). Methods used are NPV, IRR and PI. These decisions are large and irreversible.
-- (ii) **Liquidity (working capital) decision:** management of current assets (cash, inventory, receivables) to balance liquidity against profitability. Too little working capital means insolvency risk; too much means idle funds.
+> **In short:** Risk is the chance that the actual return differs from the expected return. In risk the probabilities are known; in uncertainty they are not. Risk comes from the market, the firm and the Government.
 
-*B. Financing decision*: the **capital structure**, i.e., the debt–equity mix that minimises the cost of capital and maximises the market value of equity. Debt is cheaper (interest is tax-deductible) but adds financial risk, so leverage, control, flexibility and market conditions must be weighed.
+### Introduction
 
-*C. Dividend decision*: how much profit to distribute and how much to retain. The optimum dividend policy maximises share value. It involves the payout ratio, stability of dividends, and forms such as cash dividend, bonus shares and buy-back. Relevant theories are Walter, Gordon and MM.
+Every money decision is about the future, and the future is never fully known. Sometimes we can measure the doubt, and sometimes we cannot. This is the difference between risk and uncertainty.
 
-*(Some authors add a fourth: the **liquidity decision** as a separate area, and **risk management**.)*
+### Definition of risk (अपेक्षेपेक्षा वेगळे घडण्याची शक्यता)
 
-**Inter-relationship.** The three decisions are interdependent. For example, a large investment programme needs more financing and may reduce dividends. The best combination of the three maximises the market price of the share.
+**Risk** is the possibility that the actual return on an investment will be different from the expected return, and mainly that it will be lower.
 
-**Conclusion.** The modern finance function is a central, decision-oriented activity. Through sound investment, financing and dividend decisions, it balances risk and return to maximise shareholders' wealth.
+- It is seen as the **variability of return** (मिळकत दरवेळी कमी-जास्त होणे).
+- It is measured by the standard deviation (आकडे सरासरीपासून किती दूर पसरले) and by beta (बाजार हलला की शेअर किती हलतो).
+- A government loan is almost free of risk, because its return is sure. A share is risky, because its return changes.
+- Most investors are **risk-averse** (शक्यतो धोका टाळणारे). They accept more risk only for a higher return.
 
-*Source: Block 1, Unit 1 – Financial Management: An Introduction (1.2–1.4).*
+### Difference between risk and uncertainty (शक्यता मोजता येणे आणि न येणे)
 
----
-
-## Q2. Define 'Risk'. Differentiate it with 'Uncertainty'. Briefly discuss the different sources of Risk.
-
-**Concept of investment risk.** In everyday language, risk means the possibility of an unwanted or adverse outcome. In investment, **risk is the variability of actual returns from expected returns**. It covers both the chance of a loss and the chance of earning *less than expected*.
-
-An investor buys an asset for an **anticipated return**. Risk is the possibility that the **realised return will differ** from it.
-- A **risk-free security** gives assured returns, usually backed by a sovereign guarantee. *Example:* a Government of India loan (12% GOI 2020), where interest and principal are certain.
-- A **risky asset** gives fluctuating returns. *Example:* TISCO debentures, which are protected by assets but still carry default risk. Equity shares are riskier still.
-
-**Key points**
-- Risk and return go together. Rational, **risk-averse** investors demand a higher expected return for taking higher risk: *Return = Risk-free rate + Risk premium*.
-- Investors differ in their attitude to risk:
-  - **risk-averse** (most small investors and most managers);
-  - **risk-neutral**;
-  - **risk-seeking** (speculators).
-- **Measurement:**
-  - Total risk is measured by the **variance or standard deviation** of returns. Other measures are range, semi-variance and mean absolute deviation.
-  - Systematic risk is measured by **beta**. The market's beta is 1; a stock with β = 1.5 tends to move 1.5 times the market.
-- **Evolution of the concept:**
-  - Early analysts judged risk by the amount of debt.
-  - Graham, Dodd and Cottle (1962) used the **margin of safety** (intrinsic value − market price): the bigger the margin, the lower the risk.
-  - Modern theory splits total risk into **systematic** and **unsystematic** components.
-
-**Risk vs uncertainty.** The terms are often used interchangeably, but they differ (Frank Knight's distinction):
+**Uncertainty** (काय होईल त्याची शक्यताही सांगता न येणे) means that we cannot give a probability to the results. The two words are often mixed up in daily talk.
 
 | Basis | Risk | Uncertainty |
 |---|---|---|
-| Knowledge of outcomes | Possible outcomes are known | Outcomes may not all be known |
-| Probabilities | **Probabilities can be assigned** (objectively from past data or subjectively) | **Probabilities are unknown** and cannot be estimated reliably |
-| Measurement | Measurable: expected value, standard deviation, beta | Not measurable statistically; handled by judgement and scenario thinking |
-| Management | Can be managed, priced, insured and diversified | Hard to insure or price; met with flexibility, reserves and contingency plans |
-| Example | Return on a share with a known historical distribution; probability of default from credit ratings | Effect of a new technology, a pandemic, war, or a sudden regulatory change |
+| Possible results | Known | May not all be known |
+| Probability | Known or can be estimated | Not known |
+| Measurement | Standard deviation, beta | Cannot be measured |
+| Based on | Past data and experience | Personal judgement |
+| Protection | Insurance or spreading of money | Caution and reserves |
+| Example | Throwing a dice; insurance | A new product in an untested market |
 
-Investors try to **maximise expected return within their risk tolerance**. The degree of risk depends on the features of the asset, the instrument and the mode of investment.
+*Table: Risk and uncertainty*
 
-**Sources of risk (Unit 3.3)**
+### Sources of risk (धोका निर्माण करणारी कारणे)
 
-1. **Market risk.** Variation in returns caused by changes in the market prices of investments, especially equity shares, even when the company's earnings do not change. It arises from investors' reactions to social, political, economic and firm-specific events and to **market psychology**. Prices rise in **bull** phases and fall in **bear** phases, broadly following the business cycle.
+```mermaid
+flowchart TD
+    A["Sources of risk"] --> B["Market"]
+    A --> C["Interest rate"]
+    A --> D["Inflation"]
+    A --> E["Business"]
+    A --> F["Financial"]
+    A --> G["Management"]
+    A --> H["Liquidity"]
+    A --> I["Regulatory, foreign"]
+```
 
-2. **Interest-rate risk.** Variation in return caused by changes in market interest rates. **Bond and debenture prices move inversely to interest rates.** When rates rise, existing fixed-income securities fall in price, and the required return on all assets rises. This also affects equity values indirectly.
+*Figure: Sources of risk (draw this in the exam)*
 
-3. **Inflation (purchasing-power) risk.** Uncertainty about the real purchasing power of future cash flows. If the nominal return equals the inflation rate, the real return is zero. If a share price doubles while the general price level quadruples, the investor is worse off (the "money illusion").
+1. **Market risk** (संपूर्ण बाजार पडल्याने होणारे नुकसान). Economic, political and social events change the mood of investors. Almost all shares rise in a bull phase and fall in a bear phase.
+2. **Interest-rate risk** (व्याजदर बदलला की रोख्याची किंमत बदलणे). Bond prices move opposite to interest rates. When rates rise, the prices of old bonds fall.
+3. **Inflation risk** (भाव वाढल्याने पैशाची खरी ताकद घटणे). The money returned buys fewer goods than before.
+4. **Business risk** (धंदाच नीट न चालण्याचा धोका). Demand, rivals, technology and the business cycle change the income of the firm.
+5. **Financial risk** (कर्ज असल्याने वाढणारा धोका). Debt brings fixed interest and instalments. If the firm cannot pay, it defaults.
+6. **Management risk** (चुकीच्या व्यवस्थापनामुळे होणारे नुकसान). Managers may ignore new technology or depend on one customer. Hired managers may also put their own benefits first.
+7. **Liquidity risk** (हवे तेव्हा योग्य भावाला विकता न येणे). The asset cannot be sold quickly without a price cut.
+8. **Social or regulatory risk.** New laws, price control or nationalisation can hurt a good business.
+9. **Foreign investment risk.** The exchange rate may change. A foreign government may refuse to pay its debt.
 
-4. **Business risk.** Variability in operating income caused by the firm's operating environment:
-   - government policy (e.g., a change in fertiliser subsidies);
-   - competition;
-   - technology;
-   - the business cycle (steel, autos and transport are cyclical).
-
-   Much of it can be reduced by diversifying across industries.
-
-5. **Financial risk.** Arises from using **debt** in the capital structure. Fixed interest increases the variability of equity earnings (leverage). Debt boosts returns in good times, but in bad times default can damage supplier, employee and customer confidence.
-
-6. **Management risk.** Return variability caused by management errors. Examples:
-   - ignoring product obsolescence;
-   - dependence on one customer;
-   - poor responses to litigation.
-
-   **Agency theory** adds a further cause: non-owner managers may pursue perks rather than shareholders' interests, and the price discount this causes is the **agency cost**.
-
-7. **Liquidity risk.** The inability to sell an asset quickly without a price concession. Cash is the most liquid asset, followed by government securities and blue chips. Shares of small, little-known companies may be illiquid.
-
-8. **Social or regulatory (political) risk.** Adverse legislation, price or rent controls, harsh regulation or nationalisation.
-
-9. **Other risks.** **Exchange-rate (monetary value) risk** and **political risk** on foreign investments: repudiation of debt by a new government, nationalisation, or inability to service debt.
-
-Further sources are **default (credit) risk**, **call risk** and **reinvestment risk**.
-
-**Classification: systematic vs unsystematic risk (Unit 3.4).** Market, interest-rate and inflation risks are **external and pervasive**. Business and financial risks are **internal** to a firm. So:
+### Systematic and unsystematic sources (टाळता न येणारा आणि टाळता येणारा धोका)
 
 **Total risk = Systematic risk + Unsystematic risk**
 
-| Basis | Systematic risk | Unsystematic risk |
-|---|---|---|
-| Meaning | Variability due to factors affecting **all firms** in the market | Variability due to **firm- or industry-specific** factors |
-| Diversifiable? | **No**: non-diversifiable, market risk | **Yes**: diversifiable, unique risk |
-| Control | Beyond the control of the firm | Can be controlled or reduced by the firm or by diversification |
-| Measured by | **Beta** (β) | Residual variance |
-| Rewarded? | Yes: investors demand a risk premium for it (CAPM: k = Rf + β(Rm − Rf)) | No: it can be diversified away at little cost, so the market does not pay for it |
-| Examples | Change in interest-rate policy; rise in corporate tax; deficit financing; inflation; restrictive credit policy of the central bank; FII outflows | Strike at the company; loss of a key R&D expert; a strong new competitor; loss of a big contract; a breakthrough innovation; shortage of the firm's raw material |
+- *Systematic risk* comes from the market, interest rates and inflation. It affects all firms and cannot be removed.
+- *Unsystematic risk* comes from one firm or industry, such as business, financial and management risk. **Diversification** (पैसा अनेक ठिकाणी विभागणे) can almost remove it.
 
-**Conclusion.** Risk is the possibility that actual returns will differ from expected returns. Unlike uncertainty, it can be measured and priced. It arises from many sources: market, interest rate, inflation, business, financial, management, liquidity and regulatory. Investors can diversify away the unsystematic part, so they demand compensation only for systematic risk.
+### Example
 
-Source: Block 1, Unit 3 – Risk and Return (3.1 Concept of Investment Risk; 3.2 Evolution of Risk Connotations; 3.3 Sources of Risk; 3.4 Types of Risk, Risk vs Uncertainty, Causes of Risk)
+*(Hypothetical)* Ashok can invest in Company A or Company B. Past data give these probabilities:
 
----
-
-## Q3. What is 'Valuation'? Why is it needed? Discuss the different types of Business Valuation Approaches.
-
-**Meaning of valuation.** Valuation is the process of estimating the **economic worth (intrinsic value)** of an asset, a security or a whole business. The basic principle is that **the value of an asset equals the present value of the cash flows it is expected to generate**, discounted at a rate that reflects their risk:
-
-V₀ = CF₁/(1 + r) + CF₂/(1 + r)² + … + CFₙ/(1 + r)ⁿ
-
-**Valuation of a firm** means estimating the value of the entire business:
-- **enterprise value** = value of equity + debt − cash; or
-- **equity value**, the value that belongs to shareholders.
-
-It is based on the firm's earning power, assets and market comparables. There is no single "correct" value. Each valuation depends on its purpose and circumstances, and should be:
-- fair and reasonable;
-- transparent;
-- unbiased;
-- realistic;
-- able to withstand critical scrutiny;
-- prepared by a multidisciplinary team;
-- supported by a thorough report.
-
-**Need for valuation**
-1. **Investment decisions.** Investors buy a security only if its **intrinsic value ≥ market price**. They compare the expected return with the required return.
-2. **Market prices are unreliable guides.** Stock-exchange prices change daily with demand and supply, and with sentiment from investors all over the world. Many companies and assets are **unlisted** and have no market price at all.
-3. **Mergers, acquisitions, demergers and takeovers:** fixing the purchase consideration and the **swap (exchange) ratio**.
-4. **Raising capital:** pricing IPOs and private placements, ESOPs, and valuing a start-up for venture capital.
-5. **Legal and regulatory requirements:**
-   - buy-backs;
-   - preferential allotment;
-   - FEMA pricing for share transfers between residents and non-residents;
-   - income-tax (fair market value);
-   - insolvency (fair value and liquidation value under the IBC);
-   - stamp duty and wealth or estate matters.
-6. **Protection of minority shareholders:** fair value in squeeze-outs, mergers and sell-offs.
-7. **Lending and collateral:** banks value assets and shares that are pledged.
-8. **Financial reporting:** fair-value accounting (Ind AS), impairment testing, purchase-price allocation.
-9. **Internal management:** measuring value creation (value-based management, EVA), strategic planning, divestment decisions.
-10. **Disputes and litigation:** partnership dissolution, family settlements, damages.
-
-**Different expressions of value (Unit 4.4)**
-
-| Concept | Meaning |
-|---|---|
-| **Fair market value** | The price at which a willing buyer and a willing seller would exchange, both informed and under no compulsion |
-| **Book value** | Net worth per the balance sheet: total assets − total liabilities, at historical cost |
-| **Intrinsic value** | PV of expected future earnings or cash flows at the required rate of return: the "true" economic worth |
-| **Replacement value** | Current cost of acquiring an equivalent new asset (differs from reproduction cost) |
-| **Liquidation value** | Net amount realised if the firm is closed and its assets sold piecemeal (orderly or forced) |
-| **Going-concern value** | Value of the business as an operating whole. If it is below liquidation value, the firm is "worth more dead than alive". |
-
-**Business valuation approaches (Unit 4.5)**
-
-**1. Income approach.** Value is the **present value of future benefits**.
-- **(a) Earnings capitalisation method.**
-  - How it works: sustainable (normalised) earnings are divided by a **capitalisation rate** (discount rate − sustainable growth rate): Value = Earnings ÷ (k − g).
-  - When to use: if current operations represent the future (a stable, mature business).
-  - Example: maintainable profit of ₹50 lakh, k = 15%, g = 5% gives Value = 50 ÷ 0.10 = ₹500 lakh.
-- **(b) Discounted cash flow (DCF) method.**
-  - How it works: forecast **free cash flows** after operating expenses, taxes, and investment in working capital and capital expenditure. Discount them at the cost of capital (WACC for the firm; cost of equity for equity), and add a **terminal value**.
-  - When to use: if future returns will differ from current operations (growth firms, start-ups, turnarounds).
-  - Example: what deposit at 8% will allow withdrawals of ₹5,000 in 3 years and ₹7,000 in 6 years? PV = 5,000 × 0.794 + 7,000 × 0.630 = ₹8,380.
-- The **dividend discount model** (e.g., Gordon: P₀ = D₁ ÷ (k − g)) is a related form for equity shares.
-- **Merits:** theoretically sound; uses time value and risk; values the future.
-- **Limitations:** very sensitive to forecasts, the discount rate and the terminal value.
-
-**2. Market approach (relative valuation).**
-- Based on the **principle of substitution**: the firm is valued by comparison with similar listed companies or recent transactions, using **multiples**:
-  - **P/E** (price ÷ earnings);
-  - **P/BV** (price ÷ book value);
-  - **EV/EBITDA**;
-  - EV/Sales;
-  - industry-specific multiples (EV per subscriber, per tonne of capacity).
-- *Example:* if comparable firms trade at 20 times earnings and the target earns ₹10 crore, its value ≈ ₹200 crore, adjusted for size, growth and risk.
-- **Used for:** listed-company comparisons, IPO pricing, closely held firms and real estate.
-- **Merits:** simple; reflects current market sentiment.
-- **Limitations:** truly comparable firms are hard to find; it imports market mispricing.
-
-**3. Asset approach (cost or net asset value approach).**
-- Also based on substitution: a buyer will not pay more than the cost of an equivalent substitute.
-- **Net Asset Value (NAV)** = fair (market or replacement) value of all assets − all liabilities. NAV per share = NAV ÷ number of shares.
-- Variants: **book value**, **replacement value** and **liquidation value**.
-- **Suitable for:**
-  - asset-heavy businesses (real estate, investment and holding companies, shipping);
-  - loss-making firms;
-  - liquidation.
-- **Limitations:** ignores earning power and intangibles such as goodwill and brand. There is subjectivity in choosing and valuing assets.
-
-| Approach | Basis | Best suited to |
-|---|---|---|
-| Income | PV of future earnings or cash flows | Going concerns with predictable cash flows |
-| Market | Multiples of comparable firms or transactions | Firms with good listed peers |
-| Asset | Fair value of net assets | Asset-intensive, holding or liquidating firms |
-
-In practice valuers often use **more than one approach** and take a weighted average or a range (e.g., in merger swap ratios).
-
-**Conclusion.** Valuation turns expected future benefits into a present worth. It is needed whenever ownership changes hands, capital is raised, or investment and regulatory decisions are made. The income, market and asset approaches look at the firm from different angles, and a sound valuation reconciles them.
-
-Source: Block 1, Unit 4 – Valuation of Securities (4.2 Genesis of Valuation; 4.3 Need for Valuation; 4.4 Various Expressions of Value; 4.5 Business Valuation Approaches – Income, Market, Asset; 4.8 General Valuation Framework)
-
----
-
-## Q4. What is the significance of Investment Decisions? Explain the payback method of investment appraisal with the help of a suitable example.
-
-**Investment decisions.** Investment (capital budgeting) decisions commit long-term funds to fixed assets and projects whose benefits come over several years. Examples:
-- **expansion** of capacity;
-- **diversification** (ITC into hotels, Philips into appliances);
-- **replacement or modernisation** of plant;
-- **R&D**;
-- buy, lease or rent decisions.
-
-**Significance of investment decisions (Units 6.1–6.2, 6.5)**
-1. **Long-term effect on profitability and growth.** They shape the firm's future earning capacity, cost structure and competitive position for many years.
-2. **Large amounts of funds.** They need heavy outlays, and capital is scarce, so funds must go to the most profitable uses.
-3. **Irreversibility.** Specialised assets cannot easily be sold without heavy loss, so a wrong decision is costly to reverse.
-4. **Risk.** Benefits arise in an uncertain future, so mistakes can threaten the firm's survival.
-5. **Effect on value.** Accepting positive-NPV projects increases shareholders' wealth. The investment decision is the most important determinant of firm value.
-6. **Link with financing.** Accepting a project depends on how it will be financed and on the cost of capital (the hurdle rate).
-7. **Achieving long-term goals.** Survival, expansion, market share, technological leadership, economies of scale, and cost reduction through replacement.
-8. **National importance.** Capital formation, employment and economic growth.
-
-Ezra Solomon says that good investment decisions need three things:
-- estimates of capital outlays and future earnings;
-- information on capital availability and cost;
-- proper criteria for selecting projects.
-
-**Payback period method**
-
-**Meaning.** The payback period (PBP) is the **number of years needed to recover the initial investment from the project's net cash inflows after tax** (CFAT, i.e., profit after tax + depreciation).
-
-**Calculation**
-- **Even cash flows:** PBP = Initial investment ÷ Annual CFAT.
-- **Uneven cash flows:** add up CFAT year by year (cumulative). PBP = years before full recovery + (unrecovered amount ÷ CFAT of the next year).
-
-**Decision rule**
-- Accept if PBP ≤ the target (standard) payback period set by management; otherwise reject.
-- Among alternatives, the **shorter** payback is preferred.
-
-**Example (IGNOU Illustration 6.2).** A project costs ₹5,00,000 and generates the following CFAT (₹ '000):
-
-| Year | CFAT | Cumulative CFAT | Unrecovered balance |
+| State of economy | Probability | Return of A | Return of B |
 |---|---|---|---|
-| 0 | (500) | (500) | 500 |
-| 1 | 185 | 185 | 315 |
-| 2 | 125 | 310 | 190 |
-| 3 | 140 | 450 | 50 |
-| 4 | 170 | 620 | – (recovered) |
-| 5 | 180 | 800 | |
+| Good | 0.5 | 14% | 30% |
+| Bad | 0.5 | 10% | −6% |
+| **Expected return** | | **12%** | **12%** |
+| **Standard deviation** | | **2%** | **18%** |
 
-₹4,50,000 is recovered in 3 years. The balance of ₹50,000 is recovered in year 4, out of that year's ₹1,70,000.
+*Working:* A = 0.5 × 14 + 0.5 × 10 = 12%. B = 0.5 × 30 + 0.5 × (−6) = 12%. Each return of A is 2 points away from 12, and each return of B is 18 points away.
 
-**PBP = 3 + 50 ÷ 170 = 3 + 0.29 = 3.29 years** (about 3 years 3.5 months).
+Both have the same expected return, but B is much riskier. This is **risk**, because the probabilities are known. Company C sells a new product and has no past data. Its result is a case of **uncertainty**.
 
-If the firm's target payback is 4 years, the project is **accepted**.
+### Conclusion
 
-**Even cash flow example.** A machine costs ₹1,00,000 and gives a CFAT of ₹25,000 a year for 6 years. PBP = 1,00,000 ÷ 25,000 = **4 years**.
+Risk can be measured, but uncertainty cannot. Risk comes from many sources, some outside the firm and some inside it. An investor should spread the money to reduce the avoidable part and ask for a fair return for the rest.
 
-**Merits**
-1. Simple to understand and calculate.
-2. Emphasises **liquidity**. Useful for firms short of cash, or where quick recovery is vital.
-3. A rough guard against **risk and obsolescence**. Distant cash flows are more uncertain, and payback favours early returns (useful in fast-changing industries).
-4. Uses cash flows rather than accounting profits.
+> **मराठीत समजून घ्या:** नाणे उडवले तर छापा किंवा काटा येणार आणि दोन्हींची शक्यता निम्मी-निम्मी; इथे निकाल माहीत नाही, पण शक्यता मोजता येते. हा धोका. गावात पहिल्यांदाच नवे पीक घेतले तर ते येईल का आणि भाव किती मिळेल, याचा कसलाच अनुभव नसतो; ही अनिश्चितता. विमा कंपनी जुन्या आकड्यांवरून पावसाच्या नुकसानीचा हप्ता ठरवते, पण अगदी नव्या गोष्टीचा विमा काढायला कचरते.
 
-**Limitations**
-1. **Ignores the time value of money.** ₹1 in year 3 is treated as equal to ₹1 in year 1. (The **discounted payback period** removes this defect.)
-2. **Ignores cash flows after the payback period**, so it is biased against long-gestation projects. In the example above, the year-5 inflow of ₹1,80,000 is ignored entirely.
-3. Does not measure **profitability** or the contribution to shareholders' wealth. It is a measure of capital recovery, not of return.
-4. The target payback period is chosen arbitrarily.
-5. It may conflict with NPV and IRR.
+<!-- -->
 
-**Conclusion.** Payback is a useful **first screen** and liquidity or risk indicator. Because it ignores time value and post-payback flows, it should be used together with DCF methods such as NPV, IRR and PI.
+> **परीक्षेत लिहिताना:** (१) risk आणि uncertainty चा तक्ता नक्की द्या; हा प्रश्नाचा वेगळा भाग आहे. (२) आठ स्रोतांची आकृती काढा आणि प्रत्येकी एक-दोन वाक्ये लिहा. (३) नेहमीची चूक: "risk म्हणजे तोटाच" असे लिहिणे. अपेक्षेपेक्षा वेगळा परतावा म्हणजे risk.
 
-Source: Block 2, Unit 6 – Investment Appraisal Methods (6.2 Need for Investment Decisions; 6.3 Factors; 6.4 Types of Proposals; 6.5 Appraisal Process; 6.6.1 Traditional Methods – Pay Back Period, Illustration 6.2)
+*📘 Source: Block 1, Unit 3 "Risk and Return" — §3.1, §3.3–3.4, §3.7*
 
----
+## Q3. What is 'Valuation'? Why is it needed? Discuss the different types of Business Valuation Approaches. (खरी किंमत म्हणजे काय, ती का आणि कोणत्या तीन मार्गांनी काढतात) [20 marks]
 
-## Q5. What is the significance of managing cash in an organization? Explain the different techniques of managing cash flows of an organization.
+> **In short:** Valuation is the estimate of what an asset or business is worth. It is needed because market prices are not fully reliable. The three approaches are income, market and asset.
 
-**Significance of cash management**
+### Introduction
 
-Cash is the most liquid current asset. It is needed to pay suppliers, wages, taxes and interest. Keynes gave three motives for holding cash:
-- **transaction** motive, for regular payments;
-- **precautionary** motive, for unexpected needs;
-- **speculative** motive, to exploit opportunities such as bulk purchases at low prices.
+A share may trade at ₹100 today and ₹90 tomorrow, though nothing has changed in the company. So the price does not always tell the worth. Valuation looks for that worth.
 
-Why it matters:
-1. **Liquidity and solvency.** Shortage of cash leads to default, loss of credit standing and even insolvency, even when the firm is profitable.
-2. **Profitability.** Excess cash earns nothing, so holding too much has an opportunity cost.
-3. **Optimal cash balance.** The aim is to minimise the total of **transaction costs** (from holding too little cash and repeatedly selling securities) and **opportunity costs** (from holding too much). This is similar to the inventory EOQ problem (Baumol). When cash flows are uncertain, upper and lower control limits are set (Miller–Orr): surplus above the upper limit is invested; at the lower limit, securities are sold.
-4. **Synchronisation of inflows and outflows**, using a cash budget.
-5. It lets the firm take cash discounts and meet emergencies, which builds the confidence of creditors and banks.
+### What is valuation (एखाद्या गोष्टीची खरी किंमत ठरवणे)
 
-**Techniques of managing cash flows**
+**Valuation** means estimating the worth of an asset, a security or a whole business. In finance, value is the present value (भविष्यातील पैशाची आजची किंमत) of the benefits expected in future.
 
-**(a) Speeding up collections** (reducing the float):
-- **Concentration banking:** transfer receipts from many collection centres to one main account quickly.
-- **Lock-box system:** customers send cheques to post boxes in their regions, which the local bank empties daily.
-- **Electronic payments:** encourage customers to pay through NEFT, RTGS, IMPS, UPI or NACH auto-debit, which removes cheque-clearing delays.
-- Prompt invoicing and despatch of bills.
+"Value" can have different meanings:
 
-**(b) Recovering dues (receivables management):**
-- a sound credit policy;
-- cash discounts for early payment (e.g., 2/10, net 30);
-- continuous follow-up and ageing analysis;
-- factoring or bill discounting;
-- TReDS for MSME receivables.
+- *Book value:* assets minus liabilities, as shown in the balance sheet.
+- *Fair market value:* the price on which a willing buyer and a willing seller agree.
+- *Intrinsic value* (कंपनीच्या कमाईवरून ठरणारी खरी किंमत): present value of future earnings.
+- *Liquidation value* (धंदा बंद करून सर्व विकल्यास मिळणारी रक्कम).
 
-**(c) Controlling disbursements (slowing payments legitimately):**
-- pay on the last day of the credit period and use trade credit, which is free finance;
-- centralise payments;
-- **cheque-book float / playing the float** (the time between issuing a cheque and its presentation);
-- schedule payroll and taxes carefully.
+### Why valuation is needed (किंमत कधी आणि का काढावी लागते)
 
-**(d) Investing idle cash balances:**
-- Surplus cash should be parked temporarily in **safe, short-maturity, marketable** instruments: treasury bills, commercial paper, certificates of deposit, liquid or overnight mutual funds, call-money or TREPS, and short-term bank deposits.
+1. **Market prices change daily.** Demand, supply and the mood of investors move them.
+2. **To buy or sell a share.** Buy when the value is more than the price.
+3. **To sell or buy a business.** Both sides need a fair price.
+4. **For mergers** (दोन कंपन्या एकत्र येणे). It decides how many shares each side gets.
+5. **To raise capital.** It helps to fix the issue price of new shares.
+6. **For unlisted companies.** They have no market price.
+7. **For tax and disputes.** The value must be supported by reasons.
 
-**(e) Investment criteria:**
-- freedom from **default risk**;
-- **short maturity**;
-- **marketability**, meaning the instrument can be sold quickly at a predictable price.
-- Yield is considered only after safety and liquidity.
+*(Points 3 to 7 are a brief addition to the book's text.)*
 
-**(f) Cash planning tools:**
-- a **cash budget** (receipts and payments method) to forecast surpluses and deficits;
-- a **cash flow statement**;
-- cash management services and sweep-in accounts offered by banks.
+### Business valuation approaches (धंद्याची किंमत काढण्याचे तीन मार्ग)
 
-**Conclusion.** Good cash management keeps cash "neither too much nor too little". Fast collection, controlled payments, short-term investment of surpluses and continuous cash budgeting together balance liquidity with profitability.
+```mermaid
+flowchart TD
+    A["Business valuation approaches"] --> B["Income approach"]
+    A --> C["Market approach"]
+    A --> D["Asset approach"]
+    B --> E["Capitalised earnings, DCF"]
+    C --> F["P/E, P/B, EV/EBITDA"]
+    D --> G["Net asset value"]
+```
 
-*Source: Block 2, Unit 7 – Management of Working Capital (7.13 Optimal Cash Balance; 7.14 Management of Cash Flows).*
+*Figure: Three approaches to business valuation (draw this in the exam)*
 
----
+#### 1. Income approach (धंदा पुढे किती कमावेल त्यावरून किंमत)
 
-## Q6. Compare and contrast financing of a firm through Equity shares and Debentures and bring out their relative advantages and disadvantages.
+The value depends on future income. There are two methods.
 
-**Equity shares.** Equity (ordinary) shares are the **ownership capital** of a company. Equity shareholders are the **residual owners**. They have an unrestricted claim on income and assets after all other claims have been met, and they hold the voting power, so they control the company. Equity is **permanent, "risk" capital**. There is no obligation to pay a fixed dividend, and the capital is not repaid during the company's life, except through a buy-back or on winding up. Investors who want cash sell their shares on the stock exchange.
+- **Earnings capitalisation method** (एका वर्षाच्या कमाईवरून पूर्ण धंद्याची किंमत). Value = Earnings ÷ Capitalisation rate, where Capitalisation rate = Discount rate − Growth rate. It suits a firm with steady earnings.
+- **Discounted cash flow (DCF) method** (पुढील सर्व रोकड आजच्या किमतीत आणणे). All future cash flows are forecast and discounted at the cost of capital. It suits a firm whose future will differ greatly from the present.
 
-**Debentures.** A debenture is a **document issued by a company acknowledging a debt**. Under the Companies Act, the term includes debenture stock, bonds and other debt securities. Debenture holders are **creditors**, not owners. They receive **fixed interest** whether or not the company earns a profit, and have no voting rights. They have priority over shareholders on liquidation. Debentures are usually **secured** by a charge on the company's assets, through a **debenture trustee** under a trust deed. They are **redeemable** after a fixed period. Variants include secured or unsecured, convertible or non-convertible, redeemable or irredeemable, zero-coupon and deep-discount.
+*Limit:* small changes in the forecast or the rate change the answer a lot.
 
-**Advantages and disadvantages to the company (Unit 9.3)**
+#### 2. Market approach (तशाच कंपन्या कितीला विकल्या त्यावरून किंमत)
 
-| | Equity shares | Debentures |
-|---|---|---|
-| **Advantages** | 1. **Permanent capital.** No repayment, except through a voluntary buy-back. | 1. Long-term funds with a **fixed maturity** that can be matched to the asset's life. |
-| | 2. **No fixed burden.** Dividends are paid only when earnings allow, which conserves cash in bad years. | 2. **Cheaper.** Lower risk to investors means a lower rate, and interest is **tax-deductible** (e.g., 10% debt costs 7% after 30% tax). |
-| | 3. **Increases debt capacity.** Lenders lend against the equity base. | 3. **No dilution of control.** Debenture holders have no vote. |
-| | 4. No charge on assets, so assets stay free for future borrowing. | 4. **Trading on equity.** If ROI is above the interest rate, EPS rises. |
-| | 5. Improves creditworthiness and solvency. | 5. Interest is fixed, so in inflation the real burden falls. Flexible through call or redemption options. |
-| **Disadvantages** | 1. **Highest cost of capital.** Higher risk, flotation costs, and dividends are not tax-deductible. | 1. **Fixed obligation.** Interest must be paid even in loss years, so they suit firms with stable earnings, not those with fluctuating earnings. |
-| | 2. Investors see equity as risky (residual claim, uncertain dividends), so higher returns must be offered. | 2. Raise **financial risk.** Default lets debenture holders sue, appoint a receiver or start insolvency proceedings. |
-| | 3. **Dilutes EPS.** New shares may not raise profits at once. | 3. **Assets mortgaged.** Secured debentures restrict further secured borrowing. |
-| | 4. **Dilutes promoters' control**, unless they subscribe proportionately or issue costlier non-voting shares. | 4. **Repayment burden** at maturity. A Debenture Redemption Reserve or sinking fund may be needed. |
-| | 5. Over-capitalisation risk; possible takeover threat. | 5. Restrictive covenants (dividend limits, debt ratios) reduce managerial freedom. |
+The firm is compared with similar listed firms or recent sales. The idea is the **principle of substitution** (तसेच दुसरे स्वस्त मिळत असेल तर जास्त न देणे). The ratios used are price to earnings (P/E), price to book value (P/B) and EV/EBITDA.
 
-**Comparison: equity shares vs debentures**
+*Limit:* no two firms are exactly alike, and the market itself may be wrong.
+
+#### 3. Asset approach (मालमत्ता वजा देणी करून किंमत)
+
+**Net asset value (NAV) = Fair value of assets − Liabilities**
+
+It suits firms that hold valuable assets, such as real-estate and investment companies.
+
+*Limit:* it ignores earning power and goodwill (नावलौकिकाची किंमत).
+
+### Comparison (कोणता मार्ग कधी वापरायचा)
+
+| Approach | Based on | Best for | Weak point |
+|---|---|---|---|
+| Income | Future earnings and cash flows | Running firms with fair forecasts | Depends on estimates |
+| Market | Prices of similar firms | Firms with good listed peers | No exact match |
+| Asset | Assets minus liabilities | Asset-rich firms, closing firms | Ignores earning power |
+
+*Table: Three valuation approaches compared*
+
+### Example
+
+**(a) Income approach by DCF** *(hypothetical)*. A small firm will give ₹10 lakh, ₹12 lakh and ₹14 lakh in the next three years. It can then be sold for ₹50 lakh. The discount rate is 10%.
+
+| Year | Cash flow (₹ lakh) | PV factor at 10% | Present value (₹ lakh) |
+|---|---|---|---|
+| 1 | 10 | 0.909 | 9.09 |
+| 2 | 12 | 0.826 | 9.91 |
+| 3 | 14 + 50 = 64 | 0.751 | 48.06 |
+| **Value** | | | **67.06** |
+
+**(b) Market approach** *(hypothetical)*. The EPS of a firm is ₹25, and similar firms sell at a P/E of 18. Value per share = 25 × 18 = **₹450**.
+
+**(c) Asset approach** *(hypothetical)*. Assets are ₹500 crore, liabilities are ₹300 crore, and there are 10 crore shares. NAV per share = (500 − 300) ÷ 10 = **₹20**.
+
+### Conclusion
+
+Valuation gives a reasoned estimate of worth where the market price is not enough. The three approaches look at future income, similar firms and present assets. A good valuer chooses the approach that suits the firm and checks it with another.
+
+> **मराठीत समजून घ्या:** शेतजमीन विकायची आहे. एक जण म्हणतो, "ही जमीन दरवर्षी किती उत्पन्न देईल ते पाहा." दुसरा म्हणतो, "शेजारची जमीन गेल्या वर्षी कितीला गेली ते पाहा." तिसरा म्हणतो, "विहीर, झाडे आणि गोठा यांची किंमत काढा आणि कर्ज वजा करा." हेच तीन मार्ग कंपनीसाठी वापरतात. कोणताच आकडा एकमेव बरोबर नसतो, म्हणून दोन मार्गांनी काढून ताळा पाहणे चांगले.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) व्याख्या, गरज आणि तीन मार्ग अशी तीन शीर्षके द्या. (२) प्रत्येक मार्गाला सूत्र आणि एक लहान गणित जोडा. (३) नेहमीची चूक: E-I-C प्रक्रिया लिहिणे. ती तीन पायऱ्यांची पद्धत वेगळी आहे; इथे income, market, asset हवे आहेत.
+
+*📘 Source: Block 1, Unit 4 "Valuation of Securities" — §4.1–4.5*
+
+## Q4. What is the significance of Investment Decisions? Explain the payback method of investment appraisal with the help of a suitable example. (प्रकल्पात पैसा लावण्याचे निर्णय का मोठे आणि पैसे कधी परत येतात) [20 marks]
+
+> **In short:** Investment decisions are important because they are large, long-term and hard to reverse. The payback method shows how many years a project takes to return the money invested.
+
+### Introduction
+
+A firm buys machines, builds plants and starts new products. Each such step locks up money for many years. So it must be tested before the money is spent.
+
+### Meaning of investment decision (दीर्घकालीन मालमत्तेत पैसा लावावा का हे ठरवणे)
+
+An **investment decision**, also called capital budgeting, is the decision to put long-term funds in a project that gives benefits over many years. The book gives four types:
+
+- **Expansion:** making more of the same product.
+- **Diversification** (वेगळ्या नव्या धंद्यात उतरणे): entering a new line.
+- **Replacement and modernisation:** changing old machines for new ones.
+- **Research and development:** finding better products and methods.
+
+### Significance of investment decisions (हे निर्णय कंपनीसाठी का मोठे)
+
+1. **Large amount.** They need huge funds, and funds are always limited.
+2. **Long-term effect.** They decide the costs, capacity and profit of the firm for many years.
+3. **Hard to reverse.** A special machine cannot be sold easily. A wrong decision brings a heavy loss.
+4. **High risk.** Benefits come in the future, which is not certain.
+5. **Growth and survival.** They help the firm to meet more demand, enter export markets and keep its market share.
+6. **Lower cost.** New technology cuts the cost of production and improves the efficiency of labour.
+7. **Effect on wealth.** A project that earns more than the cost of capital (पैसा वापरण्याचा किमान मोबदला) raises the value of the firm.
+
+### Payback method (घातलेले पैसे किती वर्षांत परत येतात)
+
+The **payback period** is the time needed to recover the full investment from the net cash flows of the project after tax. Cash flow after tax means profit after tax plus depreciation (घसारा — वापरामुळे दरवर्षी घटणारी किंमत).
+
+**Formulae**
+
+| Case | Formula |
+|---|---|
+| Equal cash flows every year | Payback = Investment ÷ Yearly cash flow |
+| Unequal cash flows | Payback = E + B ÷ C |
+
+*E = years before full recovery; B = balance still to be recovered; C = cash flow of the next year*
+
+**Decision rule:** a shorter payback is better. Management fixes a maximum period, and a project that takes longer is rejected.
+
+### Example 1: Equal cash flows
+
+*(Hypothetical)* A machine costs ₹1,00,000 and gives ₹25,000 every year for 6 years.
+
+Payback = 1,00,000 ÷ 25,000 = **4 years**
+
+### Example 2: Unequal cash flows
+
+*(From the book)* A project costs ₹5,00,000. Its cash flows after tax are:
+
+| Year | Cash flow (₹) | Cumulative cash flow (₹) | Still to recover (₹) |
+|---|---|---|---|
+| 1 | 1,85,000 | 1,85,000 | 3,15,000 |
+| 2 | 1,25,000 | 3,10,000 | 1,90,000 |
+| 3 | 1,40,000 | 4,50,000 | 50,000 |
+| 4 | 1,70,000 | 6,20,000 | Recovered in this year |
+| 5 | 1,80,000 | 8,00,000 | — |
+
+*Table: Cumulative cash flow*
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Balance after year 3 | Investment − Cumulative cash flow | 5,00,000 − 4,50,000 | ₹50,000 |
+| 2. Part of year 4 needed | B ÷ C | 50,000 ÷ 1,70,000 | 0.29 year |
+| 3. Payback period | E + B ÷ C | 3 + 0.29 | **3.29 years** |
+
+**Final answer:** the money comes back in about **3 years and 3½ months**. If the firm's limit is 4 years, the project is accepted.
+
+### Merits and limitations of payback (या पद्धतीचे गुण-दोष)
+
+| Merits | Limitations |
+|---|---|
+| Easy to calculate and understand | Ignores cash flows after the payback period |
+| Shows how soon cash returns | Ignores the time value of money (आजचा रुपया उद्याच्या रुपयापेक्षा मोलाचा) |
+| Useful where technology changes fast | Does not measure total profit |
+| Gives a rough check on risk | The maximum period is fixed by judgement |
+
+*Table: Merits and limitations of payback*
+
+The book shows the danger. Both these projects cost ₹7,00,000:
+
+| Project | Cash flows (₹ '000) | Payback | Total cash |
+|---|---|---|---|
+| A | 100, 200, 300, 400, 500 | 3.25 years | ₹15,00,000 |
+| B | 400, 300, 200, 100 | 2 years | ₹10,00,000 |
+
+Payback chooses B, though A gives ₹5,00,000 more. So payback should be a first test. The final decision should also use net present value (सर्व आवकीची आजची किंमत वजा खर्च).
+
+```mermaid
+flowchart LR
+    A["Estimate cash flows"] --> B["Add year by year"]
+    B --> C["Find recovery year"]
+    C --> D["Compute payback"]
+    D --> E["Compare with limit"]
+```
+
+*Figure: Steps in the payback method (draw this in the exam)*
+
+### Conclusion
+
+Investment decisions shape the future of a firm, so they need careful appraisal. Payback is simple and shows how soon the money returns. But it forgets the later cash and the time value of money, so it should be used with NPV.
+
+> **मराठीत समजून घ्या:** पिठाच्या गिरणीवाला दोन लाखांची दुसरी चक्की घेतो. तो पहिला प्रश्न विचारतो, "माझे दोन लाख किती वर्षांत सुटतील?" हीच परतफेडीची पद्धत. पण पैसे सुटल्यानंतर चक्की आणखी किती वर्षे कमाई देईल, हा प्रश्न ती विचारत नाही. एक चक्की दोन वर्षांत पैसे देते आणि मग बिघडते; दुसरी तीन वर्षे घेते, पण पुढे दहा वर्षे चालते. म्हणून फक्त या पद्धतीवर अवलंबून राहू नये.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) cumulative cash flow चा तक्ता आणि Payback = E + B ÷ C हे सूत्र द्या; उत्तर ३.२९ वर्षे. (२) significance साठी large, long-term, irreversible हे तीन शब्द नक्की लिहा. (३) नेहमीची चूक: B ला चौथ्या वर्षाऐवजी तिसऱ्या वर्षाच्या रोख आवकीने भागणे.
+
+*📘 Source: Block 2, Unit 6 "Investment Appraisal Methods" — §6.2, §6.4–6.5, §6.6.1*
+
+## Q5. What is the significance of managing cash in an organization? Explain the different techniques of managing cash flows of an organization. (रोख का सांभाळायची; पैसे लवकर मिळवणे आणि वेळेवर देणे) [20 marks]
+
+> **In short:** Cash must be neither too little nor too much. A firm manages it by collecting early, recovering dues, paying on the last allowed day and investing spare cash safely.
+
+### Introduction
+
+A firm may show a good profit and still fail to pay wages, because its money is stuck with customers. Profit is not cash. So cash needs separate care.
+
+### Meaning of cash management (रोख किती ठेवायची आणि कशी वापरायची)
+
+**Cash management** means getting the most benefit from cash at the least cost. It covers the cash coming in, the cash going out and the balance kept in between.
+
+**Closing balance = Opening balance + Receipts − Payments**
+
+### Significance of managing cash (रोख सांभाळणे का महत्त्वाचे)
+
+1. **Daily payments.** Wages, material and bills need cash on time.
+2. **Good name.** Timely payment keeps suppliers and banks happy.
+3. **Discounts and chances.** A firm with cash can take a cash discount (लवकर पैसे दिल्यास मिळणारी सूट) or a sudden good offer.
+4. **Safety.** Cash helps the firm to face strikes, a fall in sales and other shocks.
+5. **Avoids idle money.** Extra cash earns nothing. It could have earned interest elsewhere. This loss is the **opportunity cost** (सोडलेल्या पर्यायातून मिळाले असते ते).
+6. **Less borrowing.** Good control of cash reduces short-term loans and interest.
+
+So the firm looks for the **optimal cash balance** (ना जास्त ना कमी, योग्य रोख). At this level, the total of two costs is the lowest:
+
+| Too little cash | Too much cash |
+|---|---|
+| Securities must be sold often, at a cost | Interest is lost |
+| Payments are delayed | Money lies idle |
+| Discounts are lost | Overall return falls |
+
+*Table: Cost of wrong cash balance*
+
+### Techniques of managing cash flows (पैसे सांभाळण्याचे पाच मार्ग)
+
+```mermaid
+flowchart TD
+    A["Managing cash flows"] --> B["Speed up collections"]
+    A --> C["Recover dues"]
+    A --> D["Control payments"]
+    A --> E["Invest idle cash"]
+    A --> F["Investment criteria"]
+```
+
+*Figure: Techniques of managing cash flows (draw this in the exam)*
+
+**1. Speeding up collections** (विक्री झाल्यावर पैसे लवकर मिळवणे)
+
+- Keep the time between sale and receipt as short as possible.
+- Bring all collections quickly into one main account.
+- Use a **lock-box system** (ग्राहकांनी चेक जवळच्या पेटीत टाकणे आणि बँकेने रोज उचलणे). The local bank picks up cheques daily.
+- Ask customers to pay by NEFT, RTGS or IMPS. The money then reaches the bank very quickly.
+
+**2. Recovering dues**
+
+- Do not let the bills of customers become overdue.
+- Offer a cash discount for early payment.
+- Remind customers regularly.
+
+**3. Controlling payments** (देणी वेळेवर, पण शेवटच्या दिवशी देणे)
+
+- Pay suppliers on the last day of the agreed credit period. Their credit is free finance.
+- Do not delay beyond that day, because the firm's name will suffer.
+- Some firms use the **cheque float** (चेक दिल्यापासून खात्यातून पैसे जाईपर्यंतचे दिवस).
+
+**4. Investing idle cash**
+
+- Put spare cash in short-term securities, so that it earns some income.
+- Keep enough ready cash, because needs cannot be forecast perfectly.
+
+**5. Using the right investment criteria**
+
+Choose an investment that is:
+
+- free from default risk (पैसे बुडण्याचा धोका);
+- of short maturity;
+- easy to sell quickly at a known price.
+
+A 91-day Treasury Bill meets all three conditions.
+
+When cash flows are not regular, the firm can fix an upper and a lower limit. If cash crosses the upper limit, it invests the extra. If cash falls to the lower limit, it sells some securities.
+
+### Example: a simple cash budget
+
+*(Hypothetical)* A **cash budget** (पुढील महिन्यांत किती रोख येणार-जाणार याचा अंदाज) shows the position in advance. The firm wants to keep at least ₹50,000.
+
+| Month | Opening (₹) | Receipts (₹) | Payments (₹) | Closing (₹) | Action |
+|---|---|---|---|---|---|
+| April | 1,00,000 | 3,00,000 | 3,50,000 | 50,000 | None |
+| May | 50,000 | 4,00,000 | 3,20,000 | 1,30,000 | Invest ₹80,000 for a short time |
+| June | 1,30,000 | 2,50,000 | 3,40,000 | 40,000 | Short by ₹10,000: sell some securities |
+
+*Table: Cash budget for three months (June assumes that the amount invested in May has come back)*
+
+The manager knows in April itself that June will be tight. He can ask customers to pay earlier.
+
+### Conclusion
+
+Cash is the most liquid asset, but idle cash earns nothing. A firm should collect early, pay on time but not early, and invest what is spare. In this way it stays both safe and profitable.
+
+> **मराठीत समजून घ्या:** महिन्याचा पगार आला की घरात आपण काय करतो? भाडे आणि वीज बिल यांची रक्कम बाजूला ठेवतो, कोणाकडून पैसे यायचे असतील तर आठवण करतो, बिल शेवटच्या तारखेला भरतो आणि उरलेली रक्कम बँकेत ठेवतो. सगळी रोख घरात ठेवली तर व्याज बुडते; अजिबात ठेवली नाही तर अडचणीत उसने मागावे लागतात. कंपनीही मोठ्या प्रमाणावर अगदी हेच करते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) पाच मार्गांची आकृती काढा आणि lock-box, NEFT/RTGS, cheque float ही नावे लिहा. (२) तीन महिन्यांचे छोटे cash budget द्या. (३) नेहमीची चूक: "देणी जितकी उशिरा तितके चांगले" असे लिहिणे. ठरलेल्या मुदतीच्या शेवटच्या दिवशी द्यायची, त्यानंतर नाही.
+
+*📘 Source: Block 2, Unit 7 "Management of Working Capital" — §7.6, §7.13–7.14*
+
+## Q6. Compare and contrast financing of a firm through Equity shares and Debentures and bring out their relative advantages and disadvantages. (मालकीचे शेअर विकणे की ठरलेल्या व्याजाचे कर्ज घेणे) [20 marks]
+
+> **In short:** Equity shareholders are owners, and debenture holders are lenders. Equity is permanent and safe for the firm but costly. Debentures are cheaper and keep control, but interest must always be paid.
+
+### Introduction
+
+A firm needs long-term money for land, plant and growth. It can sell a share in ownership, or it can borrow. Equity shares and debentures are the main examples of these two ways.
+
+### Equity shares (मालकीचा वाटा देऊन मिळवलेले भांडवल)
+
+**Equity shares** are shares in the ownership of a company. The holders are **residual owners** (सर्वांची देणी दिल्यावर उरलेले ज्यांचे ते). They get what is left after all others are paid. They have voting rights and so control the company. Since they take the highest risk, equity is also called risk capital.
+
+### Debentures (ठरलेल्या व्याजावर घेतलेल्या कर्जाचा लेखी पुरावा)
+
+A **debenture** is a document issued by a company as evidence of its debt. The holders are creditors, not owners. They get fixed interest whether the company earns profit or not. A debenture is usually secured by a charge on assets (कर्जासाठी मालमत्ता तारण). A **debenture trustee** (कर्ज देणाऱ्यांच्या हिताची काळजी घेणारी संस्था) protects the holders.
+
+```mermaid
+flowchart TD
+    A["Long-term finance"] --> B["Equity shares"]
+    A --> C["Debentures"]
+    B --> D["Owner: dividend, vote"]
+    C --> E["Lender: interest, no vote"]
+```
+
+*Figure: Two ways of raising long-term finance (draw this in the exam)*
+
+### Similarities (दोन्हींतील साम्य)
+
+- Both are securities that a company can sell in the capital market (अनेक वर्षांसाठी पैसा उभारण्याचा बाजार).
+- Both give long-term money.
+- Both can be listed and traded on a stock exchange.
+
+### Differences (दोन्हींतील फरक)
 
 | Basis | Equity shares | Debentures |
 |---|---|---|
-| Status of holder | Owner (member) | Creditor (lender) |
-| Return | Dividend, variable and not obligatory | Interest, fixed and obligatory |
-| Payment out of | Profits after tax (appropriation) | A charge against profit, paid even in a loss year |
-| Tax treatment for the company | Dividend not deductible | Interest deductible (tax shield) |
-| Voting rights / control | Yes; control the company | No voting rights |
-| Security | Unsecured; residual claim | Usually secured by a charge on assets |
-| Repayment | Not repayable (permanent), except buy-back or winding up | Redeemable after a fixed period |
-| Priority on liquidation | Last | Before shareholders |
-| Risk to investor | High | Low |
-| Cost to company | Highest | Lowest |
-| Effect on financial risk | Reduces it (cushion for lenders) | Increases it (fixed charges) |
-| Convertibility | Not applicable | May be convertible into equity |
-| Suitable for | New or risky ventures; firms with unstable earnings; long-gestation projects | Established firms with stable earnings and good assets |
+| Holder is | Owner | Creditor |
+| Return | Dividend; not fixed, not compulsory | Interest; fixed and compulsory |
+| Tax | Dividend does not save tax | Interest saves tax |
+| Repayment | Not repaid while the firm runs | Repaid on the due date |
+| Voting right | Yes | No |
+| On closing of the firm | Paid last | Paid before shareholders |
+| Security | None | Usually a charge on assets |
+| Cost to the firm | Highest | Lower |
+| Risk to the firm | Low | High |
+| Risk to the investor | High | Low |
 
-**Which to choose.** This depends on the expected return compared with the cost of debt, the stability of earnings, the existing debt level and debt capacity, the desire to keep control, tax rates, and market conditions. Most firms use a **balanced mix**, aiming at the capital structure that minimises the overall cost of capital and maximises value (Unit 10).
+*Table: Equity shares and debentures compared*
 
-Source: Block 3, Unit 9 – Sources of Finance (9.3.1 Equity Capital; 9.3.3 Debentures); Unit 10 – Capital Structure
+### Relative advantages and disadvantages (एकमेकांच्या तुलनेत फायदे-तोटे)
 
----
+#### Equity shares
 
-## Q7. Why is dividend decision important for a company? Briefly explain the Relevance Theories of Dividend.
+*Advantages*
 
-**Dividend decision.** A **dividend** is the part of a company's profits distributed to shareholders. The **dividend decision** is how to split earnings available to equity shareholders between:
-- **dividends**, paid out now; and
-- **retained earnings**, ploughed back as an internal source of finance.
+1. It is **permanent capital**. It need not be repaid.
+2. No fixed burden. The firm can skip dividend in a bad year.
+3. It raises the firm's **debt capacity** (कंपनीला किती कर्ज मिळू व झेपू शकते).
 
-EPS = DPS + retained earnings per share. The **payout ratio** is DPS ÷ EPS. It is one of the three major financial decisions, alongside investment and financing, and is closely linked to the financing decision. In a company, the Board recommends the dividend and the shareholders approve it at the AGM.
+*Disadvantages*
 
-**Why the dividend decision is important**
-1. **Effect on the value of the firm and share price.** Relevance theorists argue that dividend policy affects market value and the cost of capital: V = f(I, F, D, T, f).
-2. **Source of finance.** Retained earnings are the cheapest and most convenient source of finance. There are no flotation costs and no dilution of control. A high payout means more reliance on costly external funds.
-3. **Shareholders' expectations.** Many investors (retired people, institutions) need regular income. Dividends also give a **return to owners** for the risk they bear.
-4. **Signalling (information content).** A change in dividends signals management's view of future earnings. A cut is read as bad news, an increase as good news. Stable dividends build confidence and support the share price.
-5. **Growth versus income trade-off.** Retaining profits finances growth and future capital gains, while paying them out gives current income. The right balance maximises wealth.
-6. **Liquidity and solvency.** Dividends need cash. Over-distribution can strain working capital and debt servicing.
-7. **Control.** Low retention may force new equity issues, diluting control.
-8. **Creditworthiness and market access.** A record of stable dividends improves the company's image and its access to capital markets. "Efficient management of income ... strengthens the financial position, helps withstand fluctuations, enlists shareholder support and facilitates raising funds."
-9. **Legal and tax implications.** Companies Act rules on paying dividends out of profits (Section 123); dividends are taxable in the hands of shareholders (since 2020).
-10. **Conflicting interests** of directors, employees, shareholders, debenture holders and lenders, and among shareholders themselves (income versus growth), must be balanced. That is why a **stable, long-term policy** is preferred to ad hoc decisions.
+1. It is the costliest source. Investors want a higher return, and dividend does not save tax.
+2. More shares may reduce the EPS (एका शेअरमागे किती नफा).
+3. It may weaken the promoters' control.
+4. The cost of issue is higher.
 
-**Relevance vs irrelevance.** Theories of dividend fall into two groups:
-- **relevance theories** (Traditional, Walter, Gordon): dividend policy affects the value of the firm;
-- **irrelevance theory** (Modigliani–Miller): it does not.
+#### Debentures
 
-"Relevance of dividend" means that **the market price of the share, and so shareholders' wealth, changes with the dividend payout**. The optimal policy is then the one that maximises share price.
+*Advantages*
 
-### Traditional theory (Graham and Dodd)
-"The stock market is overwhelmingly in favour of liberal dividends as against niggardly dividends." Investors value current dividends more than uncertain future capital gains, so higher payout means a higher share price.
+1. Interest saves tax, so the real cost is low.
+2. Holders have no vote, so control is safe.
+3. In good years, the extra profit goes to shareholders. This is **trading on equity** (कर्जाच्या आधाराने मालकांचा नफा वाढवणे).
+4. Careful investors like them, because interest is fixed and there is security.
 
-**P = m (D + E/3)**, where P = market price, D = DPS, E = EPS and m = multiplier.
+*Disadvantages*
 
-Since E = D + R (retained earnings per share), P = m(4D/3 + R/3). Dividends carry **four times** the weight of retained earnings.
+1. Interest must be paid even in a loss year.
+2. The money must be repaid on the due date.
+3. Assets are tied up, so further borrowing becomes difficult.
+4. If the firm does not pay, holders can take legal action.
 
-*Example:* m = 10, E = ₹12.
-- D = ₹8: P = 10 × (8 + 4) = ₹120.
-- D = ₹4: P = 10 × (4 + 4) = ₹80.
+### Example
 
-**Limitation:** the weights are subjective and not derived objectively.
+*(Hypothetical)* A company needs ₹10,00,000. It can issue 1,00,000 shares of ₹10. Or it can issue 50,000 shares of ₹10 and 10% debentures of ₹5,00,000. The tax rate is 30%.
 
-### Walter's Model (James E. Walter)
-The choice between dividend and retention depends on the firm's **return on investment (r)** compared with its **cost of capital (k)**.
+| Particulars (₹) | Good year: all equity | Good year: half debt | Bad year: all equity | Bad year: half debt |
+|---|---|---|---|---|
+| EBIT (व्याज व कर यांच्या आधीची कमाई) | 2,00,000 | 2,00,000 | 50,000 | 50,000 |
+| Less: Interest | – | 50,000 | – | 50,000 |
+| Profit before tax | 2,00,000 | 1,50,000 | 50,000 | 0 |
+| Less: Tax at 30% | 60,000 | 45,000 | 15,000 | 0 |
+| Profit after tax | 1,40,000 | 1,05,000 | 35,000 | 0 |
+| Number of shares | 1,00,000 | 50,000 | 1,00,000 | 50,000 |
+| **EPS (₹)** | **1.40** | **2.10** | **0.35** | **0** |
 
-**Assumptions**
-- Investment is financed only from retained earnings; there is no external finance.
-- r and k are constant.
-- Earnings are either fully distributed or reinvested.
-- EPS and DPS are constant.
-- The firm has an infinite life.
+*Table: Debentures raise EPS in a good year and hurt it in a bad year*
 
-**Formula**
+### Which one to choose (कोणत्या स्थितीत काय निवडायचे)
 
-P = [D + (E − D) r/k] ÷ k
+- *Steady profit, strong assets, wish to keep control:* debentures.
+- *New firm, changing profit, already high debt:* equity.
+- Most firms use a balanced mix of both.
 
-**Example (IGNOU Illustration 12.2):** E = ₹5, D = ₹3, r = 15%, k = 10%.
-P = [3 + 2 × (0.15/0.10)] ÷ 0.10 = (3 + 3) ÷ 0.10 = **₹60**.
-At D = ₹5, P = ₹50. At D = 0, P = 5 × 1.5 ÷ 0.10 = **₹75**.
-So for a growth firm, retention increases value.
+### Conclusion
 
-| Firm | Condition | Optimum payout |
+Equity gives safety to the firm, and debentures give a lower cost and tax saving. Neither is best in every case. The right mix depends on the steadiness of profit, the risk the firm can bear and the need for control.
+
+> **मराठीत समजून घ्या:** हॉटेल वाढवायला पैसे हवेत. मित्राला भागीदार केले तर हप्ता नाही, पण नफा कायम वाटावा लागतो आणि निर्णयही त्याला विचारून घ्यावे लागतात. बँकेचे कर्ज घेतले तर मालकी आपलीच राहते आणि व्याज दिल्यावर उरलेला सगळा नफा आपला. पण पावसाळ्यात गिऱ्हाईक नसले तरी हप्ता चुकत नाही. भागीदार म्हणजे भागधारक, आणि बँक म्हणजे कर्जरोखे घेणारा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) "Compare and contrast" म्हणजे साम्य आणि फरक दोन्ही; दहा मुद्द्यांचा तक्ता द्या. (२) फायदे-तोटे दोघांचे वेगळे लिहा आणि EPS चे छोटे गणित द्या. (३) नेहमीची चूक: "debentures वर dividend मिळतो" असे लिहिणे. त्यांवर ठरलेले व्याज मिळते.
+
+*📘 Source: Block 3, Unit 9 "Sources of Finance" — §9.3.1, §9.3.3; Unit 10 "Capital Structure" — §10.4*
+
+## Q7. Why is dividend decision important for a company? Briefly explain the Relevance Theories of Dividend. (नफा वाटण्याचा निर्णय शेअरची किंमत बदलतो असे मानणारे तीन सिद्धांत) [20 marks]
+
+> **In short:** The dividend decision affects growth funds, shareholders' trust and share price. Relevance theories by Graham and Dodd, Walter, and Gordon say that dividend policy changes the value of the firm.
+
+### Introduction
+
+A company earns profit and must choose: pay it out or keep it. Does this choice change the share price? Three well-known theories say "yes". They are called relevance theories.
+
+### Importance of the dividend decision (हा निर्णय कंपनीसाठी का मोठा आहे)
+
+1. It is one of the three main financial decisions, with investment and financing.
+2. It is also a financing decision. Profit kept back is an internal source of funds (कंपनीतूनच मिळणारा पैसा).
+3. A fair and steady dividend keeps shareholders loyal and builds a good image.
+4. It makes it easier to raise money in the market later.
+5. Dividend is paid in cash, so it affects the liquidity of the firm.
+6. It may change the value of the firm and the cost of capital (पैसा वापरण्याचा किमान मोबदला).
+
+### Meaning of relevance (लाभांशामुळे शेअरची किंमत बदलते असे मानणे)
+
+**Relevance theories** say that the dividend policy affects the market price of the share. So a right policy can raise the wealth of shareholders. The opposite view is the irrelevance theory of Modigliani and Miller.
+
+```mermaid
+flowchart TD
+    A["Relevance theories"] --> B["Traditional: Graham, Dodd"]
+    A --> C["Walter's model"]
+    A --> D["Gordon's model"]
+```
+
+*Figure: Relevance theories of dividend (draw this in the exam)*
+
+### 1. Traditional theory: Graham and Dodd (जास्त लाभांश म्हणजे शेअरला जास्त भाव)
+
+They say that the share market likes liberal dividends. Investors value a rupee of dividend today more than a rupee of future gain.
+
+**P = M × (D + E ÷ 3)**
+
+where P = share price, M = multiplier (गुणक), D = dividend per share and E = earnings per share. In this formula, a rupee paid as dividend has four times the weight of a rupee retained.
+
+*Example:* E = ₹12 and M = 8. If D = ₹6, P = 8 × (6 + 4) = **₹80**. If D = ₹9, P = 8 × (9 + 4) = **₹104**.
+
+*Limit:* the weights come from personal judgement, not from data.
+
+### 2. Walter's model (कंपनी जास्त कमावते की भागधारक, यावरून निर्णय)
+
+James E. Walter compares two rates: **r**, the return that the firm earns on its investment, and **k**, the return that shareholders want.
+
+**P = [D + (E − D) × r ÷ k] ÷ k**
+
+*Main assumptions:* all new investment comes from retained earnings; r and k are constant; the firm has a very long life.
+
+*Example (from the book):* E = ₹5 and k = 10%.
+
+| Dividend | Growth firm, r = 15% | Normal firm, r = 10% | Declining firm, r = 7.5% |
+|---|---|---|---|
+| ₹0 (0%) | **₹75** | ₹50 | ₹37.50 |
+| ₹3 (60%) | ₹60 | ₹50 | ₹45 |
+| ₹5 (100%) | ₹50 | ₹50 | **₹50** |
+
+*Table: Share price under Walter's model*
+
+*Working of one figure:* D = ₹3, r = 15%. P = [3 + (5 − 3) × 0.15 ÷ 0.10] ÷ 0.10 = (3 + 3) ÷ 0.10 = ₹60.
+
+| Type of firm | Relation | Best policy |
 |---|---|---|
-| Growth | r > k | 0% (retain all) |
-| Normal | r = k | Irrelevant |
-| Declining | r < k | 100% |
+| Growth firm | r > k | Retain all; 0% payout |
+| Normal firm | r = k | Any payout; no effect |
+| Declining firm | r < k | Pay all; 100% payout |
 
-**Criticism:** the model assumes no external financing and constant r and k, and it ignores risk.
+*Limits:* the firm cannot use outside finance, and r and k do not stay constant in real life.
 
-### Gordon's Model (Myron Gordon, dividend capitalisation model)
-The value of a share equals the present value of an infinite stream of growing dividends.
+### 3. Gordon's model (शेअरची किंमत म्हणजे भावी लाभांशांची आजची किंमत)
 
-**Assumptions**
-- The firm is all-equity.
-- Only retained earnings finance growth.
-- r and k are constant, and k > g.
-- The retention ratio b is constant.
-- Growth g = br.
-- There are no taxes, and the firm is perpetual.
+Myron Gordon says that the share price is the present value of all future dividends.
 
-**Formula**
+**P₀ = E₁ × (1 − b) ÷ (k − br)**
 
-P₀ = E₁(1 − b) ÷ (k − br)
+where E₁ = next year's earnings per share, b = retention ratio (नफ्याचा किती भाग कंपनीत ठेवला), 1 − b = payout ratio and br = growth rate. The firm has no debt, r and k are constant, and k must be more than br.
 
-**Example (IGNOU Table 12.2):** EPS = ₹12, k = 12%, payout 30% (b = 0.7).
-- Growth firm, r = 16%: g = 0.7 × 0.16 = 0.112. P = 12 × 0.3 ÷ (0.12 − 0.112) = 3.6 ÷ 0.008 = **₹450**.
-- Normal firm, r = 12%: g = 0.084. P = 3.6 ÷ 0.036 = **₹100** (the same at every payout).
-- Declining firm, r = 9%: g = 0.063. P = 3.6 ÷ 0.057 = **₹63**. At 90% payout the price rises to ₹97.
+*Example (from the book):* E₁ = ₹12, k = 12% and payout = 30%, so b = 0.70.
 
-The conclusions are the same as Walter's. Gordon adds the **"bird-in-hand" argument**: uncertainty grows with time, so investors discount distant dividends at a higher rate and prefer current dividends. On this argument, dividends matter even when r = k.
+| Firm | br | Working | Price |
+|---|---|---|---|
+| Growth, r = 16% | 0.112 | 3.60 ÷ (0.12 − 0.112) | **₹450** |
+| Normal, r = 12% | 0.084 | 3.60 ÷ (0.12 − 0.084) | **₹100** |
+| Declining, r = 9% | 0.063 | 3.60 ÷ (0.12 − 0.063) | **₹63.16** |
 
-**Note on irrelevance.** Modigliani and Miller (1961) argue that, in perfect capital markets with no taxes or flotation costs, dividend policy does not affect value: a dividend is offset exactly by a fall in the ex-dividend price. Real-world imperfections (taxes, flotation costs, information content and clientele effects) are why the relevance theories remain important in practice.
+The rule is the same as Walter's. Gordon adds the **bird-in-hand argument** (आजचा खात्रीचा लाभांश उद्याच्या आशेपेक्षा बरा). Future dividends are uncertain, so investors prefer dividend now. For this reason, dividend matters even for a normal firm.
 
-Source: Block 4, Unit 12 – Dividend Theories (12.1 Introduction; 12.2 Theories of Dividend; 12.3 Relevance Theories – Traditional, Walter's Model, Gordon's Model; 12.4 MM Irrelevance Theory); Unit 13 – Dividend Policies (13.1)
+*Limits:* no outside finance, no tax, and constant r and k are not realistic.
 
----
+### Comparison (तिन्ही सिद्धांत एका दृष्टीत)
 
-## Q8. Why do companies go for 'Restructuring'? Discuss the provisions of Companies Act, 2013 with regard to Buyback of Shares.
+| Point | Traditional | Walter | Gordon |
+|---|---|---|---|
+| Main idea | Market likes high dividend | Compare r and k | Present value of dividends |
+| High payout is | Always better | Better only if r < k | Better if r < k; early dividend is safer |
+| Special point | Weight of 4 to 1 | Payout of 0% or 100% | Bird-in-hand |
 
-**Meaning.** Corporate restructuring is "the sum of actions taken by a business in the process of redefining itself either to pursue value maximisation or to keep off the impending decline" (IGNOU). It covers changes in business portfolio, ownership, capital or financial structure, and organisation. Examples: acquisitions, mergers, demergers, divestitures, buy-backs and debt restructuring.
+*Table: Three relevance theories*
 
-**Reasons for restructuring**
-1. **To seize growth opportunities** in an expanding economy, using cash surpluses and market standing.
-2. **Government policy changes**, such as the 1991 reforms, de-licensing, FDI liberalisation and disinvestment policy.
-3. **Technological advances**, for example in biotech, pharma and telecom (spectrum, 4G/5G).
-4. **Market power and consolidation:** telecom moved from about 15 players to 3–4.
-5. **Managerial efficiency:** creating conglomerates or splitting groups into focused units, and changes in ownership (e.g., the Reliance split after Dhirubhai Ambani).
-6. **Threat from new business models**, such as start-ups and digital platforms, prompting tie-ups.
-7. **Financial distress:** recessions (e.g., COVID-19), heavy debt, pressure from creditors (CDR, IBC), wiping out accumulated losses, correcting over-capitalisation.
-8. **Synergy:** economies of scale and scope, refocusing on core competence, tax benefits, access to new markets and technology, and diversification of risk.
-9. **Returning surplus cash and signalling undervaluation** (buy-backs), and improving EPS and ROE.
+### Conclusion
 
-### Provisions of the Companies Act, 2013 on buy-back of shares
+The dividend decision matters because it links the income of shareholders with the growth of the firm. Relevance theories tell the manager to compare r with k before deciding. In practice, he must also look at cash, tax and the wishes of shareholders.
 
-**Buy-back** is the purchase by a company of its **own shares** from existing shareholders, which reduces the number of shares outstanding. Shareholders get an exit, usually at a price above the market price.
+> **मराठीत समजून घ्या:** मुलगा धंदा करतो आणि दरवर्षी वडिलांना नफ्यातला वाटा देतो. त्याच्या धंद्यात पैसा पंधरा टक्के वाढतो आणि बँकेत फक्त दहा टक्के, तर वडील म्हणतात, "पैसा धंद्यातच ठेव." धंद्यात फक्त सात टक्के मिळत असतील तर ते म्हणतात, "पैसा मला दे, मी बँकेत ठेवतो." हाच वॉल्टर यांचा विचार. गॉर्डन म्हणतात, हातात आलेला पैसा पक्का, उद्याचे वचन कच्चे.
 
-**Why companies buy back their shares:**
-- to use surplus cash;
-- to raise EPS and the return on net worth;
-- to increase the promoters' holding and ward off a takeover;
-- to support the share price and confidence when prices are falling;
-- to signal undervaluation;
-- to return cash tax-efficiently.
+<!-- -->
 
-Examples include TCS, Wipro, Infosys, NTPC and ONGC.
+> **परीक्षेत लिहिताना:** (१) तिन्ही सूत्रे आणि r > k, r = k, r < k असा तीन ओळींचा तक्ता नक्की द्या. (२) Walter साठी ₹७५, ₹६०, ₹५० हे छोटे गणित लिहा. (३) नेहमीची चूक: MM सिद्धांत विस्ताराने लिहिणे. तो irrelevance चा आहे; इथे फक्त एक ओळ पुरे.
 
-**Section 68: Power to buy back and conditions**
-1. **Sources of funds.** Free reserves, the securities premium account, or the proceeds of an earlier issue of shares or other specified securities. A buy-back of a kind of shares **cannot** be financed from the proceeds of an earlier issue of the **same kind**.
-2. **Authorisation.**
-   - The **Articles of Association** must authorise buy-back. If they do not, they must first be amended by special resolution.
-   - **Up to 10%** of total paid-up equity capital and free reserves: a **Board resolution** is enough.
-   - **Up to 25%**: a **special resolution** in general meeting is needed.
-3. **Limit.** The buy-back must not exceed **25% of paid-up capital and free reserves**. For equity shares, the buy-back in a financial year cannot exceed 25% of total paid-up equity capital.
-4. **Debt–equity ratio.** After the buy-back, the ratio of secured and unsecured debt to paid-up capital and free reserves must not exceed **2:1**. The Central Government may prescribe a higher ratio for a class of companies.
-5. Only **fully paid-up** shares can be bought back.
-6. **Explanatory statement** with the notice of the meeting, disclosing:
-   - all material facts;
-   - the necessity for the buy-back;
-   - the class of shares;
-   - the amount to be invested;
-   - the time limit for completion.
-7. **Time limit.** The buy-back must be **completed within one year** of the special or Board resolution.
-8. **Gap between offers.** No new buy-back offer may be made within **one year** of the closure of the previous offer.
-9. **Methods:**
-   - from existing holders on a **proportionate basis**;
-   - from the **open market**;
-   - from **odd-lot** holders;
-   - from employees under ESOP or sweat-equity schemes.
-10. **Declaration of solvency (Form SH-9).** Filed with the Registrar of Companies (and SEBI for listed companies), signed by at least **two directors, one of them the Managing Director** if there is one. It states that the company can pay its debts and will not become insolvent within one year. (Some study material wrongly prints this as a declaration of "insolvency"; it is a declaration of **solvency**.)
-11. **Extinguishment.** Bought-back securities must be **extinguished and physically destroyed within 7 days** of completing the buy-back.
-12. **Cooling-off period.** No **further issue** of the same kind of shares for **6 months**, except bonus issues and conversions of warrants, preference shares or debentures.
-13. **Register and return.**
-    - The company keeps a **Register of buy-back** in Form SH-10.
-    - It files a **return** with the RoC (and SEBI for listed companies) in **Form SH-11**, within 30 days of completion, with a compliance certificate in **Form SH-15**.
+*📘 Source: Block 4, Unit 12 "Dividend Theories" — §12.1–12.3*
 
-**Section 69: Capital Redemption Reserve (CRR).** If shares are bought back out of free reserves or the securities premium, a sum equal to the **nominal value** of the shares bought back must be transferred to the **CRR**. The CRR may be used only to issue fully paid **bonus shares**. This preserves the capital base for creditors.
+## Q8. Why do companies go for 'Restructuring'? Discuss the provisions of Companies Act, 2013 with regard to Buyback of Shares. (धंद्याची नव्याने मांडणी का; स्वतःचे शेअर परत घेण्याचे कायदेशीर नियम) [20 marks]
 
-**Section 70: Prohibitions.** A company must not buy back its shares:
-- (a) through any **subsidiary**, including its own subsidiaries;
-- (b) through any **investment company** or group of investment companies; or
-- (c) if it has **defaulted** in repaying deposits or interest on them, redeeming debentures or preference shares, paying a dividend, or repaying a term loan or interest to a bank or financial institution. The bar is lifted once the default is remedied and **3 years** have passed;
-- (d) if it has not complied with the provisions on **filing annual returns, payment of dividend and financial statements** (Sections 92, 123, 127 and 129).
+> **In short:** Companies restructure to grow in value or to survive bad times. Sections 68 to 70 of the Companies Act, 2013 allow buyback up to 25% of capital and free reserves, under strict conditions.
 
-**SEBI (Buy-back of Securities) Regulations, 2018**, which apply to listed companies:
-- the same 25% and 2:1 limits;
-- no buy-back that would cause **delisting**;
-- a public announcement;
-- **15% of the offer reserved for small shareholders** in a tender offer;
-- escrow requirements;
-- prescribed timelines. Following SEBI's 2023 amendments, the tender offer period is now 5 working days; the IGNOU text mentions 10 working days.
+### Introduction
 
-The **open-market route through stock exchanges is being phased out**. From 1 October 2024, buy-back proceeds are taxed as **dividend** in the shareholders' hands.
+Markets, technology and laws keep changing. A company that does not change with them may fall behind. So it sometimes has to arrange its business and its finances in a new way.
 
-**Effects of buy-back**
-- fewer shares, so **higher EPS** and ROE;
-- cash and net worth fall, and leverage rises;
-- the promoters' stake rises;
-- a positive signal to the market.
+### Meaning of restructuring (धंद्याची किंवा पैशाची नव्याने मांडणी)
 
-The risk is that the company uses up cash that could have funded growth.
+**Corporate restructuring** means the actions by which a business redefines itself, either to increase its value or to avoid decline. It may change the business, the ownership, the organisation or the finances of the company. Financial restructuring is one part of it, and buyback is one of its methods.
 
-**Conclusion.** Sections 68–70 allow buy-back as a flexible tool of financial restructuring. They protect creditors and investors through:
-- limits on size and source of funds (25%; the 2:1 debt–equity ratio);
-- the solvency declaration;
-- the Capital Redemption Reserve;
-- cooling-off periods;
-- prohibitions where a company is in default.
+### Why companies go for restructuring (कंपन्या असे का करतात)
 
-Source: Block 5, Unit 15 – Financial Restructuring (15.1–15.2 Corporate Restructuring; 15.3–15.4 Financial Restructuring and Methods; 15.5 Buyback of Shares – Sections 68–70 of the Companies Act, 2013 and SEBI Buyback Regulations, 2018)
+1. **To use new opportunities.** A growing economy gives chances to firms that have cash. They expand by mergers, acquisitions and joint ventures.
+2. **Change in government policy.** The reforms of 1991 in India opened many fields.
+3. **New technology.** Telecom and medicine companies had to change their business because of it.
+4. **Market power.** Firms join together to get a stronger position (एकत्र येऊन बाजारात ताकद वाढवणे).
+5. **Better management and ownership changes.** A large group may be divided into independent units.
+6. **New types of competitors.** Start-ups force older firms to change or to join hands with them.
+7. **Bad times.** In a recession, or under heavy debt, a firm may sell a unit, cut its size or ask banks to change the loan terms (कर्जाचे हप्ते नव्याने ठरवणे).
 
----
+### Meaning of buyback (कंपनीने स्वतःचेच शेअर परत विकत घेणे)
+
+In a **buyback**, a company buys its own shares and reduces the number of shares in the market. Shareholders usually get more than the market price. The company uses idle cash, raises its EPS (एका शेअरमागे किती नफा) and gives a positive signal to the market.
+
+### Provisions of the Companies Act, 2013 (कायद्याच्या मुख्य अटी)
+
+```mermaid
+flowchart TD
+    A["Buyback of shares"] --> B["Section 68: conditions"]
+    A --> C["Section 69: reserve"]
+    A --> D["Section 70: prohibitions"]
+```
+
+*Figure: Three sections on buyback (draw this in the exam)*
+
+#### Section 68: Conditions (पुनर्खरेदीच्या अटी)
+
+| Condition | Rule |
+|---|---|
+| 1. Authority | The Articles of Association (कंपनीच्या अंतर्गत नियमांचा दस्तऐवज) must allow it |
+| 2. Approval | Board resolution up to 10% of paid-up capital and free reserves; special resolution above that |
+| 3. Maximum in a year | 25% of paid-up capital and free reserves |
+| 4. Debt-equity ratio after buyback | Not more than 2:1 |
+| 5. Shares | Only fully paid-up |
+| 6. Source of money | Free reserves, securities premium or proceeds of an earlier issue, but not of the same kind of shares |
+| 7. Declaration of solvency | Form SH-9, signed by at least two directors, one being the managing director, if any |
+| 8. Time | Complete within one year of the resolution |
+| 9. Destruction of shares | Within 7 days of completion |
+| 10. New issue of the same kind of shares | Not for 6 months |
+| 11. Next buyback offer | Not within one year |
+
+*Table: Main conditions of Section 68*
+
+- *Notice.* It must explain the material facts, the need for buyback, the class of shares, the amount and the time limit.
+- *Records.* The company keeps a register in Form SH-10. It files a return in Form SH-11 with a certificate in Form SH-15.
+- The **declaration of solvency** (देणी फेडू शकतो असे लेखी जाहीर करणे) protects the lenders. The book prints "insolvency" here by mistake.
+
+#### Section 69: Capital Redemption Reserve (परत घेतलेल्या शेअरच्या दर्शनी किमतीएवढी राखीव रक्कम)
+
+If shares are bought from free reserves or securities premium, the company must transfer an amount equal to their face value to the **Capital Redemption Reserve**. This reserve can be used to issue bonus shares.
+
+#### Section 70: When buyback is not allowed (कोणत्या स्थितीत मनाई)
+
+- Through a subsidiary company.
+- Through an investment company.
+- When the company has defaulted on deposits, debentures, preference shares or term loans. The bar ends three years after the default is set right.
+- When it has not filed its annual return or financial statements, or has not paid a declared dividend.
+
+Listed companies must also follow the SEBI (Buyback of Securities) Regulations, 2018. For example, 15% of the offer is kept for small shareholders.
+
+**Tax update** *(not in the IGNOU book — addition)*: from 1 April 2026, a shareholder pays capital gains tax only on his gain from a buyback. From 1 October 2024 to 31 March 2026, the whole amount was taxed as dividend.
+
+### Example
+
+*(Hypothetical)* Deccan Industries has paid-up capital of ₹100 crore (10 crore shares of ₹10), free reserves of ₹400 crore, debt of ₹300 crore and profit of ₹50 crore. It wants to buy back 1 crore shares at ₹120 from idle cash.
+
+| Test | Working | Result |
+|---|---|---|
+| Amount needed | 1 crore × ₹120 | ₹120 crore |
+| 25% limit | 25% × (100 + 400) | ₹125 crore: allowed |
+| 10% limit for the Board | 10% × 500 | ₹50 crore: special resolution needed |
+| Debt-equity after buyback | 300 ÷ (500 − 120) | 0.79 : 1: allowed |
+| Transfer to reserve (Section 69) | 1 crore × ₹10 | ₹10 crore |
+| EPS before and after | 50 ÷ 10; 50 ÷ 9 | ₹5.00 to **₹5.56** |
+
+### Conclusion
+
+Companies restructure to grow, to become more efficient or to survive. Buyback is a useful tool for a company with extra cash. The Act controls its size, its source and its timing, so that lenders and small investors are protected.
+
+> **मराठीत समजून घ्या:** मोठ्या कुटुंबाचा धंदा कधी वाढवण्यासाठी नवे दुकान जोडतो, तर कधी तोट्यातले दुकान विकतो. दोन्ही वेळा धंद्याची नव्याने मांडणी होते. कंपनीकडे जादा रोख असेल तर ती स्वतःचे शेअर परत घेते. पण सगळी रोख यात गेली तर कर्ज देणाऱ्यांचे पैसे अडकतील. म्हणून कायदा म्हणतो: २५ टक्क्यांपेक्षा जास्त नको, कर्ज दुपटीपेक्षा जास्त नको, आणि देणी फेडू शकतो असे लेखी द्या.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) कलमे ६८, ६९, ७० वेगळी लिहा. (२) आकडे एकत्र पाठ करा: १०%, २५%, २:१, ७ दिवस, ६ महिने, १ वर्ष. (३) नेहमीची चूक: प्रश्नाचा पहिला भाग "why restructuring" विसरणे. त्याची किमान सहा कारणे लिहा.
+
+*📘 Source: Block 5, Unit 15 "Financial Restructuring" — §15.2–15.5*

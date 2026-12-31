@@ -1,571 +1,815 @@
-# MMPC-014: Financial Management — Term-End Examination, December 2023 (Solved)
+# MMPC-014: Financial Management — Solved Paper, December 2023
 
-**Programme:** MBA / MBF
-**Time:** 3 Hours | **Maximum Marks:** 100
-**Note:** (i) Attempt any five questions. (ii) All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of eight questions · all questions carry equal marks (20 each) · weightage 70%*
 
-> All eight questions are solved for practice from the IGNOU MMPC-014 blocks. All worked examples have been checked by calculation.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| 1 | Profit maximisation, its limitations, wealth maximisation | U1 | Theory | 2 of 8 |
+| 2 | Future value and its calculation | U2 | Theory with small sums | 4 of 8 (future value by name 2 of 8) |
+| 3 | Cost of equity: significance and methods | U5 | Theory with small sums | 4 of 8 (cost of equity methods 2 of 8) |
+| 4 | Working capital: importance and components | U7 | Theory | 3 of 8 (components 1 of 8) |
+| 5 | Money market: significance and participants | U8 | Theory | 2 of 8 (financial markets as a whole 4 of 8) |
+| 6 | Capital structure planning and determinants | U10 | Theory | 4 of 8 |
+| 7 | Why firms pay dividend; factors of dividend policy | U13 | Theory | 1 of 8 (factors) |
+| 8 | Behavioural finance: characteristics; comparison with traditional finance | U14 | Theory | 5 of 8 (comparison 2 of 8) |
 
-## Q1. What is 'Profit Maximisation' concept? What are its limitations? How is it different from Wealth Maximization?
+*Table: Counted from the 8 question papers available, June 2022 to June 2026.*
 
-**Objective of the firm**
+> **परीक्षेत लिहिताना:** या पेपरमध्ये Q8 हे गणित नाही. तरी Q2 आणि Q3 मध्ये सूत्रे व छोटी गणिते आहेत; ती येत असतील तर हे दोन प्रश्न आधी घ्या. Q1 आणि Q8 मध्ये फरकाचा तक्ता देता येतो, म्हणून तेही चांगले पर्याय आहेत. पाचवा प्रश्न Q4, Q5, Q6, Q7 यांतून निवडा. वेळ अशी वाटा: पेपर वाचणे व निवड १० मिनिटे, पाच उत्तरे × ३४ मिनिटे = १७० मिनिटे; एकूण १८० मिनिटे.
 
-Financial decisions need a clear goal against which alternatives can be judged. Two goals are usually discussed: **profit maximisation** and **wealth (value) maximisation**.
+## Q1. What is 'Profit Maximisation' concept? What are its limitations? How is it different from Wealth Maximization? (फक्त नफा हे ध्येय का अपुरे आणि संपत्ती वाढवणे का चांगले) [20 marks]
 
-**1. Profit maximisation**
+> **In short:** Profit maximisation means choosing whatever gives the highest profit. It ignores time and risk and is vague, so wealth maximisation is accepted as the better goal.
 
-- **Concept.** The firm should take those decisions (investment, financing, dividend) that **increase its profits** and should reject those that reduce profits. Profit is a test of economic efficiency: it shows that resources are used productively, and it is the source of reward to owners, of funds for growth, and of survival.
-- **Arguments in favour:**
-  - profit is a natural measure of performance;
-  - profit-seeking allocates resources efficiently in competitive markets;
-  - profits provide internal finance and protect against risk;
-  - profits are needed to pay taxes, dividends and wages.
-- **Limitations / criticism:**
-  1. **Vague (ambiguous) concept.** "Profit" can mean short-term or long-term profit, total profit or rate of profit, before or after tax, accounting profit or profit to shareholders (EPS). Without a precise definition it cannot guide decisions.
-  2. **Ignores the time value of money.** It treats ₹1 of profit today and ₹1 after five years as equal. *Example:* Project A gives ₹1,00,000 in year 1. Project B gives ₹1,10,000 in year 5. Profit maximisation prefers B, though at 10% the PV of B is only about ₹68,300, against about ₹90,900 for A.
-  3. **Ignores risk (quality of earnings).** Two projects with the same expected profit may differ widely in the variability of that profit. Profit maximisation does not distinguish between them, though shareholders prefer the less risky one.
-  4. **Ignores the timing and pattern of benefits** and the effect of dividend policy. Profits can be "maximised" by retaining all earnings even when shareholders would be better off with dividends.
-  5. **Can encourage short-termism and unethical practices:** cutting R&D, training or maintenance, exploiting workers or consumers, ignoring social responsibility.
-  6. **Not always consistent with modern corporate form,** in which owners (shareholders) and managers are separate and many stakeholders have claims.
-- It may still be acceptable in a **narrow, short-run sense** (e.g. choosing between cost-saving alternatives), but it is not an adequate operational criterion for financial decisions.
+### Introduction
 
-**2. Wealth (value / shareholder wealth) maximisation**
+Every firm must decide where to invest, how to raise money and how much dividend to pay. For this it needs a clear goal. The oldest answer is "earn the highest profit".
 
-- **Concept.** The firm should take decisions that maximise the **net present value (NPV) of the firm**, i.e. the **market value of the equity shares**. Shareholder wealth = number of shares × market price per share.
-- An action is desirable if it has a **positive NPV**: the present value of its benefits, discounted at a rate reflecting risk and time, exceeds its cost.
-- Wealth = PV of future cash flows = Σ CFₜ ÷ (1 + k)ᵗ − Initial investment.
-- **Merits:**
-  1. Uses **cash flows**, which are precise, rather than ambiguous accounting profits.
-  2. Considers the **time value of money** through discounting.
-  3. Considers **risk** through the discount rate (k rises with risk).
-  4. Takes a **long-term view** and considers the effect of dividend policy on share price.
-  5. Is consistent with the interests of **owners and other stakeholders** in the long run, since value is created only by satisfying customers, employees and creditors.
-  6. Provides an **operational decision rule** (NPV > 0) for all financial decisions.
-- **Criticisms:**
-  - market prices may not reflect true value in the short run;
-  - possible conflict with the interests of managers (agency problem) or of society;
-  - it is still a shareholder-centric goal.
+### Concept of profit maximisation (जास्तीत जास्त नफा हेच ध्येय मानणे)
 
-  Modern views therefore speak of **value maximisation with social responsibility** or **stakeholder value**.
+Under **profit maximisation**, a firm accepts actions that raise profit and rejects actions that reduce it. Profit can rise in two ways:
 
-**Differences between profit maximisation and wealth maximisation**
+- by producing more from the same inputs; or
+- by producing the same output at a lower cost.
+
+Those who support this goal say:
+
+1. Every economic activity aims at some usefulness, and profit measures it.
+2. Profit is a test of efficiency.
+3. Profit sends money and other resources to their best use.
+4. It makes the firm use scarce capital with care.
+
+### Limitations of profit maximisation (या ध्येयातील उणिवा)
+
+```mermaid
+flowchart TD
+    A["Limits of profit maximisation"] --> B["Vague meaning"]
+    A --> C["Ignores time"]
+    A --> D["Ignores risk"]
+    A --> E["EPS may fall"]
+    A --> F["Risky behaviour"]
+```
+
+*Figure: Limitations of profit maximisation (draw this in the exam)*
+
+1. **Vague meaning** (नेमका कोणता नफा ते स्पष्ट नाही). Profit may be short-run or long-run, before tax or after tax, total profit or rate of profit. The goal does not say which one to raise.
+2. **Ignores the time of benefits.** It treats ₹1 received in year 1 and ₹1 received in year 3 as equal. So it ignores the **time value of money** (आजचा रुपया उद्याच्या रुपयापेक्षा मोलाचा).
+3. **Ignores the quality of benefits** (नफा मिळण्याची खात्री किती). It does not see whether the profit is certain or doubtful.
+4. **Earnings per share may fall** (एका शेअरमागे मिळणारा नफा घटणे). A firm may issue new shares for a weak project. Total profit rises, but each share gets less.
+5. **It may push the firm into danger.** Running after very high profit can bring very high risk and even closure.
+
+The book shows the problem of risk with two projects:
+
+| State of economy | Project A profit (₹) | Project B profit (₹) |
+|---|---|---|
+| Recession | 9,000 | 0 |
+| Normal | 10,000 | 10,000 |
+| Boom | 11,000 | 20,000 |
+| **Average** | **10,000** | **10,000** |
+
+*Table: Same average profit, different risk*
+
+The average profit is equal. But A's profit changes only by ₹2,000, while B's changes by ₹20,000. A is safer. Profit maximisation cannot see this difference.
+
+### Concept of wealth maximisation (शेअरची किंमत वाढवून मालकांना श्रीमंत करणे)
+
+Under **wealth maximisation**, managers maximise the present value (भविष्यातील पैशाची आजची किंमत) of the expected cash benefits. In simple words, they try to raise the market price of the share.
+
+**W = A₁ ÷ (1 + k) + A₂ ÷ (1 + k)² + … + Aₙ ÷ (1 + k)ⁿ − C₀**
+
+Here A₁ … Aₙ are cash inflows, k is the discount rate (आजची किंमत काढण्याचा दर), C₀ is the cost and W is the wealth created. W is the same as NPV. If W is positive, the action is good for the owners. A riskier project gets a higher k.
+
+### How they differ (दोन्ही ध्येयांतील मुख्य फरक)
 
 | Basis | Profit maximisation | Wealth maximisation |
 |---|---|---|
-| Meaning | Maximise (accounting) profit / EPS | Maximise NPV / market value of shares |
-| Measure | Accounting profit (accrual-based) | Cash flows |
-| Clarity | Vague: short or long term, total or rate | Precise and operational |
-| Time value of money | Ignored | Considered through discounting |
-| Risk | Ignored | Considered through the risk-adjusted discount rate |
-| Time horizon | Short-term | Long-term |
-| Dividend policy | Ignored; retention favoured | Its effect on share price is considered |
-| Beneficiaries | Owners / firm, narrowly | Shareholders, and stakeholders indirectly |
-| Social responsibility | May be ignored | Compatible with long-term responsible conduct |
-| Usefulness for decisions | Limited | Widely accepted as the goal of financial management |
+| Meaning | Highest accounting profit | Highest present value of cash flows |
+| Measure | Profit or EPS | NPV and market price of share |
+| Time value | Ignored | Considered |
+| Risk | Ignored | Considered through k |
+| Clarity | Vague | Precise |
+| Period | Often short run | Long run |
+| Based on | Accounting profit | Cash flows |
+| Social duties | Not covered | Can be met along with the goal |
 
-**Conclusion.** Profit maximisation is simple but vague. It ignores the timing and risk of returns and encourages short-termism. Wealth maximisation, which maximises the present value of the firm or the market price of its shares, overcomes these defects. It is therefore accepted as the appropriate objective of financial management, to be pursued ethically and with regard to stakeholders.
+*Table: Profit maximisation and wealth maximisation*
 
-*Source: Block 1, Unit 1 – Financial Management: An Introduction (1.5 Objectives of the Firm – Profit Maximisation and Wealth Maximisation; 1.6 Risk-Return Trade-off).*
+### Example
 
----
+*(Hypothetical)* A project costs ₹1,00,000. It gives ₹30,000, ₹40,000 and ₹50,000 at the end of years 1, 2 and 3. The discount rate is 10%.
 
-## Q2. What is Future value? How is it calculated? Explain with suitable example.
+| Year | Cash inflow (₹) | PV factor at 10% | Present value (₹) |
+|---|---|---|---|
+| 1 | 30,000 | 0.909 | 27,270 |
+| 2 | 40,000 | 0.826 | 33,040 |
+| 3 | 50,000 | 0.751 | 37,550 |
+| **Total** | **1,20,000** | | **97,860** |
 
-**Meaning.** **Future value (FV)** is the value at a specified future date of a sum of money invested today, or of a series of payments, when it **grows at a given rate of interest (compounding)**. It follows from the **time value of money**: a rupee today is worth more than a rupee tomorrow, because it can be invested to earn a return. Inflation and uncertainty also reduce the value of future money.
+- *Profit view:* 1,20,000 − 1,00,000 = ₹20,000 profit, so accept.
+- *Wealth view:* 97,860 − 1,00,000 = **−₹2,140**, so reject.
 
-FV is calculated by **compounding**, in which interest is earned on both principal and accumulated interest. It is the reverse of **discounting**, which gives present value.
+The project looks profitable, but it reduces the wealth of the owners.
 
-**How it is calculated**
+### Conclusion
 
-**1. Future value of a single sum (annual compounding)**
+Profit is necessary, but profit maximisation is an incomplete goal. It does not answer "which profit, when, and how certain?" Wealth maximisation answers all three, so modern financial management accepts it.
 
-**FVₙ = PV (1 + r)ⁿ = PV × FVIF(r, n)**
+> **मराठीत समजून घ्या:** दोन माणसे तुम्हाला पुढील वर्षी सरासरी दहा हजार रुपये नफ्याचे वचन देतात. पहिल्याकडे नऊ ते अकरा हजार नक्की मिळतात; दुसऱ्याकडे कधी शून्य, कधी वीस हजार. फक्त सरासरी नफा पाहिला तर दोघे सारखेच. पण घर चालवणारा माणूस पहिल्याला निवडेल, कारण तिथे खात्री आहे. संपत्ती वाढवण्याचे ध्येय ही खात्री आणि पैसा केव्हा मिळतो हे दोन्ही मोजते; नफ्याचे ध्येय मोजत नाही.
 
-where PV = present amount, r = interest rate per period, n = number of periods, and FVIF = future value interest factor (from tables).
+<!-- -->
 
-*Example 1.* ₹10,000 is deposited at 10% p.a. compounded annually for 3 years.
+> **परीक्षेत लिहिताना:** (१) पाच उणिवांची आकृती काढा; प्रश्नात limitations वेगळे विचारले आहेत. (२) फरकाचा तक्ता आणि छोटे गणित द्या: नफा ₹२०,०००, पण NPV उणे ₹२,१४०. (३) नेहमीची चूक: "profit maximisation चुकीचे आहे" असे लिहिणे. ते चुकीचे नाही, अपुरे आहे.
 
-| Year | Opening balance | Interest @ 10% | Closing balance |
+*📘 Source: Block 1, Unit 1 "Financial Management: An Introduction" — §1.5*
+
+## Q2. What is Future value? How is it calculated? Explain with suitable example. (आजचे पैसे काही वर्षांनी किती होतील) [20 marks]
+
+> **In short:** Future value is the amount that today's money will become after some time at a given rate. It is found by adding interest, usually compound interest: FV = PV × (1 + r)ⁿ.
+
+### Introduction
+
+₹100 today and ₹100 after five years are not equal. Today's money can be invested to earn interest. This idea is called the **time value of money** (आजचा रुपया उद्याच्या रुपयापेक्षा मोलाचा). Future value is one of its two main tools.
+
+### Meaning of future value (आजचे पैसे काही वर्षांनी किती होतील)
+
+**Future value (FV)** is the value, on a future date, of money invested today at a given rate of growth.
+
+- The movement from today's value to the future value is called **compounding** (व्याजावरही व्याज जोडत पुढे जाणे).
+- The opposite movement, from future to today, is called **discounting** (भविष्यातील पैशाची आजची किंमत काढणे).
+- FV is certain when the rate is fixed, as in a bank deposit. For shares it is only an estimate.
+- Inflation (भाववाढ) may reduce what the future amount can really buy.
+
+```mermaid
+flowchart LR
+    A["Money today (PV)"] --> B["Rate r"]
+    B --> C["Time n"]
+    C --> D["Compounding"]
+    D --> E["Future value (FV)"]
+```
+
+*Figure: From present value to future value (draw this in the exam)*
+
+### How it is calculated: four cases (वेगवेगळ्या परिस्थितीतील सूत्रे)
+
+| Case | Formula |
+|---|---|
+| 1. Simple interest | FV = P × (1 + R × T) |
+| 2. Compound interest, single sum | FV = PV × (1 + r)ⁿ |
+| 3. Interest added m times a year | FV = PV × (1 + r ÷ m)ᵐⁿ |
+| 4. Annuity: equal amount every year | FV = A × [(1 + r)ⁿ − 1] ÷ r |
+
+*Table: Formulae for future value. P or PV = amount today, R or r = yearly rate, T or n = years, m = number of times interest is added in a year, A = equal yearly amount*
+
+#### Case 1: Simple interest (फक्त मूळ रकमेवर व्याज)
+
+Interest is earned only on the original amount. ₹10,000 at 10% for 3 years:
+
+FV = 10,000 × (1 + 0.10 × 3) = **₹13,000**
+
+#### Case 2: Compound interest (व्याजावरही व्याज)
+
+Interest is earned on the original amount and also on past interest. Take the same ₹10,000 at 10% for 3 years.
+
+| Year | Opening amount (₹) | Interest at 10% (₹) | Closing amount (₹) |
 |---|---|---|---|
 | 1 | 10,000 | 1,000 | 11,000 |
 | 2 | 11,000 | 1,100 | 12,100 |
 | 3 | 12,100 | 1,210 | **13,310** |
 
-By formula: FV = 10,000 × (1.10)³ = 10,000 × 1.331 = **₹13,310**. Simple interest would give only ₹13,000. The extra ₹310 is interest on interest.
+*Check by formula:* 10,000 × (1.10)³ = 10,000 × 1.331 = **₹13,310** ✔
 
-**2. Multiple compounding within a year**
+The extra ₹310 over simple interest is "interest on interest". The figure 1.331 is called the **future value interest factor** (एक रुपया ठरलेल्या काळात किती होतो). It can be read from a table.
 
-**FVₙ = PV (1 + r/m)^(m × n)**, where m = number of compounding periods per year.
+#### Case 3: Interest added more than once a year (वर्षातून अनेकदा व्याज जोडणे)
 
-*Example 2.* The same ₹10,000 at 10%, compounded **half-yearly** for 3 years:
-FV = 10,000 × (1.05)⁶ = 10,000 × 1.3401 = **₹13,401**.
+If interest is added every six months, m = 2. So the rate is 5% for each half-year, and there are 6 half-years.
 
-More frequent compounding gives a higher FV. **Effective annual rate** = (1 + r/m)^m − 1. Here (1.05)² − 1 = **10.25%**.
+FV = 10,000 × (1 + 0.10 ÷ 2)⁶ = 10,000 × 1.3401 = **₹13,401**
 
-**3. Future value of an annuity (equal periodic payments)**
+The more often interest is added, the higher is the future value.
 
-**FVAₙ = A × [(1 + r)ⁿ − 1] ÷ r = A × FVIFA(r, n)** (ordinary annuity, payments at the end of each period).
+#### Case 4: Annuity (दरवर्षी समान रक्कम भरणे)
 
-*Example 3.* ₹5,000 deposited at the end of every year for 5 years at 10%:
-FVA = 5,000 × [(1.10)⁵ − 1] ÷ 0.10 = 5,000 × 6.1051 = **₹30,525.50**.
+An **annuity** is an equal amount paid or received at regular intervals. Suppose ₹5,000 is saved at the end of every year for 3 years at 10%.
 
-For an **annuity due** (payments at the start of each period), multiply by (1 + r): 30,525.50 × 1.10 = ₹33,578.
+| Deposit at end of year | Years it earns interest | Factor | Value at end of year 3 (₹) |
+|---|---|---|---|
+| 1 | 2 | 1.21 | 6,050 |
+| 2 | 1 | 1.10 | 5,500 |
+| 3 | 0 | 1.00 | 5,000 |
+| **Total** | | **3.31** | **16,550** |
 
-**4. Future value of uneven cash flows.** Compound each flow separately to the end date and add them up: FV = Σ CFₜ (1 + r)ⁿ⁻ᵗ.
-*Example:* ₹1,000 at the end of year 1 and ₹2,000 at the end of year 2, at 10%, valued at the end of year 3:
-1,000 × 1.21 + 2,000 × 1.10 = 1,210 + 2,200 = **₹3,410**.
+*Check by formula:* 5,000 × [(1.10)³ − 1] ÷ 0.10 = 5,000 × 3.31 = **₹16,550** ✔
 
-**5. Rule of 72 (doubling period).** Money doubles in about 72 ÷ r years. At 8% it takes about 9 years. (Exact: (1.08)⁹ = 1.999.)
+### Example: choosing a savings plan
 
-**Uses of future value**
-- comparing investment alternatives and savings schemes (FDs, RDs, SIPs, PPF);
-- planning for goals (retirement corpus, education);
-- sinking funds for redeeming debentures;
-- computing maturity values and effective interest rates;
-- capital budgeting under the compounding approach (comparing the terminal value with the cost).
+*(Hypothetical)* Kavita wants money for her daughter's college after 3 years. She can earn 10% a year.
 
-Source: Block 1, Unit 2 – Time Value of Money (2.2 Future Value; 2.3 Calculation of Future Value; 2.5 Time Value of Money and its relevance)
-
----
-
-## Q3. What is the significance of calculating Cost of Equity Capital? Discuss the different methods of computing Cost of Equity Capital.
-
-### Introduction and meaning
-**Cost of capital** is the **minimum rate of return** a firm must earn on its investments to keep the value of the enterprise intact. It is also the rate the firm must pay suppliers of capital for the use of their funds. It can be written as:
-
-K = r₀ + b + f
-
-where r₀ is the risk-free return, b the premium for business risk and f the premium for financial risk.
-
-Its features are:
-- it is a *rate*, not an amount;
-- it is the *minimum* acceptable return;
-- it is based on the costs of the individual components;
-- it relates to long-term funds.
-
-### Importance (significance) of cost of capital
-1. **Capital budgeting.** It is the discount rate for NPV and the cut-off (hurdle) rate for IRR. A project is accepted only if its return is at least equal to the cost of capital.
-2. **Capital structure decisions.** It helps find the debt–equity mix that minimises the weighted average cost of capital (WACC) and so maximises firm value.
-3. **Evaluating top management.** Actual returns are compared with the cost of capital. Economic Value Added (EVA) = NOPAT − (WACC × capital employed).
-4. **Dividend and retention policy.** If the return on reinvestment (r) is greater than the cost of capital (k), retain. If r is less than k, distribute (Walter and Gordon models).
-5. **Working capital policy.** It indicates the cost of funds tied up in inventory and receivables.
-6. **Capitalisation of a new firm and valuation.** It serves as the capitalisation or discount rate for valuing the firm.
-7. **Lease vs buy, refunding of debt and similar decisions.**
-
-### Cost of equity: why it is difficult
-Equity has no fixed, contractual payment. Its cost is an **opportunity cost**: the return shareholders expect. It depends on expected future dividends, which are hard to estimate, and on market prices, which fluctuate for reasons beyond the company's control. There is also debate about whether earnings or dividends drive value.
-
-### Methods of computing cost of equity (Ke)
-
-**1. Dividend–Price (D/P) ratio method**
-
-Ke = D ÷ P₀ × 100
-
-*Example:* face value ₹10, dividend 15% (₹1.50), market price ₹15. Ke = 1.50 ÷ 15 = **10%**.
-*Assumes* constant dividends and no growth. It ignores retained earnings and growth.
-
-**2. Dividend yield plus growth (Gordon / constant-growth) method**
-
-Ke = D₁ ÷ P₀ + g, where D₁ = D₀(1 + g)
-
-*Example:* last dividend D₀ = ₹2, expected growth g = 8%, price ₹40.
-D₁ = 2 × 1.08 = ₹2.16. Ke = 2.16 ÷ 40 + 0.08 = 0.054 + 0.08 = **13.4%**.
-*(IGNOU example: Raj Textiles, D₁ = ₹4, P₀ = ₹50, g = 5%, so Ke = 8% + 5% = 13%.)*
-This is the most widely used method because it allows for growth.
-
-**3. Earnings–Price (E/P) ratio method**
-
-Ke = EPS ÷ P₀ × 100
-
-*Example:* EPS ₹5, price ₹50. Ke = **10%**.
-It suits firms with no growth, full payout of earnings and no debt.
-
-**4. E/P ratio plus growth method**
-
-Ke = E₀(1 + b)ⁿ ÷ P₀ (growth usually taken over 3 years)
-
-*Example (IGNOU):* EPS ₹5, growth 10% for 3 years, price ₹50.
-Ke = 5 × (1.10)³ ÷ 50 = 5 × 1.331 ÷ 50 = 6.655 ÷ 50 = **13.31%**.
-
-**5. Realised yield method**
-The actual return earned by an investor who bought the share 5–10 years ago, received the dividends and sold at today's price. It is the IRR of these cash flows.
-
-*Example:* bought at ₹100, received a dividend of ₹5 every year for 5 years, share now worth ₹140.
-Solve 100 = 5/(1+k) + 5/(1+k)² + 5/(1+k)³ + 5/(1+k)⁴ + (5 + 140)/(1+k)⁵. This gives k ≈ **11.4%**.
-
-*Limitation:* it assumes past returns equal expected returns, with stable risk attitudes and dividend rates. It also depends on the period chosen.
-
-**6. Capital Asset Pricing Model (CAPM) / Beta method**
-
-Ke = R_f + β (R_m − R_f)
-
-- β measures **systematic (non-diversifiable) risk** = Cov(Rᵢ, R_m) ÷ Var(R_m).
-- *IGNOU example:* R_f = 4%, R_m = 12%, β = 1.4. Ke = 4% + 1.4 × 8% = **15.2%**.
-- *Another example:* 10-year G-sec yield 7%, market return (Nifty) 13%, β = 1.2. Ke = 7% + 1.2 × 6% = **14.2%**.
-- This is the most scientific method because it brings in risk. In practice, beta is hard to estimate.
-
-**Cost of retained earnings.** This is not free. It is the opportunity cost to shareholders, roughly equal to Ke. Using Ezra Solomon's external yield approach, Kr = Ke(1 − T)(1 − B). With Ke = 12%, shareholders' tax 30% and brokerage 3%: Kr = 12 × 0.70 × 0.97 = **8.15%**.
-
-### Summary table
-| Method | Formula | Best when |
+| Plan | Total paid (₹) | Future value (₹) |
 |---|---|---|
-| D/P | D/P₀ | Stable dividends, no growth |
-| D/P + g | D₁/P₀ + g | Steady dividend growth |
-| E/P | E/P₀ | No growth, full payout |
-| E/P + growth | E₀(1 + g)ⁿ/P₀ | Earnings growth expected |
-| Realised yield | IRR of past returns | Stable history |
-| CAPM | R_f + β(R_m − R_f) | Listed firms with market data |
+| A: ₹10,000 now, interest added yearly | 10,000 | 13,310 |
+| B: ₹10,000 now, interest added half-yearly | 10,000 | 13,401 |
+| C: ₹5,000 at the end of each year | 15,000 | 16,550 |
+
+*Table: Future value of three plans*
+
+Plan B is better than Plan A for the same money. Plan C gives the largest amount because she pays more in total. It suits a person who has no lump sum (एकदम भरायची मोठी रक्कम) today.
+
+### Uses of future value (या आकड्याचा उपयोग कुठे)
+
+1. To find the maturity amount of fixed and recurring deposits.
+2. To plan for goals such as education and retirement.
+3. To compare savings plans with different rates and periods.
+4. To know how much to save every year to repay a future loan.
+
+### What changes the future value (ही रक्कम कशाने वाढते)
+
+- **Rate:** a higher rate gives a higher FV.
+- **Time:** a longer period gives a higher FV. The growth becomes faster in later years.
+- **Frequency:** adding interest more often gives a higher FV.
 
 ### Conclusion
-The cost of capital links investment, financing and dividend decisions to the goal of wealth maximisation. Equity is the most expensive and the hardest source to cost. Analysts usually use the dividend-growth model and CAPM together and compare the results before choosing a figure.
 
-*Source: Block 2, Unit 5 – Cost of Capital (Sec. 5.2, 5.5 Significance, 5.6.3 Cost of Equity Capital, 5.6.4 Cost of Retained Earnings).*
+Future value shows what today's money will become. For a single sum the main formula is FV = PV × (1 + r)ⁿ, and for equal yearly savings the annuity formula is used. It helps both a family and a finance manager to plan ahead.
 
----
+> **मराठीत समजून घ्या:** एका आंब्याच्या झाडापासून मिळालेल्या कोयी पुन्हा पेरल्या तर पुढे त्या नव्या झाडांनाही आंबे येतात. चक्रवाढ व्याज असेच असते: व्याज परत मुद्दलात मिसळते आणि मग त्यावरही व्याज मिळते. म्हणून दहा हजारांचे तीन वर्षांत तेरा हजार नाही, तर तेरा हजार तीनशे दहा होतात. जितका काळ जास्त, तितका हा फरक वाढत जातो. म्हणून बचत लवकर सुरू करणे फायद्याचे असते.
 
-## Q4. What do you mean by 'Working Capital'? Why is it important? Discuss the different components of working capital.
+<!-- -->
 
-**Meaning**
-- **Gross working capital** is the total investment in current assets (cash, marketable securities, receivables, inventories, prepaid expenses).
-- **Net working capital** = current assets − current liabilities. It can be positive or negative and shows the margin of liquidity and the part of current assets financed by long-term funds.
+> **परीक्षेत लिहिताना:** (१) आधी अर्थ आणि मुख्य सूत्र लिहा, मग वर्षानुसार तक्ता द्या. (२) एकच उदाहरण वेगवेगळ्या पद्धतींनी सोडवा; ₹१०,००० साठी १३,०००, १३,३१० आणि १३,४०१. (३) नेहमीची चूक: सहामाही व्याजात दर निम्मा करणे पण कालावधी दुप्पट करायला विसरणे. तीन वर्षांत सहा सहामाही असतात.
 
-**Kinds**
-- **Permanent (fixed) working capital:** the minimum level always needed.
-- **Temporary (variable or seasonal) working capital:** the extra amount needed in peak seasons.
+*📘 Source: Block 1, Unit 2 "Time Value of Money" — §2.2–2.3, §2.6*
 
-**Operating cycle:** cash → raw materials → work in progress → finished goods → debtors → cash.
+## Q3. What is the significance of calculating Cost of Equity Capital? Discuss the different methods of computing Cost of Equity Capital. (भागधारकांना किती परतावा द्यावा लागतो : उपयोग आणि सहा पद्धती) [20 marks]
 
-Operating cycle = RM holding period + WIP period + FG period + debtors' collection period − creditors' payment period.
+> **In short:** Cost of equity is the minimum return that shareholders expect. It is needed for project, financing and dividend decisions, and the book gives six methods to compute it.
 
-The shorter the cycle, the less working capital is required. Working capital is the "lifeblood" of the business.
+### Introduction
 
-**Significance and importance of working capital (Units 7.2 and 7.7)**
+A company does not promise a fixed payment to its equity shareholders. So many people think that equity money is free. This is wrong, because shareholders invest only when they expect a good return.
 
-Working capital is the **lifeblood** of a business. Even a well-equipped factory will fail if it lacks:
-- (a) enough raw material to process;
-- (b) enough cash to pay its bills;
-- (c) the ability to wait for a market for its finished goods; and
-- (d) the ability to extend credit to customers.
+### Meaning of cost of equity (भागधारकांना हवा असलेला किमान परतावा)
 
-Without adequate working capital, no organisation can carry on its day-to-day activities. Working-capital mismanagement is widely recognised as a **major cause of business failure**, and can lead to *technical insolvency* even in a profitable firm.
+**Cost of equity (Ke)** is the minimum return a firm must earn on equity-financed projects, so that the position of its shareholders does not become worse. Van Horne defines it as the discount rate that makes the present value of all expected future dividends equal to the current market price.
 
-**The right amount matters, because both extremes are harmful.**
+It is the most difficult cost to measure. There is no contract, future dividends are only estimates, and share prices move for many outside reasons.
 
-| Inadequate working capital | Excessive working capital |
+### Significance of calculating the cost of equity (हा खर्च काढण्याचा उपयोग)
+
+1. **Accepting projects.** A project financed by equity must earn at least Ke. Otherwise the share price will fall.
+2. **Overall cost of capital.** Ke is a major part of the weighted average cost of capital (सर्व प्रकारच्या पैशाचा सरासरी खर्च).
+3. **Capital structure.** The manager compares Ke with the cost of debt to choose the right mix.
+4. **Dividend decision.** If the firm can earn more than Ke on retained profit, it should retain. Otherwise it should pay dividend.
+5. **Value of shares.** Future dividends are discounted at Ke to find the value of a share.
+6. **Judging managers.** If the return earned is below Ke, managers have reduced the owners' wealth.
+
+### Methods of computing the cost of equity (हा खर्च काढण्याच्या सहा पद्धती)
+
+```mermaid
+flowchart TD
+    A["Cost of equity (Ke)"] --> B["E/P ratio"]
+    A --> C["E/P plus growth"]
+    A --> D["D/P ratio"]
+    A --> E["D/P plus growth"]
+    A --> F["Realised yield"]
+    A --> G["CAPM (beta)"]
+```
+
+*Figure: Six methods of computing cost of equity (draw this in the exam)*
+
+**1. Earnings-price (E/P) ratio** (एका शेअरमागील नफा भागिले बाजारभाव)
+
+Ke = E₀ ÷ P₀, where E₀ = present earnings per share and P₀ = market price. It suits a firm with no debt, no growth and full payout of profit.
+
+**2. E/P ratio plus growth**
+
+Ke = E₀ × (1 + b)³ ÷ P₀, where b = growth rate of earnings. The book takes growth for three years. It suits a firm whose earnings rise steadily.
+
+**3. Dividend-price (D/P) ratio** (लाभांश भागिले बाजारभाव)
+
+Ke = D₀ ÷ P₀, where D₀ = present dividend per share. It suits a firm that pays the same dividend every year. It ignores growth.
+
+**4. D/P ratio plus growth** (पुढचा लाभांश भागिले भाव, अधिक वाढ)
+
+Ke = D₁ ÷ P₀ + g, where D₁ = next year's dividend = D₀ × (1 + g) and g = growth rate. It is also called the dividend growth model. It works only when Ke is more than g.
+
+**5. Realised yield** (आधीच्या वर्षांत खरोखर मिळालेला परतावा)
+
+We take an investor who bought the share 5 to 10 years ago, received dividends and sells it today. The return he actually earned is taken as Ke. The weak point is that the past may not repeat.
+
+**6. Capital Asset Pricing Model, CAPM** (धोक्यानुसार अपेक्षित परतावा काढण्याची पद्धत)
+
+Ke = Rf + β × (Rm − Rf)
+
+- Rf = risk-free rate, such as the rate on Treasury Bills.
+- Rm = expected return of the market.
+- β = beta (बाजार हलला की शेअर किती हलतो). It measures market risk.
+
+CAPM includes risk directly. Its weak point is that beta is difficult to estimate.
+
+### Example: the methods in figures
+
+| Method | Data | Working | Ke |
+|---|---|---|---|
+| E/P | EPS ₹6; price ₹60 | 6 ÷ 60 | **10%** |
+| E/P + growth | EPS ₹5; growth 10%; price ₹50 | 5 × 1.331 ÷ 50 | **13.31%** |
+| D/P | Dividend ₹1.50; price ₹15 | 1.50 ÷ 15 | **10%** |
+| D/P + growth | D₁ ₹4; price ₹50; g 5% | 4 ÷ 50 + 5% | **13%** |
+| CAPM | Rf 4%; Rm 12%; β 1.4 | 4% + 1.4 × 8% | **15.2%** |
+
+*Table: Small sums on five methods. The first is hypothetical; the others are from the book.*
+
+For realised yield, suppose a share was bought at ₹100 and sold after one year at ₹108, and the dividend was ₹4. The yield is (4 + 108 − 100) ÷ 100 = **12%**. *(Hypothetical; the book uses 5 to 10 years.)*
+
+### Which method to use (कोणती पद्धत केव्हा निवडायची)
+
+| Situation | Suitable method |
 |---|---|
-| Difficulty meeting day-to-day commitments; operating inefficiencies | Unnecessary build-up of inventory; risk of waste, mishandling and theft |
-| Fixed assets under-utilised, which lowers return on investment | Too liberal a credit policy and slack collection, which mean more bad debts |
-| Profitable opportunities and cash discounts lost | Idle funds earning nothing, which lowers profitability |
-| Loss of reputation; suppliers tighten credit terms | Management complacency and inefficiency |
-| Production stoppages; possible technical insolvency | Speculative stock-holding; unsustainable liberal dividends |
+| Steady dividend, no growth | D/P |
+| Dividend growing at a steady rate | D/P + growth |
+| All profit paid out, no debt | E/P |
+| Listed share with known beta | CAPM |
 
-**Benefits of adequate working capital**
-- **Solvency and goodwill:** prompt payment to suppliers and employees.
-- **Easy bank credit** on favourable terms.
-- **Cash discounts** on purchases.
-- **Uninterrupted production** and full use of fixed assets.
-- **Ability to face crises** (recession, strikes, delayed collections) and to grasp opportunities.
-- **Regular returns** to investors and a higher morale of management.
+*Table: Choosing a method*
 
-Working capital management therefore balances **liquidity against profitability**.
+In practice, a manager uses two methods, such as dividend growth and CAPM, and compares the results.
 
-**Components of working capital (Unit 7.6)**
+### Conclusion
 
-Working capital has two components: **current assets** and **current liabilities**.
+Equity has a real cost, even though no fixed payment is promised. The firm needs this figure to choose projects, plan its capital and decide its dividend. Each method has its own assumptions, so the method must suit the firm.
 
-**A. Current assets** (funds that circulate within the operating cycle, normally within one year)
-1. **Cash and bank balances.** Needed to meet expenses as they arise. Idle cash costs interest or lost income, so cash management aims to speed up collections, shorten the cycle and invest any surplus.
-2. **Marketable securities.** Temporary investment of surplus funds (treasury bills, commercial paper, liquid funds). These provide both **liquidity and a return**, and can be converted into cash at short notice.
-3. **Accounts receivable (sundry debtors, bills receivable).** These arise from credit sales. Credit boosts sales, but it carries direct and indirect costs and the risk of bad debts, so it must be monitored through credit standards, terms and collection policy.
-4. **Inventories.** Raw materials, stores, supplies and spares; work-in-progress; and finished goods. Inventory can exceed **60% of current assets** in manufacturing firms. Holding it allows smooth production, price stability and prompt delivery, but it has carrying costs (interest, storage, obsolescence) and stock-out costs. It is controlled through EOQ, reorder levels, ABC analysis and JIT.
-5. **Advances and prepaid expenses.** Advance payments towards expenses or purchases, and other recoverable short-term advances.
+> **मराठीत समजून घ्या:** भाऊ तुमच्या दुकानात एक लाख रुपये घालतो आणि म्हणतो, "ठरावीक व्याज नको." याचा अर्थ पैसा फुकट आहे असा नाही. बँकेपेक्षा जास्त फायदा मिळेल, या आशेने त्याने पैसा दिला आहे. तो फायदा मिळाला नाही तर पुढच्या वेळी तो पैसा देणार नाही. त्याची ही अपेक्षा किती टक्के आहे, हे लाभांश, नफा किंवा धोका यांवरून काढणे म्हणजे या सहा पद्धती.
 
-**B. Current liabilities** (obligations payable within one year, which finance part of the current assets)
-1. **Trade creditors** (goods bought on credit) and **bills payable**. Trade credit is a spontaneous source of finance.
-2. **Outstanding expenses:** wages, rent, electricity and interest incurred but not yet paid.
-3. **Short-term borrowings** from banks and financial institutions: cash credit, overdraft, working-capital demand loans, commercial paper.
-4. **Advances from customers** against goods to be delivered, and short-term deposits.
-5. **Other current liabilities:** tax payable, dividends payable, short-term provisions.
+<!-- -->
 
-**Concepts built on these components**
-- **Gross working capital** = total current assets.
-- **Net working capital** = current assets − current liabilities.
-- **Permanent working capital** is the minimum level always needed. **Temporary working capital** is the extra required in peak seasons.
-- **Operating cycle** = raw-material period + WIP period + finished-goods period + debtors' collection period − creditors' payment period.
+> **परीक्षेत लिहिताना:** (१) सहा पद्धतींची सूत्रे आणि त्यांतील अक्षरांचे अर्थ लिहा. (२) प्रत्येक सूत्रासोबत एका ओळीचे गणित द्या. (३) नेहमीची चूक: D/P + growth मध्ये D₀ वापरणे. तिथे पुढच्या वर्षीचा लाभांश D₁ हवा. (४) significance लिहिताना फक्त "cost of capital" नव्हे, तर equity बद्दल लिहा.
 
-**Illustration (₹ lakh)**
+*📘 Source: Block 2, Unit 5 "Cost of Capital" — §5.5, §5.6.3*
+
+## Q4. What do you mean by 'Working Capital'? Why is it important? Discuss the different components of working capital. (रोजचा धंदा चालवायला लागणारा पैसा आणि त्याचे भाग) [20 marks]
+
+> **In short:** Working capital is the money used for daily operations. It keeps the business running. Its components are current assets, such as cash, debtors and stock, and current liabilities, such as creditors.
+
+### Introduction
+
+A factory may have the best machines and still stop. It also needs money every day for material, wages and bills. This money is called working capital.
+
+### Meaning of working capital (रोजच्या व्यवहारासाठी लागणारा पैसा)
+
+**Working capital** is the money that a firm needs for its day-to-day operations. There are two concepts:
+
+- **Gross working capital** (वर्षभरात रोख होणारी सर्व मालमत्ता) = total current assets.
+- **Net working capital** (त्यातून लवकर द्यायची देणी वजा करून उरलेले) = current assets − current liabilities.
+
+It is also of two kinds. *Permanent* working capital is the minimum amount always needed. *Fluctuating* working capital is the extra amount needed in a season or an emergency.
+
+The money keeps moving in a circle, called the **operating cycle** (रोख मालात जाऊन पुन्हा रोख होण्याचे चक्र).
+
+```mermaid
+flowchart LR
+    A["Cash"] --> B["Raw material"]
+    B --> C["Work-in-progress"]
+    C --> D["Finished goods"]
+    D --> E["Debtors"]
+    E --> F["Cash again"]
+```
+
+*Figure: Operating cycle (draw this in the exam)*
+
+### Why working capital is important (हा पैसा नसेल तर धंदा का थांबतो)
+
+It is called the **lifeblood** of business. A firm needs it:
+
+1. to buy enough raw material;
+2. to pay wages and bills on time;
+3. to wait until the goods are sold;
+4. to give credit to customers;
+5. to keep machines and buildings fully used;
+6. to protect its good name with suppliers and take cash discounts.
+
+The amount must be right. Both extremes are harmful:
+
+| Too little working capital | Too much working capital |
+|---|---|
+| Daily bills cannot be paid | Stock piles up; waste and theft rise |
+| Machines stay idle | Easy credit brings more bad debts |
+| Good orders and discounts are lost | Managers become careless |
+| Suppliers tighten their terms | Idle money lowers the return |
+
+*Table: Effects of wrong working capital*
+
+Poor management of working capital is a major cause of business failure. So the firm must balance liquidity (गरज पडताच रोख मिळण्याची सोय) and profitability.
+
+### Components of working capital (या पैशात कोणकोणत्या गोष्टी येतात)
+
+#### A. Current assets (वर्षभरात रोख होणाऱ्या गोष्टी)
+
+1. **Cash.** It is needed to meet expenses as they arise. Idle cash earns nothing. So the firm should collect bills early and invest the surplus for a short time.
+2. **Accounts receivable or debtors** (उधारीवर माल घेतलेल्यांकडून येणारे पैसे). Credit raises sales. But it locks money and brings collection cost and bad debts. So the firm must watch receivables regularly.
+3. **Inventory** (विक्री किंवा उत्पादनासाठी साठवलेला माल). It includes raw material, stores, work-in-progress and finished goods. In a manufacturing firm it can be more than 60% of current assets. It gives smooth production and quick delivery, but storage and interest cost money.
+4. **Marketable securities** (गरज पडताच लगेच विकता येणारे रोखे). Surplus cash is put in them. They give some income and can be turned into cash quickly.
+5. **Advance payments.** Money paid in advance for goods or expenses, and other short-term advances.
+
+#### B. Current liabilities (वर्षभरात द्यायची देणी)
+
+1. **Creditors** (माल देणाऱ्यांना द्यायचे बाकी पैसे). Goods bought on credit.
+2. **Outstanding expenses.** Wages, rent, electricity and interest that are due but not paid.
+3. **Short-term loans** from banks and financial institutions.
+4. **Advances from customers** and short-term deposits.
+5. **Other dues,** such as tax payable and dividend payable.
+
+Current liabilities finance a part of the current assets. The rest must come from long-term funds.
+
+### Example
+
+*(Hypothetical)* Position of Patil Textiles (₹ lakh):
 
 | Current assets | ₹ lakh | Current liabilities | ₹ lakh |
 |---|---|---|---|
-| Inventories (RM 30, WIP 10, FG 20) | 60 | Trade creditors | 35 |
+| Inventory | 60 | Creditors | 35 |
 | Debtors | 40 | Outstanding expenses | 5 |
-| Cash and bank | 8 | Bank overdraft or cash credit | 20 |
+| Cash | 8 | Bank overdraft | 20 |
 | Marketable securities | 7 | Tax payable | 5 |
-| Prepaid expenses | 5 | | |
-| **Gross working capital** | **120** | **Total** | **65** |
+| Advance payments | 5 | | |
+| **Total** | **120** | **Total** | **65** |
 
-Net working capital = 120 − 65 = **₹55 lakh**. This part is financed from long-term sources.
+- Gross working capital = **₹120 lakh**.
+- Net working capital = 120 − 65 = **₹55 lakh**.
 
-*Source: Block 2, Unit 7 – Management of Working Capital (7.2 Significance; 7.6 Components; 7.7 Importance of Working Capital Management; 7.8 Determinants)*
+So ₹65 lakh of current assets are financed by short-term dues, and ₹55 lakh by long-term funds.
 
----
+### Conclusion
 
-## Q5. What is 'Money Market'? What is its significance? Discuss the role played by different participants in this market.
+Working capital keeps the daily life of a business going. Cash, debtors, stock and securities must be managed together with current liabilities. The aim is neither too much nor too little, so that the firm is safe and also profitable.
 
-**Meaning of money market**
+> **मराठीत समजून घ्या:** मिठाईचे दुकान चालवायला फक्त जागा आणि कढई पुरत नाही. रोज दूध, साखर, गॅस आणि कामगारांचे पैसे लागतात. काही ग्राहक उधारी करतात, काही मिठाई कपाटात राहते. हा सगळा अडकलेला पैसा म्हणजे खेळते भांडवल. दूधवाल्याने आठवड्याची उधारी दिली तर तेवढा भार कमी होतो. पैसा कमी पडला तर दुकान बंद राहते, आणि जास्त माल भरला तर मिठाई खराब होते.
 
-The money market is the market for **overnight to short-term funds (up to one year)** and for financial assets that are **close substitutes for money**: assets that can be quickly converted into money at minimum transaction cost and without loss of value. It is a **wholesale market** in short-term debt instruments. Its key feature is the **creditworthiness of the participants**. Those with surplus funds lend for short periods, and those with temporary shortages borrow.
+<!-- -->
 
-- **Organised sector:** RBI, commercial banks, financial institutions, primary dealers, mutual funds and others.
-- **Unorganised sector:** indigenous bankers and moneylenders. They are outside RBI control, serve farmers, artisans and small traders, and charge different interest rates.
+> **परीक्षेत लिहिताना:** (१) चक्राची आकृती काढा: Cash → Raw material → … → Cash. (२) Components लिहिताना current assets आणि current liabilities असे दोन भाग करा आणि छोटा तक्ता द्या: १२० − ६५ = ५५. (३) नेहमीची चूक: फक्त मालमत्ता लिहिणे आणि देणी विसरणे.
 
-**Instruments:**
+*📘 Source: Block 2, Unit 7 "Management of Working Capital" — §7.2–7.7*
 
-- call / notice / term money;
-- Treasury Bills (91-, 182- and 364-day);
-- Commercial Paper (CP);
-- Certificates of Deposit (CD);
-- commercial bills;
-- repo and reverse repo; TREPS (tri-party repo).
+## Q5. What is 'Money Market'? What is its significance? Discuss the role played by different participants in this market. (एका वर्षाच्या आतल्या पैशाचा बाजार आणि प्रत्येक सहभागीचे काम) [20 marks]
 
-**Objectives:**
+> **In short:** The money market is the market for funds from one night to one year. The RBI guides it, banks do most of the business, and others lend, borrow or guarantee bills.
 
-- balance the demand and supply of short-term funds;
-- give a focal point for **central-bank intervention** to influence liquidity;
-- give users and suppliers of short-term funds easy access at an efficient market-clearing price.
+### Introduction
 
-**Significance of the money market**
+Firms and banks do not always need money for many years. Often they need it only for a night or a few months. The money market meets this short-term need.
 
-1. **Liquidity adjustment.** Banks, corporates, NBFCs, financial institutions and investors can lend surplus funds or cover temporary shortages.
-2. **Profitable use of idle funds** at low risk, for very short periods.
-3. **Financing working capital and trade** through CP, commercial bills and CDs.
-4. **Meeting the government's short-term needs** through T-Bills.
-5. **Transmission of monetary policy.** RBI influences liquidity and interest rates through repo and reverse repo (the LAF), open market operations, CRR, SLR and the bank rate. Money-market rates, especially the call rate, are the first to respond.
-6. **Benchmark interest rates** for other markets.
-7. **Economic development.** A well-developed money market supports a sound banking system and a stable financial system.
+### Meaning of money market (एका रात्रीपासून एका वर्षापर्यंतच्या पैशाचा बाजार)
 
-After 1990 the Indian money market was deepened by:
+The **money market** is the market for overnight to short-term funds, up to one year. It also deals in assets that are close substitutes for money (लगेच व तोटा न होता रोख होणाऱ्या गोष्टी). A 91-day Treasury Bill is an example.
 
-- deregulated interest rates;
-- the creation of Primary Dealers and Money Market Mutual Funds;
-- new instruments (CP, CD, repo);
-- a wider set of eligible participants.
+- It is a **wholesale market** (मोठ्या रकमांचे व्यवहार). The deals are large.
+- Most loans have no security. So the **creditworthiness** (पैसे वेळेवर परत देण्याचा विश्वास) of the borrower is very important.
+- It has an *organised* part under the RBI and an *unorganised* part of money lenders and indigenous bankers.
+- Its instruments are call and notice money (एक ते चौदा दिवसांचे उसने पैसे), Treasury Bills, Commercial Papers, Certificates of Deposit, commercial bills and repos.
 
-**Participants in the money market and their roles** (IGNOU Sec. 8.4.1)
+### Significance of the money market (हा बाजार का महत्त्वाचा)
 
-1. **Reserve Bank of India (central bank).** The apex institution and the regulator. It:
-   - issues currency;
-   - acts as banker, agent and adviser to the government, managing its borrowing (T-Bills) and debt;
-   - acts as **bankers' bank** and lender of last resort, holding CRR balances and influencing rates;
-   - manages foreign exchange reserves;
-   - conducts **monetary policy** by buying and selling securities (OMO) and through repo and reverse repo, to control liquidity and interest rates.
-2. **Government (central and state).** Borrows short-term through T-Bills, ways-and-means advances and cash management bills.
-3. **Commercial banks.** The most dominant participants. They lend and borrow in the call money market, issue CDs, invest in T-Bills to meet SLR, and discount commercial bills.
-4. **Discount and Finance House of India (DFHI) / Primary Dealers.** Make markets in T-Bills and government securities, underwrite government borrowing and provide liquidity.
-5. **Securities Trading Corporation of India (STCI).** Trades in government securities and money-market instruments (now merged into the primary-dealer system).
-6. **Mutual funds, especially Money Market / Liquid Mutual Funds.** Pool investors' funds and invest them in T-Bills, CPs, CDs and repos.
-7. **Non-Banking Financial Companies (NBFCs).** Raise short-term funds through CPs and deposits and lend or invest surpluses.
-8. **Corporate investors and Public Sector Undertakings.** Invest surplus cash in CDs, CPs, T-Bills and liquid funds. Raise short-term funds through **Commercial Paper** and bills.
-9. **Insurance companies and provident funds.** Invest short-term surpluses.
-10. **Non-Resident Indians and foreign investors**, within regulatory limits.
-11. **Indigenous financial agencies, discount houses and acceptance houses.** Indigenous bankers and moneylenders operate in the unorganised segment. Discount houses discount bills. Acceptance houses accept or guarantee bills.
+1. **Daily liquidity.** Banks, companies and NBFCs adjust their shortage or surplus of cash here.
+2. **Income on idle money.** Spare cash can earn interest even for a few days.
+3. **Balance.** It matches the demand and supply of short-term funds.
+4. **Trade finance.** Bills and Commercial Papers finance trade and working capital.
+5. **Government needs.** Treasury Bills meet the short-term needs of the Government.
+6. **Monetary policy.** The RBI controls liquidity and interest rates through this market. It uses repo, open market operations, bank rate, CRR and SLR.
 
-**Conclusion.** The money market provides short-term liquidity to banks, firms and the government and is the main channel through which RBI's monetary policy works. Its many participants, led by RBI and the banks, keep short-term funds moving efficiently.
+### Role of different participants (प्रत्येक सहभागीचे काम)
 
-*Source: Block 3, Unit 8 – Financial Markets (8.3.1 Money Market; 8.4.1 Participants in Money Markets).*
+The players are the RBI, banks, DFHI, mutual funds, NBFCs, companies, state governments, provident funds, Primary Dealers, STCI, public sector units and NRIs. The book explains five of them in detail.
 
----
+```mermaid
+flowchart TD
+    A["Money market participants"] --> B["RBI: guides"]
+    A --> C["Banks: lend, borrow"]
+    A --> D["Indigenous bankers: hundis"]
+    A --> E["Discount houses: buy bills"]
+    A --> F["Acceptance houses: guarantee"]
+    A --> G["Others: surplus funds"]
+```
 
-## Q6. What is the importance of Capital Structure Planning to an organisation? Explain the different determinants of Capital Structure.
+*Figure: Participants and their roles (draw this in the exam)*
 
-**Meaning.** **Capital structure** is the mix, or proportion, of the different long-term sources of finance in total capitalisation:
-- equity share capital;
-- preference share capital;
-- retained earnings and reserves;
-- debentures, bonds and long-term loans.
+**1. Reserve Bank of India (central bank)**
 
-Its key aspect is the **debt–equity ratio**. **Capital structure planning** means designing a suitable mix for the firm's own circumstances. The target is the **optimum capital structure**, where the overall cost of capital is lowest and the market value of shares is highest. This is achieved when the marginal costs of all sources are equal.
+- *Issuer of currency.* It issues all notes except one-rupee notes and coins, which the Government issues.
+- *Banker to the Government.* It manages government loans and arranges short-term funds before taxes are collected.
+- *Bankers' bank* (इतर बँकांची बँक). It regulates banks, influences their interest rates and makes them keep a fixed share of deposits with it.
+- *Keeper of foreign exchange.* It holds the reserves and supports the value of the rupee outside India.
 
-**Importance of capital structure planning**
-1. **Maximises shareholders' wealth.** The right debt–equity mix raises EPS (through trading on equity) and the market price of shares.
-2. **Minimises the cost of capital.** Debt is cheaper (interest is tax-deductible), but too much debt raises the cost of both debt and equity. Planning finds the lowest WACC.
-3. **Maintains solvency.** Debt is kept within the firm's debt capacity, so interest and principal can be paid from cash flows. This avoids financial distress and insolvency.
-4. **Flexibility.** Unused borrowing capacity and a sound structure let the firm raise funds quickly when opportunities arise.
-5. **Control.** It protects existing owners against dilution.
-6. **Uses funds efficiently.** An unplanned structure, common in small firms that grow without planning, leads to idle or costly funds and serious problems later.
-7. **Supports growth and investor confidence.** A balanced structure earns a better credit rating and easier access to capital markets.
+**2. Commercial banks**
 
-**Features of an appropriate capital structure (Unit 10.3)**
+- They collect the small savings of the public and lend them to all sectors.
+- Most money market operations pass through them.
+- They give working capital (रोजचा व्यवहार चालवायचा पैसा) through cash credit, overdraft and discounting of bills.
+- They also act as agents: they collect dividend and interest and advise customers.
 
-A sound capital structure is designed in the interest of the **equity shareholders**, who are the ultimate owners, so as to maximise the long-term market price of their shares. In practice there is a *range* of acceptable structures. If the industry's debt-to-capital ratio is 60%, a band of about 45–75% may be acceptable to shareholders. Within that band the firm should prefer the upper end, to use favourable leverage, subject to the features below.
+**3. Indigenous financial agencies** (सावकार आणि पेढीवाले)
 
-1. **Profitability (return).** The structure should be the most advantageous possible. It should make effective use of **financial leverage at the lowest possible cost**, maximising EPS.
-2. **Solvency (risk).** Excessive debt threatens solvency, so debt should be used prudently. It should not exceed the **debt capacity** set by the firm's ability to generate future cash flows. The firm must be able to pay interest regularly and repay principal at maturity.
-3. **Flexibility.** The structure should adapt to changing conditions. It should be possible to raise more funds, or to retire debt and change the mix, at **minimum cost and delay**. Reserve borrowing capacity should be kept.
-4. **Control.** The structure should involve minimal dilution of control. Equity issues give voting rights to new shareholders; debt does not.
-5. **Conservatism and simplicity.** It should not be too complex, and should keep a margin of safety.
-6. **Liquidity and capacity.** Funds should be adequate for current and future needs.
+- They finance trade, especially the movement of cotton, oilseeds and sugar.
+- They discount *hundis* and lend against land and houses.
+- Their loans are quick and based on personal contact. But the interest is usually higher than a bank's.
 
-The weight given to each feature varies from firm to firm and over time. For example, one company may value flexibility above control, and another may value solvency above all.
+**4. Discount houses** (हुंडी मुदतीआधी थोडी कमी देऊन घेणारे)
 
-**Determinants of capital structure (Unit 10.4)**
+- They buy traders' bills before the due date, so the trader gets cash early.
+- They also deal in Treasury Bills.
+- They are well known in London. In India, banks and institutions mainly do this work.
 
-1. **Financial leverage (trading on equity).** Fixed-cost funds (debt, preference capital) raise EPS when the return on assets exceeds their cost. Debt has a stronger effect because it is cheaper and interest is tax-deductible. This is analysed through **EBIT–EPS analysis**. *IGNOU Illustration 10.1* (₹2 lakh capital, EBIT ₹50,000, tax 50%):
+**5. Acceptance houses** (हुंडीचे पैसे मिळतील अशी हमी देणारे)
 
-   | Plan | Mix | EPS |
-   |---|---|---|
-   | A | All equity | ₹1.25 |
-   | B | 50% debt, 30% preference, 20% equity | ₹3.20 |
-   | C | 80% debt, 20% equity | ₹4.25 |
+- They guarantee a bill, so that it can be discounted easily.
+- They also advise traders on shipping and insurance.
+- In India this activity is still at an early stage.
 
-   Leverage also adds **financial risk**, so it should be used only where the gain in EPS outweighs the extra risk.
+**6. Others**
 
-2. **Cost of capital.** Debt is cheaper than preference capital, which is cheaper than equity. Retained earnings are cheaper than a new issue (no flotation costs, no personal tax). But beyond a point, more debt raises the cost of both debt and equity, so the WACC falls and then rises. The mix should minimise the WACC.
+- *Mutual funds, provident funds and companies* put their surplus cash in short-term instruments.
+- *Primary Dealers, DFHI and STCI* buy and sell government securities and Treasury Bills, which keeps the market active.
 
-3. **Cash-flow ability to service debt.** Stable, adequate cash flows (utilities, FMCG) can support more debt. Firms with volatile cash flows should borrow less. Cash-flow analysis (debt-service coverage) sets the safe limit.
+### Summary of roles (एका दृष्टीत सर्व भूमिका)
 
-4. **Control.** Promoters who want to retain control prefer debt or preference shares to fresh equity. Too much debt, however, may give lenders control through covenants or nominee directors.
+| Participant | Main role |
+|---|---|
+| RBI | Controls and guides |
+| Commercial banks | Collect savings, lend and borrow |
+| Indigenous bankers | Finance villages and small traders |
+| Discount houses | Turn bills into cash early |
+| Acceptance houses | Guarantee bills |
 
-5. **Flexibility.** The structure should keep the option to raise funds later. Redeemable or convertible instruments and unused borrowing capacity help.
+*Table: Participants and roles*
 
-6. **Size of the company.** Small firms have limited access to capital markets and rely on owners' funds and retained earnings. Large firms can raise debt and equity on better terms.
+### Example
 
-7. **Marketability and capital-market conditions.** Investor appetite for equity or debt at the time of the issue: in a buoyant equity market, equity; when interest rates are low, debt.
+*(Hypothetical)* A trader in Nashik sells onions worth ₹10 lakh and draws a bill payable after 90 days. He needs cash now. His bank discounts the bill at 8% a year.
 
-8. **Other factors:**
-   - nature and stability of the business (business risk);
-   - growth rate;
-   - **tax rate** (a higher rate makes debt more attractive);
-   - **flotation costs**;
-   - legal and regulatory requirements (SEBI, RBI norms, lenders' covenants);
-   - asset structure (tangible assets support secured debt);
-   - industry norms;
-   - credit rating;
-   - management's attitude to risk;
-   - period and purpose of the finance.
+| Step | Working | Amount |
+|---|---|---|
+| Discount | 10,00,000 × 8% × 90 ÷ 360 | ₹20,000 |
+| Cash received today | 10,00,000 − 20,000 | **₹9,80,000** |
 
-Because these factors are qualitative and partly psychological, two similar firms may choose different structures.
+If the bank itself falls short of cash that night, it borrows in the call money market. The RBI watches the whole system.
 
-**Conclusion.** The ideal capital structure balances **return (leverage), risk (solvency), cost, control and flexibility**. It should be planned at promotion, and every later financing decision should move the firm towards its target structure.
+### Conclusion
 
-*Source: Block 3, Unit 10 – Capital Structure (10.2 Concept and Capital Structure Planning; 10.3 Features of an Appropriate Capital Structure; 10.4 Determinants of Capital Structure)*
+The money market meets the short-term needs of banks, business and Government. The RBI guides it and commercial banks carry most of the work. When every participant plays its role well, money keeps moving and interest rates stay orderly.
 
----
+> **मराठीत समजून घ्या:** गावातील पाणीपुरवठ्याचा विचार करा. मोठ्या टाकीवर एक जण लक्ष ठेवतो: पाणी कमी झाले तर सोडतो, जास्त झाले तर थांबवतो; हे काम रिझर्व्ह बँकेचे. नळांच्या मुख्य वाहिन्या म्हणजे व्यापारी बँका. जिथे नळ पोहोचत नाही तिथे टँकरवाला जास्त पैसे घेऊन पाणी देतो; तो सावकार. सगळ्यांनी आपापले काम केले तरच प्रत्येक घरात वेळेवर पाणी, म्हणजेच पैसा, पोहोचतो.
 
-## Q7. Why do companies pay dividend? Discuss the different factors which determine the Dividend Policy of a company.
+<!-- -->
 
-**Why do companies pay dividends?**
-1. **Return to owners.** Shareholders bear the residual risk and expect a return. Dividends are the direct reward for their investment.
-2. **Current income needs.** Many investors (retired persons, low-income groups, institutional investors such as insurance companies, pension and mutual funds) depend on regular income.
-3. **"Bird-in-hand".** Current dividends are certain, while future capital gains are uncertain (Gordon; Graham and Dodd). Regular dividends reduce perceived risk and raise share value.
-4. **Signalling.** Dividends convey management's confidence about future earnings. Stable or rising dividends support the share price and investor confidence.
-5. **Reducing agency costs.** Paying out surplus cash prevents managers from wasting it on low-return projects or perquisites (the free-cash-flow argument). Raising capital again brings market scrutiny.
-6. **Market image and access to capital.** A good dividend record improves the credit standing, marketability of shares, and the ability to raise funds on good terms.
-7. **Legal and institutional expectations.** Investors' and institutions' requirements. Government policy for PSUs (minimum dividend guidelines for CPSEs).
-8. **Clientele.** Companies attract and keep a clientele of investors who prefer dividends.
-9. **Lack of profitable investment opportunities.** When r < k (a declining firm), distributing earnings maximises value (Walter and Gordon).
+> **परीक्षेत लिहिताना:** (१) प्रश्न "role played by participants" चा आहे; प्रत्येकाचे काम दोन-तीन मुद्द्यांत लिहा. (२) RBI ला सर्वांत जास्त जागा द्या: चार कामे. (३) नेहमीची चूक: SEBI हा या बाजाराचा नियंत्रक आहे असे लिहिणे. Money market वर RBI चे नियंत्रण असते.
 
-**Factors determining dividend policy (Units 13.3–13.4)**
+*📘 Source: Block 3, Unit 8 "Financial Markets" — §8.3.1, §8.4.1*
 
-**A. Ownership considerations**
-- Current income requirements of shareholders.
-- Alternative uses of funds available to shareholders.
-- Tax position of shareholders: those in high tax brackets prefer capital gains, those in low brackets prefer dividends.
+## Q6. What is the importance of Capital Structure Planning to an organisation? Explain the different determinants of Capital Structure. (कर्ज-मालकांचा पैसा यांचे प्रमाण आधी ठरवणे का गरजेचे आणि ते कशावर ठरते) [20 marks]
 
-**B. Firm-oriented considerations**
-- Contractual and legal restrictions:
-  - debt covenants;
-  - Companies Act rules (Section 123: dividends only out of profits, after depreciation, and conditions for using reserves).
-- Liquidity, credit standing and working capital needs.
-- Need for funds for immediate or future expansion.
-- Availability and **relative cost of external capital**.
-- Risk of losing control.
-- Business cycles.
-- Past dividend policies and stockholder relationships.
+> **In short:** Capital structure planning decides the right mix of debt and equity in advance. It protects both profit and solvency. Eight factors, from trading on equity to floatation cost, decide the mix.
 
-**C. External factors (Unit 13.4.1)**
-1. **State of the economy.**
-   - In a boom, firms retain more for expansion.
-   - In a recession, they balance dividends and retention to stabilise share prices.
-2. **State of the capital market.** If funds are easily available from the market, a liberal policy is possible. If not, firms retain more.
-3. **Tax policy.** How dividends are taxed compared with capital gains.
-4. **Inflation.** Depreciation funds are not enough to replace assets, so more must be retained. Profits are inflated, so a high payout on overstated profits is dangerous. Shareholders, however, may want more current income.
-5. **Requirements of institutional investors**, who prefer regular dividends.
-6. **Legal and regulatory restrictions:** the Companies Act, SEBI LODR (top listed companies must have a dividend distribution policy), RBI norms for banks and NBFCs.
+### Introduction
 
-**D. Internal factors (Unit 13.4.2)**
-1. **Nature of business and stability of earnings.**
-   - Steady-demand businesses (consumer goods, utilities) can pay liberally and regularly.
-   - Cyclical, seasonal or mining companies (long gestation) must be cautious.
-   - R&D-intensive firms need to build reserves.
-2. **Composition of shareholders.** Widely held companies with small and retired investors are expected to pay regular dividends. Closely held companies with high-tax promoters prefer retention.
-3. **Alternative uses of funds and growth opportunities.** If the firm can earn more than its cost of capital (r > k), or external funds are costly, it should pay out less.
-4. **Control.** A liberal payout may require fresh issues that dilute control, so promoters who want to keep control prefer low payout. "Empire-building" managers also prefer retention.
-5. **Liquidity (desire for liquid funds).** Cash credit limits, working capital needs, capex commitments and debt repayments.
-6. **Age of the company.** Established firms can distribute more easily than young ones.
-7. **Other factors:** the stage of the business cycle; tradition and industry convention ("satisfactory standards").
+Many small firms take money from wherever they can get it. They may do well for some time, but trouble comes later. A planned mix of funds avoids this.
 
-**Types of dividend policy** that result:
-- stable dividend per share (the most common, for its signalling value);
-- constant payout ratio;
-- stable dividend plus extra dividend;
-- irregular or residual dividend policy.
+### Meaning (कर्ज आणि मालकांचा पैसा यांचे प्रमाण)
 
-**Conclusion.** Companies pay dividends to reward shareholders, signal confidence and keep investor support. How much they pay depends on many legal, financial, market and shareholder-related factors. A stable, well-communicated dividend policy that balances shareholders' current income against the firm's need for retained funds is generally preferred.
+**Capital structure** is the mix of long-term funds: equity shares, preference shares, debentures, term loans and retained earnings.
 
-*Source: Block 4, Unit 13 – Dividend Policy (13.1 Introduction; 13.3 Factors Affecting Dividend Decision; 13.4 Determinants of Dividend Policy; 13.5 Types of Dividend Policies).*
+**Capital structure planning** (कोणाचा पैसा किती हे आधी ठरवणे) means designing the mix that suits the firm. In theory, the best mix is the one that gives the highest market value of the shares.
 
----
+### Importance of capital structure planning (हे आधी ठरवणे का महत्त्वाचे)
 
-## Q8. Define 'Behavioural Finance'. What are its characteristics? Differentiate between Traditional Finance and the Behavioural Finance.
+1. **It affects profit.** The right amount of debt can raise the earnings per share (एका शेअरमागे किती नफा).
+2. **It protects solvency** (दीर्घकालीन देणी फेडण्याची ताकद). Debt is kept within the amount that the firm can repay.
+3. **It lowers the cost of capital.** The firm looks for the mix with the lowest overall cost.
+4. **It uses funds well.** An unplanned structure uses funds poorly, and the firm sooner or later faces trouble.
+5. **It gives flexibility.** The firm can respond quickly when conditions change or a good project appears.
+6. **It raises the value of shares.** This is the final aim, because equity shareholders are the owners.
 
-**Meaning.** Behavioural finance is the study of **how psychological factors (cognitive errors, emotions and social influences) affect the financial decisions of investors and practitioners, and through them the behaviour of markets**.
-- **Traditional finance** (mid-1950s onwards) assumes rational investors and efficient markets.
-- **Psychologists** (Kahneman and Tversky's **Prospect Theory**, 1979) showed that people often decide irrationally.
-- **Behavioural finance** combines psychology, sociology and finance to explain market **anomalies** such as bubbles, crashes, over- and under-reaction, and calendar effects, which standard theory cannot.
+The exact best mix is hard to find. Markets are not perfect, and many factors cannot be measured. Some firms simply copy others or follow the advice of their lenders. Careful planning is better than both.
 
-**Definitions**
-- **Sewell:** "the study of the influence of psychology on the behaviour of financial practitioners and the subsequent effect on markets."
-- **Shefrin:** "the application of psychology to financial behaviour – the behaviour of investment practitioners."
-- **Olsen:** behavioural finance seeks to understand and predict the systematic financial-market implications of psychological decision processes.
-- **Belsky and Gilovich:** it combines psychology and economics to explain why and how people make seemingly irrational decisions when they save, invest, spend and borrow.
+### Determinants of capital structure (हे प्रमाण कशावर ठरते)
 
-It rests on two pillars: **cognitive psychology** (how people think) and **limits to arbitrage** (why mispricing can persist).
+```mermaid
+flowchart TD
+    A["Determinants"] --> B["Trading on equity"]
+    A --> C["Cost of capital"]
+    A --> D["Cash flow"]
+    A --> E["Control"]
+    A --> F["Flexibility"]
+    A --> G["Size"]
+    A --> H["Marketability"]
+    A --> I["Floatation cost"]
+```
 
-**Characteristics of behavioural finance (Unit 14.3)**
-1. **Framing (frame dependence).** Decisions depend on how a problem is presented, even when the facts are the same. *Example:* "90% survival rate" versus "10% death rate"; a "₹500 discount" versus "avoid a ₹500 surcharge".
-2. **Heuristics.** People use rules of thumb (mental shortcuts) to process information quickly. Examples are anchoring, representativeness and conservatism. These save effort but produce systematic errors.
-3. **Emotions.** Fear, greed, hope and regret drive decisions. Keynes called these "animal spirits". Emotions are a main reason for non-rational choices, such as panic selling or euphoric buying.
-4. **Impact on market prices.** Because investors' errors are **correlated**, and arbitrage is limited and risky, mispricing can persist. Prices can deviate from fundamental value. Markets are not always efficient.
-5. **Investors are "normal", not "rational".** They have limited self-control, are influenced by biases, and make cognitive errors.
-6. **Interdisciplinary and descriptive.** It describes how people actually behave, rather than how they should behave, drawing on psychology, sociology and economics.
-7. **Based on Prospect Theory.** People judge outcomes as **gains or losses relative to a reference point**, and feel losses more strongly than equal gains (loss aversion).
+*Figure: Eight determinants of capital structure (draw this in the exam)*
 
-The building blocks are four **"buckets"** of decision errors:
-- **self-deception** (overconfidence; limits to learning);
-- **heuristic simplification** (information-processing errors);
-- **emotion;**
-- **social influence** (herding).
+1. **Trading on equity** (कर्जाच्या आधाराने मालकांचा नफा वाढवणे). If assets earn more than the cost of debt, the extra goes to shareholders. EPS rises, but risk also rises.
+2. **Cost of capital** (पैसा वापरण्याचा किमान मोबदला). Debt is cheaper than equity because lenders take less risk and interest saves tax. But too much debt makes both debt and equity costlier.
+3. **Cash flow** (हातात येणारी रोख). Interest and instalments are paid from cash. A firm with steady cash can carry more debt.
+4. **Control** (कंपनीचे निर्णय कोणाच्या हाती). New equity shares bring new voters. Owners who want control prefer debt or preference shares.
+5. **Flexibility.** The firm should be able to raise, repay or change its funds without difficulty.
+6. **Size of the company.** Small firms get few long-term loans and depend on owners' money. Large firms have many choices.
+7. **Marketability** (त्या वेळी रोखे सहज विकले जातील का). In a weak share market, debt is easier to sell. In a strong market, equity is easier.
+8. **Floatation cost** (शेअर-रोखे बाजारात आणण्याचा खर्च). An issue of debt usually costs less than an issue of equity. Retained earnings have no such cost.
 
-**Traditional (standard) finance vs behavioural finance (Unit 14.6)**
+### Example: finding the best mix
+
+*(From the book)* Overall cost Ko = Ki × p₁ + Ke × p₂. Here Ki = after-tax cost of debt, Ke = cost of equity, and p₁ and p₂ = shares of debt and equity.
+
+| Debt | Ki | Ke | Debt part | Equity part | Ko |
+|---|---|---|---|---|---|
+| 0% | 10% | 15% | 0.0 | 15.0 | 15.0% |
+| 20% | 10% | 15% | 2.0 | 12.0 | **14.0%** |
+| 40% | 12% | 16% | 4.8 | 9.6 | 14.4% |
+| 50% | 13% | 18% | 6.5 | 9.0 | 15.5% |
+| 60% | 14% | 20% | 8.4 | 8.0 | 16.4% |
+
+*Table: Overall cost at different levels of debt*
+
+The cost first falls and then rises. It is lowest at **20% debt and 80% equity**. An unplanned firm with 60% debt would pay 2.4 percentage points more for its capital.
+
+### Conclusion
+
+Capital structure planning keeps a firm profitable and safe at the same time. The eight factors often pull in different directions. So the manager must balance them with judgement and review the mix whenever new funds are raised.
+
+> **मराठीत समजून घ्या:** लग्नासाठी घरात आधी ठरवले की बचत किती आणि कर्ज किती, तर नंतर ओढाताण होत नाही. ठरवले नाही तर शेवटच्या दिवशी सावकाराकडे जावे लागते आणि व्याज जास्त पडते. कंपनीचेही तसेच असते. थोडे कर्ज घेतले तर एकूण खर्च कमी होतो; पण खूप कर्ज घेतले की बँकही जास्त व्याज मागते आणि भागधारकही घाबरतात. वरच्या तक्त्यात वीस टक्के कर्जाला खर्च सर्वांत कमी आहे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) आधी "importance of planning" चे सहा मुद्दे लिहा; मुले हा भाग विसरतात. (२) आठ घटकांची आकृती आणि Ko चा तक्ता द्या; सर्वांत कमी १४%. (३) नेहमीची चूक: "कर्ज स्वस्त, म्हणून जितके जास्त तितके चांगले" असा निष्कर्ष काढणे.
+
+*📘 Source: Block 3, Unit 10 "Capital Structure" — §10.2, §10.4*
+
+## Q7. Why do companies pay dividend? Discuss the different factors which determine the Dividend Policy of a company. (नफा का वाटतात आणि किती वाटायचा हे कशावर ठरते) [20 marks]
+
+> **In short:** Companies pay dividend to reward shareholders and keep their trust. How much they pay depends on outside factors, such as the economy and tax, and inside factors, such as cash and control.
+
+### Introduction
+
+A company can pay its profit to shareholders or keep it for growth. The long-term plan for this choice is called the **dividend policy** (दरवर्षी किती नफा वाटायचा याचा ठरलेला मार्ग). The Board recommends the dividend, and shareholders approve it in the annual general meeting.
+
+### Why companies pay dividend (भागधारकांना नफ्यातला वाटा का देतात)
+
+1. **Reward to owners.** Shareholders give money and take the highest risk. Dividend is their direct income.
+2. **Need for regular income.** Retired people, insurance companies and mutual funds like regular dividends.
+3. **Certainty.** Many investors prefer a sure dividend today to a doubtful gain tomorrow. This raises the value of the share.
+4. **Good image.** A steady dividend shows financial strength. It keeps shareholders loyal.
+5. **Easier to raise money.** A company with a good record can sell new shares more easily.
+6. **No better use for the money.** If the firm cannot earn more than shareholders can earn outside, it should pay the profit out.
+
+### Factors that determine dividend policy (हे धोरण कशावर ठरते)
+
+```mermaid
+flowchart TD
+    A["Dividend policy"] --> B["External factors"]
+    A --> C["Internal factors"]
+    B --> D["Economy, market, tax"]
+    B --> E["Inflation, big investors"]
+    C --> F["Business, owners, control"]
+    C --> G["Other uses, cash, age"]
+```
+
+*Figure: Factors that determine dividend policy (draw this in the exam)*
+
+#### A. External factors (कंपनीच्या हाताबाहेरच्या गोष्टी)
+
+1. **State of the economy.** In a boom, firms need money to grow, so they often keep more profit. In a recession, profits fall and firms must balance carefully.
+2. **State of the capital market** (नवे शेअर सहज विकले जातील का). If money is easy to raise, the firm can pay more dividend.
+3. **Tax policy.** If dividend is taxed heavily, rich shareholders prefer a rise in share price. People with a low income prefer dividend. In India, dividend has been taxed in the hands of shareholders since 1 April 2020 *(not in the IGNOU book — addition)*.
+4. **Inflation** (वस्तूंचे भाव सतत वाढणे). Replacing old machines costs more, so firms keep more profit. But shareholders also want more income.
+5. **Institutional investors** (बँका, विमा कंपन्या, म्युच्युअल फंड). They usually like regular dividends.
+
+#### B. Internal factors (कंपनीच्या हातातल्या गोष्टी)
+
+1. **Nature of business.** A firm with steady demand, such as consumer goods or electricity, can pay regularly. A seasonal or mining firm must be careful.
+2. **Type of shareholders.** Small and retired shareholders want regular dividend. Rich owners of a closely held company (शेअर मोजक्याच लोकांकडे असलेली) may prefer retention.
+3. **Alternative uses of funds** (हाच पैसा आणखी कुठे जास्त कमावेल). A firm with good projects keeps more. So does a firm for which outside money is costly.
+4. **Control** (कंपनीचे निर्णय कोणाच्या हाती). High dividend may force the firm to issue new shares later. This weakens the control of present owners.
+5. **Liquidity.** Dividend is paid in cash. A firm may have profit and still have no cash.
+6. **Age of the firm.** Old, settled firms can pay more easily than young ones.
+
+#### C. Legal and contract limits (कायदा आणि कर्जाच्या अटी)
+
+The Companies Act and loan agreements may restrict dividend. The past dividend record also matters, because shareholders expect it to continue.
+
+### Which way each factor works (कोणत्या स्थितीत लाभांश जास्त, कोणत्या स्थितीत कमी)
+
+| Situation | Dividend is likely to be |
+|---|---|
+| Steady profit, enough cash | Higher |
+| Many good projects | Lower |
+| New shares are easy to sell | Higher |
+| Owners fear loss of control | Lower |
+| Strict loan conditions | Lower |
+| Retired and small shareholders | Higher and regular |
+
+*Table: Effect of common situations on dividend*
+
+### Example
+
+*(Hypothetical)* Two companies each earn ₹10 per share.
+
+| Point | Suraksha Soaps | Navin Tech |
+|---|---|---|
+| Demand | Steady | Growing fast |
+| New projects | Few | Many |
+| Dividend per share | ₹7 | ₹1 |
+| Payout ratio (नफ्याचा किती भाग वाटला) | 70% | 10% |
+
+Both policies are sensible. Suraksha has no better use for the money. Navin can earn more by investing it.
+
+### Conclusion
+
+Companies pay dividend to reward owners and keep their confidence. External, internal and legal factors together decide how much to pay. The book advises a stable and clearly explained policy, because sudden changes hurt the share price.
+
+> **मराठीत समजून घ्या:** शेतकऱ्याला हंगामात नफा झाला. घरच्यांना त्यातून काही द्यायलाच हवे, कारण त्यांनीही कष्ट केले आहेत. पण किती द्यायचे? पुढच्या पेरणीला बियाणे लागणार असेल तर कमी; विहिरीसाठी बँकेचा हप्ता असेल तर आणखी कमी; काहीच गरज नसेल तर जास्त. बाहेरचा पाऊस-भाव आणि घरातली गरज, दोन्ही पाहून तो ठरवतो. कंपनीही तसेच करते आणि दरवर्षी अचानक बदल टाळते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) पहिल्या भागासाठी "why" चे किमान पाच मुद्दे लिहा. (२) घटक external आणि internal अशा दोन गटांत मांडा आणि आकृती काढा. (३) नेहमीची चूक: Walter, Gordon यांची सूत्रे लिहीत बसणे. प्रश्न धोरण ठरवणाऱ्या घटकांचा आहे, सिद्धांतांचा नाही.
+
+*📘 Source: Block 4, Unit 13 "Dividend Policies" — §13.1, §13.3–13.5; Unit 12 "Dividend Theories" — §12.1*
+
+## Q8. Define 'Behavioural Finance'. What are its characteristics? Differentiate between Traditional Finance and the Behavioural Finance. (भावनांचा पैशावर परिणाम आणि जुन्या विचाराशी फरक) [20 marks]
+
+> **In short:** Behavioural finance studies how psychology affects investors and markets. Its features are framing, heuristics, emotions and market impact. Traditional finance assumes rational investors; behavioural finance does not.
+
+### Introduction
+
+Since the mid-1950s, finance has assumed that investors are rational. But share prices sometimes rise or fall without good reason. Behavioural finance looks for the answer in the human mind.
+
+### Definition of behavioural finance (मनाचा पैशाच्या निर्णयांवर होणारा परिणाम)
+
+**Behavioural finance** is the study of how psychology influences investors and other financial decision-makers, and how this affects markets. The book gives several definitions:
+
+- **Sewell:** the study of the influence of psychology on financial practitioners and the effect of this on markets.
+- **Shefrin:** the application of psychology to financial behaviour.
+- **Lintner:** the study of how people interpret information and act on it to make investment decisions.
+
+It rests on two pillars. *Cognitive psychology* (माणूस विचार कसा करतो याचा अभ्यास) shows how people think. *Limits to arbitrage* (चुकीचा भाव लगेच दुरुस्त न होणे) shows why wrong prices may continue.
+
+### Characteristics of behavioural finance (या विषयाची चार वैशिष्ट्ये)
+
+```mermaid
+flowchart TD
+    A["Behavioural finance"] --> B["Framing"]
+    A --> C["Heuristics"]
+    A --> D["Emotions"]
+    A --> E["Impact on market"]
+```
+
+*Figure: Four characteristics of behavioural finance (draw this in the exam)*
+
+1. **Framing** (तीच गोष्ट वेगळ्या शब्दांत सांगितली की निर्णय बदलतो). The way a fact is presented changes the decision. "This fund gave profit in 8 of 10 years" sounds better than "this fund gave a loss in 2 of 10 years". Both say the same thing.
+2. **Heuristics** (अनुभवावरून पटकन निर्णय घेण्याचे झटपट नियम). People use rules of thumb to decide quickly. These save time but often cause mistakes. *Anchoring* is an example: the investor sticks to an old price.
+3. **Emotions.** Fear, greed and hope drive many decisions. Keynes called this inner urge "animal spirits". Emotion is a main reason why people do not choose rationally.
+4. **Impact on market** (अनेकांच्या चुकांमुळे भाव खऱ्या किमतीपासून दूर जाणे). Many investors make the same mistake at the same time. Their joint action moves prices away from the true value.
+
+### Traditional finance in brief (माणूस नेहमी हिशेबाने वागतो असे मानणारा विचार)
+
+**Traditional finance** says that investors are rational and that markets are efficient. In an **efficient market** (सगळी माहिती भावात आधीच असलेला बाजार), the price already shows all available information. Its base is Markowitz's portfolio theory (धोका विभागून गुंतवणूक करण्याचा सिद्धांत), CAPM and the Efficient Market Hypothesis.
+
+### Traditional finance and behavioural finance compared (दोन्ही विचारांतील फरक)
 
 | Basis | Traditional finance | Behavioural finance |
 |---|---|---|
-| Foundation | MM arbitrage principles; Markowitz portfolio theory; CAPM (Sharpe, Lintner, Black); Black–Scholes–Merton option pricing; **Efficient Market Hypothesis** | **Prospect Theory** (Kahneman and Tversky); cognitive psychology; limits to arbitrage |
-| View of investors | **Rational** utility maximisers with perfect self-control, free of cognitive errors | **"Normal"** people affected by greed, fear and biases, with limited self-control |
-| Information processing | People process data correctly and without bias | People use heuristics, which lead to biased beliefs and errors |
-| Risk and return | Decisions based on objective risk and return | Perception of risk and return depends on how the problem is **framed** (frame dependence) |
-| Decision drivers | Reason, logic, independent judgement | Emotions, herd instinct, social influence |
-| Markets | **Efficient**: price is an unbiased estimate of intrinsic value | Biases, frame dependence and emotions cause **gaps between price and fundamental value** |
-| Price behaviour | Random walk. Extreme moves are corrected quickly by arbitrage. | Investors push prices to **unsustainable levels in both directions** (bubbles and crashes). Prices reflect expectations of tomorrow's price. |
-| Method | Quantitative, normative (how people *should* behave) | Psychological, descriptive (how people *actually* behave) |
-| Anomalies | Treated as exceptions or random | Explained by biases: momentum, overreaction, calendar effects, bubbles |
-| Implication for investors | Hold the market portfolio; you cannot beat the market | Recognise your own biases; use discipline, diversification and rules |
+| Base | Portfolio theory, CAPM, efficient market | Prospect theory (समान फायद्यापेक्षा तोटा जास्त लागतो) of Kahneman and Tversky |
+| Investor | Rational | Normal; sometimes irrational |
+| Use of information | Uses it correctly | Uses quick rules and makes errors |
+| Risk and return | Judged by facts alone | Depends on how the problem is framed |
+| Decisions guided by | Reason and logic | Emotion and the crowd as well |
+| Market | Efficient | Not fully efficient |
+| Price | Fair estimate of true value | May move far from true value |
+| Method | Mostly mathematics | Mostly psychology |
 
-**Relationship.** Behavioural finance does not reject standard finance. It is an **add-on paradigm** that brings human behaviour into the models, making finance a science in its theories and an **art** in its application to real investors.
+*Table: Traditional and behavioural finance*
 
-**Conclusion.** Behavioural finance shows that investors are "normal" rather than fully rational. Recognising one's own biases is the first step to better, more disciplined investment decisions, and it helps explain market anomalies that traditional finance cannot.
+Behavioural finance does not throw away the old theory. It adds human feelings to it.
 
-*Source: Block 5, Unit 14 – Behavioural Finance (14.1 Introduction and Definitions; 14.2 Scope; 14.3 Characteristics; 14.4–14.6 Standard vs Behavioural Finance; 14.9 Decision-making Errors and Biases; 14.10 Heuristics and Biases)*
+### Example
+
+*(Hypothetical)* The true value of a share is ₹200. A rumour spreads that the price will double.
+
+| Stage | Traditional view | Behavioural view |
+|---|---|---|
+| Rumour spreads | Investors check facts and ignore it | People buy because others are buying (herding) |
+| Price | Stays near ₹200 | Rises to ₹350 |
+| Later | No change | Fear spreads and the price falls to ₹150 |
+
+Traditional finance cannot easily explain the price of ₹350 or ₹150. Behavioural finance explains both by greed, crowd behaviour and fear.
+
+### Conclusion
+
+Traditional finance tells us how investors should behave. Behavioural finance tells us how they really behave. Both are useful: the first gives the rules, and the second warns us about our own mistakes.
+
+> **मराठीत समजून घ्या:** दुकानात "५०० रुपयांची सूट" अशी पाटी दिसली की आपण गरज नसतानाही वस्तू घेतो. किंमत तीच असते, पण मांडणी बदलली की मन बदलते. जुना विचार म्हणतो, माणूस नेहमी हिशेब करूनच खरेदी करतो. नवा विचार म्हणतो, माणूस शेजारी काय घेतो ते पाहतो, घाबरतो, मोहात पडतो. शेअर बाजारातही हीच माणसे असतात, म्हणून भाव कधी खूप फुगतात आणि कधी कोसळतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) Sewell किंवा Shefrin यांची व्याख्या द्या. (२) चार वैशिष्ट्ये आकृतीसह आणि आठ मुद्द्यांचा फरकाचा तक्ता द्या; तक्त्यावर जास्त भर द्या. (३) नेहमीची चूक: सर्व biases ची लांब यादी देणे. इथे ते विचारलेले नाही; फक्त एक-दोन नावे पुरे.
+
+*📘 Source: Block 5, Unit 14 "Behavioural Finance" — §14.1, §14.3–14.6*
