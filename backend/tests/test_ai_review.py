@@ -153,6 +153,14 @@ def test_settings_need_the_key_the_role_and_known_values(client, admin, user, mo
     assert "test-key" not in client.get(URL, headers=admin).text
 
 
+def test_a_childs_report_is_never_sent(client, admin, user, keyed, monkeypatch):
+    fake = use(monkeypatch, Fake(longer))
+    switch(client, admin)
+    monkeypatch.setattr(service, "years_on", lambda born, day: 17)
+    order_id = bought(client, user)
+    assert row(order_id).status == "ready" and row(order_id).review_state == "" and not fake.sent
+
+
 # -- the ways -------------------------------------------------------------------------------------------------
 
 

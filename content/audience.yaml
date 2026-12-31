@@ -54,11 +54,11 @@ tags:
          '(?:study|school\w*|play\w*|read\w*|teach\w*|routine|homework)(?:\W+\w+){0,6}\W+(?:child|children)',
          'bring(?:ing)? them up', 'bring(?:ing)? up']
   job:  # an employer, seniors, a salary: a job held now
-    mr: ['कामाशी संबंधित एक कौशल्य', 'नोकरी', '<नोकर>', '<पगार', 'बढती', 'पदोन्नती', '<वरिष्ठ', 'कार्यालय', 'ऑफिस', 'सहकारी>', 'सहकाऱ्य',
+    mr: ['कामाशी संबंधित एक कौशल्य', 'कामातील एक कौशल्य', 'नोकरी', '<नोकर>', '<पगार', 'बढती', 'पदोन्नती', '<वरिष्ठ', 'कार्यालय', 'ऑफिस', 'सहकारी>', 'सहकाऱ्य',
          'कामाच्या ठिकाणी', '<बॉस']
-    hi: ['काम से जुड़ा एक कौशल', 'नौकरी', '<नौकर>', 'वेतन', 'तनख्वाह', 'पदोन्नति', 'प्रमोशन', '<वरिष्ठ', '<अधिकारियों को काम', 'दफ़्तर',
+    hi: ['मैनेजर', 'काम से जुड़ा एक कौशल', 'काम का एक कौशल', 'नौकरी', '<नौकर>', 'वेतन', 'तनख्वाह', 'पदोन्नति', 'प्रमोशन', '<वरिष्ठ', '<अधिकारियों को काम', 'दफ़्तर',
          'दफ्तर', 'ऑफ़िस', 'ऑफिस', '<कार्यालय', 'सहकर्म', 'कार्यस्थल', '<अफ़सर', '<अधिकारियों', '<सहकर्मी']
-    en: ['skill your work needs', 'jobs?', 'salar\w+', 'promotions?', 'promoted', 'boss(?:es)?', 'office', 'colleagues?', 'co-?workers?',
+    en: ['skill your work needs', 'one work skill', 'managers?(?:''s)?', 'advancement', 'jobs?', 'salar\w+', 'promotions?', 'promoted', 'boss(?:es)?', 'office', 'colleagues?', 'co-?workers?',
          'superiors?', 'seniors?', 'employers?', 'employees?', 'workplace', 'appraisals?', 'wages?',
          '(?:a|the|your) raise']
   work:  # earning a living at all: a trade, clients, a career
@@ -165,8 +165,10 @@ terms:
   elder:
     - {mr: ["घर, आई आणि मनाची शांती", "घर, माया आणि मनाची शांती"], hi: ["घर, माँ और मन की शांति", "घर, अपनापन और मन की शांति"], en: ["home, mother and peace of mind", "home, affection and peace of mind"]}
   no_job:
+    - {mr: ["करिअर, बढती आणि परदेश", "कामाची दिशा आणि परदेश"], hi: ["करियर, पदोन्नति और विदेश", "काम की दिशा और विदेश"], en: ["Career, promotion and abroad", "Work direction and abroad"]}
+    - {mr: ["कामाचा पाया, बढतीचे काळ आणि", "कामाचा पाया, अनुकूल काळ आणि"], hi: ["काम की नींव, पदोन्नति के समय और", "काम की नींव, अनुकूल समय और"], en: ["the times for promotion and", "the supportive times and"]}
     - {mr: ["करिअर आणि सार्वजनिक काम", "अनुभव आणि सार्वजनिक काम"], hi: ["करियर और सार्वजनिक काम", "अनुभव और सार्वजनिक काम"], en: ["career and public work", "experience and public work"]}
-    - {mr: ["काम आणि करिअर", "अनुभव आणि जबाबदाऱ्या"], hi: ["काम और करियर", "अनुभव और ज़िम्मेदारियाँ"], en: ["your work and career", "your experience and duties"]}
+    - {mr: ["काम आणि करिअर", "अनुभव आणि जबाबदाऱ्या"], hi: ["काम और करियर", "अनुभव और दायित्व"], en: ["your work and career", "your experience and duties"]}
     - {mr: ["करिअर, जबाबदारी आणि समाजातील ओळख", "जबाबदारी, अनुभव आणि समाजातील मान"], hi: ["करियर, ज़िम्मेदारी और समाज में पहचान", "ज़िम्मेदारी, अनुभव और समाज में मान"], en: ["career, responsibility and public standing", "responsibility, experience and public standing"]}
     - {mr: ["काम आणि करिअरची दिशा", "जबाबदारी आणि कामाची दिशा"], hi: ["काम और करियर की दिशा", "ज़िम्मेदारी और काम की दिशा"], en: ["Career and work direction", "Responsibilities and useful work"]}
 
@@ -259,8 +261,10 @@ notes:
     - {mr: "याचा विचार १८ वर्षांनंतर करायचा असतो; आज आवडीचे विषय आणि चांगल्या सवयी यांना वेळ द्या.", hi: "इस पर विचार १८ वर्ष की आयु के बाद किया जाता है; आज पसंद के विषयों और अच्छी आदतों को समय दें।", en: "This is thought about after 18; today, give your time to the subjects you enjoy and to good habits."}
     - {mr: "या प्रश्नासाठी थोडे थांबू या: तो १८ वर्षांनंतर पाहिला जातो, आणि तोपर्यंत घरच्यांचा पाठिंबा सोबत असतो.", hi: "इस प्रश्न के लिए थोड़ा रुकते हैं: इसे १८ वर्ष की आयु के बाद देखा जाता है, और तब तक घरवालों का सहारा साथ रहता है।", en: "Let this question wait a little: it is looked at after 18, and until then the support of your family is with you."}
   # a period of the dasha tables whose readings all speak of adult life
-  period_later: {mr: "या काळाचे वाचन मोठेपणीच्या विषयांबद्दल आहे, म्हणून ते १८ वर्षांनंतर पाहावे.", hi: "इस अवधि का पठन बड़े होने के बाद के विषयों का है, इसलिए उसे १८ वर्ष की आयु के बाद देखें।", en: "The reading of this period speaks of adult life, so it is to be looked at after 18."}
-  period_quiet: {mr: "या काळासाठी वेगळी सूचना नाही; नेहमीची दिनचर्या आणि नाती सांभाळा.", hi: "इस अवधि के लिए अलग से कोई सुझाव नहीं है; अपनी रोज़ की दिनचर्या और रिश्ते सँभालें।", en: "There is no separate advice for this period; look after your daily routine and your ties."}
+  period_later: {mr: "येथील वाचन मोठेपणीच्या विषयांबद्दल आहे, म्हणून ते १८ वर्षांनंतर पाहावे.", hi: "यहाँ का पठन बड़े होने के बाद के विषयों का है, इसलिए उसे १८ वर्ष की आयु के बाद देखें।", en: "What is read here speaks of adult life, so it is to be looked at after 18."}
+  period_later_again: {mr: "हेही १८ वर्षांनंतर पाहावे.", hi: "इसे भी १८ वर्ष की आयु के बाद देखें।", en: "This too is to be looked at after 18."}
+  period_quiet: {mr: "येथे वेगळी सूचना नाही; नेहमीची दिनचर्या आणि नाती सांभाळा.", hi: "यहाँ अलग से कोई सुझाव नहीं है; अपनी रोज़ की दिनचर्या और रिश्ते सँभालें।", en: "There is no separate advice here; look after your daily routine and your ties."}
+  period_quiet_again: {mr: "येथेही वेगळी सूचना नाही.", hi: "यहाँ भी अलग से कोई सुझाव नहीं है।", en: "There is no separate advice here either."}
   # a matter that is not dated at the reader's age: one for each such question of a report
   not_dated:
     - {mr: "{name}, या विषयाचे काळ या वयासाठी दिले जात नाहीत; जे मनाला आनंद आणि समाधान देते त्याकडे लक्ष द्या.", hi: "{name}, इस विषय के समय इस आयु के लिए नहीं दिए जाते; जो मन को खुशी और संतोष दे उस पर ध्यान दें।", en: "{name}, no dates are given for this matter at this age; give your attention to what brings you joy and contentment."}

@@ -11,9 +11,9 @@ again by the integrator before it was fixed, and each fix has a test unless note
 | Money | no paise created or lost in the attack runs | 3 | 3 | 0 |
 | Security, deployment | no access to another person's data | 7 | 7 | 0 |
 | Engine | positions, vargas and dashas match an independent calculation | 8 | 6 | 2 (B1210, B1211) |
-| Report texts | 3 critical | 9 | see below | |
-| App | 3 serious | 11 | see below | |
-| Reader's complaint | the same sentences repeated, reports too long | 1 | see below | |
+| Report texts | 3 critical | 9 | 9 | 0; questions B1213-B1218, B1222-B1225 |
+| App | 3 serious | 11 | 11 | 0 |
+| Reader's complaint | the same sentences repeated, reports too long | 1 | 1 | 0 |
 
 ## What was wrong and is fixed
 
@@ -34,7 +34,33 @@ one failed start hid every server-controlled feature until the app was restarted
 payment was refused; a full device made an existing kundli look like a failure; the wellbeing card was fetched on
 every redraw; a profile added from the order page did not appear.
 
-@@REPORTS@@
+**Report texts.**
+
+- A typed question about a death, a grave illness, how a pregnancy goes or the sex of a child was answered like any
+  other, with periods and dates. Such a question now gets a fixed, kind text and no reading, in every product.
+- The complete patrika could not be delivered when years of experience, or a date in a question, had been given.
+- A child, a retired person or an unmarried person could read advice about a job, a spouse or children they do not have.
+  Every text is now kept to the reader's age and life situation.
+- The same period was called good in one table and difficult in another. One verdict now feeds all of them.
+- The checks did not notice a wrong planet, house or date in a sentence. They now compare each stated fact with the chart,
+  and refuse promises and reckless advice about money.
+- Marathi and Hindi case endings, ordinals and a few broken templates were wrong. A claim's heading could stand at the
+  foot of a page without its text.
+
+**The reader's complaint.** It was right: 41 to 48% of the text of the two long patrikas had already been printed. Now the
+first mention of a point is complete and a later one gives only what is new there; sources are numbers with one list
+at the end. Nothing distinct is dropped (`once.problems`), page minimums are gone, and `backend/tests/test_once.py`
+fails when more than 10% of the running text repeats.
+
+| Report (fictional persons) | Repeated text | Characters | Pages |
+|---|---|---|---|
+| Complete, trader, Marathi | 41% → 10% | 140,719 → 91,906 | 98 → 78 |
+| Complete, widow, Marathi | 41% → 4% | 125,437 → 76,207 | 94 → 76 |
+| Complete, no birth time, Marathi | 35% → 2% | 96,354 → 64,015 | 82 → 62 |
+| Detailed, trader, Marathi | 47% → 2% | 175,478 → 94,464 | 75 → 58 |
+| Standard, trader, Marathi | 21% → 6% | 88,805 → 73,961 | 64 → 58 |
+
+The share counts table cells too, whose dates repeat by nature. English is alike.
 
 ## Not fixed, and why
 

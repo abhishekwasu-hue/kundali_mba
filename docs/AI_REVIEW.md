@@ -5,6 +5,7 @@ the buyer gets it. Off until the owner switches it on: admin web app, page "AI c
 
 - **Free kundlis are never sent**, so they never cost anything. Which paid reports are checked is a setting
   (at first the complete and the detailed patrika).
+- **The report of a person under 18 is never sent.**
 - **Claude does not write the report.** It returns a short list of faults with small repairs. Code checks each repair:
   the same numbers, dates, planets, signs, houses, months and negations, no banned word, about the same length. The
   whole report then passes its usual checks again. A repair that fails is dropped.

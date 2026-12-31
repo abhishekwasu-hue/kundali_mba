@@ -6,6 +6,7 @@ from engine.audience import Audience, reader_of
 
 from .contract import KV, Bars, Block, Claim, Collapse, Factor, Grid, Heading, Legend, Note, Rule, Section, Table
 
+MIN_INTRO = 6  # words of an intro sentence that lost its neighbour
 NO_TAGS: frozenset[str] = frozenset()
 
 
@@ -37,7 +38,8 @@ def _claim(claim: Claim, fit: Filter, exempt) -> list[Block]:
     claim.title = title
     claim.for_ = [r for x in claim.for_ if (r := _rule(x, fit, exempt))]
     claim.against = [r for x in claim.against
-                     if (r := _card(x, fit, exempt) if isinstance(x, Factor) else _rule(x, fit, exempt))]  # fmt: skip
+                     if (r := _card(x, fit, exempt) if isinstance(x, Factor) else _rule(x, fit, exempt))
+                     and not (isinstance(r, Factor) and fit.again(r.what))]  # fmt: skip
     if had and not (claim.for_ or claim.against):
         quiet = fit.quiet_period()
         return [Heading(text=title, level=3, keep=True, id=claim.id), Note(text=quiet, dense=claim.dense)]
@@ -75,7 +77,8 @@ def _one(block, fit: Filter, exempt) -> list[Block]:
             block.text = fit.clean(block.text, exempt, True)
             return [block] if block.text else []
         case Factor():
-            return [_card(block, fit, exempt)]
+            card = _card(block, fit, exempt)
+            return [] if fit.again(card.what) else [card]
         case Rule():
             kept = _rule(block, fit, exempt)
             return [kept] if kept else []
@@ -114,13 +117,26 @@ def _headed(found: list[Block]) -> list[Block]:
 
 def blocks(found: list, fit: Filter, exempt=NO_TAGS) -> None:
     """In place."""
-    kept = [b for block in found for b in _one(block, fit, exempt)]
-    found[:] = _headed(kept) if len(kept) != len(found) else kept
+    kept: list[Block] = []
+    closed = None  # the level of a heading whose subject does not suit the reader: what stands under it goes with it
+    for block in found:
+        if closed and isinstance(block, Heading) and block.level <= closed:
+            closed = None
+        if closed:
+            continue
+        said = _one(block, fit, exempt)
+        if not said and isinstance(block, Heading):
+            closed = block.level
+        kept += said
+    found[:] = _headed(kept)
 
 
 def section(part: Section, fit: Filter) -> None:
+    fit.quiet_said = False
     part.title = fit.terms(part.title)
-    part.intro = [t for x in part.intro if (t := fit.clean(x, reading=True))] or [fit.advice()]
+    said = [(fit.terms(x), fit.clean(x, reading=True)) for x in part.intro]
+    # a sentence or two can go, not leave a stump
+    part.intro = [new for old, new in said if new and (new == old or len(new.split()) >= MIN_INTRO)] or [fit.advice()]
     blocks(part.blocks, fit)
     if not part.blocks:
         part.blocks.append(Note(text=fit.advice()))

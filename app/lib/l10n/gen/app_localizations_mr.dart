@@ -5806,6 +5806,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get upd_noQuestions => 'तुमच्या खात्यात सध्या लेखी प्रश्न नाहीत. काही योजनांमध्ये ते मिळतात.';
 
   @override
+  String get matchingAdults =>
+      'गुणमिलन आणि विवाहाचा मुहूर्त फक्त १८ वर्षे पूर्ण झालेल्या व्यक्तींसाठी पाहिला जातो. जन्मतारीख तपासा.';
+
+  @override
   String get p17Ai => 'AI';
 
   @override

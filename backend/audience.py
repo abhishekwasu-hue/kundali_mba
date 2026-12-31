@@ -20,6 +20,12 @@ _LETTER = r"[\w\u0900-\u0963\u0966-\u097F]"
 _SENTENCE = re.compile(r"(?<=[.।!?])(?<![0-9०-९][.।])\s+")  # not after the number that opens a list line
 # a sentence, the chart reason at its end in brackets, its stop
 _PARTS = re.compile(r"^(?P<body>.*?)(?P<reason>\s*\((?:[^()]|\([^()]*\))*\))?(?P<stop>[.।!?]?)$", re.S)
+# a clause that opens with a word pointing back
+_BACKWARD = re.compile(
+    r"(?:(?:it|its|they|their|this|that|these|them|तो|ती|ते|हा|ही|हे|वह|वे|यह|ये|त्या|उस|उन|इस)(?![\w\u0900-\u097f])|"
+    r"(?:त्याच|त्यांच|त्यामु|त्यान|त्यात|उसक|उनक|उसस|उसमे|उसने|इसक|इसस))",
+    re.I,
+)
 # the chart reason in brackets names houses ("house of wealth"): that speaks of the chart, not of money
 _NAMING = frozenset({"grown", "finance"})
 # what a reading of the chart may still say of a reader who could marry or have children later
@@ -89,6 +95,11 @@ def asked_about(reader: Audience, matter: str) -> frozenset[str]:
     return frozenset({"job"} if matter in ("career", "career_direction", "job_change", "compare") else ())
 
 
+def stands_in(what: str, lang: str) -> bool:
+    """`what`: of a card. Whether it is the general sentence given in place of a point that does not suit the reader."""
+    return what in {x["what"][lang] for x in content()["card"].values()}
+
+
 class Filter:
     """One report's filter: it remembers the advice it has given, so that nothing is said twice."""
 
@@ -102,6 +113,8 @@ class Filter:
         stages = (reader.stage, "young") if reader.minor else (reader.stage,)
         self.pool = [t[lang] for stage in stages for t in content()["advice"][stage]]
         self.given: list[str] = []
+        self.stood = False
+        self.quiet_said = False  # quiet_period was said in this section
 
     # -- sentences -----------------------------------------------------------------------------------------------
     def terms(self, text: str) -> str:
@@ -137,6 +150,8 @@ class Filter:
         kept = [p for p in parts if not self.unfit(p, exempt, reading)]
         if len(parts) == 1 or not kept or sum(len(p.split()) for p in kept) < MIN_CLAUSE:
             return ""
+        if kept[0] != parts[0] and _BACKWARD.match(kept[0]):  # "it" would point at what was left out
+            return ""
         text = "; ".join(kept)
         return f"{text[:1].upper() + text[1:]}{reason}{stop}"
 
@@ -158,7 +173,9 @@ class Filter:
 
     def quiet_period(self) -> str:
         """What is said of a dasha period or a list whose every reading was about something else in life."""
-        return note("period_later" if self.reader.minor else "period_quiet", self.lang)
+        key = "period_later" if self.reader.minor else "period_quiet"
+        again, self.quiet_said = self.quiet_said, True
+        return note(f"{key}_again" if again else key, self.lang)
 
     def text(self, text: str, exempt=frozenset(), reading: bool = False) -> str:
         """`clean`, and the stage's advice where nothing is left."""
@@ -186,6 +203,13 @@ class Filter:
         if (practice := card.get("practice")) and isinstance(practice, dict):
             out["practice"] = practice if all(self.fits(v) for v in practice.values() if isinstance(v, str)) else None
         return out
+
+    def again(self, what: str) -> bool:
+        """Whether a card whose point does not suit the reader says only what such a card has said before."""
+        if not stands_in(what, self.lang):
+            return False
+        met, self.stood = self.stood, True
+        return met
 
     # -- tables and the plain-data part of the standard report ---------------------------------------------------
     def cell(self, text: str, exempt=frozenset()) -> str:

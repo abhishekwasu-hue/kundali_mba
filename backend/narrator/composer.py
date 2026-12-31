@@ -953,10 +953,11 @@ class _Composer:
         self.trace.add(answer, asked)
         body = [self.trace.add(self.fit.advice(), asked) for _ in range(2)]
         notes = []
-        if self.reader.minor and "good:education" not in self.printed_types:
-            if good := self.type_windows("education")[0]:
-                notes.append(self.timing_line("good", "education", good))
-        step = self.trace.add(self.fit.advice(), asked)
+        untold = self.reader.minor and "good:education" not in self.printed_types
+        if untold and (good := self.type_windows("education")[0]):
+            notes.append(self.timing_line("good", "education", good))
+        step = (self.say("step", "money_trading") if matter == "trading" and not self.reader.minor else
+                self.trace.add(self.fit.advice(), asked))  # fmt: skip
         labels = [self.say("basis", "planet").format(p=self.planet("jupiter"))] if notes else []
         return Section(id=f"question_{number}", title=f"{self.phrase('titles', 'question')}: {question.text}",
                        paragraphs=self.assemble(answer, body, step, labels, notes=notes), topic=chosen)  # fmt: skip
@@ -1274,6 +1275,8 @@ class _Composer:
         """The last look at whom the text is for: whatever sentence still does not suit the reader is left out, and a
         paragraph that would be empty gets the advice of their stage of life."""
         for section in sections:
+            if section.qtype == sensitive.WITHHELD:  # the fixed answer is given word for word
+                continue
             asked = audience.asked_about(self.reader, section.topic) if section.topic else frozenset()
             if not section.topic:
                 section.title = self.fit.terms(section.title)
@@ -1289,7 +1292,8 @@ class _Composer:
             for table in section.tables:
                 table.caption = self.fit.terms(table.caption)
                 table.rows = [[self.fit.text(cell, asked) for cell in row] for row in table.rows]
-            for planet in dict.fromkeys(p.planet for p in section.paragraphs if p.planet and section.id == "planets_now"):
+            shown = section.paragraphs if section.id == "planets_now" else []
+            for planet in dict.fromkeys(p.planet for p in shown if p.planet):
                 own = [p for p in section.paragraphs if p.planet == planet]
                 while planet in self.focus and sum(len(p.text.split()) for p in own) < MIN_FOCUS_WORDS:
                     own[-1].text += f" {self.trace.add(self.fit.advice(), ['c.reader.age'])}"

@@ -30,6 +30,7 @@ from backend.app.notify import notify
 from backend.app.schemas import ProfileData
 from backend.app.security import decrypt, encrypt
 from backend.narrator.redact import Private
+from engine.audience import years_on
 
 log = logging.getLogger(__name__)
 KEY = "ai_review"
@@ -69,6 +70,9 @@ def start(db: Session, order: ReportOrder, document: dict) -> bool:
     """Called with the finished report. True when it waits for its review, False when it can go out."""
     conf = settings(db)
     if order.report_id not in conf["reports"] or not ready(conf):
+        return False
+    born = date.fromisoformat(decrypt(order.data_enc)["profile"]["birth"]["birth_date"])
+    if years_on(born, today_ist()) < 18:  # nothing about a child is sent to a model
         return False
     order.review_enc = encrypt({"draft": document, "conf": conf, "tries": 0})
     order.review_state, order.review_at, order.locked_until = "queued", now(), None

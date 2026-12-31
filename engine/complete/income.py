@@ -12,14 +12,15 @@ FACTOR_IDS = ("c.complete.moon.with_rahu", "c.complete.trading.inconsistent")
 
 
 def streams(cx: ChapterContext) -> list[dict]:
-    """Ranked. Progress in a profession is not listed for a retired person or a homemaker; a family business is listed only when the person has one; a stream is `supported` unless weak."""
+    """Ranked. What does not suit the reader (Audience.earns_by) is not listed, and a family business only when the
+    person has one; a stream is `supported` unless weak."""
     out = []
     for name, spec in cx.cfg["streams"].items():
         family = cx.inputs.family_business
         if name == "family_business" and not (family and family.kind):
             continue
-        if name == "profession" and cx.reader.activity in ("retired", "homemaker"):
-            continue  # no post in which to make progress
+        if not (cx.reader.minor or cx.reader.earns_by(name, cx.inputs.trades)):
+            continue
         linked = [n for n in spec["houses"] if cx.timed and cx.signifies(cx.lord(n)) & MONEY_HOUSES]
         lean = 0.25 * len(linked)
         if spec["domains"]:
@@ -121,7 +122,7 @@ def income_chapter(cx: ChapterContext) -> dict:
                 "business": {"level": LEVELS[option["verdict"]], "score": option["natal_score"]}}
     actions = [action("income.first_stream", stream=found[0]["stream"])] if found else []
     actions.append(action("income.partnership_in_writing" if cx.reader.works else "income.known_people"))
-    if cx.reader.works or cx.inputs.trading not in (None, "none"):
+    if cx.reader.works or cx.inputs.trades:
         actions += [action(f"trading.{a}") for a in ("steady_size", "written_rules", "review_record")]
     factors = trade["weak_factors"] + [f for p in (cx.lord(11), cx.lord(2)) if cx.timed
                                        for f in cx.facts.weaknesses(p)]  # fmt: skip

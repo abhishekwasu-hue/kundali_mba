@@ -133,6 +133,10 @@ def test_the_scan_accepts_correct_sentences(text, lang):
 
 # texts of other kinds: words of banned topics and people's own words for the filters, legal pages, fixtures
 NOT_REPORT_TEXT = ("moderation", "keywords", "subjects", "legal", "fixtures", "banned", "purity")
+# keys that hold regular expressions for reading a question or a sentence; the texts beside them are scanned
+PATTERNS = {"content/audience.yaml": ("tags",),
+            "content/questions/sensitive.yaml": ("person", "person_dev", "asks_something", "outcome", "child_sex",
+                                                    "death", "pregnancy", "illness")}  # fmt: skip
 SLOT = re.compile(r"\{\w+\}")
 
 
@@ -157,6 +161,8 @@ def test_no_phrase_file_holds_a_detached_ending_or_a_direct_form():
             continue
         of_file = next((x for x in LANGS if re.search(rf"[/_]{x}[/._]", name)), None)
         loaded = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        for key in PATTERNS.get(name, ()):
+            loaded.pop(key)
         for lang, text in strings(loaded, of_file):
             # a placeholder stands for any word; Latin words are checked in the finished reports
             seen = SLOT.sub("X" if lang == "en" else "क्ष", text)

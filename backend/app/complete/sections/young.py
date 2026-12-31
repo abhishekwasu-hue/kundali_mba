@@ -44,7 +44,7 @@ def _studies(ctx, chapter: dict) -> list:
     out = [c.heading(c.own("detail_reasons", lang), 3), *c.reasons(ctx, found["reasons"], c.limit(ctx, "reasons"))]
     if not computed["provisional"]:
         signs = ctx.chart.vargas["D24"]
-        title = f"D{i18n.num(24, lang)}"
+        title = _say(ctx, "label_detail_chart").format(n=i18n.num(24, lang))
         out += [c.heading(title, 3, keep=True), Grid(columns=1, items=[chart_block(title, ctx.chart, signs["lagna"],
                                                                                  signs)])]  # fmt: skip
         out += c.windows(ctx, chapter["windows"]["education"], c.label("subject", "education", lang))
@@ -52,7 +52,7 @@ def _studies(ctx, chapter: dict) -> list:
 
 
 def build(ctx, cid: str):
-    lang, computed = ctx.lang, c.result(ctx)
+    computed = c.result(ctx)
     chapter = computed["chapters"][cid]
     verdicts, places, lists = CHAPTERS[cid]
     blocks = c.provisional(ctx)

@@ -176,7 +176,8 @@ def _full_dates(section: Section, days, lang: str) -> None:
 def _saturn(ctx, section: Section) -> None:
     """The episodes of Saturn."""
     spans = [x for e in saturn_table(ctx.chart)["episodes"] for x in (e, *e["stays"])]
-    _full_dates(section, [x[k] for x in spans for k in ("start", "end")], ctx.lang)
+    born = ctx.chart.birth.birth_date
+    _full_dates(section, sorted({max(x[k], born) for x in spans for k in ("start", "end")}), ctx.lang)
 
 
 def _house_size(section: Section) -> None:
@@ -220,9 +221,12 @@ def _questions(ctx, sections: list[Section]) -> None:
             continue
         out: list = []
         starts = [i for i, b in enumerate(section.blocks) if isinstance(b, Heading) and b.level == 2]
+        if not starts:  # nothing was asked
+            continue
         for start, end in zip(starts, [*starts[1:], len(section.blocks)], strict=True):
             part = section.blocks[start + 1 : end]
-            suit.blocks(part, fit, next(asked))
+            if (about := next(asked)) is not None:  # None: a fixed answer, given word for word
+                suit.blocks(part, fit, about)
             out += [section.blocks[start], *(part or [Note(text=fit.advice())])]
         section.blocks = out or section.blocks
 
@@ -237,7 +241,8 @@ def _computed(ctx) -> None:
 
 
 ADJUST = {
-    "nature": _nature, "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped, "saturn": _saturn, "planets": _capped,
+    "nature": _nature, "cover": _cover, "dashas": _dashas, "yogas": _yogas, "houses": _capped,
+    "saturn": _saturn, "planets": _capped,
     "vargas": _sensitivity, "basic": _compare,
 }  # fmt: skip
 
