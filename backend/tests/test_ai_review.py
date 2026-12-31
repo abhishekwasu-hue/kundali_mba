@@ -277,7 +277,7 @@ def test_nothing_that_identifies_the_reader_is_sent():
                          complete={"marital_status": "married", "children_count": 1,
                                    "questions": ["Will Ramesh return on 01-02-2027?"]})  # fmt: skip
     text = "Between 05-06-2027 and 07-08-2028, Sneha, stay patient with work."
-    document = {"kind": "detailed", "name": "Sneha Patil", "sections": [{"id": "x", "title": "Career", "blocks": [
+    document = {"kind": "detailed", "once": True, "sections": [{"id": "x", "title": "Career", "blocks": [
         {"type": "claim", "title": "Work (05-06-2027 - 07-08-2028)", "status": "partly", "net": text,
          "source": "A long line naming a book, which costs money to send."},
         {"type": "note", "text": "You were born on 23-03-1989 at 07:45 in Pune, says the chart."},
