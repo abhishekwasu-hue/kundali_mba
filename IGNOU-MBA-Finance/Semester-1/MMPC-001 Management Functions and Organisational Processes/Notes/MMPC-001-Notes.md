@@ -4499,11 +4499,11 @@ From the 10 papers (Dec 2021 – Jun 2026). SN = short note. "Jun-26 Q4" = file 
 
 > **मराठीत समजून घ्या:** संस्कृती म्हणजे कंपनीचा "स्वभाव"; चांगला स्वभाव टिकवण्यासाठी नेता स्वतः आदर्श हवा.
 
-**4. Planning process (U4).** Features: **goal-oriented**, primary function, continuous, future-looking, pervasive. Steps: **set objectives → premises → alternatives → evaluate → select → derivative plans → budget → follow-up**. Necessity: reduces uncertainty, gives direction, helps control.
+**4. Planning process (U4).** Features: **goal-oriented**, primary function, continuous, future-looking, pervasive. Steps: **set objectives → premises → alternatives → evaluate → select → implement → follow-up**. Necessity: reduces uncertainty, gives direction, helps control.
 
 > **मराठीत समजून घ्या:** लग्नाचे नियोजन — आधी खर्च व तारीख ठरवा, पर्याय बघा, एक निवडा, मग छोटी कामे वाटा.
 
-**5. Leadership styles (U8).** Meaning: influencing people willingly. Styles: **autocratic, democratic, laissez-faire**; add **managerial grid** (1,1 / 9,1 / 1,9 / 5,5 / 9,9). Modern theories: **charismatic, transformational**, path-goal. Relevance: today's knowledge workers need participative and transformational leaders.
+**5. Leadership styles (U8).** Meaning: influencing people willingly. Styles: **autocratic, democratic, laissez-faire**; add **managerial grid** (1,1 / 9,1 / 1,9 / 5,5 / 9,9). Modern theories: **charismatic, transformational**, servant. Add path-goal as a situational theory. Relevance: today's knowledge workers need participative and transformational leaders.
 
 > **मराठीत समजून घ्या:** कोणती शैली योग्य हे परिस्थितीवर अवलंबून — संकटात हुकूमशाही, कल्पनांसाठी लोकशाही.
 
@@ -4555,13 +4555,13 @@ From the 10 papers (Dec 2021 – Jun 2026). SN = short note. "Jun-26 Q4" = file 
 | **U1 Overview** | Meaning; art, science, profession; vs administration; functions; challenges | Functions wheel |
 | **U2 Evolution** | Taylor, Fayol, Weber; Hawthorne; systems; contingency | Timeline |
 | **U3 Roles** | **Mintzberg 10 roles**; skills; levels; changing role (McCrimmon) | Roles tree |
-| **U4 Planning** | Nature; 8 steps; necessity; strategic/tactical/operational; single-use/standing; MBO | Steps flow |
+| **U4 Planning** | Nature; 7 steps; necessity; strategic/tactical/operational; single-use/standing; MBO | Steps flow |
 | **U5 Organizing** | Ancient → Industrial Revolution → Taylor → Fordism → socio-technical; time-motion; ergonomics; IT | Timeline |
 
 | Unit | Must-know points | Draw |
 |---|---|---|
 | **U6 Staffing, Directing** | Staffing steps; internal vs external sources; T&D; directing elements | Staffing flow |
-| **U7 Controlling** | 4 steps; essentials; feedforward/concurrent/feedback; Gantt, break-even, budget, PERT/CPM | Control loop |
+| **U7 Controlling** | 5 steps; essentials; feedforward/concurrent/feedback; Gantt, break-even, budget, PERT/CPM | Control loop |
 | **U8 Leading, Motivating** | Styles; theories; grid; charismatic, transformational; Maslow, Herzberg | Pyramid, grid |
 | **U9 Decision Making** | Intelligence–design–choice; programmed or not; economic vs administrative man; techniques; group vs individual | 3 phases |
 | **U10 Structure** | Choice factors; decentralisation; line and staff; scalar; span; matrix, network | Line-staff chart |
