@@ -89,6 +89,11 @@ def asked_about(reader: Audience, matter: str) -> frozenset[str]:
     return frozenset({"job"} if matter in ("career", "career_direction", "job_change", "compare") else ())
 
 
+def stands_in(what: str, lang: str) -> bool:
+    """`what`: of a card. Whether it is the general sentence given in place of a point that does not suit the reader."""
+    return what in {x["what"][lang] for x in content()["card"].values()}
+
+
 class Filter:
     """One report's filter: it remembers the advice it has given, so that nothing is said twice."""
 
@@ -102,6 +107,7 @@ class Filter:
         stages = (reader.stage, "young") if reader.minor else (reader.stage,)
         self.pool = [t[lang] for stage in stages for t in content()["advice"][stage]]
         self.given: list[str] = []
+        self.stood = False
 
     # -- sentences -----------------------------------------------------------------------------------------------
     def terms(self, text: str) -> str:
@@ -186,6 +192,13 @@ class Filter:
         if (practice := card.get("practice")) and isinstance(practice, dict):
             out["practice"] = practice if all(self.fits(v) for v in practice.values() if isinstance(v, str)) else None
         return out
+
+    def again(self, what: str) -> bool:
+        """Whether a card whose point does not suit the reader says only what such a card has said before."""
+        if not stands_in(what, self.lang):
+            return False
+        met, self.stood = self.stood, True
+        return met
 
     # -- tables and the plain-data part of the standard report ---------------------------------------------------
     def cell(self, text: str, exempt=frozenset()) -> str:

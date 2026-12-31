@@ -220,9 +220,12 @@ def _questions(ctx, sections: list[Section]) -> None:
             continue
         out: list = []
         starts = [i for i, b in enumerate(section.blocks) if isinstance(b, Heading) and b.level == 2]
+        if not starts:  # nothing was asked
+            continue
         for start, end in zip(starts, [*starts[1:], len(section.blocks)], strict=True):
             part = section.blocks[start + 1 : end]
-            suit.blocks(part, fit, next(asked))
+            if (about := next(asked)) is not None:  # None: a fixed answer, given word for word
+                suit.blocks(part, fit, about)
             out += [section.blocks[start], *(part or [Note(text=fit.advice())])]
         section.blocks = out or section.blocks
 

@@ -1274,6 +1274,8 @@ class _Composer:
         """The last look at whom the text is for: whatever sentence still does not suit the reader is left out, and a
         paragraph that would be empty gets the advice of their stage of life."""
         for section in sections:
+            if section.qtype == sensitive.WITHHELD:  # the fixed answer is given word for word
+                continue
             asked = audience.asked_about(self.reader, section.topic) if section.topic else frozenset()
             if not section.topic:
                 section.title = self.fit.terms(section.title)

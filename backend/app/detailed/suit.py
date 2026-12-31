@@ -37,7 +37,8 @@ def _claim(claim: Claim, fit: Filter, exempt) -> list[Block]:
     claim.title = title
     claim.for_ = [r for x in claim.for_ if (r := _rule(x, fit, exempt))]
     claim.against = [r for x in claim.against
-                     if (r := _card(x, fit, exempt) if isinstance(x, Factor) else _rule(x, fit, exempt))]  # fmt: skip
+                     if (r := _card(x, fit, exempt) if isinstance(x, Factor) else _rule(x, fit, exempt))
+                     and not (isinstance(r, Factor) and fit.again(r.what))]  # fmt: skip
     if had and not (claim.for_ or claim.against):
         quiet = fit.quiet_period()
         return [Heading(text=title, level=3, keep=True, id=claim.id), Note(text=quiet, dense=claim.dense)]
@@ -75,7 +76,8 @@ def _one(block, fit: Filter, exempt) -> list[Block]:
             block.text = fit.clean(block.text, exempt, True)
             return [block] if block.text else []
         case Factor():
-            return [_card(block, fit, exempt)]
+            card = _card(block, fit, exempt)
+            return [] if fit.again(card.what) else [card]
         case Rule():
             kept = _rule(block, fit, exempt)
             return [kept] if kept else []

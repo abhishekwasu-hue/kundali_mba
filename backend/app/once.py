@@ -340,8 +340,14 @@ def _groups(part1: dict, sections: list) -> Iterator[tuple[list[str], list[dict]
 def once_report(part1: dict, sections: list, lang: str) -> None:
     """The cards and notes of one report, in place: its paragraphs already say nothing twice (KUNDLI_RULES 13.2).
     Here a card names its source itself, as there are few."""
-    reader = _Reader(lang)
+    from backend.audience import stands_in
+
+    reader, stood = _Reader(lang), False
     for lines, cards, notes in _groups(part1, sections):
+        for card in [c for c in cards if stands_in(c["what"], lang)]:  # it has nothing of its own to add
+            if stood:
+                cards.remove(card)
+            stood = True
         for s in (s for line in lines for s in sentences(line)):
             reader.tell(s)
         cards[:] = [kept for c in cards if (kept := _card(c, reader, " ".join(lines), cite=False)) is not None]
