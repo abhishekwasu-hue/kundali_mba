@@ -37,7 +37,7 @@ def _chain(m):
         return ('\n\n<div class="fan"><div class="stp root">' + lab[edges[0][0]] + '</div><div class="ar">&#8595;</div><div class="steps">' +
                 "".join(f'<div class="stp">{lab[b]}</div>' for a, b in edges) + "</div></div>\n\n")
     nxt = dict(edges)
-    if len(nxt) != len(edges) or len(set(nxt.values())) != len(edges) or len(edges) < 3: return m.group(0)
+    if len(nxt) != len(edges) or len(set(nxt.values())) != len(edges) or len(edges) < 2: return m.group(0)
     st = [a for a in nxt if a not in nxt.values()]; loop = not st
     cur = st[0] if st else edges[0][0]; seq = []
     while cur and cur not in seq: seq.append(cur); cur = nxt.get(cur)

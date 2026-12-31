@@ -1,462 +1,706 @@
-# MMPC-001: Management Functions and Organisational Processes — Solved Paper, Term-End Examination December 2025
+# MMPC-001: Management Functions and Organisational Processes — Solved Paper, December 2025
 
-**Time:** 3 hours | **Maximum Marks:** 100 | **Weightage:** 70%
-**Instructions:** Attempt any **five** questions. All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
 
-> Model answers prepared from the IGNOU MMPC-001 study material (Blocks 1–4). All seven questions are answered so that you can choose any five. Each answer is written in simple words, with a diagram you can redraw in the exam, a real-life example and a conclusion.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Importance and types of planning | 4 | Theory | 7 of 10 (types of plans: 3) |
+| Q2 | Group decisions; barriers to good decisions | 9 | Theory | 3 of 10 |
+| Q3 | Decentralisation and centralisation | 10 | Theory | 3 of 10 |
+| Q4 | Channels of communication | 11 | Theory | 2 of 10 |
+| Q5 (a) | Business process reengineering | 13 | Short notes | 1 of 10 |
+| Q5 (b) | Evaluating change | 13 | Short notes | 1 of 10 |
+| Q6 | Controlling: features, process, essentials | 7 | Theory | 4 of 10 |
+| Q7 | Scientific management and its contribution | 2 | Theory | 3 of 10 |
+
+*Counted from all 10 papers, December 2021 to June 2026. A topic is counted once per paper, as a long question or a short note. Q1 counts types of planning, including the short note on single-use plan.*
+
+> **परीक्षेत लिहिताना:** आधी ५ मिनिटे सगळे प्रश्न वाचून पाच प्रश्न निवडा. मग प्रत्येक उत्तराला ३५ मिनिटे द्या: ५ + ५ × ३५ = १८० मिनिटे. या पेपरमध्ये सातच प्रश्न आहेत, म्हणून फक्त दोन सोडता येतात. Q2 आणि Q5 यांचे दोन भाग आहेत; दोन्ही भाग येत असतील तरच ते निवडा.
+
+## Q1. Discuss the importance of planning in an organisation. Briefly describe the various types of planning and their usefulness. (नियोजन का गरजेचे, त्याचे प्रकार कोणते आणि प्रत्येकाचा उपयोग काय) [20 marks]
+
+> **In short:** Planning gives direction and a base for control. Plans are grouped by coverage, time, specificity and frequency of use, and each type serves a different need.
+
+### Introduction
+
+**Planning** (पुढे काय, कधी, कसे करायचे ते आधी ठरवणे) means deciding in advance what to do, how to do it, when to do it and who will do it. It is the first function of management. A firm does many kinds of work, so one kind of plan is not enough.
+
+### Importance of planning (योजना नसेल तर काय बिघडते)
+
+1. **Direction.** People know the goal, so all efforts move the same way.
+2. **Less risk.** Planning cannot stop every failure, but it shows dangers and opportunities early.
+3. **Helps in change.** Demand, fashion and technology keep changing. A plan helps the firm to get ready in time.
+4. **Coordination** (सर्व विभागांच्या कामाचा एकमेकांशी मेळ). One plan joins all departments. Carpenters and electricians cannot build one house without a common drawing.
+5. **Basis of control** (नंतर काम तपासायला माप मिळते). Actual work is compared with the plan.
+6. **New ideas and better decisions.** Managers compare several ways and choose the best.
+
+### Types of planning (योजनांचे चार गट)
+
+```mermaid
+flowchart TD
+    A["Types of planning"] --> B["By coverage"]
+    A --> C["By time"]
+    A --> D["By specificity"]
+    A --> E["By frequency of use"]
+```
+
+*Figure: Four ways to group plans (draw this in the exam)*
+
+These groups overlap. A long-term plan is usually strategic, and a short-term plan is usually operational.
+
+### 1. By coverage: strategic, tactical and operational plans (संपूर्ण संस्था, विभाग की रोजचे काम)
+
+| Type | Made by | Usual time | Usefulness |
+|---|---|---|---|
+| Strategic (संपूर्ण संस्थेची दीर्घकाळाची दिशा) | Top managers | 5 years or more | Sets the direction of the whole firm |
+| Tactical (मोठी दिशा विभागाच्या कामात उतरवणे) | Middle managers | 1–3 years | Turns the strategy into department work |
+| Operational (रोजच्या कामाचे वेळापत्रक) | Supervisors | Under 1 year | Keeps daily work regular |
+
+*Table: Plans by coverage (draw this in the exam)*
+
+### 2. By time: short, medium and long-range plans
+
+- **Short-range plan:** about one or two years. It is useful for daily needs, such as stock and staff training.
+- **Medium-range plan:** two to five years. It is useful for raw material, wages and production.
+- **Long-range plan:** three to five years or more. It is useful for big investments and for facing competition.
+
+Short plans must fit inside the long plan. Otherwise daily work moves away from the main goal.
+
+### 3. By specificity: specific and directional plans (नेमका आकडा की फक्त दिशा)
+
+- **Specific plan** (आकडा, पैसा व मुदत ठरलेली योजना). *Example:* "raise sales by 20% in twelve months." It removes confusion.
+- **Directional plan** (फक्त ढोबळ दिशा देणारी योजना). *Example:* "raise profit by 5–10% every year." It gives freedom when the market changes fast.
+
+### 4. By frequency of use: single-use and standing plans (एकदाच की पुन्हा पुन्हा वापरायच्या)
+
+**Single-use plans** (एका कामापुरतीच वापरायची योजना) end when the work is done.
+
+- **Programme:** a large set of activities, such as opening a new factory.
+- **Project:** a smaller part of a programme, such as the design of the warehouse.
+- **Budget** (ठरावीक काळात किती पैसा येणार, किती जाणार): a money plan for a fixed period. It also helps in control.
+
+**Standing plans** (तेच काम आले की पुन्हा वापरायची योजना) are used again and again. They save time, because managers need not decide each time.
+
+- **Policy** (निर्णय घेताना पाळायची ढोबळ दिशा): a broad guide that leaves room for judgement.
+- **Procedure** (काम करण्याच्या ठरलेल्या क्रमाने पायऱ्या): fixed steps for one task.
+- **Rule** (सूट नसलेली सक्ती; मोडली तर शिक्षा): a strict "do" or "do not".
+
+The book also describes **management by objectives (MBO)** (साहेब व कर्मचारी मिळून ध्येय ठरवणे). The manager and the employee agree on goals together, and the work is later judged against them. It is useful because people work harder for goals that they helped to set.
+
+All these types have one limit: the future is never certain. So managers should review every plan and change it when conditions change.
+
+### Example
+
+> **Example (hypothetical):** A Kolhapur dairy wants to become a known paneer brand in five years (strategic). Middle managers set up cold storage within two years (tactical). Supervisors make a daily milk-collection timetable (operational). "Buy milk only from registered farmers" is a policy. "Test, weigh, then record" is a procedure. "No milk accepted after 8 a.m." is a rule. The new cold store is a single-use project.
+
+### Conclusion
+
+Planning gives direction, reduces risk and makes control possible. Each type of plan answers a different need: the whole firm or daily work, one time or many times. A firm works well when all its plans support one another.
+
+> **मराठीत समजून घ्या:** घरातही नियोजनाचे प्रकार दिसतात. "दहा वर्षांत स्वतःचे घर" ही मोठी दिशा. "या वर्षी ₹१ लाख साठवू" ही वर्षाची योजना. मुलीचे लग्न ही एकदाच वापरायची योजना. "रात्री दहानंतर बाहेर जायचे नाही" हा कायमचा नियम. रोजचा डबा आणि शाळेची वेळ हे रोजचे वेळापत्रक. प्रत्येक योजनेचे काम वेगळे असते, पण सगळ्या एकाच घरासाठी असतात.
 
 <!-- -->
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:**
+>
+> - चार गटांची आकृती आणि strategic, tactical, operational यांचा तक्ता काढा.
+> - प्रत्येक प्रकारासमोर त्याचा उपयोग लिहा; प्रश्नात usefulness विचारले आहे.
+> - Policy म्हणजे ढोबळ दिशा आणि rule म्हणजे सक्ती; हा फरक चुकवू नका.
 
----
+*📘 Source: Block 2, Unit 4 "Planning" — §4.5–4.6*
 
-## Q1. Discuss the importance of planning in an organisation. Briefly describe the various types of planning and their usefulness.
+## Q2. (a) How is group decision-making better than individual decision-making? Discuss. (b) How can barriers to effective decision-making be overcome? (गटाचा निर्णय एकट्याच्या निर्णयापेक्षा केव्हा चांगला, आणि चुका कशा टाळाव्यात) [20 marks]
+
+> **In short:** Groups give more knowledge, more choices and better acceptance, but they need care. Good decisions need the real problem, full facts and open criticism.
 
 ### Introduction
-**Planning (नियोजन) means deciding in advance what to do, how to do it, when to do it and who will do it.**
-It bridges the gap between where the firm is today and where it wants to be. It is the primary function (प्राथमिक कार्य) of management, because organising, staffing, directing and controlling all start from a plan.
 
-### Importance of planning
+**Decision making** (अनेक पर्यायांतून एक निवडणे) means choosing one course of action from several alternatives. In large organisations, boards and committees take most of the big decisions. This answer first shows why groups are often better. Then it explains how to avoid common mistakes.
 
-```mermaid
-flowchart LR
-    A["Present position (आजची स्थिती)"] --> B["Plan (नियोजन)"]
-    B --> C["Desired goal (इच्छित ध्येय)"]
-    B --> D["Standards for control"]
-    D -->|"Feedback"| B
-```
-*Figure: Planning bridges today and tomorrow (draw this as a simple box diagram in the exam)*
+### (a) Group decision making compared with individual decision making (एकट्यापेक्षा गट कुठे सरस ठरतो)
 
-1. **Offsets uncertainty (अनिश्चितता)** – forecasting (पूर्वानुमान) helps the firm prepare for changes in demand, prices or rules.
-2. **Focus on objectives (उद्दिष्टे)** – every activity is pointed at a clear goal.
-3. **Economical operation (काटकसरीने काम)** – random activity is replaced by co-ordinated effort; duplication is avoided.
-4. **Basis for control (नियंत्रणाचा आधार)** – plans give the standards against which results are measured.
-5. **Co-ordination (समन्वय)** – departments and people pull in one direction.
-6. **Innovation (नवकल्पना)** – managers think ahead and look for new ways.
-7. **Better decisions** – choices are made after comparing alternatives (पर्याय).
-8. **Motivation (प्रेरणा)** – clear goals and participation, as in MBO, raise commitment (बांधिलकी).
+#### Why a group is often better
 
-### Types of planning and their usefulness
+1. **More knowledge.** Several people bring more facts and experience than one person.
+2. **More alternatives.** Different people see the problem from different sides.
+3. **Better checking.** One member can notice a mistake made by another.
+4. **Better acceptance.** People support a decision that they helped to make.
+5. **Better communication.** Members know the reasons, so they can explain them to others.
+
+#### But a group is not always better (गटाच्या मर्यादा)
+
+1. It is slow and costs more time.
+2. It may choose a weak **compromise** (सर्वांना चालेल असा मधला मार्ग) to please everyone.
+3. One strong person may control the group.
+4. **Risky shift** (गटात असताना एकट्यापेक्षा जास्त धोका पत्करणे) may happen, because responsibility is shared.
+5. **Groupthink** (एकमत टिकवण्यासाठी शंका व विरोध दडपणे) may stop honest doubts. Irving Janis explained this danger in 1972.
+
+An individual is quick and clearly responsible. He is also better at finding unusual ideas. Harrison compared the two at each stage:
+
+| Stage of decision | Better choice | Reason |
+|---|---|---|
+| Setting objectives | Group | More total knowledge |
+| Finding alternatives | Individual | Unique ideas from each work area |
+| Evaluating alternatives | Group | More viewpoints |
+| Choosing | Group | Members accept the choice |
+| Implementing | Individual | Clear personal responsibility |
+
+*Table: Group or individual at each stage (draw this in the exam)*
+
+So the group is better in three of the five stages. Vroom and Yetton (1973) found that managers involve people when quality and acceptance are important. They decide alone when time is short or the answer is already known.
+
+### (b) Overcoming barriers to effective decision making (चुकीच्या निर्णयाला नेणाऱ्या सवयी व त्यावर उपाय)
+
+Elbing listed common roadblocks. Each has a simple remedy:
+
+| Barrier | How to overcome it |
+|---|---|
+| Judging before study | Collect facts first, then judge |
+| Treating a new problem like an old one | Ask what is different this time |
+| Using ready-made answers | Search for new alternatives |
+| Taking the problem at face value | Ask "why" several times |
+| Aiming at one goal only | List all the goals before choosing |
+| Confusing **symptoms** (वरवर दिसणारी खूण, मूळ कारण नव्हे) with the problem | Find the root cause |
+| Leaving hard problems aside | Take up the important problem first |
+| Acting before thinking | Wait, check and then act |
+
+*Table: Barriers and remedies (draw this in the exam)*
+
+#### Remedies for groupthink (Janis)
 
 ```mermaid
 flowchart TD
-    P["Types of planning (नियोजनाचे प्रकार)"] --> A["By coverage"]
-    P --> B["By time frame"]
-    P --> C["By specificity"]
-    P --> D["By frequency of use"]
-    A --> A1["Strategic, tactical, operational"]
-    B --> B1["Long-range, short-range"]
-    C --> C1["Specific, directional"]
-    D --> D1["Single-use, standing"]
+    A["Avoid groupthink"] --> B["Leader speaks last"]
+    A --> C["Everyone criticises"]
+    A --> D["Devil's advocate"]
+    A --> E["Outside experts"]
+    A --> F["Second-chance meeting"]
 ```
-*Figure: Classification of plans (draw this as a simple box diagram in the exam)*
 
-**1. By coverage**
+*Figure: Ways to avoid groupthink (draw this in the exam)*
 
-| Type | Level | Horizon | Usefulness |
-|---|---|---|---|
-| Strategic (व्यूहात्मक) | Top management | Long term (3–5+ years) | Sets mission, overall direction and competitive position |
-| Tactical (डावपेचात्मक) | Middle management | 1–2 years | Turns strategy into departmental plans tied to the budget |
-| Operational (दैनंदिन कामकाजाचे) | Lower management | Short term | Daily schedules, standards and procedures |
+1. The leader does not give his own view first.
+2. Every member is asked to find faults in the plan.
+3. One member acts as **devil's advocate** (चुका दिसाव्यात म्हणून मुद्दाम विरोधी बाजू मांडणारा).
+4. The same problem is given to two separate groups, and their answers are compared.
+5. Outside experts are invited to question the group.
+6. A **second-chance meeting** (अंतिम निर्णयापूर्वी शंका मांडण्याची शेवटची बैठक) is held before action starts.
 
-*Table: Strategic, tactical and operational plans*
+Techniques also help. In **brainstorming** (टीका न करता गटाने भराभर कल्पना सांगणे), nobody may criticise ideas in the beginning. In the **nominal group technique** (आधी एकट्याने लिहा, मग चर्चा व गुप्त मतदान), members write alone and vote secretly. So no senior person can control the result.
 
-**2. By time frame** – **long-range plans (दीर्घकालीन योजना)** set the direction; short-range plans (up to a year) carry them out in more detail.
+### Example
 
-**3. By specificity** – **specific plans (निश्चित योजना)** have clear targets with no room for doubt; they suit stable conditions. **Directional plans (दिशादर्शक योजना)** give broad guidelines and allow flexibility (लवचिकता) when the future is uncertain.
-
-**4. By frequency of use**
-- **Single-use plans (एकदाच वापरायच्या योजना)** – for a one-time situation: programmes (e.g., launching a product line), projects (a time-bound part of a programme) and budgets (अंदाजपत्रक).
-- **Standing plans (वारंवार वापरायच्या योजना)** – for repeated situations: policies (धोरणे) such as "promotion from within", procedures (कार्यपद्धती) such as steps for handling returned goods, and rules (नियम) such as "no smoking".
-
-**5. Management by Objectives (उद्दिष्टांनुसार व्यवस्थापन)** – a participative method: set organisational goals, fix each employee's objectives jointly, monitor progress, evaluate and give feedback (अभिप्राय).
-
-> **Example:** On 1 January 2015 the Government of India replaced the Planning Commission with **NITI Aayog**, shifting from rigid Five-Year Plans to more flexible, directional strategy documents (Government of India). In business, Indian two-wheeler makers moving to electric vehicles must plan battery supply, plant capacity and dealer training years in advance — strategic, tactical and operational plans working together.
+> **Example (hypothetical):** Every monsoon, a dairy throws away extra milk. The chairman says, "Buy less milk." A study shows the real problem: the dairy has no product with a long life. Members write ideas silently and rank them by secret vote. One director questions each idea. The group chooses flavoured milk, and one officer is made responsible for the launch.
 
 ### Conclusion
-Planning is the foundation of all management work. By using the right mix of strategic, tactical, operational, single-use and standing plans, a firm can face uncertainty, co-ordinate effort and reach its goals at low cost. Good plans must still stay flexible as conditions change.
 
-> **मराठीत समजून घ्या:** नियोजन म्हणजे काम सुरू करण्याआधीच ठरवणे – काय करायचे, कसे, केव्हा आणि कोणी. ते आजची स्थिती आणि उद्याचे ध्येय यांना जोडणारा पूल आहे.
-> नियोजनाचे फायदे: अनिश्चिततेची तयारी, ध्येयावर लक्ष, खर्च कमी, नियंत्रणासाठी मापदंड, विभागांमध्ये समन्वय आणि कर्मचाऱ्यांना प्रेरणा.
-> प्रकार: व्यूहात्मक (वरिष्ठ पातळी, दीर्घकाळ), डावपेचात्मक (मधली पातळी), दैनंदिन (खालची पातळी); एकदाच वापरायच्या योजना (प्रकल्प, अंदाजपत्रक) आणि वारंवार वापरायच्या योजना (धोरण, कार्यपद्धती, नियम).
-> साधे उदाहरण: शेतकरी पावसाआधीच बियाणे, खत, पैसे आणि मजूर यांची सोय करतो – हे नियोजन. "दरवर्षी पेरणी जूनमध्ये" हा कायमचा नियम, तर नवी विहीर खोदणे हा एकदाचा प्रकल्प.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि आठ फायदे मुद्देसूद लिहा. (2) प्रकारांची आकृती आणि Strategic-Tactical-Operational तक्ता नक्की काढा. (3) प्रत्येक प्रकाराचा उपयोग एका ओळीत आणि NITI Aayog उदाहरण द्या.
+A group is better when knowledge and acceptance matter most. An individual is better when speed and clear responsibility matter. In both cases, the manager must find the real problem, look at many choices and welcome criticism.
 
-Source: Block 2, Unit 4 – Planning
+> **मराठीत समजून घ्या:** मुलीचे लग्न ठरवताना घरातील पाच जण मिळून विचार करतात, कारण प्रत्येकाला वेगळी माहिती असते आणि पुढे सगळे मदत करतात. पण आजोबांनी "हेच स्थळ चांगले" असे आधीच सांगितले तर बाकीचे शंका असूनही गप्प बसतात. म्हणून मोठ्यांनी शेवटी बोलावे आणि एकाने मुद्दाम अवघड प्रश्न विचारावेत. घाईने होकार देण्याऐवजी दुसऱ्या दिवशी पुन्हा एकदा बोलावे.
 
----
+<!-- -->
 
-## Q2. (a) How is group decision-making better than individual decision-making? Discuss. (b) How can barriers to effective decision-making be overcome?
+> **परीक्षेत लिहिताना:**
+>
+> - (a) आणि (b) वेगळे लिहा आणि दोन्हींना सारखा वेळ द्या.
+> - Harrison चा तक्ता (a) मध्ये आणि अडथळा-उपाय तक्ता (b) मध्ये काढा.
+> - प्रश्न "better" म्हणतो, तरी गटाच्या मर्यादाही सांगा; Janis आणि Elbing ही नावे द्या.
 
-### Introduction
-**Decision making (निर्णय घेणे) is choosing the best course of action from several alternatives (पर्याय) to reach a goal.**
-A decision may be taken by one manager alone or by a group such as a committee (समिती), task force or board. Both ways have strengths, and many things can block a good decision.
+*📘 Source: Block 3, Unit 9 "Decision Making" — §9.6–9.8*
 
-### (a) Group vs individual decision-making
+## Q3. Discuss the importance of decentralisation. Compare it with centralisation. (निर्णयाचा अधिकार खालपर्यंत का द्यावा, आणि सगळे निर्णय वरच घेण्यापेक्षा ते वेगळे कसे) [20 marks]
 
-**Why group decisions are often better**
-1. **More knowledge (अधिक ज्ञान)** – members pool facts and expertise.
-2. **Wider view** – more alternatives are considered.
-3. **Acceptance (स्वीकार)** – people who take part support and carry out the decision willingly.
-4. **Communication (संवाद)** – the process itself informs members and links units.
-5. **Legitimacy (वैधता)** – group decisions look more democratic and fair.
-6. **Better evaluation (मूल्यमापन)** – groups are usually better at judging alternatives and setting objectives.
-
-| Basis | Group | Individual |
-|---|---|---|
-| Information | Large pool | Limited to one person |
-| Speed | Slow | Fast |
-| Cost | High (many people's time) | Low |
-| Acceptance | High | Lower |
-| Creativity of new ideas | Can be blocked | Often better |
-| Responsibility | Diffused (विभागलेली) | Clear |
-
-*Table: Group vs individual decision making*
-
-**Limits of groups** – slower and costlier; compromise (तडजोड) may give an average decision; one person may dominate. **Groupthink (गटाच्या दबावाने सर्वांनी एकमत दाखवणे)** suppresses dissent, and **risky shift (गटात जास्त धोका पत्करण्याची प्रवृत्ती)** makes groups bolder because no one feels fully responsible.
-
-**When to use which (IGNOU guideline)** – groups are better for setting objectives, judging alternatives and winning acceptance. Individuals are better for finding creative alternatives and for implementation (अंमलबजावणी), where responsibility must be clear. A manager should involve the group when quality and acceptance matter and time allows.
-
-> **Example:** In India the repo rate is fixed by the six-member **Monetary Policy Committee (मौद्रिक धोरण समिती)** of the RBI, set up in 2016, by majority vote, with the Governor holding a casting vote (RBI Act, amended 2016). Earlier the Governor decided alone; a committee brings wider views and more legitimacy. The classic warning on groupthink is the failed US **Bay of Pigs** invasion of 1961, studied by Irving Janis.
-
-### (b) Overcoming barriers to effective decision-making
-
-**Common barriers (IGNOU):** judging before investigating; treating a new problem like an old one; using ready-made solutions; taking problems at face value; chasing a single goal; confusing symptoms (लक्षणे) with problems; ignoring hard problems; and groupthink.
-
-```mermaid
-flowchart LR
-    A["Barrier (अडथळा)"] --> B["Define real problem"]
-    B --> C["Collect facts"]
-    C --> D["Generate many options"]
-    D --> E["Evaluate with tools"]
-    E --> F["Implement and review"]
-    F -->|"Feedback"| B
-```
-*Figure: A disciplined process removes most barriers (draw this as a simple box diagram in the exam)*
-
-**Measures**
-1. **Find the real problem** – separate symptoms from causes (कारणे).
-2. **Gather enough information** – use MIS (व्यवस्थापन माहिती प्रणाली) and data analysis.
-3. **Generate many alternatives before judging** – brainstorming (विचारमंथन), nominal group technique, synectics.
-4. **Use systematic tools** – cost–benefit analysis, decision trees, operations research.
-5. **Consider several goals** and all stakeholders (हितधारक).
-6. **Guard against groupthink** – the leader asks every member to be a critic, hides his own view at first, gives the problem to two independent groups, invites outside experts, appoints a **devil's advocate (मुद्दाम विरोधी बाजू मांडणारा)** and holds a "second-chance" meeting.
-7. **Encourage creativity** and a safe climate where people can disagree.
-8. **Plan implementation and follow-up (पाठपुरावा)** with feedback.
-
-### Conclusion
-Group decisions bring more knowledge, better evaluation and wider acceptance, while individuals are quicker and clearer about responsibility. A wise manager uses each where it fits. Barriers can be overcome with a disciplined process, open debate and honest feedback.
-
-> **मराठीत समजून घ्या:** (a) गटाने घेतलेला निर्णय अनेकदा चांगला ठरतो कारण अनेक लोकांचे ज्ञान एकत्र येते, जास्त पर्याय विचारात घेतले जातात आणि ज्यांनी निर्णयात भाग घेतला ते तो मनापासून अमलात आणतात. पण गटाला वेळ आणि खर्च जास्त लागतो, आणि "सगळे हो म्हणतात म्हणून मीही" (groupthink) हा धोका असतो.
-> (b) चांगल्या निर्णयाचे अडथळे: लक्षण आणि खरे कारण यांत गोंधळ, जुन्याच उपायांवर अवलंबून राहणे, घाईने मत बनवणे. उपाय: खरी समस्या शोधणे, माहिती गोळा करणे, अनेक पर्याय काढणे, मुद्दाम विरोधी बाजू मांडणारा सदस्य नेमणे आणि नंतर पाठपुरावा.
-> साधे उदाहरण: घर बांधताना सगळे कुटुंब मिळून नकाशा ठरवते – सगळ्यांच्या गरजा लक्षात येतात आणि नंतर कोणी तक्रार करत नाही; पण चर्चेला वेळ लागतो.
-> **परीक्षेत लिहिताना:** (1) (a) मध्ये सहा फायदे आणि Group vs Individual तक्ता द्या, groupthink व risky shift नक्की लिहा. (2) (b) मध्ये अडथळ्यांची यादी आणि उपायांची आकृती द्या. (3) RBI Monetary Policy Committee उदाहरण लिहा.
-
-Source: Block 3, Unit 9 – Decision Making (Sections 9.7 and 9.8)
-
----
-
-## Q3. Discuss the importance of decentralisation. Compare it with centralisation.
+> **In short:** Decentralisation passes decision power to lower levels. It gives speed, free time to top managers and trained people; centralisation gives uniformity and tight control.
 
 ### Introduction
-**Centralisation (केंद्रीकरण) means keeping authority and decision making at the top. Decentralisation (विकेंद्रीकरण) means spreading authority systematically to lower levels, so that decisions are taken close to the point of action.**
-The more a manager delegates (अधिकार सोपविणे), the more decentralised the firm becomes. The degree partly reflects top management's attitude; total centralisation is never desirable.
 
-```mermaid
-flowchart LR
-    A["Full centralisation (पूर्ण केंद्रीकरण)"] --- B["Balanced mix"] --- C["Full decentralisation (पूर्ण विकेंद्रीकरण)"]
-```
-*Figure: Centralisation and decentralisation are two ends of a scale; most firms sit in between (draw as a line with three boxes)*
+In a small shop, the owner takes every decision. When the business grows, he cannot do so. He must give some work and authority to others. This is called **delegation** (आपल्या हाताखालच्याला काम व अधिकार सोपवणे). The more authority he gives, the more decentralised the firm becomes.
 
-### Importance of decentralisation
-1. **Relieves top management (वरिष्ठांचा भार कमी)** of routine work, so it can focus on strategy.
-2. **Faster decisions** – taken near the customer and the information.
-3. **Adapts to local conditions (स्थानिक परिस्थिती)** – vital for multinationals with units in many countries.
-4. **Develops managers** – lower managers gain experience; a pipeline of future leaders is built.
-5. **Motivation and morale (मनोबल)** – authority gives a sense of importance and responsibility (जबाबदारी).
-6. **Better control** – through profit centres (नफा केंद्रे) and comparison of unit performance.
-7. **Supports growth and diversification (विविधीकरण)** – new divisions can be added easily.
+### Meaning of the two terms
 
-**When it works best (IGNOU):** when market conditions differ widely, as in MNCs; when quick response to local information is critical, as in dealing in shares or currencies; and when people's active participation improves results — for example an engineering firm whose local offices follow up the tenders of each State Electricity Board.
+- **Centralisation** (निर्णयाचा अधिकार वरच्या पातळीवरच ठेवणे): authority and decisions are kept at the top.
+- **Decentralisation** (निर्णयाचा अधिकार खालच्या पातळीपर्यंत देणे): managers at lower levels can also take decisions.
 
-### Centralisation vs decentralisation
+No firm is fully one or the other. It is always a matter of degree. The size of the firm alone does not decide it. Some big firms are very centralised, and some small firms are not.
+
+### Importance of decentralisation (खाली अधिकार दिल्याने काय मिळते)
+
+1. **Quick decisions.** The person near the problem can act at once.
+2. **Top managers get time.** They are free from small daily matters, so they can plan for the future.
+3. **Local needs are met.** Each market is different. A local manager knows his customers better.
+4. **Training of future managers.** People learn to decide only by taking decisions.
+5. **Higher interest and morale** (गटाचा कामातील उत्साह व विश्वास). People feel trusted and take responsibility.
+6. **Fewer levels for messages.** A message passes through fewer people, so it changes less.
+
+### When does it work best?
+
+The book gives three situations:
+
+1. **Very different markets.** Multinational firms have units in many countries.
+2. **Need for quick local action.** Share and currency trading are examples.
+3. **Need for participation.** Plans become better when people take part in them.
+
+It also needs one basic condition: capable and reliable people at the lower levels.
+
+### Comparison with centralisation (दोन्ही पद्धती शेजारी ठेवून फरक)
 
 | Basis | Centralisation | Decentralisation |
 |---|---|---|
-| Authority | Kept at the top | Delegated to lower levels |
-| Decision speed | Slow (information travels up) | Fast |
-| Uniformity | High; consistent policies | May vary across units |
-| Suits | Small firms, crises, finance and legal matters | Large, diversified, spread-out firms |
-| Manager development | Limited | Strong |
-| Control | Direct and easy | Needs good reporting systems |
-| Cost | Less duplication | Some duplication of staff |
-| Motivation at lower levels | Low | High |
-| Main risk | Overload at the top | Loss of control, sub-optimisation (स्वतःच्या विभागाचाच फायदा पाहणे) |
+| Who decides | Top position | Managers at lower levels too |
+| Speed of local decisions | Slow; matters go up and come back | Fast; decided on the spot |
+| Load on top manager | Heavy | Light |
+| Participation of people | Low | High |
+| Uniform policy | Easy to keep | Difficult to keep |
+| Cost | Saves cost in bulk work | Some work is repeated in units |
+| Growth of managers | Slow | Fast, through practice |
+| Main danger | Delay and one-person rule | Units may go in different directions |
+| Suits | Small firm; costly or expert work | Many markets; fast-changing conditions |
 
-*Table: Comparison of centralisation and decentralisation*
+*Table: Centralisation and decentralisation compared (draw this in the exam)*
 
-### Striking a balance
-Most firms centralise strategic, financial and policy decisions and decentralise operational and customer-facing ones. Computers and real-time data now allow decentralised operations with centralised monitoring (देखरेख).
-
-> **Example:** The **73rd Constitutional Amendment (1992)** gave constitutional status to Panchayati Raj institutions, pushing decisions on village development down to elected local bodies — decentralisation in government (Constitution of India). In business, the **Tata group** lets each listed company, such as TCS or Tata Steel, run with its own board and CEO, while Tata Sons keeps broad oversight of brand and values.
-
-### Conclusion
-Neither extreme is ideal. Decentralisation brings speed, local fit and leadership growth, while centralisation brings uniformity and tight control. The right degree should depend on the firm's size, diversity, environment and the competence of its managers — not on personal bias.
-
-> **मराठीत समजून घ्या:** केंद्रीकरण म्हणजे सगळे निर्णय वरच्या साहेबांकडेच; विकेंद्रीकरण म्हणजे निर्णयाचे अधिकार खालच्या पातळीवर, जिथे प्रत्यक्ष काम होते तिथे देणे.
-> विकेंद्रीकरणाचे फायदे: वरिष्ठांचा भार कमी, निर्णय जलद, स्थानिक गरजांनुसार काम, नवे व्यवस्थापक तयार होतात आणि कर्मचाऱ्यांचा उत्साह वाढतो. पण नियंत्रण सुटू नये म्हणून चांगली अहवाल प्रणाली लागते.
-> साधे उदाहरण: बँकेच्या शाखा व्यवस्थापकाला छोटे कर्ज स्वतः मंजूर करण्याचा अधिकार असेल तर ग्राहकाचे काम लगेच होते (विकेंद्रीकरण); मोठे कर्ज मात्र मुख्य कार्यालयच मंजूर करते (केंद्रीकरण).
-> **परीक्षेत लिहिताना:** (1) दोन्ही व्याख्या आणि "दोन टोकांची रेषा" आकृती द्या. (2) महत्त्वाचे सात मुद्दे लिहा. (3) तुलनेचा तक्ता नक्की काढा आणि "balance" ने निष्कर्ष द्या.
-
-Source: Block 4, Unit 10 – Organisation Structure and Design (Section 10.5 Degree of Decentralisation)
-
----
-
-## Q4. Describe various channels of communication and their usefulness for the organisation.
-
-### Introduction
-**A channel of communication (संदेशवहनाचा मार्ग) is the path through which a message travels from sender to receiver inside an organisation.**
-An organisation is really a network of such paths. Channels are either **formal (औपचारिक)**, designed on purpose and following the organisation chart, or **informal (अनौपचारिक)**, growing on their own out of social ties.
+### What to decentralise and what to keep at the top (कोणते निर्णय खाली, कोणते वर)
 
 ```mermaid
 flowchart TD
-    A["Channels of communication (संदेशवहनाचे मार्ग)"] --> B["Formal (औपचारिक)"]
-    A --> C["Informal (अनौपचारिक)"]
-    B --> B1["Downward (वरून खाली)"]
-    B --> B2["Upward (खालून वर)"]
-    B --> B3["Horizontal (समान पातळीवर)"]
-    B --> B4["Diagonal (तिरकस)"]
-    C --> C1["Grapevine (कुजबुज)"]
+    A["Which decision?"] --> B["Local, urgent: decentralise"]
+    A --> C["Needs participation: decentralise"]
+    A --> D["Large money: centralise"]
+    A --> E["Expert knowledge: centralise"]
 ```
-*Figure: Types of communication channels (draw this as a simple box diagram in the exam)*
 
-### A. Formal channels
+*Figure: Partial decentralisation (draw this in the exam)*
 
-| Channel | Direction | Examples | Usefulness |
+Many firms choose **partial decentralisation** (काही निर्णय खाली, काही वरच). Work that gives **economies of scale** (जास्त प्रमाणामुळे प्रति नग खर्च कमी होणे), such as bulk buying, is kept at the top. Work that needs local change goes down. In this way, the firm gets the speed of one method and the control of the other.
+
+### What decides the degree?
+
+1. **Attitude of top managers.** Some do not share power, because they enjoy it or fear mistakes.
+2. **Ability of people.** Trained juniors can be given more authority.
+3. **Computers.** Data can reach the head office in seconds, so centralisation becomes easy. The same data can also help a local manager to decide on the spot.
+
+### Example
+
+> **Example (from the IGNOU book):** A switchgear company sells to State Electricity Boards through tenders. It has set up fully decentralised offices in different cities, because close personal contact with each Board is necessary.
+
+<!-- -->
+
+> **Example (hypothetical):** A cooperative bank lets a branch manager approve loans up to ₹5 lakh. Bigger loans go to the head office. Farmers get small loans in two days, and the risk of large loans stays under control.
+
+### Conclusion
+
+Decentralisation is important because it gives speed, trust and trained managers. But complete decentralisation can break unity, and complete centralisation can stop growth. So a firm should keep key decisions at the top and send local decisions down.
+
+> **मराठीत समजून घ्या:** मोठ्या शेतकरी कुटुंबात वडील सगळे स्वतः ठरवत असतील तर प्रत्येक छोट्या गोष्टीसाठी त्यांची वाट पाहावी लागते. त्यांनी एका मुलाला गाई-म्हशींचा आणि दुसऱ्याला भाजीच्या विक्रीचा निर्णय सोपवला तर काम लवकर होते आणि मुलेही शिकतात. पण जमीन विकणे किंवा मोठे कर्ज घेणे हा निर्णय वडील स्वतःकडेच ठेवतात. काही निर्णय खाली, काही वर; हाच योग्य तोल.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी महत्त्वाचे सहा मुद्दे लिहा, मग तुलनेचा तक्ता काढा.
+> - तक्त्यात किमान सहा आधार द्या: who decides, speed, load, participation, cost, suitability.
+> - Delegation म्हणजे एका व्यक्तीला अधिकार देणे; decentralisation म्हणजे संपूर्ण संस्थेत अधिकार खाली देणे. दोन्ही एकच समजू नका.
+
+*📘 Source: Block 4, Unit 10 "Organisation Structure and Design" — §10.5; Block 2, Unit 5 "Organising" — §5.1*
+
+## Q4. Describe various channels of communication and their usefulness for the organisation. (संदेश कोणत्या मार्गांनी जातो आणि प्रत्येक मार्गाचा संस्थेला काय उपयोग) [20 marks]
+
+> **In short:** Formal channels move down, up, across, diagonally and outside. The informal channel is the grapevine. Each is useful for a different purpose.
+
+### Introduction
+
+A firm is like a network of roads for messages. A **channel** (संदेश ज्या मार्गाने जातो तो) is the path that joins the sender and the receiver. If the path is wrong, even a good message reaches late or is misunderstood. There are two main kinds: formal and informal.
+
+```mermaid
+flowchart TD
+    A["Channels"] --> B["Downward"]
+    A --> C["Upward"]
+    A --> D["Lateral"]
+    A --> E["Diagonal"]
+    A --> F["External"]
+    A --> G["Grapevine: informal"]
+```
+
+*Figure: Channels of communication (draw this in the exam)*
+
+### Formal channels (संस्थेने ठरवून दिलेले मार्ग)
+
+A formal channel is designed by the organisation. The organisation chart shows it.
+
+| Channel | Example | Useful for | Weak point |
 |---|---|---|---|
-| Downward | Superior → subordinate | Orders, policies, job descriptions, circulars | Conveys goals and directions; co-ordinates work |
-| Upward | Subordinate → superior | Reports, suggestions, grievances, surveys | Feedback on problems; participation; helps control |
-| Horizontal | Between peers or departments | Inter-department meetings, committees | Co-ordination and quick problem solving |
-| Diagonal | Across levels and departments | Staff specialist to another department's line manager | Saves time in complex firms |
+| **Downward** (वरिष्ठाकडून आदेश खाली) | Head office sends a circular to branches | Orders, policies, targets | Slow and changed if there are many levels |
+| **Upward** (कर्मचाऱ्यांकडून अहवाल व तक्रार वर) | Clerk reports a customer complaint | Reports, ideas, grievances | Juniors may hide bad news |
+| **Lateral** (समान पदावरील दोन विभागांत) | Production foreman talks to maintenance foreman | Quick coordination | Boss may not be informed |
+| **Diagonal** (वेगळे विभाग व वेगळी पातळी यांच्यात) | Accounts officer asks the sales manager for data | Saving time, special work | May confuse the line of authority |
+| **External** (संस्थेबाहेरील लोकांशी) | Letter to a supplier or a government office | Good relations and orders | Often one-way |
 
-*Table: Formal channels and their uses*
+*Table: Formal channels and their usefulness (draw this in the exam)*
 
-1. **Downward communication** – tells people what to do and why. Too many layers can distort (विकृत करणे) the message.
-2. **Upward communication** – gives managers feedback (अभिप्राय) and lets employees be heard. It is prone to filtering (माहिती गाळणे), because juniors hide bad news.
-3. **Horizontal communication** – links departments such as sales and production directly, without going up and down the chain.
-4. **Diagonal communication** – a short cut across levels; useful for urgent, specialised matters.
+### Communication networks (गटात कोण कोणाशी बोलतो याची जाळी)
 
-**Communication networks (संवादाचे जाळे)** – small-group studies show the **wheel** (one central person; fast for simple tasks but low satisfaction), the **chain** (a five-level hierarchy), and the **Y** and **circle** (more decentralised; slower but more satisfying and better for complex problems). The choice depends on how complex the task is.
+Researchers such as Leavitt tested groups of five persons. They compared four shapes:
 
-### B. Informal channel – the grapevine
-- **Grapevine (अनौपचारिक कुजबुज)** grows from friendships and spreads mostly in a **cluster chain (साखळीतील गट)** — one person tells a few, and some of them pass it on.
-- **Features (Keith Davis):** fast, fairly accurate (often around 75 per cent or more), carries job news and feelings, and becomes very active in times of uncertainty.
-- **Usefulness:** speed; fills gaps left by formal channels; tells managers how employees feel; builds social bonds (सामाजिक नाते).
-- **Dangers:** rumours (अफवा), distortion and half-truths. Managers should not try to kill it but **use it** — feed it correct facts and keep formal channels open.
+1. **Wheel:** one person in the centre talks to all the others.
+2. **Y:** two persons report to one superior in a line.
+3. **Chain:** a message passes from one person to the next.
+4. **Circle:** each person talks only to his two neighbours. Nobody is in the centre.
 
-### C. Media
-Oral (meetings, phone, video calls), written (letters, reports, e-mail), non-verbal (body language) and digital (intranet, chat and collaboration apps).
-
-> **Example:** Many Indian IT firms such as Infosys and TCS hold regular "town hall" meetings where top leaders share results (downward) and take open questions from staff (upward). During the COVID-19 lockdown of 2020, firms relied on intranets and video calls to keep formal channels alive, so that rumours on the grapevine did not take over.
-
-### Conclusion
-Each channel serves a purpose: downward for direction, upward for feedback, horizontal and diagonal for co-ordination, and the grapevine for speed and social needs. A good organisation uses all of them together and removes barriers, so that correct information flows freely in every direction.
-
-> **मराठीत समजून घ्या:** संदेशवहनाचा मार्ग म्हणजे संदेश एका व्यक्तीकडून दुसऱ्याकडे कोणत्या रस्त्याने जातो ते. औपचारिक मार्ग संघटन तक्त्यानुसार चालतात: वरून खाली (आदेश, परिपत्रक), खालून वर (अहवाल, तक्रारी, सूचना), समान पातळीवर (विभागांमधील बैठका) आणि तिरकस (वेगळ्या विभागातील वेगळ्या पातळीवरील व्यक्तीशी थेट संपर्क).
-> अनौपचारिक मार्ग म्हणजे कुजबुज (grapevine) – मैत्रीतून पसरणारी बातमी. ती जलद असते, पण अफवा पसरण्याचा धोका असतो; म्हणून व्यवस्थापकाने खरी माहिती वेळेवर द्यावी.
-> साधे उदाहरण: शाळेत मुख्याध्यापकांचे परिपत्रक (वरून खाली), शिक्षकांचा अहवाल (खालून वर), शिक्षकांची आपसातील बैठक (समान पातळी), आणि "उद्या सुट्टी आहे" अशी मुलांमध्ये पसरलेली बातमी (कुजबुज).
-> **परीक्षेत लिहिताना:** (1) प्रकारांची आकृती आधी काढा. (2) चार औपचारिक मार्गांचा तक्ता (दिशा, उदाहरण, उपयोग) द्या. (3) Grapevine ची वैशिष्ट्ये, उपयोग व धोके लिहून निष्कर्ष द्या.
-
-Source: Block 4, Unit 11 – Organisation Communication Processes (Section 11.5 Channels of Communication)
-
----
-
-## Q5. Write short notes on the following:
-
-### (a) Business Process Re-engineering (BPR)
-**BPR (व्यवसाय प्रक्रियेची मूलभूत पुनर्रचना) is "the fundamental rethinking and radical redesign of business processes to achieve dramatic improvements" in cost, quality, service and speed (Hammer and Champy).** It is a form of organisational change (संघटनात्मक बदल) that redesigns whole processes instead of making small improvements.
-
-```mermaid
-flowchart LR
-    A["Identify core process"] --> B["Study as-is (सध्याची पद्धत)"]
-    B --> C["Benchmark (तुलना)"]
-    C --> D["Design to-be (नवी पद्धत)"]
-    D --> E["Implement and train"]
-    E --> F["Monitor"]
-```
-*Figure: Steps in BPR (draw this as a simple box diagram in the exam)*
-
-- **Reasons:** poor financial performance, outside competition (स्पर्धा), loss of market share (बाजारहिस्सा), new opportunities.
-- **Targets:** strategy, processes, technology, organisation and culture.
-- **Features:** focus on processes, not departments; customer orientation; IT as the enabler; cross-functional teams (विविध विभागांचे संघ).
-- **Risks:** high failure rate, job losses, resistance (विरोध); needs top-management support.
-
-> **Example:** The IGNOU unit cites **Siemens** as a successful BPR case. Michael Hammer's 1990 *Harvard Business Review* article described how **Ford** redesigned its accounts-payable process and cut the staff needed by about 75 per cent. Indian banks' move to **core banking (CBS)** is a local example.
-
-**Takeaway:** BPR delivers big gains only when bold redesign is matched with careful handling of people.
-
-> **मराठीत समजून घ्या:** BPR म्हणजे जुन्या पद्धतीत थोडी सुधारणा नव्हे, तर "हे काम आपण शून्यापासून नव्याने कसे करू?" असा विचार करून संपूर्ण प्रक्रिया नव्याने आखणे. यात संगणक/तंत्रज्ञान महत्त्वाचे साधन असते आणि ग्राहकाच्या सोयीवर भर असतो.
-> साधे उदाहरण: पूर्वी बँकेत पैसे भरण्यासाठी स्लिप, रांग, लेजर, सही असे अनेक टप्पे होते; core banking आणि UPI मुळे ते काम काही सेकंदांत होते – हीच मूलभूत पुनर्रचना.
-> **परीक्षेत लिहिताना:** (1) Hammer–Champy व्याख्या अचूक लिहा. (2) टप्प्यांची आकृती, कारणे आणि धोके द्या. (3) Siemens / Ford उदाहरण लिहा.
-
-### (b) Evaluating change
-**Evaluating change (बदलाचे मूल्यमापन) means checking whether a change programme achieved its goals.** Introducing a change is not enough; evaluation is critical, especially when outside consultants (सल्लागार) are involved.
-
-| Method | What it does |
-|---|---|
-| Survey (सर्वेक्षण) – most popular | Questionnaires and structured interviews collect large data |
-| Case study (सखोल अभ्यास) | Detailed, intensive study of one unit |
-| Experiment (प्रयोग) | Before–after comparison with a control group |
-| Records and observation | Productivity, turnover, quality, profit figures |
-
-*Table: Methods of evaluating change*
-
-- **What to evaluate:** employees' reaction, learning, behaviour change and business results (the four Kirkpatrick levels), and whether the change has been made permanent — **refreezing (बदल स्थिर करणे)**.
-- **Uses:** corrective action (सुधारात्मक कृती), lessons for future change, and accountability of change agents.
-
-> **Example (hypothetical):** A bank introduces a new loan-processing system. A staff survey shows comfort with the software, and records show approval time falling from 10 days to 4 — evidence that the change worked.
-
-**Takeaway:** Without evaluation, a firm cannot tell real change from mere activity.
-
-> **मराठीत समजून घ्या:** बदल केल्यानंतर तो खरोखर यशस्वी झाला का, हे तपासणे म्हणजे मूल्यमापन. त्यासाठी सर्वेक्षण (सर्वात जास्त वापरले जाते), सखोल अभ्यास, बदलापूर्वी व नंतरची तुलना आणि नोंदी (उत्पादन, खर्च, नोकरी सोडणारे) वापरतात.
-> साधे उदाहरण: शाळेने नवी शिकवण्याची पद्धत आणली; सहा महिन्यांनी मुलांचे गुण आणि उपस्थिती आधीपेक्षा वाढली का ते पाहणे म्हणजे बदलाचे मूल्यमापन.
-> **परीक्षेत लिहिताना:** (1) मूल्यमापन का आवश्यक आहे ते दोन ओळींत लिहा. (2) पद्धतींचा तक्ता द्या, "survey is the most popular" हे नक्की लिहा. (3) काय तपासायचे (reaction, learning, behaviour, results) आणि उपयोग लिहा.
-
-Source: Block 4, Unit 13 – Managing Change (Sections 13.9 Forms of Organisational Change and 13.10 Evaluation of Change)
-
----
-
-## Q6. Describe the features of controlling and its process. Discuss the essentials of a good control system.
-
-### Introduction
-**Controlling (नियंत्रण) is measuring actual performance, comparing it with plans and correcting deviations (विचलन) so that goals are achieved.**
-Planning and control are like "Siamese twins": a plan without control is a wish, and control without a plan has no standard. Control finds weak spots early and makes planning effective.
-
-### Features of controlling (IGNOU)
-1. **Circular process (चक्राकार प्रक्रिया)** – management starts with planning and ends with control, which feeds back into planning.
-2. **Continuous process (सतत चालणारी)** – standards and performance are reviewed all the time.
-3. **Forward-looking (भविष्याकडे पाहणारी)** – the past cannot be changed; control aims at future improvement.
-4. **All-pervasive (सर्वव्यापी)** – it applies at every level and in every function.
-5. **Positive approach** – not a hurdle but a means to reach goals.
-6. **Linked with planning** – plans supply the standards.
-
-### Control process
-
-```mermaid
-flowchart LR
-    A["Set standards (मापदंड)"] --> B["Measure actual performance"]
-    B --> C["Compare with standards"]
-    C --> D["Take corrective action"]
-    D -->|"Feedback to planning"| A
-```
-*Figure: The control process as a cycle (draw this as a simple box diagram in the exam)*
-
-1. **Establish standards** – quantitative (output, cost, time) and qualitative (quality, goodwill), taken from plans.
-2. **Measure actual performance** – through reports, observation and MIS.
-3. **Compare** – find deviations; use **management by exception (फक्त मोठ्या विचलनांवर लक्ष)**.
-4. **Take corrective action (सुधारात्मक कृती)** – change methods, retrain, re-allocate resources or revise standards.
-5. **Feedback** – results feed into the next round of planning.
-
-### Essentials of a good control system
-1. **Suitability** – fits the nature and needs of the activity.
-2. **Flexibility (लवचिकता)** – adapts when conditions change.
-3. **Built-in feedback** – a self-correcting mechanism.
-4. **Forward-looking** – spots deviations early (feed-forward control (आगाऊ नियंत्रण)).
-5. **Points out exceptions** – shows whether a deviation is minor or serious, and where.
-6. **Objective standards (वस्तुनिष्ठ मापदंड)** – clear, measurable and unbiased.
-7. **Economical (किफायतशीर)** – benefits exceed cost.
-8. **Simple and understandable** to its users.
-9. **Prompt** – allows timely remedy.
-10. **Acceptable to people** and matched to the organisation structure, with clear responsibility.
-
-| Type of control | When it acts | Example |
+| Basis | Centralised (wheel, Y) | Decentralised (circle, chain) |
 |---|---|---|
-| Feed-forward | Before work | Checking raw material quality |
-| Concurrent (चालू नियंत्रण) | During work | Supervisor on the shop floor |
-| Feedback | After work | Monthly profit report |
+| Simple work | Faster and more accurate | Slower |
+| Complex work | Weaker | Better |
+| Leader | The person in the centre | No fixed leader |
+| Satisfaction | Low; lowest in the wheel | High; highest in the circle |
 
-*Table: Types of control by timing*
+*Table: Which network is useful for what*
 
-Common techniques: budgetary control (अंदाजपत्रकीय नियंत्रण), standard costing, break-even analysis, ratio analysis, PERT/CPM, MIS and management audit.
+*(The IGNOU book prints the chain as highest in satisfaction. Leavitt's own study found the circle highest.)*
 
-> **Example:** The RBI's **Prompt Corrective Action (PCA) framework (त्वरित सुधारात्मक कृती आराखडा)** sets threshold levels for a bank's capital, net NPAs and leverage. When a bank crosses a threshold, the RBI restricts lending, branch expansion or dividends until it recovers (RBI, revised framework 2021). It shows every step: standard, measure, compare and correct.
+So a manager should use a centralised network for routine work and a decentralised network for difficult problems.
+
+### Informal channel: the grapevine (कार्यालयातील अनौपचारिक कुजबुज)
+
+The **grapevine** is not made by management. It grows because people want news that formal channels do not give. It spreads like a vine in all directions. One person tells several others, and some of them tell more people. This is called a **cluster chain** (एक जण अनेकांना, त्यातील काही आणखी अनेकांना सांगतात).
+
+**Where it is useful**
+
+- It is very fast.
+- It tells the manager about the real mood of the staff.
+- The book says that it is correct about three-fourths of the time.
+
+**Where it is weak**
+
+- News changes as it passes from person to person. This is **filtering** (सोयीचे तेवढेच सांगणे).
+- It can create false **rumours** (खात्री नसलेल्या बातम्या).
+- Nobody is responsible for it.
+
+A wise manager does not try to stop the grapevine. He finds the active carriers, listens to them and gives the true facts quickly.
+
+### Overall usefulness for the organisation (सगळे मार्ग मिळून काय साधतात)
+
+1. **Work moves on time**, because orders and reports reach the right person.
+2. **Departments work together**, so there is less delay and repetition.
+3. **Problems are seen early**, when upward channels are open.
+4. **People feel included**, so morale is better.
+5. **The firm stays in touch** with customers, suppliers and the government.
+
+### Written and oral media (लेखी की तोंडी)
+
+Any channel can use written or spoken words.
+
+- **Written** messages give a permanent record. They suit long and complex matters, but the reply is slow. *Example:* a pay order.
+- **Oral** messages are quick and give immediate **feedback** (संदेश कळला की नाही हे परत कळणे). They suit urgent or personal matters. *Example:* solving a quarrel.
+
+### Example
+
+> **Example (hypothetical):** A Nashik food factory gets a big order. The plant head gives the new target to supervisors (downward). A worker reports that one machine is weak (upward). The production and maintenance foremen plan the repair (lateral). The purchase officer calls the box supplier (external). A rumour says that holidays are cancelled (grapevine). The plant head puts the correct holiday list on the board the same day. The order goes out on time.
 
 ### Conclusion
-Controlling is a continuous, forward-looking and all-pervasive function that keeps the organisation on course. A good control system is suitable, flexible, economical, objective and timely, and it focuses on critical points. Used in a positive spirit, it helps people improve rather than punishing them.
 
-> **मराठीत समजून घ्या:** नियंत्रण म्हणजे ठरवलेले काम प्रत्यक्षात झाले का ते मोजणे, तुलना करणे आणि चूक असेल तर दुरुस्त करणे. वैशिष्ट्ये: ते चक्राकार, सतत चालणारे, भविष्याकडे पाहणारे आणि सर्व पातळ्यांवर लागू असते.
-> प्रक्रिया: मापदंड ठरवणे → प्रत्यक्ष काम मोजणे → तुलना करणे → सुधारणा करणे → पुन्हा नियोजनाकडे.
-> चांगल्या नियंत्रण प्रणालीची लक्षणे: योग्य, लवचिक, स्वस्त, सोपी, वेळेवर सूचना देणारी आणि मोठ्या चुकांकडे लक्ष वेधणारी.
-> साधे उदाहरण: घरखर्चाचे महिन्याचे अंदाजपत्रक ठरवले (मापदंड), महिनाअखेरीस खरा खर्च पाहिला (मोजणी), जास्त खर्च दिसला (तुलना), म्हणून पुढच्या महिन्यात बाहेरचे जेवण कमी केले (सुधारणा).
-> **परीक्षेत लिहिताना:** (1) सहा वैशिष्ट्ये लिहा. (2) प्रक्रियेचे चक्र आकृतीसह द्या. (3) दहा आवश्यक गुण आणि RBI PCA उदाहरण द्या.
+No single channel is enough. Formal channels give order, record and responsibility. The grapevine gives speed and the real feelings of people. A good manager chooses the channel according to the message, the person and the time.
 
-Source: Block 3, Unit 7 – Controlling
+> **मराठीत समजून घ्या:** गावात पाण्याची वेळ बदलली की ग्रामपंचायत दवंडी देते; हा वरून खाली जाणारा मार्ग. "आमच्या गल्लीत पाणी येत नाही" ही तक्रार लोक सदस्यामार्फत वर पोहोचवतात. पाणी आणि वीज पाहणारे दोन कर्मचारी आपसात बोलून काम जुळवतात; हा आडवा मार्ग. चहाच्या टपरीवरची बातमी मात्र सर्वात आधी पसरते. प्रत्येक मार्ग उपयोगी असतो, पण टपरीवरची बातमी खरी आहे का ते तपासावे लागते.
 
----
+<!-- -->
 
-## Q7. Discuss scientific management theory and its contribution to management.
+> **परीक्षेत लिहिताना:**
+>
+> - सहा मार्गांची आकृती काढा आणि प्रत्येक मार्गाला एक उदाहरण द्या.
+> - प्रश्न usefulness विचारतो; म्हणून प्रत्येक मार्गासमोर त्याचा उपयोग लिहा, फक्त व्याख्या नको.
+> - Wheel आणि circle यांची छोटी चित्रे काढली तर networks समजावणे सोपे जाते.
 
-### Introduction
-**Scientific management (शास्त्रीय व्यवस्थापन) is the approach that studies every job systematically to find the "one best way" of doing it, instead of relying on habit or guesswork.**
-It was developed by **Frederick Winslow Taylor** (1856–1915), the "father of scientific management", as part of the classical school. Taylor saw workers deliberately working slowly ("soldiering" (मुद्दाम कमी काम करणे)), using poor tools and rule-of-thumb (अंदाजपंचे) methods. His book *The Principles of Scientific Management* (1911) argued that management is a true science based on clear laws.
+*📘 Source: Block 4, Unit 11 "Organisation Communication Processes" — §11.3–11.5, §11.7*
 
-### Principles
+## Q5. Write short notes on the following: (a) Business process reengineering (b) Evaluating change (कामाची पद्धत मुळापासून बदलणे, आणि बदल यशस्वी झाला का ते तपासणे) [20 marks]
+
+> **In short:** BPR redesigns a whole process from zero to get a big improvement. Evaluating change uses data to check whether the change really worked.
+
+### (a) Business process reengineering (कामाची पद्धत मुळापासून नव्याने आखणे)
+
+**Meaning.** Michael Hammer and James Champy defined **business process reengineering (BPR)** as the fundamental rethinking and radical redesign of business processes to bring dramatic improvement in performance. A **process** (ग्राहकापर्यंत वस्तू किंवा सेवा पोहोचवणारी कामांची साखळी) is a chain of activities, such as from order to delivery. BPR does not repair the old process. It starts again from a blank page.
+
+**Key words in the definition**
+
+1. **Fundamental:** ask the basic question, "Why do we do this work at all?"
+2. **Radical** (वरवर नव्हे, मुळापासून): remove the old method; do not only change small parts.
+3. **Dramatic:** aim at a very big gain, not 5% or 10%.
+4. **Process:** look at the complete chain, not one department.
+
+**Why firms use BPR.** The reasons are poor profit, strong competition, loss of **market share** (एकूण विक्रीतील आपला वाटा) or new market opportunities.
+
+**What it changes.** It works on five parts: strategy, processes, technology, organisation and culture.
 
 ```mermaid
 flowchart TD
-    A["Taylor's principles (टेलरची तत्त्वे)"] --> B["Science, not rule of thumb"]
-    A --> C["Scientific selection and training"]
-    A --> D["Co-operation, not individualism"]
-    A --> E["Division of responsibility"]
-    A --> F["Maximum output"]
+    A["1. Choose the process"] --> B["2. Study present steps"]
+    B --> C["3. Redesign from zero"]
+    C --> D["4. Add technology, training"]
+    D --> E["5. Start and measure"]
 ```
-*Figure: Five principles of scientific management (draw this as a simple box diagram in the exam)*
 
-1. **Science, not rule of thumb** – develop a science for each element of work.
-2. **Scientific selection, training and development (निवड, प्रशिक्षण व विकास)** of workers.
-3. **Co-operation, not individualism** – harmony between management and workers; Taylor called this a **"mental revolution" (मानसिक क्रांती)**.
-4. **Division of responsibility (जबाबदारीची विभागणी)** – managers plan, workers execute.
-5. **Maximum output** instead of restricted output.
+*Figure: Usual steps in BPR (draw this in the exam)*
 
-### Techniques
-- **Time study (वेळ अभ्यास)** – fixes the standard time for each job.
-- **Motion study (हालचाल अभ्यास)** – removes needless movements (Frank and Lillian Gilbreth).
-- **Standardisation (प्रमाणीकरण)** of tools, materials, methods and working conditions.
-- **Differential piece-rate system (भिन्न तुकडा-दर पद्धत)** – a higher rate for workers who meet the standard.
-- **Functional foremanship (कार्यात्मक फोरमनशिप)** – eight specialist foremen: route clerk, instruction-card clerk, time-and-cost clerk and disciplinarian (planning side); gang boss, speed boss, repair boss and inspector (doing side).
-- **Method study, fatigue study (थकवा अभ्यास) and a separate planning department.**
-- **Bethlehem Steel shovel study** – the number of shovellers fell from about 500 to 140 while output rose.
+| Basis | BPR | TQM (प्रत्येक कामात सतत दर्जा सुधारणे) |
+|---|---|---|
+| Size of change | Big and sudden | Small and continuous |
+| Starting point | Blank page | Present process |
+| Risk | High | Low |
+| Direction | Mostly from top managers | All employees take part |
 
-Other contributors: Henry Gantt (Gantt chart, task-and-bonus plan), the Gilbreths (motion study, "therbligs") and Harrington Emerson.
+*Table: BPR compared with total quality management*
 
-### Contribution to management
-1. **Replaced guesswork** with systematic analysis of work.
-2. **Gave birth to work study, industrial engineering and production planning.**
-3. **Raised productivity (उत्पादकता) and cut cost** — the base of mass production and Fordism.
-4. **Introduced incentive wages (प्रोत्साहन वेतन)** and scientific selection and training — roots of modern HRM.
-5. **Clarified the planning role** of management.
-6. **Lives on today** in lean manufacturing, Six Sigma, BPR, standard operating procedures and data-driven performance measurement.
+**Benefits.** Work becomes faster and cheaper. Useless steps are removed. Customers get better service.
 
-| Strengths | Criticism |
-|---|---|
-| Higher efficiency and output | Treats workers as machines ("economic man") |
-| Standard methods and training | Ignores social needs (shown later by Hawthorne studies) |
-| Fair, measurable pay | Monotony (एकसुरीपणा) |
-| Clear planning function | Eight foremen break unity of command (आदेशाची एकता) |
-| Basis for modern operations | Unions feared speed-up and job loss |
+**Problems.** It is costly and risky. People may fear for their jobs and resist. So training and honest communication are necessary.
 
-*Table: Contribution and criticism at a glance*
+**Example.** The book names Siemens as a firm that used BPR to improve profit. A small case *(hypothetical)*: in a bank, a loan file moved through six desks and took 12 days. The bank redesigned the work. One officer now handles the full case on a computer, and the loan takes 3 days.
 
-> **Example:** Henry Ford applied these ideas in his **moving assembly line (1913)**, which cut the time to assemble a Model T chassis from roughly 12 hours to about 1.5 hours (Ford Motor Company history). In India, **Maruti Suzuki** plants use time standards and standard work sheets alongside kaizen teams — Taylor's logic in a modern, people-friendly form.
+**Takeaway:** BPR gives a big improvement, but only when the people are prepared for it.
+
+*📘 Source: Block 4, Unit 13 "Managing Change" — §13.9 (steps and TQM comparison are in our own words)*
+
+### (b) Evaluating change (बदलाचा खरा परिणाम झाला का ते तपासणे)
+
+**Meaning.** Evaluating change means collecting and studying data to know whether a change has reached its goal. Starting a change is not enough. The firm must know whether it really worked. This is more important when outside **consultants** (फी घेऊन सल्ला देणारे बाहेरचे तज्ज्ञ) are used.
+
+**Why it is needed**
+
+1. It shows whether the money and effort were useful.
+2. It finds problems early, so they can be corrected.
+3. It gives facts to people who doubt the change.
+4. It gives lessons for the next change.
+
+**Methods of evaluation**
+
+| Method | How it works | Useful when |
+|---|---|---|
+| Survey | Questions are asked to many people | Large data is needed; most popular method |
+| Case study | One case is studied deeply through interviews and records | Detailed reasons are needed |
+| Experiment | A changed group is compared with a **control group** (बदल न केलेला, तुलनेसाठीचा गट) | The effect of the change must be proved |
+| Longitudinal study (दीर्घकाळ त्याच गटाचा अभ्यास) | Data is collected over a long period | Lasting effect must be seen |
+| Cross-sectional study (एकाच वेळचे चित्र) | Data is collected at one point of time | A quick picture is needed |
+
+*Table: Five methods to evaluate change (draw this in the exam)*
+
+**Steps**
+
+1. Fix the goal and the measure before the change starts.
+2. Record the position before the change.
+3. Collect data after the change, by one or more methods.
+4. Compare "before" and "after", and find the reasons for the gap.
+5. Give **feedback** (काम कसे झाले याची माहिती परत देणे) and improve the change.
+
+**Difficulty.** Results may take time to appear. Other things, such as a festival season, may also affect the data. So a firm should use more than one method.
+
+**Example** *(hypothetical)*. A bank starts a new loan system in 10 branches. Ten similar branches keep the old system; they are the control group.
+
+| Average time for one loan | Before | After | Change |
+|---|---|---|---|
+| New system | 12 days | 3 days | 9 days less |
+| Old system | 12 days | 11 days | 1 day less |
+
+*Table: Comparing the changed group with the control group*
+
+One day was saved even without the change. So the real effect of the new system is 9 − 1 = **8 days**. A staff survey also shows that people need more training. The bank arranges it.
+
+**Takeaway:** without evaluation, a firm cannot separate real success from mere activity.
+
+*📘 Source: Block 4, Unit 13 "Managing Change" — §13.10 (steps are in our own words)*
 
 ### Conclusion
-Scientific management turned management into a disciplined field of study and brought huge gains in efficiency. Its neglect of human feelings led to the human relations movement. Today the best firms combine Taylor's measurement and standardisation with respect for people and teamwork.
 
-> **मराठीत समजून घ्या:** शास्त्रीय व्यवस्थापन म्हणजे "अंदाजाने नव्हे तर मोजून-मापून" काम करणे. टेलरने प्रत्येक कामाचा वेळ व हालचाली मोजून सर्वात चांगली पद्धत शोधली, कामगारांची योग्य निवड व प्रशिक्षण केले, आणि ठरलेले काम करणाऱ्याला जास्त मजुरी दिली.
-> तत्त्वे: शास्त्र, योग्य निवड व प्रशिक्षण, सहकार्य (मानसिक क्रांती), जबाबदारीची वाटणी आणि जास्तीत जास्त उत्पादन. तंत्रे: वेळ अभ्यास, हालचाल अभ्यास, प्रमाणीकरण, भिन्न तुकडा-दर, कार्यात्मक फोरमनशिप.
-> योगदान: उत्पादकता वाढली, खर्च घटला, आजचे औद्योगिक अभियांत्रिकी, Six Sigma, lean पद्धती यांचा पाया. टीका: माणसाला यंत्र समजले, भावनांकडे दुर्लक्ष.
-> साधे उदाहरण: हॉटेलच्या स्वयंपाकघरात प्रत्येक पदार्थाची ठरलेली कृती, मोजके साहित्य आणि ठरलेला वेळ – त्यामुळे चव नेहमी सारखी आणि काम जलद.
-> **परीक्षेत लिहिताना:** (1) टेलरची पार्श्वभूमी (soldiering, 1911 पुस्तक) लिहा. (2) पाच तत्त्वांची आकृती आणि तंत्रे द्या. (3) योगदान व टीका तक्ता आणि Ford उदाहरणाने निष्कर्ष द्या.
+The two topics are connected. BPR brings a big change, and evaluation tells whether that change gave the promised result. A firm needs both courage to redesign and honesty to measure.
 
-Source: Block 1, Unit 2 – Management and its Evolution; Block 2, Unit 5 – Organising (Scientific management approach)
+> **मराठीत समजून घ्या:** रेशन दुकानात आधी वही, पावती आणि सही असे तीन ठिकाणी काम होते. ही पद्धत थोडी सुधारण्याऐवजी पूर्ण बंद केली आणि बोटाच्या ठशावर धान्य देणे सुरू केले, हे BPR. पण रांग खरोखर कमी झाली का? हे पाहण्यासाठी आधीचा आणि आताचा वेळ मोजायचा, लोकांना विचारायचे आणि जुन्या पद्धतीच्या दुकानाशी तुलना करायची. हे झाले बदलाचे मूल्यमापन.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही टिपा लिहायच्या आहेत; प्रत्येकीला साधारण १७ मिनिटे द्या.
+> - (a) मध्ये Hammer and Champy यांची व्याख्या आणि fundamental, radical, dramatic हे शब्द लिहा.
+> - (b) मध्ये पाच पद्धतींचा तक्ता काढा; longitudinal आणि cross-sectional यांची अदलाबदल करू नका.
+
+*📘 Source: Block 4, Unit 13 "Managing Change" — §13.9–13.10*
+
+## Q6. Describe the features of controlling and its process. Discuss the essentials of a good control system. (तपासणीचे काम कसे असते, ते कसे करायचे आणि चांगली पद्धत कशी ओळखायची) [20 marks]
+
+> **In short:** Controlling is a continuous, forward-looking check of work against the plan. It has five steps, and a good system is suitable, timely, simple and economical.
+
+### Introduction
+
+**Controlling** (ठरल्याप्रमाणे काम होते का ते तपासून सुधारणे) is the function that follows planning, organising, staffing and directing. Koontz and O'Donnell define it as measuring and correcting the work of subordinates so that events follow the plan. So control has two parts: first measure, then correct. Its aim is improvement, not punishment.
+
+### Features of controlling (नियंत्रणाचे काम कसे असते)
+
+```mermaid
+flowchart TD
+    A["Features of controlling"] --> B["Circular"]
+    A --> C["Continuous"]
+    A --> D["Forward-looking"]
+    A --> E["All-pervasive"]
+    A --> F["Positive"]
+```
+
+*Figure: Five features of controlling (draw this in the exam)*
+
+1. **Circular process** (तपासणीतून मिळालेला धडा पुढच्या योजनेत). Management starts with planning and ends with control. But the lessons of control go into the next plan, so the circle starts again.
+2. **Continuous process.** Control is not a once-a-year event. Managers keep checking the work, so the gap stays small.
+3. **Forward-looking** (मागच्या चुकांतून पुढची काळजी). The past cannot be changed. But past mistakes teach the manager how to prevent new ones.
+4. **All-pervasive** (सर्वोच्च अधिकाऱ्यापासून पर्यवेक्षकापर्यंत सर्वांसाठी). It is needed at every level. Top managers control the strategy, and supervisors control the daily output.
+5. **Positive approach** (दोष देण्यासाठी नव्हे, सुधारण्यासाठी). Its purpose is to improve work, not to blame people.
+
+The gap between the plan and the actual result is called the **deviation** (ठरवलेले व प्रत्यक्ष यांतील फरक). The process below shows how to find and correct it.
+
+### Process of control (माप ठरवा, मोजा, तुलना करा, सुधारा)
+
+```mermaid
+flowchart TD
+    A["1. Set standards"] --> B["2. Measure performance"]
+    B --> C["3. Compare with standard"]
+    C --> D["4. Correct the gap"]
+    D --> E["5. Give feedback"]
+```
+
+*Figure: Five steps of the control process; feedback leads back to step 1 (draw this in the exam)*
+
+1. **Set standards** (काम किती व कसे हवे याचे माप ठरवणे). Standards come from the plan. They may be physical (units, hours), financial (cost, revenue) or about people (job satisfaction). They must be clear and possible to reach.
+2. **Measure actual performance.** The manager collects data on the real work. Late data means late correction.
+3. **Compare with the standard.** Small gaps can be accepted. Big gaps need action.
+4. **Take corrective action** (तफावतीचे कारण शोधून ते दूर करणे). First find the cause. Then change the method, tool or training. Sometimes the standard itself is wrong and must be changed.
+5. **Give feedback** (काम कसे झाले याची माहिती परत मिळणे). The result goes back to the manager and the workers. It helps them to set the next standard.
+
+**A small illustration** *(hypothetical)*
+
+| Item | Standard | Actual | Deviation | Action |
+|---|---|---|---|---|
+| Units made per day | 500 | 425 | 75 less (15%) | Repair the slow machine |
+| Raw material per day | ₹40,000 | ₹40,400 | ₹400 more (1%) | Small gap; only watch |
+
+*Table: Comparing standard and actual performance*
+
+Here the manager acts on the output gap, because 15% is serious. He only watches the material gap, because 1% is small. This saves his time for important problems.
+
+### Essentials of a good control system (तपासणीची पद्धत उपयोगी केव्हा ठरते)
+
+1. **Suitable.** It must fit the work. A bank and a factory need different controls.
+2. **Flexible.** It should change when conditions change.
+3. **Timely** (वेळ जाण्याआधी कळणारी). It must report a gap quickly, so that there is time to act.
+4. **Forward-looking.** It should use past mistakes to prevent new ones.
+5. **Objective and reachable standards.** They should be fair and clear to all.
+6. **Economical** (तपासणीच्या खर्चापेक्षा फायदा जास्त). It should save more than it costs.
+7. **Simple.** People must understand it easily.
+8. **Focus on critical points** (जिथे चूक महाग पडते तिथेच लक्ष). Nobody can check everything.
+9. **Accurate.** Wrong data gives wrong action.
+10. **Leads to action.** Finding a gap is not enough. The system must help to correct it.
+
+### Example
+
+> **Example (hypothetical):** A food unit in Nashik fixes a packing budget of ₹37.5 lakh for the year. Monthly reports show that the cost may reach ₹42 lakh. The gap is ₹4.5 lakh, or 12% of the budget. The manager finds the reason: bottles are bought in small lots at rising prices. She makes a yearly contract at a fixed price. Next year she uses this lesson in the new budget.
+
+### Conclusion
+
+Controlling completes the circle of management, because it joins the result back to the plan. A good system finds the gap early, costs little and helps people to correct it. It should be used as a guide, not as a stick.
+
+> **मराठीत समजून घ्या:** शेतकरी रोज शेतात फेरी मारतो, म्हणजे तपासणी सतत चालू असते. पीक पिवळे दिसले तर तो आधी कारण शोधतो: पाणी कमी की कीड? मग त्यावर उपाय करतो आणि आठवड्याने पुन्हा पाहतो. मागच्या वर्षी कीड लागली होती म्हणून या वर्षी आधीच फवारणी करतो. त्याचा हेतू मजुराला रागावणे नसून पीक वाचवणे हा असतो. चांगले नियंत्रण असेच असते: वेळेवर, सोपे आणि सुधारणारे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Features, process आणि essentials असे तीन भाग लिहा. Features म्हणजे नियंत्रण कसे असते; essentials म्हणजे चांगली पद्धत कशी असावी.
+> - पाच पायऱ्यांची आकृती काढा आणि पाचव्या पायरीवरून पहिल्या पायरीकडे बाण दाखवा.
+> - प्रक्रियेत standard, actual आणि deviation यांचे छोटे आकडे दिले की उत्तर स्पष्ट होते.
+
+*📘 Source: Block 3, Unit 7 "Controlling" — §7.2, §7.4–7.6*
+## Q7. Discuss scientific management theory and its contribution to management. (मोजून, अभ्यास करून काम करण्याचा टेलरचा विचार आणि त्यातून व्यवस्थापनाला काय मिळाले) [20 marks]
+
+> **In short:** Taylor replaced guesswork with study, selection, cooperation and shared responsibility. This raised output and pay and gave the base for modern work study.
+
+### Introduction
+
+Around 1900, factories were growing fast, but workers used their own methods and much time was wasted. Frederick Winslow Taylor began as a worker and later became a manager, so he knew the problem well. His answer was **scientific management** (अंदाजाऐवजी प्रयोग करून कामाची सर्वोत्तम पद्धत ठरवणे). He explained it in his book *The Principles of Scientific Management* (1911). He is called the Father of Scientific Management.
+
+### The problem Taylor saw (कामगार मुद्दाम कमी काम का करत)
+
+Workers deliberately worked below their capacity. Taylor called this **soldiering** (नोकरी जाईल या भीतीने मुद्दाम कमी काम करणे). There were four reasons:
+
+1. Workers feared that more output would reduce jobs.
+2. Fast and slow workers got the same pay.
+3. Workers thought that a higher output would only raise the target.
+4. They used the **rule of thumb** (अभ्यास न करता सवयीने, अंदाजाने काम करणे), which wasted effort.
+
+### Four principles of the theory (टेलरचे चार नियम)
+
+```mermaid
+flowchart TD
+    A["Scientific management"] --> B["Science, not guesswork"]
+    A --> C["Scientific selection, training"]
+    A --> D["Cooperation, not conflict"]
+    A --> E["Equal division of responsibility"]
+```
+
+*Figure: Taylor's four principles (draw this in the exam)*
+
+1. **Develop a science for each part of work.** Study each task and use the tested best method.
+2. **Select and train workers scientifically.** Choose the person who suits the job, then teach him.
+3. **Cooperate, do not fight.** Owners and workers should do the work together in the planned way.
+4. **Divide work and responsibility equally.** Managers plan, and workers carry out the plan.
+
+### Techniques and experiments (काम मोजण्याची साधने व प्रयोग)
+
+| Technique or experiment | What was done | Result |
+|---|---|---|
+| Time study (घड्याळाने मोजून कामाचा योग्य वेळ ठरवणे) | Each step was timed with a stop-watch | A fair standard time |
+| Motion study (कामातील नको असलेल्या हालचाली काढणे) | The Gilbreths filmed bricklayers | Motions per brick fell from 18 to 5 |
+| Shovelling | About 21 pounds per load; different shovels | Output rose three to four times |
+| Pig iron | Right worker, with fixed work and rest | About four times more loading |
+| Differential piece rate (ठरलेल्यापेक्षा जास्त काम केले की जास्त दराने मजुरी) | Higher rate for reaching the standard | Workers had a reason to do more |
+
+*Table: Main techniques and experiments*
+
+### Contribution to management (व्यवस्थापनाला मिळालेल्या गोष्टी)
+
+1. **Science in place of guesswork.** Managers learnt to study work before giving orders. This is the biggest contribution.
+2. **Higher productivity** (वापरलेल्या साधनांच्या तुलनेत किती उत्पादन). In many factories, output rose three to four times.
+3. **Pay linked to output.** Good workers could earn more. This idea still lives in incentive pay.
+4. **Planning became a manager's job.** Earlier, almost all responsibility was on the worker.
+5. **Selection and training.** Firms began to choose and train people with care.
+6. **Mental revolution** (मालक-कामगार भांडण सोडून मिळून नफा वाढवणे). Taylor asked both sides to increase the total gain, not to fight over its division.
+7. **Base for later methods.** Work study, job design and industrial engineering grew from it. Henry Ford used these principles in his car plants.
+
+### Criticism (या विचाराच्या उणिवा)
+
+1. It treated the worker like a **cog in the machine** (स्वतःचा विचार नसलेला, यंत्राचा भाग झालेला माणूस).
+2. Small, repeated tasks made work boring.
+3. It did not use the ideas and experience of workers.
+4. It thought that money is the main motivator and ignored social needs.
+5. Workers and unions feared that new standards would only push them harder.
+
+The human relations approach later filled this gap. It showed that attention, respect and group feeling also raise output.
+
+### Is it still useful? (आजही याचा उपयोग आहे का)
+
+Yes, in part. It suits routine work that can be measured, such as packing, stitching or delivery. It does not suit creative work, where nobody can fix one best way. So managers today use Taylor's tools together with participation and respect.
+
+### Example
+
+> **Example (hypothetical):** In a mango-packing unit in Ratnagiri, each worker packs in his own way. The manager watches the work and finds that boxes are kept too far away. She puts the boxes near the table, trains everyone in one method and gives a bonus above 60 boxes a day. Average packing rises from 40 to 65 boxes. She also asks workers for ideas, which Taylor had ignored.
+
+### Conclusion
+
+Scientific management made management a subject of study, not of habit. It gave measurement, standards, training and incentive pay. Its weak point was the human side. The best use today is to keep its science and add respect for people.
+
+> **मराठीत समजून घ्या:** पूर्वी प्रत्येक शेतकरी अंदाजाने खत टाकायचा. मग कोणीतरी छोट्या तुकड्यांवर प्रयोग केले, मोजमाप ठेवले आणि "एकरी इतके खत पुरेसे" हे सिद्ध केले. त्यामुळे खत वाचले आणि पीक वाढले. टेलरने कारखान्यातील कामावर असेच प्रयोग केले. त्याची चूक एवढीच की त्याने कामाचे माप घेतले, पण काम करणाऱ्या माणसाच्या मनाचा विचार कमी केला.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Soldiering, चार तत्त्वे, योगदान आणि टीका हा क्रम ठेवा.
+> - १९११ चे पुस्तक, २१ पौंड आणि १८ ते ५ हालचाली हे आकडे लिहा.
+> - प्रश्नात contribution स्पष्ट विचारले आहे; त्याला किमान सहा मुद्दे द्या आणि टीका थोडक्यात लिहा.
+
+*📘 Source: Block 1, Unit 2 "Management and its Evolution" — §2.2; Block 2, Unit 5 "Organising" — §5.3, §5.5*

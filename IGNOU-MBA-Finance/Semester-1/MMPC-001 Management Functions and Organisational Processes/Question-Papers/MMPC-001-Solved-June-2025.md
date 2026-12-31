@@ -1,647 +1,747 @@
 # MMPC-001: Management Functions and Organisational Processes — Solved Paper, June 2025
 
-**Programme:** MBA / MBA (Banking & Finance)
-**Term-End Examination:** June 2025
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-**Instructions:** Attempt any **five** questions. All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> Model answers prepared from the IGNOU MMPC-001 study material (Blocks 1–4). All eight questions are answered so that you can choose any five. Each answer is written in simple words, with a diagram you can redraw in the exam, a real-life example and a conclusion.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Human relations approach and its impact | 2 | Theory | 2 of 10 |
+| Q2 | Scientific management | 5, 2 | Theory | 3 of 10 |
+| Q3 | Leadership: inspiring people to work willingly | 8 | Theory | 6 of 10 |
+| Q4 | Organisation structure, chart, choice of structure | 10 | Theory | 3 of 10 |
+| Q5 | Channels of communication | 11 | Theory | 2 of 10 |
+| Q6 | Organisational culture | 12 | Theory | 7 of 10 |
+| Q7 | Resistance to change and strategies | 13 | Theory | 5 of 10 |
+| Q8 | Controlling: importance, process, essentials | 7 | Theory | 4 of 10 |
+
+*Counted from all 10 papers, December 2021 to June 2026. A topic is counted once per paper, as a long question or a short note. Q1 includes the short note on Hawthorne studies. Q3 counts every question on leadership styles or theories.*
+
+> **परीक्षेत लिहिताना:** आधी ५ मिनिटे सगळे प्रश्न वाचून पाच प्रश्न निवडा. मग प्रत्येक उत्तराला ३५ मिनिटे द्या: ५ + ५ × ३५ = १८० मिनिटे. या पेपरमध्ये Q3, Q6 आणि Q7 यांचे विषय सर्वात जास्त वेळा आले आहेत. Q1 आणि Q2 एकमेकांशी जोडलेले आहेत; एक नीट येत असेल तर दुसरा सोपा जातो.
+
+## Q1. Briefly describe and discuss the impact of Human Relations approach on the evolution of management thought. (कामगाराला माणूस म्हणून पाहिल्याने व्यवस्थापनाचा विचार कसा बदलला) [20 marks]
+
+> **In short:** The Hawthorne studies showed that attention and group feeling raise output. So management moved its focus from the job to the person.
+
+### Introduction
+
+Early management thinkers such as Taylor, Fayol and Weber gave more importance to the job than to the worker. They saw him as an **economic man** (फक्त पैशाचा फायदा पाहून काम करणारा माणूस). But strict methods did not always raise output. The **human relations approach** (माणसाच्या भावना व गटाला महत्त्व देणारा विचार) gave a new answer. It put people at the centre of management.
+
+### Description: the Hawthorne studies (लक्ष दिल्याचा कामावर काय परिणाम होतो याचे प्रयोग)
+
+These studies were done at the Hawthorne Works of Western Electric near Chicago, from 1924 to 1932. Elton Mayo and his colleagues joined from about 1927. Mayo is called the Father of the Human Relations Approach. There were four phases:
+
+```mermaid
+flowchart TD
+    A["1. Lighting tests"] --> B["2. Relay assembly room"]
+    B --> C["3. Mass interviews"]
+    C --> D["4. Bank wiring room"]
+```
+
+*Figure: Four phases of the Hawthorne studies (draw this in the exam)*
+
+1. **Lighting tests.** Light was changed for one group and kept steady for another. Output rose in both groups. It rose even when light was reduced. So light was not the real reason.
+2. **Relay assembly room.** A small group of women got changes in rest and working hours. Output kept rising, even when the old conditions came back. The women felt important and became a close team.
+3. **Mass interviews.** Thousands of workers were asked about their feelings. They felt better because someone listened to them.
+4. **Bank wiring room.** A group of men fixed its own limit on output. Members who worked too fast faced pressure. This showed the power of **group norms** (गटाने आपसात ठरवलेले न लिहिलेले नियम).
+
+The main lesson is called the **Hawthorne effect** (आपल्याकडे लक्ष आहे कळले की काम सुधारते). People work better when they feel that management cares about them.
+
+### Main findings
+
+- The group, and not only physical ability, decides the level of output.
+- Money is not the only motivator. Praise and respect also matter.
+- **Informal groups** (मैत्रीतून आपोआप तयार झालेले गट) have their own leaders and rules.
+- The behaviour of the supervisor strongly affects output.
+
+### Impact on the evolution of management thought (व्यवस्थापनाच्या विचारात झालेला बदल)
+
+| Point | Classical view | After human relations |
+|---|---|---|
+| Worker | Economic man | **Social man** (पैशाबरोबर मान व आपुलकी हवी असणारा माणूस) |
+| Focus | Job, tools, rules | People, groups, feelings |
+| Motivation | Money | Money, recognition and belonging |
+| Supervisor | Gives orders | Listens and supports |
+| Informal groups | Not considered | Accepted and used |
+
+*Table: Management thought before and after human relations (draw this in the exam)*
+
+The approach changed management thought in six ways:
+
+1. **From job to worker.** For the first time, the human side became the centre of study.
+2. **Start of behavioural science** (माणूस असा का वागतो याचा अभ्यास). Later thinkers studied needs, groups and leadership. Maslow, McGregor and Herzberg are the best-known names.
+3. **New skills for managers.** Leadership, communication and motivation became as important as planning and control.
+4. **Better supervision and counselling.** Managers learnt to listen to personal problems and complaints.
+5. **Participative management** (निर्णयात कर्मचाऱ्यांनाही सहभागी करणे). Workers were informed, consulted and allowed to give ideas.
+6. **Better design of work.** Later ideas, such as self-managing teams and richer jobs, also consider people's needs.
+
+### Its place in the evolution
+
+Management thought grew in stages. The classical approach studied the task. Human relations added the person. Then the systems approach looked at the whole organisation, and the contingency approach said that the method depends on the situation. So human relations is the bridge between the old and the modern ideas. It did not remove classical ideas. It filled the gap in them.
+
+### Criticism (या विचाराच्या उणिवा)
+
+1. It gave too much weight to feelings and less to structure and technology.
+2. The research method of the studies was weak.
+3. A happy worker is not always a productive worker.
+
+### Example
+
+> **Example (hypothetical):** A sugar factory in Sangli pays good wages, but output falls. The new manager meets each shift for ten minutes a day. He learns the workers' names, asks for ideas and thanks good teams in public. He also makes the informal leader of the group a member of the safety committee. The machines and wages are the same, but absence falls and output rises.
+
+### Conclusion
+
+The human relations approach changed the question from "How should the job be done?" to "How does the person feel about the job?" It opened the way for behavioural science and participative management. It has limits, but no manager today can ignore its message.
+
+> **मराठीत समजून घ्या:** मालक शेतावर येतो आणि मजुरांना नावाने हाक मारून विचारपूस करतो, त्या दिवशी मजूर मन लावून काम करतात. मजुरी तीच असते, ऊनही तेच असते; पण "आपली दखल घेतली" ही भावना नवी असते. तसेच मजुरांचा गट ठरवतो की दिवसात किती काम करायचे, आणि सगळे ते पाळतात. ही गोष्ट कळल्यावर व्यवस्थापनाचे लक्ष कामावरून माणसाकडे वळले.
 
 <!-- -->
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:**
+>
+> - Hawthorne चे चार टप्पे थोडक्यात लिहा; अर्धे उत्तर त्यातच घालवू नका.
+> - प्रश्न impact विचारतो, म्हणून आधी-नंतरचा तक्ता आणि सहा परिणाम नक्की लिहा.
+> - Elton Mayo, 1924–32 आणि "economic man ते social man" हे मुद्दे विसरू नका.
 
----
+*📘 Source: Block 1, Unit 2 "Management and its Evolution" — §2.2*
 
-## Q1. Briefly describe and discuss the impact of the Human Relations approach on the evolution of management thought.
+## Q2. Explain the approach of scientific management to organizing and analyzing work. (टेलरने काम मोजून, अभ्यास करून कसे मांडले) [20 marks]
 
-### Introduction
-**The Human Relations approach (मानवी संबंध दृष्टिकोन) says that workers are social beings (सामाजिक प्राणी), and their feelings, groups and treatment (त्यांना मिळणारी वागणूक) affect output as much as pay and working conditions (कामाची परिस्थिती).**
-It grew in the 1920s–1950s as a reaction to classical thinking (टेलर-फेयॉल यांचा पारंपरिक विचार). Taylor, Fayol and Weber had treated the worker as a "rational economic man" (फक्त पैशासाठी काम करणारा माणूस) who works only for money. That view did not always raise output, and strict "Taylorism" made workers unhappy. The Human Relations school brought psychology (मानसशास्त्र) and sociology (समाजशास्त्र) into management for the first time.
-
-### Brief description: the Hawthorne Studies (1924–1932)
-The studies took place at Western Electric's Hawthorne Works near Chicago. **Elton Mayo** and his Harvard team (Roethlisberger, Dickson) joined in 1927. Mayo is called the **Father of the Human Relations Approach (मानवी संबंध दृष्टिकोनाचे जनक)**.
-
-```mermaid
-flowchart LR
-    A["Illumination tests (उजेड कमी-जास्त करून केलेले प्रयोग)"] --> B["Relay assembly room"]
-    B --> C["Mass interviews (हजारो कामगारांच्या मुलाखती)"]
-    C --> D["Bank wiring room"]
-    D --> E["Result: social man, not economic man"]
-```
-*Figure: The four stages of the Hawthorne Studies (draw this as a simple box diagram in the exam)*
-
-1. **Illumination tests (उजेड कमी-जास्त करून केलेले प्रयोग)** – Output went up in both groups, whether light was raised or lowered. So lighting alone did not explain productivity (उत्पादकता).
-2. **Relay assembly room** – A small group of women kept producing more as rest pauses (विश्रांती) and hours changed. They felt noticed and became a close team. This is the **Hawthorne effect (लक्ष दिले की कामगिरी सुधारते हा परिणाम)**: people work better when they feel management cares about them.
-3. **Mass interviews** – About 21,000 workers were interviewed. Being listened to lifted their morale (मनोबल).
-4. **Bank wiring room** – The informal group (अनौपचारिक गट) set its own output norm (उत्पादनाचा अलिखित नियम). Members who produced too much ("rate-busters") or too little ("chiselers") faced social pressure (सामाजिक दबाव).
-
-### Main findings
-- **Group norms (गटाचे अलिखित नियम)**, not physical ability or conditions, decide the level of output.
-- People act as **members of groups**, not as isolated individuals.
-- **Money is not the only motivator (पैसा हा एकमेव प्रेरक नाही).** Recognition (मान्यता/कौतुक) and belonging (आपलेपणा) matter a lot.
-- An **informal organisation (अनौपचारिक संघटन)** exists beside the formal one.
-- The **supervisor's style (पर्यवेक्षकाची शैली)** strongly affects morale and output.
-
-### Impact on the evolution of management thought
-
-| Aspect | Classical view (before) | After Human Relations |
-|---|---|---|
-| View of worker | Economic man, works for money | Social man, needs respect and belonging |
-| Focus | Job, tools, structure | People, groups, morale |
-| Supervisor's role | Give orders, check work | Listen, support, lead |
-| Motivation | Wage incentives | Recognition, participation, team spirit |
-| Groups | Ignored | Informal groups accepted and used |
-
-*Table: How management thinking changed (draw as a two-column comparison in the exam)*
-
-1. **From job to worker (कामाकडून कामगाराकडे)** – Management became "getting things done through people".
-2. **Birth of behavioural science (वर्तनशास्त्राचा जन्म)** – It opened the way for Maslow, Herzberg, McGregor (Theory X and Y), Likert and Argyris.
-3. **Leadership (नेतृत्व), communication (संवाद) and motivation (प्रेरणा)** became core skills. Supervisor training and participative leadership (सहभागी नेतृत्व) spread.
-4. **Teams and informal groups** – Group dynamics (गटातील परस्पर वर्तन), teamwork and quality circles (गुणवत्ता मंडळे) grew from this idea.
-5. **Participation (सहभाग)** – Suggestion schemes, works committees and workers' participation in management.
-6. **Rise of personnel / HR management (मानव संसाधन व्यवस्थापन)** – Counselling (समुपदेशन), welfare (कामगार कल्याण), morale surveys, and later job enrichment and quality of work life.
-7. **Base for systems thinking (संस्थेला एक संपूर्ण व्यवस्था मानणे)** – Chester Barnard saw the organisation as a cooperative social system.
-
-### Criticism
-- It gave too much weight to feelings and ignored structure (रचना), technology and economics.
-- The Hawthorne research method was weak. A happy worker is not always a productive worker.
-- Critics called it manipulative (गोड बोलून काम काढून घेणारा) ("cow sociology": keep workers content like cows to get more milk).
-
-> **Example:** Tata Steel looked after workers' welfare long before Indian law required it. It introduced the eight-hour working day in 1912 and maternity benefit in 1928 (Tata Steel corporate history). Today, firms such as Infosys use engagement surveys, recognition and open communication — the same human-relations idea in a modern form.
-
-### Conclusion
-The Human Relations approach did not replace classical management; it completed it. It added the human side and led directly to behavioural science and modern HR. Its weak points were later balanced by systems and contingency thinking. In short, it permanently humanised (माणुसकीचा विचार आणला) management.
-
-> **मराठीत समजून घ्या:** आधी टेलर-फेयॉल यांना वाटायचे की कामगार फक्त पैशासाठी काम करतो. एल्टन मेयो यांच्या हॉथॉर्न प्रयोगांनी दाखवले की माणसाला मान, आपलेपणा आणि गटात स्थान हवे असते; गटाचे अलिखित नियम आणि साहेबांची वागणूक उत्पादनावर मोठा परिणाम करतात.
-> परिणाम: लक्ष "कामा"कडून "माणसा"कडे गेले; मास्लो, हर्झबर्ग, मॅकग्रेगर यांचे वर्तनशास्त्र, नेतृत्व-संवाद-प्रेरणा, संघकार्य, सहभाग आणि HR विभाग यांची सुरुवात झाली. टीका: रचना व तंत्रज्ञानाकडे दुर्लक्ष, आनंदी कामगार नेहमी जास्त उत्पादक नसतो.
-> साधे उदाहरण: शिक्षकांनी वर्गात एखाद्या मुलाचे कौतुक केले की तो जास्त मन लावून अभ्यास करतो – हाच हॉथॉर्न परिणाम.
-> **परीक्षेत लिहिताना:** (1) हॉथॉर्नचे चार टप्पे आकृतीसह लिहा. (2) Before-After तक्ता आणि सात परिणाम मुद्दे द्या. (3) टीका आणि Tata Steel उदाहरण देऊन "completed, not replaced" असा निष्कर्ष लिहा.
-
-Source: Block 1, Unit 2 – Management and its Evolution (Human Relations / Behavioural Approach – Hawthorne Studies)
-
----
-
-## Q2. Explain the approach of scientific management to organising and analysing work.
+> **In short:** Scientific management studies each job, finds the one best method and a fair time, trains workers for it and links pay to output.
 
 ### Introduction
-**Organising (संघटन) and analysing work (कामाचे विश्लेषण) means breaking a job into tasks, finding the best method (सर्वोत्तम पद्धत), setting a standard time (प्रमाण वेळ) and arranging people and tools for the highest efficiency (कार्यक्षमता).**
-Over time there have been many approaches to this: ancient, industrial revolution, scientific management, Fordism, human relations, socio-technical and Japanese. In the first half of the 20th century, **scientific management (शास्त्रीय व्यवस्थापन)** was the most influential.
 
-### F.W. Taylor – Father of Scientific Management
-- At Bethlehem Steel, Taylor designed a shovel to suit each material. The number of shovellers needed fell from about **500 to 140**. His pig-iron handling study also raised output per worker sharply. These studies gave birth to **method study (काम करण्याच्या पद्धतीचा अभ्यास)**.
-- His famous book is *The Principles of Scientific Management* (usually dated 1911; the IGNOU text mentions 1909).
+**Organising and analysing work** (काम वाटणे आणि त्याची चांगली पद्धत शोधणे) means dividing work into jobs and studying how each job should be done. Before 1900, workers used their own methods, learnt by habit. F. W. Taylor wanted to replace habit with science. He is called the Father of Scientific Management. His book *The Principles of Scientific Management* came out in 1911.
 
-### Objectives: four duties of management
-1. **A science for each element of work (कामाच्या प्रत्येक भागासाठी शास्त्र)** – replace rule-of-thumb (अंदाजपंचे पद्धत) with facts.
-2. **Scientific selection, training and development (शास्त्रीय निवड, प्रशिक्षण व विकास)** of workers.
-3. **Hearty cooperation (मनापासून सहकार्य)** between management and workers.
-4. **Equal division of work and responsibility (काम व जबाबदारीची समान वाटणी)** – managers plan, workers do.
+### Meaning and need of scientific management (अंदाजाऐवजी प्रयोग करून कामाची सर्वोत्तम पद्धत ठरवणे)
 
-### How work is organised and analysed
+**Scientific management** means using study and measurement to find the best way of doing each job. Its main aim is **efficiency** (कमी साधनांत काम करणे). Taylor saw that many workers did less work than they could. He called this **soldiering** (नोकरी जाईल या भीतीने मुद्दाम कमी काम करणे). The reasons were:
 
-```mermaid
-flowchart LR
-    A["Select the job (काम निवडा)"] --> B["Method study: find best way"]
-    B --> C["Motion study: cut waste moves"]
-    C --> D["Time study: set standard time"]
-    D --> E["Standardise tools and conditions"]
-    E --> F["Select and train workers"]
-    F --> G["Pay by differential piece rate"]
-```
-*Figure: Scientific management's work-analysis chain (draw this as a simple box diagram in the exam)*
+- workers feared that higher output would take away jobs;
+- fast and slow workers got the same pay;
+- workers used the **rule of thumb** (अभ्यास न करता सवयीने, अंदाजाने काम करणे).
 
-**Framework for organising work**
-- Clear lines of authority (अधिकार) and responsibility (जबाबदारी).
-- **Separation of planning from doing (नियोजन आणि प्रत्यक्ष काम वेगळे).**
-- **Functional foremanship (कामानुसार वेगवेगळे आठ फोरमन)** – eight foremen, four in the planning room and four on the shop floor.
-- **Management by exception (फक्त मोठ्या फरकांकडे लक्ष देणे)** – managers attend only to big deviations (विचलन).
+### Four principles for organising work (काम मांडण्याचे चार नियम)
 
-**Techniques to analyse work**
-1. **Method study** – record, examine and improve how a job is done (process charts, flow diagrams).
-2. **Time study (कामाचा प्रमाण वेळ ठरवणे)** – fix the standard time for each element using a stop-watch.
-3. **Motion study (हालचाल अभ्यास)** – by Frank and Lillian Gilbreth. They cut bricklaying motions from **18 to 5**.
-4. **Fatigue study (थकवा कमी करण्याचा अभ्यास)** – plan rest pauses.
-5. **Standardisation (प्रमाणीकरण)** of tools, materials and working conditions.
-6. **Differential piece-rate (प्रमाण गाठल्यास जास्त दर देणारी वेतन पद्धत)** – a higher rate for workers who meet the standard.
-7. **Gantt chart** (Henry Gantt) – for scheduling (वेळापत्रक) work.
+1. **A science for each part of work.** Study every task and use the tested method in place of guesswork.
+2. **Scientific selection and training.** Choose workers who suit the job, then train them.
+3. **Cooperation, not conflict.** Managers and workers should help each other so that the work follows the new method.
+4. **Equal division of work and responsibility.** Managers plan the work. Workers carry it out.
 
-### Assumptions behind the approach
-- **About management:** Managers know better than workers how to design methods. Simple tasks make training easy and workers interchangeable (एकमेकांच्या जागी बदलता येणारे).
-- **About workers:** Workers are rational (तर्कशुद्ध) and money-driven. Output is highest when the right person is hired, trained and paid well.
-- **Work-design principles:** collect workers' know-how and turn it into rules ("one best way" – एकमेव सर्वोत्तम पद्धत); plan each worker's task at least a day ahead; the worker need not understand the science behind it.
+His system also had clear authority, **incentive wages** (जास्त काम केले की जास्त पगार), specialised tasks and **management by exception** (फक्त मोठ्या चुकांकडे वरिष्ठांनी लक्ष देणे).
 
-### Contribution and limitations
-
-| Contribution | Limitations today |
-|---|---|
-| Large productivity gains | Monotony and boredom from narrow tasks |
-| Standard costing, industrial engineering | Ignores workers' ideas and feelings |
-| Production planning and control | Jobs and technology change fast |
-| Led to Ford's assembly line (Fordism) and lean methods | Educated workers want involvement; unions opposed it |
-
-*Table: Two sides of scientific management*
-
-> **Data point:** Henry Ford applied these ideas to his moving assembly line (सतत पुढे सरकणारी जोडणी-पट्टी) in 1913. The time to assemble a Model T chassis fell from about 12 hours to about 1.5 hours (Ford Motor Company history). In India, car plants such as Maruti Suzuki's and garment export units still use time-and-motion study to set standard minutes per operation and to balance production lines.
-
-### Conclusion
-Scientific management gave the world the first systematic (पद्धतशीर) way to study and organise work. Its tools — time study, method study and standards — are still used in factories and service operations. But its neglect of the human side led to later approaches such as human relations, job enrichment (कामात जबाबदारी व अधिकार वाढवणे) and self-managed teams (स्वतःचे काम स्वतः सांभाळणारे संघ). Modern firms use its efficiency with a more human touch.
-
-> **मराठीत समजून घ्या:** टेलर यांचे शास्त्रीय व्यवस्थापन म्हणजे अंदाजाने काम न करता प्रयोग करून प्रत्येक कामाची "एकच सर्वोत्तम पद्धत" शोधणे. काम छोट्या भागांत तोडणे, प्रत्येक भागाला लागणारा वेळ मोजणे (time study), अनावश्यक हालचाली काढून टाकणे (motion study), साधने एकसारखी करणे, योग्य कामगार निवडून प्रशिक्षण देणे आणि प्रमाण गाठणाऱ्याला जास्त दर (differential piece rate).
-> नियोजन मॅनेजर करतो, काम कामगार करतो. फायदा: उत्पादकता खूप वाढली (फोर्ड – 12 तासांचे काम 1.5 तासांत). तोटा: कंटाळवाणे काम, कामगारांच्या भावना व कल्पनांकडे दुर्लक्ष.
-> साधे उदाहरण: चहाच्या टपरीवर साहित्य हाताशी ठेवले, एकाच क्रमाने चहा बनवला, तर कमी वेळेत जास्त कप होतात – हाच पद्धत-अभ्यास व कालमापन.
-> **परीक्षेत लिहिताना:** (1) टेलर व फावडे उदाहरण (500 ते 140) आणि चार तत्त्वे लिहा. (2) work-analysis साखळीची आकृती आणि सात तंत्रे द्या. (3) फायदे-मर्यादा तक्ता आणि Ford आकडा देऊन निष्कर्ष लिहा.
-
-Source: Block 2, Unit 5 – Organising (5.3 Different Approaches to Organising and Analysing Work; 5.5 Time and Motion Study)
-
----
-
-## Q3. "A manager has to inspire and influence his people to willingly work towards achieving the organisational objectives." Elaborate.
-
-### Introduction
-The statement is about **leadership (नेतृत्व)** and its partner, **motivation (प्रेरणा)**.
-**Leadership is the process of influencing (प्रभाव पाडणे) people so that they willingly (स्वखुशीने) and enthusiastically (उत्साहाने) work towards group goals (Koontz).**
-A manager gets authority (अधिकार) from the post. But authority only brings compliance (फक्त आज्ञापालन). To get willing effort, the manager must lead.
-
-### How a manager inspires and influences
-
-```mermaid
-flowchart LR
-    A["Manager: vision and example"] --> B["Uses influence: expert and referent power"]
-    B --> C["Motivates (प्रेरणा): meets needs, rewards"]
-    C --> D["Willing effort by team"]
-    D --> E["Organisational goals achieved (ध्येय साध्य)"]
-    E -->|"Recognition and feedback"| A
-```
-*Figure: The leadership–motivation loop (draw this as a simple box diagram in the exam)*
-
-### Why inspiring people is necessary
-1. **Turns plans into results (योजनांचे निकालात रूपांतर)** – plans are useless unless people act on them with commitment (बांधिलकी).
-2. **Releases extra effort (जादा प्रयत्न)** – recognition and need-based rewards motivate (Maslow, Herzberg).
-3. **Builds morale (मनोबल) and team spirit (संघभावना)** – joins personal goals with company goals.
-4. **Guides and supports (मार्गदर्शन व आधार)** – gives direction, clears roles, coaches.
-5. **Manages change (बदल हाताळणे)** – a clear vision (दूरदृष्टी) reduces resistance.
-6. **Builds confidence (आत्मविश्वास)** – especially in a crisis.
-7. **Develops people** – grows the next line of leaders.
-
-### Sources of influence (power)
-
-| Power | Based on | Effect on followers |
-|---|---|---|
-| Legitimate | Position | Compliance |
-| Reward | Giving benefits | Compliance |
-| Coercive | Punishment | Fear, resistance |
-| Expert | Knowledge and skill | Willing acceptance |
-| Referent | Respect and liking | Willing commitment |
-
-*Table: Five bases of power — effective leaders rely on the last two*
-
-(Legitimate = पदामुळे मिळणारी सत्ता, Reward = बक्षीस सत्ता, Coercive = शिक्षेची सत्ता, Expert = ज्ञानाची सत्ता, Referent = आदर/आवडीमुळे मिळणारी सत्ता)
-
-### Leadership styles
-- **Autocratic (हुकूमशाही)** – leader decides alone; fast but lowers morale.
-- **Democratic / participative (लोकशाही / सहभागी)** – leader consults; builds commitment.
-- **Laissez-faire (पूर्ण स्वातंत्र्य देणारी)** – group decides; suits experts.
-- **Paternalistic (वडिलांसारखी काळजी घेणारी)** – leader cares like a parent; common in Indian family businesses.
-- Likert's four systems (exploitative-authoritative to participative group) and Blake & Mouton's **Managerial Grid (माणसे व उत्पादन यांवरील भर मोजणारा तक्ता)** (9,9 team management is the ideal).
-
-### Theories that explain influence
-- **Trait theory (नेत्याच्या अंगभूत गुणांचा सिद्धांत)** – intelligence, self-confidence, integrity (प्रामाणिकपणा), sociability.
-- **Behavioural theories (नेत्याच्या वागण्यावर आधारित सिद्धांत)** – Ohio State (initiating structure and consideration); Michigan (employee-centred vs production-centred).
-- **Contingency theories (परिस्थितीनुरूप सिद्धांत)** – Fiedler; Hersey–Blanchard (telling, selling, participating, delegating as per follower readiness (अनुयायांची तयारी)); House's path–goal theory (the leader clears the path to goals).
-- **Modern theories** – **transformational leadership (प्रेरणा देऊन लोकांत बदल घडवणारे नेतृत्व)** (vision, idealised influence, intellectual stimulation, individual consideration); also transactional (कामाच्या बदल्यात बक्षीस या तत्त्वावरचे), charismatic (व्यक्तिमत्त्वाच्या प्रभावाने लोकांना खेचणारे) and servant (सेवाभावी) leadership.
-
-### The motivation link
-A leader motivates by meeting needs (Maslow), giving motivators like achievement and recognition (Herzberg), linking effort to reward (Vroom's expectancy theory – अपेक्षा सिद्धांत) and being fair (Adams' equity theory – न्याय्य वागणुकीचा सिद्धांत).
-
-### Successful vs effective leader
-A **successful (यशस्वी)** leader gets results through position power; people simply obey. An **effective (परिणामकारक)** leader gets results because people **willingly** accept the influence. The statement asks for the second kind.
-
-> **Example:** E. Sreedharan led the Delhi Metro project with strict integrity and a clear sense of purpose. His team completed Phase I ahead of schedule in 2005 (DMRC). Verghese Kurien inspired lakhs of dairy farmers to build Amul as a cooperative. Both relied on referent and expert power, not on position alone.
-
-### Conclusion
-Management is getting things done through people, so the manager's real job is to lead. A manager who inspires, sets an example and meets people's needs gets commitment, not just obedience (आज्ञाधारकपणा). Different situations need different styles, but the aim is always willing effort towards shared goals.
-
-> **मराठीत समजून घ्या:** पदामुळे मॅनेजरला अधिकार मिळतो, पण त्याने लोक फक्त हुकूम पाळतात. लोकांनी मनापासून, स्वखुशीने काम करावे यासाठी मॅनेजरने नेता बनून प्रेरणा द्यायला हवी – स्वतः आदर्श घालणे, दिशा दाखवणे, गरजा पूर्ण करणे आणि कौतुक करणे.
-> सत्तेचे पाच प्रकार: पद, बक्षीस, शिक्षा, ज्ञान आणि आदर. चांगले नेते शेवटच्या दोन (ज्ञान व आदर) वापरतात. शैली (हुकूमशाही, लोकशाही, मुक्त, पितृवत) आणि सिद्धांत (गुण, वर्तन, परिस्थिती, परिवर्तनकारी) थोडक्यात लिहा.
-> साधे उदाहरण: वर्गातील मॉनिटरचे मुले फक्त भीतीने ऐकतात (यशस्वी), पण आवडत्या शिक्षकांचे ऐकतात कारण त्यांच्याबद्दल आदर आहे (परिणामकारक).
-> **परीक्षेत लिहिताना:** (1) Koontz ची व्याख्या आणि नेतृत्व-प्रेरणा चक्राची आकृती द्या. (2) पाच सत्तांचा तक्ता आणि शैली/सिद्धांत लिहा. (3) "successful vs effective" फरक आणि श्रीधरन/कुरियन उदाहरण देऊन निष्कर्ष लिहा.
-
-Source: Block 3, Unit 8 – Leading and Motivating (8.1–8.5 Leadership; 8.6–8.11 Motivation)
-
----
-
-## Q4. Briefly discuss the importance of organisation structure and chart for an organisation. Identify the factors which influence the choice of a structure in an organisation.
-
-### Introduction
-**Organisation structure (संघटन रचना) is the formal (औपचारिक), established (स्थिर/मान्य) pattern of relationships among the parts of an organisation — who reports to whom, who does what, and how work is grouped.**
-"Formal" means it is designed on purpose; "established" means it is accepted and fairly stable. An **organisation chart (संघटन तक्ता)** is a picture of this structure. Boxes show positions (पदे), their height shows the level, and lines show reporting links. Job descriptions (कामाचे वर्णन) add detail to the chart.
-
-### Sample organisation chart
+### How work is analysed (काम तपासण्याच्या पायऱ्या)
 
 ```mermaid
 flowchart TD
-    A["Managing Director (व्यवस्थापकीय संचालक)"] --> B["Production Manager"]
+    A["1. Select the job"] --> B["2. Study the motions"]
+    B --> C["3. Find best method"]
+    C --> D["4. Fix standard time"]
+    D --> E["5. Train the worker"]
+    E --> F["6. Pay by output"]
+```
+
+*Figure: Work analysis in scientific management (draw this in the exam)*
+
+1. **Motion study** (कामातील नको असलेल्या हालचाली काढणे). It removes useless movements. Frank and Lillian Gilbreth studied bricklaying in this way. They cut the motions per brick from 18 to 5.
+2. **Time study** (घड्याळाने मोजून कामाचा योग्य वेळ ठरवणे). A stop-watch is used to time each part of the job. The time is measured many times.
+3. **Standard time** (विश्रांतीसह कामाला मिळणारा योग्य वेळ). Standard time = normal time + allowances for rest and delay.
+4. **Standard tools and conditions.** The right tool is given for each material.
+5. **Differential piece rate** (ठरलेल्यापेक्षा जास्त काम केले की जास्त दराने मजुरी). A worker who reaches the standard gets a higher rate.
+
+**A small calculation.** Normal time for a shirt is 22 minutes and the allowance is 10%. Standard time = 22 + 2.2 = 24.2 minutes. An eight-hour shift has 480 minutes. So the target is 480 ÷ 24.2 = about 20 shirts. *(hypothetical)*
+
+### Taylor's experiments (टेलरचे प्रसिद्ध प्रयोग)
+
+- **Shovelling.** At Bethlehem Steel, Taylor found that a load of about 21 pounds gives the best result. He gave different shovels for different materials. The gang became smaller, from about 500 to 140 men.
+- **Pig iron.** Workers loaded about 12.5 tonnes a day. With the right worker and the right mix of work and rest, one man could load about four times more. This proved that a planned method is better than hard work alone.
+
+### Assumptions behind the approach (टेलरने गृहीत धरलेल्या गोष्टी)
+
+1. Managers know better than workers how a job should be designed.
+2. Simple, small tasks make training and supervision easy.
+3. Workers are **rational economic men** (फक्त पैशाचा फायदा पाहून काम करणारी माणसे), so money is the main motivator.
+
+### Contribution and limits
+
+| Contribution | Limits |
+|---|---|
+| Less waste and higher output | Same small task all day is boring |
+| Fair standards for judging work | Workers' ideas are not used |
+| Pay linked to output | Treats the worker like a part of a machine |
+| Base for work study and Ford's assembly line | Fixed rules become old when technology changes fast |
+
+*Table: Contribution and limits of scientific management*
+
+### Example
+
+> **Example (hypothetical):** In a garment unit in Ichalkaranji, tailors walk to a shelf for buttons again and again. A motion study puts a button tray on each machine. Then a time study fixes 24 minutes for one shirt. Tailors who make more than 20 shirts in a shift get a higher rate. Output rises because the wasted walking has stopped, not because people run faster.
+
+### Conclusion
+
+Scientific management gave the first planned method to study and organise work. Its tools, such as time and motion study, are still useful in factories and offices. But the manager must also respect the ideas and feelings of workers.
+
+> **मराठीत समजून घ्या:** डोसा करणाऱ्याचे पीठ, तेल आणि चटणी तीन वेगळ्या कोपऱ्यांत असतील तर त्याचा वेळ चालण्यात जातो. सगळे हाताजवळ ठेवले की हालचाल कमी होते. मग एका डोशाला किती मिनिटे लागतात ते मोजायचे आणि थोडी विश्रांती धरून दिवसाचे उद्दिष्ट ठरवायचे. ठरलेल्यापेक्षा जास्त डोसे केले तर जास्त पैसे द्यायचे. टेलरने कारखान्यात नेमके हेच केले.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - चार तत्त्वे आणि काम तपासण्याच्या पायऱ्यांची आकृती, दोन्ही लिहा.
+> - २१ पौंड, ५०० ते १४० माणसे आणि १८ ते ५ हालचाली हे आकडे द्या.
+> - Time study टेलरचा आणि motion study गिलब्रेथ यांचा; ही नावे उलट लिहू नका.
+
+*📘 Source: Block 2, Unit 5 "Organising" — §5.3–5.5; Block 1, Unit 2 "Management and its Evolution" — §2.2*
+
+## Q3. "A manager has to inspire and influence his people to willingly work towards achieving the organisational objectives." Elaborate. (भीतीने नव्हे, मनापासून काम करवून घेणारा नेता कसा असतो) [20 marks]
+
+> **In short:** Authority can force people to obey, but only leadership makes them work willingly. A good manager uses example, motivation and a style that suits the situation.
+
+### Introduction
+
+After the plan, the structure and the controls are ready, the manager must still get people to work. His post gives him authority. But authority only makes people follow orders. The statement says that a manager must do more. He must be a leader who inspires people.
+
+### Meaning of the statement (या वाक्याचा नेमका अर्थ)
+
+**Leadership** (लोकांना आपल्यासोबत ध्येयाकडे नेण्याची कला) means influencing people so that they work willingly for group goals. The statement has four important words:
+
+1. **Inspire:** create interest and energy through **motivation** (मनापासून काम करावेसे वाटणारी ओढ).
+2. **Influence:** change how people think and act, without force.
+3. **Willingly** (दबावाशिवाय, स्वतःच्या इच्छेने): people work even when the boss is not present.
+4. **Organisational objectives:** all effort must go towards the goals of the firm.
+
+```mermaid
+flowchart TD
+    A["Manager sets example"] --> B["Influence and motivation"]
+    B --> C["Willing effort"]
+    C --> D["Goals achieved"]
+```
+
+*Figure: From inspiration to results (draw this in the exam)*
+
+### Why willing work is important
+
+- People give extra effort and new ideas, not only the minimum.
+- Close supervision is not needed, so the manager gets time to plan.
+- People accept change more easily when they trust the leader.
+- The result lasts long, because it does not depend on fear.
+
+### What makes a manager an effective leader (व्यवस्थापकाला नेता बनवणाऱ्या तीन गोष्टी)
+
+1. **Personality.** He should be honest, pleasant and a good speaker. Above all, he should be excellent in his own work. Then he leads by example, not by speeches.
+2. **Role.** He must be fair and think of organisational goals first. He should put the interest of his people before his own benefit.
+3. **Situation.** He must change his style when the situation changes. Many Indian workers expect a fatherly boss. In a crisis, even a friendly manager may have to be firm.
+
+### Successful leader and effective leader (भीतीने करवलेले काम आणि मनापासून झालेले काम)
+
+| Point | Successful leader | Effective leader |
+|---|---|---|
+| Source of influence | **Position power** (पदामुळे बक्षीस-शिक्षा देण्याची ताकद) | **Personal power** (स्वभाव व विश्वासामुळे मिळणारा आदर) |
+| Why people work | Fear or reward | They want to |
+| Supervision | Close | General |
+| Effect | Short-term | Long-term |
+
+*Table: Successful and effective leader (draw this in the exam)*
+
+The statement asks for the effective leader. For example, with one teacher, students copy as soon as he leaves the exam hall. With another teacher, they behave in the same way even when she goes out.
+
+### How a manager can inspire and influence (लोकांना प्रेरणा देण्याचे मार्ग)
+
+1. **Meet their needs.** Maslow says that a person first wants basic needs and safety. Then he wants friendship, respect and growth. The manager should see which need is active now.
+2. **Give real motivators.** Herzberg says that pay only removes unhappiness. Achievement, recognition and responsibility create interest.
+3. **Trust people.** A Theory X manager controls and threatens. A **Theory Y** manager (लोक स्वतःहून काम करतात हा विश्वास ठेवणारा) trusts people and lets them take responsibility.
+4. **Choose the right style.** The **democratic style** (सर्वांशी चर्चा करून निर्णय) builds commitment. The autocratic style is useful only in an emergency.
+5. **Balance work and people.** In the Managerial Grid of Blake and Mouton, the best position is 9,9. It means high concern for both production and people.
+6. **Clear the path.** Robert House says that the leader should explain the goal, remove difficulties and give the promised reward.
+7. **Give a vision.** A **transformational leader** (लोकांचे विचार बदलून त्यांनाच नेता बनवणारा) shows a better future and helps followers to become leaders.
+
+### Examples
+
+> **Example 1 (from the IGNOU book):** Lee Iacocca saved the loss-making company Chrysler. He worked very hard and took only a token salary. Workers saw his sacrifice and supported him.
+
+<!-- -->
+
+> **Example 2 (from the IGNOU book):** Mahatma Gandhi held no office of power. But he lived simply, like the common people. So lakhs of people followed him willingly.
+
+### One caution
+
+The statement also has a limit. Inspiration alone is not enough. People also need clear goals, proper tools and fair pay. So the manager must join good planning with good leadership.
+
+### Conclusion
+
+The statement is right, because goals are reached through people. Orders bring only obedience, but inspiration brings commitment. A manager who sets an example, understands needs and changes his style with the situation gets willing and lasting work.
+
+> **मराठीत समजून घ्या:** दुकानाचा मालक समोर असेपर्यंतच नोकर काम करत असतील, तर तो मालक फक्त पदाच्या जोरावर काम करवून घेतो. दुसऱ्या दुकानात मालक गावाला गेला तरी नोकर ग्राहकांशी नीट वागतात. कारण तो मालक स्वतः मेहनत करतो, नोकरांच्या अडचणी विचारतो आणि चांगल्या कामाचे कौतुक करतो. पहिल्याचे ऐकले जाते, दुसऱ्याला साथ मिळते. वाक्यात दुसऱ्या मालकाबद्दल सांगितले आहे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी वाक्यातील inspire, influence आणि willingly या शब्दांचा अर्थ सांगा.
+> - Successful आणि effective नेत्याचा तक्ता काढा; या प्रश्नाचा गाभा तोच आहे.
+> - फक्त leadership styles लिहून थांबू नका; motivation चा संबंधही दाखवा.
+
+*📘 Source: Block 3, Unit 8 "Leading and Motivating" — §8.1–8.6, §8.11*
+
+## Q4. Briefly discuss the importance of organisation structure and chart for an organisation. Identify the factors which influence the choice of a structure in an organisation. (कोण काय करतो, कोणाला उत्तर देतो याची मांडणी का हवी आणि ती कशावर ठरते) [20 marks]
+
+> **In short:** Structure fixes duties, authority and reporting links; the chart shows them in a picture. The choice depends on environment, technology, workers' needs and management's attitude.
+
+### Introduction
+
+When a firm is small, the owner can manage everything alone. When it grows, work must be divided and joined again. Then people need to know their duty and their boss. The structure gives this answer, and the chart shows it on paper.
+
+### Meaning of structure and chart
+
+**Organisation structure** (कोण काय करतो, कोणाला उत्तर देतो याची ठरलेली मांडणी) is the formal pattern of relations between people and jobs. An **organisation chart** (कोण कोणाच्या हाताखाली हे दाखवणारे चित्र) is a drawing of this structure. Boxes show posts. A higher box has higher status. Lines show who reports to whom.
+
+```mermaid
+flowchart TD
+    A["Managing Director"] --> B["Production Manager"]
     A --> C["Marketing Manager"]
     A --> D["Finance Manager"]
     A --> E["HR Manager"]
-    B --> B1["Plant Supervisors"]
-    C --> C1["Regional Sales Heads"]
-    D --> D1["Accounts Officers"]
 ```
-*Figure: A simple functional organisation chart (draw this as a simple box diagram in the exam)*
 
-### Importance of organisation structure
-1. **Clear roles (स्पष्ट भूमिका)** – fixes authority (अधिकार), responsibility (जबाबदारी) and accountability (उत्तरदायित्व); avoids overlap.
-2. **Coordination (समन्वय)** – links departments so work fits together.
-3. **Efficient use of resources (साधनांचा कार्यक्षम वापर)** – through specialisation (विशेषीकरण).
-4. **Communication channels (संवाद मार्ग)** – shows the formal flow of information.
-5. **Faster decisions and control** – clear chain of command (आदेशाची साखळी) and span of control (एका अधिकाऱ्याखाली किती कर्मचारी).
-6. **Growth** – a sound structure allows expansion and diversification (विविधीकरण).
-7. **Implements strategy (ठरवलेले धोरण राबवणे)** – "structure follows strategy" (Chandler).
-8. **Career paths (पदोन्नतीचे मार्ग)** – shows promotion routes, which motivates.
+*Figure: A simple organisation chart (draw this in the exam)*
 
-### Importance (and limits) of the organisation chart
-- Gives a **quick picture** of the structure; useful when new staff join.
-- Shows levels and span of control; reveals gaps, overlaps or too many layers.
-- A tool for **designing and redesigning** the structure.
-- **Limits (मर्यादा):** shows only formal links. It does not show how much authority a post has, informal relations (अनौपचारिक संबंध) or links between equals. It also goes out of date quickly.
+### Importance of organisation structure (रचना नसेल तर काय बिघडते)
 
-### Factors that influence the choice of structure
+1. **Clear duties.** Each person knows his work, so there is less confusion and repetition.
+2. **Clear authority** (स्वतः किती निर्णय घेता येतो). People know who can take which decision.
+3. **Division and joining of work.** Work is divided among departments. This is **differentiation** (काम वेगवेगळ्या विभागांत वाटणे). Then it is joined towards one goal. This is **integration** (वाटलेली कामे एका ध्येयाशी पुन्हा जोडणे).
+4. **Flow of information.** It shows how orders go down and reports come up.
+5. **Control.** When responsibility is clear, it is easy to find where a problem started.
+6. **Growth.** New units and people can be added without disorder.
 
-```mermaid
-mindmap
-  root["Choice of structure (रचनेची निवड)"]
-    env["Environment (बाह्य वातावरण)"]
-    tech["Technology (तंत्रज्ञान)"]
-    people["People and their needs"]
-    strat["Strategy (धोरण)"]
-    size["Size and age"]
-    dec["Attitude to delegation"]
-    span["Span of control"]
-    geo["Geographic spread"]
-```
-*Figure: Main factors affecting structure (draw as a spider diagram in the exam)*
+### Importance and limits of the organisation chart
 
-1. **Environment (बाह्य वातावरण)** – A stable setting suits a mechanistic (कडक नियमांची, यंत्रवत) (bureaucratic) structure; a fast-changing one needs an organic (लवचिक), flexible structure (Burns & Stalker). Example: banks set up grievance cells and customer-service departments under public pressure.
-2. **Technology (तंत्रज्ञान)** – Unit, mass or process production needs different structures (Joan Woodward). Computers and automation created IT and MIS departments.
-3. **Psychosocial needs of people (लोकांच्या मानसिक-सामाजिक गरजा)** – demand for a five-day week, awareness of rights, unions, higher education. Professionals need autonomy (स्वायत्तता).
-4. **Strategy (धोरण)** – a single-product firm uses a functional structure; a diversified firm moves to divisions.
-5. **Size and age (आकार व वय)** – bigger and older firms need more rules, specialists and levels.
-6. **Top management's attitude to delegation (अधिकार सोपविणे) and decentralisation (विकेंद्रीकरण).**
-7. **Line and staff relationships (आदेश देणारे अधिकारी व सल्ला देणारे तज्ज्ञ यांचे संबंध)** – how much specialist staff is used.
-8. **Span of control** – a wide span gives a flat structure (सपाट रचना); a narrow span gives a tall one (उंच रचना).
-9. **Differentiation and integration needs (कामांची विभागणी व पुन्हा एकत्र जोडणी)** (Lawrence & Lorsch) – matrix or project structures when functions must work closely.
-10. **Nature of business (व्यवसायाचे स्वरूप)** – service firms need structures close to the customer.
-11. **Geographic spread (भौगोलिक विस्तार)** – regional or zonal structures.
+**Importance**
 
-> **Example:** State Bank of India, with over 22,000 branches (SBI Annual Report 2023-24), cannot run everything from one office. It uses a geographic structure: Corporate Centre → Local Head Offices (circles) → zonal/administrative offices → regional business offices → branches. This shows size and geographic spread shaping structure.
+1. It gives a quick picture of the whole firm.
+2. It helps a new employee to know his place and his boss.
+3. It shows faults, such as too many levels or two bosses for one person.
+4. It helps managers to plan a new structure.
 
-### Conclusion
-Structure and the chart give an organisation its skeleton (सांगाडा): clear roles, smooth coordination and a path for growth. No single structure suits all firms or all times. Managers must redesign it as the environment, technology, people and strategy change.
+**Limits**
 
-> **मराठीत समजून घ्या:** संघटन रचना म्हणजे कंपनीचा सांगाडा – कोण कोणाला जबाबदार आहे, कोण काय करतो आणि काम कसे गटात वाटले आहे. संघटन तक्ता म्हणजे या रचनेचे चित्र (चौकोन = पदे, रेषा = कोण कोणाखाली).
-> महत्त्व: स्पष्ट भूमिका, समन्वय, साधनांचा चांगला वापर, संवादाचा मार्ग, जलद निर्णय, वाढ, धोरण राबवणे आणि पदोन्नतीचा मार्ग. तक्त्याची मर्यादा: फक्त औपचारिक संबंध दाखवतो, लवकर जुना होतो.
-> रचना निवडताना घटक: वातावरण, तंत्रज्ञान, लोकांच्या गरजा, धोरण, आकार-वय, अधिकार सोपविण्याची वृत्ती, नियंत्रण कक्षा, भौगोलिक विस्तार.
-> साधे उदाहरण: शाळेत मुख्याध्यापक → उपमुख्याध्यापक → वर्गशिक्षक → विद्यार्थी, ही एक रचना; शाळा मोठी झाली की विभागप्रमुख वाढवावे लागतात.
-> **परीक्षेत लिहिताना:** (1) व्याख्येत "formal" व "established" शब्द समजावून लिहा. (2) नमुना तक्ता काढा आणि महत्त्वाचे आठ मुद्दे द्या. (3) घटकांची mindmap, 11 घटक आणि SBI उदाहरण लिहा.
+1. It does not show how much power a boss really has.
+2. It does not show how two managers of the same level work together.
+3. It does not show informal groups.
 
-Source: Block 4, Unit 10 – Organisation Structure and Design (10.2 Organisation Structure and Chart; 10.4 Factors Influencing the Choice of Structure; 10.5–10.10)
+So the chart is used with a **job description** (त्या पदावरच्या माणसाने करायच्या कामांची यादी) for each post.
 
----
+### Factors influencing the choice of structure (रचना कशावरून ठरते)
 
-## Q5. Explain different channels of communication in an organisation and their effectiveness, citing examples.
-
-### Introduction
-**Communication (संदेशवहन) is the transfer of information and understanding from one person to another.**
-An organisation is a network of such channels (मार्ग). **Formal (औपचारिक)** channels follow the official chain of command (आदेशाची साखळी). **Informal (अनौपचारिक)** channels grow out of social relationships. A manager needs both.
-
-### Map of channels
+The book names three outside factors and one inside factor.
 
 ```mermaid
 flowchart TD
-    A["Communication channels (संवाद मार्ग)"] --> B["Formal (औपचारिक)"]
-    A --> C["Informal: grapevine (अनौपचारिक)"]
-    B --> B1["Downward (वरून खाली)"]
-    B --> B2["Upward (खालून वर)"]
-    B --> B3["Horizontal (समान पातळीवर)"]
-    B --> B4["Diagonal (वेगळा विभाग व वेगळा स्तर)"]
-    C --> C1["Cluster chain"]
-    C --> C2["Gossip and rumour"]
+    A["Choice of structure"] --> B["Environment"]
+    A --> C["Technology"]
+    A --> D["Psychosocial needs"]
+    A --> E["Management attitude"]
 ```
-*Figure: Types of communication channels (draw this as a simple box diagram in the exam)*
 
-### A. Formal channels
+*Figure: Four factors in the choice of structure (draw this in the exam)*
 
-| Channel | Direction | Examples | Effectiveness |
+1. **Environment** (संस्थेबाहेरील बाजार, कायदा, समाज व सरकार). The firm takes inputs from outside and gives output back. When laws or society change, the structure must change. *Example:* pollution rules forced factories to add effluent treatment. Banks fixed a time for senior officers to hear public complaints.
+2. **Technology** (काम करण्याची साधने, यंत्रे व संगणक). Earlier, one cobbler made the whole shoe. Assembly lines, automation and computers brought new jobs and new departments. *Example:* many firms started a Management Information System (MIS) department.
+3. **Psychosocial characteristics** (कामगारांच्या बदलत्या गरजा, अपेक्षा व मूल्ये). Workers' wishes change with time. *Example:* the demand for more leisure brought the five-day week. Awareness of rights brought trade unions.
+4. **Management's attitude** (वरिष्ठ अधिकार वाटायला किती तयार आहेत). This is the inside factor. It affects four choices:
+    - **Decentralisation:** how much decision power goes to lower levels.
+    - **Line and staff** (आदेश देणारे व फक्त सल्ला देणारे): how experts are used.
+    - **Scalar principle** (अधिकार वरून खाली सरळ साखळीत येतो): how strictly the chain of command is followed.
+    - **Span of control** (एका अधिकाऱ्याखाली थेट किती कर्मचारी): how many people one manager handles.
+
+These factors work together. For example, a new computer system changes the jobs (technology). It also needs a manager who is ready to share information (attitude). When they change, the firm should review its structure. So design is a continuous task, not a one-time job.
+
+### Example
+
+> **Example (hypothetical):** A masala maker in Pune starts at home with two helpers. The owner decides everything, so no chart is needed. Ten years later she has 80 workers, sells in three states and takes orders online. She now makes separate departments for production, sales, accounts and online orders. She lets each state sales head fix small discounts. Size, technology and her own trust in people have changed the structure.
+
+### Conclusion
+
+A good structure gives order to work, and the chart makes it easy to see. No single structure is right for all firms. It must suit the environment, the technology, the people and the thinking of top management.
+
+> **मराठीत समजून घ्या:** गावच्या मोठ्या यात्रेची समिती पाहा. कोणी वर्गणी, कोणी जेवण, कोणी सुरक्षा पाहतो आणि प्रत्येक गटाचा एक प्रमुख असतो. भिंतीवर नावांचा तक्ता लावला की कोणाला विचारायचे ते लगेच कळते. गर्दी वाढली, नवे नियम आले किंवा पैसे मोबाईलवर येऊ लागले, तर गटही बदलावे लागतात. संस्थेची रचनाही अशीच परिस्थितीनुसार बदलते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - एक छोटा organisation chart आणि चार घटकांची आकृती, दोन्ही काढा.
+> - चार घटकांची नावे पुस्तकाप्रमाणे लिहा: environment, technology, psychosocial, management attitude.
+> - Structure आणि chart दोन्हींचे महत्त्व विचारले आहे; chart च्या मर्यादाही सांगा.
+
+*📘 Source: Block 4, Unit 10 "Organisation Structure and Design" — §10.2, §10.4–10.8*
+
+## Q5. Explain different channels of communication in an organisation and their effectiveness, citing examples. (संदेश कोणत्या मार्गांनी जातो आणि कोणता मार्ग केव्हा चांगला) [20 marks]
+
+> **In short:** Formal channels move down, up, across, diagonally and outside. The informal channel is the grapevine. Each is effective for a different purpose.
+
+### Introduction
+
+A firm is like a network of roads for messages. A **channel** (संदेश ज्या मार्गाने जातो तो) is the path that joins the sender and the receiver. If the path is wrong, even a good message reaches late or is misunderstood. There are two main kinds: formal and informal.
+
+```mermaid
+flowchart TD
+    A["Channels"] --> B["Downward"]
+    A --> C["Upward"]
+    A --> D["Lateral"]
+    A --> E["Diagonal"]
+    A --> F["External"]
+    A --> G["Grapevine: informal"]
+```
+
+*Figure: Channels of communication (draw this in the exam)*
+
+### Formal channels (संस्थेने ठरवून दिलेले मार्ग)
+
+A formal channel is designed by the organisation. The organisation chart shows it.
+
+| Channel | Example | Effective for | Weak point |
 |---|---|---|---|
-| **Downward** | Superior → subordinate | Orders, circulars, policy manuals, feedback; RBI circulars to banks; head-office circulars to branches | Conveys goals and instructions. But messages get distorted or lost across many levels and are often one-way |
-| **Upward** | Subordinate → superior | MIS reports, suggestions, grievances, surveys, open-door policy, town halls | Gives feedback on work and morale; builds participation. Risk of **filtering** – people tell bosses what they want to hear |
-| **Horizontal** | Peers / departments at the same level | Inter-department meetings, committees; marketing and production planning a launch | Speeds coordination and problem-solving; reduces load on bosses. Can cause conflict if not managed |
-| **Diagonal** | Across levels and departments | Finance's cost accountant directly contacting a production supervisor | Saves time in big firms. Line managers must be kept informed |
+| **Downward** (वरिष्ठाकडून आदेश खाली) | Head office sends a circular to branches | Orders, policies, targets | Slow and changed if there are many levels |
+| **Upward** (कर्मचाऱ्यांकडून अहवाल व तक्रार वर) | Clerk reports a customer complaint | Reports, ideas, grievances | Juniors may hide bad news |
+| **Lateral** (समान पदावरील दोन विभागांत) | Production foreman talks to maintenance foreman | Quick coordination | Boss may not be informed |
+| **Diagonal** (वेगळे विभाग व वेगळी पातळी यांच्यात) | Accounts officer asks the sales manager for data | Saving time, special work | May confuse the line of authority |
+| **External** (संस्थेबाहेरील लोकांशी) | Letter to a supplier or a government office | Good relations and orders | Often one-way |
 
-(Downward = वरिष्ठाकडून कनिष्ठाकडे, Upward = कनिष्ठाकडून वरिष्ठाकडे, Horizontal = समान पातळीवर, Diagonal = वेगळ्या स्तर व विभागांमध्ये; filtering = माहिती गाळणे)
+*Table: Formal channels and their effectiveness (draw this in the exam)*
 
-### Communication networks
-- **Wheel (star) (चाक)** – everyone talks through one central person. Fast and accurate for simple tasks, but members feel less satisfied.
-- **Chain (साखळी)** – follows the hierarchy (पदानुक्रम). Slow; messages get distorted.
-- **Y-network** – a mix of chain and wheel.
-- **Circle (वर्तुळ)** – each talks to neighbours. Slow but satisfying.
-- **All-channel (सर्वांचा सर्वांशी संवाद)** – everyone talks to everyone. Best for complex problems and creativity (सर्जनशीलता), e.g., agile project teams.
+### Communication networks (गटात कोण कोणाशी बोलतो याची जाळी)
 
-The IGNOU text notes that centralised (केंद्रित) networks (wheel, Y) do better on simple tasks, while decentralised (विकेंद्रित) networks (circle, chain) do better on complex tasks.
+Researchers such as Leavitt tested groups of five persons. They compared four shapes:
 
-### B. Informal channel – the grapevine
-- It grows on its own from social ties. Its most common form is the **cluster chain (एकाकडून काही जणांकडे पसरणारी साखळी)** (Keith Davis): one person tells a few, and some of them pass it on.
-- **Effectiveness (परिणामकारकता):** very **fast**; it fills information gaps, shows managers how staff feel and meets social needs.
-- **Limitations:** spreads rumours (अफवा) and half-truths, especially in uncertain times (e.g., talk of a merger or layoffs). Each person "filters" the story.
-- Managers should not try to kill it. They should **listen to it and feed it correct facts**, while keeping formal channels open.
+1. **Wheel:** one person in the centre talks to all the others.
+2. **Y:** two persons report to one superior in a line.
+3. **Chain:** a message passes from one person to the next.
+4. **Circle:** each person talks only to his two neighbours. Nobody is in the centre.
 
-(Grapevine = कानोकानी पसरणारी अनौपचारिक बातमी)
-
-> **Data point:** Studies quoted in the IGNOU material (Keith Davis) found the grapevine carries accurate information about **three-fourths of the time**. Its danger lies in the remaining part, where filtering creates distortion.
-
-### C. Media used
-
-| Medium | Examples | Best for |
+| Basis | Centralised (wheel, Y) | Decentralised (circle, chain) |
 |---|---|---|
-| Oral | Meetings, phone, video calls | Quick, two-way, sensitive issues |
-| Written | Letters, reports, e-mail | Permanent record, policies |
-| Electronic | Intranet, MS Teams, Slack, WhatsApp groups | Fast spread to large or remote teams |
-| Non-verbal | Body language, tone | Adds or changes meaning |
+| Simple work | Faster and more accurate | Slower |
+| Complex work | Weaker | Better |
+| Leader | The person in the centre | No fixed leader |
+| Satisfaction | Low; lowest in the wheel | High; highest in the circle |
 
-(Oral = तोंडी, Written = लेखी, Electronic = इलेक्ट्रॉनिक, Non-verbal = शब्दांशिवाय/देहबोली)
+*Table: Which network is effective for what*
 
-Rich media (भावना व हावभावही पोहोचवणारे माध्यम) (face-to-face) suit complex or sensitive messages; lean media (फक्त शब्द पोहोचवणारे साधे माध्यम) (e-mail, circulars) suit routine ones.
+*(The IGNOU book prints the chain as highest in satisfaction. Leavitt's own study found the circle highest.)*
 
-> **Example:** When the RBI issues a new rule, it reaches a bank's branches downward through head-office circulars. Branch managers send compliance reports upward. Credit and operations teams coordinate horizontally. Meanwhile, staff often hear about transfers through the grapevine first.
+So a manager should use a centralised network for routine work and a decentralised network for difficult problems.
 
-### Conclusion
-Each channel has its own job: downward for direction, upward for feedback (अभिप्राय), horizontal and diagonal for coordination (समन्वय), and the grapevine for speed and social needs. No single channel is enough. Effective managers combine them, choose the right medium and remove barriers (अडथळे) so that the message is understood.
+### Informal channel: the grapevine (कार्यालयातील अनौपचारिक कुजबुज)
 
-> **मराठीत समजून घ्या:** संघटनेत माहिती वेगवेगळ्या मार्गांनी जाते. औपचारिक मार्ग: खाली (साहेब → कर्मचारी, आदेश व परिपत्रके), वर (कर्मचारी → साहेब, अहवाल व तक्रारी), आडवा (समान पातळीवरील विभाग), तिरपा (वेगळा विभाग व वेगळा स्तर). अनौपचारिक मार्ग म्हणजे grapevine – कानोकानी पसरणारी बातमी; ती जलद असते आणि सुमारे तीन-चतुर्थांश वेळा खरी असते, पण अफवाही पसरवते.
-> नेटवर्क (चाक, साखळी, Y, वर्तुळ, सर्व-मार्गी) आणि माध्यम (तोंडी, लेखी, इलेक्ट्रॉनिक, देहबोली) योग्य निवडणे महत्त्वाचे.
-> साधे उदाहरण: शाळेतील नोटीस वर्गात येते (खाली), वर्गप्रतिनिधी तक्रार सांगतो (वर), दोन वर्गशिक्षक मिळून सहल ठरवतात (आडवा), आणि "उद्या सुट्टी आहे" ही बातमी मुलांत आधीच पसरते (grapevine).
-> **परीक्षेत लिहिताना:** (1) मार्गांची आकृती आणि चार औपचारिक मार्गांचा तक्ता द्या. (2) प्रत्येक मार्गाची परिणामकारकता व उदाहरण (RBI परिपत्रक) लिहा. (3) grapevine चे फायदे-तोटे आणि माध्यमांचा तक्ता देऊन निष्कर्ष लिहा.
+The **grapevine** is not made by management. It grows because people want news that formal channels do not give. It spreads like a vine in all directions. One person tells several others, and some of them tell more people. This is called a **cluster chain** (एक जण अनेकांना, त्यातील काही आणखी अनेकांना सांगतात).
 
-Source: Block 4, Unit 11 – Organisation Communication Processes (11.5 Channels of Communication)
+**Where it is effective**
 
----
+- It is very fast.
+- It tells the manager about the real mood of the staff.
+- The book says that it is correct about three-fourths of the time.
 
-## Q6. Briefly discuss the importance of organisational culture and identify the traits of having a great organisational culture. What are the contributing factors which help in building a sustainable organisational culture?
+**Where it is weak**
 
-*(The question paper prints "trails"; it means "traits".)*
+- News changes as it passes from person to person. This is **filtering** (सोयीचे तेवढेच सांगणे).
+- It can create false **rumours** (खात्री नसलेल्या बातम्या).
+- Nobody is responsible for it.
 
-### Introduction
-**Organisational culture (संघटनात्मक संस्कृती) is the set of shared values (मूल्ये), beliefs (समजुती), assumptions (गृहीतके) and practices (प्रथा) that guide how people in an organisation think and behave — "the way we do things around here".**
-Edgar Schein describes three levels: visible **artefacts (दृश्य गोष्टी)** (dress, office layout), **espoused values (जाहीर मूल्ये)** (stated beliefs) and deep **basic assumptions (मूलभूत गृहीतके)**. Culture is invisible, but it shapes every decision.
+A wise manager does not try to stop the grapevine. He finds the active carriers, listens to them and gives the true facts quickly.
 
-### Importance of organisational culture
-1. **Gives direction (दिशा)** to business conduct and decisions.
-2. **Better communication (उत्तम संवाद)** and openness to new ideas.
-3. **Engagement (कामात मनापासून सहभाग) and loyalty (निष्ठा)** – lower staff turnover. Tata Steel is often preferred even when it pays less, because of its long commitment to employees.
-4. **Alignment (एकसूत्रता)** of vision, mission and goals.
-5. **Team cohesion (संघातील एकजूट)** – shared norms reduce the need for tight control.
-6. **Customer satisfaction (ग्राहक समाधान)** – "happy employees create happy customers" (e.g., Amazon's customer obsession).
-7. **Identity and competitive edge (ओळख व स्पर्धात्मक फायदा)** – a strong culture is hard to copy.
+### Written and oral media (लेखी की तोंडी)
 
-> **Data point:** A Glassdoor study (2021), quoted in the IGNOU book, found that **77%** of adults check a company's culture before applying, and **56%** value culture over salary.
+Any channel can use written or spoken words.
 
-```mermaid
-pie showData
-    title "Adults who check culture before applying - Glassdoor 2021"
-    "Check culture first" : 77
-    "Do not" : 23
-```
-*Figure: Culture matters to job seekers (draw as a simple pie chart in the exam)*
+- **Written** messages give a permanent record. They suit long and complex matters, but the reply is slow. *Example:* a pay order.
+- **Oral** messages are quick and give immediate **feedback** (संदेश कळला की नाही हे परत कळणे). They suit urgent or personal matters. *Example:* solving a quarrel.
+- Using both together is often best. For example, a manager explains a new rule in a meeting and then gives it in writing.
 
-### Traits of a great organisational culture
+### How to make channels effective
 
-```mermaid
-mindmap
-  root["Great culture (उत्तम संस्कृती)"]
-    a["Alignment (एकसूत्रता)"]
-    b["Appreciation (कौतुक)"]
-    c["Trust (विश्वास)"]
-    d["Performance (कामगिरी)"]
-    e["Resilience (संकटातून सावरण्याची क्षमता)"]
-    f["Teamwork (संघकार्य)"]
-    g["Integrity (प्रामाणिकपणा)"]
-    h["Innovation (नवकल्पना)"]
-    i["Psychological safety (मानसिक सुरक्षितता)"]
-```
-*Figure: Nine traits of a great culture (draw as a spider diagram in the exam)*
+1. Match the channel with the message. A fire needs an alarm, not a letter.
+2. Keep fewer levels, so that messages are not changed.
+3. Encourage upward communication. Do not punish people for bad news.
+4. Ask for feedback to check that the message is understood.
 
-1. **Alignment (एकसूत्रता)** – company values match what motivates employees.
-2. **Appreciation (कौतुक)** – people are thanked and recognised; all work has dignity (प्रतिष्ठा).
-3. **Trust (विश्वास)** – between employer and employees, especially in hard times.
-4. **Performance (कामगिरी)** – focus on excellence; fair rewards for measurable results.
-5. **Resilience (संकटातून सावरण्याची क्षमता)** – faces change and disruption with empathy (सहानुभूती) and commitment.
-6. **Teamwork (संघकार्य)** – different strengths combine into synergy (एकत्रित ताकद).
-7. **Integrity (प्रामाणिकपणा)** – honesty; no faking of results.
-8. **Innovation (नवकल्पना)** – newness, agility (चपळता) and continuous improvement.
-9. **Psychological safety (मानसिक सुरक्षितता)** – people can speak up without fear.
+### Example
 
-### Contributing factors for a sustainable culture
-
-```mermaid
-flowchart LR
-    A["Leaders model values"] --> B["Hire for fit and induct well"]
-    B --> C["Give employees a voice"]
-    C --> D["Recognise and reward"]
-    D --> E["Live values daily"]
-    E --> F["Sustainable culture (टिकाऊ संस्कृती)"]
-    F -->|"Feedback and renewal"| A
-```
-*Figure: Building a culture that lasts (draw this as a simple box diagram in the exam)*
-
-1. **Shine in recognition (कौतुक करण्यात पुढे राहा)** – personal and public praise, plus money rewards.
-2. **Give voice to employees (कर्मचाऱ्यांना बोलण्याची संधी)** – listening tools, surveys, suggestion systems.
-3. **Human touch (माणुसकीचा स्पर्श)** – notice small signals and give constant feedback. The Gallup World Poll (quoted in the IGNOU book) found managers who get regular feedback on strengths bring about **9% more profit**. Allow free expression in hybrid and remote work.
-4. **Make culture advocates the leaders (संस्कृती जपणाऱ्यांना नेतृत्व)** – leaders must model the values.
-5. **Live the values (मूल्ये प्रत्यक्ष आचरणात आणणे)** – showcase employees who embody them.
-6. **Forge teams (संघ बांधणी)** – mix diverse strengths.
-7. **Holistic development (सर्वांगीण विकास)** – well-being, learning and growth.
-8. **Treat culture as a precious intangible asset (अमूल्य अमूर्त संपत्ती)** – protect it on purpose.
-9. **Tailor-made employee experience (प्रत्येकाच्या गरजेनुसार सोयी)** – fit policies to people's needs.
-10. **Proactive allyship (दुर्लक्षित कर्मचाऱ्यांना स्वतःहून पाठिंबा)** – support under-represented employees; diversity and inclusion (विविधता व समावेश).
-
-Other supports: the founder's vision, selection for cultural fit, induction, stories and rituals (कथा व परंपरा), aligned rewards and consistent communication.
-
-> **Example:** Infosys spells out its values as "C-LIFE" (Client value, Leadership by example, Integrity and transparency, Fairness, Excellence). The Tata group's ethics-based culture and Google's focus on psychological safety in teams show that culture can be built deliberately.
+> **Example (hypothetical):** A cooperative bank changes its loan rules. Head office sends a circular (downward). Clerks tell the manager that customers are confused (upward). Loan and accounts officers prepare a common form (lateral). A rumour says that all loans will stop (grapevine). The manager calls a short meeting the same day and explains the facts. Five channels work together, and the change becomes smooth.
 
 ### Conclusion
-Culture is the invisible engine of an organisation. A great culture is built on trust, appreciation, integrity and safety to speak up. It lasts only when leaders live the values and keep listening to employees. In an age of hybrid work and talent shortage, culture is a real competitive advantage (स्पर्धात्मक फायदा).
 
-> **मराठीत समजून घ्या:** संस्कृती म्हणजे कंपनीतील सर्वांची समान मूल्ये आणि "आपल्याकडे असेच करतात" ही पद्धत. शाईन यांच्या मते तीन स्तर: दिसणाऱ्या गोष्टी (पोशाख, ऑफिस), जाहीर मूल्ये आणि खोलवरची गृहीतके.
-> महत्त्व: दिशा, संवाद, निष्ठा, एकसूत्रता, एकजूट, ग्राहक समाधान आणि ओळख. 77% लोक नोकरीपूर्वी संस्कृती तपासतात. उत्तम संस्कृतीचे नऊ गुण: एकसूत्रता, कौतुक, विश्वास, कामगिरी, लवचिकता, संघकार्य, प्रामाणिकपणा, नवकल्पना आणि न घाबरता बोलण्याची मानसिक सुरक्षितता.
-> टिकाऊ संस्कृतीसाठी: कौतुक, कर्मचाऱ्यांचे ऐकणे, माणुसकी, नेत्यांनी मूल्ये स्वतः आचरणात आणणे, संघ, सर्वांगीण विकास आणि सर्वांचा समावेश.
-> साधे उदाहरण: ज्या ऑफिसमध्ये चूक सांगितली तर ओरडा न मिळता मदत मिळते, तिथे लोक खरे बोलतात आणि टिकतात – ही मानसिक सुरक्षितता.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि Schein चे तीन स्तर लिहा. (2) महत्त्वाचे सात मुद्दे + Glassdoor 77%, नऊ गुणांची mindmap द्या. (3) दहा घटक, चक्राची आकृती आणि Infosys C-LIFE उदाहरण लिहा.
+No single channel is enough. Formal channels give order, record and responsibility. The grapevine gives speed and the real feelings of people. An effective manager chooses the channel according to the message, the person and the time.
 
-Source: Block 4, Unit 12 – Organisation Cultures (12.5 Role of Culture; 12.8 Traits of a Great Organisational Culture; 12.9 Towards Building a Sustainable Organisational Culture)
+> **मराठीत समजून घ्या:** शाळेत मुख्याध्यापकांची सूचना शिक्षकांमार्फत मुलांपर्यंत येते; हा वरून खाली जाणारा मार्ग. मुलांची तक्रार वर्गशिक्षक वर सांगतात; हा खालून वर. दोन वर्गांचे शिक्षक सहलीची तयारी एकत्र ठरवतात; हा आडवा मार्ग. आणि "उद्या सुट्टी आहे" ही बातमी मधल्या सुट्टीतच सगळीकडे पसरते; ही कुजबुज. ती जलद असते, पण खरी आहे का हे विचारावे लागते.
 
----
+<!-- -->
 
-## Q7. What are the reasons for resistance to change in an organisation? What kind of strategies need to be adopted to overcome them?
+> **परीक्षेत लिहिताना:**
+>
+> - सहा मार्गांची आकृती काढा आणि प्रत्येक मार्गाला एक उदाहरण द्या; प्रश्नात "citing examples" आहे.
+> - Effectiveness म्हणजे कोणता मार्ग केव्हा चांगला आणि केव्हा कमी पडतो; फक्त व्याख्या लिहू नका.
+> - Wheel आणि circle यांची छोटी चित्रे काढली तर networks समजावणे सोपे जाते.
+
+*📘 Source: Block 4, Unit 11 "Organisation Communication Processes" — §11.3–11.5, §11.7*
+
+## Q6. Briefly discuss the importance of organisational culture and identify the traits of having a great organisational culture. What are the contributing factors which help in building sustainable organisational culture? (संस्थेच्या चांगल्या सवयी का महत्त्वाच्या, त्यांची लक्षणे आणि त्या कशा टिकवायच्या) [20 marks]
+
+> **In short:** Culture is the shared way of working in a firm. A great culture has nine traits, and leaders must build it by choice through recognition, voice, training and support.
+
+*The paper prints "trails"; the correct word is "traits".*
 
 ### Introduction
-**Resistance to change (बदलाला विरोध) is any expression of doubt (शंका) or opposition by people when a change is introduced.**
-Change is unavoidable (अटळ), and its pace is rising because of technology, competition, regulation (सरकारी नियम) and events like the pandemic. Yet people naturally like the familiar. Resistance can be individual (वैयक्तिक) or collective (सामूहिक), open or hidden, and against the **content (बदल नेमका काय आहे)** of change or the **way (तो कसा राबवला जातो)** it is done.
 
-### A. Reasons for resistance
+**Organisational culture** (संस्थेत रुजलेल्या सवयी, मूल्ये व वागण्याची पद्धत) means the values, beliefs and habits shared by the people of a firm. Deal and Kennedy described it simply as the way people do things in an organisation. Every family has its own way of living. In the same way, every firm has its own culture.
+
+### Importance of organisational culture (संस्कृतीचा संस्थेला होणारा उपयोग)
+
+1. **Direction.** It tells people how work should be done, even when there is no written rule.
+2. **Open communication.** People share problems and new ideas more freely.
+3. **Employee engagement** (कामात मनापासून गुंतणे). People feel that the firm is theirs, so fewer of them leave.
+4. **Team spirit.** Shared values join people within and between departments.
+5. **Less control.** People follow common habits, so the boss need not check everything.
+6. **Happy customers.** Employees who are treated well treat customers well.
+7. **Attracts good people.** In a Glassdoor survey quoted in the book, 77% of adults said they check a company's culture before applying. Also, 56% valued culture above pay.
+
+### Traits of a great culture (चांगल्या संस्थेत दिसणाऱ्या नऊ गोष्टी)
+
+| Trait | Simple meaning |
+|---|---|
+| 1. Alignment (संस्था व कर्मचारी दोघांची मूल्ये एकच असणे) | Values of the firm and its people match |
+| 2. Appreciation | Good work is praised in public |
+| 3. Trust | Employees believe the firm will support them in bad times |
+| 4. Performance | Rewards depend on the quality of work |
+| 5. Resilience (संकटानंतर पुन्हा उभे राहण्याची ताकद) | The firm stays calm and recovers from a shock |
+| 6. Teamwork | Different strengths give a bigger result |
+| 7. Integrity (कोणी पाहत नसतानाही प्रामाणिक राहणे) | People are honest even when nobody is watching |
+| 8. Innovation | New and better ways are welcome |
+| 9. Psychological safety (चुकलो तरी न घाबरता बोलता येणे) | People can speak without fear |
+
+*Table: Nine traits of a great culture (draw this in the exam)*
+
+### Factors that build a sustainable culture (टिकणारी संस्कृती घडवणाऱ्या गोष्टी)
+
+A **sustainable culture** (काळ बदलला तरी टिकणारी व स्वतःला सुधारणारी) can repair and improve itself. The book gives these factors:
+
+1. **Recognition.** Notice good work and thank the person quickly.
+2. **Voice to employees** (कर्मचाऱ्यांना मत मांडू देणे). Ask for ideas and listen to complaints.
+3. **Human attention.** Watch for silent signals, such as a worker who suddenly becomes quiet.
+4. **Leaders as models.** When leaders live the values, others follow, starting with new employees.
+5. **Living the values.** Each employee who follows the values pulls others with him.
+6. **Strong teams.** Join people with different strengths.
+7. **Learning and growth.** Give training and time to learn new skills.
+8. **Hiring for culture fit** (संस्थेच्या मूल्यांशी जुळणारा माणूस). Select people whose values match the firm.
+9. **Personal attention.** Give each employee an experience that suits his needs.
+10. **Support in hard times** (अडचणीत कर्मचाऱ्याच्या बाजूने आपणहून उभे राहणे). The book calls this proactive allyship. It shows that the firm really cares.
 
 ```mermaid
 flowchart TD
-    R["Resistance to change (बदलाला विरोध)"] --> O["Organisational reasons (संघटनात्मक कारणे)"]
-    R --> I["Individual reasons (वैयक्तिक कारणे)"]
-    O --> O1["Poor communication"]
-    O --> O2["Weak leadership"]
-    O --> O3["Little training"]
-    O --> O4["Threat to power groups"]
-    I --> I1["Fear of unknown"]
-    I --> I2["Job and status insecurity"]
-    I --> I3["Loss of skills and comfort"]
-    I --> I4["Loss of control and face"]
+    A["Sustainable culture"] --> B["Leaders live values"]
+    A --> C["Recognition and voice"]
+    A --> D["Hiring for fit"]
+    A --> E["Learning and teams"]
+    A --> F["Support in hardship"]
 ```
-*Figure: Two families of reasons for resistance (draw this as a simple box diagram in the exam)*
 
-**Organisational reasons**
-- Change not linked to the wider plan (e.g., a new structure without matching systems).
-- Poor project and programme management.
-- Too little training in new skills.
-- **Poor communication (अपुरा संवाद)** – change imposed without timely explanation.
-- Lack of effective leadership.
-- Structural inertia (जुनी रचना न बदलण्याची संस्थेची प्रवृत्ती); threat to established power groups (सत्ताकेंद्रे) and budgets.
+*Figure: Main factors of a sustainable culture (draw this in the exam)*
 
-**Individual / group reasons (Ferguson & Green, 2001)**
-1. **Fear of the unknown (अज्ञाताची भीती)** – uncertainty about the future.
-2. **Loss of control (नियंत्रण गमावणे)** – no say in the change.
-3. **Loss of face (मानहानी)** – embarrassment that the old way was "wrong".
-4. **Loss of competency (कौशल्य निरुपयोगी होणे)** – old skills become useless; new ones take effort.
-5. **Need for security (सुरक्षिततेची गरज)** – worry about job, status and role.
-6. **Poor timing (चुकीची वेळ)** – too many changes too fast.
-7. **Loss of comfort zone (सवयीचे सुख जाणे)** – habits are disturbed.
-8. **Lack of support (आधाराचा अभाव)** – too few resources.
-9. **Lack of confidence (आत्मविश्वासाचा अभाव)** – doubt about coping.
-10. **Lingering resentment (जुना राग)** – feeling ignored in the past.
+The book also says that about 76% of employees feel that their good work is not noticed. So recognition is the easiest place to start. It costs little and gives quick results.
 
-Others: economic loss, selective perception (निवडक आकलन), group norms and herd mentality (इतर करतात तसेच करण्याची वृत्ती), favouritism (वशिलेबाजी) and poor management style.
+### Culture by choice, not by chance (ठरवून घडवलेली की आपोआप बनलेली)
 
-### B. Strategies to overcome resistance
+**Culture by chance** grows by itself with time. It may not suit the future. **Culture by choice** is planned. The firm decides which traits it wants and builds them step by step. For a sustainable culture, choice is better.
 
-**Four strategies given in IGNOU material**
+### Example
 
-| Strategy | Core idea | When it works |
-|---|---|---|
-| **Normative re-educative** | Change values and attitudes through education and involvement | Long-term culture change |
-| **Rational empirical** | Persuade with facts; show personal benefit | When benefits are clear |
-| **Power coercive** | Use authority, rules and sanctions | Crisis; last resort, causes resentment |
-| **Action-centred** | Joint problem-solving; see change as an opportunity | Innovative, team-based firms |
-
-(Normative re-educative = मूल्ये बदलणारे पुनर्शिक्षण, Rational empirical = तथ्यांवर आधारित पटवणे, Power coercive = सत्तेने सक्ती, Action-centred = एकत्र कृतीवर भर)
-
-**Supporting techniques (Kotter & Schlesinger and others)**
-- **Education and communication (शिक्षण व संवाद)** – explain why, what and how, early.
-- **Participation (सहभाग)** – let people help design the change.
-- **Facilitation and support (सुविधा व आधार)** – training, counselling (समुपदेशन), time to adjust.
-- **Negotiation (वाटाघाटी)** – incentives or compensation (भरपाई) for those who lose.
-- **Co-optation (विरोधकाला सामील करून घेणे)** – give resisters a role (use with care).
-- **Coercion (सक्ती)** – only when speed is vital.
-- Use **informal leaders (अनौपचारिक नेते)**, continuous learning and quick wins.
-
-```mermaid
-flowchart LR
-    A["Unfreeze (जुन्या सवयी सैल करणे): explain need"] --> B["Change (बदल): train and support"]
-    B --> C["Refreeze (नवी पद्धत पक्की करणे): reward new habits"]
-```
-*Figure: Lewin's three-step model for managing change (draw this as a simple box diagram in the exam)*
-
-> **Example:** When Indian public sector banks moved to Core Banking Solutions in the 2000s, many staff feared job loss and new computers. Banks used large-scale training, assurances of no retrenchment, talks with unions and a branch-by-branch rollout. Resistance faded, and "anywhere banking" became normal.
+> **Example (from the IGNOU book):** Tata Steel is preferred by many employees because of its long-standing commitments to them, although some rivals pay more. This shows trust and support in practice. Amazon's strong focus on customer satisfaction attracts people who like fast work. So two firms can have different cultures, but both give clear direction.
 
 ### Conclusion
-Resistance is a natural human reaction and can even give useful feedback (उपयुक्त अभिप्राय) about a weak plan. Managers should first find its real cause and then use the right mix: communication and participation first, persuasion (पटवून देणे) and support next, and force only as a last resort. Well-managed change turns resisters into supporters (समर्थक).
 
-> **मराठीत समजून घ्या:** कंपनीत बदल आला की लोक घाबरतात किंवा विरोध करतात – याला बदलाला विरोध म्हणतात. कारणे दोन प्रकारची: संघटनात्मक (नीट न सांगणे, कमकुवत नेतृत्व, प्रशिक्षण नाही, सत्ताकेंद्रांना धोका) आणि वैयक्तिक (अज्ञाताची भीती, नोकरी जाण्याची भीती, जुनी कौशल्ये निरुपयोगी, सवय मोडणे, मानहानी).
-> उपाय: IGNOU चे चार मार्ग – पुनर्शिक्षण, तथ्यांनी पटवणे, सत्तेने सक्ती (शेवटचा पर्याय), एकत्र कृती. सोबत संवाद, सहभाग, प्रशिक्षण-आधार, वाटाघाटी आणि लेविनचे तीन टप्पे: जुन्या सवयी सैल करणे → बदल → नवी पद्धत पक्की करणे.
-> साधे उदाहरण: घरात आजीला स्मार्टफोन दिला तर सुरुवातीला नको म्हणते; नातवाने प्रेमाने शिकवले, व्हिडिओ कॉलचा फायदा दाखवला की ती आनंदाने वापरू लागते.
-> **परीक्षेत लिहिताना:** (1) कारणांची दोन गटांची आकृती आणि Ferguson & Green ची दहा कारणे लिहा. (2) चार धोरणांचा तक्ता आणि Kotter चे तंत्र द्या. (3) Lewin मॉडेल आणि Core Banking उदाहरण देऊन निष्कर्ष लिहा.
+Culture works like the character of a firm. It gives direction, trust and loyalty. The nine traits show what a great culture looks like, and the ten factors show how to build it. It lasts only when leaders follow the values themselves every day.
 
-Source: Block 4, Unit 13 – Managing Change (13.7 Resistance to Change; 13.8 Strategies to Overcome Resistance)
+> **मराठीत समजून घ्या:** एका घरात सगळे एकत्र जेवतात, चूक झाली तर सांगतात आणि संकटात एकमेकांच्या मागे उभे राहतात. नवी सून आली की तीही काही महिन्यांत तशीच वागू लागते. कोणी नियम लिहिलेला नसतो, पण सगळे पाळतात. ही त्या घराची संस्कृती. वडीलधारे स्वतः तसे वागतात म्हणूनच ती टिकते. कंपनीतही नेता स्वतः वागून दाखवतो तेव्हाच मूल्ये रुजतात.
 
----
+<!-- -->
 
-## Q8. Briefly discuss the importance of the controlling function in an organisation. Explain the process and essentials of having a good control system in an organisation.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे तीन भाग आहेत: importance, traits, contributing factors. प्रत्येकाला वेगळे शीर्षक द्या.
+> - नऊ traits तक्त्यात लिहा; सगळी नावे आठवली नाहीत तर किमान सहा अर्थासह लिहा.
+> - Traits म्हणजे चांगल्या संस्कृतीची लक्षणे आणि factors म्हणजे ती घडवण्याचे मार्ग; दोन्ही मिसळू नका.
+
+*📘 Source: Block 4, Unit 12 "Organisation Cultures" — §12.4–12.5, §12.8–12.10*
+
+## Q7. What are the reasons for resistance to change in an organisation? What kind of strategies needs to be done to overcome them? (लोक नवी पद्धत का नाकारतात आणि त्यांना कसे तयार करायचे) [20 marks]
+
+> **In short:** People resist because of poor planning by the firm and their own fears and losses. Education, proof of benefits, joint work and, last of all, authority can overcome this.
 
 ### Introduction
-**Controlling (नियंत्रण) means measuring actual performance (प्रत्यक्ष कामगिरी), comparing it with standards (ठरवलेली मानके) and taking corrective action (सुधारात्मक कृती) so that goals are achieved.**
-Planning (नियोजन) and controlling are called "Siamese twins" (एकमेकांपासून वेगळी न होणारी जुळी भावंडे). Planning sets the target; controlling makes sure the target is met. Without control, even the best plan can drift off course.
 
-### Importance of controlling
-1. **Achieves goals (ध्येयपूर्ती)** – keeps activities on track.
-2. **Tests standards (मानकांची तपासणी)** – shows whether targets are realistic.
-3. **Saves resources (साधनांची बचत)** – cuts waste and loss.
-4. **Motivation and discipline (प्रेरणा व शिस्त)** – people know what is expected and how they will be judged.
-5. **Order and coordination (सुव्यवस्था व समन्वय)** – everyone moves in one direction.
-6. **Enables delegation (अधिकार सोपविणे शक्य)** – management by exception (फक्त मोठ्या फरकांकडे लक्ष देणे) lets bosses delegate safely.
-7. **Handles change (बदल हाताळणे)** – deviations (विचलन) are spotted early.
-8. **Better planning (उत्तम नियोजन)** – feedback improves future plans.
+**Organisational change** (संस्थेची कामाची पद्धत, रचना किंवा तंत्र बदलणे) means moving from the present way of working to a new way. Change is needed to survive, but people often dislike it. **Resistance to change** (नवी पद्धत स्वीकारायला लोकांचा विरोध) is the way in which they show their doubts. It can be open, like a strike. It can also be hidden, like slow work or hiding information.
 
-**Features:** continuous (सतत) and circular; forward-looking (भविष्यवेधी); present at every level; positive in nature; tightly linked to planning.
-
-### The control process
+### Reasons for resistance (विरोधाची कारणे)
 
 ```mermaid
-flowchart LR
-    A["Step 1 - Set standards (मानके ठरवा)"] --> B["Step 2 - Measure actual performance (मोजा)"]
-    B --> C["Step 3 - Compare and find deviation (तुलना)"]
-    C --> D{"Deviation significant?"}
-    D -->|"No"| B
-    D -->|"Yes"| E["Step 4 - Take corrective action (सुधारणा)"]
-    E --> F["Step 5 - Feedback to planning (अभिप्राय)"]
-    F --> A
+flowchart TD
+    A["Reasons for resistance"] --> B["Organisation: poor planning"]
+    A --> C["Individual: fear and loss"]
 ```
-*Figure: The control cycle (draw this as a simple box diagram in the exam)*
 
-1. **Set standards (मानके ठरवणे)** – quantitative (संख्यात्मक) (units, cost, time, revenue) and qualitative (गुणात्मक) (quality, goodwill, morale). Fix them at strategic control points (महत्त्वाचे नियंत्रण बिंदू).
-2. **Measure performance (कामगिरी मोजणे)** – through reports, observation, MIS and dashboards.
-3. **Compare (तुलना)** – find the gap and its cause. Use **management by exception**: act only on significant gaps.
-4. **Correct (सुधारणा)** – improve methods, retrain, shift resources, or revise unrealistic standards.
-5. **Feedback (अभिप्राय)** – lessons go back into the next plan.
+*Figure: Two groups of reasons (draw this in the exam)*
 
-**Illustration (hypothetical bank branch):**
+**A. Reasons in the organisation**
+
+1. **No complete plan.** A new structure is started without the systems to support it.
+2. **Weak project management.** Work is late and results are poor.
+3. **Too little training.** People are asked to do new work without new skills.
+4. **Poor communication.** The change is announced without reasons.
+5. **Weak leadership.** Nobody guides people through the change.
+
+**B. Reasons in individuals and groups** (Ferguson and Green, 2001)
+
+| Reason | What the person feels |
+|---|---|
+| Fear of the unknown (पुढे काय होणार हे न कळल्याची भीती) | "What will happen to me?" |
+| Loss of control | "Nobody asked me." |
+| Loss of face (आधीचे काम चुकीचे ठरल्याची लाज) | "Was my old work wrong?" |
+| Loss of competency (जुने कौशल्य बिनकामाचे होणे) | "My skill has no use now." |
+| Need for security | "Will I keep my job?" |
+| Poor timing | "Again a change, so soon?" |
+| Loss of comfort zone (सवयीचे, सोपे काम सुटणे) | "The old way was easy." |
+| Lack of support | "Nobody is helping me." |
+| Lack of confidence | "I cannot learn this." |
+| Lingering resentment (आपल्याला डावलले याची मनात राहिलेली नाराजी) | "They told me last." |
+
+*Table: Ten personal reasons for resistance (draw this in the exam)*
+
+Office politics, higher workload and group pressure can make the resistance stronger.
+
+### Strategies to overcome resistance (लोकांना बदलासाठी तयार करण्याचे चार मार्ग)
+
+1. **Normative re-educative strategy** (शिकवून माणसाचे विचार व मूल्ये बदलणे). Education and discussion change people's values. New beliefs then bring new behaviour. It is slow, but the effect is deep. *Use it* when attitudes must change.
+2. **Rational empirical strategy** (तुमचा फायदा काय हे पुराव्याने पटवणे). People are sensible. If the firm shows clear benefits with facts, they accept the change. *Use it* when the benefit is easy to prove.
+3. **Action centred strategy** (सर्वांनी मिळून समस्या सोडवत बदल करणे). Managers and workers study the problem together. They question the old practice and find a new one. People support what they helped to create. *Use it* when time is available and ideas are needed.
+4. **Power coercive strategy** (अधिकार व नियमांचा धाक दाखवून बदल करून घेणे). The firm uses authority, rules and penalties. It is quick, but people may stay angry inside. *Use it* only as the last choice, for example for safety rules.
+
+**Supporting steps**
+
+- Explain the reason for the change early and honestly.
+- Give training before the new system starts.
+- Use informal leaders to spread the correct message.
+- Give small rewards for early success.
+
+### Lewin's model helps to reduce resistance (जुनी सवय सैल करा, बदला, नवी पक्की करा)
+
+```mermaid
+flowchart TD
+    O["Old way"] --> A["1. Unfreeze"]
+    A --> B["2. Change"]
+    B --> C["3. Refreeze"]
+```
+
+*Figure: Kurt Lewin's three steps (draw this in the exam)*
+
+**Unfreeze:** show why the old way is not enough. **Change:** bring in the new way with training and help. **Refreeze:** make the new way a habit through rules and praise. If a firm skips the first step, resistance is highest.
+
+### Example
+
+> **Example (hypothetical):** A bank branch moves from registers to a computer system. Old clerks fear for their jobs and feel ashamed to ask young staff for help. The manager first promises that nobody will lose a job. He shows that the work will finish one hour earlier (rational empirical). He gives two weeks of training (re-educative). He asks the clerks to plan the shift from old to new records (action centred). After three months, even the oldest clerk uses the system easily.
+
+### Conclusion
+
+Resistance is natural, and it often gives useful warnings about a weak plan. So the manager should first find the reason and then choose the strategy. Explanation, training and joint work bring lasting change. Force should be the last step.
+
+> **मराठीत समजून घ्या:** आईला लाकडी चुलीवर स्वयंपाकाची सवय आहे. गॅस आणला की ती आधी घाबरते: "फुटला तर? माझ्या भाकरीची चव जाईल का?" कोणी जबरदस्ती केली तर ती कोपऱ्यात चूल चालूच ठेवते. पण शेजारणीचा वेळ कसा वाचतो ते दाखवले, गॅस लावायला शिकवले आणि पहिले काही दिवस सोबत राहिले की ती स्वतःच चूल बंद करते. भीती समजून घेतली की विरोध कमी होतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - कारणे दोन गटांत लिहा: संस्थेची आणि माणसांची. Ferguson and Green हे नाव द्या.
+> - चार strategies ची नावे अचूक लिहा आणि प्रत्येक केव्हा वापरायची ते सांगा.
+> - Lewin चे तीन टप्पे छोट्या आकृतीत दाखवा; पण उत्तराचा मुख्य भाग कारणे आणि उपाय हाच ठेवा.
+
+*📘 Source: Block 4, Unit 13 "Managing Change" — §13.6–13.8*
+
+## Q8. Briefly discuss the importance of controlling function in an organisation. Explain the process and essentials of having a good control system in an organisation. (काम ठरल्याप्रमाणे होते का हे तपासणे का गरजेचे, ते कसे करायचे आणि चांगली पद्धत कशी असते) [20 marks]
+
+> **In short:** Controlling checks actual work against the plan and corrects the gap. It has five steps, and a good system is suitable, timely, simple and economical.
+
+### Introduction
+
+**Controlling** (ठरल्याप्रमाणे काम होते का ते तपासून सुधारणे) is the function that follows planning, organising, staffing and directing. Koontz and O'Donnell define it as measuring and correcting the work of subordinates so that events follow the plan. So control has two parts: first measure, then correct. Its aim is improvement, not punishment.
+
+### Importance of controlling (तपासणी नसेल तर योजना कागदावरच राहते)
+
+1. **Finds errors early.** Weak points are seen before they become big.
+2. **Shows the size of the gap.** The **deviation** (ठरवलेले व प्रत्यक्ष यांतील फरक) tells the manager how serious the problem is.
+3. **Makes people careful.** Everyone knows that the results will be checked.
+4. **Better decisions.** The manager works with facts, not guesses.
+5. **Makes planning useful.** Without control, nobody knows whether the plan worked.
+6. **Helps the next plan.** Lessons from today improve the plan of tomorrow.
+
+Control is needed at every level. Top managers control the strategy, and supervisors control the daily output. It is also a continuous task. A yearly check alone is not enough, because the gap may become too big by then.
+
+### Process of control (माप ठरवा, मोजा, तुलना करा, सुधारा)
+
+```mermaid
+flowchart TD
+    A["1. Set standards"] --> B["2. Measure performance"]
+    B --> C["3. Compare with standard"]
+    C --> D["4. Correct the gap"]
+    D --> E["5. Give feedback"]
+```
+
+*Figure: Five steps of the control process; feedback leads back to step 1 (draw this in the exam)*
+
+1. **Set standards** (काम किती व कसे हवे याचे माप ठरवणे). Standards come from the plan. They may be physical (units, hours), financial (cost, revenue) or about people (job satisfaction). They must be clear and possible to reach.
+2. **Measure actual performance.** The manager collects data on the real work. Late data means late correction.
+3. **Compare with the standard.** Small gaps can be accepted. Big gaps need action.
+4. **Take corrective action** (तफावतीचे कारण शोधून ते दूर करणे). First find the cause. Then change the method, tool or training. Sometimes the standard itself is wrong and must be changed.
+5. **Give feedback** (काम कसे झाले याची माहिती परत मिळणे). The result goes back to the manager and the workers. It helps them to set the next standard.
+
+**A small illustration** *(hypothetical)*
 
 | Item | Standard | Actual | Deviation | Action |
 |---|---|---|---|---|
-| Deposit growth | 12% | 13% | +1% | None needed |
-| Gross NPA ratio | 3% | 6% | +3% (adverse) | Tighten credit appraisal; follow up overdue accounts |
-| Loan disbursal | ₹50 crore | ₹48 crore | –₹2 crore | Minor; watch next month |
+| Daily sales | ₹10,000 | ₹8,000 | ₹2,000 less (20%) | Start home delivery |
+| Daily expenses | ₹1,000 | ₹1,020 | ₹20 more (2%) | Small gap; only watch |
 
-> **Data point:** Control works at the national level too. The gross NPA (बुडीत कर्ज) ratio of Indian scheduled commercial banks peaked at about 11% in March 2018. After the RBI's asset quality review, stricter recognition rules and the Insolvency and Bankruptcy Code, it fell to below 3% by March 2025 (RBI Financial Stability Reports). Measure → compare → correct, at scale.
+*Table: Comparing standard and actual performance*
 
-### Essentials of a good control system
-1. **Suitable (योग्य)** – fits the activity and the organisation.
-2. **Flexible (लवचिक)** – adjusts to new conditions.
-3. **Forward-looking (पुढचा विचार करणारी)** – spots problems early (feed-forward control).
-4. **Timely (वेळेवर)** – reports deviations quickly.
-5. **Objective (वस्तुनिष्ठ)** – clear, measurable, unbiased standards.
-6. **Economical (किफायतशीर)** – benefits are more than the cost.
-7. **Simple** – easy for users to understand.
-8. **Focused on critical points and exceptions (महत्त्वाच्या बिंदूंवर लक्ष).**
-9. **Built-in feedback and self-correction (स्वतःहून सुधारणा).**
-10. **Suggests action (कृती सुचवणारी)**, not just reports problems.
-11. **Matches the structure (रचनेशी जुळणारी)** – clear responsibility for each result.
-12. **Acceptable to people (लोकांना मान्य)** – standards set with participation.
+Here the manager acts on the sales gap, because 20% is serious. He only watches the expense gap, because 2% is small. This saves his time for important problems.
 
-**Types:** feed-forward (before – आधी), concurrent (during – चालू असताना) and feedback (after – नंतर). **Techniques:** budgetary control (अंदाजपत्रकीय नियंत्रण), standard costing (प्रमाण खर्च पद्धत), ratio analysis (गुणोत्तर विश्लेषण), break-even analysis (ना-नफा ना-तोटा बिंदू विश्लेषण), PERT/CPM, MIS, management audit and the balanced scorecard.
+### Essentials of a good control system (तपासणीची पद्धत उपयोगी केव्हा ठरते)
+
+1. **Suitable.** It must fit the work. A bank and a factory need different controls.
+2. **Flexible.** It should change when conditions change.
+3. **Timely** (वेळ जाण्याआधी कळणारी). It must report a gap quickly, so that there is time to act.
+4. **Forward-looking.** It should use past mistakes to prevent new ones.
+5. **Objective and reachable standards.** They should be fair and clear to all.
+6. **Economical** (तपासणीच्या खर्चापेक्षा फायदा जास्त). It should save more than it costs.
+7. **Simple.** People must understand it easily.
+8. **Focus on critical points** (जिथे चूक महाग पडते तिथेच लक्ष). Nobody can check everything.
+9. **Accurate.** Wrong data gives wrong action.
+10. **Leads to action.** Finding a gap is not enough. The system must help to correct it.
+
+### Example
+
+> **Example (hypothetical):** A food unit in Nashik fixes a packing budget of ₹37.5 lakh for the year. Monthly reports show that the cost may reach ₹42 lakh. The gap is ₹4.5 lakh, or 12% of the budget. The manager finds the reason: bottles are bought in small lots at rising prices. She makes a yearly contract at a fixed price. Next year she uses this lesson in the new budget.
 
 ### Conclusion
-Control is the steering wheel (सुकाणू) of management: it keeps the organisation moving towards its plans. A good control system is timely, flexible, economical, focused on key points and accepted by the people it covers. With modern dashboards and real-time data, control is becoming faster and more forward-looking.
 
-> **मराठीत समजून घ्या:** नियंत्रण म्हणजे ठरवलेल्या लक्ष्याप्रमाणे काम होते आहे का ते तपासणे आणि चुकत असेल तर सुधारणे. नियोजन लक्ष्य ठरवते, नियंत्रण ते पूर्ण होईल याची खात्री करते – म्हणून दोघे जुळी भावंडे.
-> प्रक्रिया पाच टप्प्यांची: मानके ठरवा → प्रत्यक्ष काम मोजा → तुलना करून फरक शोधा → मोठा फरक असेल तर सुधारणा करा → अनुभव पुढच्या नियोजनात वापरा. चांगली नियंत्रण पद्धत योग्य, लवचिक, वेळेवर, वस्तुनिष्ठ, किफायतशीर, सोपी, महत्त्वाच्या मुद्द्यांवर लक्ष देणारी आणि लोकांना मान्य असावी.
-> साधे उदाहरण: महिन्याचे घरखर्चाचे बजेट ₹20,000 ठरवले (मानक), 15 तारखेला ₹14,000 खर्च झाले दिसले (मोजणे व तुलना), म्हणून बाहेर जेवण कमी केले (सुधारणा).
-> **परीक्षेत लिहिताना:** (1) व्याख्या, "Siamese twins" आणि आठ महत्त्वाचे मुद्दे लिहा. (2) नियंत्रण चक्राची आकृती आणि बँक शाखेचा तक्ता द्या. (3) बारा आवश्यक गुण आणि प्रकार/तंत्रे लिहून NPA आकड्यासह निष्कर्ष द्या.
+Controlling completes the circle of management, because it joins the result back to the plan. A good system finds the gap early, costs little and helps people to correct it. It should be used as a guide, not as a stick.
 
-Source: Block 3, Unit 7 – Controlling (7.3 Importance; 7.4 Features; 7.5 The Control Process; 7.6 Essentials of a Good Control System)
+> **मराठीत समजून घ्या:** घरखर्चासाठी महिन्याला ₹२०,००० ठरवले, हे माप. पंधरा तारखेला वही पाहिली तर ₹१४,००० खर्च झाले, म्हणजे मोजणी आणि तुलना झाली. बाहेरचे जेवण जास्त झाले हे कारण सापडले आणि ते कमी केले, ही सुधारणा. पुढच्या महिन्यात त्यासाठी वेगळी रक्कम ठेवली, हा मिळालेला धडा. वही पंधरा तारखेला पाहिली म्हणून उपयोग झाला; महिन्याच्या शेवटी पाहिली असती तर उशीर झाला असता.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Importance, process आणि essentials असे तीन भाग लिहा.
+> - पाच पायऱ्यांची आकृती काढा आणि पाचव्या पायरीवरून पहिल्या पायरीकडे बाण दाखवा.
+> - प्रक्रियेत standard, actual आणि deviation यांचे छोटे आकडे दिले की उत्तर स्पष्ट होते.
+
+*📘 Source: Block 3, Unit 7 "Controlling" — §7.2–7.6*
