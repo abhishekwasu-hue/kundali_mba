@@ -68,7 +68,10 @@ def build_part1(
     yogas = _yoga_rows(chart, lang)
     seed = fingerprint(chart)
     partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace, person)
-    _lead_yogas(chart, yogas, lang, trace, seed)
+    # whom the report is for: what does not suit them is left out below, once for all blocks and cards
+    fit = audience.Filter(reader_of(chart.birth.birth_date, today, person.life if person else None,
+                                    person.activity if person else "other"), lang)  # fmt: skip
+    _lead_yogas(chart, yogas, lang, trace, seed, fit)
     windows = matter_windows(chart, report, lang, questions, person)
     partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones, seed)
     reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0,
@@ -99,14 +102,17 @@ def build_part1(
     _karma_blocks(partb["blocks"], deck, trace, reader)
     planet_cards = [c for p in PLANETS for c in deck.planet_cards(p)]
     saturn_cards = [] if status is None else [c for c in [deck.saturn(status.kind, status.start, status.end)] if c]
-    # whom the report is for: what does not suit them is left out here, once for all blocks and cards
-    fit = audience.Filter(reader_of(chart.birth.birth_date, today, person.life if person else None,
-                                    person.activity if person else "other"), lang)  # fmt: skip
+    said = " ".join(x for b in partb["blocks"] for g in b["groups"] for x in g["lines"])
+    fit.given = [a for a in fit.pool if a.rstrip(".।") in said]  # the summary block has given these
+    whole = _full_cards([partb["blocks"], planet_cards, house_scores, yogas, saturn_cards])
     partb["blocks"] = [b for b in map(fit.block, partb["blocks"]) if b]
     for row in [*house_scores, *yogas]:
         row["line"] = fit.text(row["line"], reading=True)
         row["cards"] = [fit.card(c) for c in row["cards"]]
     planet_cards, saturn_cards = ([fit.card(c) for c in cards] for cards in (planet_cards, saturn_cards))
+    _restore(whole, [partb["blocks"], planet_cards, house_scores, yogas, saturn_cards], fit)
+    for before, after in fit.changed:
+        trace.follow(before, after)
     _compact(partb["blocks"], planet_cards, house_scores, yogas, saturn_cards, lang)
     return {
         "planet_cards": planet_cards,
@@ -280,7 +286,7 @@ def _house_lead(chart: Chart, planet: str, lang: str) -> str:
         p=i18n.planet(planet, lang), placed=i18n.house(house, lang))  # fmt: skip
 
 
-def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace, seed: str) -> None:
+def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace, seed: str, fit: audience.Filter) -> None:
     """Each yoga line reads the yoga (guidance library) and then says where its planets stand in this chart."""
     joiner = {"mr": " आणि ", "hi": " और ", "en": " and "}[lang]
     dainya = {p for y in chart.yogas if y.status == "present" and y.detail == "dainya" for p in y.planets}
@@ -291,6 +297,8 @@ def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace, seed: s
         strength = "strong" if row.get("strength") == "strong" else "mild"
         found = None if hard or row.get("strength") == "weak" else guidance.record(f"yg.{row['id']}.{strength}")
         line = (guidance.choose(found, "alt", lang, seed) if found else "") or row["line"]
+        if not fit.fits(line, reading=True):  # its own plain line, or that it speaks of another stage of life
+            line = row["line"] if fit.fits(row["line"], reading=True) else audience.note("yoga_quiet", lang)
         reason = joiner.join(_house_lead(chart, p, lang) for p in row["planets"][:3])
         row["line"] = because(line, reason, lang)
         placed = [f"c.{p}.sign.{chart.planets[p].sign}" for p in row["planets"]]
@@ -328,3 +336,25 @@ def panchang_card(full: dict, lang: str, day: date) -> dict:
         "sunrise": i18n.num(full["sunrise"][11:16], lang),
         "sunset": i18n.num(full["sunset"][11:16], lang),
     }
+
+
+def _cards_in(node) -> list[dict]:
+    if isinstance(node, list):
+        return [c for x in node for c in _cards_in(x)]
+    if not isinstance(node, dict):
+        return []
+    return [node] if node.get("type") == "factor" else [c for x in node.values() for c in _cards_in(x)]
+
+
+def _full_cards(parts: list) -> dict[str, dict]:
+    return {c["factor_id"]: dict(c) for c in reversed(_cards_in(parts)) if not c["compact"]}
+
+
+def _restore(whole: dict[str, dict], parts: list, fit: audience.Filter) -> None:
+    """A short card whose full one stood in a block that is not for this reader becomes the full one."""
+    found = _cards_in(parts)
+    full = {c["factor_id"] for c in found if not c["compact"]}
+    for c in found:
+        if c["factor_id"] in whole and c["factor_id"] not in full:
+            full.add(c["factor_id"])
+            c.update(fit.card(whole[c["factor_id"]]))

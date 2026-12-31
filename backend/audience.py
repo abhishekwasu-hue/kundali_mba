@@ -10,12 +10,15 @@ from pathlib import Path
 
 import yaml
 
+from backend.i18n.inflect import oblique_hi
 from engine.audience import Audience, reader_of
 from engine.complete.inputs import CompleteInputs
 
 PATH = Path(__file__).resolve().parents[1] / "content" / "audience.yaml"
+NOT_READ = "not_read"  # Section.qtype of the kind answer about a matter that is not read at this age (aside)
 CARD_TEXTS = ("what", "why", "daily", "reduces", "improves", "closing")
-MIN_CLAUSE = 4  # words a clause must have to stand on its own when its neighbour is left out
+# words a clause must have to stand on its own when its neighbour is left out: what any printed sentence has
+MIN_CLAUSE = 6
 _LETTER = r"[\w\u0900-\u0963\u0966-\u097F]"
 _SENTENCE = re.compile(r"(?<=[.।!?])(?<![0-9०-९][.।])\s+")  # not after the number that opens a list line
 # a sentence, the chart reason at its end in brackets, its stop
@@ -28,6 +31,8 @@ _BACKWARD = re.compile(
 )
 # the chart reason in brackets names houses ("house of wealth"): that speaks of the chart, not of money
 _NAMING = frozenset({"grown", "finance"})
+# a health warning is for every reader: who should not fast without a doctor's advice
+_SAFETY = re.compile("गर्भवती महिल|pregnant women")
 # what a reading of the chart may still say of a reader who could marry or have children later
 _AHEAD = frozenset({"spouse", "children", "marriage"})
 
@@ -110,9 +115,13 @@ class Filter:
                   ("no_children", not reader.minor and not reader.has_children), ("elder", reader.elder),
                   ("no_job", not reader.minor and not reader.at_work)]  # fmt: skip
         self._terms = [t[lang] for name, on in groups if on for t in content()["terms"][name]]
+        if lang == "hi":  # the same names before a postposition
+            self._terms += [pair for old, new in self._terms if (pair := (oblique_hi(old), oblique_hi(new)))[0] != old]
+        self.changed: list[tuple[str, str]] = []  # (as written, as this reader gets it), for Trace.follow
         stages = (reader.stage, "young") if reader.minor else (reader.stage,)
         self.pool = [t[lang] for stage in stages for t in content()["advice"][stage]]
         self.given: list[str] = []
+        self.steps: dict[tuple, str] = {}  # the advice put into a card, the same wherever the card stands
         self.stood = False
         self.quiet_said = False  # quiet_period was said in this section
 
@@ -133,7 +142,7 @@ class Filter:
         ruled_out = self.reader.unfit - frozenset(exempt)
         if reading and not self.reader.minor and (self.reader.may_marry or self.reader.married):
             ruled_out -= _AHEAD
-        return ruled_out & tags(text, self.lang) if ruled_out else frozenset()
+        return ruled_out & tags(text, self.lang) if ruled_out and not _SAFETY.search(text) else frozenset()
 
     def fits(self, text: str, exempt=frozenset(), reading: bool = False) -> bool:
         return not self.unfit(self.terms(text), exempt, reading)
@@ -157,16 +166,19 @@ class Filter:
 
     def clean(self, text: str, exempt=frozenset(), reading: bool = False) -> str:
         """The text without what does not suit the reader; "" when nothing is left."""
-        text = self.terms(text)
-        if not self.unfit(text, exempt, reading):
-            return text
-        kept = [s if not self.unfit(s, exempt, reading) else self._clauses(s, exempt, reading)
-                for s in _SENTENCE.split(text)]  # fmt: skip
-        return " ".join(s for s in kept if s)
+        written, text = text, self.terms(text)
+        if self.unfit(text, exempt, reading):
+            kept = [s if not self.unfit(s, exempt, reading) else self._clauses(s, exempt, reading)
+                    for s in _SENTENCE.split(text)]  # fmt: skip
+            text = " ".join(s for s in kept if s)
+        if text and text != written:
+            self.changed.append((written, text))
+        return text
 
     def advice(self, said=()) -> str:
         """The next piece of advice of the reader's stage that this report has not given."""
         fresh = [a for a in self.pool if a not in self.given and a not in said]
+        fresh = [a for a in fresh if a not in self.steps.values()] or fresh
         chosen = fresh[0] if fresh else self.pool[len(self.given) % len(self.pool)]
         self.given.append(chosen)
         return chosen
@@ -190,15 +202,19 @@ class Filter:
         for key in CARD_TEXTS:
             if card.get(key):
                 out[key] = self.clean(card[key], exempt, key in ("what", "why")) or instead[key][self.lang]
-        steps = [self.clean(a, exempt) for a in card.get("actions") or []]
+        # one who asks when they will get a job has no seniors yet to report to
+        advised = frozenset(exempt) - (frozenset() if self.reader.at_work else {"job"})
+        steps = [self.clean(a, advised) for a in card.get("actions") or []]
         kept = [a for a in steps if a]
         least = min(len(steps), 1 if card.get("compact") else 2)
         turn = sum(map(ord, str(card.get("factor_id", ""))))  # the same card reads the same wherever it stands
-        for i in range(len(self.pool)):
-            if len(kept) >= least:
-                break
-            if (step := self.pool[(turn + i) % len(self.pool)]) not in kept:
-                kept.append(step)
+        turned = [self.pool[(turn + i) % len(self.pool)] for i in range(len(self.pool))]
+        turned.sort(key=self.given.__contains__)
+        while len(kept) < least:
+            slot = (card.get("factor_id"), len(kept))
+            if self.steps.get(slot) in (None, *kept):
+                self.steps[slot] = next(s for s in turned if s not in kept)
+            kept.append(self.steps[slot])
         out["actions"] = kept
         if (practice := card.get("practice")) and isinstance(practice, dict):
             out["practice"] = practice if all(self.fits(v) for v in practice.values() if isinstance(v, str)) else None

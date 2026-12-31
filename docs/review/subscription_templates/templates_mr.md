@@ -217,11 +217,11 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_natal_hit
 
-hash `1c2bada3c631`
+hash `8845884bf0dd`
 
 ```text
-natal_hit.title: {lord} तुमच्या जन्मबिंदूवरून {date} च्या सुमारास जातो
-natal_hit.change: {date} च्या सुमारास {lord} {sign} राशीत {point} वरून जातो.
+natal_hit.title: {lord} तुमच्या जन्मबिंदूवरून {date}च्या सुमारास जातो
+natal_hit.change: {date}च्या सुमारास {lord} {sign} राशीत {point} वरून जातो.
 natal_hit.point_lagna: तुमच्या कुंडलीतील लग्न बिंदू
 natal_hit.point_planet: तुमच्या जन्मकुंडलीतील {planet} बिंदू
 shared.change_heading: काय बदलते आणि केव्हा

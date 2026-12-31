@@ -6,12 +6,12 @@ tables: [{caption, head, rows, marked}], link}. Every value comes from the same 
 of the report; dates are the periods' own. Scores and factors of a yoga stay internal (A5).
 """
 
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path
 
 import yaml
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, planet_strength
 from backend.findings.windows import window_horizon
@@ -22,6 +22,7 @@ from backend.narrator.qa import Facts
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
 from backend.narrator.wording import because, variant
+from engine.audience import reader_of
 from engine.constants import SEVEN
 from engine.models import Chart
 from engine.partb import PartB, compute_part_b
@@ -53,6 +54,11 @@ class _Writer:
         self.today = report.as_of
         self.trace: Trace | None = None
         self.person = Person(first_name="-")
+
+    @cached_property
+    def fit(self) -> audience.Filter:
+        return audience.Filter(reader_of(self.chart.birth.birth_date, self.today, self.person.life,
+                                         self.person.activity), self.lang)  # fmt: skip
 
     def say(self, *path, **values) -> str:
         node = phrases()
@@ -173,10 +179,13 @@ class _Writer:
         lord, placed, found, text = guidance.house_step(self.chart, house, self.lang, fingerprint(self.chart))
         reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
-        line = because(text or self.say("summary", "action", area), reason, self.lang)
+        rules = found.get("rule_ids", []) if text else []
+        if not (text and self.fit.fits(text)):  # the area's own step, or what is advised at the reader's age
+            text = self.fit.text(self.say("summary", "action", area))
+        line = because(text, reason, self.lang)
         if self.trace is not None:
             self.trace.add(line, [f"c.house.{house}.lord.{lord}", f"c.house.{house}.lord_in.{placed}"],
-                           found.get("rule_ids", []) if text else [])  # fmt: skip
+                           rules)  # fmt: skip
         return line
 
     def placed(self, planet: str, text: str) -> str:

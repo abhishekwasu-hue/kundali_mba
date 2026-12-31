@@ -44,7 +44,7 @@ tags:
          स्वागत', 'बेटी का आगमन', 'संतान में देर']
     en: ['conceiv\w+', 'conception', 'pregnan\w+', 'childbirth', 'fertil\w+', 'infertil\w+',
          '(?:delays?|hurdles?) (?:over|in|with|about) child\w*', 'welcom\w+ a child', '(?:child|daughter|son)''s
-         arrival', 'births', 'a birth', 'child''s birth', 'parenthood is delayed']
+         arrival', 'births', 'a birth(?! (?:time|record|combination|certificate|chart))', 'child''s birth', 'parenthood is delayed']
   raising:  # bringing up children who are still small
     mr: ['<मुलां\S*(?:\s+\S+){0,6}\s+(?:अभ्यास|शाळ|खेळ|झोप|वाच|शिकव|दिनक्रम|पडदे|शिस्त|संगोपन)',
          '(?:अभ्यास|शाळ|खेळ|शिकव|संगोपन)\S*(?:\s+\S+){0,5}\s+<मुलां', 'मुलांची तुलना', 'मुलांच्या संगोपन']
@@ -168,6 +168,7 @@ terms:
     - {mr: ["करिअर, बढती आणि परदेश", "कामाची दिशा आणि परदेश"], hi: ["करियर, पदोन्नति और विदेश", "काम की दिशा और विदेश"], en: ["Career, promotion and abroad", "Work direction and abroad"]}
     - {mr: ["कामाचा पाया, बढतीचे काळ आणि", "कामाचा पाया, अनुकूल काळ आणि"], hi: ["काम की नींव, पदोन्नति के समय और", "काम की नींव, अनुकूल समय और"], en: ["the times for promotion and", "the supportive times and"]}
     - {mr: ["करिअर आणि सार्वजनिक काम", "अनुभव आणि सार्वजनिक काम"], hi: ["करियर और सार्वजनिक काम", "अनुभव और सार्वजनिक काम"], en: ["career and public work", "experience and public work"]}
+    - {mr: ["नोकरी-पेशातील प्रगती", "कामातील प्रगती"], hi: ["पेशे में प्रगति", "काम में प्रगति"], en: ["progress in your profession", "progress in your chosen work"]}
     - {mr: ["काम आणि करिअर", "अनुभव आणि जबाबदाऱ्या"], hi: ["काम और करियर", "अनुभव और दायित्व"], en: ["your work and career", "your experience and duties"]}
     - {mr: ["करिअर, जबाबदारी आणि समाजातील ओळख", "जबाबदारी, अनुभव आणि समाजातील मान"], hi: ["करियर, ज़िम्मेदारी और समाज में पहचान", "ज़िम्मेदारी, अनुभव और समाज में मान"], en: ["career, responsibility and public standing", "responsibility, experience and public standing"]}
     - {mr: ["काम आणि करिअरची दिशा", "जबाबदारी आणि कामाची दिशा"], hi: ["काम और करियर की दिशा", "ज़िम्मेदारी और काम की दिशा"], en: ["Career and work direction", "Responsibilities and useful work"]}
@@ -264,6 +265,7 @@ notes:
   period_later: {mr: "येथील वाचन मोठेपणीच्या विषयांबद्दल आहे, म्हणून ते १८ वर्षांनंतर पाहावे.", hi: "यहाँ का पठन बड़े होने के बाद के विषयों का है, इसलिए उसे १८ वर्ष की आयु के बाद देखें।", en: "What is read here speaks of adult life, so it is to be looked at after 18."}
   period_later_again: {mr: "हेही १८ वर्षांनंतर पाहावे.", hi: "इसे भी १८ वर्ष की आयु के बाद देखें।", en: "This too is to be looked at after 18."}
   period_quiet: {mr: "येथे वेगळी सूचना नाही; नेहमीची दिनचर्या आणि नाती सांभाळा.", hi: "यहाँ अलग से कोई सुझाव नहीं है; अपनी रोज़ की दिनचर्या और रिश्ते सँभालें।", en: "There is no separate advice here; look after your daily routine and your ties."}
+  yoga_quiet: {mr: "हा योग कुंडलीत आहे, पण त्याचे फळ आयुष्याच्या वेगळ्या टप्प्याविषयी बोलते.", hi: "यह योग कुंडली में है, पर इसका फल जीवन के किसी और पड़ाव की बात करता है।", en: "This yoga is in the chart, but what it gives speaks of another stage of life."}
   period_quiet_again: {mr: "येथेही वेगळी सूचना नाही.", hi: "यहाँ भी अलग से कोई सुझाव नहीं है।", en: "There is no separate advice here either."}
   # a matter that is not dated at the reader's age: one for each such question of a report
   not_dated:

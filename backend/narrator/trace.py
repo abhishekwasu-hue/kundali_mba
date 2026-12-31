@@ -29,6 +29,13 @@ class Trace:
             ids += [r for r in rules if r not in ids]
         return text
 
+    def follow(self, before: str, after: str) -> None:
+        """A sentence said in the reader's words (backend/audience.py) rests on what it rested on before."""
+        found = next((x for x in map(self.find, sentences(before)) if x), None)
+        for one in sentences(after):
+            if found and not self.find(one):
+                self.add(one, *found)
+
     def find(self, sentence: str) -> tuple[list[str], list[str]] | None:
         key = _key(sentence)
         if hit := self.parts.get(key):

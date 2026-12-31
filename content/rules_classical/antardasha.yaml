@@ -3185,7 +3185,7 @@
   polarity: care
   themes: [recovery, courage]
   part: null
-  text: {en: 'Low energy and strain can grow where marriage or money matters are bound to this drive, so rest and get checked.', mr: 'विवाह किंवा पैशाचे विषय या धडाडीशी जोडलेले असल्यास थकवा आणि ताण वाढू शकतो, म्हणून विश्रांती आणि तपासणी घ्या.', hi: 'विवाह या धन के विषय इस जोश से बँधे हों तो थकान और तनाव बढ़ सकता है, इसलिए आराम और जाँच कराएँ।'}
+  text: {en: 'Low energy and strain can grow where marriage or money matters are tied to this drive, so rest and get checked.', mr: 'विवाह किंवा पैशाचे विषय या धडाडीशी जोडलेले असल्यास थकवा आणि ताण वाढू शकतो, म्हणून विश्रांती आणि तपासणी घ्या.', hi: 'विवाह या धन के विषय इस जोश से बँधे हों तो थकान और तनाव बढ़ सकता है, इसलिए आराम और जाँच कराएँ।'}
   action: {en: Agree a family rule for cooling off before any heated subject is discussed., mr: तापलेला विषय चर्चिण्याआधी शांत होण्याचा कौटुंबिक नियम ठरवा., hi: गरम विषय पर बात से पहले शांत होने का पारिवारिक नियम तय करें।}
   source: {work: BPHS, chapter: 55, verses: 76-83, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.jupiter.jupiter.1

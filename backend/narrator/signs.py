@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings.builder import YOGA_AREAS
 from backend.findings.scoring import config
 from backend.i18n.inflect import fill
@@ -69,6 +69,7 @@ class _Signs(_Composer):
         self.lagna, self.signs, self.lang = lagna, planets, lang
         self.seed = hashlib.sha256(json.dumps([lagna, *(planets[p] for p in PLANETS)]).encode()).hexdigest()
         self.library, self.words = library(lang), connectives(lang)
+        self.fit = audience.Filter(audience.Audience(age=30), lang)  # an adult of whom nothing is known
         self.used: set[str] = set()
         self.links = 0
         self.factors: dict[str, str] = {}

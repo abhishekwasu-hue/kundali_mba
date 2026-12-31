@@ -16,8 +16,10 @@ from functools import cache
 
 from backend import i18n
 from backend.app.part1 import focus_breakdown
+from backend.audience import NOT_READ
 from backend.findings import Report
 from backend.findings.windows import SUBJECT_HOUSES, sign_changes, subject_windows, tone_timeline
+from backend.i18n.inflect import oblique_hi
 from backend.narrator import guidance, qa
 from backend.narrator import questions as topics_of
 from backend.narrator.composer import SENTENCE_END, connectives, phrases
@@ -26,6 +28,7 @@ from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions
 from backend.narrator.schema import SITUATION, Person
 from backend.narrator.sensitive import WITHHELD
 from backend.narrator.validator import contains, word_list
+from engine.audience import reader_of
 from engine.depth import rules as classical
 from engine.models import Chart, Transits
 from engine.positions import dignity
@@ -213,7 +216,8 @@ def library_steps(lang: str) -> frozenset[str]:
 
 @cache
 def _matters(lang: str) -> dict[str, str]:
-    return {v[lang].casefold(): k for k, v in qa.phrases()["matter"].items()}
+    names = {v[lang].casefold(): k for k, v in qa.phrases()["matter"].items()}
+    return names | ({oblique_hi(name): k for name, k in names.items()} if lang == "hi" else {})
 
 
 def window_statement(sentence: str, lang: str) -> tuple[str, str] | None:
@@ -618,7 +622,7 @@ def other_subjects(sentence: str, topic: str, lang: str) -> list[str]:
 def question_sections(doc: Doc) -> list[tuple[int, dict]]:
     """The answered questions; one that gets a fixed text (narrator/sensitive.py) is no reading to check."""
     return [(int(s["id"].split("_")[1]), s) for s in doc.sections
-            if s["id"].startswith("question_") and s.get("qtype") != WITHHELD]  # fmt: skip
+            if s["id"].startswith("question_") and s.get("qtype") not in (WITHHELD, NOT_READ)]  # fmt: skip
 
 
 def _reading(section: dict) -> list[str]:
@@ -739,7 +743,7 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
     label = qa.phrases()["basis"]["label"][lang]
     timing = [_template(qa.phrases()["basis"][k][lang]) for k in ("dasha", "transit", "provisional", "back", "confirm")]
     for s in doc.sections:
-        if s.get("qtype") == WITHHELD:
+        if s.get("qtype") in (WITHHELD, NOT_READ):
             continue
         sentences = _reading(s)
         total += len(sentences)
@@ -836,6 +840,8 @@ def check_partb(doc: Doc) -> list[Issue]:
     if not blocks:
         return out
     drawn = {k.upper() for k in doc.part1["charts"] if k in ("d9", "d10")}
+    if reader_of(doc.chart.birth.birth_date, doc.report.as_of).minor:  # the chart of a career is not read for a child
+        drawn -= {"D10"}
     read = " ".join(g["heading"] for g in blocks.get("vargas", {}).get("groups", []))
     out += [Issue("B", "chart_without_reading", "partb:vargas", d) for d in sorted(drawn) if d not in read]
     periods = {(i18n.fmt_date(p.start, lang), i18n.fmt_date(p.end, lang))
