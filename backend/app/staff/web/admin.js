@@ -359,11 +359,13 @@ const PAGES = {
       (v) => put('/admin/ai-review/settings', {mode: v.ai_mode, model: v.ai_model, effort: v.ai_effort,
         reports: v.ai_reports.split(',').map((r) => r.trim()).filter(Boolean), monthly_cap_inr: Number(v.ai_monthly_cap),
         report_cap_inr: Number(v.ai_report_cap), max_wait_minutes: Number(v.ai_wait), use_edits: v.ai_use_edits === 'yes'}));
+    const word = (v) => S['adm_ai_w_' + v] || v;
+    const words = (list, ...keys) => list.map((o) => ({...o, ...Object.fromEntries(keys.map((k) => [k, word(o[k])]))}));
     const shown = $('ai_found') || el('div', {id: 'ai_found'});
     shown.replaceChildren();
     const open = async (r) => {
       const one = await get('/admin/ai-review/' + r.id);
-      shown.replaceChildren(...section('ai_found', table(one.items)), ...section('ai_scores', table(one.scores)));
+      shown.replaceChildren(...section('ai_found', table(words(one.items, 'kind', 'severity', 'outcome'))), ...section('ai_scores', table(one.scores)));
       shown.scrollIntoView();
     };
     return [
@@ -372,8 +374,8 @@ const PAGES = {
       table([{...s, mode: S['adm_ai_' + s.mode] || s.mode, reports: s.reports.join(', ')}]),
       el('div', {class: 'bar'}, button('edit', change)),
       ...section('ai_spent', table(d.spent)),
-      ...section('ai_days', table(d.last_30_days)),
-      ...section('ai_recent', table(d.items, (r) => ['queued', 'sent'].includes(r.state) ? [] : [['ai_open', () => open(r)]])),
+      ...section('ai_days', table(words(d.last_30_days, 'state'))),
+      ...section('ai_recent', table(words(d.items, 'state', 'mode'), (r) => ['queued', 'sent'].includes(d.items.find((o) => o.id === r.id).state) ? [] : [['ai_open', () => open(r)]])),
       shown,
     ];
   }],
