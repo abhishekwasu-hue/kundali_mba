@@ -130,3 +130,8 @@ the rules and no native speaker the Marathi and Hindi.
 ## UI quality pass (2026-12-29)
 
 Whole-app audit and fixes; see `docs/review/UI_REVIEW.md`.
+
+## Independent review 3 (2026-12-31)
+
+A third review of the whole project, all serious findings fixed; see `docs/review/INDEPENDENT_REVIEW_3.md`. Reports say
+each thing once and are 10 to 24 pages shorter. Questions: B1210-B1218.
