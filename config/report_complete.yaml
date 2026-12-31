@@ -1,12 +1,10 @@
 # Complete patrika (change order 18). The classical texts give no page budget, score limits or event tables: every
 # number here is our own default and the owner may tune it (docs/OPEN_QUESTIONS.md B1000 on).
+# The budgets are upper limits: the owner's wish for a shorter report removed every minimum (nothing is padded).
 pages:
-  min: 95
   max: 105
-# each section may differ from its budget by this share, at least one page
+# each section may be over its budget by this share, at least one page
 section_tolerance: 0.25
-# without a birth time there are no houses or windows to print (B1021)
-min_pages_unknown_time: 70
 # Fixed order (C2). `pages`: budget of the section. `trim`: order in which lists are shortened when the document is
 # too long, 1 first; 0 is never shortened.
 sections:
@@ -14,7 +12,7 @@ sections:
   - {id: glance, pages: 2, trim: 0}
   - {id: basic, pages: 2, trim: 0}
   - {id: charts, pages: 2, trim: 0}
-  # `min` / `max`: a side of the budget the content cannot meet (docs/OPEN_QUESTIONS.md B1100 on)
+  # `max`: replaces the budget where the content cannot meet it (docs/OPEN_QUESTIONS.md B1100 on)
   - {id: vargas, pages: 3, trim: 6, max: 5}
   - {id: relations, pages: 2, trim: 0}
   - {id: strength, pages: 2, trim: 0}
@@ -34,9 +32,9 @@ sections:
   - {id: health, pages: 2, trim: 0}
   - {id: houses, pages: 10, trim: 1}
   - {id: planets, pages: 8, trim: 1}
-  - {id: questions, pages: 4, trim: 0, min: 1}
+  - {id: questions, pages: 4, trim: 0}
   - {id: timeline, pages: 2, trim: 5, max: 4}
-  - {id: remedies, pages: 3, trim: 0, min: 1}
+  - {id: remedies, pages: 3, trim: 0}
   - {id: kp, pages: 2, trim: 0, optional: true}
   - {id: lalkitab, pages: 2, trim: 0, optional: true}
   - {id: glossary, pages: 1, trim: 0}

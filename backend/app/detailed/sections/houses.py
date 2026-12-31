@@ -97,7 +97,7 @@ def build(ctx) -> Section:
         n = h.number
         lord = SIGN_LORDS[h.sign]
         at = chart.planets[lord].house
-        blocks.append(Heading(text=say("head", n=num(n, lang), name=house_name(n, lang)), page_break=n > 1))
+        blocks.append(Heading(text=say("head", n=num(n, lang), name=house_name(n, lang))))
         rows = [
             (rules.say("common", "sign", lang), sign(h.sign, lang)),
             (say("lord"), planet(lord, lang)),
@@ -111,13 +111,13 @@ def build(ctx) -> Section:
             row = bala[n - 1]
             value = say("bala_value", rupas=num(f"{row['rupas']:.2f}", lang), rank=num(row["rank"], lang))
             rows.insert(-1, (say("bala"), value))
-        blocks.append(KV(rows=rows))
+        blocks.append(KV(rows=rows, dense=1, keep=True))
         found = rules.match("houses", house_facts(chart, n))
         found += classical.matching("bhava_lords", {"lord_of": n, "in_house": at})
         for x in h.occupants:
             found += rules.match("planets_house", {"planet": x, "house": n})
         claim = rules.claim(say("claim", n=num(n, lang)), found, lang)
-        claim.dense = int(len(claim.for_) + len(claim.against) > 5)  # a full list still fits the house's page
+        claim.dense = int(len(claim.for_) + len(claim.against) > 5)
         blocks.append(claim)
         if read:
             blocks += _weaknesses(read[n - 1], lang)

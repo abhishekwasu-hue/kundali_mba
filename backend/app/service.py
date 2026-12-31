@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from backend.app import flags
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, PastPeriodAnswers, Place, ReportCost, User, now
+from backend.app.once import refill
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
@@ -144,10 +145,11 @@ def choose_topic(db: Session, kundli: Kundli, number: int, topic: str) -> None:
     result = decrypt(kundli.result_enc)
     chart, _, report = compute(data.birth, date.fromisoformat(result["as_of"]))
     sid = f"question_{number}"
-    section = RulesNarrator().narrate(chart, report, person_of(data), data.lang, only=[sid]).sections[0]
-    result["analysis"]["sections"] = [
-        section.model_dump() if s["id"] == sid else s for s in result["analysis"]["sections"]
-    ]
+    questions = [s["id"] for s in result["analysis"]["sections"] if s["id"].startswith("question_")]
+    composed = [s.model_dump() for x in dict.fromkeys([sid, *questions]) for s in
+                RulesNarrator().narrate(chart, report, person_of(data), data.lang, only=[x]).sections]  # fmt: skip
+    result["analysis"]["sections"] = [composed[0] if s["id"] == sid else s for s in result["analysis"]["sections"]]
+    refill(result["analysis"]["sections"], composed, data.lang)  # what the replaced answer had said first
     karma_cards.compact_document(result["part1"], result["analysis"]["sections"], data.lang)
     kundli.input_enc = encrypt(data.model_dump(mode="json"))
     kundli.result_enc = encrypt(result)

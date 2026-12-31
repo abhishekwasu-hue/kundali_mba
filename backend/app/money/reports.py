@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.app import flags, service
+from backend.app import flags, once, service
 from backend.app.complete import builder as complete_builder
 from backend.app.complete.validator import validate as validate_complete
 from backend.app.db import User, now
@@ -73,10 +73,12 @@ def _patrika_ctx(db: Session, order: ReportOrder, item: dict | None) -> tuple[de
 
 
 def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
-    """The stored document of a detailed patrika: rules only, no language model."""
+    """The stored document of a detailed patrika: rules only, no language model. It is stored whole; the checks are
+    made on what the reader gets (once)."""
     ctx, profile = _patrika_ctx(db, order, item)
-    document = dump(detailed_builder.build(ctx))
-    if problems := validate_detailed(document, private=(profile.name, ctx.birth.place_name)):
+    document = dump(detailed_builder.build(ctx, whole=True))
+    short, private = once.once(document), (profile.name, ctx.birth.place_name)
+    if problems := validate_detailed(short, private=private) + once.problems(document, short):
         log.error("a detailed report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document
@@ -86,10 +88,11 @@ def compose_complete(db: Session, order: ReportOrder, item: dict | None = None) 
     """The stored document of a complete patrika (PROMPT 18): rules only, fitted to its page budget."""
     ctx, profile = _patrika_ctx(db, order, item)
     ctx.settings |= {"complete": profile.complete, "gender": profile.gender}
-    document = dump(complete_builder.build(ctx))
+    document = dump(complete_builder.build(ctx, whole=True))
+    short = once.once(document)
     own = profile.complete.own_words() if profile.complete else []
-    if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own),
-                                     computed=ctx.cache["complete"]):
+    if problems := validate_complete(short, private=(profile.name, ctx.birth.place_name, *own),
+                                     computed=ctx.cache["complete"]) + once.problems(document, short):
         log.error("a complete report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document

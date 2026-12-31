@@ -119,10 +119,11 @@ def test_a_date_is_never_broken():
     assert '<span class="nw">27-12-2026</span>' in html
 
 
-def test_the_lower_limit_without_a_birth_time_is_its_own():
-    assert load()["min_pages_unknown_time"] == 70
-    assert validator.page_problems(72, timed=False) == []
-    assert validator.page_problems(72) != []
+def test_there_is_no_lower_limit_with_or_without_a_birth_time():
+    """The owner asked for a shorter report (December 2026): a page budget is an upper limit only."""
+    assert "min" not in load()["pages"] and "min_pages_unknown_time" not in load()
+    assert not any("min" in s for s in load()["sections"])
+    assert validator.page_problems(40) == []
 
 
 def test_a_danda_ends_the_word():

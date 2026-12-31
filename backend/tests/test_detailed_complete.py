@@ -83,9 +83,9 @@ def test_printed_text_has_no_raw_ids_or_english_citations(lang):
         assert not re.search(r"BPHS|Phaladeepika|Saravali|slokas|verses|paraphrased", html)
 
 
-def test_printed_report_is_a_book_of_the_asked_size():
+def test_printed_report_is_not_over_the_asked_size():
     pages, sections = detailed_regression.section_pages(render.render_pdf(built("en")))
-    assert 50 <= pages <= 80
+    assert pages <= 80  # no minimum: the owner asked for a shorter report
     assert len(sections) == len(ON)
 
 

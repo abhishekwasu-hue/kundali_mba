@@ -360,7 +360,7 @@ def karma_texts(cards: list[dict], notes: list[str] = ()) -> list[str]:
     for c in cards:
         out += [c["what"], c["why"], c["daily"], c["reduces"], *c["actions"], c["improves"], c["closing"]]
         out += [c["practice"]["text"]] if c["practice"] else []
-    return out
+    return [x for x in out if x]  # a layer said before is left out
 
 
 def _words_only(texts: list[str], lang: str) -> list[str]:

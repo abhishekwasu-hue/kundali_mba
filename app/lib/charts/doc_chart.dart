@@ -226,7 +226,7 @@ class DocChart extends StatelessWidget {
             ),
           ),
         ),
-        if (block['mark'] != null) Text('* ${block['mark']}', style: context.text.bodySmall),
+        if (block['mark'] != null && block['mark'] != '*') Text('* ${block['mark']}', style: context.text.bodySmall),
       ],
     );
   }

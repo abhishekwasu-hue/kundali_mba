@@ -7,6 +7,7 @@ from markupsafe import Markup, escape
 
 from backend import i18n
 from backend.app import charts_svg, pdf
+from backend.app.once import once
 
 from . import rules
 from .contract import Document, dump
@@ -61,7 +62,7 @@ def _runs(blocks: list[dict]) -> list[tuple[int, bool, list[dict]]]:
 
 
 def render_html(document: dict) -> str:
-    doc = dump(Document.model_validate(document))  # fills defaults and refuses anything outside the contract
+    doc = dump(Document.model_validate(once(document)))  # fills defaults and refuses anything outside the contract
     lang = doc["lang"]
 
     def t(key: str) -> str:
@@ -75,6 +76,7 @@ def render_html(document: dict) -> str:
         key=charts_svg.chart_key(lang), has_tones=_has_tones, nw=_nowrap, short=_short, per_page=VARGAS_PER_PAGE,
         tones=TONE_MARKS, statuses={k: (m, t(_STATUS_KEYS[k])) for k, m in STATUS_MARKS.items()},
         polarity={k: (m, t(label)) for k, (m, label) in _POLARITY.items()},
+        titles={s["id"]: s["title"] for s in doc["sections"]},
         num=lambda v: i18n.num(v, lang), runs=_runs,
         usual={status: rules.say("common", key, lang) for status, key in STANDARD_NET.items()},
     )  # fmt: skip

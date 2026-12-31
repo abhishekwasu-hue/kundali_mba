@@ -77,6 +77,7 @@ tr.marked td:first-child::before { content: "● "; }
 .dense .claim { padding: 1px 6px; margin: 0 0 4px; border-radius: 4px; }
 .dense .claim h4 { margin: .1em 0; font-size: 1.08em; }
 .dense .sides { gap: 6px; }
+.side { display: block; break-after: avoid; }
 .dense .rule { margin: 1px 0 3px; padding: 0 0 0 5px; border-left-width: 3px; }
 .dense .rule .src { color: var(--muted); }
 .dense .collapse { font-size: 1em; margin: 0; border-top: 0; padding-top: 0; }
@@ -149,7 +150,7 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 <div class="chart {{ extra }}">
   <div class="title">{{ c.title }}{% if c.mark %} *{% endif %}</div>
   {{ chart(c) }}
-  {% if c.mark %}<div class="note-small">* {{ c.mark }}</div>{% endif %}
+  {% if c.mark and c.mark != "*" %}<div class="note-small">* {{ c.mark }}</div>{% endif %}
 </div>
 {% endmacro %}
 
@@ -161,28 +162,34 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 </div>
 {% endmacro %}
 
+{% macro cite(source) %}{{ source if source.startswith("[") else "(" ~ source ~ ")" }}{% endmacro %}
+
 {% macro compact(b, shown) %}
 {# small print: the mark stands for the badge (the key explains it); source and action follow in the same paragraph #}
 <div class="rule pol-{{ b.polarity }}"><b title="{{ polarity[b.polarity][1] }}">{{ polarity[b.polarity][0] }}</b>
-  {{ b.text }} <span class="src">({{ b.source }})</span>{% if b.detail and b.detail not in shown %} <i>{{ b.detail }}</i>{% set _ = shown.append(b.detail) %}{% endif %}</div>
+  {{ b.text }} <span class="src">{{ cite(b.source) }}</span>{% if b.detail and b.detail not in shown %} <i>{{ b.detail }}</i>{% set _ = shown.append(b.detail) %}{% endif %}</div>
 {% endmacro %}
+
+{% macro see(ids) %}<p class="note-small">{% for id in ids if id in titles %}→ <a href="#sec-{{ id }}">{{ titles[id] }}</a> {% endfor %}</p>{% endmacro %}
 
 {% macro lbl(key) %}<span class="lbl">{{ t(key) }}:</span>{% endmacro %}
 
 {% macro factor(b) %}
 {# run-in labels and numbered actions: a card takes a few lines, so that the book stays a book #}
 <div class="factor{{ ' again' if b.compact else '' }}">
-  <p>{{ lbl("karmaCardWatch" if b.mixed else "karmaCardWhat") }} {{ b.what }}{% if b.source %} <span class="source">({{ b.source }})</span>{% endif %}
-  {% if b.compact %}{{ lbl("karmaCardActions") }} {{ b.actions[0] }} <i>{{ b.closing }}</i></p>
-  {% else %}{{ lbl("karmaCardWhy") }} {{ b.why }} {{ lbl("karmaCardDaily") }} {{ b.daily }} {{ lbl("karmaCardReduces") }} {{ b.reduces }}</p>
-  <p>{{ lbl("karmaCardActions") }} {% for a in b.actions %}<b>{{ num(loop.index) }}.</b> {{ a }} {% endfor %}</p>
-  <p>{% if b.practice %}{{ lbl("karmaCardPractice") }} {{ b.practice.text }} <span class="source">({{ b.practice.source }})</span> {% endif %}{{ lbl("karmaCardImproves") }} {{ b.improves }} <i>{{ b.closing }}</i></p>
-  {% endif %}
+  {% set src %}{% if b.source %} <span class="source">{{ cite(b.source) }}</span>{% endif %}{% endset %}
+  {# a layer that was already said is absent: no label is printed for it #}
+  <p>{% if b.what %}{{ lbl("karmaCardWatch" if b.mixed else "karmaCardWhat") }} {{ b.what }}{{ src if b.what }}{% endif %}
+  {% for key, text in (("karmaCardWhy", b.why), ("karmaCardDaily", b.daily), ("karmaCardReduces", b.reduces)) %}{% if text %}{{ lbl(key) }} {{ text }}{{ src if not b.what and text == b.why }} {% endif %}{% endfor %}
+  {% if b.compact and b.actions %}{{ lbl("karmaCardActions") }} {{ b.actions | join(" ") }}{% endif %}</p>
+  {% if b.actions and not b.compact %}<p>{{ lbl("karmaCardActions") }} {% for a in b.actions %}{% if b.actions | length > 1 %}<b>{{ num(loop.index) }}.</b> {% endif %}{{ a }} {% endfor %}</p>{% endif %}
+  {% if b.practice or b.improves or b.closing %}<p>{% if b.practice %}{{ lbl("karmaCardPractice") }} {{ b.practice.text }} <span class="source">{{ cite(b.practice.source) }}</span> {% endif %}{% if b.improves %}{{ lbl("karmaCardImproves") }} {{ b.improves }} {% endif %}<i>{{ b.closing }}</i></p>{% endif %}
 </div>
 {% endmacro %}
 
-{% macro claimkey() %}
-<p class="chartkey claimkey">{% for k, v in statuses.items() %}<span><b>{{ v[0] }} {{ v[1] }}</b> {{ usual[k] }}</span> {% endfor %}
+{# the closing words that go with each mark are explained once in the report #}
+{% macro claimkey(explained) %}
+<p class="chartkey claimkey">{% for k, v in statuses.items() %}<span><b>{{ v[0] }} {{ v[1] }}</b>{% if explained %} {{ usual[k] }}{% endif %}</span> {% endfor %}
 {% for k, v in polarity.items() %}<span><b>{{ v[0] }}</b> {{ v[1] }}</span>{% endfor %}
 <span>{{ t("dpSupports") }} | {{ t("dpWeakens") }}</span></p>
 {% endmacro %}
@@ -198,15 +205,18 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
   {% if b.dense %}{{ compact(b, []) }}{% else %}{{ rule(b) }}{% endif %}
 {% elif b.type == "factor" %}
   {{ factor(b) }}
+{% elif b.type == "see" %}
+  {{ see(b.sections) }}
 {% elif b.type == "claim" and (b.label or b.notes or b.against | selectattr("type", "eq", "factor") | list) %}
   {# the order of a domain: verdict, strengths, weak points each with its card #}
   <div class="claim">
     <h4><span class="badge">{{ statuses[b.status][0] }} {{ b.label or statuses[b.status][1] }}</span>{{ b.title }}</h4>
-    <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
+    {% if b.net %}<p class="net">{{ t("dpNet") }}: {{ b.net }}</p>{% endif %}
+    {% if b.see %}{{ see(b.see) }}{% endif %}
     {% for line in b.notes %}<p>{{ line }}</p>{% endfor %}
     {% set shown = [] %}
-    {% if b["for"] %}<b>{{ t("dpSupports") }}</b>{% for r in b["for"] %}{% if b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
-    {% if b.against %}<b>{{ t("dpWeakens") }}</b>{% for r in b.against %}{% if r.type == "factor" %}{{ factor(r) }}{% elif b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
+    {% if b["for"] %}{% if not b.dense %}<b class="side">{{ t("dpSupports") }}</b>{% endif %}{% for r in b["for"] %}{% if b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
+    {% if b.against %}{% if not b.dense %}<b class="side">{{ t("dpWeakens") }}</b>{% endif %}{% for r in b.against %}{% if r.type == "factor" %}{{ factor(r) }}{% elif b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
   </div>
 {% elif b.type == "claim" and b.dense %}
   {% set shown = [] %}
@@ -220,16 +230,22 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
     {% else %}
       {% for r in (b["for"] or b.against) %}{{ compact(r, shown) }}{% endfor %}
     {% endif %}
-    {% if b.net != usual[b.status] %}<p class="net">{{ t("dpNet") }}: {{ b.net }}</p>{% endif %}
+    {% if b.see %}{{ see(b.see) }}{% endif %}
+    {% if b.net and b.net != usual[b.status] %}<p class="net">{{ t("dpNet") }}: {{ b.net }}</p>{% endif %}
   </div>
 {% elif b.type == "claim" %}
   <div class="claim">
     <h4><span class="badge">{{ statuses[b.status][0] }} {{ statuses[b.status][1] }}</span>{{ b.title }}</h4>
+    {% if b["for"] and b.against %}
     <div class="sides">
-      <div><b>{{ t("dpSupports") }}</b>{% for r in b["for"] %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
-      <div><b>{{ t("dpWeakens") }}</b>{% for r in b.against %}{{ rule(r) }}{% else %}<p>-</p>{% endfor %}</div>
+      <div><b class="side">{{ t("dpSupports") }}</b>{% for r in b["for"] %}{{ rule(r) }}{% endfor %}</div>
+      <div><b class="side">{{ t("dpWeakens") }}</b>{% for r in b.against %}{{ rule(r) }}{% endfor %}</div>
     </div>
-    <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
+    {% elif b["for"] or b.against %}
+    <b class="side">{{ t("dpSupports" if b["for"] else "dpWeakens") }}</b>{% for r in (b["for"] or b.against) %}{{ rule(r) }}{% endfor %}
+    {% endif %}
+    {% if b.see %}{{ see(b.see) }}{% endif %}
+    {% if b.net %}<p class="net">{{ t("dpNet") }}: {{ b.net }}</p>{% endif %}
   </div>
 {% elif b.type == "kv" %}
   <table class="kv"><tbody>{% for k, v in b.rows %}<tr><th>{{ k }}</th><td>{{ nw(v) }}</td></tr>{% endfor %}</tbody></table>
@@ -291,6 +307,7 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 {% if not doc.sections or doc.sections[0].id != "cover" %}
 <section class="cover"><h1>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{{ toc() }}</section>
 {% endif %}
+{% set explained = [] %}
 {% for s in doc.sections %}
 <section id="sec-{{ s.id }}"{% if s.id == "cover" %} class="cover"{% endif %}>
   {% if s.id == "cover" %}<h1>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{% else %}<h2>{{ num(loop.index) }}. {{ s.title }}</h2>{% endif %}
@@ -298,7 +315,7 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
   {% if s.intro %}<div class="intro"><strong>{{ t("dpWhatTells") }}</strong>{% for line in s.intro %}<p>{{ line }}</p>{% endfor %}</div>{% endif %}
   {% set keyed = [] %}
   {% for dense, newpage, group in runs(s.blocks) %}
-    {% if dense and not keyed and group | selectattr("type", "eq", "claim") | list %}{{ claimkey() }}{% set _ = keyed.append(1) %}{% endif %}
+    {% if dense and not keyed and group | selectattr("type", "eq", "claim") | list %}{{ claimkey(not explained) }}{% set _ = keyed.append(1) %}{% set _ = explained.append(1) %}{% endif %}
     <div class="{{ 'dense cols' ~ dense if dense else '' }}{{ ' newpage' if newpage else '' }}">
     {% for b in group %}{{ block(b) }}{% endfor %}
     {% if dense and group | selectattr("type", "eq", "grid") | list %}{% for c in (group | selectattr("type", "eq", "grid") | first)["items"] | selectattr("mark") | list %}{% if loop.first %}<p class="chartkey">* {{ c.mark }}</p>{% endif %}{% endfor %}{% endif %}

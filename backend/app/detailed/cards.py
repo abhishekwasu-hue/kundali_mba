@@ -1,5 +1,5 @@
-"""Change order 15 in the patrika: the factor card under every weakening point, one full card per guidance entry,
-and what the person brings to a period (capacity, tempering).
+"""Change order 15 in the patrika: the factor card under every weakening point, and what the person brings to a period
+(capacity, tempering).
 
 This is the only place that asks backend.karma.contract.card, so the only place a missing guidance entry is met:
 the weakening point then stays as it was, and the id is logged (tools/check_karma.py fails the build on it).
@@ -90,28 +90,6 @@ def attach(sections: list[Section], lang: str) -> None:
             else:
                 walk(getattr(block, "blocks", []))
                 blocks[k] = _carded(block, lang)
-
-    for section in sections:
-        walk(section.blocks)
-
-
-def compact_repeats(sections: list[Section], lang: str) -> None:
-    """In print order: the first card of a guidance entry is full, a repeat keeps what, one action and a pointer."""
-    seen: set[str] = set()
-    pointer = i18n.t("karmaCardPointer", lang)
-
-    def walk(blocks: list) -> None:
-        for block in blocks:
-            if isinstance(block, Factor):
-                if block.factor_id in seen:
-                    block.compact, block.actions, block.practice = True, block.actions[:1], None
-                    block.closing = pointer
-                elif not block.compact:
-                    seen.add(block.factor_id)
-            elif isinstance(block, Claim):
-                walk(block.against)
-            else:
-                walk(getattr(block, "blocks", []))
 
     for section in sections:
         walk(section.blocks)

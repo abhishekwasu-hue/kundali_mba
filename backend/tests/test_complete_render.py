@@ -55,7 +55,7 @@ def section(document: dict, sid: str) -> dict:
 def test_within_the_page_budget_in_the_config_order(lang):
     ctx, document = built(lang)
     pages = len(PdfReader(io.BytesIO(render_pdf(document))).pages)
-    assert load()["pages"]["min"] <= pages <= load()["pages"]["max"], (pages, ctx.cache["fit"])
+    assert pages <= load()["pages"]["max"], (pages, ctx.cache["fit"])
     assert len(ctx.cache["fit"]) <= builder.MAX_RENDERS
     ids = [s["id"] for s in document["sections"]]
     assert ids == [i for i in builder.section_ids() if i in ids]
@@ -93,9 +93,9 @@ def test_reused_sections_are_shortened_without_changing_the_detailed_report():
     assert len(absent["rows"]) > len(yogas["rows"])
 
 
-def test_unknown_birth_time_has_no_windows_and_its_own_lower_limit():
+def test_unknown_birth_time_has_no_windows_and_is_not_padded():
     ctx, document = built("mr", "unknown")
-    pages = ctx.cache["fit"][-1][1]
-    assert load()["min_pages_unknown_time"] <= pages <= load()["pages"]["max"]
+    assert ctx.cache["fit"][0][0] == 0  # it starts at the usual list lengths, not at the longest
+    assert ctx.cache["fit"][-1][1] <= load()["pages"]["max"]
     assert not any(b["type"] == "table" and b["caption"] == "बढतीचा काळ"
                    for b in section(document, "career")["blocks"])  # fmt: skip

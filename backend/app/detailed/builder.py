@@ -3,8 +3,10 @@ import importlib
 from dataclasses import dataclass, field
 from datetime import date
 
+from backend.app.once import once
+
 from . import cards
-from .contract import SECTION_IDS, Claim, Document, Rule, Section
+from .contract import SECTION_IDS, Claim, Document, Rule, Section, dump
 from .rules import localise_source
 
 
@@ -42,10 +44,10 @@ def _localise(blocks: list, lang: str) -> None:
             _localise([*block.for_, *(r for r in block.against if isinstance(r, Rule))], lang)
 
 
-def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = False) -> Document:
+def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = False, whole: bool = False) -> Document:
     """`allow_missing` is for development only, while section modules are still being written. Otherwise every
     section that is switched on must be there; only "lalkitab" may return None (hidden while its sources are
-    pending)."""
+    pending). `whole`: the document as it is stored, with every repeat still in it; a reader gets once(document)."""
     on = modules(ctx)
     sections = []
     for section_id in SECTION_IDS:
@@ -64,6 +66,6 @@ def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = F
     for section in sections:
         _localise(section.blocks, ctx.lang)
     cards.attach(sections, ctx.lang)
-    cards.compact_repeats(sections, ctx.lang)
-    return Document(name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(), chart_style=ctx.chart_style,
-                    modules=on, sections=sections)
+    document = Document(name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(), chart_style=ctx.chart_style,
+                        modules=on, sections=sections)
+    return document if whole else Document.model_validate(once(dump(document)))

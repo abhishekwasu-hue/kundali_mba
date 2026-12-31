@@ -210,8 +210,8 @@ def test_sections_are_within_their_page_budgets():
     found = validator.section_pages(render_pdf(document))
     assert set(found) == {s["id"] for s in document["sections"]}
     assert validator.section_page_problems(found) == []
-    assert validator.section_page_problems(found | {"houses": 18}) and validator.section_page_problems(
-        found | {"career": 2})  # fmt: skip
+    assert validator.section_page_problems(found | {"houses": 18})
+    assert not validator.section_page_problems(found | {"career": 2})  # a budget is an upper limit
 
 
 # 9 -- the wording validators

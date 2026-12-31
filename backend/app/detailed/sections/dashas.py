@@ -100,5 +100,5 @@ def build(ctx) -> Section:
             missing = Note(text=f"{title}: {say('no_rule')}")
             blocks.append(_claim(ctx, title, found, a, lang) if found else missing)
     for block in blocks[first:]:
-        block.dense = 1
+        block.dense = 2
     return Section(id="dashas", title=say("title"), intro=[say("intro1"), say("intro2")], blocks=blocks)
