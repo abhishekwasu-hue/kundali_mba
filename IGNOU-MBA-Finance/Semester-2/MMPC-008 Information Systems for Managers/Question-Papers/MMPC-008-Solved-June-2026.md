@@ -1,527 +1,735 @@
-# MMPC-008: Information Systems for Managers
-## Solved Question Paper – Term-End Examination, June 2026
+# MMPC-008: Information Systems for Managers — Solved Paper, June 2026
 
-**Programme:** MBA / MBA (HCHM) / MBA (LSCM) / MBA (CM)
-**Time:** 3 Hours | **Maximum Marks:** 100
+*3 hours · 100 marks · attempt any five of seven questions · all questions carry equal marks (20 each) · weightage 70%*
 
-**Note:** (i) Attempt any five questions. (ii) All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All seven questions are answered below, so you can pick any five. Each answer is written in simple words, with a diagram you can redraw in the exam, a real-life example or data point, and a conclusion.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Internet, intranet and e-commerce | 1, 4, 15 | Theory | 3 of 9 (e-commerce 1 of 9) |
+| Q2 | Operating system functions; advantages of open source | 3 | Theory | 2 of 9 (each part) |
+| Q3 | Two-way relationship of organisation and information system | 5 | Theory (justify) | 3 of 9 |
+| Q4 | Feasibility study: three major areas | 10 | Theory | 6 of 9 (feasibility 1 of 9) |
+| Q5 | Programming language; HTML, XML and XHTML | 3, 11 | Theory | 3 of 9 |
+| Q6 | Artificial intelligence and its applications | 14 | Theory | 3 of 9 |
+| Q7 (a) | Machine learning | 15 | Short notes | 1 of 9 |
+| Q7 (b) | Python | 3, 11 | Short notes | 1 of 9 |
+| Q7 (c) | ChatGPT | 14 | Short notes | 1 of 9 |
 
-<!-- -->
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper, as a long question or a short note.*
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सातही प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३४ मिनिटे द्या: १० + ५ × ३४ = १८० मिनिटे. या पेपरमध्ये Q3 आणि Q6 यांचे विषय इतर पेपरमध्येही आले आहेत. Q4 हा SDLC चाच भाग आहे, म्हणून तो सोपा जातो. Q1, Q2 आणि Q5 यांत प्रत्येकी दोन भाग आहेत; दोन्हींना वेळ द्या. Q7 मध्ये पर्याय नाही: तिन्ही टिपा लिहाव्या लागतात.
 
----
+## Q1. Define the Internet, Intranet and e-commerce. What are the advantages of e-commerce over conventional business ? (तीन संज्ञांचे अर्थ आणि ऑनलाइन व्यापाराचे नेहमीच्या दुकानापेक्षा फायदे) [20 marks]
 
-## Q1. Define the Internet, Intranet and e-commerce. What are the advantages of e-commerce over conventional business?
+> **In short:** The Internet joins the world, an intranet joins one organisation, and e-commerce is buying and selling over networks. E-commerce has lower cost, wider reach and faster service.
 
 ### Introduction
-Networks (संगणकांची जाळी) have changed how firms talk to staff, sell to customers and get paid. Three terms sit at the centre of this change: **Intranet** (inside the firm), **Internet** (the whole world) and **e-commerce** (business done over these networks).
 
-### Definitions
-- **Intranet (संस्थेपुरते अंतर्गत संगणक-जाळे)** – **a private network that links an organisation's own computers and resources and serves only its staff.** Firms use it for e-mail, document sharing, financial planning (आर्थिक नियोजन) and project management.
-- **Internet (आंतरजाल)** – **"a network of networks": a global network that links the computers of universities, businesses, governments, hospitals and others.** Every network on it uses the **TCP/IP** protocol (संवादाचे ठरावीक नियम). It is robust (सहज न कोलमडणारे): one network can join or leave without hurting the rest. It carries data, voice, video and transactions over telephone lines, Ethernet, optical fibre or microwave links.
-- **E-commerce (ई-व्यापार, ऑनलाइन खरेदी-विक्री)** – **buying and selling goods and services electronically over telecom networks, mainly the Internet.** Related work such as marketing, customer support (ग्राहक सेवा), delivery and payment is also handled online.
+Earlier a shop could serve only the people who came to it. Networks have changed this. Today a small seller can get an order from another state at midnight. To understand this change, we must know three terms.
+
+### Definitions of the three terms (तिन्ही संज्ञा एकमेकींपासून वेगळ्या कशा)
+
+1. **Internet** (जगभरच्या नेटवर्कना जोडणारे मोठे नेटवर्क). It is a network of networks. It joins computers of firms, governments, universities and people. All use the same rules, called TCP/IP. No single person owns it.
+2. **Intranet** (फक्त संस्थेतील लोकांसाठीचे नेटवर्क). It is a private network of one organisation. It uses the same tools as the Internet, such as a browser. A **firewall** (नको असलेल्यांना बाहेर रोखणारा पहारेकरी) keeps outsiders away. *Example:* a company portal for leave and salary slips.
+3. **E-commerce** (नेटवर्कवरून खरेदी, विक्री व पैसे देणे). It means buying and selling goods, services and information over computer networks, mainly the Internet.
+
+| Point | Internet | Intranet | E-commerce |
+|---|---|---|---|
+| What it is | Public network | Private network | Business activity |
+| Users | Anyone | Staff of one organisation | Buyers and sellers |
+| Main purpose | Share information | Internal work | Trade |
+| Example | Searching on Google | Employee portal | Buying on Flipkart |
+
+*Table: Internet, intranet and e-commerce compared*
+
+The first two are networks. E-commerce is the business done on a network.
+
+### Types of e-commerce (कोण कोणाला विकतो)
+
+- **B2C:** a firm sells to a consumer. *Example:* Flipkart.
+- **B2B:** one firm buys from another firm. *Example:* a factory orders steel online.
+- **C2C:** one person sells to another. *Example:* OLX.
+- **G2C:** the government serves citizens. *Example:* DigiLocker.
+
+### How an online purchase works
 
 ```mermaid
 flowchart TD
-    E["E-commerce by parties involved"] --> A["B2C: business to consumer, e.g. Amazon"]
-    E --> B["B2B: firm buys raw material from firm"]
-    E --> C["C2C: consumer to consumer, site only facilitates"]
-    E --> D["G2C: government to citizens"]
+    A["Choose product"] --> B["Place order"]
+    B --> C["Pay online"]
+    C --> D["Seller packs"]
+    D --> E["Courier delivers"]
+    E --> F["Return or review"]
 ```
-*Figure: Four types of e-commerce (draw as a tree in the exam)*
 
-### Advantages of e-commerce over conventional business
+*Figure: Steps of an e-commerce purchase (draw this in the exam)*
+
+### Advantages of e-commerce over conventional business (दुकानापेक्षा ऑनलाइन व्यापार कुठे पुढे)
+
+1. **Lower cost of information.** Creating, sending and storing bills and orders on a computer costs less than paper.
+2. **Lower inventory** (विक्रीसाठी साठवून ठेवलेला माल) **and overheads.** The seller can order goods after the customer orders. A costly shop on the main road is not needed.
+3. **Less time between payment and delivery.** The order reaches the store at once, and work starts immediately.
+4. **Wider market.** A seller can reach buyers far beyond his town. Location is no longer a limit.
+5. **Better customer service.** The buyer can order at any hour, track the parcel and compare prices.
+6. **Fewer middlemen.** A maker can sell directly, so both sides may gain.
+7. **Knowledge of the customer.** Purchase records help the seller to suggest suitable products.
 
 | Basis | Conventional business | E-commerce |
 |---|---|---|
-| Reach | Only the local **catchment area** (आजूबाजूचा ग्राहक-परिसर) | Customers **anywhere** |
-| Timing | Fixed shop hours | Open **24×7**, with chatbots |
-| Information cost | Printed catalogues and forms | Digital catalogues – **much cheaper** |
-| Inventory (मालसाठा) | Stock for walk-in demand | Make or stock to **actual orders** |
-| Payment cycle (पैसे मिळण्याचा कालावधी) | Cash or cheque, slower | **Instant** – card, net banking, **UPI**, wallets |
-| Middlemen (मध्यस्थ, दलाल) | Wholesaler, retailer | **Disintermediation** (मध्यस्थ वगळणे) – direct to buyer |
-| Marketing | Same offer for all | **Personalised** recommendations |
+| Place | A physical shop | Website or app |
+| Time | Fixed hours | 24 hours |
+| Market | Nearby customers | Whole country or world |
+| Middlemen | Many | Few |
+| Cost | Rent, display, more staff | Website, packing, courier |
+| Checking the product | Can touch and try | Only photos and reviews |
+| Delivery | At once | After some time |
 
-*Table: Conventional vs. e-commerce at a glance*
+*Table: Conventional business and e-commerce compared*
 
-1. **Lower cost of information** – creating, storing and sending information costs far less.
-2. **Lower inventories and overheads (अप्रत्यक्ष खर्च)** – fewer shops and less stock are needed.
-3. **Shorter cycle time (व्यवहार पूर्ण होण्याचा वेळ)** – the gap between payment and delivery shrinks.
-4. **Wider reach** – a virtual store (ऑनलाइन दुकान) such as BigBasket or Swiggy serves a whole city or country.
-5. **Always open** – virtual assistants and live chat give round-the-clock service.
-6. **Convenience and comparison** – buyers compare prices, order from home and track delivery.
-7. **Disintermediation** – makers sell directly; B2B buyers skip middlemen.
-8. **Personalisation** – **click-stream** (ग्राहकाने कुठे कुठे क्लिक केले त्याची नोंद) and **collaborative-filtering** (सारख्या आवडीच्या ग्राहकांवरून सुचवणे) tools tailor offers, building loyalty (ग्राहकाची निष्ठा).
-9. **New business models** – online auctions (ऑनलाइन लिलाव), content portals, payment portals (Razorpay, Paytm, Google Pay).
-10. **Resilience (संकटातही टिकून राहण्याची क्षमता)** – during **Covid-19**, online sales and deliveries kept many businesses alive.
+### Where conventional business is still better
 
-> **Data point:** India's **UPI** handled **over 18,000 crore transactions in FY 2024-25** (NPCI data). This instant, low-cost payment layer is one big reason why Indian e-commerce and quick-commerce could grow so fast compared with cash-based shops.
+- The buyer can touch the product and take it home at once.
+- Some people fear online fraud and misuse of their data.
+- Returns and courier charges add to the seller's cost.
 
-**Weak points to remember:** buyers cannot touch the goods, and there are **security and privacy** (सुरक्षितता व खासगीपणा) worries. Many e-businesses failed for lack of a sound model. Good navigation, simple design and trust-building are essential.
+The IGNOU book also warns that many e-businesses failed. A website needs a sound **business model** (पैसे कुठून आणि कसे मिळणार याची आखणी).
+
+### Example
+
+*(Hypothetical)* Meena sells handloom sarees in Yeola. Her shop rent is ₹20,000 a month and only local people come. She starts a website with photos and UPI payment. Orders come from Bengaluru and Delhi. She keeps only 30 sarees in stock and gets the rest woven after the order. But she must accept returns when the colour looks different.
 
 ### Conclusion
-The Intranet connects people inside a firm, the Internet connects the world, and e-commerce uses both to trade. E-commerce beats conventional business on **cost, reach, speed and personalisation**. It is a new business paradigm (व्यवसायाची नवी पद्धत), not just a website, and it succeeds only with a sound model and customer trust.
 
-> **मराठीत समजून घ्या:** इंट्रानेट म्हणजे फक्त कंपनीच्या कर्मचाऱ्यांसाठी असलेले अंतर्गत जाळे, इंटरनेट म्हणजे जगभरातील संगणकांना जोडणारे "जाळ्यांचे जाळे", आणि ई-व्यापार म्हणजे या जाळ्यावरून वस्तू व सेवांची खरेदी-विक्री व पैसे देणे-घेणे.
-> साध्या दुकानाला फक्त आजूबाजूचे ग्राहक मिळतात आणि ते ठरावीक वेळेतच उघडे असते. ऑनलाइन दुकान दिवस-रात्र उघडे असते, देशभरातून ग्राहक मिळतात, मालसाठा कमी लागतो आणि UPI मुळे पैसे लगेच मिळतात.
-> उदाहरण: गावातला किराणा दुकानदार फोनवर ऑर्डर घेऊन UPI ने पैसे घेतो आणि घरपोच माल देतो – हाच छोटा ई-व्यापार आहे.
-> तोटेही आहेत: वस्तू हाताने पाहता येत नाही आणि फसवणुकीची भीती असते, म्हणून ग्राहकाचा विश्वास जिंकावा लागतो.
-> **परीक्षेत लिहिताना:** (1) तिन्ही व्याख्या लिहा आणि e-commerce चे चार प्रकार (B2C, B2B, C2C, G2C) झाड-आकृतीत दाखवा. (2) Conventional vs. e-commerce तक्ता आणि किमान 8 फायदे लिहा. (3) UPI चा आकडा आणि कमकुवत बाजू लिहून निष्कर्ष द्या.
+The Internet and intranet are networks, while e-commerce is trade carried out on them. E-commerce wins on cost, reach, time and service. Conventional shops still win on touch and trust, so many firms now use both.
 
-**Source:** Block 1, Unit 1 (1.6 Internet and its Business Application); Unit 4 (4.5 Advantages of using Intranet and Internet); Block 4, Unit 15 (15.5 E-Commerce).
+> **मराठीत समजून घ्या:** इंटरनेट म्हणजे सर्वांसाठी खुला रस्ता. Intranet म्हणजे सोसायटीच्या फाटकाच्या आतला रस्ता. E-commerce म्हणजे त्या खुल्या रस्त्यावर भरलेला बाजार. गावातील दुकानदाराला पूर्वी आसपासचेच ग्राहक मिळत; आता दूरच्या शहरातूनही मागणी येते, आणि दुकान रात्रीही "उघडे" असते. मात्र साडीचा पोत हाताने पाहता येत नाही, म्हणून फोटो, माहिती आणि परत घेण्याची सोय चांगली असावी लागते.
 
----
+<!-- -->
 
-## Q2. What are the main functions of operating system? What are the advantages of open-source software?
+> **परीक्षेत लिहिताना:**
+>
+> - आधी तीन व्याख्या प्रत्येकी २–३ ओळींत; मग मुख्य भाग म्हणजे advantages. त्याला जास्त जागा द्या.
+> - "over conventional business" म्हणजे तुलना हवी; सात मुद्द्यांचा तक्ता नक्की काढा.
+> - Intranet आणि Internet यांची अदलाबदल करू नका; intranet मध्ये firewall चा उल्लेख करा.
+
+*📘 Source: Block 1, Unit 1 "Information Technology: An Overview" — §1.6; Unit 4 — §4.4–4.5; Block 4, Unit 15 "Emerging Trends in IT" — §15.5*
+
+## Q2. What are the main functions of operating system ? What are the advantages of open-source software ? (संगणक चालवणाऱ्या सॉफ्टवेअरची कामे आणि खुल्या सॉफ्टवेअरचे फायदे) [20 marks]
+
+> **In short:** The operating system manages hardware, memory, tasks, files, users and security. Open-source software is low in cost, easy to customise and more secure.
 
 ### Introduction
-**An operating system (OS) (संगणक चालवणारी मूळ प्रणाली) is a set of programs that controls the computer's hardware (संगणकाचे यंत्रभाग) and acts as the link between the hardware and application programs (वापरासाठीचे प्रोग्राम).**
-Its core is the **kernel** (प्रणालीचा गाभा), which controls the most critical processes. Examples are **Windows, Linux, UNIX, macOS** and **iOS**. Small devices such as washing machines and car engine controllers have their operating instructions built into their circuits.
+
+Software is of two types. **System software** runs the computer, and **application software** does the user's work. The operating system is the most important system software. Many operating systems, such as Linux, are also open source.
+
+### Part 1: Operating system (संगणकाची सर्व साधने सांभाळणारे मुख्य सॉफ्टवेअर)
+
+An **operating system, OS**, is a set of programs that controls the hardware and gives services to other programs. It starts when the computer is switched on. Its core part is the **kernel** (सतत चालू राहणारा OS चा गाभा).
 
 ```mermaid
 flowchart TD
-    U["User"] --> A["Application programs: Excel, Tally, browser"]
-    A --> O["Operating system and kernel"]
-    O --> H["Hardware: CPU, memory, disk, printer"]
+    A["User"] --> B["Application software"]
+    B --> C["Operating system"]
+    C --> D["Hardware"]
 ```
-*Figure: The OS sits between applications and hardware (draw as stacked layers in the exam)*
 
-### Main functions of an OS
-1. **Common hardware functions (यंत्रभागांची रोजची कामे)** – keyboard input, disk read/write, screen and printer output. The OS turns a simple request into detailed hardware steps and warns about device errors.
-2. **User interface (वापरकर्ता व संगणक यांतील संवादाचे माध्यम)** – lets people command the computer.
-   - **Command-based**: typed commands such as COPY, RENAME, or Job Control Language on mainframes.
-   - **GUI** (चित्र-आधारित संवाद): icons, menus and windows. The idea was pioneered at **Xerox PARC** and made computers easy for everyone.
-3. **Hardware independence (यंत्रभागांवर अवलंबून नसणे)** – programs ask for OS services through an **Application Program Interface (API)**. So hardware upgrades need little change in applications.
-4. **Memory management (स्मृतीचे व्यवस्थापन)** – maps logical to physical addresses, protects the OS's memory, and supports **virtual memory** (आभासी स्मृती) (disk used as extra RAM through paging).
-5. **Processing (task) management (कामांचे व्यवस्थापन)** – **multitasking** (एकाच वेळी अनेक कामे – one user, many programs), **time-sharing** (वेळेची वाटणी – many users share the CPU in small time slices), and **scalability** (गरजेनुसार क्षमता वाढवता येणे).
-6. **Networking** – built-in features connect to networks and the Internet.
-7. **Access control and security (प्रवेश नियंत्रण व सुरक्षा)** – log-on with user ID and password, usage logs (वापराच्या नोंदी) (also used for billing), and reports of attempted breaches.
-8. **File management (फायलींचे व्यवस्थापन)** – tracks where files are, their size, creator and date; gives them to the CPU; blocks unauthorised users (परवानगी नसलेले वापरकर्ते); settles conflicts when many users want the same file.
+*Figure: Place of the operating system between the user and the hardware (draw this in the exam)*
 
-### Open-source software (OSS)
-**OSS is software that can be freely shared and comes with its source code (मूळ प्रोग्राम-संहिता).** In **proprietary** software (मालकी हक्काचे सॉफ्टवेअर) the code is guarded and only a non-modifiable program is sold. OSS uses licences (वापराचे परवाने) such as **GNU GPL**, LGPL, AGPL, **MIT**, BSD, **Apache 2.0** and Mozilla Public License. It is also called **FOSS** or **FLOSS** (Free/Libre Open Source Software).
+*Examples:* Windows, macOS, Linux, UNIX and Android.
 
-| Basis | Open-source | Proprietary |
+### Main functions of the operating system (OS रोज कोणकोणती कामे करते)
+
+1. **Common hardware functions.** It accepts input from the keyboard, reads the disk and sends output to the screen or printer. Application programs need not do this themselves.
+2. **User interface** (माणूस आणि संगणक यांच्यातील संवादाची सोय). In a command interface the user types commands. In a **graphical user interface** he clicks icons and menus.
+3. **Hardware independence.** Programs talk to the OS and not to the machine. So the same program can run on computers of different makers.
+4. **Memory management** (कोणत्या प्रोग्रामला किती जागा द्यायची ते ठरवणे). The OS gives memory to each program. When RAM is short, it uses a part of the disk as **virtual memory** (हार्ड डिस्कचा भाग RAM सारखा वापरणे).
+5. **Task management.** *Multitasking* lets one user run many programs together. *Time-sharing* lets many users share one computer.
+6. **Networking.** It helps the computer to join a network and the Internet.
+7. **Access control and security.** It checks user names and passwords. It also keeps a record of who used what.
+8. **File management.** It stores, names, copies and finds files. It decides who may open or change them.
+
+### Part 2: Advantages of open-source software (कोड सर्वांना खुला असल्याचे फायदे)
+
+**Open-source software, OSS** (कोणीही पाहू, बदलू व वाटू शकेल असे सॉफ्टवेअर) comes with its **source code** (प्रोग्रामरने लिहिलेला मूळ मजकूर). Its licence allows users to use, change and share it. *Examples:* Linux, Firefox, LibreOffice and Python.
+
+The book stresses three advantages: cost, customisation and security. The points below explain them and add some common ones.
+
+1. **Low cost.** Usually there is no licence fee. A firm can use the money for training or machines.
+2. **Easy to customise.** The user can change the program for his own need. The licence gives this right.
+3. **More secure.** Many people read the code, so mistakes are found and corrected quickly.
+4. **No dependence on one vendor.** The user need not wait for one company to add a feature. Any expert can help.
+5. **User participation.** Users themselves suggest and make improvements, and everyone gets the benefit.
+6. **Good for learning.** Students can study real programs.
+
+| Basis | Open-source software | Proprietary software (मालकीचे, बंद कोडचे सॉफ्टवेअर) |
 |---|---|---|
-| Source code | **Available** to all | Kept secret |
-| Cost | Usually **free** | Licence fee |
-| Changes | User can **customise** | Only the vendor can |
-| Bug fixing | Large **community** (जगभरातील स्वयंसेवक प्रोग्रामर) | Vendor's team only |
-| Dependence | **No vendor lock-in** | Tied to one supplier |
-| Examples | Linux, Apache, MySQL, LibreOffice, Firefox, Python | Windows, MS Office, Tally |
+| Source code | Open | Secret |
+| Licence fee | Usually none | Usually payable |
+| Changes | User or community | Only the vendor |
+| Support | Community or paid service firm | Vendor |
+| Example | Linux | Windows |
 
-*Table: Open-source vs. proprietary software*
+*Table: Open-source and proprietary software compared*
 
-### Advantages of OSS
-1. **Cost-effective (कमी खर्चाचे)** – no licence fees for individuals or firms.
-2. **Customisable (गरजेनुसार बदलता येणारे)** – the code can be adapted; the licence guarantees this right.
-3. **More secure** – many eyes check the code, so flaws are found and fixed faster.
-4. **User participation (वापरकर्त्यांचा सहभाग)** – users add features or fix bugs instead of waiting for a vendor.
-5. **No vendor lock-in (एकाच पुरवठादारावर अवलंबित्व नाही)** – freedom from one supplier's prices, upgrades or survival.
-6. **Easy availability** – download and try without purchase formalities.
+**A few cautions.** Training, support and change-over still cost money. Changing the code needs skill. Free software is not always open source; **freeware** gives no source code.
 
-> **Data point:** **Android**, which is built on the open-source **Linux kernel**, runs on **about 95% of smartphones in India** (StatCounter, 2024). The Government of India's **Policy on Adoption of Open Source Software (2015)** also asks ministries to prefer OSS in new e-governance (ई-प्रशासन) systems.
+### Example
 
-```mermaid
-pie showData
-    title Mobile OS share in India, approx. 2024 (StatCounter)
-    "Android (Linux-based)" : 95
-    "iOS" : 4
-    "Others" : 1
-```
-*Figure: Open-source-based Android dominates Indian phones (rounded figures)*
+*(Hypothetical)* A school in Dharashiv has 40 old computers. It installs Linux, an open-source OS, and LibreOffice. It saves the licence fee. The OS gives each student a separate login, so one student cannot open another's files. The teacher changes the menu to Marathi. The school spends a little on training the staff.
 
 ### Conclusion
-The OS is the **manager of the computer** – it handles hardware, memory, tasks, files, networks and security, and gives the user an easy interface. Open-source software adds **low cost, flexibility and security** through community effort. Today most firms use a mix of open-source and proprietary tools.
 
-> **मराठीत समजून घ्या:** ऑपरेटिंग सिस्टिम म्हणजे संगणकाचा "व्यवस्थापक". आपण Excel किंवा Tally मध्ये काम करतो, पण कीबोर्ड, पडदा, प्रिंटर, स्मृती आणि फायली सांभाळण्याचे काम OS करते.
-> तिची मुख्य कामे: यंत्रभाग चालवणे, सोपा संवाद (चिन्हे, मेनू) देणे, स्मृती व कामांचे व्यवस्थापन, जाळ्याशी जोडणी, पासवर्डने सुरक्षा आणि फायलींची नोंद ठेवणे.
-> उदाहरण: बँकेच्या शाखेत व्यवस्थापक ठरवतो की कोणता कर्मचारी कोणते काम कधी करेल आणि तिजोरीची किल्ली कोणाकडे राहील – OS संगणकात हेच करते.
-> ओपन-सोर्स सॉफ्टवेअर म्हणजे ज्याची मूळ संहिता सर्वांसाठी खुली आहे – ते मोफत मिळते, गरजेनुसार बदलता येते, अनेक लोक तपासत असल्याने चुका लवकर दुरुस्त होतात आणि एकाच कंपनीवर अवलंबून राहावे लागत नाही.
-> **परीक्षेत लिहिताना:** (1) OS ची व्याख्या आणि थरांची आकृती (User – Application – OS – Hardware) काढा. (2) OS ची आठ कार्ये शीर्षकांसह लिहा. (3) Open-source vs. proprietary तक्ता, सहा फायदे आणि Android चे उदाहरण द्या.
+The operating system is the manager of the computer. It handles hardware, memory, tasks, files and security, so that the user can work easily. Open-source software gives low cost, freedom and security. Linux shows both ideas together: it is an OS and it is open source.
 
-**Source:** Block 1, Unit 3 (3.3.1 Operating System; 3.6 Open Source Software).
+> **मराठीत समजून घ्या:** मंगल कार्यालयाचा व्यवस्थापक आठवा. कोणत्या कार्यक्रमाला कोणती खोली, वीज-पाणी, चाव्या आणि सामान कुठे ठेवायचे हे सगळे तो पाहतो; पाहुणे निवांत असतात. संगणकात हे काम operating system करते. आता open source पाहा. भंडाऱ्याची पाककृती सर्वांना दिली तर कोणीही ती मोफत वापरतो, आपल्या चवीप्रमाणे बदलतो आणि चूक दिसली तर सांगतो. म्हणून ती स्वस्त आणि सुधारत जाणारी असते.
 
----
+<!-- -->
 
-## Q3. "There is a two-way relationship between organization and information systems." Justify the statement.
+> **परीक्षेत लिहिताना:**
+>
+> - दोन भागांना प्रत्येकी साधारण निम्मा वेळ द्या; OS वरच सगळा वेळ घालवणे ही नेहमीची चूक आहे.
+> - OS ची आठ कामे क्रमाने आणि प्रत्येकी १–२ ओळींत लिहा; user, OS, hardware ही आकृती काढा.
+> - Open source च्या फायद्यांत cost, customisation, security हे पुस्तकातील तीन मुद्दे आधी लिहा.
 
-### Introduction
-**A system (प्रणाली) is a set of parts that work together for common objectives (समान उद्दिष्टे).** An organisation is a system, and so is an **information system (IS)** (माहिती प्रणाली). The statement is true because each shapes the other: the organisation decides what IS is built, and the IS then changes how the organisation works.
+*📘 Source: Block 1, Unit 3 "Computer Software" — §3.3.1, §3.6*
 
-```mermaid
-flowchart LR
-    O["Organisation: people, tasks, structure, culture"] -- "sets needs and design" --> I["Information system"]
-    I -- "changes tasks, structure, power" --> O
-```
-*Figure: The two-way relationship – a continuous loop (draw two boxes with arrows both ways)*
+## Q3. “There is a two-way relationship between organization and information systems.” Justify the statement. (संस्था प्रणालीला घडवते आणि प्रणाली संस्थेला बदलते) [20 marks]
 
-### Direction 1: The organisation shapes the IS
-**H. J. Leavitt** saw the organisation as a **socio-technical system** (माणसे व तंत्रज्ञान मिळून बनलेली प्रणाली) with five parts – **people, tasks, technology, culture and structure** – all aimed at goals. It is an **open system** (बाह्य वातावरणाशी देवाणघेवाण करणारी प्रणाली) that adapts to its environment. So the IS must be designed to fit it:
-- **People and culture** – an IS that ignores the human side will be resisted (कर्मचारी विरोध करतील).
-- **Power centres (निर्णय घेणारी सत्ताकेंद्रे)** – reports must reach the people who actually decide.
-- **Structure** – a tall, centralised (केंद्रीकृत) firm needs control reports for top management; a **functional** firm needs marketing, finance, HR and production subsystems.
-- **Standard procedures (ठरलेल्या कार्यपद्धती)** – existing rules and policies become part of the IS logic.
-- **Levels of decision (निर्णयाचे स्तर)** – **Anthony's framework** (strategic planning – धोरणात्मक नियोजन, management control – व्यवस्थापकीय नियंत्रण, operational control – दैनंदिन कामकाजाचे नियंत्रण) and **Simon's model** (intelligence – समस्या ओळखणे, design – पर्याय तयार करणे, choice – निवड) decide what information each level gets and how often, and whether a TPS/MIS (programmed – ठरावीक, नेहमीचे निर्णय) or DSS (non-programmed – नवे, अनिश्चित निर्णय) is needed.
-- **Changing goals** – when goals change, the IS must be revised.
-
-### Direction 2: The IS reshapes the organisation
-A new IS is a form of **planned organisational change** (नियोजित संघटनात्मक बदल). It decides the nature and speed of tasks, the level of supervision (देखरेख), and who knows what. **Laudon** gives four levels of IT-enabled change:
-
-```mermaid
-flowchart LR
-    A["Automation: same tasks, faster"] --> B["Rationalisation: remove bottlenecks"]
-    B --> C["Re-engineering: redesign processes"]
-    C --> D["Paradigm shift: rethink the business"]
-```
-*Figure: Laudon's four levels – risk and reward rise from left to right*
-
-1. **Automation (यांत्रिकीकरण)** – e.g. payroll, bank tellers seeing accounts online.
-2. **Rationalisation of procedures (कार्यपद्धतींचे सुसूत्रीकरण)** – fixing bottlenecks (कामातील अडथळे) that automation exposes.
-3. **Business process re-engineering (BPR) (व्यवसाय प्रक्रियांची मूलभूत पुनर्रचना)** – radical redesign, combining steps, removing paper; may cut jobs.
-4. **Paradigm shift (व्यवसाय करण्याच्या पद्धतीतच मूलभूत बदल)** – e.g. a bank moving from branches to Internet banking.
-
-**Other effects of IS on the organisation:**
-- **Flatter structures (कमी स्तरांची सपाट रचना)** – digital firms have fewer levels; junior staff get more data and authority.
-- **New locus of decisions (निर्णय कुठे घेतले जातात ते ठिकाण)** – information can be centralised at head office or spread to field staff.
-- **New work patterns** – workflow systems, online teams across locations, electronic reporting.
-- **Strategic value (धोरणात्मक मूल्य)** – IS can change products and the way the firm competes.
-- **Risk** – experts quoted in the course believe deep re-engineering **fails about 70% of the time**, so **change management** (बदलाचे व्यवस्थापन) is vital.
-
-> **Example:** **IRCTC** online ticketing is a paradigm shift for Indian Railways. Today **well over 80% of reserved tickets are booked online** (Indian Railways / IRCTC statements). This cut queues at counters, changed staff roles, and created new needs – such as dynamic pricing (मागणीनुसार बदलणारी किंमत) and Tatkal load handling – which in turn forced further IS upgrades. The loop keeps turning.
-
-### Conclusion
-The organisation sets the **needs, structure and culture** within which an IS is designed. The IS then changes **tasks, structure, power and even the business model**. Each change creates new information needs and a new redesign. This continuous mutual adjustment (परस्परांशी जुळवून घेणे) proves the relationship is truly two-way.
-
-> **मराठीत समजून घ्या:** संस्था आणि माहिती प्रणाली एकमेकांवर परिणाम करतात – हा दुहेरी संबंध आहे. एकीकडे संस्थेची माणसे, रचना, संस्कृती आणि निर्णयाचे स्तर पाहूनच माहिती प्रणाली बनवावी लागते.
-> दुसरीकडे नवी माहिती प्रणाली आली की कामाची पद्धत, अधिकार आणि रचना बदलते. लॉडनचे चार टप्पे: आधी तेच काम वेगाने (यांत्रिकीकरण), मग अडथळे दूर करणे, मग प्रक्रियांची नवी रचना, आणि शेवटी व्यवसायाची पद्धतच बदलणे.
-> उदाहरण: रेल्वेचे तिकीट आधी खिडकीवर मिळायचे; IRCTC आल्यावर रांगा कमी झाल्या, कर्मचाऱ्यांची कामे बदलली, आणि मग तत्काळ बुकिंगचा ताण सांभाळण्यासाठी प्रणाली पुन्हा सुधारावी लागली. हे चक्र सतत फिरत राहते.
-> **परीक्षेत लिहिताना:** (1) "System" ची व्याख्या आणि दोन बाणांची आकृती काढा. (2) दोन भाग करा – Direction 1 (Leavitt, Anthony, Simon) आणि Direction 2 (Laudon चे चार स्तर). (3) IRCTC चे उदाहरण देऊन "the relationship is two-way" असा निष्कर्ष लिहा.
-
-**Source:** Block 2, Unit 5 (5.4 Anthony's Framework and Simon's Model; 5.5 Organization and Information System – Two-way Relationship); Block 3, Unit 9 (9.4 Redesigning the Organization with Information Systems; 9.5 Business Values); Block 1, Unit 1 (1.6, digital firms).
-
----
-
-## Q4. What do you understand by feasibility studies? What are the three major areas of feasibility which are addressed in system analysis?
+> **In short:** The organisation's structure, rules and culture decide the design of its information system. The system then changes the organisation's work, levels, skills and culture.
 
 ### Introduction
-**A feasibility study (व्यवहार्यता अभ्यास) checks whether a proposed information system is practical and worth building, before big money is spent on design and construction.**
-It is like a doctor's check-up before an operation. It protects the firm from building a system that cannot work, will not pay, or will not be used.
 
-### Where it sits in the SDLC (प्रणाली विकासाचे जीवनचक्र)
-
-```mermaid
-flowchart LR
-    A["Project initiation"] --> B["Gather requirements"]
-    B --> C["Develop alternative solutions"]
-    C --> D["Feasibility study of each"]
-    D -->|"Feasible"| E["Functional specification and project plan"]
-    D -->|"Not feasible"| F["Reject or redefine project"]
-    E --> G["Design and build"]
-```
-*Figure: The feasibility study as a go/no-go gate in the analysis phase*
-
-- It is part of the **analysis phase** (विश्लेषणाचा टप्पा). Requirements (गरजा) are gathered from documents, observation, questionnaires (प्रश्नावली) and interviews; then alternatives are tested.
-- **Output:** a **functional specification** (प्रणालीने काय करायचे याचे तपशीलवार वर्णन) and a **project plan** (प्रकल्प आराखडा) for the chosen alternative.
-- **User involvement:** rated **"High"** in the traditional life-cycle table.
-
-**Purposes:** avoid wasting money; compare alternatives on common criteria; give management a sound **go/no-go** (पुढे जायचे की थांबायचे) basis; fix scope (कार्यक्षेत्र), constraints (मर्यादा) and the **cost-benefit** (खर्च-लाभ) baseline.
-
-### The three major areas of feasibility
+A tailor makes a shirt to fit the person. But a uniform can also change how the person behaves. In the same way, an information system is made for the organisation, and later it changes the organisation. So the effect goes both ways.
 
 ```mermaid
 flowchart TD
-    F["Feasibility study"] --> T["Technical: can we build it?"]
-    F --> E["Economic: is it worth the cost?"]
-    F --> O["Organisational: will people use it?"]
+    A["Organisation"] -->|"shapes"| B["Information system"]
+    B -->|"changes"| A
 ```
-*Figure: The three tests every project must pass*
 
-**1. Technical feasibility (तांत्रिक व्यवहार्यता) – can it be built and run with available technology?**
-- Do the needed **hardware, software and network** exist, and are they mature?
-- Does the firm have the **skills**, or can it acquire them?
-- Can it handle the expected **volumes, response time and security** (कामाचे प्रमाण, उत्तर मिळण्याचा वेळ व सुरक्षा), and connect to existing systems?
+*Figure: Two-way relationship between organisation and information system (draw this in the exam)*
 
-**2. Economic feasibility (आर्थिक व्यवहार्यता) – is it worth the cost?**
-- Can the firm **afford** it, and do **benefits exceed costs**?
-- Costs: development, hardware, licences, training, conversion (जुन्या प्रणालीतून नव्या प्रणालीत जाणे), maintenance.
-- Benefits: **tangible** (मोजता येणारे) (cost savings, more sales) and **intangible** (मोजता न येणारे) (better decisions, service).
-- Tools: **cost-benefit analysis, payback period, NPV** (खर्च-लाभ विश्लेषण, परतफेड कालावधी, निव्वळ वर्तमान मूल्य). Does it have priority over other investments?
+### The base: organisation as a socio-technical system (माणसे आणि तंत्र दोन्ही मिळून चालणारी व्यवस्था)
 
-**3. Organisational (operational) feasibility (संघटनात्मक / कार्यात्मक व्यवहार्यता) – will it be accepted and used?**
-- Is there support from **management and users**?
-- Is the change too large? Can the firm absorb it, given its **culture, skills, power structure** and likely **resistance** (विरोध)?
-- It also covers **schedule feasibility** (वेळापत्रक व्यवहार्यता): can it be delivered in time?
+H. J. Leavitt said that an organisation has connected parts: **people, tasks, technology and structure**. The IGNOU book's modified figure adds **culture**. All these parts surround the goals.
 
-### Illustration – economic test (hypothetical)
-A cooperative bank studies a new loan-tracking system.
+```mermaid
+flowchart TD
+    G["Goals"] --> P["People"]
+    G --> T["Tasks"]
+    G --> K["Technology"]
+    G --> S["Structure"]
+    G --> C["Culture"]
+```
 
-| Item | Amount (₹ lakh) |
+*Figure: Modified Leavitt model of an organisation (draw this in the exam)*
+
+If one part changes, the others must adjust. An information system is a part of technology. So it affects people, tasks, structure and culture, and they affect it.
+
+### Direction 1: the organisation shapes the information system (संस्थेप्रमाणे प्रणालीची रचना)
+
+1. **Structure.** The designer first finds who takes the main decisions. Reports are sent to these people.
+2. **Centralisation** (सगळे निर्णय वरच्या पातळीवर घेणे). In a centralised firm, the system sends control information to top management.
+3. **Functions.** If the firm has production, marketing and finance departments, the system also has these parts.
+4. **Rules and procedures.** The firm's standard rules become part of the programs. *Example:* a discount above 10% needs the manager's approval.
+5. **Culture** (संस्थेतील सवयी, मूल्ये व वागण्याची पद्धत). If the firm values efficiency, the reports measure efficiency.
+6. **Environment.** The organisation is an **open system** (बाहेरच्या बदलांचा परिणाम होणारी व्यवस्था). When the law or market changes, the system must change also.
+
+### Direction 2: the information system changes the organisation (प्रणाली आल्यावर काम, अधिकार व सवयी बदलणे)
+
+1. **Work becomes faster.** In the book's loan example, papers moved from desk to desk and took two weeks. With a good system, many people work at the same time. The loan takes less than a week.
+2. **Fewer levels.** Data reaches the top directly. So the firm may need fewer middle managers (addition).
+3. **Decentralisation** (निर्णयाचा अधिकार खालच्या पातळीपर्यंत देणे). Branch staff see the same data as the head office. They can decide on the spot (addition).
+4. **New skills.** Routine clerical work reduces. People need training to use and understand data (addition).
+5. **Change in culture.** Decisions move from "I feel" to "the data shows" (addition).
+6. **New products.** Mobile banking and online ordering create new business (addition).
+
+### How deep can the change be? (बदल किती खोलवर जातो)
+
+The book gives four levels of change brought by information systems:
+
+| Level | Meaning | Example |
+|---|---|---|
+| Automation (हाताचे काम यंत्राने करणे) | Same work, done faster | Computer prints salary slips |
+| Rationalisation of procedures (अडथळे काढून पद्धत सुटसुटीत करणे) | Old steps are simplified | Bills cleared in two steps, not five |
+| Business re-engineering (काम मुळापासून नव्याने आखणे) | The work is redesigned | Loan approved by one team online |
+| Paradigm shift (व्यवसायाचे स्वरूपच बदलणे) | The nature of business changes | A bookshop becomes an online seller |
+
+*Table: Four levels of organisational change (examples are hypothetical)*
+
+Risk and benefit both rise from the first level to the last.
+
+### What this means for managers
+
+- Study the organisation before buying a system.
+- Involve users, because the system will change their work.
+- Prepare people through training and clear talks. This reduces **resistance** (बदलाला होणारा विरोध).
+- Review the system regularly, as the organisation keeps changing.
+
+### Example
+
+*(Hypothetical)* In a co-operative credit society in Sangli, the chairman approved every loan. So the first system sent all reports only to him. This is direction 1.
+
+Later the society gave tablets to branch officers. They could see the member's record at once. The society allowed them to approve loans up to ₹50,000. One supervisory level was removed, and officers were trained. This is direction 2. Then the new structure needed new branch-level reports, so the system was changed again. The circle continued.
+
+### Conclusion
+
+The statement is justified. The organisation gives the system its shape, and the system gives the organisation a new way of working. A manager must keep both in balance; changing only one of them brings failure.
+
+> **मराठीत समजून घ्या:** शेताच्या आकाराप्रमाणे आपण अवजार निवडतो; हा पहिला परिणाम. पण ट्रॅक्टर आल्यावर शेताचे बांध काढून मोठे तुकडे केले जातात, बैल कमी होतात आणि मुलगा यंत्र चालवायला शिकतो; हा उलटा परिणाम. संस्था आणि माहिती प्रणाली यांचेही असेच आहे. संस्था आपल्या पद्धतीप्रमाणे प्रणाली बनवते, आणि मग ती प्रणाली कामाची पद्धत, अधिकार आणि माणसांची कौशल्ये बदलते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन दिशांसाठी दोन वेगळी शीर्षके द्या; फक्त "IT मुळे संस्था बदलते" ही एकच बाजू लिहिणे ही नेहमीची चूक आहे.
+> - Leavitt चे नाव आणि people, tasks, technology, structure, culture ही आकृती काढा.
+> - "Justify" म्हणजे प्रत्येक मुद्द्याला कारण किंवा उदाहरण द्या; दोन आठवड्यांचे कर्ज एका आठवड्यात हे पुस्तकातील उदाहरण लिहा.
+
+*📘 Source: Block 2, Unit 5 "MIS and Control Systems" — §5.4–5.5; Block 3, Unit 9 "Building Information Systems" — §9.4*
+
+## Q4. What do you understand by feasibility studies ? What are the three major areas of feasibility, which are addressed in system analysis ? (प्रकल्प जमेल का, परवडेल का आणि लोक स्वीकारतील का) [20 marks]
+
+> **In short:** A feasibility study checks whether a proposed system is possible and worthwhile before money is spent. Its three areas are technical, economic and organisational feasibility.
+
+### Introduction
+
+A new information system needs money, time and people. If the idea is weak, all this is wasted. So a wise firm checks the idea first. This check is the feasibility study.
+
+### Meaning of a feasibility study (पैसा लावण्याआधी प्रकल्प शक्य व फायदेशीर आहे का याची तपासणी)
+
+A **feasibility study** examines whether a proposed system can be built, can pay for itself and will be accepted by its users. It compares different solutions and suggests the best one.
+
+It is done in the **analysis phase** of the **SDLC** (प्रणाली उभारण्याच्या गरजेपासून देखभालीपर्यंतच्या पायऱ्या). In the older life cycle of four steps, it is part of Initiation. Users take a high part in it, because they know the problem.
+
+**Why it is needed:**
+
+1. It stops a weak project early.
+2. It shows the real cost and benefit to top management.
+3. It helps to choose among different solutions.
+4. It finds risks in time.
+
+### The three major areas (तपासणीच्या तीन बाजू)
+
+```mermaid
+flowchart TD
+    A["Feasibility study"] --> B["Technical"]
+    A --> C["Economic"]
+    A --> D["Organisational"]
+    B --> E["Can we build it?"]
+    C --> F["Is it worth it?"]
+    D --> G["Will people accept it?"]
+```
+
+*Figure: Three major areas of feasibility (draw this in the exam)*
+
+### 1. Technical feasibility (लागणारे तंत्र आणि कौशल्य आहे का)
+
+It checks whether the solution can work with available technology.
+
+- Is the needed hardware and software available?
+- Can the present computers be used or upgraded?
+- Do the staff or the vendor have the skill?
+- Can the system handle more users later?
+
+*Example:* a village branch with poor internet cannot use a system that needs a fast link all day.
+
+### 2. Economic feasibility (फायदा खर्चापेक्षा जास्त आहे का)
+
+It compares costs with benefits.
+
+- **Costs:** hardware, software, training, staff and yearly maintenance.
+- **Tangible benefits** (रुपयांत मोजता येणारे फायदे): lower salary cost, less stock, fewer errors.
+- **Intangible benefits** (जाणवणारे, पण रुपयांत न मोजता येणारे फायदे): happy customers, better decisions.
+
+*Numerical example (hypothetical).* A trader plans a stock system:
+
+| Item | Amount (₹) |
 |---|---|
-| One-time cost (software, hardware, training) | 50 |
-| Annual net savings after running cost (less paperwork, fewer defaults) | 20 |
-| **Payback period = 50 ÷ 20** | **2.5 years** |
+| Cost at the start | 6,00,000 |
+| Yearly saving | 2,40,000 |
+| Yearly running cost | 60,000 |
+| Net yearly benefit: 2,40,000 − 60,000 | 1,80,000 |
 
-> **Payback period = Initial investment ÷ Annual net cash saving.** If the bank's limit is 3 years, the project passes the economic test. It must still pass the technical and organisational tests.
+*Table: Figures for economic feasibility*
 
-> **Example:** When Indian **Regional Rural Banks** moved to **Core Banking Solutions**, technology was available and costs were justified, but success depended on **training rural staff** and winning their acceptance – the organisational test. This shows why all three areas must be checked together.
+**Payback period** (लावलेला पैसा परत मिळायला लागणारा काळ) = 6,00,000 ÷ 1,80,000 = **3.33 years**, or about 3 years 4 months. If the system will be useful for six years, the project is economically feasible.
+
+### 3. Organisational feasibility (संस्थेतील माणसे आणि पद्धती यांना ते झेपेल का)
+
+It checks whether the system suits the people and working methods of the firm. Many books call it operational feasibility (addition).
+
+- Does top management support the project?
+- Will employees accept the change, or fear for their jobs?
+- Does it fit the firm's rules and culture?
+- Can it be completed in the available **time**?
+
+*Example:* a good attendance system fails if the workers' union was never consulted.
+
+### The three areas compared
+
+| Area | Main question | Who can answer best | If ignored |
+|---|---|---|---|
+| Technical | Can it be done? | IT staff, vendor | The system does not work |
+| Economic | Is it worth the money? | Finance manager | Money is lost |
+| Organisational | Will it be used? | Users, managers | The system lies unused |
+
+*Table: Comparison of the three areas*
+
+All three must be satisfied. A "no" in any one area is enough to change or stop the project.
+
+### Steps and result
+
+1. Define the problem and the needs.
+2. List two or three possible solutions.
+3. Check each solution in the three areas.
+4. Prepare a report with a clear recommendation.
+
+Management may then accept the project, change it, or drop it. After approval, the **functional specification** (प्रणाली कोणकोणती कामे करेल याचे वर्णन) of the chosen solution is written.
+
+### Example
+
+*(Hypothetical)* A milk union in Ahilyanagar wants automatic fat-testing machines at 50 centres, linked to the head office.
+
+- *Technical:* the machines are available, but 8 centres have weak internet. The solution is to store data and send it at night.
+- *Economic:* the cost is ₹40 lakh, and the net yearly saving is ₹10 lakh. Payback is 40 ÷ 10 = 4 years.
+- *Organisational:* farmers welcome a printed slip, but operators need two days of training.
+
+The report recommends starting with 10 centres and then expanding.
 
 ### Conclusion
-A project should go ahead only if it passes **all three tests**. A technically brilliant system that users reject, or a popular one that costs more than it saves, fails. A good feasibility study saves money, time and later embarrassment.
 
-> **मराठीत समजून घ्या:** व्यवहार्यता अभ्यास म्हणजे मोठा खर्च करण्यापूर्वी "ही प्रणाली खरंच शक्य आहे का आणि फायद्याची आहे का?" हे तपासणे – जसे घर बांधण्यापूर्वी जमीन, पैसा आणि घरच्यांची संमती तपासतो.
-> तीन कसोट्या: तांत्रिक (आवश्यक संगणक, सॉफ्टवेअर व कुशल माणसे आहेत का?), आर्थिक (खर्चापेक्षा फायदा जास्त आहे का?) आणि संघटनात्मक (कर्मचारी ती प्रणाली स्वीकारून वापरतील का?).
-> गणिताचा अर्थ: बँकेचा एकदाच होणारा खर्च ₹50 लाख आणि दरवर्षी ₹20 लाखांची बचत. 50 ला 20 ने भागले की 2.5 वर्षे येतात – म्हणजे अडीच वर्षांत गुंतवलेला पैसा परत मिळतो. बँकेची मर्यादा 3 वर्षे असल्याने प्रकल्प आर्थिक कसोटीत पास होतो.
-> तिन्ही कसोट्यांत पास झाला तरच प्रकल्प पुढे न्यायचा; एकातही नापास झाला तर तो थांबवायचा किंवा बदलायचा.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि SDLC मधील go/no-go आकृती काढा. (2) तिन्ही प्रकार प्रश्नरूप शीर्षकांसह (can we build it? / is it worth the cost? / will people use it?) लिहा. (3) Payback चे सूत्र, छोटे गणित आणि RRB चे उदाहरण द्या.
+A feasibility study is a small expense that can save a large loss. It asks three simple questions: can we build it, can we afford it and will people use it? A project should go ahead only when all three answers are positive.
 
-**Source:** Block 3, Unit 10 (10.5.2 Project Initiation and Planning; 10.5.3 Analysis; Table 10.1).
+> **मराठीत समजून घ्या:** शेतात विहीर खोदायची आहे. आधी पाणी लागेल का आणि खोदणारे यंत्र तिथे पोहोचेल का, हे पाहायचे: technical. खर्च किती आणि जादा पिकातून तो किती वर्षांत निघेल: economic. घरातले आणि सामाईक मालकीचे भाऊ तयार आहेत का, पावसाळ्याआधी काम होईल का: organisational. तिन्ही उत्तरे "हो" असतील तरच खोदायला सुरुवात करायची. संगणक प्रणालीची तपासणीही अशीच असते.
 
----
+<!-- -->
 
-## Q5. Explain the concept of programming language and differentiate among HTML, XML and XHTML in detail.
+> **परीक्षेत लिहिताना:**
+>
+> - पुस्तकातील तीन नावे लिहा: technical, economic, organisational. वेळेचा मुद्दा तिसऱ्या भागात येतो.
+> - Economic feasibility मध्ये payback चे छोटे गणित दाखवा: 6,00,000 ÷ 1,80,000 = 3.33 वर्षे.
+> - फक्त खर्च-फायदा लिहून थांबणे ही नेहमीची चूक आहे; तिन्ही बाजूंना सारखी जागा द्या.
+
+*📘 Source: Block 3, Unit 10 "System Analysis and Design" — §10.4, §10.5.3*
+
+## Q5. Explain the concept of programming language and differentiate among HTML, XML and XHTML in detail. (संगणकाला सूचना देण्याची भाषा आणि तीन खुणांच्या भाषांतील फरक) [20 marks]
+
+> **In short:** A programming language gives instructions to a computer. HTML displays data, XML stores and carries data, and XHTML is HTML written under XML's strict rules.
 
 ### Introduction
-**A programming language (संगणकाला सूचना देण्याची भाषा) is an artificial language (मानवनिर्मित कृत्रिम भाषा) used to write the instructions (programs) that tell a computer what to do.**
-Unlike natural languages (माणसांच्या नैसर्गिक भाषा) such as Hindi or English, it has strict rules (काटेकोर नियम). It is the only way we can instruct a computer. Both system software (संगणक चालवणारे सॉफ्टवेअर) and application software (वापरकर्त्याच्या कामासाठीचे सॉफ्टवेअर) are written in such languages.
 
-### Elements of a programming language
-- **Syntax** – grammar rules (व्याकरणाचे नियम).
-- **Semantics** – meaning of each statement (प्रत्येक सूचनेचा अर्थ).
-- **Keywords** (राखीव शब्द) – reserved words such as if-then-else, repeat-until, input, print.
-- **Identifiers** – names of variables and functions.
-- **Variables, constants, expressions, library functions.**
-- **Control structures** (प्रोग्रामचा प्रवाह ठरवणाऱ्या रचना) – **sequence, selection, iteration** (क्रम, निवड, पुनरावृत्ती).
+A computer does nothing on its own. It needs clear instructions in a language that it can follow. Some languages tell it to calculate. Others only mark up text for web pages. This answer explains both.
 
-### Generations of languages
+### Concept of a programming language (संगणकाला सूचना लिहिण्याची नियमबद्ध भाषा)
 
-```mermaid
-flowchart LR
-    A["1GL: machine code 0 and 1"] --> B["2GL: assembly, ADD SUB"]
-    B --> C["3GL: high-level, C COBOL"]
-    C --> D["4GL: SQL, report generators"]
-    D --> E["Object-oriented: Java, C++, Python"]
-```
-*Figure: From machine code to object-oriented languages – easier for humans at each step*
+A **programming language** is an artificial language used to write computer programs. A **program** (काम करण्याच्या सूचनांची क्रमाने यादी) is a set of instructions for one task.
 
-| Generation | Features | Examples |
+Every language has two sides:
+
+- **Syntax** (लिहिण्याचे व्याकरण): the rules for writing.
+- **Semantics** (त्या सूचनेचा अर्थ): the meaning of what is written.
+
+A **compiler** (पूर्ण प्रोग्राम एकदम यंत्रभाषेत बदलणारा) or an **interpreter** (एकेक ओळ बदलून चालवणारा) changes the program into machine language.
+
+| Generation | Feature | Example |
 |---|---|---|
-| **1GL** – Machine | Binary 0s and 1s; machine-dependent (विशिष्ट यंत्रावरच चालणारी) | Each processor's instruction set |
-| **2GL** – Assembly | Mnemonics (लक्षात राहणारे छोटे संकेत-शब्द); machine-dependent | Assembly |
-| **3GL** – High-level | English-like, procedural (कसे करायचे ते टप्प्याटप्प्याने सांगणारी), machine-independent | FORTRAN, COBOL, BASIC, Pascal, C |
-| **4GL** | Non-procedural (फक्त काय हवे ते सांगणारी); say *what* output is wanted | SQL, RPG, report generators |
-| **Object-oriented** | Data and functions in **objects**; inheritance (गुणधर्मांचा वारसा), reuse (पुनर्वापर) | Java, C++, Smalltalk, Python |
+| 1. Machine language | Only 0 and 1 | Binary code |
+| 2. Assembly language | Short codes such as ADD | Assembly |
+| 3. High-level language | English-like statements | C, COBOL, BASIC |
+| 4. Fourth generation | States what is wanted, not how | SQL |
+| Object oriented | Data and functions kept together | Java, C++ |
 
-High-level code must be translated into machine code by a **compiler** (संपूर्ण प्रोग्राम एकदम भाषांतरित करणारा) or **interpreter** (ओळ-ओळ भाषांतर करून चालवणारा).
-**Markup languages** (मजकुराची रचना खुणांनी दाखवणाऱ्या भाषा) such as HTML and XML are not programming languages in the strict sense. They hold no logic; they use **tags** (खुणा) to describe structure or meaning.
+*Table: Development of programming languages*
 
-### HTML, XML and XHTML
-- **HTML (HyperText Markup Language)** – built to **display** (दाखवणे) web pages in any browser. A subset of **SGML**. "Hypertext" means links to other places or documents. Uses predefined **tags** and **attributes**; skeleton `<HTML><HEAD><TITLE>…</TITLE></HEAD><BODY>…</BODY></HTML>`, saved as .htm or .html. The IGNOU text dates it to **1989**; the latest version is **HTML5**.
-- **XML (eXtensible Markup Language)** – built to **store and transport data** (माहिती साठवणे व वाहून नेणे), not to display it. Users make their own **self-describing tags** (स्वतःचा अर्थ सांगणारे टॅग). Platform-independent (कोणत्याही संगणक-प्रणालीवर चालणारे): data from a SQL database can be turned into XML and shared with other programs and devices.
-- **XHTML (eXtensible HTML)** – HTML rewritten to obey **XML's strict rules**, developed by the **W3C**. A bridge between HTML and XML that suits many net devices.
+### Markup languages (मजकुराला खुणा लावणाऱ्या भाषा)
+
+A **markup language** uses **tags** (मजकूर कसा समजायचा ते सांगणाऱ्या खुणा) to describe text. HTML, XML and XHTML are markup languages. They do not calculate, so they are not programming languages in the strict sense.
 
 ```mermaid
-timeline
-    title Markup languages over time
-    1989 : HTML idea - Tim Berners-Lee web proposal
-    1998 : XML 1.0 - W3C Recommendation
-    2000 : XHTML 1.0 - HTML as XML
-    2014 : HTML5 - W3C Recommendation
+flowchart TD
+    A["SGML: parent standard"] --> B["HTML: display"]
+    A --> C["XML: carry data"]
+    B --> D["XHTML: strict HTML"]
+    C --> D
 ```
-*Figure: Timeline of HTML, XML and XHTML*
+
+*Figure: Relation of HTML, XML and XHTML (draw this in the exam)*
+
+**1. HTML, HyperText Markup Language** (वेब पान कसे दिसेल ते सांगणारी भाषा). It is used to make web pages. Its tags are fixed, such as `<P>` for a paragraph and `<B>` for bold. *Hypertext* means links that take the reader to another page. Small mistakes do not stop the page. The book calls HTML5 the latest version.
+
+```html
+<P>Milk rate is <B>40</B> rupees
+```
+
+**2. XML, eXtensible Markup Language** (माहिती साठवून दुसऱ्या प्रणालीकडे नेणारी भाषा). It came in the late 1990s. It stores and carries data between systems. The user makes his own tags, so the tag tells the meaning of the data. XML does not decide how the data looks. It does not replace HTML; it supports it.
+
+```xml
+<milk>
+  <type>Cow</type>
+  <rate>40</rate>
+</milk>
+```
+
+**3. XHTML, eXtensible HyperText Markup Language** (XML च्या कडक नियमांत लिहिलेले HTML). The World Wide Web Consortium (W3C) developed it. It is a mix of HTML and XML. It uses HTML tags but follows XML's strict rules. This helps pages to work on many kinds of devices.
+
+```html
+<p>Milk rate is <b>40</b> rupees</p>
+```
+
+Compare the first and third codes. In XHTML the tags are in small letters, and the paragraph is closed.
+
+### Detailed difference among HTML, XML and XHTML (तिन्हींतील मुद्देनिहाय फरक)
 
 | Basis | HTML | XML | XHTML |
 |---|---|---|---|
-| Purpose | **Display** data | **Store and carry** data | Display, in well-formed XML form |
-| Tags | **Predefined** | **User-defined** | HTML's predefined tags |
-| Focus | How data **looks** | What data **is** | Looks, with strict structure |
-| Strictness | **Lenient** (सैल) | **Strict** – well-formed (नियमांनुसार अचूक रचलेले) | **Strict** – XML rules |
-| Case | Not case-sensitive (लहान-मोठ्या अक्षरांत फरक नाही) | Case-sensitive (लहान-मोठ्या अक्षरांत फरक) | **Lower-case** tags |
-| Closing tags | Some optional (`<p>`, `<br>`) | Every element closes | Every element closes, e.g. `<br />` |
-| Nesting | Errors tolerated | Proper nesting (टॅग एकात एक योग्य क्रमाने) compulsory | Proper nesting compulsory |
-| Root element | Not strictly needed | Exactly **one root** | `<html>` root with DOCTYPE and namespace |
-| Example use | Web pages | Data exchange, config files, feeds | Pages for varied devices |
+| Main purpose | Displays data | Stores and carries data | Displays data with strict rules |
+| Tags | Fixed | Made by the user | Fixed HTML tags |
+| Closing tags | Some may be left out | Always needed | Always needed |
+| Capital and small letters | Not important | Important; `<Rate>` and `<rate>` differ | Tags in small letters only |
+| Attribute values | Quotes may be left out | Quotes needed | Quotes needed |
+| Wrong order of tags | Browser usually adjusts | Error | Error |
+| Origin | Part of SGML | Simpler form of SGML | HTML and XML together |
+| File extension | .htm or .html | .xml | .xhtml or .html |
+| Use | College website | Sending invoice data | Pages for varied devices |
 
-*Table: HTML vs. XML vs. XHTML*
+*Table: HTML, XML and XHTML compared*
 
-> **Example:** India's **Ministry of Corporate Affairs** requires certain companies to file financial statements (वित्तीय विवरणपत्रे) in **XBRL**, a reporting language built on **XML**. Each figure carries a tag such as "Revenue", so regulators' (नियामक संस्थांचे) computers can read and compare thousands of balance sheets (ताळेबंद) automatically. The same data shown on the company's website would use HTML.
+### Example
+
+*(Hypothetical)* A dairy uses all three. The public page with a photo and today's rate is in HTML. Every night the dairy sends 5,000 collection records to its bank as an XML file. The bank's program understands the tags `<farmer>` and `<amount>` and pays each farmer. A page for many kinds of small devices is written in XHTML, so that every device reads it in the same way.
 
 ### Conclusion
-A programming language is the tool for giving instructions to a computer, and languages have evolved from machine code to object-oriented forms. Among markup languages, **HTML presents data, XML describes and transports data, and XHTML is HTML written to XML's stricter rules** – a bridge between the two.
 
-> **मराठीत समजून घ्या:** प्रोग्रामिंग भाषा म्हणजे संगणकाला "काय करायचे" हे सांगण्याची कृत्रिम भाषा. मराठी-इंग्रजीसारखी ती लवचिक नसते; तिचे व्याकरण (syntax) काटेकोर असते.
-> भाषा पिढ्यांनुसार सोप्या होत गेल्या: आधी फक्त 0 आणि 1, मग छोटे संकेत-शब्द, मग इंग्रजीसारख्या भाषा (C, COBOL), मग SQL सारख्या "फक्त काय हवे ते सांगा" भाषा, आणि आता Java, Python सारख्या वस्तू-आधारित भाषा.
-> HTML, XML, XHTML या खुणांच्या (tag) भाषा आहेत: HTML माहिती कशी दिसेल ते ठरवते, XML माहिती काय आहे ते सांगते आणि ती साठवून पाठवते, तर XHTML म्हणजे XML च्या कडक नियमांनी लिहिलेले HTML.
-> उदाहरण: दुकानाच्या पाटीवर किंमत सुंदर अक्षरांत लिहिणे म्हणजे HTML; आणि हिशोबवहीत "वस्तू – नग – किंमत" असे स्तंभ करून नोंद ठेवणे म्हणजे XML.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, घटक (syntax, keywords इ.) आणि पाच पिढ्यांचा तक्ता लिहा. (2) HTML, XML, XHTML प्रत्येकी दोन ओळी आणि मग तुलनात्मक तक्ता द्या. (3) XBRL चे उदाहरण देऊन निष्कर्ष लिहा.
+A programming language tells the computer what to do, while a markup language describes text or data. Remember one line: HTML shows, XML carries, and XHTML shows with discipline.
 
-**Source:** Block 1, Unit 3 (3.4.1 Programming Languages); Block 3, Unit 11 (11.1 Introduction; 11.3 Programming Vocabulary; 11.7 Overview and Features of HTML, XML and XHTML).
+> **मराठीत समजून घ्या:** स्वयंपाकाची कृती म्हणजे programming language: आधी हे कर, मग ते कर. आता लग्नाची पत्रिका पाहा. तिची सजावट, मोठी अक्षरे आणि रंग म्हणजे HTML. आहेराच्या वहीतील "नाव, गाव, रक्कम" असे आपण आखलेले रकाने म्हणजे XML; दिसणे महत्त्वाचे नाही, माहिती महत्त्वाची. आणि सुंदर पत्रिका पण शुद्धलेखनाचे कडक नियम पाळून छापलेली, ती XHTML.
 
----
+<!-- -->
 
-## Q6. Define artificial intelligence and discuss some of its current popular applications.
+> **परीक्षेत लिहिताना:**
+>
+> - Programming language चा अर्थ आणि पिढ्या थोडक्यात लिहा; "in detail" हे शब्द फरकासाठी आहेत, म्हणून तक्ता मोठा काढा.
+> - प्रत्येक भाषेचे दोन ओळींचे code उदाहरण द्या.
+> - XML ने HTML ची जागा घेतली असे लिहिणे ही नेहमीची चूक आहे; दोघांची कामे वेगळी आहेत.
+
+*📘 Source: Block 3, Unit 11 "Computer Programming and Languages" — §11.3, §11.7; Block 1, Unit 3 "Computer Software" — §3.4.1*
+
+## Q6. Define artificial intelligence and discuss some of its current popular applications. (यंत्राला विचार करायला लावणारे शास्त्र आणि त्याचे आजचे उपयोग) [20 marks]
+
+> **In short:** Artificial intelligence makes machines do work that needs human-like thinking. It is used in language, vision, health, finance, farming, e-commerce and many other fields.
 
 ### Introduction
-**Artificial intelligence (AI) (कृत्रिम बुद्धिमत्ता) is the branch of computer science (संगणकशास्त्र) that builds machines able to solve problems in ways we would call "intelligent" if a human did them.**
-- **John McCarthy**, who coined the term: intelligence is "the computational part of the ability to achieve goals in the world."
-- **Patterson:** AI creates systems that **learn** (शिकणे), **reason** (तर्क करणे), understand **natural language** (माणसांची बोलीभाषा) or **perceive a visual scene** (दृश्य ओळखणे).
-- **Konar:** AI simulates human intelligence so that a machine can pick and use the **right knowledge** at each step of a problem.
 
-AI is meant to **augment** (क्षमता वाढवणे), not replace, human ability – adding speed, precision (अचूकता) and scale.
+Ordinary programs only follow fixed steps. But some problems need judgment, such as reading handwriting or finding a disease. Scientists wanted machines to solve such problems also. This wish led to artificial intelligence.
+
+### Definition of artificial intelligence (यंत्राला माणसासारखा विचार व निर्णय करता येणे)
+
+"Artificial" means not natural, and "intelligence" means quick understanding. So **artificial intelligence, AI**, is the ability of a machine to do work that would need intelligence if a person did it.
+
+- **John McCarthy**, who first used the term, said: "Intelligence is the computational part of the ability to achieve goals in the world."
+- **Patterson** calls AI a branch of computer science. It creates systems that learn, reason, understand language and understand what they see.
+- **Konar** calls AI the simulation of human intelligence on a machine, so that it uses the right knowledge at each step of a problem.
+
+The book adds one important point. AI **augments** (माणसाला बाजूला न सारता त्याची क्षमता वाढवणे) human ability; it does not replace people.
+
+### How AI works (पाहणे, विचार करणे आणि कृती करणे)
 
 ```mermaid
 flowchart TD
-    AI["AI techniques"] --> E["Expert systems"]
-    AI --> N["Neural networks"]
-    AI --> G["Genetic algorithms"]
-    AI --> F["Fuzzy logic"]
-    AI --> M["Machine learning and deep learning"]
+    A["1. Observe: collect facts"] --> B["2. Reason: draw conclusions"]
+    B --> C["3. Act: give result"]
 ```
-*Figure: Main techniques of AI (draw as a tree in the exam)*
 
-### Current popular applications
+*Figure: Three steps of an AI system (draw this in the exam)*
 
-```mermaid
-mindmap
-  root(("AI applications"))
-    Banking
-      Fraud detection
-      Credit scoring
-      Chatbots
-      Algo trading
-    Healthcare
-      Scan reading
-      Early warning
-      Robotic surgery
-    Language
-      Voice assistants
-      Translation
-      Generative AI
-    Vision
-      Face recognition
-      Quality inspection
-    Business
-      Recommendations
-      Scheduling
-      Cyber security
-    Others
-      Self-driving cars
-      Agri-robotics
-      Chess - Deep Blue
-```
-*Figure: Mind map of AI applications by sector*
+Main tools are **expert systems** (तज्ज्ञाचे नियम साठवून सल्ला देणारी प्रणाली), **neural networks** (मेंदूतील पेशींच्या जोडणीसारखी गणिती रचना), fuzzy logic, genetic algorithms and machine learning.
 
-1. **Finance and banking** – **fraud detection** (फसवणूक ओळखणे) on cards, fast **credit scoring** (कर्जदाराची पत ठरवणे), chatbots, algorithmic trading (संगणकाद्वारे आपोआप शेअर-व्यवहार), robo-advisory (संगणकाकडून गुंतवणूक सल्ला).
-2. **Healthcare** – faster diagnosis (रोगनिदान) from CT and MRI images, early warning when a patient worsens, robot-assisted surgery.
-3. **Natural language processing (मानवी भाषा समजून घेणे)** – speech recognition (आवाज ओळखणे), **voice assistants**, machine translation, grammar checking.
-4. **Computer vision (संगणकाला चित्र पाहून ओळखता येणे)** – **face recognition** in phones and banks, handwriting reading, baggage and factory inspection.
-5. **Expert systems (तज्ज्ञाचे ज्ञान साठवलेली प्रणाली)** – medical and pathology diagnosis, weather forecasting, customer help desks.
-6. **E-commerce and social media** – **product recommendations** (वस्तू सुचवणे), personalised pages, trend and hashtag analysis.
-7. **Automotive** – in-car assistants and **self-driving cars**.
-8. **Robotics** – humanoid robots such as Sophia that learn from experience.
-9. **Agriculture** – agri-robots, soil and crop monitoring, predictions for farmers.
-10. **Data security** – spotting software bugs and **cyber-attacks** (संगणकीय हल्ले).
-11. **Scheduling and planning (वेळापत्रक व नियोजन)** – timetables, factory schedules, airline rerouting, logistics.
-12. **Intelligent control** – fuzzy-logic (अंदाजे, मध्यम मूल्यांवर चालणारे तर्कशास्त्र) and neural controllers in plants.
-13. **Game playing** – IBM's **Deep Blue** beat world champion **Garry Kasparov** (1997).
-14. **Generative AI** – tools such as ChatGPT that draft text and answer questions *(a current development beyond the course material)*.
+### Current popular applications (आज AI कुठे कुठे वापरली जाते)
 
-> **Data point:** In March 2024 the Union Cabinet approved the **IndiaAI Mission** with an outlay (तरतूद) of about **₹10,372 crore** over five years (PIB, Government of India) to build computing capacity, datasets (माहितीसंच) and AI start-ups. The IGNOU unit itself quotes a forecast that by 2030 **around 70% of businesses** will use at least one type of AI.
+**Group A: Thinking and language**
+
+1. **Virtual assistants and speech recognition.** The machine understands spoken words and replies. *Example:* Alexa.
+2. **Natural language processing** (माणसाची रोजची भाषा संगणकाला कळणे). It is used in translation and grammar checking.
+3. **Computer vision** (चित्रातील वस्तू व चेहरे ओळखणे). It is used in face recognition, reading handwriting and checking factory products.
+4. **Game playing.** IBM's Deep Blue defeated the chess champion Garry Kasparov in 1997.
+
+**Group B: Control and planning**
+
+5. **Intelligent control.** AI helps to control machines and plants.
+6. **Scheduling.** It prepares timetables, factory plans and airline routes.
+7. **Robotics.** Robots do assembly, cleaning and dangerous work.
+
+**Group C: Sector applications**
+
+| Field | Use of AI |
+|---|---|
+| Healthcare | Reads scans, helps in diagnosis, gives early warning |
+| Finance | Finds fraud, gives credit scores, runs chatbots |
+| E-commerce | Suggests products to each customer |
+| Agriculture | Watches crops and soil, farm robots |
+| Automobiles | Voice assistants, work on self-driving cars |
+| Data security | Finds software errors and cyber attacks |
+| Social media | Manages profiles and finds trends |
+
+*Table: AI in different sectors*
+
+**Newest application: generative AI** (नवा मजकूर, चित्रे तयार करणारी AI). It writes text, makes pictures and writes computer code. ChatGPT is a well-known example (not in the IGNOU book — addition).
+
+**Indian examples** (addition): DigiYatra uses face recognition at airports. AskDISHA answers railway passengers. Bhashini translates between Indian languages.
+
+### Benefits and limits
+
+| Benefits | Limits |
+|---|---|
+| Fast and works all day | High cost of data and machines |
+| Finds hidden patterns | Wrong or unfair results from poor data |
+| Reduces routine work | Fear of job loss |
+| Supports better decisions | Privacy and responsibility questions |
+
+*Table: Benefits and limits of AI (limits are an addition)*
+
+So a person must check important results.
+
+### Example
+
+*(Hypothetical)* A bank in Nagpur gets 2,00,000 card payments a day. No officer can check each one. An AI system learns the normal habits of each customer. One night it finds a payment of ₹80,000 from another country on a card that is normally used only in Nagpur. It stops the payment and sends an alert. An officer calls the customer, who says he did not make it. AI found the case, and the human confirmed it.
 
 ### Conclusion
-AI has moved from chess and theorem proving into **almost every industry** – banking, health, retail, transport and farming. For managers its value lies in **automating routine judgements and supporting complex decisions** (रोजचे निर्णय आपोआप करणे व गुंतागुंतीच्या निर्णयांना मदत). Its growth also calls for care about bias (पक्षपात), privacy (खासगीपणा) and jobs (रोजगार).
 
-> **मराठीत समजून घ्या:** कृत्रिम बुद्धिमत्ता म्हणजे संगणकाला माणसासारखे शिकणे, विचार करणे, भाषा समजणे आणि चित्र ओळखणे शिकवणे. तिचा उद्देश माणसाची जागा घेणे नव्हे, तर त्याचे काम अधिक वेगवान व अचूक करणे.
-> आज ती सगळीकडे आहे: बँकेत फसवणूक ओळखणे व कर्जाची पत ठरवणे, दवाखान्यात स्कॅन वाचणे, मोबाईलमध्ये आवाजाने आदेश व चेहरा ओळखणे, ऑनलाइन दुकानात वस्तू सुचवणे, शेतीत पिकांची पाहणी आणि सायबर हल्ले रोखणे.
-> उदाहरण: तुमच्या कार्डवरून रात्री अचानक दुसऱ्या शहरात मोठी खरेदी झाली तर बँक लगेच SMS पाठवते – AI ने तुमच्या नेहमीच्या सवयीशी तुलना करून ते ओळखलेले असते.
-> पण AI मधील पक्षपात, खासगी माहितीची सुरक्षा आणि नोकऱ्यांवरील परिणाम याकडे लक्ष द्यावे लागते.
-> **परीक्षेत लिहिताना:** (1) McCarthy, Patterson, Konar यांच्या व्याख्या आणि AI तंत्रांची झाड-आकृती द्या. (2) क्षेत्रानुसार किमान 10 उपयोग उदाहरणांसह लिहा. (3) IndiaAI Mission चा आकडा आणि जबाबदार वापराचा मुद्दा लिहून निष्कर्ष द्या.
+AI makes machines observe, reason and act in a human-like way. Its uses now reach from phones to farms and hospitals. It gives speed and accuracy, but the final responsibility must stay with people.
 
-**Source:** Block 4, Unit 14 (14.3 Artificial Intelligence; 14.3.3 Applications of AI); Unit 15 (15.8 Machine Learning).
+> **मराठीत समजून घ्या:** अनुभवी शेतकरी पानाचा रंग पाहूनच रोग ओळखतो, कारण त्याने हजारो पाने पाहिली आहेत. AI ला अशीच हजारो पानांची चित्रे दाखवली जातात आणि मग ती नव्या पानाचा फोटो पाहून रोग सांगते. बँकेत संशयास्पद व्यवहार, दवाखान्यात एक्स-रे आणि ऑनलाइन दुकानात आवडीची वस्तू हीच पद्धत ओळखते. पण फवारणी करायची की नाही, हा अंतिम निर्णय शेतकऱ्याचाच.
 
----
+<!-- -->
 
-## Q7. Write short notes on the following:
+> **परीक्षेत लिहिताना:**
+>
+> - McCarthy, Patterson आणि Konar यांपैकी किमान दोन व्याख्या नावासह लिहा.
+> - उपयोगांची लांब यादी न करता तीन गट करा आणि प्रत्येकाला एक ओळ स्पष्टीकरण द्या; "discuss" म्हणजे फक्त नावे पुरत नाहीत.
+> - AI माणसाची जागा घेते असे लिहू नका; पुस्तकाचा शब्द "augments" वापरा.
 
-### (a) Machine learning
-**Machine learning (ML) (यंत्राचे स्वतः शिकणे) is the branch of AI in which machines learn from data, find patterns (नियमितता) and improve on their own, without being programmed for every case.**
-- **Purpose:** ML algorithms use data from inside and outside the firm to **identify patterns, find insights and make predictions** (नवे निष्कर्ष काढणे व भाकीत करणे).
-- **Deep learning** (सखोल शिक्षण) – a branch of ML using **multi-layer neural networks** (मेंदूसारखी अनेक थरांची जाळी). Ordinary ML usually needs human review; deep learning checks and improves its own accuracy over time.
+*📘 Source: Block 4, Unit 14 "Artificial Intelligence Application in Decision Making" — §14.1–14.3*
+
+## Q7. Write short notes on the following : (a) Machine learning (b) Python (c) Chat GPT (तिन्ही टिपा लिहायच्या: शिकणारे यंत्र, सोपी भाषा, बोलणारी AI) [20 marks]
+
+> **In short:** Machine learning learns from examples. Python is a simple language often used to build it. ChatGPT is a chatbot trained in this way on a huge amount of text.
+
+### (a) Machine learning (नियम न सांगता यंत्र उदाहरणांवरून शिकणे)
+
+**Meaning.** Machine learning (ML) is a branch of AI. The computer learns from data and improves, without a new program for each situation.
 
 ```mermaid
-flowchart LR
-    A["Data"] --> B["Information base"]
-    B --> C["Knowledge base"]
-    C --> D["Wisdom for decisions"]
+flowchart TD
+    A["1. Collect data"] --> B["2. Train the model"]
+    B --> C["3. Test it"]
+    C --> D["4. Predict"]
+    D --> E["5. Improve"]
 ```
-*Figure: How ML turns data into decisions*
 
-- **Business uses:**
-  - **big-data** (प्रचंड प्रमाणातील माहिती) management;
-  - smart **IoT** devices – wearables, drones, self-driving cars;
-  - personalised search, voice assistants, recommendations;
-  - banking – **fraud detection**, credit scoring, cyber-threat alerts;
-  - manufacturing – scheduling, root-cause analysis (समस्येचे मूळ कारण शोधणे), inventory (मालसाठा);
-  - healthcare – e.g. **Infervision**'s AI reads CT scans for early lung-cancer signs.
+*Figure: How a machine learns (draw this in the exam)*
 
-> **Example:** When a bank's app flags an unusual card payment within seconds, an ML model has compared it with the customer's past pattern.
+**Three types** (addition).
 
-*Takeaway: ML lets systems get smarter with experience, turning raw data into predictions.*
+1. **Supervised:** examples come with the right answers. *Use:* loan risk.
+2. **Unsupervised:** the machine finds groups itself. *Use:* types of customers.
+3. **Reinforcement** (बरोबर कृतीला बक्षीस, चुकीला दंड): it learns by trial and reward. *Use:* games and robots.
 
-> **मराठीत समजून घ्या:** मशीन लर्निंग म्हणजे संगणकासाठी प्रत्येक गोष्टीचा नियम न लिहिता, जुन्या माहितीतून त्याने स्वतः नियमितता शोधून शिकणे आणि पुढचे भाकीत करणे. डीप लर्निंग हा त्याचाच प्रगत प्रकार आहे, जो अनेक थरांच्या जाळ्यांनी स्वतःची अचूकता सुधारतो.
-> उदाहरण: अनुभवी शेतकरी अनेक वर्षांचे हवामान पाहून पावसाचा अंदाज बांधतो; ML हेच काम प्रचंड माहितीवरून काही सेकंदांत करते.
-> उपयोग: बँकेतील फसवणूक ओळखणे, ऑनलाइन खरेदीतील सुचवण्या, कारखान्याचे वेळापत्रक आणि CT स्कॅनमधून कर्करोगाची लवकर ओळख.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि Data → Information → Knowledge → Wisdom आकृती द्या. (2) Deep learning चा फरक आणि 4–5 उपयोग लिहा.
+**Deep learning** (अनेक थरांच्या जाळ्याने स्वतः बारकावे शिकणे) is a part of ML. It uses neural networks with many layers. It is used for faces and speech.
 
-**Source:** Block 4, Unit 15 (15.8 Machine Learning, Big Data and Data Analytics).
+**Three areas of advantage in the book.** Managing big data, making smart devices, and giving a better experience to each consumer.
 
-### (b) Python
-**Python is a high-level (माणसाला समजायला सोपी), general-purpose (अनेक कामांसाठी उपयोगी) programming language known for its simple, readable style.**
-- **Origin:** developed by **Guido van Rossum** in the late 1980s–early 1990s at the National Research Institute for Mathematics and Computer Science, Netherlands. It borrows from ABC, Modula, C, C++, Algol, Smalltalk and Unix shell. It is named after the BBC comedy **"Monty Python's Flying Circus"**.
-- **Features:**
-  - English-like syntax; **indentation** (ओळीच्या सुरुवातीची मोकळी जागा) marks blocks;
-  - **interpreted** – runs line by line;
-  - **dynamically typed** (चलाचा प्रकार आधी ठरवावा लागत नाही);
-  - supports procedural, **object-oriented** and functional styles;
-  - huge standard library (तयार साधनांचा मोठा संग्रह); **open source** and cross-platform (सर्व संगणक-प्रणालींवर चालणारी).
-- **Uses:** with R, Scala and SQL, a leading tool for **data analytics, ML and AI** (माहिती-विश्लेषण, मशीन लर्निंग व कृत्रिम बुद्धिमत्ता) (pandas, NumPy, scikit-learn); also web development, automation (कामे आपोआप करणे) and scientific computing.
-- **For managers:** easy to learn, so finance and marketing analysts can write their own scripts for analysis and reports.
+**Uses in industry.**
 
-> **Data point:** Python has been ranked the **No. 1 language on the TIOBE popularity index (लोकप्रियता निर्देशांक) since 2021** (TIOBE Software).
+- *Banks:* fraud detection and credit scoring.
+- *Factories:* scheduling and finding the root cause of a fault.
+- *Hospitals:* reading medical images.
 
-*Takeaway: Python is the easiest entry point into data analytics and AI for a manager.*
+**Limits.** It needs much good data. Wrong data teaches it wrong things.
 
-> **मराठीत समजून घ्या:** पायथन ही सोपी, इंग्रजीसारखी वाचता येणारी आणि मोफत (ओपन-सोर्स) प्रोग्रामिंग भाषा आहे. गिडो व्हॅन रॉसम यांनी नेदरलँड्समध्ये ती बनवली आणि तिचे नाव एका विनोदी टीव्ही कार्यक्रमावरून ठेवले.
-> यात ओळीच्या सुरुवातीची मोकळी जागा (indentation) रचना ठरवते, ती ओळ-ओळ चालते आणि तयार साधनांचा मोठा संग्रह असल्याने माहिती-विश्लेषण, मशीन लर्निंग व AI साठी ती सर्वात लोकप्रिय आहे.
-> उदाहरण: बँकेतील एखादा अधिकारी दर महिन्याचा थकबाकी अहवाल Excel मध्ये हाताने बनवण्याऐवजी छोटा पायथन प्रोग्राम लिहून काही सेकंदांत तयार करू शकतो.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, मूळ (Guido van Rossum) आणि 5 वैशिष्ट्ये लिहा. (2) उपयोग, व्यवस्थापकाला होणारा फायदा आणि TIOBE क्रमांक लिहा.
+**Example** *(hypothetical)*. A bank gives the computer 50,000 old loan records, marked "repaid" or "not repaid". It finds the pattern and gives each new applicant a risk score. The officer takes the final decision.
 
-**Source:** Block 1, Unit 3 (3.4.1 Programming Languages – Python); Block 3, Unit 11 (11.1); Block 4, Unit 15 (15.8, analytics tools).
+**Takeaway:** in ML we give examples, and the machine finds the rule.
 
-### (c) ChatGPT
-**ChatGPT is an AI chatbot (संवाद साधणारा AI प्रोग्राम) developed by OpenAI and released to the public in November 2022.**
-- **GPT** = **Generative Pre-trained Transformer**, a type of **large language model (LLM)** (प्रचंड मजकुरावर प्रशिक्षित भाषा-प्रारूप). It is a deep-learning neural network trained on huge volumes of text to predict (पुढचा शब्द ओळखणे) and generate (नवा मजकूर तयार करणे) language, then refined with **human feedback** (माणसांनी दिलेला अभिप्राय) to answer helpfully.
-- **What it does:** answers questions in plain language; drafts e-mails, reports and code; summarises (सारांश) and translates (भाषांतर); brainstorms (कल्पना सुचवणे); acts as a virtual assistant.
-- **Business uses:** customer-support chat, marketing copy (जाहिरातीचा मजकूर), first drafts, coding help, training and knowledge search, data-analysis support.
-- **Limits and concerns:**
-  - confident but wrong answers (**"hallucinations"**);
-  - a knowledge **cut-off date** (ज्ञानाची अंतिम तारीख);
-  - possible **bias** (पक्षपात);
-  - **data privacy** (माहितीची गोपनीयता) when company data is entered;
-  - copyright (स्वामित्व हक्क) and academic-integrity (शैक्षणिक प्रामाणिकपणा) issues; over-dependence (अतिअवलंबित्व).
+*📘 Source: Block 4, Unit 15 "Emerging Trends in IT" — §15.8*
 
-  So **human review** (माणसाने तपासणे) and clear usage policies are needed.
+### (b) Python (सोपी, इंग्रजीसारखी आणि मोफत प्रोग्रामिंग भाषा)
 
-> **Data point:** ChatGPT reached an estimated **100 million users within about two months** of launch – then the fastest-growing consumer app ever (UBS study, February 2023).
+**Meaning.** Python is a high-level, general-purpose programming language. **Guido van Rossum** created it in the late 1980s and early 1990s at CWI, a research institute in the Netherlands. It was first released in 1991 (addition). It took ideas from ABC, C, C++ and other languages. The name comes from the comedy show "Monty Python's Flying Circus", not from the snake.
 
-*Takeaway: ChatGPT applies the course's AI ideas – natural language understanding, neural networks and deep learning – in a generative form; it is a powerful assistant, not a replacement for judgement.*
+**Features** (addition).
 
-> **मराठीत समजून घ्या:** ChatGPT हा OpenAI कंपनीचा, नोव्हेंबर 2022 मध्ये आलेला संवाद साधणारा AI प्रोग्राम आहे. प्रचंड मजकूर वाचून तो पुढचा शब्द ओळखायला शिकला आहे, म्हणून तो प्रश्नांची उत्तरे, ई-मेल, अहवाल, सारांश आणि भाषांतर तयार करू शकतो.
-> कार्यालयात तो हुशार कारकुनासारखा आहे: पत्राचा पहिला मसुदा पटकन देतो, पण तो तपासून सही करण्याचे काम अधिकाऱ्यालाच करावे लागते.
-> धोके: कधी आत्मविश्वासाने चुकीचे उत्तर देतो, त्याचे ज्ञान एका तारखेपर्यंतच असते, पक्षपात असू शकतो आणि कंपनीची गोपनीय माहिती त्यात टाकणे धोक्याचे असते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि GPT चा पूर्ण अर्थ (Generative Pre-trained Transformer) लिहा. (2) काय करतो, व्यवसायातील उपयोग आणि मर्यादा असे तीन भाग करा. (3) "100 million users in two months" हा आकडा आणि "human review is needed" असा निष्कर्ष द्या.
+1. **Easy to read.** Its commands look like simple English.
+2. **Interpreted** (एकेक ओळ वाचून लगेच चालणारी). It runs line by line, so errors are found quickly.
+3. **Free and open source.** Anyone can use and share it.
+4. **Works on many systems.** It runs on Windows, Linux and macOS.
+5. **Large library** (तयार प्रोग्रामचा साठा). Ready code saves work.
+6. **Object oriented.** It supports classes and objects.
 
-**Source:** Block 4, Unit 14 (14.3 AI – natural language understanding, virtual assistants; 14.5 Neural Networks) and Unit 15 (15.8 Deep Learning). ChatGPT itself is not named in the IGNOU blocks; the product facts above are general knowledge.
+**A small program (example).** Simple interest on ₹50,000 at 8% for 2 years:
+
+```python
+p = 50000
+r = 8
+t = 2
+si = p * r * t / 100
+print("Simple interest:", si)
+```
+
+The answer is 50,000 × 8 × 2 ÷ 100 = **₹8,000**. Python prints 8000.0.
+
+**Uses.** Data analysis, machine learning, websites, automatic reports and study of share prices.
+
+**Limit.** It is slower than C or C++ for very heavy work.
+
+**Takeaway:** Python is easy for a beginner and still powerful for experts.
+
+*📘 Source: Block 1, Unit 3 "Computer Software" — §3.4.1 (features and program are an addition)*
+
+### (c) ChatGPT (प्रश्न विचारला की माणसासारखे लिहून उत्तर देणारी AI)
+
+**Meaning.** ChatGPT is an AI chatbot made by **OpenAI**. It was opened to the public in November 2022. The topic is newer than the IGNOU book, so this note is an addition. GPT means **Generative Pre-trained Transformer**:
+
+- *Generative:* it creates new text.
+- *Pre-trained:* it has already learned from a huge amount of text.
+- *Transformer:* the type of neural network that it uses.
+
+**How it works.** It is based on a **large language model, LLM** (प्रचंड मजकूर वाचून भाषा शिकलेली प्रणाली). It predicts the next word again and again and so forms an answer. The user's question is called a **prompt** (AI ला दिलेली सूचना किंवा प्रश्न).
+
+| Uses for a manager | Risks |
+|---|---|
+| Drafts letters and reports | May give wrong facts confidently |
+| Summarises long papers | May show bias from its training text |
+| Translates and explains | Secret data may leak if typed in |
+| Answers common customer questions | Copyright and copying problems |
+
+*Table: Uses and risks of ChatGPT*
+
+A confident but wrong answer is called a **hallucination** (ठामपणे दिलेले चुकीचे उत्तर).
+
+**Rules for safe use.**
+
+1. Check facts before using them.
+2. Do not enter customer or secret data.
+3. Keep the final decision with a person.
+
+**Example** *(hypothetical)*. A manager asks for a polite letter to a customer whose parcel is late. The draft is ready in seconds. He corrects the date and signs it.
+
+**Takeaway:** ChatGPT is a fast assistant, not a source to trust without checking.
+
+*📘 Source: not in the IGNOU book — addition; related theory: Block 4, Unit 14 "Artificial Intelligence Application in Decision Making" — §14.3*
+
+### Conclusion
+
+The three topics are connected. Machine learning is the method, Python is a language used to write it, and ChatGPT is one famous result. All three save time, but good data and human checking remain necessary.
+
+> **मराठीत समजून घ्या:** लहान मूल शंभर वेळा आंबा पाहते आणि मग पिकलेला आंबा स्वतः ओळखते; machine learning असेच असते. त्या मुलाला शिकवण्यासाठी वापरलेली सोपी भाषा म्हणजे Python. आणि खूप पुस्तके वाचलेला, पटकन पत्र लिहून देणारा पण कधी कधी ठामपणे चुकीचे सांगणारा मुलगा म्हणजे ChatGPT. त्याची मदत घ्यायची, पण सही करण्याआधी पत्र आपण वाचायचे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - या पेपरमध्ये तिन्ही टिपा लिहाव्याच लागतात; प्रत्येकीला साधारण ११ मिनिटे द्या.
+> - ML ची पायऱ्यांची आकृती, Python चा पाच ओळींचा प्रोग्राम आणि ChatGPT चा uses-risks तक्ता द्या.
+> - GPT चे पूर्ण रूप लिहा: Generative Pre-trained Transformer. Python हे नाव सापावरून आले असे लिहिणे ही चूक आहे.

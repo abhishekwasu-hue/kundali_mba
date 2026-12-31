@@ -1,464 +1,701 @@
-# MMPC-008: Information Systems for Managers
-## Solved Question Paper – Term-End Examination, December 2022
+# MMPC-008: Information Systems for Managers — Solved Paper, December 2022
 
-**Programme:** Management Programme (MP)
-**Time:** 3 Hours | **Maximum Marks:** 100
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
 
-**Note:** (i) All questions carry equal marks. (ii) Attempt any five questions.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All seven questions, including all five short-note options in Q7, are answered below.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Application software and system software | 3 | Theory | 2 of 9 |
+| Q2 | MIS; two-way relationship of organisation and IS | 5 | Theory | 3 of 9 |
+| Q3 | System life cycle and phases with high user involvement | 10 | Theory | 6 of 9 |
+| Q4 | Data mining: benefits and choice of tools | 13 | Theory | 1 of 9 |
+| Q5 | Integrated applications: Oracle and SAP compared | 8 | Theory | 4 of 9 |
+| Q6 | Outsourcing information systems | 9 | Theory | 2 of 9 |
+| Q7 (a) | Metropolitan Area Network | 4 | Short notes | 2 of 9 |
+| Q7 (b) | Characteristics of information | 6 | Short notes | 1 of 9 |
+| Q7 (c) | Features of Java | 11 | Short notes | 3 of 9 |
+| Q7 (d) | Blockchain | 15 | Short notes | 2 of 9 |
+| Q7 (e) | Smart devices | 2 | Short notes | 1 of 9 |
 
----
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. Q3 counts every question on the system life cycle. Q5 counts every question on integrated applications; the Oracle–SAP comparison itself came only here.*
 
-## Q1. "System software coordinates the various parts of computer system and mediates between the application software and computer hardware." Explain in brief the meaning of application software. Also state the difference between application software and system software.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे पेपर वाचा आणि सातपैकी पाच प्रश्न निवडा. प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटची ५ मिनिटे उत्तरे तपासायला ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. Q1, Q2, Q3 आणि Q6 यांची उत्तरे ठरलेल्या मुद्द्यांची आहेत, म्हणून ती आधी पाहा. Q5 साठी सॉफ्टवेअरच्या भागांची (modules) नावे पाठ असावी लागतात. Q7 मधील तीन टिपा नीट येत असतील तरच तो निवडा; एका टिपेला ११ मिनिटे मिळतात.
 
-### Software: the two main types
-Software is the set of programs (sequences of instructions) that operate a computer. There are two main types:
-- **System software**: programs that work closely with the computer's resources and provide services to other programs.
-- **Application software**: programs that help users solve particular problems.
+## Q1. “System software coordinates the various parts of computer system and mediates between the application software and computer hardware.” Explain in brief, the meaning of application software. Also, state the difference between application software and system software. (आपले काम करणारे आणि संगणक चालवणारे सॉफ्टवेअर यांतील फरक) [20 marks]
 
-The quotation describes system software. It sits between the hardware and the user's programs, manages the processor, memory, storage and devices, and gives application software a platform to run on.
-
-### Meaning of application software
-Application software consists of programs designed to help users carry out **specific tasks** or solve **particular computing problems**. It uses the capabilities of the computer, through the operating system, to do useful work for the end user.
-
-Examples:
-- **General-purpose / productivity:** word processors, spreadsheets (MS Excel), presentation and database packages, web browsers (Microsoft Edge), graphics software (Adobe Photoshop), media players.
-- **Communication:** e-mail and social-media apps (WhatsApp, Messenger).
-- **Business applications:** software that automates business processes, such as ERP, CRM, SCM, payroll, accounting and inventory systems, and other custom systems that organisations build.
-
-Some related ideas:
-- When several applications are packaged together they form an **application suite**, e.g. Microsoft Office. A suite has a common user interface, and its programs can work together. For example, a spreadsheet can be embedded in a word-processor document.
-- Application software may be bought **off the shelf** (packaged), **customised**, developed **in-house**, or **outsourced**. Open-source and cloud (SaaS) options are also available.
-- Application software cannot run without system software underneath it.
-
-### System software in brief
-System software includes:
-- the **operating system** (Windows, Linux, macOS, Android);
-- device **drivers**;
-- language translators (**compilers, interpreters, assemblers**);
-- **utilities** (file management, disk tools, debuggers);
-- system libraries and configuration files.
-
-It is installed along with the operating system and runs in the background. It is often called **low-level software** because it works at the most basic level of the machine.
-
-### Difference between application software and system software
-| Basis | System software | Application software |
-|---|---|---|
-| Purpose | Operates and controls the computer; provides a platform for other software | Performs specific user tasks (writing, accounting, selling, browsing) |
-| Installation | Installed with the operating system | Installed as and when the user needs it |
-| Examples | OS, compilers, interpreters, assemblers, drivers, utilities | MS Office, browsers, media players, ERP, CRM, SCM, payroll |
-| User interaction | Users generally do not interact with it directly; it runs in the background | Users work with it directly in daily activities |
-| Dependence | Can run independently of application software | Cannot run without system software |
-| Number on a machine | A computer usually needs only one operating system | Many applications can be installed at the same time |
-| Level | Low-level, close to the hardware | High-level, close to the user |
-| Updating | Updated through tools such as "Windows Update" or "Software Update" | Updated by its own vendor or by the user |
-| Development | Needs knowledge of hardware and machine internals | Written to business or user requirements |
-
-### Conclusion
-System software makes the computer usable. Application software makes it useful for a particular job. A manager mainly chooses and uses application software, but its performance depends on the system software and hardware below it.
-
-**Source:** Block 1, Unit 3 (3.1 Introduction; 3.3 System Software; 3.4 Application Software; 3.5 Difference between Application Software and System Software; 3.7 Acquiring Application Software).
-
----
-
-## Q2. Define MIS. Also explain the statement, "There is a two-way relationship between organization and information system."
-
-### Definition of MIS
-The term MIS is used for the information system (IS), the information and decision system, and the computer-based information system. The unit defines it as follows:
-
-> **Management Information System (MIS) is an integrated system of man and machine for providing the information to support the operations, the management, and the decision-making function in the organisation.**
-
-Key points of the definition:
-- **Integrated man–machine system:** people, procedures, hardware, software and data work together.
-- **Decision orientation:** software that processes data that is not used for decision-making is not an MIS. For example, a computer-aided design system is not an MIS.
-- **Systematic and routine:** data is collected according to well-defined rules, with resources allocated for it.
-- **Supports all management functions:** planning, organising, staffing, coordinating, directing and controlling at every level, i.e. strategic, tactical (management control) and operational.
+> **In short:** Application software does the user's own work, such as writing or accounting. System software runs the computer itself and stands between applications and hardware.
 
 ### Introduction
-A system is a set of elements arranged to achieve certain objectives. An organisation is a system, and so is an information system (IS). The two shape each other:
-- the organisation decides what kind of IS is built;
-- once the IS is in place, it changes how the organisation works.
 
-### Direction 1: The organisation shapes the information system
-H. J. Leavitt saw the organisation as a **socio-technical system** with five interacting parts, all directed towards goals: **people, tasks, technology, culture and structure**. It is an **open system**: it adapts to its environment, and its goals change when the environment changes. The MIS must therefore be designed to fit the organisation:
-- **People and culture:** MIS design must give due weight to the human side and the culture of the firm. A system that ignores them will be resisted.
-- **Power centres:** The designer must study the structure and find the main decision makers, so that reports reach the people who actually decide.
-- **Structure:**
-  - In a *tall, centralised hierarchy*, the MIS must send control information to top management.
-  - In a *functional organisation*, the MIS must have a functional design (marketing, finance, HR and production subsystems).
-- **Standard procedures:** Where rules, policies and procedures are laid down, they become part of the MIS logic.
-- **Management levels and decisions:** Anthony's framework separates strategic planning, management control and operational control. Simon's model describes intelligence, design and choice. Together they decide what information each level gets, in what detail, how often, and whether the decision is programmed (TPS/MIS) or non-programmed (DSS).
-- **Changing goals:** As goals change, the IS must be revised to stay aligned.
+**Software** (संगणकाला काम सांगणाऱ्या सूचनांचा संच) is a set of programs that tells the computer what to do. There are two main kinds: system software and application software. The user works with an application. The application asks the system software for help, and the system software controls the hardware.
 
-### Direction 2: The information system reshapes the organisation
-Building a new IS is a form of **planned organisational change**. It decides:
-- the nature of tasks and how fast they must be done;
-- the frequency and intensity of supervision;
-- who has what information about whom.
+```mermaid
+flowchart TD
+    A["User"] --> B["Application software"]
+    B --> C["System software"]
+    C --> D["Computer hardware"]
+```
 
-Laudon describes four levels of IT-enabled change, with rising risk and reward:
-1. **Automation:** doing existing tasks faster, e.g. payroll or bank-teller access to accounts.
-2. **Rationalisation of procedures:** removing bottlenecks that automation exposes.
-3. **Business process re-engineering:** radically redesigning workflows, combining steps and removing paper. This sometimes removes jobs.
-4. **Paradigm shift:** rethinking the business itself. For example, a bank may drop branch banking in favour of Internet banking.
+*Figure: System software stands between applications and hardware (draw this in the exam)*
 
-Further effects of IS on the organisation:
-- **Flatter, leaner structures:** Internet-based "digital firms" have fewer levels. Lower-level staff get more data and more decision authority.
-- **Changed locus of decision-making:** Information can be centralised at head office or spread out to field staff with laptops.
-- **New work patterns:** Workflow systems let several people work on one application in parallel without paper. Teams spread across locations collaborate online, and field staff report electronically.
-- **Strategic value:** IS supports operations, managerial decisions and competitive advantage. It can change the firm's products and how it competes.
-- **Risk:** Re-engineering and paradigm shifts often fail because such deep change is hard to manage (the unit cites an expert estimate of about 70% failure). IS projects therefore need change management.
+### What the statement means (system software मध्यस्थ का आहे)
 
-### Conclusion
-The organisation sets the requirements, structure and culture within which an IS is designed. The IS then changes tasks, structure, power and even the business model. Each change brings new information needs and a further redesign. This continuous mutual adjustment is why the relationship is called two-way.
+The statement gives two jobs to system software:
 
-**Source:** Block 2, Unit 5 (5.4 Anthony's Framework and Simon's Model; 5.5 Organization and Information System – Two-way Relationship); Block 3, Unit 9 (9.4 Redesigning the Organization with Information Systems; 9.5 Business Values); Block 1, Unit 1 (1.6, digital firms).
+1. **It coordinates the parts of the computer.** The processor, memory, disk, keyboard and printer must work together. The **operating system** (यंत्र व वापरणारा यांतील मुख्य सॉफ्टवेअर) decides which program gets which part, and when.
+2. **It mediates.** An application does not control the printer directly. It only says "print this page". The operating system changes this request into the detailed instructions that the printer needs.
 
----
+System software has three groups:
 
-## Q3. What are the different phases of the traditional system life cycle? What are the three phases where users are highly involved?
+- **Operating system,** such as Windows, Linux or Android.
+- **Language translators** (प्रोग्राम यंत्राच्या भाषेत बदलणारे सॉफ्टवेअर), such as compilers, interpreters and assemblers.
+- **Utility programs** (संगणकाच्या देखभालीची छोटी साधने), which do common jobs such as copying files.
 
-### Phases of the traditional system life cycle
-The traditional SDLC divides a project into four steps: **Initiation, Development, Implementation, and Operation & Maintenance**. Each step has deliverables, some for technical staff and some produced by or for users and managers. Table 10.1 of the unit rates the degree of user participation in every step. It shows that "users are highly involved in most of the phases": building an IS is not just technical work.
+### Meaning of application software (वापरणाऱ्याचे काम करून देणारे प्रोग्राम)
 
-The four phases, with their main output (Figure 10.1), are:
-1. **Initiation:** Produces a statement of what the problem is and how the information system should help. It covers the feasibility study and project planning. If this phase shows that the purpose, scope or schedule must change, the project loops back.
-2. **Development:** Produces programs that run on a computer, plus user documentation and procedures. It covers detailed requirements analysis, internal design, hardware acquisition, programming, documentation and system testing.
-3. **Implementation:** Puts the information system into operation as part of the business process. It covers implementation planning, training, conversion, acceptance testing and the post-implementation audit. If implementation turns out to be incomplete, development work is revisited.
-4. **Operation and maintenance:** Runs the system, supports users, fixes errors and makes enhancements over its useful life.
+**Application software** is a complete program that does a specific job directly for the user. Writing a letter, preparing a salary sheet and booking a ticket are such jobs. It uses the power of the computer through the operating system.
 
-The approach is tightly controlled, with fixed deliverables and sign-offs. This reduces mistakes and omissions but makes the process lengthy. It remains the standard against which other approaches (prototyping, the repository-based "fast SDLC") are compared.
+It can take four forms:
 
-### User participation by phase (Table 10.1, summarised)
-| Phase | Step | User participation | Key deliverable |
-|---|---|---|---|
-| **Initiation** | Feasibility study | **High** | Functional specification |
-| | Project planning | Medium | Project plan |
-| **Development** | Detailed requirements analysis | **High** | External specification |
-| | Internal system design | None | Internal specification |
-| | Hardware acquisition and installation | None | Hardware plan; hardware operational |
-| | Programming | None | Debugged programs |
-| | Documentation | Medium | User and programmer documentation |
-| | System testing | Medium | Test plan; completed system test |
-| **Implementation** | Implementation planning | **High** | Implementation plan |
-| | Training | **High** | Training materials |
-| | Conversion | **High** | System in use |
-| | Acceptance testing | **High** | System accepted |
-| | Post-implementation audit | **High** | Audit report |
-| **Operation & Maintenance** | Ongoing operation and support | Low (enhancement requests: High) | Operations manual, usage statistics |
-| | Maintenance | Medium | Maintenance plan |
+1. **Single program:** one small program, such as an image viewer.
+2. **Software package:** a few programs that work together, such as a spreadsheet.
+3. **Software suite** (एकत्र मिळणारा अनेक प्रोग्रामचा संच): a larger group with a common look, such as Microsoft Office. A spreadsheet can be placed inside a Word file.
+4. **Software system:** for example, a **database management system** (माहितीसाठा सांभाळणारे सॉफ्टवेअर), which serves many other applications.
 
-### The three phases with high user involvement
-**1. Initiation: feasibility study**
-- Users, management and technical staff together define the problem, the business need and how the IS should help.
-- Users explain the current work system and judge technical, economic and organisational feasibility.
-- Output: the **functional specification**.
-- **Why users matter:** Only users know the business problem. Their buy-in from the start lowers resistance later.
+| Type of application | Examples |
+|---|---|
+| Word processing | Microsoft Word, Google Docs |
+| Spreadsheet | Microsoft Excel, Google Sheets |
+| Graphics | Adobe Photoshop, CorelDRAW |
+| Social media and messaging | WhatsApp, LinkedIn |
+| Virtual meetings | Zoom, Google Meet |
+| Business applications | ERP, CRM, SCM |
 
-**2. Development: detailed requirements analysis**
-- Analysts work with users through interviews, questionnaires, observation and document review to fix exactly what the system must do: inputs, outputs, reports, screens and business rules.
-- Output: the **external specification** (the SRS).
-- **Why users matter:** Wrong or incomplete requirements are the main cause of system failure. Users also later help design realistic test data.
+*Table: Common types of application software*
 
-**3. Implementation: planning, training, conversion, acceptance testing and audit**
-- Users and management help plan the rollout.
-- They receive **training**.
-- They take part in **conversion** (parallel, pilot, phased or direct cutover) and data migration.
-- They perform **acceptance testing**, the final certification that the system works for them.
-- They join the **post-implementation audit**.
-- **Why users matter:** The system becomes part of daily work only if users can and will use it. Lack of training and documentation is a known cause of failure.
+A firm can build an application itself, give the work to an outside company, or buy a ready package and change it if needed.
 
-(In operation and maintenance, users also rate **high** for raising enhancement requests and bug-fix requests, although routine operation is mainly technical.)
+### Difference between application software and system software (सात मुद्द्यांत फरक)
+
+| Basis | Application software | System software |
+|---|---|---|
+| Purpose | Solves a specific problem of the user | Runs and controls the computer |
+| Installation | Installed when the user needs it | Installed with the operating system |
+| User contact | User works with it directly | Works mostly in the background |
+| Dependence | Cannot run without system software | Can run without application software |
+| Number on a machine | Many applications at the same time | Usually one operating system |
+| Level | High-level, close to the user | Low-level, close to the hardware |
+| Examples | Word processor, ERP, media player | Operating system, compiler, **device driver** (एखादे यंत्र चालवणारा छोटा प्रोग्राम) |
+
+*Table: Application software and system software compared (draw this in the exam)*
+
+The most important point is **dependence** (कोण कोणाशिवाय चालू शकत नाही). A computer with only an operating system can still start. A computer with only MS Word and no operating system cannot do anything.
+
+### Example
+
+**Example** *(hypothetical)*. Sunita is an accountant in a Nashik shop. She prepares the salary sheet in Excel and clicks "Save" and "Print".
+
+- Excel is the application software. It adds the salaries and shows the total.
+- Windows is the system software. It gives Excel some memory, stores the file on the disk and sends the page to the printer.
+
+Sunita sees only Excel. But without Windows, Excel could not even open.
 
 ### Conclusion
-Users are central at the start (what is needed), in the middle (precisely what the system must do) and at the end (making it work in the organisation). Technical design, programming and hardware are left to IT staff.
 
-**Source:** Block 3, Unit 10 (10.4 Systems Development Life Cycle; 10.5 Phases of SDLC; Table 10.1 Steps and Deliverables in the Traditional System Life Cycle).
+Application software makes the computer useful, and system software makes it usable. The two depend on each other in daily work. A manager should choose applications by the needs of the business, and then check that the system software can support them.
 
----
+> **मराठीत समजून घ्या:** बँकेत ग्राहक खिडकीवरील कर्मचाऱ्याशी बोलतो. तो कर्मचारी स्वतः तिजोरी उघडत नाही; तो रोखपालाला सांगतो आणि रोखपाल तिजोरीतून पैसे काढून देतो. ग्राहक म्हणजे वापरणारा, खिडकीवरचा कर्मचारी म्हणजे application software, रोखपाल म्हणजे system software आणि तिजोरी म्हणजे hardware. रोखपाल नसेल तर खिडकीवरचे काम थांबते. तसेच system software शिवाय application software चालत नाही.
 
-## Q4. "Data mining is the exploration and analysis of large quantities of data in order to discover meaningful patterns and rules." Explain the benefits of mining the data. Also write the criteria for selecting data mining tools.
+<!-- -->
 
-### Meaning
-Berry and Linoff define **data mining** as the exploration and analysis, by automatic or semi-automatic means, of large quantities of data in order to discover meaningful patterns and rules.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी चार चौकटींची आकृती काढा: User, Application, System software, Hardware.
+> - तक्त्यात किमान सहा मुद्दे लिहा आणि प्रत्येकासाठी उदाहरण द्या.
+> - Compiler आणि device driver हे system software आहे; ते application software मध्ये लिहू नका.
 
-Data mining is different from OLAP:
-- **OLAP** is user-driven. It reports on the past and answers questions like "Who were our top 100 customers in the last three years?"
-- **Data mining** is data-driven. It discovers knowledge automatically and predicts the future. It answers questions like "Which 100 customers offer the best profit potential?" or "Which customers are likely to switch to a competitor next year?"
-- Data mining works on detailed, transaction-level data with many dimensions.
-- Its main techniques are cluster detection, decision trees, memory-based reasoning, association rules, neural networks and genetic algorithms.
+*📘 Source: Block 1, Unit 3 "Computer Software" — §3.3–3.5, 3.7*
 
-### Benefits of mining the data
-Without data mining, useful knowledge would stay buried in an organisation's mountains of data, and the benefits of acting on it would never be realised. The main benefits are:
+## Q2. Define the term “Management Information System (MIS).” Also, explain the statement, “There is a two-way relationship between organization and information system.” (MIS म्हणजे काय; संस्था आणि माहिती प्रणाली एकमेकांना कसे बदलतात) [20 marks]
 
-1. **Better customer understanding and segmentation:** Clustering finds groups of customers with similar characteristics, so each group can be targeted with suitable products. Predictive models find customers with high lifetime value.
-2. **Higher sales through market-basket analysis and cross-selling:** Association rules reveal products bought together. For example, a supermarket chain improves earnings by rearranging shelves on the basis of product affinities.
-3. **Better-targeted marketing:** A mail-order company sends direct-mail promotions only to likely responders, which cuts cost and raises response rates. A bank increases the leverage of its direct-marketing campaigns.
-4. **Fraud detection:** Credit-card companies detect abnormal spending patterns. A health insurer saves large sums by detecting fraudulent claims. A manufacturer uncovers short-shipping and pilferage by its shipping staff.
-5. **Risk management and delinquency tracking:** Insurers and lenders assess the risk of prospective customers and identify borrowers likely to default.
-6. **Customer retention:** Mining reveals early warning signs of attrition, e.g. checking-account customers about to leave a bank, so action can be taken in time.
-7. **Demand forecasting:** Demand and supply trends are matched for specific products. A department store anticipates sudden surges in demand. A diesel-engine maker forecasts engine sales from patterns in truck-registration data.
-8. **Competitive advantage:** Mining turns existing data into actionable knowledge. Competitors may already be using it.
-9. **Non-business uses:** medical research (links between diseases and patient characteristics), crime investigation, oil exploration, astronomy.
+> **In short:** MIS is a man-machine system that gives information for operations, management and decisions. The organisation decides its shape, and then the system changes the organisation.
 
-### Criteria for selecting data mining tools
-**General observations:**
-- The tool must integrate with the data-warehouse environment and its metadata.
-- The patterns it finds must be as accurate as possible. Erratic patterns are more dangerous than finding no patterns.
-- The tool must be able to explain its rules and how the patterns were discovered.
+### Introduction
 
-**Specific criteria:**
-1. **Data access:** It must read the data warehouse and other sources and formats quickly.
-2. **Data selection:** It must filter out unwanted data, select by a variety of criteria and derive new data items.
-3. **Sensitivity to data quality:** It must recognise missing or incomplete data, compensate for it and produce error reports.
-4. **Data visualisation:** It must display results graphically. A tool that cannot do this loses much of its value.
-5. **Extensibility:** It must integrate with warehouse administration, data extraction and metadata management.
-6. **Performance:** It must perform consistently whatever the data volume, algorithm, number of variables or accuracy demanded.
-7. **Scalability:** It must scale up to very large data volumes.
-8. **Openness:** It must connect with external applications and share output with desktop tools (spreadsheets, graphics, database utilities), and it should be available on leading server platforms.
-9. **Suite of algorithms:** It should offer several algorithms rather than a few.
-10. **Multi-technique support:** It should support several techniques, which also allows patterns to be cross-validated.
+Managers need correct information at the right time. An information system collects data, processes it and gives this information. It is built for one organisation, so the organisation leaves its mark on it. After it starts working, it also changes the way people work. This is the two-way relationship.
+
+### Definition of MIS (व्यवस्थापकांना निर्णयासाठी माहिती देणारी व्यवस्था)
+
+A **Management Information System** is *an integrated system of man and machine for providing information to support the operations, management and decision-making functions of the organisation.*
+
+The definition has four ideas:
+
+1. **Integrated:** all parts are joined, so the same data serves many departments.
+2. **Man and machine:** people and computers work together. The machine processes the data; the person judges.
+3. **Routine and planned:** data is collected in a fixed way and at a fixed time, not by chance.
+4. **Decision-oriented** (निर्णयासाठी उपयोगी पडणारी): the output must help a decision. A design package (CAD) processes data, but it is not an MIS, because no management decision comes from it.
+
+### Organisation as a socio-technical system (माणसे आणि तंत्र दोन्ही मिळून चालणारी संस्था)
+
+H. J. Leavitt said that an organisation is a **socio-technical system**. It has people, tasks, technology, structure and culture, all joined around its goals. If one part changes, the others must adjust. An information system is part of technology, so it affects the other parts and is affected by them.
+
+```mermaid
+flowchart TD
+    G["Goals of the organisation"] --> P["People"]
+    G --> T["Tasks"]
+    G --> E["Technology and IS"]
+    G --> S["Structure"]
+    G --> C["Culture"]
+```
+
+*Figure: Leavitt's model: five parts joined around the goals (draw this in the exam)*
+
+### Direction 1: the organisation shapes the information system (संस्था जशी, तशी तिची प्रणाली)
+
+1. **Structure.** The designer finds out who takes the main decisions. Reports are then sent to those people.
+2. **Centralisation** (सगळे मोठे निर्णय वरच्या पातळीवर घेणे). In a tall, centralised firm, the MIS sends control information to top management.
+3. **Functional design.** If the firm works through marketing, finance and production departments, the MIS also has these parts.
+4. **Standard procedures.** Rules and policies of the firm are written into the MIS.
+5. **Culture and environment.** If the firm rewards efficiency, the MIS reports efficiency. When the market changes, the goals change, and the MIS must change too.
+
+### Direction 2: the information system changes the organisation (प्रणाली आली की काम बदलते)
+
+1. **Processes become faster.** In the IGNOU book's loan example, a paper file moves from table to table and takes two weeks. With a good MIS, officers work on it at the same time, and it takes less than a week.
+2. **Structure becomes flatter** (वरिष्ठ-कनिष्ठ पातळ्या कमी होणे). Data reaches the top directly, so fewer middle levels are needed.
+3. **Decisions move down.** Branch staff see the same data as head office, so they can decide more. This is **decentralisation** (निर्णयाचा अधिकार खालच्या पातळीपर्यंत देणे).
+4. **Jobs and skills change.** Some routine work ends, and people need training for new work.
+5. **New services start.** Banks could offer mobile banking only after they had such systems.
+
+*(Points 2 to 5 are not in the IGNOU book's section — addition.)*
+
+| Point | Organisation → system | System → organisation |
+|---|---|---|
+| Structure | Decides who gets which report | Reduces levels |
+| Work | Rules are built into the system | Steps are removed or done together |
+| People | Their needs decide the design | They need new skills |
+| Culture | Decides what is measured | Moves towards decisions based on data |
+
+*Table: The two directions compared*
+
+### Example
+
+**Example** *(hypothetical)*. In a credit society, the chairman takes all loan decisions. So the first system sends every report only to him. Later a mobile app is added, and branch managers can also see the data. The chairman now allows them to approve loans up to ₹50,000. First the organisation shaped the system; then the system changed the organisation.
 
 ### Conclusion
-Data mining pays off only if its findings are acted on. The project should therefore go from business objectives, through data preparation, mining, evaluation and presentation, to using the discoveries. The tool should be chosen against the criteria above.
 
-**Source:** Block 4, Unit 13 (13.10 Data Mining – OLAP vs Data Mining, Why Now, Techniques, Applications, The Data Mining Project, Selecting Data Mining Software Tools, Benefits of Data Mining).
+MIS gives the right information for decisions. It cannot be copied from another firm, because each organisation has its own structure and culture. It also cannot be installed without change in the organisation. So managers must plan the system and the organisational change together.
 
----
+> **मराठीत समजून घ्या:** नवे घर बांधताना कुटुंबाच्या गरजेप्रमाणे खोल्या ठरवतात; म्हणजे कुटुंब घराला आकार देते. पण राहायला गेल्यावर घरही कुटुंबाच्या सवयी बदलते. अभ्यासाची वेगळी खोली मिळाली की मुलांचे वेळापत्रक बदलते. संस्था आणि माहिती प्रणाली यांचे नाते असेच आहे. संस्थेची रचना, नियम आणि संस्कृती पाहून प्रणाली बनते. प्रणाली सुरू झाली की कामाचा वेग, अधिकार आणि माणसांची कौशल्ये बदलतात.
 
-## Q5. Compare the business software solutions from Oracle and SAP. Clearly highlight the features which are common between the two.
+<!-- -->
 
-### Background
-Integrated applications (ERP suites) evolved from **MRP** (1960s–70s) to **MRP II** (1980s) to **ERP** (the term was introduced by Gartner around 1990), and then to **cloud ERP**. Oracle and SAP are two of the leading global providers, along with Microsoft, Sage and Syspro. Both offer integrated suites that automate end-to-end business processes on a single database.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: आधी MIS ची व्याख्या आणि चार मुद्दे, मग two-way relationship.
+> - दोन्ही दिशांना वेगळी शीर्षके द्या; फक्त एकच दिशा लिहिणे ही नेहमीची चूक आहे.
+> - Leavitt चे नाव आणि पाच भागांची आकृती विसरू नका.
 
-### Business software solutions from Oracle
-- **Products:** The Oracle umbrella covers **Oracle E-Business Suite (EBS)**, **JD Edwards EnterpriseOne**, **PeopleSoft**, **Hyperion** (performance management) and **Siebel** (CRM). Several of these came through acquisitions.
-- **EBS:** A complete, integrated set of applications that automates entire business processes. It has mobile apps, and **EBS Cloud Manager** lets firms run EBS on **Oracle Cloud Infrastructure (OCI)**.
-- **EBS modules (Table 8.1):**
-  - Financials (receivables, payables, assets, lease and finance management);
-  - Human Capital Management;
-  - Business Intelligence (self-service web access, hundreds of pre-built reports);
-  - Learning Management;
-  - Maintenance Management;
-  - Manufacturing (discrete, process and outsourced);
-  - Marketing;
-  - Order Management (built on Oracle Workflow);
-  - Procurement;
-  - Product Lifecycle Management;
-  - Projects;
-  - Sales;
-  - Supply Chain Management;
-  - Asset Lifecycle and Service.
-- **Technology strength:** Oracle is historically a database company. It also provides platforms for database and data management, application development and integration, and analytics.
+*📘 Source: Block 2, Unit 5 "MIS and Control Systems" — §5.1, 5.4–5.5*
 
-### Business software solutions from SAP
-- **Company:** SAP was founded in 1972 in Germany by five former IBM employees. Its aim was standard enterprise software that integrates all business processes with real-time data processing. It became a global player with **R/3** (client–server, 1992).
-- **Acquisitions:** Business Objects, Sybase, Ariba, SuccessFactors, Fieldglass, Concur and Qualtrics (2019).
-- **Technology:** **SAP HANA** (2011, in-memory) cut analyses from days to seconds. **SAP S/4HANA**, launched four years later, is its latest-generation suite. The **SAP Business Technology Platform** supports cloud, on-premise and hybrid deployments.
-- **SAP Business Suite:** A bundle of end-to-end applications, used mainly by medium and large enterprises, with industry versions for banking, insurance, telecom, aerospace and others. Its core is **SAP ERP Central Component (ECC)**. ECC modules (Table 8.2):
-  - FI (Financial Accounting) and CO (Controlling), together called FICO;
-  - SD (Sales and Distribution);
-  - MM (Materials Management);
-  - PP (Production Planning);
-  - QM (Quality Management);
-  - PM (Plant Maintenance);
-  - CS (Customer Service);
-  - PS (Project System);
-  - HCM;
-  - CRM, SRM, PLM and SCM.
+## Q3. What are the different phases of traditional system life cycle? What are the three phases of traditional system life cycle where users are highly involved? (प्रणाली उभारण्याचे टप्पे आणि वापरणाऱ्यांचा सहभाग जास्त असलेले तीन टप्पे) [20 marks]
 
-### Comparison
+> **In short:** The traditional life cycle has four phases: initiation, development, implementation, and operation and maintenance. Users are highly involved in the first three.
+
+### Introduction
+
+The **systems development life cycle, SDLC** (प्रणाली टप्प्याटप्प्याने उभारण्याची पद्धत) is the oldest method of building an information system. It assumes that a system, like a living being, has a beginning, a middle and an end. The work is divided into phases. Each phase gives a fixed **deliverable** (टप्प्याच्या शेवटी तयार होणारी वस्तू किंवा कागदपत्र), which becomes the input of the next phase.
+
+### Phases of the traditional system life cycle (चार मुख्य टप्पे)
+
+```mermaid
+flowchart LR
+    A["1. Initiation"] --> B["2. Development"]
+    B --> C["3. Implementation"]
+    C --> D["4. Operation and maintenance"]
+```
+
+*Figure: Four phases of the traditional life cycle (draw this in the exam)*
+
+1. **Initiation** (प्रणाली का हवी हे ठरवणे). The firm states the problem and how the system should help. It makes a **feasibility study** (प्रकल्प शक्य व परवडणारा आहे का याची तपासणी) and a project plan.
+2. **Development** (गरजा लिहून प्रणाली तयार करणे). The detailed requirements are written. Then the system is designed, hardware is bought, programs are written and tested, and user manuals are prepared.
+3. **Implementation** (तयार प्रणाली प्रत्यक्ष कामात आणणे). Users are trained, old data is moved, and the new system becomes part of daily work.
+4. **Operation and maintenance** (प्रणाली चालू ठेवणे व दुरुस्त करणे). The system runs every day. Errors are corrected and improvements are made until the system is replaced.
+
+The project can also go back. If the scope changes during development, the team returns to initiation. If a fault is found during implementation, the team returns to development.
+
+The IGNOU book also shows the same cycle in seven smaller phases. This is called the **waterfall model** (पाणी वरून खाली पडते तसे टप्पे पुढे जातात).
+
+| Four traditional phases | Seven phases of the waterfall model |
+|---|---|
+| Initiation | 1. Identification and selection; 2. Initiation and planning |
+| Development | 3. Analysis; 4. Logical design; 5. Physical design; coding part of phase 6 |
+| Implementation | 6. Implementation: training, conversion, acceptance |
+| Operation and maintenance | 7. Operation and maintenance |
+
+*Table: The four phases and the seven phases side by side (the match is approximate; in the seven-phase form, the feasibility study comes inside Analysis)*
+
+### Three phases where users are highly involved (वापरणाऱ्यांशिवाय हे तीन टप्पे होत नाहीत)
+
+| Phase | Step with high user involvement | Deliverable |
+|---|---|---|
+| Initiation | Feasibility study | Functional specification |
+| Development | Detailed requirements analysis | External specification |
+| Implementation | Planning, training, conversion, acceptance testing, audit | Trained users; system in use and accepted |
+
+*Table: Phases with high user participation, from Table 10.1 of the book (draw this in the exam)*
+
+**1. Initiation.** Only users know where the present system fails. They explain the problem and say what benefit they expect. With managers and technical staff, they check whether the project is technically possible, affordable and acceptable to people. *If users are left out,* the firm may solve the wrong problem.
+
+**2. Development: detailed requirements analysis.** The **analyst** (वापरकर्ता व प्रोग्रामर यांतील दुवा असलेला तज्ज्ञ) interviews users, watches their work and studies their forms. Users decide which inputs, reports and screens are needed. In the rest of this phase their role is small. They have no part in internal design and programming, and a medium part in documentation and system testing.
+
+**3. Implementation.** User involvement is high in all five steps:
+
+- **Implementation planning:** users help to fix who will do what, and when.
+- **Training:** they learn to use the new system.
+- **Conversion** (जुन्या प्रणालीकडून नव्या प्रणालीकडे जाणे): they help to move from the old system to the new one.
+- **Acceptance testing** (वापरणारे स्वतः तपासून मान्यता देतात): they use the system and certify that it is ready.
+- **Post-implementation audit:** they report whether the expected benefits came.
+
+In operation and maintenance, user involvement is low or medium. It becomes high only when users ask for a new feature or a correction.
+
+### Example
+
+**Example** *(hypothetical)*. A hospital in Solapur wants a new billing system.
+
+- *Initiation:* billing clerks say that patients wait 40 minutes for a bill.
+- *Development:* nurses and clerks list the charges that every bill must show.
+- *Implementation:* clerks are trained, make 50 test bills and accept the system.
+
+The programming between these steps is done by technical staff alone.
+
+### Conclusion
+
+The traditional life cycle gives order and control, though it is slow. It also shows that building a system is not only technical work. Users define the need, fix the requirements and accept the result. A system built without them may work well and still not be used.
+
+> **मराठीत समजून घ्या:** शिंप्याकडे कपडा शिवायला दिला असे समजा. आधी आपण कोणता कपडा हवा आणि किती खर्च चालेल ते सांगतो; हे initiation. मग तो आपली मापे घेतो; हे requirements analysis. कापणे आणि शिवणे तो एकटा करतो; तेथे आपली गरज नसते. शेवटी आपण कपडा घालून पाहतो आणि बसला की घेतो; हे implementation. म्हणजे सुरुवातीला, मापे देताना आणि शेवटी आपण लागतोच.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी चार टप्प्यांची साखळी काढा; सात टप्पे फक्त छोट्या तक्त्यात दाखवा.
+> - तीन टप्पे स्पष्ट नावांनी लिहा: Initiation, Development, Implementation. चौथा टप्पा यात येत नाही.
+> - Development मध्ये फक्त requirements analysis या पायरीत सहभाग "High" असतो; programming मध्ये नसतो.
+
+*📘 Source: Block 3, Unit 10 "System Analysis and Design" — §10.4–10.5, Table 10.1*
+
+## Q4. “Data mining is the exploration and analysis of large quantities of data in order to discover meaningful patterns and rules.” Explain, in view of the statement, the benefits of mining the data. Also, write the criteria for selecting data mining tools. (प्रचंड माहितीतून उपयोगी नमुने शोधण्याचे फायदे आणि साधन निवडण्याच्या कसोट्या) [20 marks]
+
+> **In short:** Data mining finds hidden patterns in huge data and helps a firm sell better, control risk and predict. The tool must be accurate, fast, scalable and easy to understand.
+
+### Introduction
+
+A firm collects lakhs of bills, calls and payments every day. No person can read them all. **Data mining** (प्रचंड माहितीतून दडलेले उपयोगी नमुने शोधणे) uses software to do this. Like a miner who digs tonnes of earth for a little gold, it digs through data for useful knowledge.
+
+### Meaning of the statement (व्याख्येतील प्रत्येक शब्दाचा अर्थ)
+
+The definition is by Berry and Linoff. They add that the work is done "by automatic or semi-automatic means".
+
+- **Large quantities of data:** it studies detailed records of each transaction, not only totals.
+- **Exploration and analysis:** the software searches by itself. The user need not know the answer in advance.
+- **Meaningful patterns and rules** (व्यवसायाला उपयोगी पडणारे नियम): for example, "customers who buy X also buy Y".
+
+It differs from **OLAP** (आकडे अनेक बाजूंनी पाहण्याचे साधन). OLAP reports the past; data mining predicts the future.
+
+| OLAP asks | Data mining asks |
+|---|---|
+| Who were our top 100 customers in the last three years? | Which 100 customers offer the best profit potential? |
+| Which customers did not repay loans in the last two years? | Which customers are likely not to repay? |
+
+*Table: Past and future questions*
+
+### Benefits of data mining (व्यवसायाला काय मिळते)
+
+```mermaid
+flowchart TD
+    A["Benefits of data mining"] --> B["Know customers"]
+    A --> C["Sell more"]
+    A --> D["Catch fraud"]
+    A --> E["Control risk"]
+    A --> F["Predict demand"]
+    A --> G["Keep customers"]
+```
+
+*Figure: Main benefits of data mining (draw this in the exam)*
+
+1. **Better knowledge of customers.** It forms groups of customers with similar habits. This is **customer segmentation** (सारख्या सवयीच्या ग्राहकांचे गट पाडणे). Each group can get a suitable offer.
+2. **Higher sales.** **Market basket analysis** (कोणत्या वस्तू एकत्र खरेदी होतात ते शोधणे) finds products that sell together. A supermarket can rearrange its shelves and earn more.
+3. **Cheaper, better-aimed advertising.** A mail-order company sends offers only to people who are likely to reply.
+4. **Detection of fraud.** A card company notices unusual spending. A health insurer finds false claims.
+5. **Control of risk.** Lenders find in advance which borrowers may not repay. Insurers judge the risk of each customer.
+6. **Demand prediction** (पुढे कोणता माल किती विकेल याचा अंदाज). A store prepares stock before demand rises.
+7. **Keeping customers.** A bank sees early signs that a customer is going to leave. It can act in time.
+
+Without data mining, this knowledge would stay buried in the data.
+
+### Criteria for selecting data mining tools (योग्य साधन निवडताना काय तपासायचे)
+
+Three general points come first. The tool must work with the **data warehouse** (निर्णयासाठी जुनी माहिती एकत्र ठेवलेला मोठा साठा) and its metadata. Its patterns must be accurate, because a wrong pattern is more dangerous than no pattern. It must also explain how it found the pattern.
+
+The ten criteria are:
+
+| Criterion | What to check |
+|---|---|
+| 1. Data access | Can it read the warehouse and other sources quickly? |
+| 2. Data selection | Can it filter unwanted data and derive new items? |
+| 3. Sensitivity to data quality | Does it notice missing data and report errors? |
+| 4. Data visualisation | Does it show results as charts? |
+| 5. Extensibility | Does it join with warehouse administration tools? |
+| 6. Performance | Is it steady, whatever the amount of data? |
+| 7. Scalability (माहिती वाढली तरी काम करण्याची क्षमता) | Can it handle very large volumes? |
+| 8. Openness | Can it share output with spreadsheets and other software? |
+| 9. Suite of algorithms | Does it offer several **algorithms** (उत्तरापर्यंत नेणाऱ्या ठरलेल्या पायऱ्या)? |
+| 10. Multi-technique support | Can it use more than one technique and cross-check the results? |
+
+*Table: Ten criteria for selecting a data mining tool (draw this in the exam)*
+
+### Example
+
+**Example** *(hypothetical)*. A grocery chain in Pune studies 10 lakh old bills. It finds that people who buy tea often buy biscuits in the same bill. It keeps both on nearby shelves, and biscuit sales rise. Before buying the tool, the manager checked two things: it could read all 10 lakh bills (scalability), and it showed the result as a simple chart (visualisation).
+
+### Conclusion
+
+Data mining changes stored data into better decisions. But the benefit comes only when managers act on the patterns. The tool should fit the firm's data, size and staff, not just its budget.
+
+> **मराठीत समजून घ्या:** जुना किराणा दुकानदार ग्राहकाला पाहूनच ओळखतो की हा काय घेईल, कोण उधारी वेळेवर देईल आणि सणाआधी कोणता माल संपेल. हे ज्ञान त्याला अनेक वर्षांच्या अनुभवातून मिळते. मोठ्या कंपनीकडे लाखो ग्राहक असतात, म्हणून एका माणसाला हे जमत नाही. तेथे संगणक जुन्या नोंदी तपासून अशाच सवयी शोधतो. शोधलेला नमुना चुकीचा असेल तर मात्र नुकसान होते, म्हणून साधन विचारपूर्वक निवडावे लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - व्याख्येसोबत Berry and Linoff यांची नावे लिहा.
+> - फायद्याचे प्रत्येक नाव एका व्यवसायाशी जोडा: बँक, विमा, दुकान.
+> - दहा कसोट्या क्रमांकासह तक्त्यात लिहा; किमान आठ तरी आठवल्या पाहिजेत.
+> - फायदे आणि कसोट्या यांना साधारण सारखी जागा द्या.
+
+*📘 Source: Block 4, Unit 13 "Data Warehousing and Data Mining" — §13.10*
+
+## Q5. Compare the business software solutions from Oracle and SAP. Clearly highlight the features which are common between the two. (Oracle आणि SAP यांच्या व्यवसाय-सॉफ्टवेअरची तुलना आणि दोघांतील सारखेपणा) [20 marks]
+
+> **In short:** Oracle and SAP both sell integrated software for the whole firm. They differ in origin, products and module names, but their functions, cloud and analytics are largely common.
+
+### Introduction
+
+A firm needs software for accounts, stock, sales, staff and production. If each department uses separate software, the figures do not match. An **ERP** (सर्व विभाग एकाच माहितीसाठ्यावर चालवणारे सॉफ्टवेअर) joins all departments on one database. Oracle and SAP are two leading suppliers of such software. Microsoft, with Dynamics 365, is another.
+
+### Business software from Oracle (ओरॅकलची मुख्य उत्पादने)
+
+- **Products:** Oracle E-Business Suite (EBS), JD Edwards EnterpriseOne, PeopleSoft, Hyperion and Siebel. PeopleSoft had bought JD Edwards in 2003, and Oracle bought PeopleSoft in 2005.
+- **Main suite:** EBS is a complete set of applications that automates whole business processes. The book lists 14 **modules** (एका विभागाचे काम करणारा सॉफ्टवेअरचा भाग), such as Financials, Human Capital Management, Procurement, Manufacturing, Order Management and Sales.
+- **Cloud:** EBS Cloud Manager helps a firm run EBS on Oracle Cloud Infrastructure. EBS also has mobile apps.
+- **Platform:** Oracle also gives tools for database management, application development and analytics.
+
+### Business software from SAP (सॅपची मुख्य उत्पादने)
+
+- **Company:** five former IBM employees started SAP in Germany on 1 April 1972. Their aim was one standard software for all business processes.
+- **Products:** R/3 came in 1992. The Business Suite is based on **SAP ERP Central Component (ECC)**. The latest generation is S/4HANA (2015).
+- **Special strength:** SAP HANA (2011) is an **in-memory database** (माहिती थेट मुख्य स्मृतीत ठेवणारा वेगवान साठा). Work that took days can be done in seconds.
+- **Modules:** they are known by short codes, such as FI, CO, SD, MM and PP.
+
+### Comparison: how they differ (दोघांतील मुख्य फरक)
+
 | Basis | Oracle | SAP |
 |---|---|---|
-| Origin | Database company that moved into applications | Founded in 1972 specifically for integrated enterprise software |
-| Main suites | E-Business Suite, JD Edwards, PeopleSoft, Hyperion, Siebel | Business Suite / ECC, S/4HANA |
-| Growth route | Acquisitions of application vendors (JD Edwards, PeopleSoft, Siebel) | Organic R/3 → ECC → S/4HANA, plus cloud acquisitions (SuccessFactors, Ariba, Concur, Qualtrics) |
-| Cloud and platform | Oracle Cloud Infrastructure; EBS Cloud Manager | SAP HANA in-memory platform; Business Technology Platform; a very large cloud portfolio |
-| Module naming | Functional names (Financials, Procurement, Projects) | Coded modules (FI, CO, SD, MM, PP, QM, PM, PS) |
-| Typical users | Wide range; JD Edwards serves mid-sized firms | Mainly medium and large enterprises, with strong industry solutions |
+| Origin | Began as a database company | Began in 1972 with integrated business software |
+| Main suites | EBS, JD Edwards, PeopleSoft, Siebel, Hyperion | ECC (Business Suite), S/4HANA |
+| How the range grew | Bought other application companies | Own suite R/3 to ECC to S/4HANA, plus purchases such as Ariba and SuccessFactors |
+| Database and cloud | Oracle database; Oracle Cloud Infrastructure | SAP HANA; Business Technology Platform |
+| Module names | Full names: Financials, Procurement | Short codes: FI, CO, MM, SD |
+| Users | Firms of many kinds and sizes | Mainly medium and large firms |
 
-### Features common to both
-1. **Integrated suite on a common database:** Finance, HR, manufacturing, sales, procurement and supply chain share one source of accurate data.
-2. **Similar functional coverage:**
-   - Financials (Oracle Financials / SAP FI-CO);
-   - Human Capital Management (both);
-   - Manufacturing / Production Planning;
-   - Procurement / Materials Management and SRM;
-   - Order Management and Sales / SD;
-   - Maintenance Management / Plant Maintenance;
-   - Projects / Project System;
-   - Product Lifecycle Management (both);
-   - Supply Chain Management (both);
-   - Service / Customer Service;
-   - Marketing and Sales / CRM.
-3. **Business intelligence and analytics** for reporting and decision support.
-4. **Cloud, on-premise and hybrid deployment**, with mobile access.
-5. **Technology platforms** beyond applications: database and data management, application development and integration, analytics and intelligent technologies (AI/ML, IoT, big data).
-6. **Industry-specific solutions** and global, multi-currency operation.
-7. **Growth through acquisitions**, adding best-of-breed products to the suite.
-8. **Workflow automation and real-time information**, which improve efficiency, data accuracy and decision-making.
+*Table: Oracle and SAP compared (draw this in the exam)*
 
-### Conclusion
-Oracle and SAP compete head-to-head and offer broadly equivalent end-to-end functionality. The choice between them usually depends on fit with the firm's industry, existing technology, cost and implementation partner, not on the presence or absence of a module.
+### Features common to both (दोघांत काय सारखे आहे)
 
-**Source:** Block 2, Unit 8 (8.3 Integrated Software Applications; 8.6 The Competition; 8.7 Business Software Solutions from Oracle – Table 8.1; 8.8 Business Software Solutions from SAP – Table 8.2).
+The question asks us to highlight these clearly. First, almost every business function has a module in both:
 
----
+| Business function | Oracle EBS module | SAP module |
+|---|---|---|
+| Accounts and finance | Financials | FI and CO |
+| Staff | Human Capital Management | HCM |
+| Purchase and stock | Procurement | MM and SRM |
+| Production | Manufacturing | PP |
+| Sales and orders | Sales; Order Management | SD |
+| Machine maintenance | Maintenance Management | PM |
+| Projects | Projects | PS |
+| Product life | Product Lifecycle Management | PLM |
+| Supply chain | Supply Chain Management | SCM |
 
-## Q6. "If a firm does not want to use its own internal resources to build and operate information systems, it can hire an external organization that specializes in providing these services to do the work." Explain Outsourcing Information System along with its advantages.
+*Table: Same functions, different module names*
 
-### Meaning of outsourcing information systems
-**Outsourcing** means turning over some or all of an organisation's IS work to external vendors that specialise in these services. This can include:
-- computer centre operations;
-- telecommunications networks;
-- applications development.
+Other common features are:
 
-The firm then uses the vendor's resources instead of building and running the systems with its own staff.
+1. **One integrated system** (एकदा भरलेली माहिती सगळ्यांना मिळते). Data is entered once, and all departments share it.
+2. **Modular design.** A firm can start with a few modules and add others later.
+3. **Real-time information** (घटना घडताच मिळणारी माहिती). A manager sees today's stock and sales, not last month's.
+4. **Cloud support.** Both can run on the cloud, so the firm need not keep all servers itself.
+5. **Analytics.** Both turn data into reports and forecasts.
+6. **Technology platform.** Both offer tools for databases, new applications and integration.
+7. **Growth by acquisition** (दुसऱ्या कंपन्या विकत घेऊन वाढणे). Both added products by buying other companies.
 
-Outsourcing is not new. As early as 1963, Electronic Data Systems (EDS) handled data processing for Frito-Lay and Blue Cross. Programming, operating large computers, time-sharing and packaged software have been outsourced to some extent since the 1960s. It has grown because IT is now a large share of firms' capital spending, and managers want to control these costs.
+### Example
 
-Common forms today:
-- payroll processing;
-- data-centre and cloud hosting;
-- network management;
-- application development and maintenance;
-- help-desk support;
-- business process outsourcing.
-
-### Advantages of outsourcing
-1. **Economy:** Vendors specialise and enjoy **economies of scale**: the same skills and capacity serve many clients. They can therefore deliver the same service for less than an internal department would cost.
-2. **Service quality:** A vendor that gives poor service loses the client. The firm therefore has more leverage over a vendor than over its own staff, and may get better service for the same or lower cost.
-3. **Predictability:** A fixed-price contract for a specified service level reduces uncertainty about costs.
-4. **Flexibility:** Business growth can be handled without major changes to the firm's own IT infrastructure. Costs and capacity can be adjusted as needs change.
-5. **Making fixed costs variable:** Many contracts charge per unit of work, e.g. per cheque processed in payroll. The client pays only for what it uses and does not maintain under-used systems. This suits firms with fluctuating processing needs.
-6. **Freeing human resources and capital:** Scarce IT talent can concentrate on higher-value strategic work. Some deals include selling the firm's IT assets to the vendor for cash.
-7. **Access to technology and expertise:** Firms whose staff cannot keep pace with technological change, or whose systems are outdated, can use the vendor to modernise, e.g. moving from mainframes to distributed computing.
-
-### Disadvantages (to be managed)
-- **Loss of control** over the IS function and its technical direction. The client may have to accept the vendor's technology and fees.
-- **Vulnerability of strategic information:** trade secrets may leak to competitors.
-- **Dependency** on the vendor's financial health and service quality.
-
-### When outsourcing makes sense
-- **Little competitive advantage:** for applications like payroll or cafeteria accounting. Systems where excellence pays and failure is costly, such as airline reservations or plant scheduling, are better kept in-house.
-- **Uninterrupted service is not critical:** e.g. processing employee insurance claims, but not a reservation system.
-- **Technical know-how is retained:** the firm's own staff stay current for future innovation.
-- **In-house capability is weak or out of date.**
-
-### Managing outsourcing
-To get value from outsourcing, the firm should:
-- divide IS activities into parts and outsource non-critical ones;
-- keep mission-critical applications, key people and **technology strategy** in-house;
-- build a partnership of trust with the vendor;
-- set measurable expectations: response time, transaction volumes, security, backup and disaster recovery;
-- manage the vendor as it would its own IS department;
-- write contracts that can be adjusted as the business changes.
+**Example** *(hypothetical)*. A scooter-parts maker in Pune gets an order for 5,000 parts. In Oracle EBS, the order enters Order Management, stock is checked, and the invoice goes to Financials. In SAP, the same order enters SD, stock is checked in MM, and the invoice goes to FI. The names differ, but the flow is the same.
 
 ### Conclusion
-Outsourcing can lower cost, improve service and give flexibility. The firm must still manage it actively: it can hand over the work, but not the responsibility.
 
-**Source:** Block 3, Unit 9 (9.6 Outsourcing Information Systems; 9.6.1 Advantages and Disadvantages of Outsourcing; 9.6.2 When to use Outsourcing – Managing Outsourcing).
+Oracle and SAP are different in history, products and names. In function they are very similar. So a firm should compare them on its own needs, present software, cost and the skill of the service provider. The number of modules alone should not decide the choice.
 
----
+> **मराठीत समजून घ्या:** दोन मोठी किराणा दुकाने शेजारी आहेत असे समजा. दोन्हीकडे धान्य, तेल, मसाले, साबण मिळते; फक्त मांडणी, कप्प्यांची नावे आणि भाव वेगळे असतात. Oracle आणि SAP यांचेही असेच आहे. हिशेब, खरेदी, विक्री, पगार आणि उत्पादन हे सगळे दोघांकडे आहे. Oracle भागांना पूर्ण नाव देते, तर SAP दोन अक्षरांची खूण वापरते. म्हणून निवड करताना नावाकडे नाही, तर आपल्या गरजेकडे आणि खर्चाकडे पाहायचे असते.
 
-## Q7. Write short notes on any three of the following: (a) Metropolitan Area Network (MAN) (b) Characteristics of Information (c) Features of Java (d) Blockchain (e) Smart Devices
+<!-- -->
 
-### (a) Metropolitan Area Network (MAN)
-- **Meaning:** A MAN is a computer network larger than a local area network (LAN) in a single building, but confined to one geographic area smaller than a wide area network (WAN), typically a city or town.
-- **Size:** Usually about **5 km to 50 km**.
-- **Structure:** Generally several LANs interconnected by dedicated high-speed **backbone** connections. If all the buildings are on one contiguous property, it may be called a **campus network**.
-- **Ownership:**
-  - a private data network of one organisation spread over several buildings;
-  - several organisations interconnected in the same vicinity;
-  - public network infrastructure of a municipality or region.
-- **Technologies:** Ethernet, optical fibre, point-to-point Wi-Fi, wireless LAN (WLAN) and microwave radio links.
-- **Examples:** a bank linking its branches within a city; a university linking colleges across a city; city-wide cable TV or Wi-Fi networks.
-- **Advantages:** fast sharing of data and resources among offices in a city, and lower cost than leased WAN links.
-- **Limitations:** more costly and complex to manage and secure than a LAN.
-- **Position:** LAN < MAN < SWAN/WAN. A State Wide Area Network (SWAN) links government offices from state headquarters down to block level.
+> **परीक्षेत लिहिताना:**
+>
+> - दोन तक्ते काढा: एक फरकाचा, एक सारख्या भागांचा (modules). "Clearly highlight" म्हटल्यामुळे common features ला वेगळे शीर्षक द्या.
+> - SAP च्या पाच खुणा अर्थासह लिहा: FI, CO, SD, MM, PP.
+> - SAP ची सुरुवात १९७२ आणि Oracle चे EBS हे दोन मुद्दे विसरू नका.
 
-**Source:** Block 1, Unit 4 (4.4 Types of Networks – LAN, MAN, SWAN, WAN).
+*📘 Source: Block 2, Unit 8 "Integrated Applications" — §8.3, 8.6–8.8, Tables 8.1–8.2*
 
-### (b) Characteristics of Information
-Information is processed data that is meaningful to its recipient. It has value only if it has certain characteristics:
-1. **Accurate:** Error-free. Wrong input gives wrong output (**GIGO**, garbage in, garbage out). Inaccurate information that the user believes to be accurate is especially dangerous.
-2. **Complete:** Nothing filtered out that would give a biased picture. For example, salespersons must not omit a month of poor sales from their report.
-3. **Economical:** The benefit of the information must be well above the cost of producing it.
-4. **Flexible:** The same data can give different views to different users. In a bank, the manager needs branch totals while a customer needs his own balance.
-5. **Reliable and verifiable:** It can be depended on and checked if there is doubt.
-6. **Relevant:** It relates to the decision at hand.
-7. **Simple:** Presented in a proper format. Too much detail causes **information overload**.
-8. **Timely:** Available when needed. Late information loses value, "like reading yesterday's newspaper today".
-9. **Accessible and secure:** Easily available to authorised persons and protected from unauthorised ones.
+## Q6. “If a firm does not want to use its own internal resources to build and operate information systems, it can hire an external organization that specializes in providing these services to do the work.” Explain Outsourcing Information System along with its advantages. (संगणक प्रणालीचे काम बाहेरच्या तज्ज्ञ कंपनीला देणे आणि त्याचे फायदे) [20 marks]
 
-Information that has these qualities reduces uncertainty and helps managers decide well. It follows the chain data → information → knowledge → wisdom (DIKW).
+> **In short:** Outsourcing means giving information system work to an outside specialist. It saves money, improves service, makes costs predictable and frees the firm's own people.
 
-**Source:** Block 2, Unit 6 (6.3 Data – Information – Knowledge: desired characteristics of information).
+### Introduction
 
-### (c) Features of Java
-Java is a high-level, general-purpose, object-oriented language. It was developed by Sun Microsystems in 1991 and released in 1995; Oracle acquired Sun in 2010. Its main features are:
-1. **Simple and familiar:** Based on C/C++, but without their complexities, e.g. pointers and manual memory management.
-2. **Compiled and interpreted:** The compiler (javac) converts source code into **bytecode**. The **Java Virtual Machine (JVM)** then interprets it into machine code.
-3. **Platform-independent, portable, architecture-neutral:** Bytecode runs on any machine with a JVM (Windows, Linux, Mac, Solaris): "**Write Once, Run Anywhere**" (WORA).
-4. **Object-oriented:** Almost everything is an object, and all code lives inside classes, which enforces encapsulation.
-5. **Secure:** A bytecode verifier and checks on memory access block illegal code and viruses.
-6. **Robust:** Strong memory management, automatic **garbage collection**, **exception handling**, and checks at both compile time and run time.
-7. **Distributed:** Built for networks. Programs can access remote objects on the Internet as easily as local ones, so teams in different places can work on one project.
-8. **Multi-threaded and interactive:** Several tasks can run at the same time, e.g. playing audio while scrolling and downloading.
-9. **High performance:** Optimised bytecode and the **Just-In-Time (JIT)** compiler give good speed for an interpreted language.
-10. **Dynamic and extensible:** New classes, methods and libraries can be linked at run time.
+Every firm needs information systems, but not every firm wants to run a computer department. Skilled staff, machines and software are costly. The statement says that such a firm has another way: it can hire an outside expert. This is called outsourcing.
 
-**Source:** Block 3, Unit 11 (11.6 Overview and Features of Java).
+### Meaning of outsourcing information systems (माहिती प्रणालीचे काम बाहेर देणे)
 
-### (d) Blockchain
-- **What it is:** A **distributed database** or **digital ledger** shared among the nodes of a peer-to-peer network. It is also called **Distributed Ledger Technology (DLT)**.
-- **How it stores data:**
-  - Transactions are grouped into **blocks**, holding encrypted data, the digital key and a timestamp.
-  - When a block is full it is closed and linked to the previous block, forming a **chain**.
-  - This creates an irreversible timeline: records can be added and seen, but not edited or deleted.
-- **Security:**
-  - Each transaction is authorised by the owner's **digital signature**.
-  - A public–private key pair protects identity.
-  - Every node holds a copy, so there is no single point of failure and no need for a trusted third party.
-- **Processing steps:**
-  1. A transaction is entered.
-  2. It is broadcast to the network.
-  3. The network validates it.
-  4. Valid transactions are grouped into a block.
-  5. The block is chained to earlier blocks.
-  6. The transaction is complete.
-- **Applications:**
-  - cryptocurrency;
-  - supply-chain traceability (e.g. food);
-  - trade finance;
-  - cross-border payments;
-  - land records;
-  - smart contracts.
+**Outsourcing** (बाहेरच्या तज्ज्ञ कंपनीकडून काम करून घेणे) means handing over information system work to an outside **vendor** (सेवा विकणारी बाहेरची कंपनी) who specialises in it. Three kinds of work can be given:
 
-  IBM is a major blockchain services provider.
-- **Benefits:** transparency, immutability, decentralisation, trust.
-- **Issues:** energy use (proof-of-work), scalability, regulation.
+1. running the computer centre;
+2. managing the telecommunication network;
+3. developing applications.
 
-**Source:** Block 4, Unit 15 (15.7 Blockchain Technology and Cryptocurrency).
+It is not a new idea. In 1963, Electronic Data Systems (EDS) already processed data for Frito-Lay and Blue Cross. Outsourcing grew because IT became a very large part of the spending of big firms. Managers began to look for ways to control this cost.
 
-### (e) Smart Devices
-- **Meaning:** Smart devices are interactive electronic gadgets that understand simple user commands and help in daily activities. A smart device is generally connected to other devices or networks through wireless protocols such as **Bluetooth and Wi-Fi**. It can work to some extent **interactively and autonomously**.
-- **Examples:** smartphones, tablets, phablets, smartwatches, smart glasses and other hand-held electronics; smart TVs, speakers and refrigerators; fitness wearables; sensors; trackers on shipping containers.
-- **Features:**
-  - small in size but with significant computing power and storage;
-  - able to connect, share and interact with the user and with other smart devices;
-  - built-in sensors and cameras;
-  - increasingly use **AI and machine learning**, e.g. voice assistants.
-- **Internet of Things:** Networked together, smart devices form the **IoT**. Everyday objects made "intelligent" can collect, process and exchange data and run autonomous workloads.
-- **Business uses:**
-  - information gathering and dissemination (a smartphone alone can create and share content);
-  - mobile banking and payments, e-commerce and m-commerce;
-  - field-force reporting;
-  - smart manufacturing and predictive maintenance;
-  - health monitoring through wearables;
-  - logistics tracking;
-  - customer engagement through apps.
-- **Concerns:** privacy and data security, device and network vulnerabilities, and dependence on connectivity.
+### Advantages of outsourcing (काम बाहेर दिल्याने काय मिळते)
 
-**Source:** Block 1, Unit 2 (2.1 Introduction; 2.9 Smart Devices); Block 4, Unit 15 (15.4 Convergence of IT and Consumer Electronics; 15.8 IoT).
+```mermaid
+flowchart TD
+    A["Advantages of outsourcing"] --> B["Economy"]
+    A --> C["Service quality"]
+    A --> D["Predictability"]
+    A --> E["Flexibility"]
+    A --> F["Variable cost"]
+    A --> G["Free resources"]
+```
+
+*Figure: Six advantages of outsourcing (draw this in the exam)*
+
+1. **Economy.** The vendor serves many clients with the same skills and machines. This gives **economies of scale** (खूप ग्राहकांमुळे प्रत्येकामागचा खर्च कमी होणे). So it can give the same service for less money.
+2. **Service quality.** A vendor that gives poor service loses the client. So the firm has more control over a vendor than over its own staff. It may get better service at the same cost or less.
+3. **Predictability** (खर्च किती येईल ते आधीच कळणे). A contract fixes the price and the level of service. The firm knows its cost in advance.
+4. **Flexibility.** When business grows, the vendor supplies more capacity. The firm need not rebuild its own computer centre.
+5. **Fixed costs become variable.** In some contracts the firm pays per unit, for example per salary cheque processed. It pays only for what it uses.
+6. **People and money become free.** Skilled staff can move to more important work. Sometimes the firm also sells its computers to the vendor and gets cash.
+
+### Risks to remember (फायद्यासोबत येणारे धोके)
+
+The question asks for advantages, but a manager must also know the risks:
+
+- **Loss of control:** the firm may have to accept the vendor's technology and fees.
+- **Leak of secrets:** outsiders handle important business information.
+- **Dependency** (बाहेरची कंपनी अडचणीत आली तर आपणही अडकणे): if the vendor fails, the client's work also suffers.
+
+### When should a firm outsource? (कोणते काम बाहेर द्यायचे आणि कोणते नाही)
+
+| Question to ask | Outsource | Keep inside |
+|---|---|---|
+| Does it give a **competitive edge** (स्पर्धकांपेक्षा पुढे ठेवणारी खास गोष्ट)? | No: payroll, cafeteria accounts | Yes: airline reservation, plant scheduling |
+| Can the service stop for a few hours? | Yes: employee insurance claims | No: airline reservation, catalogue orders |
+| Will we still keep technical knowledge? | Yes | No |
+| Is our own IT ability weak or old? | Yes | No |
+
+*Table: What to outsource and what to keep (draw this in the exam)*
+
+Outsourcing must also be managed well:
+
+- Keep **mission-critical** work (बंद पडले तर संस्थाच थांबेल असे काम) and technology planning inside the firm.
+- Write clear standards for response time, security and **backup** (माहितीची दुसरी जपून ठेवलेली प्रत).
+- Make the contract flexible, because the business may change.
+
+### Example
+
+**Example** *(hypothetical)*. A sugar factory near Kolhapur has 800 workers. Its own payroll section costs ₹60,000 a month. A payroll company offers to do the work at ₹50 per worker. The new cost is 800 × 50 = ₹40,000 a month, so the factory saves ₹20,000. In the off-season only 300 workers remain, and the cost falls to 300 × 50 = ₹15,000. This shows both economy and variable cost. The factory still keeps its cane-price planning inside, because that information is secret.
+
+### Conclusion
+
+Outsourcing gives a firm expert service without building everything itself. Its main gains are lower cost, better service and freedom to grow. But the firm hands over only the work, not the responsibility. It must choose the right work, the right vendor and a clear contract.
+
+> **मराठीत समजून घ्या:** लग्नात पाचशे माणसांचा स्वयंपाक घरी करता येतो, पण भांडी, माणसे आणि धावपळ खूप लागते. म्हणून लोक आचाऱ्याला ठरावीक दराने काम देतात. एका ताटाचा दर आधीच ठरतो, जेवढी ताटे तेवढेच पैसे, आणि घरची माणसे पाहुण्यांकडे लक्ष देऊ शकतात. कंपनी पगारपत्रकासारखे काम बाहेर देते तेव्हा हेच घडते. पण आचारी आला नाही तर अडचण होते, म्हणून करार नीट करावा लागतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सहा फायदे आकृतीत लिहा आणि प्रत्येक फायदा दोन वाक्यांत समजावा; प्रश्नाचा मुख्य भाग तोच आहे.
+> - धोके फक्त तीन ओळींत लिहा, त्यांवर वेळ घालवू नका.
+> - EDS, 1963 हे उदाहरण आणि payroll विरुद्ध airline reservation हा फरक लक्षात ठेवा.
+
+*📘 Source: Block 3, Unit 9 "Building Information Systems" — §9.6*
+
+## Q7. Write short notes on any three of the following: (a) Metropolitan Area Network (MAN) (b) Characteristics of Information (c) Features of Java (d) Blockchain (e) Smart Devices (पाचपैकी तीन छोट्या टिपा) [20 marks]
+
+> **In short:** A MAN joins a city, good information has nine qualities, Java runs anywhere, blockchain is a shared record and smart devices act partly on their own.
+
+### (a) Metropolitan Area Network (MAN) (एका शहरातील नेटवर्क जोडणारे मोठे नेटवर्क)
+
+**Meaning.** A **MAN** (एका शहरापुरते पसरलेले नेटवर्क) is bigger than the LAN of one building but smaller than a WAN. It usually covers 5 to 50 km, that is, a city or a large area.
+
+**Main points.**
+
+1. **Structure.** It is generally several LANs joined by a fast **backbone** (सर्व नेटवर्कना जोडणारी मुख्य वेगवान वाहिनी).
+2. **Links used.** Ethernet, optical fibre, point-to-point Wi-Fi, wireless LAN or microwave.
+3. **Owner.** One organisation with many buildings, several organisations in one area, or the city itself as a public network.
+4. **Campus network.** If all the buildings stand on one continuous property, the MAN is called a campus network.
+
+| Basis | LAN | MAN | WAN |
+|---|---|---|---|
+| Area | One building, few km | City, 5–50 km | Many cities, countries |
+| Speed | Highest | High | Lower |
+| Owner | One organisation | One or a few organisations, or the city | Many carriers working together |
+
+*Table: MAN compared with LAN and WAN (draw this in the exam)*
+
+**Example** *(hypothetical)*. A university in Pune has ten colleges in the city. Each college has its own LAN. Optical fibre joins all ten LANs, so every college can use the central library database.
+
+**Takeaway:** a MAN joins the LANs of one city into one fast network.
+
+*📘 Source: Block 1, Unit 4 "Networking Technologies" — §4.4*
+
+### (b) Characteristics of Information (चांगल्या माहितीची नऊ लक्षणे)
+
+**Meaning.** **Data** (प्रक्रिया न केलेले कच्चे आकडे) is raw fact. Information is data put into a meaningful form for a person who has to decide. It is valuable only when it has these qualities:
+
+| Characteristic | Meaning |
+|---|---|
+| 1. Accurate | Free from error. Wrong input gives wrong output: "garbage in, garbage out" |
+| 2. Complete | Nothing important is hidden or left out |
+| 3. Economical | Its benefit is much more than its cost |
+| 4. Flexible | The same data can serve different users in different ways |
+| 5. Reliable and verifiable | The user can trust it and check it |
+| 6. Relevant (निर्णयाशी थेट संबंध असलेली) | It is connected with the decision |
+| 7. Simple | Too much detail causes **information overload** (खूप माहितीमुळे महत्त्वाचे काय ते न कळणे) |
+| 8. Timely | It comes before the decision, not after it |
+| 9. Accessible and secure | Open to authorised people, closed to others |
+
+*Table: Nine characteristics of valuable information (draw this in the exam)*
+
+**Example.** The IGNOU book uses a bank. "1234, 5000" is only data. "Account 1234 withdrew ₹5,000 today" is information. The manager wants the total of all withdrawals, but a customer wants only his own balance. This is flexibility. If the total comes the next day, it is late and has little value.
+
+**Takeaway:** the worst information is wrong information that the user believes to be right.
+
+*📘 Source: Block 2, Unit 6 "Information Systems Economics and Security" — §6.3*
+
+### (c) Features of Java (जावा भाषेची वैशिष्ट्ये)
+
+**Meaning.** Java is a high-level, general-purpose, object-oriented language. Sun Microsystems developed it from 1991 and released it in 1995. Oracle bought Sun in 2010.
+
+**Features.**
+
+1. **Simple and familiar.** It is based on C and C++, but drops their difficult parts.
+2. **Compiled and interpreted.** The compiler turns the program into **bytecode** (कोणत्याही यंत्रावर चालणारे मधले रूप). The **Java Virtual Machine, JVM** (बाइटकोड चालवणारा संगणकातील आभासी संगणक) then runs it.
+3. **Platform-independent.** The same bytecode runs on Windows, Linux or Mac. The slogan is "Write Once, Run Anywhere".
+4. **Object-oriented.** Data and the code that uses it are kept together inside a class.
+5. **Secure and robust.** Bytecode is checked before it runs. Errors are handled, and unused memory is freed automatically.
+6. **Distributed.** A program can use objects on another computer as easily as local ones.
+7. **Multithreaded** (एकाच प्रोग्राममध्ये अनेक कामे एकाच वेळी). It can play music while the user scrolls the page.
+8. **High performance and extensible.** A **Just-In-Time compiler** translates only the parts being used. New classes can be linked while it runs.
+
+```mermaid
+flowchart LR
+    A["Source code .java"] --> B["javac compiler"]
+    B --> C["Bytecode .class"]
+    C --> D["JVM of any computer"]
+    D --> E["Output"]
+```
+
+*Figure: Why Java runs anywhere (draw this in the exam)*
+
+**Example** *(hypothetical)*. A bank writes its loan program once in Java. Head office runs it on Linux and the branches run it on Windows, without any change.
+
+**Takeaway:** bytecode plus JVM makes Java independent of the machine.
+
+*📘 Source: Block 3, Unit 11 "Computer Programming and Languages" — §11.6*
+
+### (d) Blockchain (साखळीत जोडलेल्या, सर्वांकडे असलेल्या नोंदी)
+
+**Meaning.** **Blockchain** is a digital record of transactions. It is shared by many computers instead of one owner. It is also called **distributed ledger technology** (एकच हिशोबवही सर्वांकडे ठेवण्याचे तंत्र).
+
+**How it works.**
+
+```mermaid
+flowchart LR
+    A["Transaction entered"] --> B["Sent to network"]
+    B --> C["Network validates"]
+    C --> D["Grouped in a block"]
+    D --> E["Joined to the chain"]
+    E --> F["Complete"]
+```
+
+*Figure: Steps in a blockchain transaction (draw this in the exam)*
+
+**Main features.**
+
+1. **Blocks in time order.** Each full block is closed, gets the time, and is linked to the block before it.
+2. **Practically cannot be changed.** New records can be added, but old ones cannot be edited or deleted.
+3. **No central owner.** Every member computer keeps a copy.
+4. **Digital signature** (व्यवहार खऱ्या मालकानेच केला याची संगणकीय खूण). It protects each transaction from tampering.
+5. **Trust without a middleman,** such as a bank.
+
+**Uses.** Cryptocurrency such as Bitcoin, tracking of food and goods, trade finance and payments between countries.
+
+**Limits** (not in the IGNOU book — addition). Some types use much electricity, are slower than a normal database, and have unclear rules.
+
+**Example** *(hypothetical)*. A mango exporter, a transporter and a foreign buyer share one blockchain. Each adds the date and temperature at every stage. Nobody can secretly change an old entry later.
+
+**Takeaway:** many equal copies make the record trustworthy.
+
+*📘 Source: Block 4, Unit 15 "Emerging Trends in IT" — §15.7*
+
+### (e) Smart Devices (स्वतः माहिती घेऊन थोडे काम करणारी यंत्रे)
+
+**Meaning.** **Smart devices** are electronic gadgets that understand simple commands and help in daily work. They connect to other devices, usually by Wi-Fi or Bluetooth, and can work partly on their own.
+
+**Common examples.** Smartphone, tablet, smartwatch and smart glasses. Refrigerators and container trackers can also be smart.
+
+**Features.**
+
+1. **Connected.** They share data with the user and with other devices.
+2. **Interactive.** They react to touch, voice or movement.
+3. **Partly independent.** They can act without a person giving every order.
+4. **Small but powerful.** They have their own processor and gigabytes of storage.
+5. **Intelligent.** Many use **artificial intelligence** (यंत्राला माणसासारखा विचार करायला शिकवणे) and machine learning.
+
+When many smart devices are joined by the Internet, they form the **Internet of Things, IoT** (इंटरनेटने एकमेकांशी जोडलेल्या रोजच्या वस्तू).
+
+**Business uses.** Machine watching in factories, patient care in hospitals and tracking of goods.
+
+**Example.** A FASTag on a car is read at the toll plaza, and the toll is paid without stopping. A smart electricity meter sends its reading to the power company. (not in the IGNOU book — addition)
+
+**Takeaway:** a smart device senses, connects and acts. But its data must be kept private.
+
+*📘 Source: Block 1, Unit 2 "Computer Systems and Smart Devices" — §2.9*
+
+### Conclusion
+
+These topics belong to one chain. Smart devices collect data, and networks such as a MAN carry it. Java programs process it, and blockchain can store it safely. The result is useful only if the information is accurate, relevant and timely.
+
+> **मराठीत समजून घ्या:** दूध संघाचे उदाहरण घ्या. प्रत्येक गावात दूध मोजणारे यंत्र आकडा स्वतः पाठवते; हे smart device. शहरातील सर्व संकलन केंद्रे एकमेकांशी जोडलेली असतात; हे MAN. एकच प्रोग्राम सगळ्या संगणकांवर चालतो; हे Java चे वैशिष्ट्य. शेतकरी, वाहतूकदार आणि संघ यांच्याकडे तीच नोंद असते आणि ती कोणी बदलू शकत नाही; हे blockchain. हा आकडा अचूक आणि वेळेवर मिळाला तरच दर ठरवायला उपयोगी पडतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - फक्त तीन टिपा लिहा; प्रत्येकीला ११ मिनिटे द्या.
+> - प्रत्येक टिपेत अर्थ, ४–५ मुद्दे, एक छोटी आकृती किंवा तक्ता आणि एक उदाहरण असावे.
+> - MAN चे अंतर ५ ते ५० किमी, माहितीची नऊ लक्षणे आणि Java चे bytecode व JVM हे शब्द विसरू नका.

@@ -1,506 +1,782 @@
-# MMPC-008: Information Systems for Managers
-## Solved Question Paper – Term-End Examination, June 2024
+# MMPC-008: Information Systems for Managers — Solved Paper, June 2024
 
-**Programme:** MBA / MBA (HCHM) / MBA (LSCM) / MBA (CM)
-**Time:** 3 Hours | **Maximum Marks:** 100
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
 
-**Note:** (i) This paper contains seven questions. (ii) Attempt any five questions. (iii) All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All seven questions, including all five short-note options in Q7, are answered below.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Application software and system software | 3 | Theory | 2 of 9 |
+| Q2 | Programmed and non-programmed decisions | 7 | Theory | 1 of 9 |
+| Q3 | Outsourcing information systems | 9 | Theory | 2 of 9 |
+| Q4 | Data warehouse: concept and characteristics | 13 | Theory | 4 of 9 |
+| Q5 | Information system and its types | 1, 9 | Theory | 2 of 9 |
+| Q6 | Control structures of a program | 11 | Theory | 1 of 9 |
+| Q7 (a) | Computer aided decision making | 1 | Short notes | 2 of 9 |
+| Q7 (b) | Business Process Re-engineering | 8, 9 | Short notes | 1 of 9 |
+| Q7 (c) | Features of Java | 11 | Short notes | 3 of 9 |
+| Q7 (d) | Goals of Artificial Intelligence | 14 | Short notes | 2 of 9 |
+| Q7 (e) | Secondary memory | 2 | Short notes | 1 of 9 |
 
----
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper, as a long question or a short note. Q4 counts every question on the data warehouse and its metadata.*
 
-## Q1. "System software and application software are computer programs." Distinguish between application software and system software.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे पेपर वाचा आणि सातपैकी पाच प्रश्न निवडा. प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटची ५ मिनिटे उत्तरे तपासायला ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. Q1, Q2 आणि Q3 मध्ये तुलना आणि ठरलेले मुद्दे आहेत, म्हणून ते लिहायला सोपे आहेत. Q4 हा विषय चार पेपरमध्ये आला आहे. Q6 निवडला तर प्रत्येक प्रकाराची छोटी रचना (pseudo-code) लिहावी लागते.
+
+## Q1. “System software and application software are computer programs.” Distinguish between application software and system software. (संगणक चालवणारे आणि आपले काम करणारे सॉफ्टवेअर यांतील फरक) [20 marks]
+
+> **In short:** Both are computer programs. System software runs the computer and supports other programs; application software uses the computer to do the user's own work.
 
 ### Introduction
-**Software** is the set of programs that tell the hardware what to do. A program is a sequence of instructions the computer can interpret and execute. Software is stored on disk and loaded into RAM when run. Programs permanently stored in ROM are called **firmware**. Both system software and application software are programs, but they serve different purposes.
 
-### System software
-System software coordinates the parts of the computer system and **mediates between application software and hardware**. It consists of:
-1. **Operating system:** manages hardware, memory, processes, files, security and the user interface. Examples: Windows, Linux, macOS, Android.
-2. **Language translators:** convert programs into machine language.
-   - **Assemblers** translate assembly language into machine code.
-   - **Compilers** translate a whole program into object code.
-   - **Interpreters** translate and execute line by line.
-3. **Utility programs:** routine support tasks such as antivirus, disk checking and repair, compression, backup, copying and diagnostics. Examples: Norton Utilities, SeaTools.
-4. **Device drivers, system libraries, configuration files, debuggers and file-management tools.**
+A computer without programs is only a machine. A **program** (संगणकाला क्रमाने दिलेल्या सूचना) is a set of instructions that tells it what to do. A group of programs is called software. System software and application software are both made of programs, as the statement says. But they do different jobs.
 
-System software is installed along with the OS and updated through tools like "Windows Update". It runs in the background and is sometimes called **low-level software**.
+```mermaid
+flowchart TD
+    A["User"] --> B["Application software"]
+    B --> C["System software"]
+    C --> D["Computer hardware"]
+```
 
-### Application software
-Application software is a complete, self-contained program that performs a **specific function directly for the user**. It may take the form of:
-- a single program, e.g. an image viewer;
-- a **package**, e.g. a spreadsheet;
-- a **suite** with a common interface and shared data, e.g. Microsoft Office, where a spreadsheet can be embedded in a document;
-- a larger system serving many applications.
+*Figure: Place of the two kinds of software (draw this in the exam)*
 
-**Examples:**
-- word processing: MS Word, Google Docs;
-- spreadsheets: Excel, Google Sheets;
-- graphics: Photoshop, CorelDRAW;
-- desktop publishing: InDesign, Publisher;
-- social media: WhatsApp, LinkedIn;
-- virtual conferencing: Zoom, Google Meet, Webex;
-- business applications: ERP, CRM, SCM, PMS;
-- web browsers and media players.
+### System software (संगणक चालवणारे प्रोग्राम)
 
-Application software may be developed in-house, contracted out, bought off the shelf, or bought and customised.
+**System software** coordinates the parts of the computer. It is a go-between for application software and hardware. It has three groups:
 
-### Differences
+1. **Operating system** (यंत्र व वापरणारा यांतील मुख्य सॉफ्टवेअर). It manages memory, files, devices and security. Windows, Linux and Android are examples.
+2. **Language translators** (प्रोग्राम यंत्राच्या भाषेत बदलणारे सॉफ्टवेअर). Assembler, compiler and interpreter change a program into machine language.
+3. **Utility programs** (संगणकाच्या देखभालीची छोटी साधने). They do common jobs, such as copying and sorting files.
+
+### Application software (वापरणाऱ्याचे काम करून देणारे प्रोग्राम)
+
+**Application software** does a specific job directly for the user. It may be:
+
+1. a single program, such as an image viewer;
+2. a **package** (एकत्र काम करणाऱ्या काही प्रोग्रामचा गट), such as a spreadsheet;
+3. a **suite** (समान स्वरूपाचा मोठा संच), such as Microsoft Office;
+4. a larger system, such as a **database management system** (माहितीसाठा सांभाळणारे सॉफ्टवेअर).
+
+Word processors, WhatsApp, Zoom, payroll software and ERP are common examples.
+
+### Difference between the two (मुद्देसूद फरक)
+
 | Basis | System software | Application software |
 |---|---|---|
-| Purpose | Operates and controls the computer; provides a platform for applications | Performs specific user tasks |
-| Installation | Installed with the operating system | Installed as per user requirement |
-| User interaction | Generally not used directly; runs in background | Users interact with it directly |
-| Dependency | Can run independently of applications | Cannot run without system software |
-| Number | A computer usually needs one OS (one set of system software) | Many applications can be installed at once |
-| Level | Low-level; close to hardware | High-level; close to user |
-| Development | Written in low-level/system languages (C, assembly); needs hardware knowledge | Written in high-level languages (Java, Python, VB.NET etc.) |
-| Running time | Runs from boot to shutdown | Runs when the user opens it |
-| Examples | OS, compilers, interpreters, assemblers, drivers, utilities | MS Office, browsers, Tally, SAP, WhatsApp, games |
+| Purpose | Runs and controls the computer | Solves a specific problem of the user |
+| Works for | The machine and other programs | The user |
+| Installation | Installed with the operating system | Installed when the user needs it |
+| User contact | Mostly works in the background | User works with it directly |
+| Dependence | Can run without application software | Cannot run without system software |
+| Number on a machine | Usually one operating system | Many applications at the same time |
+| Level | Low-level, close to hardware | High-level, close to the user |
+| Update | Through the system, such as Windows Update | Usually by its own maker |
+| Examples | OS, compiler, **device driver** (एखादे यंत्र चालवणारा छोटा प्रोग्राम) | Excel, Tally, CRM, media player |
+
+*Table: System software and application software compared (draw this in the exam)*
+
+### The main differences explained (तक्त्यातील महत्त्वाचे मुद्दे)
+
+1. **Purpose.** If the job is "keep the computer working", it is system software. If the job is "prepare the salary sheet", it is application software.
+2. **Dependence** (कोण कोणाशिवाय चालू शकत नाही). A computer can start with only an operating system. But no application can start without it.
+3. **User contact.** We open an application by our own choice. System software starts with the computer and works quietly.
+4. **Choice.** A firm may use one operating system on all computers. But the accounts, sales and stores departments need different applications.
+
+### How they work together
+
+System and application software are different, but they are partners. Suppose a user clicks "Print" in Word:
+
+1. Word sends the request to the operating system.
+2. The operating system calls the printer driver.
+3. The driver gives detailed instructions to the printer.
+
+The user sees only Word. The system software does the hidden work.
+
+### Example
+
+**Example** *(hypothetical)*. A medical shop in Sangli buys a new computer.
+
+- It comes with Windows. This is system software. It starts the machine and controls the keyboard and printer.
+- The owner installs billing software. This is application software. It makes bills and shows the stock.
+
+One day the billing software stops working. Windows still runs, and he can play music or browse. Another day Windows fails. Now nothing works, not even billing. This shows that the application depends on the system software.
 
 ### Conclusion
-System software is the foundation that makes the hardware usable. Application software is built on it to deliver business value. Managers deal mainly with application decisions (buy, build or customise), but these depend on choosing a compatible system-software platform.
 
-**Source:** Block 1, Unit 3 (3.1 Introduction; 3.3 System Software; 3.4 Application Software; 3.5 Difference between Application Software and System Software; 3.7 Acquiring Application Software).
+System software makes the computer ready for work, and application software gets the work done. One is close to the machine; the other is close to the user. A manager must choose both carefully, because a good application cannot run well on unsuitable system software.
 
----
+> **मराठीत समजून घ्या:** रेल्वेचे उदाहरण घ्या. रूळ, सिग्नल आणि नियंत्रण कक्ष म्हणजे system software. प्रवासी गाडी आणि मालगाडी म्हणजे application software. प्रवासी गाडीत बसतो, रूळ आणि सिग्नल यांचा तो विचारही करत नाही. गाड्या अनेक असतात, पण नियंत्रण व्यवस्था एकच असते. एक गाडी रद्द झाली तरी बाकी चालतात; पण सिग्नल बंद पडले तर सगळ्याच गाड्या थांबतात.
 
-## Q2. "Managerial decisions are classified into programmed and non-programmed categories." Explain both the decisions in brief.
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नात "Distinguish" आहे, म्हणून तुलनेचा तक्ता हा मुख्य भाग आहे; किमान सात मुद्दे लिहा.
+> - दोन्हींची व्याख्या आणि तीन-तीन उदाहरणे आधी द्या.
+> - Compiler आणि device driver हे system software आहे; त्यांना application software मध्ये टाकू नका.
+
+*📘 Source: Block 1, Unit 3 "Computer Software" — §3.3–3.5*
+
+## Q2. “Managerial decisions are classified into programmed and non-programmed categories.” Explain both the decisions in brief. (नियमाने घ्यायचे आणि अनुभवाने घ्यायचे निर्णय) [20 marks]
+
+> **In short:** Programmed decisions are routine and follow a fixed rule, so a computer can take them. Non-programmed decisions are new and need the manager's judgment.
 
 ### Introduction
-Herbert Simon described decision making in three phases: **intelligence** (finding problems and opportunities), **design** (developing alternatives) and **choice** (selecting a course of action). He also classified decisions by how far they can be reduced to rules. In some situations analytical methods work; in others intuition and judgment are needed.
 
-### Programmed (structured) decisions
-- **Meaning:** Routine, repetitive decisions with a clear structure. They can be expressed as an **algorithm**: step-by-step, unambiguous instructions that lead to the best answer. They can therefore be coded as a computer program and **automated**.
-- **Characteristics:**
-  - well-defined problem;
-  - known decision rules, formulas or optimisation models, using large amounts of formal data;
-  - repetitive, frequent and short-term;
-  - mostly taken at **operational and lower-middle levels**;
-  - information needs can be specified in advance, so information support is easy to design.
-- **Examples:**
-  - optimal product mix and minimum-cost production schedule (linear programming);
-  - sequencing machines to minimise mean flow time;
-  - reorder levels and economic order quantity;
-  - process control limits;
-  - payroll and billing calculations;
-  - credit approval within set limits.
-- **Information systems used:**
-  - **TPS and MIS**, which produce scheduled and exception reports;
-  - operations research and optimisation models;
-  - expert systems;
-  - fully automated systems.
+A manager takes many decisions. Some come every day, such as how much stock to order. Some come once in many years, such as where to build a new factory. The first type can follow a rule; the second type cannot. This is why decisions are put into two categories. They are also called structured and unstructured decisions.
 
-### Non-programmed (unstructured) decisions
-- **Meaning:** Novel, complex, one-time decisions for which there is no established procedure. The problem itself may be poorly defined, and no algorithm guarantees an optimal answer.
-- **Characteristics:**
-  - uncertain or incomplete information, much of it external and qualitative;
-  - rely on **judgment, intuition, creativity and experience**;
-  - solved through **heuristics** (rules of thumb), which give good or near-optimal solutions without guaranteeing optimality. For many complex optimisation problems no efficient optimal algorithm is known, so heuristics are necessary;
-  - long-term impact;
-  - mostly taken by **top management**.
-- **Examples:**
-  - entering a new market;
-  - mergers and acquisitions;
-  - launching a new product;
-  - responding to a crisis;
-  - large capital investments;
-  - choosing a strategic IT platform.
-- **Information systems used:**
-  - **Decision Support Systems** (what-if analysis, goal seeking, simulation);
-  - Group DSS;
-  - Executive Information Systems with drill-down and external data;
-  - AI tools.
+```mermaid
+flowchart TD
+    A["Managerial decisions"] --> B["Programmed"]
+    A --> C["Non-programmed"]
+    B --> D["Routine, fixed rule"]
+    C --> E["New, needs judgment"]
+```
 
-  These **support, not replace**, the decision maker.
+*Figure: Two categories of managerial decisions (draw this in the exam)*
 
-### Comparison
+### Programmed decisions (पुन्हा पुन्हा येणारे, नियमाने घेता येणारे निर्णय)
+
+A **programmed decision** is a routine decision that can be automated. The steps are clear, so they can be written as a computer program.
+
+**Features:**
+
+1. The problem is clear and comes again and again.
+2. It is solved by an **algorithm** (उत्तरापर्यंत नेणाऱ्या ठरलेल्या पायऱ्या). When the best answer exists, the algorithm finds it.
+3. It uses a large amount of data and only a few rules.
+4. **Linear programming** (मर्यादित साधनांतून सर्वाधिक नफा काढण्याचे गणित) and other mathematical tools can be used.
+5. It is mostly taken at the operational level.
+
+**Examples:** best product mix, lowest-cost production schedule, reorder level and payroll.
+
+### Non-programmed decisions (नवे, नियम नसलेले निर्णय)
+
+A **non-programmed decision** is a new or unusual decision for which no ready rule exists. It cannot be fully automated.
+
+**Features:**
+
+1. The problem is unclear, or it has not come before.
+2. It needs experience and judgment.
+3. It uses **heuristics** (अनुभवावरून पटकन निर्णय घेण्याचे नियम). They give a good answer, but not always the best one.
+4. It often needs information from outside the firm.
+5. It is mostly taken by top management.
+
+**Steps (Dewey):** identify the problem, identify the alternatives, and select the best one.
+
+**Examples:** setting up a new plant, starting a new product, entering a new market.
+
+### Difference between the two (दोघांची तुलना)
+
 | Basis | Programmed | Non-programmed |
 |---|---|---|
-| Nature | Routine, repetitive | Novel, unique |
-| Structure | Well-structured | Unstructured / semi-structured |
-| Method | Algorithms, rules, procedures, OR models | Heuristics, judgment, intuition |
-| Level | Operational/middle | Top management |
-| Information | Internal, detailed, predictable | External + internal, summarised, ad hoc |
-| Time horizon | Short-term | Long-term, strategic |
-| IS support | TPS, MIS, expert systems | DSS, GDSS, EIS |
-| Example | Reorder point for inventory | Opening a plant abroad |
+| Nature | Routine, repeated | New, one-time |
+| Structure | Structured | Unstructured |
+| Method | Algorithm, formula | Judgment, heuristics |
+| Result | Best answer, if it exists | Good answer, not guaranteed best |
+| Level | Mostly operational | Mostly top |
+| Computer support | TPS, MIS | **Decision support system** (पर्याय तपासायला मदत करणारी प्रणाली), EIS |
+| Example | Reorder of stock | New plant |
 
-### Semi-structured decisions
-Many decisions fall in between. Part of the problem can be modelled and part needs judgment, e.g. budget allocation or sales forecasting. These are the main target of DSS.
+*Table: Programmed and non-programmed decisions compared (draw this in the exam)*
 
-### Importance for IS design
-IS designers must keep this distinction in mind:
-- programmed decisions can be automated, freeing managers' time;
-- non-programmed decisions need flexible, interactive and presentation-rich support.
+### Example of a programmed decision: a small trader
 
-Simon's prediction that more decisions would become programmable has largely come true, as many DSS now automate decisions such as reorder levels.
+**Example** *(hypothetical figures, method from the IGNOU book)*. A trader buys food packets at ₹20 and sells them at ₹30. He returns unsold packets at ₹10. He orders 100 packets. So the gain is ₹10 on each packet sold, and the loss is ₹10 on each packet returned.
 
-**Source:** Block 2, Unit 7 (7.6 Programmed and Non-programmed Decisions; 7.10.1 Decision Making Process); Unit 5 (5.4 Simon's Model; 5.6 MIS as Decision Assisting Tool).
+| Demand | Formula | Substitution | Profit |
+|---|---|---|---|
+| 120 packets | Gain × packets ordered | 10 × 100 | ₹1,000 |
+| 80 packets | Gain × sold − Loss × returned | 10 × 80 − 10 × 20 | ₹600 |
+| 50 packets | Gain × sold − Loss × returned | 10 × 50 − 10 × 50 | ₹0 |
 
----
+*Table: Profit for an order of 100 packets*
 
-## Q3. What do you understand by outsourcing information systems? Explain advantages and disadvantages of outsourcing.
+The rule is clear, so a computer can calculate the profit for any order quantity. Anyone in the shop can use it. This makes it a programmed decision.
 
-### Meaning
-**Outsourcing** of information systems means handing over an organisation's computer centre operations, telecommunication networks, or applications development and maintenance to **external vendors** who specialise in these services, instead of using internal resources.
-- **Not new:** As early as 1963, Perot's Electronic Data Systems (EDS) handled data processing for Frito-Lay and Blue Cross. Programming, mainframe operation, time-sharing and packaged software have been outsourced since the 1960s.
-- **Why it has grown:** IT has become a large share of capital spending in big firms (the unit cites about half). Managers treat IT as an investment and look for ways to control its cost.
-- **Modern forms:**
-  - Business Process Outsourcing (BPO);
-  - offshore IT services (a major industry in India);
-  - **cloud services**: IaaS, PaaS and SaaS.
+### Example of a non-programmed decision
 
-### Advantages
-1. **Economy:** Vendors are specialists and enjoy **economies of scale**, since the same knowledge, skills and capacity serve many clients. They deliver the same service for less money than an internal department.
-2. **Service quality:** Vendors lose clients if service is poor, so the firm has **more leverage** over a vendor than over its own staff. It can get better service for the same or lower cost.
-3. **Predictability:** A fixed-price contract for a specified service level reduces cost uncertainty.
-4. **Flexibility:** Business growth can be accommodated without major changes to in-house infrastructure. Capacity and cost can be adjusted to changing needs.
-5. **Making fixed costs variable:** Pricing per unit of work (e.g. per payroll cheque processed) means firms pay only for what they use. They avoid an under-used computer centre in off-peak periods.
-6. **Freeing human and financial resources:**
-   - Scarce talent can focus on higher-value, core work instead of "running a technology factory".
-   - Some deals include selling the firm's IT assets to the vendor for cash.
-7. **Access to new technology and skills:** This helps when internal staff cannot keep pace with technological change, or when the firm wants to modernise its architecture quickly.
+The same trader thinks of opening a second shop in another town. No formula gives the answer. He studies the place, talks to people, compares two or three towns and uses his experience. A computer can show costs and expected sales, but he must judge.
 
-### Disadvantages
-1. **Loss of control:**
-   - The firm may have to accept whatever technology, service and fees the vendor imposes.
-   - If the vendor becomes the only option, costs may rise and the firm loses control over its technological direction.
-2. **Vulnerability of strategic information:** Trade secrets and proprietary information may leak to competitors. This is especially harmful for applications that give competitive advantage.
-3. **Dependency:** The firm depends on the vendor's viability. Financial trouble or deteriorating service at the vendor creates severe problems for the client.
-4. **Loss of in-house know-how:** Future innovation may suffer if internal IT skills wither.
-5. **Hidden costs:** Contract management, transition, monitoring and renegotiation.
-6. **Communication and cultural issues:** Especially with offshore vendors.
+### Why the difference matters for information systems
 
-### When to outsource
-- Applications that offer **little competitive advantage**, such as payroll or cafeteria accounting. Critical, high-reward systems such as airline reservations or plant scheduling should stay in-house.
-- When **uninterrupted service is not critical**, e.g. employee insurance claims.
-- When outsourcing does **not strip the company of the technical know-how** it needs for future innovation.
-- When existing IS capabilities are **limited, ineffective or technically inferior**.
+- For programmed decisions, the system can decide automatically and only report to the manager. This saves his time.
+- For non-programmed decisions, the system must be flexible. It needs easy access to data, graphs and **what-if analysis** (एक आकडा बदलून निकाल कसा बदलतो ते पाहणे).
+- Some decisions are between the two. They are called semi-structured: one part follows a rule, and the rest needs judgment.
 
-### Managing outsourcing
-- Divide IS activities into parts and outsource the non-critical ones. Keep mission-critical applications, key people and **technology strategy** in-house.
-- Build a trusting partnership.
-- Define performance measures (response time, volumes, security, disaster recovery and backup).
-- Write flexible contracts.
-- Manage the vendor as actively as an internal IS department.
+### Conclusion
 
-**Source:** Block 3, Unit 9 (9.6 Outsourcing Information Systems; 9.6.1 Advantages and Disadvantages; 9.6.2 When to Use Outsourcing).
+Programmed decisions need a good rule; non-programmed decisions need a good manager. Simon predicted in the 1950s that more decisions would become programmable, and this has largely come true. This leaves managers more time for the difficult, new decisions.
 
----
+> **मराठीत समजून घ्या:** घरात गॅस सिलिंडर संपत आला की लगेच नवा मागवतात. यासाठी विचार करावा लागत नाही; नियम ठरलेला आहे. हा programmed निर्णय. पण मुलाला पुढे कोणते शिक्षण द्यायचे, हा निर्णय रोज येत नाही. त्यासाठी आवड, खर्च आणि भविष्य यांचा विचार करावा लागतो, मोठ्यांचा सल्ला घ्यावा लागतो. तो non-programmed निर्णय. पहिला निर्णय यंत्र घेऊ शकते; दुसऱ्यात यंत्र फक्त माहिती देते.
 
-## Q4. Explain the concept of data warehousing. Also, describe the various characteristics of a data warehouse.
+<!-- -->
 
-### Concept
-Operational (transaction) databases support day-to-day processing. They hold current, detailed, frequently updated data organised around processes. Managers making strategic decisions need **integrated, historical, subject-wise data** drawn from across the organisation and from outside. A **data warehouse** meets this need.
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही प्रकारांना सारखी जागा द्या: अर्थ, पाच वैशिष्ट्ये, उदाहरणे. मग तुलनेचा तक्ता काढा.
+> - Algorithm उत्तम उत्तर देते, heuristic पुरेसे चांगले उत्तर देते; हे उलट लिहू नका.
+> - व्यापाऱ्याचा छोटा हिशेब (१००० आणि ६०० रुपये) लिहिला तर programmed निर्णय स्पष्ट होतो.
 
-**Definition (Bill Inmon, "father of data warehousing"):** "A data warehouse is a **subject-oriented, integrated, time-variant, non-volatile** collection of data in support of management's decisions."
+*📘 Source: Block 2, Unit 7 "Transaction Processing Systems, DSS, and EIS" — §7.6*
 
-**Data warehousing** is the overall process of:
-- extracting data from operational and external sources;
-- cleaning and transforming it;
-- loading it into the warehouse;
-- managing it;
-- making it available to query, reporting, OLAP and data-mining tools.
+## Q3. What do you understand by outsourcing information systems? Explain advantages and disadvantages of outsourcing. (संगणक प्रणालीचे काम बाहेर देणे: अर्थ, फायदे आणि तोटे) [20 marks]
 
-### Architecture
-- **Load manager:** Extracts data from operational databases, archives and **external sources** (e.g. weather data for a gas utility's demand forecasting, financial indicators), transforms it and loads it.
-- **Warehouse manager:**
-  - manages detailed and **summary** data and **metadata** (data about data);
-  - creates aggregations and indexes;
-  - backs up and archives data.
-- **Query manager:** Directs user queries to the right data. Users include analysts using query and reporting tools, **OLAP** tools and **data miners**.
-- **Data marts:** Subject-specific subsets for departments.
-- **Schema:** A **star or snowflake schema**, with fact tables in the centre and dimension tables around them.
-
-### Characteristics
-1. **Subject-oriented:**
-   - Data is organised around **subjects** of business interest (sales, customers, products, regions, promotions, finance) rather than around processes such as invoicing or payments.
-   - Example: sales can be viewed by product, division, manager or region.
-2. **Integrated:**
-   - Data from many diverse sources and formats is consolidated into one **unified view** with common definitions.
-   - Inconsistencies are resolved, e.g. telephone numbers stored as 033-29-70701 vs 0332970701, conditions coded T/F vs 0/1 vs Y/N, or sales in thousands vs millions.
-   - This effort is time-consuming but gives an organisation-wide picture.
-3. **Time-variant:**
-   - Data is stored with a historical perspective and a **time dimension** (e.g. 5–10 years), allowing trend analysis and comparisons over time.
-   - Operational data, by contrast, shows only the current position.
-   - The warehouse may even include projected data generated by models.
-4. **Non-volatile:**
-   - Once loaded, data is **not changed or deleted** by routine transactions; new data is only **added** periodically.
-   - The environment is therefore relatively static, and the warehouse keeps growing to multi-gigabyte or terabyte size.
-   - Old data may be purged or archived after a policy period, e.g. 10 years.
-5. **Summarised as well as detailed:** It holds detailed and aggregated (rolled-up) data, defined by concept hierarchies, for fast analysis.
-6. **Supports decision making, not transactions:** It is optimised for complex, ad hoc, read-mostly queries by managers and analysts, not for high-volume updates.
-7. **Metadata-driven:** Metadata describes sources, transformations, structures and summaries, much as a data dictionary does for a database.
-8. **Large and scalable:** Needs strong DBMS and multiprocessor hardware.
-
-### Operational database vs data warehouse
-| Characteristic | Operational DB | Data warehouse |
-|---|---|---|
-| Purpose | Run daily transactions | Support management decisions |
-| Orientation | Process/function | Subject |
-| Data | Current, detailed | Historical, detailed + summarised |
-| Updates | Frequent, fluid | Periodic additions; read-only |
-| Integration | Same data may be represented differently | Unified definitions |
-| Users | Clerks, operational staff | Managers, analysts |
-
-### Benefits
-- single version of the truth;
-- historical trend analysis;
-- faster, better strategic decisions;
-- a basis for OLAP, data mining and BI;
-- recognition of strategic opportunities.
-
-**Source:** Block 4, Unit 13 (13.3 Operational and Informational Databases; 13.4 The Data Warehouse – Figure 13.1, Table 13.2, Figure 13.2; 13.5 Schema; 13.6 Metadata); Unit 12 (12.10 Database and Data Warehousing).
-
----
-
-## Q5. What is meant by the term information system? Explain the various types of information system.
-
-### Information system
-A **system** is a set of interrelated components working together towards a goal. It takes inputs, processes them and produces outputs, with feedback and control.
-
-An **information system (IS)** is an organised combination of **people, hardware, software, data and networks**. It performs **input, processing, output, storage and control** activities that convert data into **information products** used to run operations, support decisions and gain competitive advantage.
-
-Information is "data put into a meaningful and useful context and communicated to a recipient who uses it to make decisions."
-
-### Types of information systems
-1. **Transaction Processing System (TPS):**
-   - Records the routine transactions needed to conduct business: sales order entry, payroll, shipping records, reservations, banking deposits and withdrawals.
-   - Produces scheduled, on-demand and exception reports.
-   - Gives immediate feedback and creates the database for all other systems.
-   - Used at the operational level.
-2. **Office Automation System (OAS):** Tools for individuals to process personal and organisational data, prepare documents and presentations, and perform calculations, e.g. word processors, spreadsheets and presentation software.
-3. **Communication systems:** Help people work together by sharing information in many forms: e-mail, voice mail, teleconferencing, virtual meetings, social media and workflow control.
-4. **Management Information System (MIS):**
-   - Consolidates TPS data into **routine summary and exception reports** on sales, production, finance and so on.
-   - Used by middle managers for monitoring and control.
-   - Aims to increase operational efficiency. Can be organised by function: marketing, production, finance, HR.
-5. **Decision Support System (DSS):**
-   - An interactive system with data, models and sophisticated analysis tools (what-if, goal seeking, simulation) for **semi-structured or unstructured problems**.
-   - May use external data, e.g. current stock prices.
-   - Built with decision makers. It aids the decision and does not make it.
-   - **Group DSS** supports group decisions.
-6. **Executive Information System (EIS) / Executive Support System:**
-   - Easy-to-use systems for senior managers, offering trend analysis, exception reporting, **drill-down**, graphical dashboards, and broad internal and external data.
-7. **Workflow system:**
-   - A rule-based system that directs, coordinates and monitors an interrelated set of tasks forming a business process, e.g. a bank's loan-sanction process. Also called a document image management system.
-   - **Types:** administrative (expense reports, travel requests), ad hoc (sales proposals, strategic plans) and production (mortgage loans, insurance claims).
-8. **Execution systems (functional area systems):** Directly support people doing value-adding work, e.g. surgeons planning operations, lawyers finding precedents, engineers maintaining machines.
-9. **Expert Systems:**
-   - A type of execution system arising from AI.
-   - Consist of a knowledge base and an inference engine. They give expert-level advice in a narrow area: diagnosing disease, configuring computers, credit evaluation.
-10. **Enterprise Resource Planning (ERP) and other integrated systems:**
-    - **ERP:** a set of integrated programs managing all vital business operations of a multi-site, global organisation through a common database. It is a **hybrid** IS.
-    - **Related systems:** CRM and SCM extend integration to customers and suppliers.
-11. **Knowledge management and business intelligence systems:** Data warehouses, OLAP, data mining and analytics, which turn organisational data into knowledge.
-
-### By management level (Anthony's framework)
-| Level | Decisions | Typical IS |
-|---|---|---|
-| Strategic planning (top) | Unstructured, long-term | EIS, DSS |
-| Management control (middle) | Semi-structured | MIS, DSS |
-| Operational control (lower) | Structured, routine | TPS, OAS |
-
-Modern systems are often **hybrids** combining features of several categories.
-
-**Source:** Block 1, Unit 1 (1.3 Definitions; 1.4 Types of Information System); Block 3, Unit 9 (9.3 Computer Based Information Systems and its Classification – 9.3.1 to 9.3.7); Block 2, Unit 5 (5.4 Anthony's Framework).
-
----
-
-## Q6. "To change the sequential execution of a program we need control structures." Explain these control structures in brief.
+> **In short:** Outsourcing means giving information system work to an outside specialist. It saves money and gives flexibility, but may cause loss of control, leakage of secrets and dependency.
 
 ### Introduction
-By default a program executes **sequentially**: the statement written first is executed first. Real problems require choosing between alternatives, repeating steps and jumping out of loops. **Control structures** (control statements) change the normal flow. They fall into three categories:
-- **branching or selection statements**;
-- **looping or iterative statements**;
-- **jump statements**.
 
-Together with plain **sequence**, these are the building blocks of structured programming.
+A firm can run its computer work in two ways. It can keep its own IT department, or it can hire an outside expert. The second way is outsourcing. It has clear gains and also real risks, so a manager must know both.
 
-### 1. Branching (selection) statements
-These select one statement or group of statements from several, based on a **Boolean condition**.
+### Meaning of outsourcing information systems (माहिती प्रणालीचे काम बाहेर देणे)
 
-**(a) If–then–else:** Chooses between two groups.
+**Outsourcing** (बाहेरच्या तज्ज्ञ कंपनीकडून काम करून घेणे) means handing over information system work to an outside **vendor** (सेवा विकणारी बाहेरची कंपनी) who specialises in it. Three kinds of work can be given:
+
+1. running the computer centre;
+2. managing the telecommunication network;
+3. developing applications.
+
+It is not a new idea. In 1963, Electronic Data Systems (EDS) already processed data for Frito-Lay and Blue Cross. Outsourcing grew because IT became a very large part of the spending of big firms. Managers began to look for ways to control this cost.
+
+### Advantages of outsourcing (काम बाहेर दिल्याने काय मिळते)
+
+```mermaid
+flowchart TD
+    A["Advantages of outsourcing"] --> B["Economy"]
+    A --> C["Service quality"]
+    A --> D["Predictability"]
+    A --> E["Flexibility"]
+    A --> F["Variable cost"]
+    A --> G["Free resources"]
 ```
-If <Boolean expression>
-    S1 statement(s)        ← executed if TRUE
+
+*Figure: Six advantages of outsourcing (draw this in the exam)*
+
+1. **Economy.** The vendor serves many clients with the same skills and machines. This gives **economies of scale** (खूप ग्राहकांमुळे प्रत्येकामागचा खर्च कमी होणे). So it can give the same service for less money.
+2. **Service quality.** A vendor that gives poor service loses the client. So the firm has more control over a vendor than over its own staff. It may get better service at the same cost or less.
+3. **Predictability** (खर्च किती येईल ते आधीच कळणे). A contract fixes the price and the level of service. The firm knows its cost in advance.
+4. **Flexibility.** When business grows, the vendor supplies more capacity. The firm need not rebuild its own computer centre.
+5. **Fixed costs become variable.** In some contracts the firm pays per unit, for example per salary cheque processed. It pays only for what it uses.
+6. **People and money become free.** Skilled staff can move to more important work. Sometimes the firm also sells its computers to the vendor and gets cash.
+
+### Disadvantages of outsourcing (काम बाहेर दिल्याने कोणते धोके)
+
+1. **Loss of control** (बाहेरची कंपनी सांगेल ते मान्य करावे लागणे). The firm may have to accept the technology, service and fees that the vendor offers. If this vendor becomes the only choice, costs can rise. The firm also loses control over its technical future.
+2. **Vulnerability of strategic information** (धंद्याची गुपिते बाहेर जाण्याची भीती). Outsiders run or build the systems. Trade secrets may reach competitors. This is most harmful in systems that give the firm its special strength.
+3. **Dependency** (बाहेरची कंपनी अडचणीत आली तर आपणही अडकणे). The firm depends on the life and health of the vendor. If the vendor has money problems or its service falls, the client also suffers.
+
+### Advantages and disadvantages side by side (फायदे आणि तोटे समोरासमोर)
+
+| Point | Advantage | Disadvantage | What the manager can do |
+|---|---|---|---|
+| Cost | Lower, and known in advance | Can rise if only one vendor is left | Compare vendors before renewal |
+| Control | Poor vendor can be changed | Vendor may decide the technology | Keep technology planning inside |
+| Information | Handled by experts | Secrets may leak | Give out only non-secret work |
+| Continuity | Extra capacity when needed | Work stops if the vendor fails | Keep a backup plan in the contract |
+
+*Table: Two sides of outsourcing (draw this in the exam)*
+
+### When is it suitable?
+
+- **Suitable:** payroll, cafeteria accounts and employee insurance claims. They give no special advantage, and a short delay does no great harm.
+- **Not suitable:** airline reservation or plant scheduling. They are **mission-critical** (बंद पडले तर संस्थाच थांबेल असे काम). Even a few hours of failure can cause a heavy loss.
+
+### Example
+
+**Example** *(hypothetical)*. A garment firm in Solapur has 500 workers. Its own payroll section costs ₹45,000 a month. A vendor charges ₹60 per worker, so the bill is 500 × 60 = ₹30,000. The firm saves ₹15,000 a month. This is the advantage of economy.
+
+After a year the vendor closes suddenly, and salaries are late by ten days. This is the disadvantage of dependency. The firm then signs with a new vendor and also keeps a monthly copy of all salary data.
+
+### Conclusion
+
+Outsourcing is neither fully good nor fully bad. It is useful for routine work and risky for secret or critical work. A firm should hand over the work but keep the control, with a clear contract and regular checking.
+
+> **मराठीत समजून घ्या:** शाळेची बस स्वतः घ्यायची की गाडीवाल्याला ठेका द्यायचा, हा प्रश्न अनेक शाळांना पडतो. ठेका दिला तर बस विकत घेणे, चालक आणि दुरुस्ती यांची काळजी नसते, आणि महिन्याचा खर्च आधीच कळतो. पण गाडीवाल्याने अचानक दर वाढवला किंवा काम बंद केले, तर सगळी मुले अडकतात. Outsourcing मध्येही असेच फायदे आणि धोके असतात. म्हणून साधे काम बाहेर द्यावे आणि करार पक्का करावा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सहा फायदे आणि तीन तोटे क्रमांकासह लिहा; प्रत्येकाला दोन-तीन वाक्ये द्या.
+> - समोरासमोर तक्ता काढा.
+> - Payroll बाहेर देता येते, airline reservation नाही; हे उदाहरण आणि EDS, 1963 लक्षात ठेवा.
+
+*📘 Source: Block 3, Unit 9 "Building Information Systems" — §9.6*
+
+## Q4. Explain the concept of data warehousing. Also, describe the various characteristics of a data warehouse. (निर्णयासाठी वेगळा माहितीसाठा उभारणे आणि त्याची चार लक्षणे) [20 marks]
+
+> **In short:** A data warehouse is a separate store of old and new data for management decisions. It is subject-oriented, integrated, time-variant and non-volatile.
+
+### Introduction
+
+A bank's daily database is busy with deposits and withdrawals. If the head office asks it to compare five years of deposits, daily work may become slow. Also, old data may not be there. So firms build a separate store for study and decisions. This is a data warehouse.
+
+### Concept of data warehousing (निर्णयासाठी जुनी माहिती एकत्र ठेवणे)
+
+Bill Inmon, called the father of data warehousing, defined it as follows: *"A data warehouse is a subject-oriented, integrated, time-variant, non-volatile collection of data in support of management's decisions."*
+
+**Data warehousing** is the whole work of collecting data from many places, cleaning it, storing it and giving it to managers. It does not replace the daily database. It takes data from it.
+
+### How it works (माहिती कुठून येते आणि कुठे जाते)
+
+```mermaid
+flowchart LR
+    A["Daily systems, outside data"] --> B["Extract, transform, load"]
+    B --> C["Data warehouse"]
+    C --> D["Query manager"]
+    D --> E["Reports, OLAP, data mining"]
+```
+
+*Figure: From daily data to decisions (draw this in the exam)*
+
+1. **Sources.** Data comes from billing, stock and accounts systems. Outside data, such as weather or census figures, can be added.
+2. **ETL: extract, transform, load** (माहिती काढणे, स्वच्छ करून जुळवणे आणि भरणे). The **load manager** takes the data, removes errors, makes all codes the same and stores it.
+3. **Warehouse.** It keeps detailed data, summaries and **metadata** (माहितीची ओळख सांगणारी माहिती).
+4. **Query manager.** It sends each user's question to the right table.
+5. **Users.** Managers study the data with OLAP and data mining tools.
+
+### Characteristics of a data warehouse (साठ्याची चार ओळखचिन्हे)
+
+```mermaid
+flowchart TD
+    A["Data warehouse"] --> B["Subject-oriented"]
+    A --> C["Integrated"]
+    A --> D["Time-variant"]
+    A --> E["Non-volatile"]
+```
+
+*Figure: Four characteristics given by Inmon (draw this in the exam)*
+
+**1. Subject-oriented** (ग्राहक, उत्पादन अशा विषयांनुसार माहिती). Data is arranged by subjects, such as customer, product and region. A daily system is arranged by process, such as invoice and payment. *Example:* a manager can see sales by product, by region or by salesman.
+
+**2. Integrated** (वेगवेगळ्या ठिकाणची माहिती एकाच पद्धतीत). Different systems write the same thing in different ways. One writes a phone number as 033-29-70701, another as 0332970701. One writes Y/N, another 0/1. The warehouse changes all of them to one form. So the whole firm gets one view.
+
+**3. Time-variant** (प्रत्येक आकड्यासोबत त्याचा काळ). A daily system shows the present position. A warehouse keeps data of many years, and every record has a time. *Example:* sales of March can be compared for the last five years.
+
+**4. Non-volatile** (जुनी माहिती बदलत किंवा पुसत नाही). In a daily system, stock changes with every sale. In a warehouse, data once stored is not changed. New data is only added. By policy, very old data, for example older than ten years, may be moved out.
+
+### Daily database and data warehouse compared (रोजचा साठा आणि निर्णयाचा साठा)
+
+| Point | Daily (operational) database | Data warehouse |
+|---|---|---|
+| Purpose | Daily transactions | Management decisions |
+| Arranged by | Process | Subject |
+| Time | Present data | Data of many years |
+| Change | Updated all the time | Only additions |
+| Form of data | Different in each system | One common form |
+| Users | Clerks | Managers and analysts |
+
+*Table: Operational database and data warehouse compared (draw this in the exam)*
+
+### Benefits
+
+- Managers get one correct view of the whole firm.
+- They can study trends over many years.
+- Heavy questions do not disturb daily work.
+- Managers can make their own reports without waiting for the IT department.
+
+### Example
+
+**Example** *(hypothetical)*. A chain has 40 shops in Maharashtra. Its warehouse stores product-wise sales with dates (subject-oriented, time-variant). Some shops write "Sugar 1kg" and others "SGR-1". Both become one name (integrated). Old bills are not changed (non-volatile). The manager finds that sugar sales rise every year before Diwali. So he orders extra stock in September.
+
+### Conclusion
+
+A daily database runs the business; a data warehouse helps to improve it. Its four characteristics make the data clear, uniform, historical and stable. Such data is a strong base for analysis and long-term decisions.
+
+> **मराठीत समजून घ्या:** दुकानात रोजचा गल्ला आणि उधारीची वही असते; तिच्यात दिवसभर नोंदी बदलत राहतात. पण मालक दर महिन्याचा हिशेब एका मोठ्या वहीत स्वच्छ लिहून ठेवतो. त्यात प्रत्येक मालाचे वेगळे पान, सगळीकडे एकच नाव, प्रत्येक नोंदीला महिना, आणि जुने आकडे तो कधी खोडत नाही. दहा वर्षांची ती वही पाहून तो ठरवतो की कोणता माल कधी जास्त भरायचा. ही मोठी वही म्हणजे data warehouse.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Inmon ची व्याख्या लिहा; तिच्यातच चारही लक्षणे येतात.
+> - प्रत्येक लक्षणासाठी एक उदाहरण द्या आणि रोजच्या database शी तुलना करा.
+> - Non-volatile म्हणजे "माहिती बदलत नाही, फक्त नवी भर पडते"; "माहिती कधीच हलवत नाहीत" असे लिहू नका.
+
+*📘 Source: Block 4, Unit 13 "Data Warehousing and Data Mining" — §13.3–13.4*
+
+## Q5. What is meant by the term information system? Explain the various types of information system. (माहिती प्रणाली म्हणजे काय आणि कोणत्या पातळीला कोणती प्रणाली) [20 marks]
+
+> **In short:** An information system collects and processes data and gives useful information. Its main types are TPS, MIS, DSS, EIS, workflow, ERP and expert systems.
+
+### Introduction
+
+Every firm has data: bills, attendance, stock and payments. But data alone does not help a manager. It must be changed into information and reach the right person in time. The arrangement that does this is an information system.
+
+### Meaning of information system (कच्च्या आकड्यांतून उपयोगी माहिती देणारी व्यवस्था)
+
+An **information system** collects, stores and processes data and gives information for work and decisions. It has these parts:
+
+- **Hardware:** computers and other machines.
+- **Software:** programs that process the data.
+- **Database** (एकमेकांशी जोडलेल्या नोंदींचा नीट मांडलेला साठा): related data kept together.
+- **Network:** joins the computers.
+- **People and processes:** users and their way of working.
+
+```mermaid
+flowchart LR
+    A["Data"] --> B["Processing"]
+    B --> C["Information"]
+    C --> D["Decision"]
+```
+
+*Figure: Work of an information system (draw this in the exam)*
+
+*Example:* "₹45,000, 12 March, Nashik branch" is data. "Nashik sales fell by 20% this week" is information.
+
+### Types of information system (सात मुख्य प्रकार)
+
+Different levels of a firm need different systems. The IGNOU book describes seven types.
+
+**1. Transaction Processing System, TPS** (रोजचे प्रत्येक व्यवहार नोंदवणारी प्रणाली). It records daily transactions such as sales orders, payroll and deposits. It is the base, because other systems use its data. *Example:* entry of a cash deposit in a bank.
+
+**2. Management Information System, MIS** (व्यवस्थापकांना नियमित सारांश अहवाल देणारी प्रणाली). It takes data from TPS and makes regular summary reports. Its aim is efficient daily work. *Example:* monthly sales by region.
+
+**3. Decision Support System, DSS** (अवघड निर्णयासाठी पर्याय तपासायला मदत करणारी प्रणाली). It helps a manager to study a specific, complex problem. It has analysis tools and can use outside data. It helps the decision but does not make it. *Example:* "If we raise the price by 5%, what will the profit be?"
+
+**4. Executive Information System, EIS** (वरिष्ठांना सारांश व कल दाखवणारी प्रणाली). It is for senior managers. It is very easy to use and shows graphs and trends. The user can open a total and see its details. *Example:* a chairman's screen showing sales of all states.
+
+**5. Workflow system** (काम एका व्यक्तीकडून पुढच्याकडे आपोआप पाठवणारी प्रणाली). It moves a task from one person to the next by fixed rules. *Example:* a loan form goes from the clerk to the loan officer and then to the credit unit on screen.
+
+**6. Enterprise Resource Planning, ERP** (सर्व विभाग एकाच माहितीसाठ्यावर चालवणारे सॉफ्टवेअर). All departments share one database. *Example:* one sales order changes stock, production plan and accounts together.
+
+**7. Expert system** (तज्ज्ञासारखा सल्ला देणारा प्रोग्राम). It has a store of expert knowledge in one field and gives advice. *Example:* a system that suggests the cause of a machine fault.
+
+### Types and levels of management (कोण कोणती प्रणाली वापरतो)
+
+| Type | Main user | Main output |
+|---|---|---|
+| TPS | Operations staff | Records of transactions, exception reports |
+| MIS | Middle managers | Regular summary reports |
+| DSS | Managers and analysts | Comparison of alternatives |
+| EIS | Top management | Trends and graphs |
+| Workflow | Staff of a joined process | Task moved to the next person |
+| ERP | All departments | One common set of data |
+| Expert system | Staff who need advice | Expert suggestion |
+
+*Table: Types of information system and their users (draw this in the exam)*
+
+The book's Unit 9 also lists two more groups. **Office automation systems**, such as word processors and spreadsheets, help in office work. **Communication systems**, such as e-mail and video meetings, help people to work together.
+
+### Example
+
+**Example** *(hypothetical)*. Think of one sugar factory.
+
+- TPS records the cane received from each farmer.
+- MIS gives the monthly crushing report.
+- DSS shows the profit at three different cane prices.
+- EIS shows the chairman stock and market price in one graph.
+- The workflow system moves the cane bill from table to table.
+
+The same data goes up from the gate to the chairman and becomes shorter at each level.
+
+### Conclusion
+
+An information system joins people, machines and data to give useful information. No single type is enough for the whole firm. TPS records, MIS summarises, DSS analyses and EIS shows the direction. Together they support work and decisions at every level.
+
+> **मराठीत समजून घ्या:** रुग्णालयाचे उदाहरण घ्या. प्रत्येक रुग्णाची नोंद आणि पावती म्हणजे TPS. महिन्यात किती रुग्ण आले याचा अहवाल म्हणजे MIS. "दहा खाटा वाढवल्या तर खर्च आणि उत्पन्न किती?" हा हिशेब म्हणजे DSS. संचालकांना एका पडद्यावर दिसणारी स्थिती म्हणजे EIS. लक्षणे पाहून संभाव्य आजार सुचवणारा प्रोग्राम म्हणजे expert system. संस्था एकच, पण प्रत्येक पातळीला वेगळी माहिती लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी व्याख्या आणि पाच भाग, मग सात प्रकार. प्रत्येक प्रकारासाठी अर्थ, वापरणारा आणि एक उदाहरण लिहा.
+> - TPS खाली आणि EIS वर, असा क्रम ठेवा.
+> - DSS निर्णय घेत नाही, फक्त मदत करते; MIS आणि DSS यांची गल्लत करू नका.
+
+*📘 Source: Block 1, Unit 1 "Information Technology: An Overview" — §1.3–1.4; Block 3, Unit 9 "Building Information Systems" — §9.3*
+
+## Q6. “To change the sequential execution of a program we need control structures.” Explain these control structures in brief. (सूचनांचा नेहमीचा क्रम बदलणाऱ्या पद्धती) [20 marks]
+
+> **In short:** A program normally runs line by line. Control structures change this order in three ways: branching chooses a path, looping repeats work and jumping skips lines.
+
+### Introduction
+
+A computer carries out the first line of a program, then the second, then the third. This is **sequential execution** (वरून खाली, एक एक ओळ चालणे). But real work is not so simple. A bank must check whether the balance is enough. A shop must repeat the same work for every bill. For this, the order of lines must change.
+
+### Meaning of control structures (सूचनांचा क्रम ठरवणाऱ्या पद्धती)
+
+**Control structures** are statements that decide which line runs next. They are of three kinds.
+
+```mermaid
+flowchart TD
+    A["Control structures"] --> B["Branching"]
+    A --> C["Looping"]
+    A --> D["Jump"]
+    B --> E["If, Case"]
+    C --> F["For, While, Repeat"]
+    D --> G["Goto, Break, Continue"]
+```
+
+*Figure: Three kinds of control structures (draw this in the exam)*
+
+### 1. Branching or selection (अट पाहून एक मार्ग निवडणे)
+
+Branching selects one group of statements out of many. The choice depends on a **condition** (जिचे उत्तर हो किंवा नाही असते), which is true or false.
+
+**If–Then–Else** is used when there are two paths.
+
+```text
+If balance >= amount Then
+    Pay the money
 Else
-    S2 statement(s)        ← executed if FALSE
+    Print "Balance is low"
+End If
 ```
-Example: If marks ≥ 40 then print "Pass" else print "Fail". Simple *if* (no else) and nested *if* are variations.
 
-**(b) Case (switch) statement:** Chooses among **many** groups according to the value of an expression.
-```
-Case (Expression R)
-   Case X : S1
-   Case Y : S2
-   Case W : S3
-   Case Z : S4
-   default : Sn
-```
-If R equals Y, S2 is executed. If R matches none of the values, the default Sn runs. Example: a menu choice or a discount rate by customer category.
+**Case** is used when there are many paths. The value is matched with each case. If nothing matches, the *default* part runs.
 
-### 2. Looping (iterative) statements
-These repeat a block of statements, from zero to many times. A loop that never ends is an *infinite loop*; one that stops after a set number of iterations is a *finite loop*.
+```text
+Case (day)
+    Case Sunday   : Print "Closed"
+    Case Saturday : Print "Half day"
+    Default       : Print "Open"
+End Case
+```
 
-**(a) For loop:** Used when the number of iterations is **known in advance**.
-```
-For X = value1 to value2 step value3
-    body of loop
-End
-```
-X starts at value1. If it has not passed value2, the body executes and X increases by value3. Example: computing interest for each of 12 months.
+### 2. Looping or iteration (तेच काम पुन्हा पुन्हा करणे)
 
-**(b) While loop:** Used when the number of iterations is **not known**. The condition is tested **before** each iteration, so the body may execute zero times.
-```
-While <Boolean expression>
-    body (must alter the condition)
+A **loop** repeats a group of statements. The repeated part is called the body. A loop that never stops is an *infinite loop*. There are three types.
+
+**For loop:** used when we know the number of repeats in advance.
+
+```text
+For month = 1 To 12 Step 1
+    Print salary slip
 End
 ```
 
-**(c) Repeat–until loop:** The condition is tested **after** the body, so the body executes **at least once**. The loop repeats until the condition becomes true.
+**While loop:** used when the number is not known. The condition is checked **first**. If it is false at the start, the body does not run even once.
+
+```text
+While customers are waiting
+    Serve the next customer
+End
 ```
+
+**Repeat–Until loop:** the condition is checked **at the end**. So the body runs at least once.
+
+```text
 Repeat
-    body (must alter the condition)
-Until <Boolean expression>
+    Ask for the PIN
+Until the PIN is correct
 ```
-Example: the factorial program, where FACT = FACT × N and N = N − 1 are repeated until N reaches 1.
 
-### 3. Jump statements
-- **Goto:** Transfers control to a labelled statement elsewhere in the program. It is discouraged because it makes programs hard to follow.
-- **Break:** Terminates the loop immediately.
-- **Continue:** Skips the remaining statements of the current iteration and moves to the next iteration.
-- **Return:** Exits a function. This is common in most languages.
+In a While or Repeat loop, something inside the body must change the condition. Otherwise the loop will never end.
 
-### Functions and subroutines (modular programming)
-Large programs are broken into smaller **functions, subroutines or modules**, each solving part of the problem. Calling a module also transfers control and returns after completion. This makes programs easier to write, test, reuse and maintain.
+| Point | For | While | Repeat–Until |
+|---|---|---|---|
+| Number of repeats | Known | Not known | Not known |
+| Condition checked | Before each pass | Before each pass | After each pass |
+| Minimum runs | Zero | Zero | One |
+| Stops when | Count is complete | Condition becomes false | Condition becomes true |
 
-### Importance
-Control structures give programs **decision-making ability** and the power to perform **repetitive tasks tirelessly**, which is the essence of computing. Sequence, selection and iteration together can express any algorithm.
+*Table: Three loops compared (draw this in the exam)*
 
-**Source:** Block 3, Unit 11 (11.3 Programming Vocabulary; 11.4 Control Statement or Control Structure).
+### 3. Jump statements (मधल्या सूचना सोडून दुसरीकडे जाणे)
 
----
+1. **Goto** sends control to another marked line. It is used rarely, because it makes a program hard to follow.
+2. **Break** ends the loop at once.
+3. **Continue** leaves the present round and starts the next round.
 
-## Q7. Write short notes on any three of the following:
+### Functions and modules (मोठ्या प्रोग्रामचे छोटे भाग)
 
-### (a) Computer Aided Decision Making
-- **Meaning:**
-  - A **Computer-Aided Decision System (CADS)**, also called a **Decision Support System (DSS)**, is an IS that helps a manager make decisions.
-  - It is used when a problem is complex and the information needed for the best decision is hard to obtain and use, because of time limits, data volume, data spread over branches, or the need for statistical analysis.
-  - It **aids** the decision and does not make it.
-- **Components:**
-  - a **model** of the real world;
-  - a **database** of facts;
-  - a **user interface**.
-- **Building a CADS:**
-  1. The analyst studies the manager's requirements and the existing system, using domain knowledge.
-  2. The problem is identified and defined; a complex problem is simplified.
-  3. A model is built: scale, mathematical or analog (e.g. blueprints or maps). It contains **uncontrollable variables**, **decision variables** (the manager's alternatives) and **result variables** that depend on the decisions.
-  4. Requirements are documented in an SRS using DFDs, flowcharts and ER diagrams.
-  5. A **prototype** is built and refined with the manager's feedback.
-- **Uses:**
-  - **what-if analysis** (changing decision variables to see the effect on results);
-  - project risk analysis;
-  - trend analysis for executives;
-  - exception reports so nothing unusual is missed.
-- **Value:** It brings together **human judgment and computerised information**.
+A large program is divided into small **sub-programs** (एकच काम करणारे छोटे प्रोग्राम), called functions or modules. When one is called, control goes to it and then returns. This makes the program easier to write and test.
 
-**Source:** Block 1, Unit 1 (1.7 Computer Aided Decision Making).
+### Example: all structures together
 
-### (b) Business Process Re-engineering
-- **Meaning:** The **fundamental rethinking and radical redesign** of business processes to achieve dramatic improvements in cost, quality, service and speed. A business process is a set of logically related tasks that produce a defined outcome, e.g. developing a product, ordering from a supplier, or processing an insurance claim.
-- **Role of IT:** IT is the key enabler.
-  - Internet, intranet, workflow systems and ERP allow steps to be combined, paperwork removed and tasks done in parallel.
-  - Information is made available to employees, who can then decide more independently.
-- **Place among types of change (Laudon):**
-  1. automation;
-  2. rationalisation of procedures;
-  3. **re-engineering**;
-  4. paradigm shift.
+**Example** *(hypothetical)*. A program checks the marks of 3 students. The pass mark is 40.
 
-  Re-engineering is much more ambitious than rationalisation and needs a new vision of how the process should work. It carries **high risk and high reward**: re-engineering and paradigm shifts often fail (the unit cites an expert estimate of about 70%), but successes bring order-of-magnitude gains.
-- **Benefits:**
-  - shorter cycle time and time-to-market;
-  - lower operating costs;
-  - better customer service;
-  - global competitiveness.
-- **Risks:**
-  - resistance;
-  - job losses;
-  - disruption.
+```text
+passed = 0
+For i = 1 To 3 Step 1
+    Read marks
+    If marks >= 40 Then
+        passed = passed + 1
+    End If
+End
+Print passed
+```
 
-  Top-management support and change management are essential.
-- **Link to integrated systems:** BPR is part of integrated business solutions (ERP, SCM, CRM, PMS). It removes non-value-adding processes, usually through **As-Is → To-Be** process mapping.
+| Round | Marks | Is marks ≥ 40? | Passed |
+|---|---|---|---|
+| 1 | 55 | Yes | 1 |
+| 2 | 32 | No | 1 |
+| 3 | 70 | Yes | 2 |
 
-**Source:** Block 1, Unit 1 (1.1 Introduction – BPR); Block 2, Unit 8 (8.3 Integrated Software Applications – BPR; 8.4); Block 3, Unit 9 (9.4 Redesigning the Organization with Information Systems).
+*Table: Working of the program step by step*
 
-### (c) Features of Java
-**Java** is a high-level, general-purpose, **object-oriented** language developed by Sun Microsystems in 1991 and released in 1995. Sun was acquired by Oracle in 2010. Its features:
-1. **Simple and familiar:** Based on C/C++ but without their complexities, such as pointers.
-2. **Compiled and interpreted:** A two-stage system. The compiler turns source code into **bytecode**, which the **Java Virtual Machine (JVM)** interprets on any machine.
-3. **Platform-independent, portable, architecture-neutral:** "**Write Once, Run Anywhere (WORA)**". The same bytecode runs on Windows, Linux, Mac or Solaris wherever a JVM exists.
-4. **Object-oriented:** Everything is in classes and objects, with strict encapsulation, inheritance and polymorphism.
-5. **Secure:** A bytecode verifier checks for illegal code. Memory-access checks guard against viruses.
-6. **Robust:**
-   - strong memory management with automatic **garbage collection**;
-   - **exception handling**;
-   - checking at both compile time and run time.
-7. **Distributed:** Built for networked applications. Programs can access remote objects on the Internet as easily as local ones.
-8. **Multi-threaded and interactive:** Handles several tasks at once, e.g. playing audio while scrolling and downloading.
-9. **High performance:** The **Just-In-Time (JIT) compiler** and optimised bytecode give good speed.
-10. **Dynamic and extensible:** New classes, methods and libraries can be linked at run time.
+The output is **2**. The For loop repeats the work, and the If statement makes the choice. Without them, we would have to write separate lines for every student.
 
-**Uses:** enterprise applications, Android apps, web servers, banking systems.
+### Conclusion
 
-**Source:** Block 3, Unit 11 (11.6 Overview and Features of Java).
+Sequence alone can do only simple work. Branching gives a program the power to choose, looping gives it the power to repeat, and jumps let it leave the normal path. With these structures, a short program can handle thousands of records.
 
-### (d) Goals of Artificial Intelligence
-AI aims to build machines that solve problems in ways that would be called intelligent if done by humans. Its goals, as given in the unit, are:
-1. **Emulate humans:** Identify and solve unusual information-processing problems, emulating human intelligence and, if possible, doing better.
-2. **Solve problems that require intelligence:** Tackle knowledge-intensive problems needing a high degree of intelligence, from chess programs to systems with the knowledge of a dictionary.
-3. **Develop expert systems for real-life problems:** Simulate real-world problems and solve them automatically, e.g. diagnosis, forecasting and financial decisions.
-4. **Enhance interaction:** Improve human–human, human–computer and computer–computer interaction through new interfaces such as **voice, vision and virtual reality**.
-5. **Create systems that exhibit intelligent behaviour:** Systems that **learn new things by themselves**, demonstrate, **explain**, and **advise** users.
+> **मराठीत समजून घ्या:** भाकरी करतानाचा विचार करा. "पीठ कोरडे असेल तर थोडे पाणी घाला" हे If. "दहा भाकऱ्या करा" हे For, कारण संख्या माहीत आहे. "पाहुणे जेवत आहेत तोपर्यंत वाढत राहा" हे While. "एक घास खाऊन पाहा, चव जमेपर्यंत मीठ घाला" हे Repeat–Until, कारण आधी करून मग तपासतो. गॅस संपला की लगेच थांबणे म्हणजे Break. प्रोग्राममध्येही सूचनांचा क्रम अशाच पद्धतीने बदलतो.
 
-**Supporting goals:**
-- reasoning and problem solving;
-- knowledge representation;
-- planning;
-- natural language processing;
-- perception (vision, speech);
-- learning.
+<!-- -->
 
-AI's purpose is to **augment** human abilities, not to replace humans.
+> **परीक्षेत लिहिताना:**
+>
+> - तीन प्रकारांची आकृती काढा आणि प्रत्येक रचनेची ४–५ ओळींची pseudo-code लिहा.
+> - While मध्ये अट आधी, Repeat मध्ये अट शेवटी; हा सर्वात महत्त्वाचा फरक आहे.
+> - While अट खोटी झाली की थांबतो, Repeat–Until अट खरी झाली की थांबतो; हे उलट लिहू नका.
 
-**Source:** Block 4, Unit 14 (14.3 Artificial Intelligence; 14.3.2 Goals of AI).
+*📘 Source: Block 3, Unit 11 "Computer Programming and Languages" — §11.4*
 
-### (e) Secondary Memory
-- **Meaning:**
-  - Main memory (RAM) is small, fast and **volatile**.
-  - **Secondary memory** is **non-volatile**, large-capacity, cheaper per byte and slower. It stores data and programs permanently.
-- **Access methods:**
-  - **Sequential access** (SASD): data is read in stored order. To reach record 20 you pass records 1–19. Example: magnetic tape.
-  - **Direct access** (DASD): any block can be reached directly. Examples: magnetic disk, optical disk, SSD.
-- **Types:**
-  1. **Magnetic tape:**
-     - Mylar film coated with iron oxide; sequential.
-     - Inexpensive, long-lasting, holds terabytes.
-     - Used for **backup and archival** storage.
-  2. **Magnetic disk (hard disk):**
-     - Circular platters with concentric **tracks** divided into **sectors**. A **cylinder** is the set of same-diameter tracks across the surfaces of a disk pack.
-     - Read/write heads on an actuator arm.
-     - Direct access; used for online storage.
-  3. **RAID (Redundant Array of Independent Disks):**
-     - Several disks act as one for capacity, fault tolerance and speed.
-     - **Levels:** RAID 0 (striping, no fault tolerance), RAID 1 (mirroring), RAID 5 (distributed parity, the most popular) and RAID 6 (double parity, survives two disk failures).
-  4. **Optical disks** (CD, DVD, Blu-ray):
-     - A laser burns pits that represent bits.
-     - Direct access, compact, resistant to deterioration.
-  5. **Flash storage:** USB drives, memory cards and **solid-state drives (SSDs)**. These are fast, have no moving parts and are increasingly common.
-  6. **Cloud storage:** Data held on providers' servers and accessed over the Internet.
-- **Storage units:** Byte, KB (1,024 bytes), MB, GB, TB.
+## Q7. Write short notes on any three of the following: (a) Computer Aided Decision Making (b) Business Process Re-engineering (c) Features of Java (d) Goals of Artificial Intelligence (e) Secondary Memory (पाचपैकी तीन छोट्या टिपा) [20 marks]
 
-**Source:** Block 1, Unit 2 (2.5 Storage and Storage Devices – Secondary Memory, RAID, Optical Disks).
+> **In short:** Computers help decisions, BPR redesigns work, Java runs anywhere, AI tries to act like humans and secondary memory keeps data permanently.
+
+### (a) Computer Aided Decision Making (संगणक निर्णयाला मदत कशी करतो)
+
+**Meaning.** A **computer aided decision system** (अवघड निर्णयासाठी पर्याय तपासायला मदत करणारी प्रणाली) helps a manager in all stages of a specific decision. It is also called a decision support system (DSS). It aids the decision; it never makes the decision.
+
+**Why it is needed.** Time is short, the data is huge and it may be spread over many branches. A manager cannot compare all alternatives by hand.
+
+**Three components.**
+
+1. **Model** (खऱ्या परिस्थितीची सोपी नक्कल), such as a set of equations.
+2. **Database** of facts.
+3. **User interface**, the screen through which the manager works.
+
+**Three kinds of variables.**
+
+| Variable | Meaning | Example: a bank fixing its deposit rate |
+|---|---|---|
+| Uncontrollable | Outside the manager's control | RBI policy rate |
+| Decision | The manager can change it | The bank's own deposit rate |
+| Result | Follows from the decision | Profit |
+
+*Table: Variables in a decision model (draw this in the exam)*
+
+**How it is built.** The analyst talks to the manager, defines the problem and builds a model. The requirements are written down. Then a **prototype** (तपासण्यासाठी आधी केलेली छोटी नमुना प्रणाली) is shown to the manager and improved with his feedback.
+
+**Use.** The manager changes a decision variable and watches the result. This is **what-if analysis** (एक आकडा बदलून निकाल कसा बदलतो ते पाहणे). It also helps in risk analysis, trend analysis and exception reports.
+
+**Takeaway:** it joins human judgment with computer information.
+
+*📘 Source: Block 1, Unit 1 "Information Technology: An Overview" — §1.7*
+
+### (b) Business Process Re-engineering (जुनी कामपद्धत मोडून नव्याने आखणे)
+
+**Meaning.** A **business process** (एखादे काम पूर्ण करणाऱ्या जोडलेल्या पायऱ्या) is a set of linked tasks that gives a result, such as paying an insurance claim. **Business Process Re-engineering, BPR**, means studying such a process and redesigning it from the root. It is a radical change, not a small repair.
+
+**Main points.**
+
+1. **Aim.** To cut cost and improve speed, service and quality.
+2. **Method.** Steps are joined, repeated paper work is removed, and some tasks are done at the same time.
+3. **Role of IT.** Shared data lets many people work on one case together. BPR is often done with ERP.
+4. **Risk.** Deep change is difficult. The book quotes experts who say that about 70% of such efforts fail.
+
+| Point | Automation | Re-engineering |
+|---|---|---|
+| Change | Same steps, faster | New design of steps |
+| Risk | Low | High |
+| Possible gain | Small | Large |
+
+*Table: Automation and re-engineering compared (draw this in the exam)*
+
+**Example** *(hypothetical)*. In a bank, a loan file goes to five tables one after another and takes 15 days. The bank puts the file online. All five officers see it together, and the loan is decided in 4 days. If the bank had only typed the same file on a computer, that would be automation.
+
+**Takeaway:** first improve the process, then computerise it.
+
+*📘 Source: Block 2, Unit 8 "Integrated Applications" — §8.3; Block 3, Unit 9 "Building Information Systems" — §9.4*
+
+### (c) Features of Java (जावा भाषेची वैशिष्ट्ये)
+
+**Meaning.** Java is a high-level, general-purpose, object-oriented language. Sun Microsystems developed it from 1991 and released it in 1995. Oracle bought Sun in 2010.
+
+**Features.**
+
+1. **Simple and familiar.** It is based on C and C++, but drops their difficult parts.
+2. **Compiled and interpreted.** The compiler turns the program into **bytecode** (कोणत्याही यंत्रावर चालणारे मधले रूप). The **Java Virtual Machine, JVM** (बाइटकोड चालवणारा संगणकातील आभासी संगणक) then runs it.
+3. **Platform-independent.** The same bytecode runs on Windows, Linux or Mac. The slogan is "Write Once, Run Anywhere".
+4. **Object-oriented.** Data and the code that uses it are kept together inside a class.
+5. **Secure and robust.** Bytecode is checked before it runs. Errors are handled, and unused memory is freed automatically.
+6. **Distributed.** A program can use objects on another computer as easily as local ones.
+7. **Multithreaded** (एकाच प्रोग्राममध्ये अनेक कामे एकाच वेळी). It can play music while the user scrolls the page.
+8. **High performance and extensible.** A **Just-In-Time compiler** translates only the parts being used. New classes can be linked while it runs.
+
+```mermaid
+flowchart LR
+    A["Source code .java"] --> B["javac compiler"]
+    B --> C["Bytecode .class"]
+    C --> D["JVM of any computer"]
+    D --> E["Output"]
+```
+
+*Figure: Why Java runs anywhere (draw this in the exam)*
+
+**Example** *(hypothetical)*. A bank writes its loan program once in Java. Head office runs it on Linux and the branches run it on Windows, without any change.
+
+**Takeaway:** bytecode plus JVM makes Java independent of the machine.
+
+*📘 Source: Block 3, Unit 11 "Computer Programming and Languages" — §11.6*
+
+### (d) Goals of Artificial Intelligence (AI कडून काय साधायचे आहे)
+
+**Meaning.** **Artificial Intelligence, AI** (यंत्राला माणसासारखा विचार करायला शिकवणे) makes machines do work that needs intelligence when people do it.
+
+**Five goals in the IGNOU book.**
+
+```mermaid
+flowchart TD
+    A["Goals of AI"] --> B["Emulate humans"]
+    A --> C["Solve hard problems"]
+    A --> D["Build expert systems"]
+    A --> E["Improve interaction"]
+    A --> F["Learn and advise"]
+```
+
+*Figure: Five goals of AI (draw this in the exam)*
+
+1. **Emulate humans** (माणसासारखे वागणे). The machine should solve unusual problems like a person, and if possible do it better.
+2. **Solve problems that need intelligence.** A chess program is an example.
+3. **Build expert systems** (तज्ज्ञासारखा सल्ला देणाऱ्या प्रणाली) for real-life problems.
+4. **Improve interaction.** People should be able to use voice, images and virtual reality, not only a keyboard.
+5. **Create systems that learn and advise.** Such a system learns new things by itself, explains its reasons and advises the user.
+
+**Example.** We ask a phone aloud, "Will it rain tomorrow?" and it answers in voice. This shows the fourth goal.
+
+**Takeaway:** AI should think, learn, explain and help.
+
+*📘 Source: Block 4, Unit 14 "Artificial Intelligence Application in Decision Making" — §14.3.2*
+
+### (e) Secondary Memory (माहिती कायम ठेवणारी मोठी साठवण)
+
+**Meaning.** Main memory is small and loses data when power goes. **Secondary memory** keeps large amounts of data permanently. It is **non-volatile** (वीज गेली तरी माहिती टिकवणारी), cheaper and bigger, but slower than main memory.
+
+**Two ways of access.**
+
+- **Sequential access** (आधीचे सगळे ओलांडूनच हवे ते मिळणे). To reach record 20, records 1 to 19 must be passed. *Example:* magnetic tape.
+- **Direct access** (हव्या त्या जागी सरळ पोहोचणे). Any record can be reached at once. *Example:* magnetic disk.
+
+| Type | How it stores | Use |
+|---|---|---|
+| Magnetic tape | On a coated plastic film | Backup and old records |
+| Magnetic disk | On circular tracks divided into sectors | Daily storage in computers |
+| Optical disk (CD, DVD) | A laser makes tiny pits | Films, software, records |
+| Solid state drive (addition, not in the IGNOU book) | On memory chips with no moving parts | Fast storage in new laptops |
+
+*Table: Types of secondary memory (draw this in the exam)*
+
+**RAID** (अनेक डिस्क एकत्र जोडून एक मोठी, सुरक्षित डिस्क करणे) joins many disks into one. If data is copied on two disks, work continues even when one disk fails.
+
+**Example** *(hypothetical)*. A school keeps this year's marks on a hard disk and the last 20 years' records on tape.
+
+**Takeaway:** main memory is for the work of the moment; secondary memory is for keeping.
+
+*📘 Source: Block 1, Unit 2 "Computer Systems and Smart Devices" — §2.5*
+
+### Conclusion
+
+The five topics show different sides of computer use. Secondary memory keeps the data, and Java programs use it. BPR improves the process. Decision systems and AI help people to choose better. In every case, the final responsibility stays with people.
+
+> **मराठीत समजून घ्या:** एका सहकारी दूध संघाने ठरवले की कागदी नोंदी बंद करून कामाची पद्धतच नव्याने आखायची; हे BPR. दहा वर्षांच्या नोंदी डिस्कवर जपून ठेवल्या; ही secondary memory. एकच प्रोग्राम सगळ्या केंद्रांवर चालतो; हे Java. "भाव एक रुपयाने वाढवला तर?" हा हिशेब संगणक दाखवतो; ही निर्णयाला मदत. आणि दुधातील भेसळ ओळखायला स्वतः शिकणारे यंत्र म्हणजे AI. पण अंतिम निर्णय संचालकच घेतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - फक्त तीन टिपा लिहा; प्रत्येकीला ११ मिनिटे द्या.
+> - AI ची पाच उद्दिष्टे विचारली आहेत; AI चे उपयोग किंवा इतिहास लिहून जागा भरू नका.
+> - RAM ही secondary memory नाही; tape, disk आणि optical disk हे प्रकार लिहा.

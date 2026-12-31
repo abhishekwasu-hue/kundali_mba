@@ -1,555 +1,801 @@
-# MMPC-008: Information Systems for Managers
-## Solved Question Paper – Term-End Examination, December 2023
+# MMPC-008: Information Systems for Managers — Solved Paper, December 2023
 
-**Programme:** MBA / MBA (HCHM) / MBA (LSCM) / MBA (CM)
-**Time:** 3 Hours | **Maximum Marks:** 100
+*3 hours · 100 marks · attempt any five of seven questions · 20 marks each · weightage 70%*
 
-**Note:** (i) This paper consists of seven questions. (ii) Attempt any five questions. (iii) All questions carry equal marks (20 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All seven questions, including all five short-note options in Q7, are answered below.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Main memory: meaning and types | 2 | Theory | 1 of 9 |
+| Q2 | Value of information: ways to assess it | 6 | Theory | 4 of 9 |
+| Q3 | SDLC: seven phases | 10 | Theory | 6 of 9 |
+| Q4 | Data models and their classification | 12 | Theory | 3 of 9 |
+| Q5 | Two-way relationship of organisation and IS | 5 | Theory | 3 of 9 |
+| Q6 | Metadata and its types | 13 | Theory | 2 of 9 |
+| Q7 (a) | Metropolitan Area Network | 4 | Short notes | 2 of 9 |
+| Q7 (b) | MIS as decision assisting tool | 5 | Short notes | 2 of 9 |
+| Q7 (c) | Features of VB.NET | 11 | Short notes | 2 of 9 |
+| Q7 (d) | Neural networks | 14 | Short notes | 2 of 9 |
+| Q7 (e) | Teleconferencing | 9 | Short notes | 1 of 9 |
 
----
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. Q2 counts all questions on the value of information and IT investment. Q3 counts every question on the system life cycle.*
 
-## Q1. "Main memory holds the programs and data required by the CPU for carrying out its operations." Explain, in view of the statement, the meaning and types of main memory.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे पेपर वाचा आणि सातपैकी पाच प्रश्न निवडा. प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटची ५ मिनिटे उत्तरे तपासायला ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. Q2, Q3, Q4 आणि Q5 हे विषय इतर पेपरमध्येही आले आहेत, म्हणून ते आधी पाहा. Q2 मधील छोटी गणिते (₹३०,००० आणि १०%) लक्षात ठेवा. Q7 मधील तीन टिपा नीट येत असतील तरच तो निवडा.
 
-### Meaning of main memory
-- **Where it fits:** A computer stores data in two kinds of memory:
-  - **primary (main) memory**, which holds programs and data *during processing*;
-  - **secondary storage** (disks, tapes, SSDs), which keeps them permanently for future use.
-- **Why the CPU needs it:** The CPU can execute only instructions in main memory. Programs are loaded from disk into main memory, and the control unit fetches each instruction and its data from there, decodes it, and directs the ALU to execute it. Results go back to main memory before being displayed or saved.
-- **Key features:**
-  1. **Semiconductor device** built from integrated circuits.
-  2. **Binary storage:** Data is stored in binary form (bits). Eight bits make a **byte**, which can represent 256 characters. Capacity is measured in KB (1,024 bytes), MB, GB and TB.
-  3. **Fast:** Access time is in **nanoseconds**, far quicker than disks.
-  4. **Random access:** Any location can be reached directly, in the same time.
-  5. **Relatively small and costly** per byte compared with secondary storage.
-  6. **Mostly volatile:** RAM loses its contents when power is switched off, which is why work must be saved to secondary storage.
-- **Effect on speed:** More and faster main memory lets more programs run without slow **virtual-memory** paging to disk.
+## Q1. “Main memory holds the programs and data required by the CPU for carrying out its operations.” Explain, in view of the statement, the meaning and types of main memory. (चालू कामाची माहिती ठेवणारी स्मृती आणि तिचे प्रकार) [20 marks]
 
-### Types of main memory
-Main memory is broadly of two types, **RAM** and **ROM**, supplemented by **cache** and registers.
-
-**1. Random Access Memory (RAM)**
-- RAM has become a synonym for main memory. It was once called *core memory*, after the old technology.
-- It is read/write and **volatile**.
-- **Dynamic RAM (DRAM):**
-  - The most common kind. Data is stored in cells of transistors and capacitors, which must be **refreshed every few milliseconds**.
-  - It is cheaper and denser.
-- **Static RAM (SRAM):**
-  - Needs **no periodic refresh**.
-  - **Faster but more expensive** than DRAM, so it is used for cache.
-- **Synchronous DRAM (SDRAM):**
-  - Synchronised with the system clock. It is the type used today.
-  - Its **DDR (Double Data Rate)** versions began in 1998 and have progressed to **DDR5** (2020), each generation offering higher speed and capacity.
-
-**2. Read-Only Memory (ROM)**
-- ROM cannot normally be erased or changed. It is **non-volatile**, so its contents survive a power cut.
-- It stores the **boot program** (BIOS/firmware) and other permanent instructions.
-- **PROM (Programmable ROM):** Can be written **only once**, by the computer designer rather than the chip maker, for specialised applications.
-- **EPROM (Erasable PROM):** Can be erased (by ultraviolet light) and reprogrammed many times.
-- **EEPROM / flash memory:** Erased electrically. This is modern firmware storage and is related to the flash used in pen drives and SSDs.
-
-**3. Cache memory**
-- A small, very high-speed, expensive memory (SRAM) between the CPU and RAM. It holds the parts of programs and data the CPU is likely to use frequently, reducing trips to slower RAM.
-- **Levels:**
-  - **L1:** very fast, small, inside the processor chip;
-  - **L2:** larger, on the CPU or a separate chip;
-  - **L3:** larger still, shared by cores.
-
-**4. CPU registers**
-Tiny, fastest storage inside the CPU. They hold the current instruction, addresses and intermediate ALU results.
-
-### Comparison
-| Feature | RAM | ROM | Cache |
-|---|---|---|---|
-| Read/write | Read & write | Read only (mostly) | Read & write |
-| Volatility | Volatile | Non-volatile | Volatile |
-| Use | Running programs and data | Boot/firmware | Frequently used data/instructions |
-| Speed | Fast | Slower than RAM | Fastest (after registers) |
-| Cost per byte | Moderate | Low | High |
-
-### Conclusion
-Main memory is the CPU's working area. Its size and speed largely decide how fast and how many programs a computer can run. RAM gives fast temporary workspace, ROM keeps permanent start-up instructions, and cache bridges the speed gap between the CPU and RAM.
-
-**Source:** Block 1, Unit 2 (2.3 Components of a Computer; 2.4 Central Processing Unit; 2.5 Storage and Storage Devices – Main Memory, Types of Main Memory, Cache).
-
----
-
-## Q2. What are the various ways of assessing the value of information? Explain any four methods in brief.
-
-### Value of information
-The **value of information** is measured by the **benefits** it brings to the organisation, net of its cost.
-- **Tangible benefits** can be measured in money. For example, information that raises sales by 5% (₹50,000) and costs ₹20,000 has a value of ₹50,000 − ₹20,000 = **₹30,000**.
-- **Intangible benefits** cannot easily be measured in money. For example, customers feel more connected and employees feel respected when information is shared, so attrition falls.
-
-To use information to advantage, firms build information systems. Before doing so, they assess the IS's net benefit.
-
-### Ways of assessing the value of information / IS
-1. Cost-benefit analysis (Total Cost of Ownership)
-2. Return on Investment (ROI)
-3. Earnings growth
-4. Market share
-5. Customer awareness and satisfaction
-
-(Other approaches: payback period, NPV/IRR, and value of information in decision analysis, i.e. expected value with information minus expected value without it.)
-
-### Four methods explained
-
-**1. Cost-benefit analysis / Total Cost of Ownership (TCO)**
-The most comprehensive and explicit method. IT projects need investment in advance, so all costs and benefits are listed.
-- **Direct costs:**
-  - hardware (servers, PCs, printers, backup and network/security equipment);
-  - software (OS, RDBMS, networking and security software);
-  - installation and configuration (wiring, customisation, re-engineering);
-  - overheads (electricity, UPS, air-conditioning, consumables);
-  - training;
-  - maintenance (service contracts, upgrades).
-- **Indirect human costs:** Often larger and "very elusive". They include management time, effort and dedication, training and retraining, personnel issues, cost of ownership, employee time and motivation.
-- **Indirect organisational costs:** productivity losses, strain on resources, opportunity cost and risk, BPR and integration, and covert resistance.
-- **Benefits:**
-  - lower head count, manufacturing cost, inventory cost and downtime;
-  - better quality control;
-  - new customers and more sales from existing customers;
-  - better image, higher morale and lower attrition;
-  - ability to recruit better staff;
-  - elimination of data duplication.
-
-TCO includes every cost of *owning* the system. It has often exposed IS that are under-utilised or mismanaged.
-
-**2. Return on Investment (ROI)**
-- **What it measures:** The additional profit generated, as a percentage of the IS investment.
-- **Formula:** ROI = additional benefit ÷ investment × 100.
-- **Example (from the unit):** A firm invests ₹5 crore in IS and gains an extra ₹50 lakh from increased sales. ROI = 50,00,000 ÷ 5,00,00,000 × 100 = **10%**.
-- **When to use it:** It can be computed before installation (expected ROI) and after it (actual ROI), to compare delivered benefits with expectations.
-
-**3. Earnings growth**
-- **What it measures:** Value is the **increase in the growth rate of earnings or sales** after installing the IS.
-- **Example:** Sales growth was 7% in 2015. After the IS was installed it became 15%. If no other factor changed, the **8 percentage-point** increase is attributed to the IS.
-- **Limitation:** The assumption "no other factors" is a weakness. Market conditions and other changes must be controlled for.
-
-**4. Market share**
-- **What it measures:** Value is judged by the **increase in market share** after the IS is in place.
-- **Why it applies:** Organisational growth depends on information, and the IS acts as the backbone of decision making. Better pricing, distribution and customer service through IS can win share from competitors.
-
-**5. Customer awareness and satisfaction** (a fifth method)
-- One of the most valued **intangible** benefits.
-- Online systems let customers track orders and check stock before ordering.
-- Satisfaction surveys, often conducted by independent agencies, measure this value.
-
-### Characteristics that give information value
-Information is valuable only if it is:
-- accurate (avoid GIGO)
-- complete
-- economical (benefit much greater than cost)
-- flexible
-- reliable and verifiable
-- relevant
-- simple (avoid information overload)
-- timely
-- accessible to authorised users and secure
-
-### Conclusion
-No single measure captures the full value of information. Managers combine financial measures (TCO, ROI, earnings growth, market share) with non-financial measures (customer satisfaction, morale, decision quality) and check them again after implementation.
-
-**Source:** Block 2, Unit 6 (6.3 Data–Information–Knowledge – characteristics; 6.4 Value and Cost of Information – Cost-benefit analysis, TCO, ROI, Earning Growth, Market Share, Customer Awareness and Satisfaction).
-
----
-
-## Q3. "System development life cycle mainly consists of seven phases." Name them. Explain any two phases in brief.
-
-### SDLC and its seven phases
-The **Systems Development Life Cycle (SDLC)** is the traditional, structured method for building information systems. It treats a system as having a life with a beginning, middle and end. Each phase produces deliverables that feed the next phase, a "waterfall" of steps. The seven phases are:
-1. **Project identification and selection**
-2. **Project initiation and planning**
-3. **Analysis**
-4. **Logical design**
-5. **Physical design**
-6. **Implementation**
-7. **Operation and maintenance**
-
-(The traditional life cycle groups these into four steps: Initiation, Development, Implementation, and Operation & Maintenance.)
-
-### Brief note on all phases
-| Phase | Key question / work | Main output |
-|---|---|---|
-| 1. Identification and selection | "Why do we need a new system?" Prioritise requests | List of projects to undertake |
-| 2. Initiation and planning | Scope, cost-benefit, schedule | Baseline project plan |
-| 3. Analysis | Requirements, alternatives, feasibility | Functional specification / SRS |
-| 4. Logical design | *What* the system will do (inputs, outputs, processes, data, controls) | Logical design (DFDs etc.) |
-| 5. Physical design | *How* it will be built (hardware, software, database, language) | Physical system specification |
-| 6. Implementation | Coding, testing, training, conversion, installation | Working, accepted system |
-| 7. Operation and maintenance | Support and corrective/adaptive/perfective changes | System in use; maintenance plan |
-
-### Two phases explained in detail
-
-**Phase 3: Analysis**
-- **Purpose:** Understand the problem thoroughly and decide what the new system must do. It has several sub-phases.
-- **Requirements determination:** Analysts work with users to find their requirements and expectations, using:
-  - review of documents, forms and reports;
-  - **observation** of work;
-  - **questionnaires**;
-  - **interviews**.
-- **Systems study:** The problems of the existing manual or automated system are analysed in detail and objectives for the solution are set.
-- **Alternative solutions** are generated: build, buy, customise or outsource.
-- **Feasibility study** of each alternative:
-  - **technical:** does the technology exist, and do we have experience with it?
-  - **economic:** do benefits exceed costs, can we afford it, does it have priority?
-  - **organisational:** is there enough support, and can the change be absorbed?
-  - **schedule:** can it be done in time?
-- **Outputs:**
-  - a **functional specification** of the recommended alternative;
-  - plans to acquire hardware, software and people;
-  - the **System Requirement Specification (SRS)**, which users and developers consult throughout the project.
-- **Importance:**
-  - Most failures arise from wrong or missing requirements, and correcting them here is cheapest.
-  - User participation is **high** in this phase.
-
-**Phase 6: Implementation**
-- **Purpose:** Turn the design specifications into a working system and put it into use.
-- **Coding:** Programmers write the programs, often in teams for large systems.
-- **Testing** at three levels:
-  - **Unit (program) testing:** each program separately.
-  - **System testing:** the whole system, covering performance, peak loads, recovery and manual procedures.
-  - **Acceptance testing:** users certify the system is ready for production.
-
-  Users help design realistic test data.
-- **Training and documentation:** Training plans, user manuals and SOPs. Lack of training and documentation is a known cause of failure.
-- **Conversion** from old to new system. There are four strategies:
-  1. **Parallel:** run both systems together. Safest but costly.
-  2. **Direct cutover:** switch on a fixed day. Cheapest but riskiest.
-  3. **Pilot:** start in one unit, then roll out.
-  4. **Phased:** introduce in stages, by function or by unit.
-
-  Data conversion is often the most time-consuming step and must be verified.
-- **Post-implementation audit:** Reviews results and lessons learned.
-- **Importance:** This phase delivers the actual system. User involvement is **high** in implementation planning, training, conversion, acceptance and audit.
-
-### Conclusion
-The seven phases give structure, control and documentation to system building. Analysis ensures the *right* system is built, and implementation ensures it is built *right* and actually used.
-
-**Source:** Block 3, Unit 10 (10.4 Systems Development Life Cycle; 10.5 Phases of SDLC – 10.5.1 to 10.5.7; Table 10.1).
-
----
-
-## Q4. What are data models? How would you classify the data models? Explain them briefly.
-
-### Meaning
-- **Data model:** A representation of the **different views of data and the underlying relationships among them**.
-- **Data modelling:** The process of creating such a model for an information system. It gives a visual picture of the whole system or part of it, showing:
-  - what data is used and stored;
-  - how data elements relate;
-  - how data is grouped and organised;
-  - formats and attributes.
-- **How it is built:** Around **business needs and rules**, gathered from stakeholders and users, which are translated into data structures and then into a database design. It is like an architect's blueprint or a roadmap.
-- **Benefits:**
-  - fewer errors in software and database development;
-  - consistent documentation and design across the enterprise;
-  - better application and database performance;
-  - easier data mapping;
-  - better communication between developers and business teams.
-- **Tools:** erwin Data Modeler, ER/Studio, Enterprise Architect, Open ModelSphere.
-
-### Classification 1: by level of abstraction
-1. **Conceptual data model:**
-   - The highest-level view. It shows *what* the system will contain, how it is organised, and which business rules apply.
-   - Includes entity classes, their characteristics and constraints, relationships, and security and integrity requirements.
-   - Created while gathering initial requirements.
-   - Example: entities *Time, Product, Store, Sales*.
-2. **Logical data model:**
-   - More detail: attributes, data types and lengths, and relationships among entities, without technical storage details.
-   - Example: Product has Product ID, Description, Category, Unit Price. Sales has Product ID (FK), Store ID (FK), Date (FK), Items Sold, Sales Amount.
-3. **Physical data model:**
-   - The least abstract. It gives the actual **schema**: tables, columns, data types (e.g. INTEGER(10), VARCHAR(30)), primary and foreign keys, associative tables, and DBMS-specific settings such as performance tuning.
-   - Ready to implement in a relational database.
-
-The process moves from conceptual to logical to physical.
-
-### Classification 2: by data structure
-**A. Record-based models**
-1. **Hierarchical model:**
-   - The early model of the 1970s. Data is organised as a **tree** (parent–child, one-to-many).
-   - Example: IBM's **IMS**, widely used in banking.
-   - Less efficient for complex relationships, but the hierarchical idea survives in XML and GIS.
-2. **Network model:**
-   - Developed because the hierarchical model could not represent items that exist at two levels.
-   - Allows **many-to-many** links: a record can have several parents.
-   - Examples: IDMS, ADABAS, DBMS-10. Used in telecom and manufacturing.
-   - Powerful but complex.
-3. **Relational model:**
-   - Data is held in **tables (relations)** of rows and columns, linked by keys.
-   - Simple and elegant, and the basis of almost all commercial DBMS (RDBMS): dBase, Oracle (11g–19c), SQL Server, MySQL.
-   - Designed in two steps: **ER modelling** (entities, attributes and relationships in ER diagrams) and **normalisation** (removing redundancy).
-
-**B. Object-oriented data model**
-- Became popular in the mid-1990s with object-oriented programming.
-- Data is stored as **objects**, abstractions of real-world entities with attributes and methods, grouped in **class hierarchies** with inheritance.
-- Supports complex relationships and is used for multimedia and hypertext databases.
-- Removes more redundancy, so it uses less storage, but is less simple than ER modelling.
-- **Object-relational** databases combine the two approaches.
-
-**C. Dimensional data model**
-- Designed for **fast retrieval and analysis** in data warehouses and OLAP.
-- **Fact tables** (measures) are surrounded by **dimension tables** (time, product, location), in **star** or **snowflake** schemas.
-- Deliberately accepts redundancy for reporting speed, whereas ER and OO models aim at efficient storage.
-
-### ER model concepts
-- **Entity:** a real-world object, e.g. Employee.
-- **Attribute:** a property, e.g. name or date of birth.
-- **Relationship:** an association, e.g. *works in* a department, with cardinality 1:1, 1:N or M:N.
-
-**Source:** Block 4, Unit 12 (12.6 Data Modelling; 12.7 Attributes in Tables; 12.8 Developments in Database).
-
----
-
-## Q5. Explain the following statement, "There is a two-way relationship between organization and information systems."
+> **In short:** Main memory holds the programs and data the CPU is using now. RAM can be read and written but loses data without power; ROM keeps its contents.
 
 ### Introduction
-An organisation is a system, and an information system (IS) is a subsystem within it. The relationship runs both ways:
-- the **organisation shapes the IS**, because its structure, culture, people and goals decide what system is built and how;
-- the **IS reshapes the organisation**, because a new IS changes tasks, structures, power and even the business model.
 
-### A. The organisation influences the information system
-**Leavitt's socio-technical model:** An organisation has five interacting elements centred on its **goals**: **people, tasks, technology, structure and culture**. A change in any one affects the others.
+A computer works like an office. The worker is the **CPU** (सूचना पाळून काम करणारा संगणकाचा मेंदू). The worker needs a table on which the present papers are kept. Main memory is this table. The hard disk is the cupboard where all papers are stored.
 
-The organisation is an **open system**: it adapts to its environment, and as goals change it must change. MIS design must therefore treat the organisation as a system:
-1. **Human side and culture:** MIS design must respect people and culture, or it will be resisted.
-2. **Power centres:** The designer must study the structure and identify the main decision makers, so reports go to them.
-3. **Structure:**
-   - In a **tall hierarchy with high centralisation**, the MIS should give **control information to higher management**.
-   - In a **functional organisation**, the MIS should have a **functional design** (marketing, finance, production, HR subsystems).
-4. **Standard procedures:** Where rules, policies, systems and procedures are laid down, they **become part of the MIS**.
-5. **Management levels:** Anthony's strategic, tactical and operational levels need different information, so the organisation's levels determine the IS design.
-6. **Changing goals:** When goals and the environment change, the IS must be revised.
+### Meaning of main memory (सध्या चालू असलेल्या कामाची स्मृती)
 
-### B. The information system influences the organisation
-Building an IS is **planned organisational change**. It decides:
-- what tasks are done and how fast;
-- the nature and intensity of supervision;
-- who holds what information;
-- how work groups operate;
-- where decisions are made.
+**Main memory** is the part of the computer that holds the programs and data needed by the CPU at this moment. It is made of a **semiconductor chip** (लाखो छोटे विद्युत-घटक असलेली पातळ पट्टी).
 
-**Laudon's four levels of IT-enabled change** (rising risk and return):
-1. **Automation:** faster performance of existing tasks, e.g. payroll, teller terminals, airline reservations.
-2. **Rationalisation of procedures:** removing the bottlenecks that automation exposes.
-3. **Business process re-engineering:** radical redesign of workflows, combining steps and eliminating paper and sometimes jobs.
-4. **Paradigm shift:** rethinking the nature of the business itself. For example, a bank may abandon branches for Internet banking.
+The statement can be explained in three steps:
 
-**Other effects:**
-- **Flatter organisations and digital firms:** Fewer levels, more data and decision authority for lower-level staff, remote and mobile work.
-- **Centralisation or decentralisation:** IS can push information up to head office or spread it out to field units.
-- **New ways of working:** Workflow systems, groupware, intranets and virtual teams.
-- **Strategic change:** IS supports operations, decisions and competitive advantage, and may create new products and channels (e-commerce).
-- **Risk of failure:** Deep change is hard to manage. The unit cites an expert estimate that about 70% of re-engineering and paradigm-shift efforts fail, so change management is vital.
+```mermaid
+flowchart LR
+    A["Hard disk: stored program"] --> B["Main memory: program in use"]
+    B --> C["CPU: carries out instructions"]
+    C --> D["Main memory: result"]
+    D --> E["Screen or disk"]
+```
 
-### Mutual adjustment (illustration)
-A firm with a functional structure installs separate departmental systems (organisation → IS). Later it implements ERP, which integrates processes across departments, forces standard procedures, and moves the firm towards process-based teams (IS → organisation). The new structure then generates new information needs, prompting further IS changes. This cycle continues.
+*Figure: Main memory works between the disk and the CPU (draw this in the exam)*
+
+1. The program and data are copied from the disk to main memory.
+2. The CPU takes each instruction from main memory and carries it out.
+3. The result comes back to main memory. Then it is shown on the screen or saved.
+
+The CPU is very fast. If it had to wait for the slow disk each time, the whole computer would be slow. That is why main memory is needed.
+
+### How data is stored (० आणि १ मध्ये माहिती)
+
+Main memory stores everything in **binary form** (फक्त ० आणि १ वापरणारी पद्धत). One 0 or 1 is a bit, and 8 bits make a byte. One byte can store one character.
+
+| Unit | Size |
+|---|---|
+| Kilobyte (KB) | 1,024 bytes |
+| Megabyte (MB) | 1,024 KB, about one million bytes |
+| Gigabyte (GB) | 1,024 MB, about one billion bytes |
+
+*Table: Units of memory*
+
+### Types of main memory (RAM, ROM आणि त्यांचे उपप्रकार)
+
+```mermaid
+flowchart TD
+    A["Main memory"] --> B["RAM: read and write"]
+    A --> C["ROM: read only"]
+    B --> D["DRAM"]
+    B --> E["SRAM"]
+    B --> F["SDRAM, DDR"]
+    C --> G["PROM"]
+    C --> H["EPROM"]
+```
+
+*Figure: Types of main memory (draw this in the exam)*
+
+**1. RAM, random access memory** (कुठलीही जागा थेट वाचता-लिहिता येणारी स्मृती). The CPU can read from it and write to it. Any place in it can be reached directly in the same time. It is **volatile** (वीज गेली की रिकामी होणारी): its contents are lost when power goes. It has three types:
+
+- **DRAM (dynamic RAM).** Each bit is kept as a small electric charge. The charge leaks, so it must be refreshed every few milliseconds. It has been the most common RAM.
+- **SRAM (static RAM).** It needs no refreshing. It is faster but costlier, so it is used for **cache** (पुन्हा लागणारी माहिती हाताशी ठेवणारी छोटी, वेगवान स्मृती).
+- **SDRAM (synchronous DRAM).** It works in step with the computer's clock. Its DDR form came in 1998. It has improved up to DDR5 (2020).
+
+**2. ROM, read only memory** (फक्त वाचता येणारी, सहसा न बदलणारी स्मृती). Its contents cannot normally be changed. It is **non-volatile** (वीज गेली तरी माहिती टिकवणारी). It stores the **boot program** (संगणक सुरू होताना सर्वात आधी चालणारा प्रोग्राम). Programs kept permanently in ROM are called firmware. It has two types:
+
+- **PROM (programmable ROM).** It can be written only once.
+- **EPROM (erasable PROM).** It can be erased and written again many times.
+
+### RAM and ROM compared (दोघांतील फरक)
+
+| Point | RAM | ROM |
+|---|---|---|
+| Work | Read and write | Only read |
+| Power off | Contents are lost | Contents remain |
+| Holds | Programs and data now in use | Start-up program |
+| Change | Changes every moment | Normally never changes |
+| Types | DRAM, SRAM, SDRAM | PROM, EPROM |
+
+*Table: RAM and ROM compared (draw this in the exam)*
+
+Two other memories are often confused with main memory. Cache is a small, very fast memory near the CPU; it helps RAM. **Secondary memory** (कायमची, मोठी व स्वस्त साठवण), such as a hard disk, keeps data permanently.
+
+### Example
+
+**Example** *(hypothetical)*. Anita switches on her computer to prepare a bill.
+
+1. ROM gives the start-up instructions, and the operating system is loaded.
+2. She opens the billing program. It is copied from the disk to RAM.
+3. She types ten items. They are in RAM only.
+4. The power fails before she clicks "Save". The ten items are lost, because RAM is volatile. The program is still safe on the disk, and ROM is also unchanged.
 
 ### Conclusion
-Information systems are neither neutral tools nor fully independent forces. They are designed to fit the organisation and, once in place, transform it. Managers must therefore plan IS and organisational change together, aligning technology with people, structure, culture and goals.
 
-**Source:** Block 2, Unit 5 (5.4 Framework for Understanding MIS; 5.5 Organization and Information System – Two-way Relationship); Block 3, Unit 9 (9.4 Redesigning the Organization with Information Systems); Block 1, Unit 1 (1.6, digital firms).
+Main memory is the working space of the CPU. RAM keeps the present work, and ROM keeps the start-up program. If RAM is too small, the computer becomes slow with many programs. So a manager should check the RAM size before buying a computer.
 
----
+> **मराठीत समजून घ्या:** स्वयंपाक करताना कपाटातील सगळे डबे ओट्यावर ठेवत नाहीत. आज लागणारे पीठ, मीठ आणि भाजी एवढेच ओट्यावर घेतात. ओटा म्हणजे RAM आणि कपाट म्हणजे hard disk. काम झाले की ओटा रिकामा होतो. ओटा मोठा असेल तर एकाच वेळी जास्त पदार्थ करता येतात. गॅस कसा पेटवायचा ही भिंतीवर कायम लावलेली सूचना म्हणजे ROM; ती रोज बदलत नाही आणि पुसलीही जात नाही.
 
-## Q6. "Metadata in a data warehouse is similar to the data dictionary in the context of a database." Explain, in view of the statement, the various types of metadata.
+<!-- -->
 
-### Meaning of metadata
-**Metadata is "data about data".**
-- **In a database:** The **data dictionary** stores descriptions of tables, attributes, relationships, users and authorisations. It helps the DBA design and maintain the database and helps users find data.
-- **In a data warehouse:** **Metadata** plays the same role. It describes the warehouse's contents, structure, sources, transformations, summaries and usage.
+> **परीक्षेत लिहिताना:**
+>
+> - Main memory चे मुख्य प्रकार दोनच: RAM आणि ROM. Hard disk हा main memory चा प्रकार नाही; ती secondary memory आहे.
+> - प्रकारांची आकृती आणि RAM–ROM तक्ता काढा.
+> - Volatile आणि non-volatile हे शब्द उदाहरणासह लिहा: वीज गेली तर काय होते.
 
-Warehouse metadata is not very different in kind from database metadata, but it is **versioned** to permit historical analysis.
+*📘 Source: Block 1, Unit 2 "Computer Systems and Smart Devices" — §2.5*
 
-### Why metadata is especially important in a data warehouse
-1. It is the **glue** that connects all parts of the warehouse: sources, staging, storage and access tools.
-2. It tells **developers** about contents and structure.
-3. It **opens the door for end-users**, making the contents recognisable in their own business terms.
+## Q2. What are the various ways of assessing the value of information? Explain any four methods in brief. (माहितीवर केलेला खर्च वसूल होतो का हे मोजण्याच्या पद्धती) [20 marks]
 
-Inmon notes that a new user wants to know:
-- what tables, attributes and keys exist;
-- where each set of data came from;
-- what transformation logic was applied;
-- how data changed over time;
-- what aliases exist;
-- how technical terms map to business terms;
-- how often data is reloaded;
-- how much data there is (so as to avoid unrealistic queries).
+> **In short:** The value of information is its benefit minus its cost. It is measured by cost-benefit analysis, ROI, earnings growth, market share and customer satisfaction.
 
-### Types of metadata
-**1. Operational metadata**
-- Warehouse data comes from many operational systems with different data structures, field lengths, data types and coding schemes.
-- Loading it requires splitting records, combining parts of records from different files, and reconciling codes.
-- Operational metadata records **all information about the operational data sources**, so delivered information can be **traced back to the original source data**. This is the warehouse's lineage record.
+### Introduction
 
-**2. Extraction and transformation metadata**
-- Data about **extraction from source systems**: extraction frequencies, extraction methods and the business rules for extraction.
-- Data about all **transformations in the staging area**: cleansing, conversions, merging, derivations and aggregations.
-- **Mapping details** (Prism's breakdown):
-  - identification of source fields;
-  - attribute-to-attribute mapping;
-  - attribute and physical-characteristic conversions;
-  - encoding and reference-table conversions;
-  - naming and key changes;
-  - defaults;
-  - logic for choosing among multiple sources;
-  - algorithmic changes.
+Information is not free. A firm spends on computers, software and people to get it. So a manager must ask: is the benefit more than the cost? The answer is the value of information.
 
-**3. End-user metadata**
-- The **navigational map** of the warehouse. It lets end-users find information using **their own business terminology**, in the way they normally think about the business.
-- Examples:
-  - business definitions;
-  - aliases (e.g. "Widgets produced by each factory" instead of "MF-STATS");
-  - predefined queries and reports;
-  - data owners.
+### Meaning of the value of information (माहितीमुळे निर्णय सुधारून झालेला फायदा)
 
-### Other metadata components (Prism)
-- **Extract history:** a record of when rules changed. If sales territories were remapped in a given year, earlier results may not be directly comparable with later ones.
-- **Summarisation and aggregation algorithms:** how lightly and heavily summarised data is derived from detail.
-- **Status information:** tables marked in-design, in-test, inactive or active.
-- **Volumetric information:** number of rows, growth rate, usage, indexing and size, so users can judge query cost.
-- **Purging criteria:** time scales for archiving and deleting old data.
+The **value of information** is measured by the benefit it gives to the organisation.
 
-### Metadata by user class (Table 13.4)
-| Use | IT professionals | Power users | Casual users |
+**Value of information = Benefit from information − Cost of getting it**
+
+The book gives this example. Information helps a firm to raise sales by 5%, worth ₹50,000. The information cost ₹20,000. So its value is 50,000 − 20,000 = **₹30,000**.
+
+Benefits are of two kinds:
+
+- **Tangible benefits** (रुपयांत मोजता येणारे फायदे), such as higher sales or lower stock cost.
+- **Intangible benefits** (जाणवणारे, पण रुपयांत न मोजता येणारे फायदे), such as happy customers and employees who feel respected.
+
+### Ways of assessing the value (पाच पद्धती)
+
+```mermaid
+flowchart TD
+    A["Value of information"] --> B["Cost-benefit analysis"]
+    A --> C["Return on investment"]
+    A --> D["Earnings growth"]
+    A --> E["Market share"]
+    A --> F["Customer satisfaction"]
+```
+
+*Figure: Five ways of assessing the value of information (draw this in the exam)*
+
+The question asks for any four. The first four are explained here, and the fifth is given in one line.
+
+### Method 1: Cost-benefit analysis (सर्व खर्च आणि सर्व फायदे यांची तुलना)
+
+All costs are listed on one side and all benefits on the other. The costs are:
+
+- **Direct costs:** hardware, software, installation, electricity and paper, training, maintenance.
+- **Indirect human costs:** time and effort of managers and staff. These are often larger than direct costs and hard to see.
+- **Indirect organisational costs:** loss of work during the change, and hidden opposition of staff.
+
+When every cost is counted in this way, the total is called **Total Cost of Ownership, TCO** (खरेदीपासून देखभालीपर्यंतचा सगळा खर्च).
+
+**Example** *(hypothetical)*. A Pune distributor studies a billing system for five years.
+
+| Item | ₹ |
+|---|---|
+| Hardware, software, installation | 12,00,000 |
+| Training, maintenance, electricity and paper | 6,00,000 |
+| Indirect cost: time of managers and staff | 4,00,000 |
+| **Total cost of ownership** | **22,00,000** |
+| Benefit: lower stock cost | 15,00,000 |
+| Benefit: saving in clerks' salary | 12,00,000 |
+| **Total benefit** | **27,00,000** |
+| **Net benefit = 27,00,000 − 22,00,000** | **5,00,000** |
+
+*Table: Cost-benefit analysis of a billing system (draw this in the exam)*
+
+The benefit is more than the cost, so the system is worth buying.
+
+### Method 2: Return on Investment, ROI (लावलेल्या पैशावर किती टक्के फायदा)
+
+This method shows the extra benefit as a percentage of the money invested.
+
+| Step | Working (book's example) |
+|---|---|
+| Formula | ROI = Additional benefit ÷ Investment × 100 |
+| Substitution | ₹50,00,000 ÷ ₹5,00,00,000 × 100 |
+| Answer | **10%** |
+
+*Table: ROI for an investment of ₹5 crore and an extra benefit of ₹50 lakh*
+
+ROI can be estimated before buying the system. It can be checked again after installation, to see whether the promise came true.
+
+### Method 3: Earnings growth (विक्री किंवा नफा वाढण्याचा वेग)
+
+Here we compare the growth rate before and after the system. In the book's example, sales growth was 7% in 2015. After the information system it became 15%. The gain is 15 − 7 = **8 percentage points**.
+
+*Caution:* this is correct only if nothing else changed. A new product or a good season can also raise sales.
+
+### Method 4: Market share (एकूण बाजारातील आपला वाटा)
+
+**Market share** is the firm's part of the total sales in the market. Good information helps in better pricing, delivery and service. So customers move from competitors to the firm. The rise in market share after the system can be credited to it. The same caution applies: other reasons must be checked.
+
+### The fifth method: customer awareness and satisfaction
+
+Online systems let customers check stock and track orders. Surveys before and after the system show whether customers are happier. This is the most valued intangible benefit.
+
+### Which method is better?
+
+| Method | Good point | Weak point |
+|---|---|---|
+| Cost-benefit | Most complete | Hidden costs are hard to find |
+| ROI | One simple figure | Ignores intangible benefits |
+| Earnings growth | Easy to calculate | Other causes also affect it |
+| Market share | Shows competitive strength | Other causes also affect it |
+
+*Table: Methods compared (simple judgement — addition, not in the IGNOU book)*
+
+### Conclusion
+
+No single method tells the whole story. A manager should use money measures such as TCO and ROI, and also see customer satisfaction. The value should be checked before the system is bought and again after it is used.
+
+> **मराठीत समजून घ्या:** भाजीवाला मोबाईलवर बाजारभाव पाहण्यासाठी महिन्याला तीनशे रुपये देतो. त्या माहितीमुळे तो माल योग्य बाजारात नेतो आणि दोन हजार रुपये जास्त मिळवतो. म्हणजे त्या माहितीचे मूल्य सतराशे रुपये. हाच साधा हिशेब मोठ्या कंपनीत करायचा असतो. फक्त तेथे प्रशिक्षण, देखभाल आणि लोकांचा वेळ हा लपलेला खर्चही मोजावा लागतो, आणि समाधानी ग्राहकासारखा न मोजता येणारा फायदाही लक्षात घ्यावा लागतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी पाचही पद्धतींची नावे लिहा, मग चार पद्धती समजावा.
+> - तीन आकडेवारीची उदाहरणे लिहा: मूल्य ₹३०,०००, ROI १०% आणि वाढ ७% वरून १५%.
+> - ROI मध्ये investment खाली येते, वर नाही. ७% वरून १५% ही वाढ "८ percentage points" आहे, "८%" नाही.
+
+*📘 Source: Block 2, Unit 6 "Information Systems Economics and Security" — §6.4*
+
+## Q3. “System development life cycle mainly consists of seven phases.” Name them. Explain any two phases in brief. (प्रणाली उभारण्याचे सात टप्पे आणि त्यांपैकी दोन सविस्तर) [20 marks]
+
+> **In short:** The seven phases run from identifying the project to operation and maintenance. Analysis decides what the system must do; implementation puts the working system into use.
+
+### Introduction
+
+A new information system is a big and costly project. If the work starts without a plan, time and money are wasted. The **systems development life cycle, SDLC** (प्रणाली टप्प्याटप्प्याने उभारण्याची पद्धत) divides the work into clear phases. The output of one phase becomes the input of the next.
+
+### Names of the seven phases (सात टप्प्यांची नावे)
+
+```mermaid
+flowchart LR
+    A["1. Identification and selection"] --> B["2. Initiation and planning"]
+    B --> C["3. Analysis"]
+    C --> D["4. Logical design"]
+    D --> E["5. Physical design"]
+    E --> F["6. Implementation"]
+    F --> G["7. Operation and maintenance"]
+```
+
+*Figure: Seven phases of the SDLC (draw this in the exam)*
+
+This picture is also called the **waterfall model** (पाणी वरून खाली पडते तसे टप्पे पुढे जातात). When a system becomes too old, the cycle starts again.
+
+| Phase | Question it answers | Main output |
+|---|---|---|
+| 1. Project identification and selection | Why do we need a new system? | List of approved projects |
+| 2. Project initiation and planning | What is the scope? Is the benefit more than the cost? | **Baseline project plan** (प्रगती ज्याच्याशी ताडून पाहायची तो आराखडा) |
+| 3. Analysis | What must the system do? Is it possible? | Requirement document, SRS |
+| 4. Logical design | What inputs, outputs and processes will it have? | Diagrams and layouts |
+| 5. Physical design | How will it be built? | Specification for programmers |
+| 6. Implementation | Does it work in real conditions? | Tested system, trained users |
+| 7. Operation and maintenance | Is it still useful? | Running and updated system |
+
+*Table: Seven phases at a glance (draw this in the exam)*
+
+Two phases, Analysis and Implementation, are explained below. Users are highly involved in both.
+
+### Phase 3: Analysis (वापरणाऱ्याला काय हवे ते शोधणे)
+
+**Aim.** To study the present system and decide what the new one must do.
+
+**Step 1: Find the requirements.** Analysts collect facts in four ways: they read present documents, watch the work, send questionnaires and take interviews.
+
+**Step 2: Arrange the requirements.** Related needs are grouped, and repeated ones are removed.
+
+**Step 3: Compare alternatives.** Different solutions are compared on cost and effort. The best is chosen.
+
+**Step 4: Check feasibility.** A **feasibility study** (प्रकल्प शक्य व परवडणारा आहे का याची तपासणी) looks at three areas:
+
+- *Technical:* do the technology and skill exist?
+- *Economic:* are the benefits more than the costs?
+- *Organisational:* will people accept the change, and can it be done in time?
+
+**Output.** All needs are written in the **System Requirement Specification, SRS** (प्रणालीकडून हव्या असलेल्या गोष्टींचा लेखी दस्तऐवज). Users and developers use it in all later phases. A mistake here spreads to every later phase.
+
+### Phase 6: Implementation (प्रणाली बनवून वापरात आणणे)
+
+**Aim.** To turn the design into a working system and put it into use.
+
+1. **Coding.** Programmers write the programs.
+2. **Testing** (चुका शोधण्यासाठी प्रणाली चालवून पाहणे). It has three levels:
+    - *unit testing:* each program separately;
+    - *system testing:* all programs together;
+    - *acceptance testing:* users check the system and accept it.
+3. **Training and documentation.** Users are trained, and manuals are prepared.
+4. **Conversion** (जुन्या प्रणालीकडून नव्या प्रणालीकडे जाणे). It can be done in four ways, shown in the table below.
+5. **Post-implementation audit.** The firm checks whether the expected benefits came and what can be learnt.
+
+| Way | Meaning | Good / weak point |
+|---|---|---|
+| Parallel | Old and new run together | Safest, but costly |
+| Direct cutover | Old stops, new starts on one day | Looks cheap, but very risky |
+| Pilot | First in one department | Small problems, but slow |
+| Phased | One part at a time | Gradual, but takes long |
+
+*Table: Four ways of conversion*
+
+### Example
+
+**Example** *(hypothetical)*. A college in Nagpur wants an online admission system.
+
+- *Analysis:* the analyst watches the queue, talks to clerks and finds that marks are checked by hand three times. The SRS says that the new system must check marks automatically.
+- *Implementation:* the program is written and tested with last year's 500 forms. Clerks are trained for three days. The system starts first for B.Com. only (pilot), and next year for all courses.
+
+### Conclusion
+
+The seven phases bring order, control and clear records to system building. Analysis makes sure that the right system is chosen. Implementation makes sure that it works and is used. The method is slow, but it is still the standard for large projects.
+
+> **मराठीत समजून घ्या:** घर बांधण्याचा क्रम आठवा. घर का हवे, किती खर्च करायचा, किती खोल्या हव्यात, नकाशा, साहित्याची यादी, बांधकाम आणि शेवटी दरवर्षीची डागडुजी. माहिती प्रणालीचे सात टप्पे याच क्रमाने येतात. घरच्यांना न विचारता नकाशा काढला तर स्वयंपाकघर चुकीच्या जागी येते; म्हणून analysis महत्त्वाचे. घर तयार झाल्यावर नळ, वीज तपासून मगच राहायला जातात; ते implementation.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सात टप्प्यांची नावे क्रमाने लिहा आणि साखळी काढा; नावे चुकली तर पुढचे उत्तर कमकुवत होते.
+> - दोनच टप्पे सविस्तर लिहा; बाकी पाच फक्त तक्त्यात एका ओळीत द्या.
+> - Analysis मध्ये तीन feasibility आणि Implementation मध्ये चार conversion पद्धती विसरू नका.
+
+*📘 Source: Block 3, Unit 10 "System Analysis and Design" — §10.4–10.5 (10.5.1–10.5.7)*
+
+## Q4. What are data models? How would you classify the data models? Explain them briefly. (माहितीच्या मांडणीचे आराखडे आणि त्यांचे प्रकार) [20 marks]
+
+> **In short:** A data model is a plan of data and its links. Models are record-based (hierarchical, network, relational), object-oriented or dimensional.
+
+### Introduction
+
+A map shows roads and how they join. A data model shows data and how it is joined. It is prepared before the database is made, so mistakes are found early and corrected at low cost.
+
+### Meaning of data model (माहिती साठवण्याआधी काढलेला तिचा आराखडा)
+
+A **data model** (कोणती माहिती व तिची नाती दाखवणारा आराखडा) is a picture of the data that an information system will hold. It also shows how the data items are related. The work of making this picture is called **data modelling**.
+
+The model is built from business needs. Managers and users first tell the rules of their work. The designer turns these rules into data structures, and then into a database.
+
+A data model is useful because it:
+
+- reduces errors in the software and the database;
+- gives everyone the same design to follow;
+- helps developers and business users understand each other;
+- makes the database faster to design and to use.
+
+### Classification of data models (नोंदी एकमेकींना जोडण्याच्या पद्धती)
+
+The IGNOU book groups data models into three families: record-based, object-oriented and dimensional.
+
+```mermaid
+flowchart TD
+    A["Data models"] --> R["Record-based"]
+    A --> O["Object-oriented"]
+    A --> D["Dimensional"]
+    R --> H["Hierarchical"]
+    R --> N["Network"]
+    R --> L["Relational"]
+```
+
+*Figure: Classification of data models (draw this in the exam)*
+
+**A. Record-based models** (ठरावीक आकाराच्या नोंदींत माहिती ठेवणे). There are three types.
+
+1. **Hierarchical model** (झाडासारखी रचना: एका वरच्याखाली अनेक). Data is arranged like a family tree. One parent can have many children, but a child has only one parent. IBM's IMS, used in banking in the 1970s, is an example. *Limit:* data that belongs to two parents is hard to show.
+2. **Network model** (एका नोंदीला अनेक वरच्या नोंदी चालतात). A record can have more than one parent, so the links look like a web. IDMS is an example. *Limit:* it is powerful but complex.
+3. **Relational model** (माहिती तक्त्यांत, समान रकान्याने जोडलेली). Data is kept in simple tables of rows and columns. A common column, called a **key** (नोंद ओळखणारा रकाना), links the tables. Oracle, SQL Server and MySQL use it. It is the most common model today.
+
+**B. Object-oriented model** (माहिती व तिच्यावरचे काम एकत्र साठवणे). An object represents a real thing. It keeps the data and the work done on that data together. Similar objects are grouped into classes. It became popular in the mid-1990s and is used mostly for multimedia databases.
+
+**C. Dimensional model** (काळ, ठिकाण, वस्तू अशा बाजूंनी आकडे मांडणे). It is made for fast analysis in a data warehouse. A central table of figures is joined to tables such as time, place and product. It allows some repetition of data so that reports run faster.
+
+### All five models compared (पाचही प्रकार एका नजरेत)
+
+| Model | Arrangement | Good point | Weak point | Example or use |
+|---|---|---|---|---|
+| Hierarchical | Tree | Simple, clear order | Only one parent | IMS, banking |
+| Network | Web | Many parents possible | Complex | IDMS, telecom |
+| Relational | Tables | Simple, most used | Repetition must be removed | MySQL, Oracle |
+| Object-oriented | Objects and classes | Handles pictures, sound | Harder to design | Multimedia |
+| Dimensional | Figures with time, place, product | Fast reports | Some data is repeated | Data warehouse |
+
+*Table: Five data models compared (draw this in the exam)*
+
+### Three levels of a data model (कल्पनेपासून प्रत्यक्ष साठवणुकीपर्यंत)
+
+Data modelling moves through three levels, from a simple idea to the real database.
+
+| Level | What it shows | Shop example |
+|---|---|---|
+| Conceptual (फक्त मुख्य गोष्टी व नाती) | Main things and their links | Product, Store, Time, Sales |
+| Logical (सर्व तपशील, पण साठवणूक नाही) | Details of each thing and the keys | Product: Product ID, Description, Category, Unit Price |
+| Physical (संगणकात प्रत्यक्ष कसे साठवायचे) | Exact tables, columns and data types | PRODUCT_ID INTEGER(10), UNIT_PRICE FLOAT |
+
+*Table: Three levels of a data model*
+
+In the relational model, the designer uses two tools. The **ER model** (वस्तू व त्यांचे नाते दाखवणारी आकृती) shows things, their details and their links. **Normalisation** (तीच माहिती पुन्हा साठवली जाणार नाही अशी रचना) then removes repeated data.
+
+### Example
+
+**Example** *(hypothetical)*. A college keeps data of students and courses.
+
+- *Hierarchical:* Course is the parent and students are its children. A student who joins two courses must be written twice.
+- *Network:* the student can have two parents, so he is written once.
+- *Relational:* there are three tables: Student, Course and Enrolment. The roll number and course code link them.
+
+A clerk can now easily find all courses of roll number 25. This is why the relational model suits most offices.
+
+### Conclusion
+
+Data models changed with the needs of users, from trees and webs to simple tables. For daily work, the relational model is the usual choice. For analysis, the dimensional model is better. A good model at the start saves much correction later.
+
+> **मराठीत समजून घ्या:** घरातील कागद ठेवण्याच्या वेगवेगळ्या पद्धती असतात. प्रत्येक माणसाची एक फाईल केली तर ती hierarchical मांडणी; पण घराच्या संयुक्त कर्जाचा कागद दोघांपैकी कोणाच्या फाईलमध्ये ठेवायचा? Network मांडणीत तो कागद दोन्ही फाईलशी जोडता येतो. Relational मांडणीत माणसे, कर्जे आणि हप्ते यांचे तीन तक्ते करतात आणि क्रमांकाने जोडतात. म्हणून हवी ती माहिती पटकन सापडते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - वर्गीकरणाची आकृती आधी काढा: तीन गट, आणि record-based चे तीन उपप्रकार.
+> - "Explain briefly" म्हटले आहे, म्हणून प्रत्येक model ला ३–४ ओळी आणि शेवटी तुलनेचा तक्ता पुरेसा आहे.
+> - Conceptual, logical, physical या पातळ्या आहेत; त्यांना record-based प्रकारांत मिसळू नका.
+
+*📘 Source: Block 4, Unit 12 "Database Resource Management" — §12.6*
+
+## Q5. Explain the following statement, “There is a two-way relationship between organization and information systems.” (संस्था प्रणालीला घडवते आणि प्रणाली संस्थेला बदलते) [20 marks]
+
+> **In short:** The organisation decides what kind of system is built. Then the system changes the organisation's work, structure and skills. So both must be planned together.
+
+### Introduction
+
+An **information system** (माहिती गोळा करून निर्णयासाठी देणारी व्यवस्था) is not like a fan or a table, which any office can buy and use in the same way. It is built around the work of one organisation. After it starts, the work itself changes. The effect moves in both directions, and so the relationship is called two-way.
+
+```mermaid
+flowchart LR
+    A["Organisation: goals, structure, culture"] --> B["Design of information system"]
+    B --> C["System in daily use"]
+    C --> D["Changed work, structure, skills"]
+    D --> A
+```
+
+*Figure: The two-way relationship is a continuous cycle (draw this in the exam)*
+
+### Organisation as a socio-technical system (माणसे आणि तंत्र दोन्ही मिळून चालणारी संस्था)
+
+H. J. Leavitt said that an organisation is a **socio-technical system**. It has people, tasks, technology, structure and culture, all joined around its goals. If one part changes, the others must adjust. An information system is part of technology, so it affects the other parts and is affected by them.
+
+```mermaid
+flowchart TD
+    G["Goals of the organisation"] --> P["People"]
+    G --> T["Tasks"]
+    G --> E["Technology and IS"]
+    G --> S["Structure"]
+    G --> C["Culture"]
+```
+
+*Figure: Leavitt's model: five parts joined around the goals (draw this in the exam)*
+
+### Direction 1: the organisation shapes the information system (संस्था जशी, तशी तिची प्रणाली)
+
+1. **Structure.** The designer finds out who takes the main decisions. Reports are then sent to those people.
+2. **Centralisation** (सगळे मोठे निर्णय वरच्या पातळीवर घेणे). In a tall, centralised firm, the MIS sends control information to top management.
+3. **Functional design.** If the firm works through marketing, finance and production departments, the MIS also has these parts.
+4. **Standard procedures.** Rules and policies of the firm are written into the MIS.
+5. **Culture and environment.** If the firm rewards efficiency, the MIS reports efficiency. When the market changes, the goals change, and the MIS must change too.
+
+### Direction 2: the information system changes the organisation (प्रणाली आली की काम बदलते)
+
+1. **Processes become faster.** In the IGNOU book's loan example, a paper file moves from table to table and takes two weeks. With a good MIS, officers work on it at the same time, and it takes less than a week.
+2. **Structure becomes flatter** (वरिष्ठ-कनिष्ठ पातळ्या कमी होणे). Data reaches the top directly, so fewer middle levels are needed.
+3. **Decisions move down.** Branch staff see the same data as head office, so they can decide more. This is **decentralisation** (निर्णयाचा अधिकार खालच्या पातळीपर्यंत देणे).
+4. **Jobs and skills change.** Some routine work ends, and people need training for new work.
+5. **New services start.** Banks could offer mobile banking only after they had such systems.
+
+*(Points 2 to 5 are not in the IGNOU book's section — addition.)*
+
+| Point | Organisation → system | System → organisation |
+|---|---|---|
+| Structure | Decides who gets which report | Reduces levels |
+| Work | Rules are built into the system | Steps are removed or done together |
+| People | Their needs decide the design | They need new skills |
+| Culture | Decides what is measured | Moves towards decisions based on data |
+
+*Table: The two directions compared*
+
+### How deep can the change be? (बदलाच्या चार पायऱ्या)
+
+The IGNOU book gives four levels of change, following Laudon and Laudon. Both risk and return rise from level 1 to level 4.
+
+| Level | Meaning | Bank example |
+|---|---|---|
+| 1. Automation (जुनेच काम यंत्राने जलद करणे) | Same work, but faster | Passbook is printed, not written |
+| 2. Rationalisation (कामातील अडथळे काढणे) | Slow and extra steps are removed | One form instead of three |
+| 3. Re-engineering (जुनी कामपद्धत नव्याने आखणे) | The process is designed again | Loan file goes online; officers work together |
+| 4. Paradigm shift (व्यवसायाची कल्पनाच बदलणे) | The business itself is changed | A bank with only a mobile app |
+
+*Table: Four levels of organisational change (bank examples are additions)*
+
+### Example
+
+**Example** *(hypothetical)*. A cloth company in Ichalkaranji has separate sales, stock and accounts departments.
+
+1. *Organisation → system:* it first buys three separate programs, one for each department. The structure decided the system.
+2. *System → organisation:* later it installs one joined system. Now one sales entry changes the stock and the accounts too. The clerks who carried papers between departments get new work, and the three departments start working as one team.
+3. *Again organisation → system:* the new team asks for a new report. The cycle continues.
+
+### What a manager should do
+
+- Study the structure and culture before choosing the system.
+- Involve users, so that they accept the change.
+- Give training for new skills.
+- Review the system when goals change.
+
+### Conclusion
+
+The statement is true. The organisation is the maker of the system, and it is also changed by the system. If a firm sees only one side, it may get a system that nobody uses or a change that nobody expected. A manager must keep the two in balance.
+
+> **मराठीत समजून घ्या:** शेतकरी आपल्या शेताच्या आकाराप्रमाणे आणि पिकाप्रमाणे अवजार घेतो; म्हणजे शेत अवजार ठरवते. पण ट्रॅक्टर आला की शेतीची पद्धतच बदलते. बैल लागत नाहीत, नांगरणी एका दिवसात होते, आणि घरच्या मुलाला ट्रॅक्टर चालवायला शिकावे लागते. म्हणजे अवजार शेतीला बदलते. संस्था आणि माहिती प्रणाली यांच्यातही असाच दोन्ही बाजूंनी परिणाम होतो, आणि तो पुन्हा पुन्हा होत राहतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन दिशांना दोन वेगळी शीर्षके द्या आणि प्रत्येकीत चार-पाच मुद्दे लिहा.
+> - Leavitt चे पाच भाग (people, tasks, technology, structure, culture) आणि मध्यभागी goals दाखवा.
+> - शेवटी स्वतःचे मत लिहा: विधान बरोबर आहे, आणि त्याचे एक उदाहरण द्या.
+
+*📘 Source: Block 2, Unit 5 "MIS and Control Systems" — §5.4–5.5; Block 3, Unit 9 "Building Information Systems" — §9.4*
+
+## Q6. “Metadata in a data warehouse is similar to the data dictionary in the context of a database.” Explain, in view of statement, the various types of metadata. (साठ्यातील माहितीची ओळख सांगणारी माहिती आणि तिचे तीन प्रकार) [20 marks]
+
+> **In short:** Metadata is data about data. Its three types tell where warehouse data came from, how it was changed and how users can find it.
+
+### Introduction
+
+A large library is useless without a catalogue. A **data warehouse** (निर्णयासाठी जुनी माहिती एकत्र ठेवलेला मोठा साठा) also holds a huge amount of data from many places. Users need a guide to understand it. This guide is called metadata.
+
+### Meaning of the statement (metadata आणि data dictionary सारखे कसे)
+
+**Metadata** (माहितीची ओळख सांगणारी माहिती) means "data about data". It does not give the sales figure itself. It tells what the figure means, where it came from and when it was loaded.
+
+A **data dictionary** (माहितीसाठ्यात काय व कुठे आहे याची सूची) does the same work in an ordinary database. It lists the tables, columns and their meaning. So the two are similar. Metadata does more, because a warehouse is bigger and older.
+
+| Point | Data dictionary | Metadata in a warehouse |
+|---|---|---|
+| Used with | Daily working database | Data warehouse |
+| Describes | Tables, columns, keys | Tables, and also source, changes and business meaning |
+| Sources of data | Usually one system | Many different systems |
+| Time | Present structure | Old structures are also kept |
+| Main users | Database staff | Technical staff and business users |
+
+*Table: Data dictionary and metadata compared*
+
+### Types of metadata (आकडा कुठून आला, कसा बदलला, कसा शोधायचा)
+
+```mermaid
+flowchart TD
+    A["Metadata"] --> B["Operational: source of data"]
+    A --> C["Extraction and transformation: changes made"]
+    A --> D["End-user: how to find data"]
+```
+
+*Figure: Three types of metadata (draw this in the exam)*
+
+**1. Operational metadata** (माहिती मूळ कोणत्या प्रणालीतून आली). Warehouse data comes from many daily systems. Each system has its own field length, data type and codes. While loading, records are split or joined. Operational metadata records all this. So any figure can be traced back to its first source.
+
+*Example:* "Customer name in the warehouse = first name + last name from the billing system."
+
+**2. Extraction and transformation metadata** (माहिती कशी काढली व कशी बदलली). It has two parts:
+
+- **Extraction:** how often data is taken out, by which method and by which business rule.
+- **Transformation:** what changes were made in the **staging area** (भरण्याआधी माहिती स्वच्छ करण्याची मधली जागा). For example, errors are removed and one common code is used.
+
+*Example:* "Sales data is taken every night at 11. M and F are changed to Male and Female."
+
+**3. End-user metadata** (वापरकर्त्याला माहिती शोधायला मदत करणारी). It is the map of the warehouse for ordinary users. They can search in their own business words. They need not know technical table names.
+
+*Example:* the table is named "MF-STATS", but the user sees "Widgets produced by each factory".
+
+| Type | Question it answers | Helps mostly |
+|---|---|---|
+| Operational | Where did this data come from? | Technical staff, auditors |
+| Extraction and transformation | How was it taken and changed? | Technical staff |
+| End-user | How do I find it and what does it mean? | Managers and analysts |
+
+*Table: Three types of metadata at a glance (draw this in the exam)*
+
+### Why metadata is important (सूची नसेल तर साठा निरुपयोगी)
+
+1. It is the **glue** that joins all parts of the warehouse.
+2. It tells developers about the contents and structure.
+3. It opens the door for users, because the contents are explained in their own words.
+4. It shows how much data there is, so users do not ask for unrealistic reports.
+
+Inmon says that a new user wants to know: Which tables are there? Where did the data come from? How was it changed? How often is it loaded? Metadata answers all these questions.
+
+### Example
+
+**Example** *(hypothetical)*. A manager of a shop chain sees "Net sales, Nashik, March: ₹12 lakh". He asks whether returned goods are included. Metadata gives the answers:
+
+- *Operational:* the figure came from the billing system of eight Nashik shops.
+- *Extraction and transformation:* it is loaded every night, and returns are subtracted.
+- *End-user:* "Net sales" means sales after returns and before tax.
+
+Now the manager can trust and use the figure.
+
+### Conclusion
+
+The statement is correct, but metadata goes further than a data dictionary. It also gives the history of the data and its meaning for business users. Without metadata, a warehouse is only a large store in which nobody can find or trust anything.
+
+> **मराठीत समजून घ्या:** औषधाच्या बाटलीवरील चिठ्ठी आठवा. औषध म्हणजे data आणि चिठ्ठी म्हणजे metadata. कोणत्या कंपनीत बनले, हे operational metadata. कोणते घटक कसे मिसळले, हे extraction and transformation metadata. कोणत्या आजारावर आणि किती घ्यायचे, हे साध्या भाषेत लिहिलेले असते; ते end-user metadata. चिठ्ठी फाटलेली असेल तर औषध चांगले असूनही कोणी वापरणार नाही. Metadata नसलेल्या साठ्याचेही तसेच होते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सुरुवात "data about data" आणि data dictionary शी तुलना यांनी करा; विधान तेच आहे.
+> - तीन प्रकारांची आकृती काढा आणि प्रत्येकासाठी एक वेगळे उदाहरण द्या.
+> - Transformation म्हणजे माहिती स्वच्छ करून एकसारखी करणे; ती operational metadata मध्ये लिहू नका.
+
+*📘 Source: Block 4, Unit 13 "Data Warehousing and Data Mining" — §13.6*
+
+## Q7. Write short notes on any three of the following: (a) Metropolitan Area Network (MAN) (b) MIS as decision assisting tool (c) Features of Visual Basic (VB.NET) (d) Neutral Networks (e) Teleconferencing (पाचपैकी तीन छोट्या टिपा) [20 marks]
+
+> **In short:** A MAN joins a city, MIS supports decisions, VB.NET builds applications easily, neural networks learn from examples and teleconferencing joins people in different places.
+
+### (a) Metropolitan Area Network (MAN) (एका शहरातील नेटवर्क जोडणारे मोठे नेटवर्क)
+
+**Meaning.** A **MAN** (एका शहरापुरते पसरलेले नेटवर्क) is bigger than the LAN of one building but smaller than a WAN. It usually covers 5 to 50 km, that is, a city or a large area.
+
+**Main points.**
+
+1. **Structure.** It is generally several LANs joined by a fast **backbone** (सर्व नेटवर्कना जोडणारी मुख्य वेगवान वाहिनी).
+2. **Links used.** Ethernet, optical fibre, point-to-point Wi-Fi, wireless LAN or microwave.
+3. **Owner.** One organisation with many buildings, several organisations in one area, or the city itself as a public network.
+4. **Campus network.** If all the buildings stand on one continuous property, the MAN is called a campus network.
+
+| Basis | LAN | MAN | WAN |
 |---|---|---|---|
-| Analysis and discovery | Tables, columns, server platforms | Databases, tables, columns | Predefined queries, reports, business views |
-| Meaning of data | Data structures, definitions, mapping, cleansing and transformation rules | Business terms, definitions, mapping, transformation rules | Business terms, definitions, filters, sources, data owners |
-| Information access | Program code (SQL, 3GL, 4GL), front-end apps, security | Query toolsets, database access for complex analysis | Authorisation requests, retrieval into spreadsheets |
+| Area | One building, few km | City, 5–50 km | Many cities, countries |
+| Speed | Highest | High | Lower |
+| Owner | One organisation | One or a few organisations, or the city | Many carriers working together |
+
+*Table: MAN compared with LAN and WAN (draw this in the exam)*
+
+**Example** *(hypothetical)*. A university in Pune has ten colleges in the city. Each college has its own LAN. Optical fibre joins all ten LANs, so every college can use the central library database.
+
+**Takeaway:** a MAN joins the LANs of one city into one fast network.
+
+*📘 Source: Block 1, Unit 4 "Networking Technologies" — §4.4*
+
+### (b) MIS as decision assisting tool (MIS निर्णय घेणाऱ्याला कसा मदत करतो)
+
+**Meaning.** A **Management Information System, MIS** (व्यवस्थापकांना निर्णयासाठी माहिती देणारी व्यवस्था) gives facts, alternatives and analysis. The manager takes the final decision. How much it helps depends on the type of problem.
+
+| Type of problem | How the system helps | Example |
+|---|---|---|
+| **Structured** (पायऱ्या व नियम स्पष्ट असलेली समस्या) | Applies a rule and reports to the person | Reorder when stock falls to 100 units |
+| **Unstructured** (ठरलेली उत्तर-पद्धत नसलेली समस्या) | A decision support system helps to compare alternatives | Should we open a new branch? |
+
+*Table: Help for two types of problems (draw this in the exam)*
+
+**Tools for difficult decisions.**
+
+1. **Drill-down and roll-up:** see the details of a total, or the total of details.
+2. **Statistical analysis:** separate a seasonal rise from a real rise in demand.
+3. **What-if analysis** (एक आकडा बदलून निकाल कसा बदलतो ते पाहणे): change cost or price and see the best and worst results.
+4. **Simulation** (खऱ्या परिस्थितीची संगणकावर नक्कल करून पाहणे): test many situations on the computer.
+5. **Goal seeking** (हवा तो निकाल धरून काय लागेल ते काढणे): fix the target first and find what is needed to reach it.
+
+**Example** *(hypothetical)*. A shop owner has only ₹2,00,000 for stock. Goal seeking shows the right order size within this limit. He then decides, using his own experience of the festival season.
+
+**Takeaway:** the system assists; human judgment decides.
+
+*📘 Source: Block 2, Unit 5 "MIS and Control Systems" — §5.6*
+
+### (c) Features of Visual Basic (VB.NET) (VB.NET भाषेची वैशिष्ट्ये)
+
+**Meaning.** **VB.NET** is a programming language of Microsoft, launched in 2002. It followed classic Visual Basic, whose last version was VB6. It is used to make Windows, web and mobile applications on the **.NET framework** (प्रोग्राम बनवण्यासाठी तयार साधने व नियम यांचा संच).
+
+**Features in the IGNOU book.**
+
+1. **Modern and general-purpose.** It is used worldwide for many kinds of applications.
+2. **Object-oriented** (माहिती व तिच्यावरचे काम एकाच वस्तूत बांधणारी). Programs are built from objects.
+3. **Easy to learn.** It is based on BASIC and VB6, and its words are close to English.
+4. **Structured language.** The programmer can make his own data type, called Structure.
+5. **Efficient programs.** They use processing time and memory well.
+6. **Cross-platform** (वेगवेगळ्या प्रकारच्या संगणकांवर चालणारी). Programs can run on Windows, Linux, Mac and mobiles.
+
+*Caution:* it is not **backward-compatible** (जुन्या आवृत्तीचा प्रोग्राम तसाच चालणे). An old VB6 program does not run directly in VB.NET.
+
+**Example** *(hypothetical)*. A small program for a school result:
+
+```vbnet
+If marks >= 40 Then
+    Console.WriteLine("Pass")
+Else
+    Console.WriteLine("Fail")
+End If
+```
+
+Even a beginner can read this code. For marks = 55, it prints "Pass".
+
+**Takeaway:** VB.NET is an easy but complete language for business applications.
+
+*📘 Source: Block 3, Unit 11 "Computer Programming and Languages" — §11.5*
+
+### (d) Neutral Networks (उदाहरणांवरून शिकणारे मेंदूसारखे जाळे)
+
+*Note: the paper prints "Neutral"; the correct term is **neural** network.*
+
+**Meaning.** A **neural network** is a set of connected input and output units. Each connection has a **weight** (ती माहिती किती महत्त्वाची याचे प्रमाण). It copies the idea of nerve cells in the brain and can learn from past data. It is used for prediction and classification.
+
+```mermaid
+flowchart LR
+    A["Input layer: facts"] --> B["Hidden layer: weighs and adds"]
+    B --> C["Output layer: answer"]
+```
+
+*Figure: Three layers of a neural network (draw this in the exam)*
+
+**How it learns.** It is given past cases with known answers. It compares its own answer with the real one and changes the weights. This is repeated until the error is small. It is called **training** (जुन्या उदाहरणांवरून जाळ्याला शिकवणे).
+
+**Strength.** It finds patterns in complex data that people may miss.
+
+**Limits.** It cannot explain its answer, so it is called a "black box". It also works poorly with hundreds of inputs.
+
+**Business uses.** Share and currency prediction, choosing customers for an offer, fault warning in aircraft engines, medical diagnosis, and face or voice recognition.
+
+**Example** *(hypothetical)*. A finance company trains a network on 10,000 old loans. For a new applicant, it predicts whether the loan is likely to be repaid.
+
+**Takeaway:** it learns the rule from examples instead of being given the rule.
+
+*📘 Source: Block 4, Unit 14 "Artificial Intelligence Application in Decision Making" — §14.5*
+
+### (e) Teleconferencing (वेगवेगळ्या ठिकाणांहून एकाच वेळी बैठक)
+
+**Meaning.** **Teleconferencing** is the use of electronic transmission for a meeting at the same time but in different places. It is one type of communication system.
+
+**Three forms.**
+
+| Form | How it works | Best use |
+|---|---|---|
+| Audio conferencing | One call with three or more people from at least two places | Quick discussion |
+| Audio-graphic conferencing | Voice, and everyone sees the same picture or sheet | Discussing a table or model |
+| Video conferencing | Groups see and hear each other on screens | Full meetings, interviews |
+
+*Table: Three forms of teleconferencing (draw this in the exam)*
+
+**Benefits.**
+
+1. It saves travel time and money.
+2. Decisions are faster, because people need not wait for a visit.
+3. Experts from any place can join.
+4. Customers can also be served from a distance.
+
+**Limits.** It works less well when people do not know each other, for example in a first sales meeting. It also needs a good network.
+
+**Example.** The book says that a customer can open a bank account by a video call with staff in another place. RBI allowed video-based KYC in January 2020. (RBI point: not in the IGNOU book — addition)
+
+**Takeaway:** it joins people without moving them.
+
+*📘 Source: Block 3, Unit 9 "Building Information Systems" — §9.3.2*
 
 ### Conclusion
-Like a data dictionary, warehouse metadata describes the data. It goes further by recording **where data came from, how it was transformed, and how business users should find and interpret it**. Without metadata a warehouse becomes a huge, unusable store.
 
-**Source:** Block 4, Unit 13 (13.6 Metadata – Types of Metadata, Special Significance, Metadata Requirements, Table 13.4, Metadata Components); Unit 12 (12.5 DBMS – Data Dictionary).
+These topics show one idea: technology joins people, places and data. A MAN and teleconferencing join places and people. MIS and neural networks turn data into decisions. Languages such as VB.NET help to build these systems.
 
----
+> **मराठीत समजून घ्या:** शहरातील एका रुग्णालयाच्या पाच शाखा आहेत. त्या वेगवान तारेने जोडलेल्या आहेत; हे MAN. तज्ज्ञ डॉक्टर घरून पडद्यावर दुसऱ्या शाखेतील डॉक्टरांशी बोलतात; हे teleconferencing. कोणत्या औषधाचा साठा संपत आला आहे हे MIS सांगते आणि किती मागवायचे हे व्यवस्थापक ठरवतो. हजारो जुने क्ष-किरण फोटो पाहून आजार ओळखायला शिकलेला संगणक म्हणजे neural network. हे सगळे चालवणारे प्रोग्राम VB.NET सारख्या भाषेत लिहिता येतात.
 
-## Q7. Write short notes on any three of the following:
+<!-- -->
 
-### (a) Metropolitan Area Network (MAN)
-- **Meaning:**
-  - A computer network larger than a single-building **LAN** but smaller than a **WAN**, covering a city or similar area.
-  - Typically **5 to 50 km**.
-  - It is usually several LANs interconnected by **dedicated high-speed backbone connections**.
-- **Ownership:**
-  - It may be a private network of one organisation spread over several buildings in a city, or several organisations linked in the same area.
-  - It may also be public networking infrastructure of a municipality or region.
-  - If all buildings are on one contiguous property, it may be called a **campus network**.
-- **Technologies:** Ethernet, **optical fibre**, point-to-point Wi-Fi, wireless LAN (WLAN), microwave radio links. Routers connect the LANs.
-- **Examples:**
-  - a university's campuses across a city;
-  - a bank's branches within a city linked to a city data centre;
-  - city-wide cable TV and broadband networks;
-  - smart-city networks.
-
-  At state level, India's **SWAN (State Wide Area Network)** links state, district and block headquarters, with gateways to NICNET.
-- **Advantages:**
-  - high speed compared with WAN;
-  - efficient resource sharing across a city;
-  - lower cost than leasing many long-distance lines.
-- **Limitations:**
-  - more complex and costly than a LAN;
-  - needs skilled administration;
-  - security across public links.
-
-**Source:** Block 1, Unit 4 (4.4 Types of Networks – LAN, MAN, SWAN, WAN).
-
-### (b) MIS as decision assisting tool
-- **Basis: Simon's model.** Decision making has three phases:
-  - **intelligence**: finding problems and opportunities;
-  - **design**: developing alternatives;
-  - **choice**: selecting a course of action.
-
-  MIS supports all three.
-- **Structured problems:**
-  - Decisions can be made by rule, procedure or quantitative method, e.g. raising a purchase order for every requisition, or fixed reorder points and quantities.
-  - These are **programmed decisions**, handled by TPS and MIS, which generate reports for people to act on.
-- **Unstructured problems:**
-  - Rules can at best help identify alternatives.
-  - A **Decision Support System (DSS)** assists **non-programmed decisions**. It uses a large database managed by a DBMS and presents flexible views (graphs or tables).
-  - Users **roll up or drill down**. For example, a sales manager sees totals for areas A, B and C, but detail by sub-area only for area A.
-- **Analytical support:**
-  - statistical analysis, e.g. separating seasonal fluctuations from real demand change;
-  - access to secondary web data;
-  - **what-if analysis**, e.g. best and worst case for an IT project's payback;
-  - **simulation** where no closed-form solution exists;
-  - **goal-seeking**, working back from a target, e.g. from an inventory budget to stock levels, reorder points and delivery times.
-- **Limitation:** No DSS is general, perfect and useful at once. In practice DSS are built for specific problems, and the manager's judgment remains central.
-
-**Source:** Block 2, Unit 5 (5.6 MIS as Decision Assisting Tool; 5.4 Simon's Model).
-
-### (c) Features of Visual Basic (VB.NET)
-- **Background:**
-  - **VB.NET** was launched by Microsoft in **2002** as the successor to classic Visual Basic (the last version was VB6). The ".NET" was dropped from the name in 2005.
-  - It runs on the **.NET Framework**, which supports web, mobile and Windows applications.
-  - It is **not backward-compatible** with VB6.
-- **Features:**
-  1. **Object-oriented:** Built on objects containing data (fields or properties) and code (methods). Supports encapsulation, inheritance and polymorphism.
-  2. **Easy to learn:** Its foundation is BASIC (Beginner's All-purpose Symbolic Instruction Code) and VB6, with English-like syntax.
-  3. **Structured language:** User-defined **Structure** data types represent information more complex than a single integer, character or Boolean.
-  4. **Efficient programs:** Optimal use of processing time and memory.
-  5. **Multi-platform:** Can be compiled and run on Windows, Linux, Mac and mobiles through .NET.
-  6. **Rich data types:** Boolean, Byte (1 byte), Char (2 bytes), Date (8), Decimal (16), Double (8), Integer (4), Long (8), Object (4 or 8 bytes depending on platform), String, and others.
-  7. **Visual, event-driven development:** Forms and controls are dragged and dropped in the Visual Studio IDE. Code responds to events such as button clicks, enabling rapid application development (RAD).
-  8. **Full .NET library access:** Includes database connectivity (ADO.NET), web (ASP.NET), exception handling, garbage collection and multithreading.
-- **Use:** A popular professional language for general-purpose business applications, Windows desktop tools and database front ends.
-
-**Source:** Block 3, Unit 11 (11.5 Overview and Features of Visual Basic (VB.NET)).
-
-### (d) Neural Networks
-- **Meaning:**
-  - **Artificial neural networks (ANNs)** are mathematical structures that can **learn**. They are electrical analogues of the brain's biological neurons.
-  - A network is a set of connected input/output units (nodes) in which **each connection carries a weight**.
-  - Like neurons, each node receives signals, combines them with weights, and passes the result forward.
-- **Structure:**
-  - an **input layer** (measured attributes x₁…xᵢ);
-  - one or more **hidden layers**;
-  - an **output layer** that emits the prediction.
-
-  A network with one hidden layer is a *two-layer* network; with two hidden layers it is a *three-layer* network.
-- **Training:** Weights are adjusted on past data until the network predicts or classifies the target as well as possible.
-- **Difference from statistics:** Neural networks discover rules from the data. Statistical models assume a pre-specified functional form.
-- **Strengths:**
-  - derive meaning from complex or imprecise data;
-  - good at spotting patterns and trends, so well suited to **prediction, forecasting and classification**.
-- **Weaknesses (Berry and Linoff):**
-  - opaque "black box" models;
-  - perform poorly with hundreds or thousands of inputs, so decision trees can be used to select variables.
-- **Business applications:**
-  1. stock and currency prediction for investment analysis;
-  2. monitoring aircraft engines for fault prediction;
-  3. targeting marketing mail-shots;
-  4. medical diagnostic expert systems;
-  5. voice classification in criminal investigation;
-  6. robot path planning;
-  7. knowledge acquisition for expert systems (fuzzy neural nets);
-  8. face recognition;
-  9. cognitive modelling.
-
-  Today they also power credit scoring, fraud detection and **deep learning**.
-
-**Source:** Block 4, Unit 14 (14.5 Neural Networks); Unit 15 (15.8 Machine Learning – deep learning).
-
-### (e) Teleconferencing
-- **Meaning:**
-  - The use of electronic transmission to hold **same-time, different-place** meetings.
-  - A phone call is a minimal teleconference, but the term usually refers to the forms below.
-  - It is one of the four categories of **communication systems**, alongside messaging, groupware and knowledge management.
-- **Forms:**
-  1. **Audio conferencing:** A single telephone call with three or more people in at least two locations. Speakerphones let a group in one room take part.
-  2. **Audio-graphic conferencing:** Audio plus shared pictures or graphics, e.g. a spreadsheet or model discussed under different assumptions. Useful for information hard to describe verbally.
-  3. **Video conferencing:** Two or more groups see and hear each other on screens. It ranges from desktop or phone cameras to full meeting rooms. Today it runs on Internet tools such as Zoom, Microsoft Teams, Google Meet, Cisco Webex and Skype, with screen sharing.
-- **Benefits:**
-  - Simulates face-to-face meetings **without travel**, saving time, energy and air and hotel costs.
-  - Faster sharing of ideas and quicker product development and negotiation.
-  - Offices can be located where resources are best.
-  - Remote interviews, training and online classes.
-  - Banks can run teller-less branches where customers open accounts by video with remote staff.
-  - It was essential for business continuity during Covid-19.
-- **Limitations:**
-  - Less effective when participants lack a prior social bond, so it may not build the personal relationships needed in sales.
-  - Depends on bandwidth and technology.
-  - Security and privacy concerns.
-  - "Meeting fatigue".
-
-**Source:** Block 3, Unit 9 (9.3.2 Communication Systems – Teleconferencing); Block 1, Unit 1 (1.6 Internet and its Business Application); Unit 4 (4.5 Advantages of Internet).
+> **परीक्षेत लिहिताना:**
+>
+> - फक्त तीन टिपा लिहा; प्रत्येकीला ११ मिनिटे द्या.
+> - VB.NET मध्ये सहा वैशिष्ट्ये क्रमांकासह लिहा; .NET वगळून फक्त जुन्या Visual Basic विषयी लिहू नका.
+> - Teleconferencing चे तीन प्रकार आणि "same time, different place" हे शब्द नक्की लिहा.
