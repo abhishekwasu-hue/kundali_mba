@@ -7,6 +7,7 @@ import '../../form_model.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/time_standard.dart';
 import '../pages.dart';
 import '../place_field.dart';
 import '../vastu/common.dart';
@@ -217,6 +218,13 @@ class _MatchingState extends ConsumerState<MatchingScreen> with Busy {
                 errorText: wrong.contains('place') ? l.placeNeeded : null,
                 onSelected: (p) => setState(() => d['place'] = p),
               ),
+            ),
+            TimeStandardAsk(
+              birth: d['pm'] == null && !use24h && d['time_accuracy'] != 'unknown'
+                  ? null
+                  : birthOf({...d, 'pm': d['pm'] ?? false}, use24h: use24h),
+              selected: d['time_standard'] as String?,
+              onChanged: (id) => setState(() => d['time_standard'] = id),
             ),
             CheckboxListTile(
               key: side.at['permission'],

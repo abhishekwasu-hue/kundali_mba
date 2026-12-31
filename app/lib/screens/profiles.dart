@@ -12,6 +12,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/time_standard.dart';
 import '../widgets/complete_form.dart';
 import '../widgets/error_notice.dart';
 import 'account.dart';
@@ -541,6 +542,11 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
                 d['place'] = p;
                 d['time_standard'] = null;
               }),
+            ),
+            TimeStandardAsk(
+              birth: birthOf(d, use24h: use24h),
+              selected: d['time_standard'] as String?,
+              onChanged: (id) => setState(() => d['time_standard'] = id),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

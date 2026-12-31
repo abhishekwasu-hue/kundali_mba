@@ -117,9 +117,13 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   List<dynamic> get questions => d['questions'] as List<dynamic>;
   bool get use24h => ref.read(settingsProvider).use24h;
 
+  String _day() => '${d['day']}-${d['month']}-${d['year']}';
+
   void _set(VoidCallback change, {bool birth = false}) {
     setState(() {
+      final day = _day();
       change();
+      if (_day() != day) d['time_standard'] = null; // the clock that was in use belongs to the date
       _serverError = null;
     });
     ref.read(prefsProvider).setString('draft', jsonEncode(d));

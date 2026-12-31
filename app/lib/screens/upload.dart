@@ -14,6 +14,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/time_standard.dart';
 import 'place_field.dart';
 
 const maxKundliFile = 5 * 1024 * 1024;
@@ -123,7 +124,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
       _tried = false;
   final _nameKey = GlobalKey(), _dateKey = GlobalKey(), _timeKey = GlobalKey(), _placeKey = GlobalKey();
   String _name = '', _day = '', _month = '', _year = '', _hour = '', _minute = '';
-  String? _placeQuery, _problem;
+  String? _placeQuery, _problem, _standard;
 
   @override
   void initState() {
@@ -218,7 +219,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
       'pm': false,
       'time_accuracy': _unknownTime ? 'unknown' : 'exact',
       'place': _place,
-      'time_standard': null,
+      'time_standard': _standard,
     };
     return birthOf(draft, use24h: true);
   }
@@ -511,6 +512,14 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
               _differences = null;
             }),
           ),
+        ),
+        TimeStandardAsk(
+          birth: _birthData(),
+          selected: _standard,
+          onChanged: (id) => setState(() {
+            _standard = id;
+            _differences = null;
+          }),
         ),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
