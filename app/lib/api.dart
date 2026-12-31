@@ -95,7 +95,7 @@ class Api {
       // the token is revoked or expired. A guest carries on as a new guest (another request may have made one
       // already). Somebody with an account is told: the same request as a new guest would act on the wrong account.
       if (token == sent) await _forget(const ['token', 'signedIn']);
-      if (account && path != '/me') throw ApiException('signInAgain', 401);
+      if (account) throw ApiException('signInAgain', 401);
       return _raw(
         method,
         path,

@@ -703,7 +703,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1201 | Do family and diary reminders use up a profile's monthly limit of update messages? | Only one way: reminders stop once update messages and reminders together reach the limit. The planner does not count reminders, so a paid dasha or transit update or digest is never displaced, and the month's total can exceed the limit by the reminders sent before a later update. Shraddha reminders are outside the limit (B953). | Owner. |
 | B1202 | Is the diary's "did it happen?" also held back in a quiet period? | No: only transit alerts, horoscopes, update messages and offers are held back. | Owner and counsellor. |
 
-## Audit of 2026-12-31 (docs/review/OPUS_AUDIT.md)
+## Audit of 2026-12-31 (docs/review/INDEPENDENT_REVIEW_3.md)
 
 | Id | Question | Provisional default | Who decides |
 |---|---|---|---|

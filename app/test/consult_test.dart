@@ -437,20 +437,21 @@ void main() {
     });
   }
 
-  testWidgets('a message written during a pause goes when the session is active again', (tester) async {
+  testWidgets('a message refused because of a pause goes when the session is active again', (tester) async {
     final server = Server();
     await server.open(tester, '/consult/session/s1');
     final socket = server.sockets.single;
     socket.server({'type': 'state', 'state': 'active', 'billed_seconds': 0, 'cost_paise': 0});
-    server.state = 'paused';
-    socket.server({'type': 'state', 'state': 'paused', 'billed_seconds': 0, 'cost_paise': 0});
     await settle(tester);
+    // the server has paused, but this device does not know it yet
+    server.state = 'paused';
     await tester.enterText(find.byType(TextField), 'Are you there?');
     await tester.tap(find.byTooltip('Send'));
     await settle(tester);
     Iterable<Map> messages() => socket.sent.where((f) => f['type'] == 'message');
     final id = messages().single['client_id'];
     socket.server({'type': 'error', 'code': 'sessionNotActive', 'client_id': id});
+    socket.server({'type': 'state', 'state': 'paused', 'billed_seconds': 0, 'cost_paise': 0});
     await settle(tester);
     expect(find.text('Are you there?'), findsOneWidget);
     server.state = 'active';

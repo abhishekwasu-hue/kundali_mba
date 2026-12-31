@@ -260,10 +260,10 @@ void main() {
     });
   }
 
-  testWidgets('a revoked token is replaced by a new guest', (tester) async {
+  testWidgets('a revoked sign-in leads to the sign-in form, not to a new guest', (tester) async {
     final server = Server(signedIn: true)..expired = true;
     await server.open(tester, '/signin');
-    expect(server.calls, contains('POST /auth/guest'));
+    expect(server.calls, isNot(contains('POST /auth/guest')));
     expect(find.byType(SignInForm), findsOneWidget);
   });
 
