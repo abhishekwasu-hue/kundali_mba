@@ -69,7 +69,8 @@ def build_part1(
     _lead_yogas(chart, yogas, lang, trace, seed)
     windows = matter_windows(chart, report, lang, questions)
     partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones, seed)
-    reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0)
+    reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0,
+                                   report.tones)  # fmt: skip
     partb["blocks"] += reader.blocks(trace)
     verdicts = depth_section.house_verdicts(chart, today)
     house_scores = []

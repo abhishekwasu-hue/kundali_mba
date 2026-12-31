@@ -57,7 +57,8 @@ def build(ctx):
             if not found:
                 blocks.append(Note(text=f"{title}. {rules.say('dashas', 'no_rule', lang)}"))
                 continue
-            claim = _claim(ctx, title, found, SimpleNamespace(start=r["start"], end=r["end"]), lang)
+            claim = _claim(ctx, title, found, SimpleNamespace(start=r["start"], end=r["end"]), lang,
+                           (r["md"], r["ad"]), r["verdict"])  # fmt: skip
             claim.dense = c.limit(ctx, "phala_dense")
             blocks.append(claim)
     blocks += _brief(ctx, [r for r in rows if not _written_out(ctx, r)])

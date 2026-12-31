@@ -88,8 +88,7 @@ def windows(cx: ChapterContext, houses, transit_houses=(), planets=(), start: da
 def marked(cx: ChapterContext, found: list[dict]) -> list[dict]:
     """The mark is decided here, once, for every chapter and the timeline: a window inside an antardasha read with
     care is "plan_ahead"."""
-    care = [(p["start"], p["end"]) for p in cx.career["dasha"] if p["verdict"] == "care"]
-    return [w | {"mark": "plan_ahead"} if any(a < w["end"] and b > w["start"] for a, b in care) else w
+    return [w | {"mark": "plan_ahead"} if any(a < w["end"] and b > w["start"] for a, b in cx.care_spans) else w
             for w in found]  # fmt: skip
 
 

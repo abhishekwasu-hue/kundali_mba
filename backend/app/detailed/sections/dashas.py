@@ -12,6 +12,7 @@ from engine.depth.context import Context
 from engine.depth.periods import sub_facts
 
 from .. import cards, rules
+from ..builder import settle_of
 from ..contract import Collapse, Heading, Note, Section, Table
 
 LIFE_YEARS = 100
@@ -26,10 +27,22 @@ def _md_facts(chart, lord: str) -> dict:
     return facts
 
 
-def _claim(ctx, title: str, found: list, period, lang: str):
-    """The claim of a period. A care verdict of a running or coming period passes through capacity (K3.2); a coming
-    one also says how much practice the person will have by then."""
+READING = {"met": "favourable", "not_met": "care"}
+
+
+def _claim(ctx, title: str, found: list, period, lang: str, lords: tuple[str, str] | None = None,
+           mark: str | None = None):  # fmt: skip
+    """The claim of a period. That of an antardasha (`lords`) is held against the report's one timeline (and against
+    the `mark` printed beside it), so its badge never says the opposite of what another table or report says. A care
+    verdict of a running or coming period passes through capacity (K3.2); a coming one also says how much practice
+    the person will have by then."""
     claim = rules.claim(title, found, lang)
+    said = READING.get(claim.status)
+    if lords and said:
+        verdict = settle_of(ctx)(*lords, period.start, period.end, said)
+        if verdict == "mixed" or (mark and {said, mark} == {"favourable", "care"}):
+            claim.status = "partly"
+            claim.notes.append(rules.say("dashas", "settled_note", lang))
     if period.end > ctx.as_of:
         if claim.status == "not_met":
             claim.label, claim.notes = cards.tempered(ctx, "care")
@@ -98,7 +111,7 @@ def build(ctx) -> Section:
             title = say("ad_title", md=planet(m.lord, lang), lord=planet(a.lord, lang),
                         start=day(max(a.start, born)), end=day(a.end))  # fmt: skip
             missing = Note(text=f"{title}: {say('no_rule')}")
-            blocks.append(_claim(ctx, title, found, a, lang) if found else missing)
+            blocks.append(_claim(ctx, title, found, a, lang, (m.lord, a.lord)) if found else missing)
     for block in blocks[first:]:
         block.dense = 1
     return Section(id="dashas", title=say("title"), intro=[say("intro1"), say("intro2")], blocks=blocks)

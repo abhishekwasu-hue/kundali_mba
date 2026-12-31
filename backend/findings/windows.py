@@ -15,8 +15,9 @@ from functools import lru_cache
 from backend.findings.models import Timing, Tone
 from backend.findings.scoring import connected, lord_of, planet_strength, reference_houses
 from engine.ephemeris import get_ephemeris
-from engine.models import Chart, DashaPeriod, EngineSettings
+from engine.models import Chart, DashaPeriod, EngineSettings, Transits
 from engine.positions import aspected_signs
+from engine.transits import compute_transits
 
 # houses that speak for a subject (BPHS ch. 11 and 32); one definition for every section that dates the subject
 TOPIC_HOUSES = {
@@ -151,6 +152,31 @@ def tone_timeline(chart: Chart, today: date, saturn=()) -> list[Timing]:
             out += [Timing(start=s, end=e, dasha=[m.lord, a.lord], tone="prepare" if in_saturn else tone)
                     for s, e, in_saturn in pieces]  # fmt: skip
     return out
+
+
+def settled(chart: Chart, tones: list[Timing] = ()):
+    """settle(md, ad, start, end, verdict): the one place where a classical reading of a dasha period meets the
+    timeline above. Where the two disagree the period is "mixed", so that no table of a report (the plan, the
+    antardashas, the work and trade tables, the income timeline, the phala) says "favourable" of dates that another
+    calls a time to prepare, or the other way round. Outside the timeline the lords' own tone counts."""
+
+    def settle(md: str, ad: str, start: date, end: date, verdict: str) -> str:
+        seen = {t.tone for t in tones if t.start < end and t.end > start} or {period_tone(chart, [md, ad])}
+        return "mixed" if {"favourable": "prepare", "care": "support"}.get(verdict) in seen else verdict
+
+    return settle
+
+
+def plan_tones(chart: Chart, transits: Transits, today: date) -> list[Timing]:
+    """The report's timeline with Saturn's stays in it."""
+    stays = [s for e in transits.saturn_episodes for s in e.stays]
+    return tone_timeline(chart, today, sorted({(s.start, s.end) for s in [*stays, *transits.saturn_periods]}))
+
+
+def settled_at(chart: Chart, today: date):
+    """`settled` for a report that prints no plan of its own (detailed, complete), so that it agrees with the one
+    that does. Without a birth time the plan is made of transit months, not of dasha periods: only the lords count."""
+    return settled(chart, () if chart.time_dependent else plan_tones(chart, compute_transits(chart, today), today))
 
 
 def segment_at(tones: list[Timing], day: date) -> Timing | None:

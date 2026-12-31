@@ -15,7 +15,6 @@ from datetime import date
 from engine.complete.career import career_chapter
 from engine.complete.compare import compare
 from engine.complete.context import ChapterContext
-from engine.complete.dasha_phala import dasha_phala
 from engine.complete.family import family_chapter
 from engine.complete.income import income_chapter
 from engine.complete.inputs import CompleteInputs
@@ -30,14 +29,15 @@ CHAPTERS = (career_chapter, income_chapter, family_chapter, wealth_chapter)
 
 
 def compute_complete(chart: Chart, as_of: date | None = None, inputs: CompleteInputs | None = None,
-                     gender: str | None = None) -> dict:  # fmt: skip
+                     gender: str | None = None, settle=None) -> dict:  # fmt: skip
     """{as_of, provisional, validation (C4.2), sensitivity (C4.3), compare (C4.7), chapters: {career, income,
-    family, wealth}, timeline (C3.6), dasha_phala (C2.11), career_engine: the PROMPT 13 result to the horizon}."""
-    cx = ChapterContext(chart, as_of, inputs, gender)
+    family, wealth}, timeline (C3.6), dasha_phala (C2.11), career_engine: the PROMPT 13 result to the horizon}.
+    `settle`: see compute_career; every chapter reads a period through it."""
+    cx = ChapterContext(chart, as_of, inputs, gender, settle=settle)
     validation = check_events(cx)  # first: it sets the factors the windows need
     chapters = [make(cx) for make in CHAPTERS]
     return {
         "as_of": cx.as_of, "provisional": not cx.timed, "validation": validation,
         "sensitivity": cx.sensitivity, "compare": compare(cx), "chapters": {c["id"]: c for c in chapters},
-        "timeline": timeline_rows(cx, chapters), "career_engine": cx.career, "dasha_phala": dasha_phala(cx),
+        "timeline": timeline_rows(cx, chapters), "career_engine": cx.career, "dasha_phala": cx.phala,
     }  # fmt: skip

@@ -15,7 +15,7 @@ from backend.findings.scoring import (
     reference_houses,
 )  # fmt: skip
 from backend.findings.transits import TransitAnalysis, analyse_transits
-from backend.findings.windows import AREA_SUBJECT, coming_phases, monthly_plan, subject_windows, tone_timeline
+from backend.findings.windows import AREA_SUBJECT, coming_phases, monthly_plan, plan_tones, subject_windows
 from engine.models import Chart, Transits
 
 
@@ -181,8 +181,7 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
     today = today or transits.as_of
     # A Saturn period is "prepare": one timeline carries that into every dated window. All returns count, however
     # far ahead, and the passes already behind of a period that still runs.
-    stays = [s for e in transits.saturn_episodes for s in e.stays]
-    tones = tone_timeline(chart, today, sorted({(s.start, s.end) for s in [*stays, *transits.saturn_periods]}))
+    tones = plan_tones(chart, transits, today)
     findings: list[Finding] = []
     for name, spec in config()["areas"].items():
         findings += _area(chart, transits, name, spec, today, tones)

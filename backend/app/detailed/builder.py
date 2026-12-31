@@ -3,6 +3,8 @@ import importlib
 from dataclasses import dataclass, field
 from datetime import date
 
+from backend.findings.windows import settled_at
+
 from . import cards
 from .contract import SECTION_IDS, Claim, Document, Rule, Section
 from .rules import localise_source
@@ -18,6 +20,13 @@ class Ctx:
     chart_style: str = "north"
     settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets; track
     cache: dict = field(default_factory=dict)     # engine results shared between sections
+
+
+def settle_of(ctx: Ctx):
+    """How this report reads a dasha period: agreed with the plan of the standard report (findings.windows)."""
+    if "settle" not in ctx.cache:
+        ctx.cache["settle"] = settled_at(ctx.chart, ctx.as_of)
+    return ctx.cache["settle"]
 
 
 def modules(ctx: Ctx) -> dict[str, bool]:

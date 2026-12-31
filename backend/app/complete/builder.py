@@ -133,6 +133,8 @@ def _compare(ctx, section: Section) -> None:
 def _practice(ctx, section: Section) -> None:
     """The personality chapter closes with one table: each point to tend and its first practice."""
     lang, seen, rows = ctx.lang, set(), []
+    # the years of practice at the start of each coming antardasha
+    _full_dates(section, [a.start for m in ctx.chart.timeline for a in m.children if a.start > ctx.as_of], lang)
     for block in _walk(section.blocks):
         if isinstance(block, Factor) and block.factor_id not in seen and block.actions:
             seen.add(block.factor_id)
@@ -201,17 +203,21 @@ def _houses(ctx, section: Section) -> None:
             block.page_break = False
 
 
-def _saturn(ctx, section: Section) -> None:
-    """C4.5: the episodes of the reused section by full date."""
-    lang = ctx.lang
-    spans = [x for e in saturn_table(ctx.chart)["episodes"] for x in (e, *e["stays"])]
-    words = {i18n.month_year(x[k], lang): phrases.date_text(x[k], lang) for x in spans for k in ("start", "end")}
+def _full_dates(section: Section, days, lang: str) -> None:
+    """C4.5: a month and year of a reused section by its full date; `days` are the dates it was written from."""
+    words = {i18n.month_year(d, lang): phrases.date_text(d, lang) for d in days}
     for block in _walk(section.blocks):
         for name in ("text", "title", "summary", "caption"):
             if isinstance(value := getattr(block, name, None), str):
                 for old, new in words.items():
                     value = value.replace(old, new)
                 setattr(block, name, value)
+
+
+def _saturn(ctx, section: Section) -> None:
+    """The episodes of Saturn."""
+    spans = [x for e in saturn_table(ctx.chart)["episodes"] for x in (e, *e["stays"])]
+    _full_dates(section, [x[k] for x in spans for k in ("start", "end")], ctx.lang)
 
 
 def _house_size(section: Section) -> None:
@@ -248,7 +254,7 @@ def _computed(ctx) -> None:
     ctx.settings["complete"] = ctx.settings.get("complete") or CompleteInputs()
     if "complete" not in ctx.cache:
         ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, ctx.settings["complete"],
-                                                 ctx.settings.get("gender"))  # fmt: skip
+                                                 ctx.settings.get("gender"), detailed.settle_of(ctx))  # fmt: skip
 
 
 ADJUST = {

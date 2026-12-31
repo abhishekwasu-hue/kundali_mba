@@ -2,11 +2,13 @@
 strengths and house scores, and the factors a forward window has to meet (C4.2)."""
 
 from datetime import UTC, date, datetime, timedelta
+from functools import cached_property
 
 from engine.career import compute_career
 from engine.career import settings as career_settings
 from engine.career.verdict import base_score, name_of
 from engine.complete.config import load
+from engine.complete.dasha_phala import dasha_phala
 from engine.complete.inputs import CompleteInputs
 from engine.complete.sensitivity import varga_sensitivity
 from engine.constants import SIGN_LORDS
@@ -18,12 +20,13 @@ from engine.karma.factors import Facts
 from engine.models import Chart
 
 LEVELS = {"strong": "strong", "moderate_good": "good", "moderate": "moderate", "weak": "weak"}
+RANK = {"strong": 0, "good": 1, "moderate": 2, "weak": 3}  # a ranked list follows the words it prints
 
 
 class ChapterContext:
     def __init__(self, chart: Chart, as_of: date | None = None, inputs: CompleteInputs | None = None,
-                 gender: str | None = None, cfg: dict | None = None) -> None:  # fmt: skip
-        self.chart, self.gender = chart, gender
+                 gender: str | None = None, cfg: dict | None = None, settle=None) -> None:  # fmt: skip
+        self.chart, self.gender, self.settle = chart, gender, settle
         self.as_of = as_of or (datetime.now(UTC) + timedelta(minutes=chart.time.utc_offset_minutes)).date()
         self.inputs = inputs or CompleteInputs()
         self.cfg = cfg or load()
@@ -37,11 +40,22 @@ class ChapterContext:
         self.horizon = self.depth.add_years(self.as_of, self.cfg["horizon_years"])
         self.career = compute_career(chart, self.as_of, self.inputs.experience_years or None,
                                      horizon_years=self.cfg["horizon_years"],
-                                     depth_settings={"strength": low})  # fmt: skip
+                                     depth_settings={"strength": low}, settle=settle)  # fmt: skip
         self.house_scores = {h["house"]: h["score"] for h in houses.analyse(self.depth)} if self.timed else {}
         # C4.2 narrows or widens this after the past events are read
         self.factors: tuple[str, ...] = tuple(self.cfg["windows"]["factors"])
         self._stays: dict = {}
+
+    @cached_property
+    def phala(self) -> dict:
+        """The antardasha rows of the phala section: the one reading of a dasha period as such."""
+        return dasha_phala(self)
+
+    @cached_property
+    def care_spans(self) -> list[tuple[date, date]]:
+        """Antardashas that some table of the report reads with care: for work, or as a period."""
+        rows = [*self.career["dasha"], *self.phala["rows"]]
+        return [(p["start"], p["end"]) for p in rows if p["verdict"] == "care"]
 
     @property
     def age(self) -> int:

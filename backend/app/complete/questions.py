@@ -10,6 +10,7 @@ table or the timeline.
 import re
 
 from backend.app.complete import phrases
+from backend.app.detailed.builder import settle_of
 from backend.narrator.questions import classify
 from engine.complete import ChapterContext, CompleteInputs, compute_complete
 from engine.complete.questions import OTHER, TOPICS, facts
@@ -87,9 +88,9 @@ def _context(ctx) -> tuple[ChapterContext, dict]:
     inputs = ctx.settings.get("complete") or CompleteInputs()
     gender = ctx.settings.get("gender")
     if "complete" not in ctx.cache:
-        ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, inputs, gender)
+        ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, inputs, gender, settle_of(ctx))
     if "complete_cx" not in ctx.cache:
-        cx = ChapterContext(ctx.chart, ctx.as_of, inputs, gender)
+        cx = ChapterContext(ctx.chart, ctx.as_of, inputs, gender, settle=settle_of(ctx))
         cx.factors = tuple(ctx.cache["complete"]["validation"]["applied"])
         ctx.cache["complete_cx"] = cx
     return ctx.cache["complete_cx"], ctx.cache["complete"]
