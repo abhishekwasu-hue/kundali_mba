@@ -7,6 +7,7 @@ import yaml
 
 from backend import i18n
 from backend.app.detailed import cards
+from backend.app.detailed.suit import reader  # noqa: F401 - the sections take it from here
 from backend.app.detailed.contract import Heading, Note, Rule, Section, Table
 from engine.constants import PLANETS, SIGN_LORDS
 from engine.positions import aspected_signs
@@ -31,7 +32,7 @@ def common(key: str, lang: str, **values) -> str:
     return phrases.say("common", key, lang, **values)
 
 
-FILES = ("common", "career", "income", "family", "wealth", "health", "questions")
+FILES = ("common", "career", "income", "family", "wealth", "health", "questions", "young")
 
 
 def label(kind: str, value: str, lang: str) -> str:
@@ -169,7 +170,12 @@ def provisional(ctx) -> list:
     return [Note(text=common("provisional", ctx.lang))] if result(ctx)["provisional"] else []
 
 
-def section(ctx, sid: str, blocks: list) -> Section:
+def section(ctx, sid: str, blocks: list, words: tuple[str, str] | None = None) -> Section:
+    """`words`: (phrase file, name) of another title and intro, `label_section_<name>` and `intro_<name>`."""
     lang = ctx.lang
+    if words:
+        file, name = words
+        return Section(id=sid, title=phrases.label("section", name, lang, file),
+                       intro=[phrases.say(file, f"intro_{name}", lang)], blocks=blocks)  # fmt: skip
     return Section(id=sid, title=common(f"label_section_{sid}", lang), intro=[common(f"intro_{sid}", lang)],
                    blocks=blocks)  # fmt: skip

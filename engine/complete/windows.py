@@ -103,6 +103,8 @@ def age_span(cx: ChapterContext, name: str, start: date | None = None, end: date
 
 def for_purpose(cx: ChapterContext, purpose: str, **over) -> list[dict]:
     """The windows of a named purpose in config/report_complete.yaml."""
+    if not cx.reader.dated(purpose):
+        return []
     spec = cx.cfg["purposes"][purpose]
     if required := spec.get("require"):
         asked = {*over.get("factors", cx.factors), *required}

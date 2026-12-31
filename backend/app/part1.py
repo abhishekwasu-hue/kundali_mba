@@ -2,7 +2,7 @@
 
 from datetime import date, timedelta
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
 from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section
@@ -12,6 +12,7 @@ from backend.narrator.trace import Trace
 from backend.narrator.transit_section import phrases as transit_phrases
 from backend.narrator.transit_section import plain_why
 from backend.narrator.wording import because, variant
+from engine.audience import reader_of
 from engine.constants import PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
 
@@ -65,9 +66,9 @@ def build_part1(
         }
     yogas = _yoga_rows(chart, lang)
     seed = fingerprint(chart)
-    partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace)
+    partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace, person)
     _lead_yogas(chart, yogas, lang, trace, seed)
-    windows = matter_windows(chart, report, lang, questions)
+    windows = matter_windows(chart, report, lang, questions, person)
     partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones, seed)
     reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0)
     partb["blocks"] += reader.blocks(trace)
@@ -96,6 +97,14 @@ def build_part1(
     _karma_blocks(partb["blocks"], deck, trace, reader)
     planet_cards = [c for p in PLANETS for c in deck.planet_cards(p)]
     saturn_cards = [] if status is None else [c for c in [deck.saturn(status.kind, status.start, status.end)] if c]
+    # whom the report is for: what does not suit them is left out here, once for all blocks and cards
+    fit = audience.Filter(reader_of(chart.birth.birth_date, today, person.life if person else None,
+                                    person.activity if person else "other"), lang)  # fmt: skip
+    partb["blocks"] = [b for b in map(fit.block, partb["blocks"]) if b]
+    for row in [*house_scores, *yogas]:
+        row["line"] = fit.text(row["line"], reading=True)
+        row["cards"] = [fit.card(c) for c in row["cards"]]
+    planet_cards, saturn_cards = ([fit.card(c) for c in cards] for cards in (planet_cards, saturn_cards))
     _compact(partb["blocks"], planet_cards, house_scores, yogas, saturn_cards, lang)
     return {
         "planet_cards": planet_cards,
@@ -138,7 +147,7 @@ def build_part1(
         ],  # fmt: skip
         # why each focus planet matters, in plain words; the scores behind it are for the astrologer only (A5)
         "focus": [] if report.transit is None else [
-            {"id": s.planet, "why": " ".join(plain_why(s.reasons, _now(transits, s.planet), lang))}
+            {"id": s.planet, "why": fit.text(" ".join(plain_why(s.reasons, _now(transits, s.planet), lang)), reading=True)}
             for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
         ],  # fmt: skip
         "saturn_status": None if status is None else

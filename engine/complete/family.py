@@ -37,7 +37,8 @@ def friction(cx: ChapterContext) -> list[str]:
 
 
 def family_chapter(cx: ChapterContext) -> dict:
-    """verdicts: marriage, children. windows: marriage (not for a married person), children, home_move.
+    """verdicts: marriage, children. windows: marriage (single or not told), children
+    (married or not told), home_move.
     data: seventh, upapada, second_from_ul, darakaraka, d9, a7_from_al, friction, spouse_career, d7, home."""
     chart = cx.chart
     karakas = {"male": ["venus"], "female": ["jupiter"]}.get(cx.gender, ["venus", "jupiter"])
@@ -45,11 +46,12 @@ def family_chapter(cx: ChapterContext) -> dict:
     d9, d7 = chart.vargas["D9"], chart.vargas["D7"]
     reasons = [planet_reason(cx, "marriage_karaka", p) for p in karakas]
     reasons.append(planet_reason(cx, "darakaraka", dk))
-    married = cx.inputs.marital_status == "married"
+    reader = cx.reader
     windows = {"marriage": [], "children": [], "home_move": []}
     data = {"darakaraka": dk, "karakas": karakas, "judged_from": "native_chart"}
     factors = [f for p in karakas for f in cx.facts.weaknesses(p)]
-    actions = [action("family.talk_money"), action("family.shared_time"), action("family.respect_roles")]
+    actions = [action(f"family.{a}") for a in (("talk_money", "shared_time", "respect_roles") if reader.married else
+                                               ("keep_ties", "say_needs", "own_circle"))]  # fmt: skip
     notes = ["spouse_judged_from_native_chart"]
     if not cx.timed:
         return chapter(cx, "family", verdicts={}, reasons=reasons, windows=windows, actions=actions,
@@ -83,14 +85,14 @@ def family_chapter(cx: ChapterContext) -> dict:
         "children": cx.verdict([5], [l5, "jupiter"]),
     }
     factors += cx.facts.weaknesses(l7) + cx.facts.weaknesses(l5)
-    if not married:
+    if reader.may_marry:  # a widowed or separated person is not told when to marry; the questions chapter answers one
         windows["marriage"] = for_purpose(cx, "marriage")
     # no birth windows for a person who already has children; for others the engine cuts them by age
     if cx.inputs.has_children:
         notes.append("children_given")
     elif cx.depth.add_years(chart.birth.birth_date, cx.cfg["ages"]["children"][1] + 1) <= cx.as_of:
         notes.append("children_age")
-    else:
+    elif reader.marital in (None, "married"):
         windows["children"] = for_purpose(cx, "children")
     windows["home_move"] = for_purpose(cx, "home_move")
     return chapter(cx, "family", verdicts=verdicts, reasons=reasons, windows=windows, actions=actions,

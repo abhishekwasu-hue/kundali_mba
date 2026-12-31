@@ -66,6 +66,7 @@ def _patrika_ctx(db: Session, order: ReportOrder, item: dict | None) -> tuple[de
             # KP ruling planets: the moment of the order (stored as UTC), at the birth place
             "report_time": order.created_at.replace(tzinfo=UTC),
             "track": profile.karma.track_input(),
+            "complete": profile.complete, "activity": profile.karma.activity,
             "kp_ayanamsa": (item or {}).get("kp_ayanamsa", "kp"),
         },
     )  # fmt: skip
@@ -85,7 +86,7 @@ def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) 
 def compose_complete(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
     """The stored document of a complete patrika (PROMPT 18): rules only, fitted to its page budget."""
     ctx, profile = _patrika_ctx(db, order, item)
-    ctx.settings |= {"complete": profile.complete, "gender": profile.gender}
+    ctx.settings |= {"gender": profile.gender}
     document = dump(complete_builder.build(ctx))
     own = profile.complete.own_words() if profile.complete else []
     if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own),

@@ -20,6 +20,7 @@ from backend.narrator.llm import LLMNarrator
 from backend.narrator.schema import Person
 from backend.narrator.validator import validate
 from engine import BirthInput, compute_chart
+from engine.audience import reader_of
 from engine.transits import compute_transits
 
 log = logging.getLogger(__name__)
@@ -55,6 +56,7 @@ def person_of(data: KundliRequest) -> Person:
         private_name=data.name, private_places=(data.birth.place_name,),
         **data.karma.model_dump(exclude={"track"}),
         track=data.karma.track_input(),
+        life=data.complete,
     )
 
 
@@ -118,7 +120,9 @@ def narrate(db: Session, kundli: Kundli) -> None:
         # the library is fixed text, so this is a programming error worth seeing
         log.error("rules narration failed validation: %s", list(problems))
     name, usage, replaced = rules.name, [], []
-    if polisher := make_narrator():
+    minor = reader_of(data.birth.birth_date, report.as_of).minor
+    # a child's report is the rules text: nothing about a child is sent to a model
+    if polisher := None if minor else make_narrator():
         person.private_places += local_names(db, data.birth)
         try:
             narration = polisher.narrate(chart, transits, report, person, data.lang, fallback=rules)

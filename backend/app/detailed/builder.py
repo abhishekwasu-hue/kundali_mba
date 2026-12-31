@@ -3,7 +3,7 @@ import importlib
 from dataclasses import dataclass, field
 from datetime import date
 
-from . import cards
+from . import cards, suit
 from .contract import SECTION_IDS, Claim, Document, Rule, Section
 from .rules import localise_source
 
@@ -16,7 +16,8 @@ class Ctx:
     lang: str                   # mr | hi | en
     as_of: date
     chart_style: str = "north"
-    settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets; track
+    settings: dict = field(default_factory=dict)  # kp, lalkitab (bools); place/time for ruling planets; track;
+    # complete (CompleteInputs) and activity: whom the text is for (suit.py)
     cache: dict = field(default_factory=dict)     # engine results shared between sections
 
 
@@ -65,5 +66,6 @@ def build(ctx: Ctx, only: tuple[str, ...] = SECTION_IDS, allow_missing: bool = F
         _localise(section.blocks, ctx.lang)
     cards.attach(sections, ctx.lang)
     cards.compact_repeats(sections, ctx.lang)
+    suit.apply(ctx, sections)
     return Document(name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(), chart_style=ctx.chart_style,
                     modules=on, sections=sections)

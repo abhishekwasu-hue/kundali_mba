@@ -12,6 +12,7 @@ from functools import cached_property
 
 from backend import i18n
 from backend.app.detailed import rules as detailed
+from backend.audience import Filter
 from backend.findings.scoring import lord_of
 from backend.karma import contract as karma
 from backend.karma import textcheck
@@ -22,6 +23,7 @@ from backend.updates import contract, whatsapp
 from backend.updates.contract import Block, Event, Message
 from backend.updates.events import Frame, birthdays, moon_based
 from backend.updates.planner import Slot, month_end
+from engine.audience import Audience, reader_of
 from engine.constants import SIGN_LORDS
 from engine.depth import rules as classical
 from engine.depth.config import load_settings
@@ -110,8 +112,12 @@ def _day(d: date, lang: str) -> str:
 class Writer:
     """The blocks of one profile's messages. `seed` keeps the wording of a library choice stable for the profile."""
 
-    def __init__(self, chart: Chart, lang: str, name: str = "", seed: str = "", person: str = "") -> None:
-        """`person`: whose chart it is, named in the message when the account has more than one."""
+    def __init__(self, chart: Chart, lang: str, name: str = "", seed: str = "", person: str = "",
+                 reader: Audience | None = None) -> None:  # fmt: skip
+        """`person`: whose chart it is, named in the message when the account has more than one. `reader`: whom the text
+        is for; without it only the age is known."""
+        self.reader = reader or reader_of(chart.birth.birth_date, date.today())
+        self.fit = Filter(self.reader, lang)
         self.chart, self.lang, self.name, self.seed, self.person = chart, lang, name, seed, person
         self.moon = moon_based(chart)
 
@@ -428,6 +434,27 @@ class Writer:
             out.append(self.block("action", self.plain_action(planet, month_end(month)), OURS))
         return out
 
+    def _suited(self, blocks: list[Block]) -> list[Block]:
+        """The blocks for this reader. What is left out gives its heading to the next block of its part; an action or a
+        month with nothing left gets the advice of the reader's stage."""
+        out: list[Block] = []
+        heading: dict[str, str] = {}
+        for b in blocks:
+            if b.part in INTERPRETIVE:
+                text, source = self.fit.clean(b.text, reading=b.part != "action"), b.source
+                if not text and (b.part == "outline" or not any(x.part == b.part for x in out)):
+                    text, source = self.fit.advice(), say("shared.ours", self.lang)
+                if text != b.text:
+                    b = b.model_copy(update={"text": text, "source": source,
+                                             "private": b.private or is_private(text, self.lang)})  # fmt: skip
+                if not text:
+                    heading.setdefault(b.part, b.heading)
+                    continue
+                if not b.heading and heading.pop(b.part, ""):
+                    b = b.model_copy(update={"heading": say(f"shared.{b.part}_heading", self.lang)})
+            out.append(b)
+        return out
+
     # -- the message -------------------------------------------------------------------------------------------
 
     def said(self, planet: str, day: date, e: Event | None = None) -> tuple[str, str]:
@@ -439,7 +466,7 @@ class Writer:
         name = i18n.planet(planet, lang)
 
         def theme(house: int) -> str:
-            return say(f"short.theme_{house}", lang)
+            return self.fit.terms(say(f"short.theme_{house}", lang))
 
         if e is not None and e.sign is not None:  # a transit: the place from the Moon by the transit rule
             places = NODE_PLACES if planet in ("rahu", "ketu") else VEDHA.get(planet, {})
@@ -477,6 +504,7 @@ class Writer:
         if moon:
             blocks.append(self.block("note", note))
         blocks.append(self.block("disclaimer", disclaimer(lang)))
+        blocks = self._suited(blocks)
         blocks = [b for i, b in enumerate(blocks) if (b.part, b.text) not in {(x.part, x.text) for x in blocks[:i]}]
 
         if kind == "monthly_digest":
