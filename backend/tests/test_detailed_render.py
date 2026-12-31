@@ -102,5 +102,5 @@ def test_the_name_of_a_side_is_not_left_alone_at_the_foot_of_a_page():
         text = page.extract_text()
         if side in text.split("\n"):
             seen += 1
-            assert text.index("A long reason") > text.index(side)
+            assert text.index("Reason ") > text.index(side)
     assert seen == len(sections)

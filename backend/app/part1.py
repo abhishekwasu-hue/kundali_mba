@@ -107,7 +107,8 @@ def build_part1(
     whole = _full_cards([partb["blocks"], planet_cards, house_scores, yogas, saturn_cards])
     partb["blocks"] = [b for b in map(fit.block, partb["blocks"]) if b]
     for row in [*house_scores, *yogas]:
-        row["line"] = fit.text(row["line"], reading=True)
+        # a quiet line only names the yoga ("Dhana yoga"), so it stays
+        row["line"] = fit.terms(row["line"]) if row.pop("quiet", False) else fit.text(row["line"], reading=True)
         row["cards"] = [fit.card(c) for c in row["cards"]]
     planet_cards, saturn_cards = ([fit.card(c) for c in cards] for cards in (planet_cards, saturn_cards))
     _restore(whole, [partb["blocks"], planet_cards, house_scores, yogas, saturn_cards], fit)
@@ -298,7 +299,9 @@ def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace, seed: s
         found = None if hard or row.get("strength") == "weak" else guidance.record(f"yg.{row['id']}.{strength}")
         line = (guidance.choose(found, "alt", lang, seed) if found else "") or row["line"]
         if not fit.fits(line, reading=True):  # its own plain line, or that it speaks of another stage of life
-            line = row["line"] if fit.fits(row["line"], reading=True) else audience.note("yoga_quiet", lang)
+            quiet = audience.note("yoga_quiet", lang).format(yoga=i18n.name("yogas", row["id"], lang))
+            row["quiet"] = not fit.fits(row["line"], reading=True)
+            line = quiet if row["quiet"] else row["line"]
         reason = joiner.join(_house_lead(chart, p, lang) for p in row["planets"][:3])
         row["line"] = because(line, reason, lang)
         placed = [f"c.{p}.sign.{chart.planets[p].sign}" for p in row["planets"]]

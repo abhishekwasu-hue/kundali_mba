@@ -840,7 +840,8 @@ def check_partb(doc: Doc) -> list[Issue]:
     if not blocks:
         return out
     drawn = {k.upper() for k in doc.part1["charts"] if k in ("d9", "d10")}
-    if reader_of(doc.chart.birth.birth_date, doc.report.as_of).minor:  # the chart of a career is not read for a child
+    reader = reader_of(doc.chart.birth.birth_date, doc.report.as_of, doc.person.life, doc.person.activity)
+    if not reader.works:  # the chart of a career is not read for a child or after a working life
         drawn -= {"D10"}
     read = " ".join(g["heading"] for g in blocks.get("vargas", {}).get("groups", []))
     out += [Issue("B", "chart_without_reading", "partb:vargas", d) for d in sorted(drawn) if d not in read]

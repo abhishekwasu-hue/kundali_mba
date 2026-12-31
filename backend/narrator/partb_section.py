@@ -122,10 +122,12 @@ class _Writer:
         return [self._strength(i, h) for i, h in enumerate(ranked)]
 
     def _strength(self, i: int, house: int) -> str:
-        meaning = phrases()["houses"][house - 1][self.lang]
+        meaning = self.fit.terms(phrases()["houses"][house - 1][self.lang])
         meaning = meaning[:1].lower() + meaning[1:] if self.lang == "en" else meaning
         text = phrases()["summary"]["strength"][i][self.lang]
         h = i18n.house(house, self.lang)
+        if not self.fit.fits(h, reading=True):  # money is not what the second and the twelfth house say to a child
+            h = self.say("summary", "young_house", house)
         return self.placed(lord_of(self.chart, house), fill(text, self.lang, h=h, meaning=meaning))
 
     def birth_line(self) -> str:
@@ -268,6 +270,8 @@ class _Writer:
         d, lang = self.b.divisional, self.lang
         groups, tables = [], []
         for name, varga in (("d9", d.d9), ("d10", d.d10)):
+            if name == "d10" and not self.fit.reader.works:  # as the career chapter
+                continue
             facts = self.say("vargas", f"{name}_lagna", sign=i18n.sign(varga.lagna, lang), p=self.p(varga.lagna_lord),
                              h=self.n(varga.lagna_lord_house)).rstrip(".।")  # fmt: skip
             if name == "d10":
