@@ -1,6 +1,6 @@
 title: {mr: साडेसाती आणि अष्टम शनी, hi: साढ़ेसाती और अष्टम शनि, en: Sade Sati and Ashtama Shani}
 intro:
-  - {mr: 'जन्मापासून १०० वर्षांपर्यंत शनीचे चंद्राच्या १२, १, २ आणि ८ व्या स्थानातील सर्व काळ येथे आहेत.', hi: 'जन्म से १०० वर्ष तक शनि के चंद्र से १२, १, २ और ८वें भाव के सभी काल यहाँ हैं।', en: 'Every period of Saturn in the 12th, 1st, 2nd and 8th from your Moon, from birth to age 100.'}
+  - {mr: 'जन्मापासून १०० वर्षांपर्यंत शनीचे चंद्राच्या बाराव्या, पहिल्या, दुसऱ्या आणि आठव्या स्थानातील सर्व काळ येथे आहेत.', hi: 'जन्म से १०० वर्ष तक शनि के चंद्र से १२, १, २ और आठवें भाव के सभी काल यहाँ हैं।', en: 'Every period of Saturn in the 12th, 1st, 2nd and 8th from your Moon, from birth to age 100.'}
   - {mr: वक्री होऊन परत आलेले काळही दाखवले आहेत; शनीचे बिंदू त्या राशीतील आधार सांगतात., hi: वक्री होकर लौटने वाले काल भी दिए हैं; शनि के बिंदु उस राशि का सहारा बताते हैं।, en: Returns by retrograde motion are included; Saturn's bindus show the support in that sign.}
 rules:
   not_bad:
@@ -27,10 +27,10 @@ kind:
   sade_sati: {mr: साडेसाती, hi: साढ़ेसाती, en: Sade Sati}
   ashtama_shani: {mr: अष्टम शनी, hi: अष्टम शनि, en: Ashtama Shani}
 phase:
-  1: {mr: पहिला टप्पा (१२वे), hi: पहला चरण (१२वाँ), en: First phase (12th)}
+  1: {mr: पहिला टप्पा (बारावी रास), hi: पहला चरण (बारहवीं राशि), en: First phase (12th)}
   2: {mr: दुसरा टप्पा (जन्मराशी), hi: दूसरा चरण (जन्म राशि), en: Second phase (Moon sign)}
-  3: {mr: तिसरा टप्पा (२रे), hi: तीसरा चरण (२रा), en: Third phase (2nd)}
-  8: {mr: चंद्रापासून ८वे, hi: चंद्र से ८वाँ, en: 8th from the Moon}
+  3: {mr: तिसरा टप्पा (दुसरी रास), hi: तीसरा चरण (दूसरी राशि), en: Third phase (2nd)}
+  8: {mr: चंद्रापासून आठवी रास, hi: चंद्र से आठवीं राशि, en: 8th from the Moon}
 returned: {mr: '(वक्री परत)', hi: '(वक्री वापसी)', en: '(return)'}
 episode_heading: {mr: '{kind}: {start} ते {end} (वय {a} ते {b})', hi: '{kind}: {start} से {end} (आयु {a} से {b})', en: '{kind}: {start} to {end} (age {a} to {b})'}
 head:

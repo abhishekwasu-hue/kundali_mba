@@ -16,21 +16,21 @@ ingress_caption: {mr: पुढील १२ महिन्यांतील �
 retro: {mr: (व), hi: (व), en: (R)}
 none: {mr: '-', hi: '-', en: '-'}
 vedha_free: {mr: वेध नाही, hi: वेध नहीं, en: clear}
-vedha_by: {mr: '{planets} चा वेध', hi: '{planets} का वेध', en: 'obstructed by {planets}'}
+vedha_by: {mr: '{planets}चा वेध', hi: '{planets} का वेध', en: 'obstructed by {planets}'}
 legend_vedha: {mr: 'वेध: अनुकूल स्थानाचा परिणाम कमी करणारा दुसऱ्या ठरावीक स्थानातील ग्रह.', hi: 'वेध: किसी तय भाव में बैठा ग्रह जो अनुकूल भाव का फल घटाता है।', en: 'Vedha: a planet in a set place that reduces the result of a favourable place.'}
 rules:
   good:
     id: gochara.favourable
     source: 'Phaladeepika ch. 26 v. 2-8'
     polarity: good
-    text: {mr: '{planet} चंद्रापासून स्थान क्रमांक {house} मधून जात आहे; हे अनुकूल स्थान आहे. {theme}: या विषयांत पुढाकार घ्या.', hi: '{planet} चंद्र से भाव {house} से गुज़र रहा है; यह अनुकूल भाव है। {theme}: इन विषयों में पहल करें।', en: '{planet} is passing house {house} from your Moon, a favourable place. Move ahead with {theme}.'}
+    text: {mr: '{planet} जन्मचंद्रापासून {house}व्या स्थानातून जात आहे; हे अनुकूल स्थान आहे. {theme}: या विषयांत पुढाकार घ्या.', hi: '{planet} जन्म के चंद्र से {house}वें भाव से गुज़र रहा है; यह अनुकूल भाव है। {theme}: इन विषयों में पहल करें।', en: '{planet} is passing house {house} from your Moon, a favourable place. Move ahead with {theme}.'}
   blocked:
     id: gochara.vedha
     source: 'Phaladeepika ch. 26 v. 3-8'
     polarity: mixed
-    text: {mr: '{planet} चंद्रापासून अनुकूल स्थान क्रमांक {house} मध्ये आहे, पण वेधामुळे परिणाम कमी होतो. {theme}: यासाठी नियमित प्रयत्न ठेवा.', hi: '{planet} चंद्र से अनुकूल भाव {house} में है, पर वेध से फल घटता है। {theme}: इसके लिए नियमित प्रयास रखें।', en: '{planet} is in house {house} from your Moon, a favourable place, but vedha reduces the result. Keep a steady effort on {theme}.'}
+    text: {mr: '{planet} जन्मचंद्रापासून {house}व्या, म्हणजे अनुकूल स्थानात आहे, पण वेधामुळे परिणाम कमी होतो. {theme}: यासाठी नियमित प्रयत्न ठेवा.', hi: '{planet} जन्म के चंद्र से {house}वें, यानी अनुकूल भाव में है, पर वेध से फल घटता है। {theme}: इसके लिए नियमित प्रयास रखें।', en: '{planet} is in house {house} from your Moon, a favourable place, but vedha reduces the result. Keep a steady effort on {theme}.'}
   other:
     id: gochara.effort
     source: 'Phaladeepika ch. 26 v. 2'
     polarity: care
-    text: {mr: '{planet} चंद्रापासून स्थान क्रमांक {house} मध्ये आहे; येथे तयारी आणि संयम उपयोगी पडतात. {theme}: या विषयांत योजना करून पुढे जा.', hi: '{planet} चंद्र से भाव {house} में है; यहाँ तैयारी और धैर्य काम आते हैं। {theme}: इन विषयों में योजना बनाकर बढ़ें।', en: '{planet} is in house {house} from your Moon, where preparation and patience help. Plan your steps on {theme}.'}
+    text: {mr: '{planet} जन्मचंद्रापासून {house}व्या स्थानात आहे; येथे तयारी आणि संयम उपयोगी पडतात. {theme}: या विषयांत योजना करून पुढे जा.', hi: '{planet} जन्म के चंद्र से {house}वें भाव में है; यहाँ तैयारी और धैर्य काम आते हैं। {theme}: इन विषयों में योजना बनाकर बढ़ें।', en: '{planet} is in house {house} from your Moon, where preparation and patience help. Plan your steps on {theme}.'}

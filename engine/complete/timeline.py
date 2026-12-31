@@ -29,8 +29,9 @@ def rows(cx: ChapterContext, chapters: list[dict]) -> list[dict]:
                     continue
                 source = "dasha_transit" if "double_transit" in w.get("factors", ()) else "dasha"
                 add(subject, c["id"], w, mark, source)
-    for p in cx.career["dasha"]:
-        if p["verdict"] != "mixed" and p["end"] > cx.as_of:
+    # the same rows as the phala section: "the dasha period" is read once, not once for work and once for itself
+    for p in cx.phala["rows"]:
+        if p["verdict"] != "mixed" and p["end"] > cx.as_of and p["start"] < cx.horizon:
             span = p | {"start": max(p["start"], cx.as_of)}
             add("dasha_phala", "dasha", span, "care" if p["verdict"] == "care" else "opportunity", "dasha")
     found = list(out.values())

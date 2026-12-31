@@ -4,7 +4,8 @@ import '../l10n/gen/app_localizations.dart';
 import 'common.dart';
 
 /// The guidance card of a weak point (change order 15, K2): what, why, daily life, what it can delay, what to do,
-/// what improves it. The text is the server's; the headings follow the language of the widgets around it.
+/// what improves it. The text is the server's; the headings follow the language of the widgets around it. A layer that
+/// the report has already said is empty or absent, and gets no heading.
 class FactorCardView extends StatefulWidget {
   const FactorCardView({super.key, required this.card});
 
@@ -37,9 +38,14 @@ class _FactorCardState extends State<FactorCardView> {
     final card = widget.card;
     final folds = context.dependOnInheritedWidgetOfExactType<FoldCards>() != null;
     final full = !folds || _open;
-    final compact = card['compact'] == true;
+    // a short card stored before "said once" still carries the layers it does not show
+    final old = card['compact'] == true && card['said'] == null;
     final practice = card['practice'] as Map<String, dynamic>?;
     final source = '${card['source'] ?? ''}';
+    String said(String key) => '${card[key] ?? ''}';
+    final actions = (card['actions'] as List?) ?? const [];
+    // "what is weak" heads the card; without it the first layer that is there does
+    final what = said('what');
     Widget part(String label, String text) => Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Column(
@@ -59,21 +65,23 @@ class _FactorCardState extends State<FactorCardView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          part(card['mixed'] == true ? l.karmaCardWatch : l.karmaCardWhat, '${card['what']}'),
+          if (what.isNotEmpty) part(card['mixed'] == true ? l.karmaCardWatch : l.karmaCardWhat, what),
           if (source.isNotEmpty) Text('${l.dpSource}: $source', style: context.text.bodySmall),
-          if (full && !compact) ...[
-            part(l.karmaCardWhy, '${card['why']}'),
-            part(l.karmaCardDaily, '${card['daily']}'),
-            part(l.karmaCardReduces, '${card['reduces']}'),
+          if (full || what.isEmpty)
+            if (!old && said('why').isNotEmpty) part(l.karmaCardWhy, said('why')),
+          if (full && !old) ...[
+            if (said('daily').isNotEmpty) part(l.karmaCardDaily, said('daily')),
+            if (said('reduces').isNotEmpty) part(l.karmaCardReduces, said('reduces')),
           ],
           if (full) ...[
-            part(l.karmaCardActions, (card['actions'] as List).map((a) => '• $a').join('\n')),
+            if (actions.isNotEmpty) part(l.karmaCardActions, actions.map((a) => '• $a').join('\n')),
             if (practice != null) part(l.karmaCardPractice, '${practice['text']} (${practice['source']})'),
-            if (!compact) part(l.karmaCardImproves, '${card['improves']}'),
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text('${card['closing']}', style: const TextStyle(fontStyle: FontStyle.italic)),
-            ),
+            if (!old && said('improves').isNotEmpty) part(l.karmaCardImproves, said('improves')),
+            if (said('closing').isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(said('closing'), style: const TextStyle(fontStyle: FontStyle.italic)),
+              ),
           ],
           if (folds)
             Align(

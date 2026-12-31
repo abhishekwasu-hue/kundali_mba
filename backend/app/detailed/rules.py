@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from backend.app.part1 import _source
+from backend.i18n.inflect import fill
 from engine.depth.conditions import matches
 
 from .contract import Claim, Rule
@@ -50,7 +51,7 @@ def phrases(section: str) -> dict:
 
 
 def say(section: str, key: str, lang: str, **values) -> str:
-    return phrases(section)[key][lang].format(**values)
+    return fill(phrases(section)[key][lang], lang, **values)
 
 
 def localise_source(text: str, lang: str) -> str:

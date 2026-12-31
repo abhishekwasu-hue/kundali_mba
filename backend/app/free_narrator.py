@@ -15,10 +15,12 @@ def _load(name: str):
         raise HTTPException(503, "somethingWrong") from error
 
 
-def compose_horoscope(facts: dict, lang: str, seen: set[str]) -> tuple[dict, list[str]]:
-    """`facts` holds the fields of `HoroscopeFacts`."""
+def compose_horoscope(facts: dict, lang: str, seen: set[str], reader=None) -> tuple[dict, list[str]]:
+    """`facts` holds the fields of `HoroscopeFacts`; `reader` (engine.audience.Audience) is a saved profile's person."""
+    from backend.audience import Filter
+
     module = _load("horoscope")
-    document, used = module.compose(module.HoroscopeFacts(**facts), lang, seen)
+    document, used = module.compose(module.HoroscopeFacts(**facts), lang, seen, Filter(reader, lang) if reader else None)
     return document, sorted(used)
 
 

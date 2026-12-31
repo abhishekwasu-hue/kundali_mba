@@ -1,7 +1,7 @@
 """C3.2: income streams, business and trading. Market trading is read as trade (KUNDLI_RULES, change order 13 C3.6),
 never as speculation; wording made from this is scale-neutral."""
 
-from engine.complete.context import LEVELS, ChapterContext, action, career_reasons, chapter, planet_reason, reason
+from engine.complete.context import LEVELS, RANK, ChapterContext, action, career_reasons, chapter, planet_reason, reason
 from engine.complete.windows import age_span, for_purpose
 from engine.depth.conditions import associated, links
 
@@ -12,24 +12,28 @@ FACTOR_IDS = ("c.complete.moon.with_rahu", "c.complete.trading.inconsistent")
 
 
 def streams(cx: ChapterContext) -> list[dict]:
-    """Ranked. A family business is listed only when the person has one; a stream is `supported` unless weak."""
+    """Ranked. Progress in a profession is not listed for a retired person or a homemaker; a family business is listed only when the person has one; a stream is `supported` unless weak."""
     out = []
     for name, spec in cx.cfg["streams"].items():
         family = cx.inputs.family_business
         if name == "family_business" and not (family and family.kind):
             continue
+        if name == "profession" and cx.reader.activity in ("retired", "homemaker"):
+            continue  # no post in which to make progress
         linked = [n for n in spec["houses"] if cx.timed and cx.signifies(cx.lord(n)) & MONEY_HOUSES]
         lean = 0.25 * len(linked)
         if spec["domains"]:
             lean += 0.25 * sum(cx.career["domains"][d]["score"] for d in spec["domains"]) / len(spec["domains"])
         v = cx.verdict(spec["houses"], spec["karakas"], lean)
+        if name == "trading":  # one word for trade: the chapter's own verdict
+            v = cx.domain("trade")
         reasons = [planet_reason(cx, f"stream.{name}.karaka", p) for p in spec["karakas"]]
         if cx.timed:
             reasons += [planet_reason(cx, f"stream.{name}.lord{n}", cx.lord(n)) for n in spec["houses"]]
         reasons += [reason(f"stream.{name}.money_link.{n}", "supporting", house=n) for n in linked]
         out.append({"stream": name, **v, "supported": v["level"] != "weak", "reasons": reasons,
                     "houses": spec["houses"], "windows": for_purpose(cx, name)})  # fmt: skip
-    out.sort(key=lambda s: -s["score"])
+    out.sort(key=lambda s: (RANK[s["level"]], -s["score"]))
     for i, s in enumerate(out):
         s["rank"] = i + 1
     return out
@@ -115,8 +119,10 @@ def income_chapter(cx: ChapterContext) -> dict:
     option = next(r for r in cx.career["comparison"]["ranked"] if r["option"] == "business")
     verdicts = {"income": cx.domain("wealth_gain"), "trading": trade["verdict"],
                 "business": {"level": LEVELS[option["verdict"]], "score": option["natal_score"]}}
-    actions = [action("income.first_stream", stream=found[0]["stream"]), action("income.partnership_in_writing")]
-    actions += [action(f"trading.{a}") for a in ("steady_size", "written_rules", "review_record")]
+    actions = [action("income.first_stream", stream=found[0]["stream"])] if found else []
+    actions.append(action("income.partnership_in_writing" if cx.reader.works else "income.known_people"))
+    if cx.reader.works or cx.inputs.trading not in (None, "none"):
+        actions += [action(f"trading.{a}") for a in ("steady_size", "written_rules", "review_record")]
     factors = trade["weak_factors"] + [f for p in (cx.lord(11), cx.lord(2)) if cx.timed
                                        for f in cx.facts.weaknesses(p)]  # fmt: skip
     return chapter(cx, "income", verdicts=verdicts, reasons=reasons, windows=windows, actions=actions,

@@ -1315,7 +1315,7 @@
   polarity: care
   themes: [learning, business]
   part: null
-  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पिक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
+  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पीक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
   action: {en: 'Get a second set of eyes on contracts, accounts and lease terms.', mr: 'करार, हिशेब आणि भाडेपट्ट्याच्या अटी दुसऱ्याकडूनही तपासून घ्या.', hi: 'अनुबंध, हिसाब और किरायानामे की शर्तें किसी और से भी जँचवाएँ।'}
   source: {work: BPHS, chapter: 53, verses: 39-46, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.moon.mercury.6
@@ -1326,7 +1326,7 @@
   polarity: care
   themes: [learning, business]
   part: null
-  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पिक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
+  text: {en: 'Crop or investment setbacks, confinement and family worry may arise, asking you to check figures before promises.', mr: 'पीक किंवा गुंतवणुकीतील अडथळे, बंधनाची भावना आणि कुटुंबाची काळजी उद्भवू शकते, म्हणून आश्वासनापूर्वी आकडे तपासा.', hi: 'फ़सल या निवेश में अड़चन, बंधन का एहसास और परिवार की चिंता उठ सकती है, इसलिए वादे से पहले आँकड़े जाँचें।'}
   action: {en: 'Get a second set of eyes on contracts, accounts and lease terms.', mr: 'करार, हिशेब आणि भाडेपट्ट्याच्या अटी दुसऱ्याकडूनही तपासून घ्या.', hi: 'अनुबंध, हिसाब और किरायानामे की शर्तें किसी और से भी जँचवाएँ।'}
   source: {work: BPHS, chapter: 53, verses: 39-46, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.moon.mercury.7

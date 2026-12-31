@@ -12,8 +12,9 @@ from pydantic import BaseModel, ValidationError
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
+from backend.narrator import sensitive
 from backend.narrator.redact import NAME, Private, redact
-from backend.narrator.schema import Analysis, Person, section_ids
+from backend.narrator.schema import Analysis, Person, Section, section_ids
 from backend.narrator.validator import validate, word_list
 from engine.models import Chart, Transits
 
@@ -117,6 +118,13 @@ def outgoing(person: Person, private: Private) -> Person:
     })  # fmt: skip
 
 
+def withheld_sections(person: Person, lang: str) -> dict[str, Section]:
+    """The sections of the questions that get a fixed answer (narrator/sensitive.py): the model neither sees the
+    question nor writes its section."""
+    return {f"question_{n}": sensitive.section(kind, n, q.text, lang) for n, q in enumerate(person.questions, 1)
+            if (kind := sensitive.kind_of(q.text))}  # fmt: skip
+
+
 def restore_name(analysis_section, first_name: str) -> None:
     """Put the first name back where the model wrote the placeholder."""
     analysis_section.title = analysis_section.title.replace(NAME, first_name)
@@ -214,6 +222,7 @@ def transit_payload(chart: Chart, report: Report) -> dict | None:
 def payload(chart: Chart, transits: Transits, report: Report, person: Person) -> dict:
     """What is sent to the model: no name, and no contact or birth detail (free text is cleaned, best effort)."""
     today = report.as_of
+    withheld = withheld_sections(person, "en")
     person = outgoing(person, private_of(person, chart))
     profile = person.model_dump(exclude={"questions"})
     return {
@@ -221,6 +230,7 @@ def payload(chart: Chart, transits: Transits, report: Report, person: Person) ->
         "person": profile,
         "questions": [
             {"n": i + 1, "category": q.category, "text": q.text} for i, q in enumerate(person.questions)
+            if f"question_{i + 1}" not in withheld  # answered by a fixed text: never sent
         ],
         "chart": {
             "time_unknown": chart.time_dependent,
@@ -297,22 +307,28 @@ class LLMNarrator:
     ) -> Narration:
         data, system, usage = payload(chart, transits, report, person), static_prompt(lang), []
         draft = fallback.narrate(chart, report, person, lang) if fallback else None
+        fixed = withheld_sections(person, lang)
         if draft:
             # written again for a person without a name or private text; each question keeps the topic it got
             sent = outgoing(person, private_of(person, chart))
             topics = {x.id: x.topic for x in draft.sections}
             for number, question in enumerate(sent.questions, 1):
                 question.topic = question.topic or topics.get(f"question_{number}") or None
+            for sid in fixed:  # the title a section has in the report
+                fixed[sid] = next(s for s in draft.sections if s.id == sid)
             data["draft"] = [s.model_dump(exclude={"choices": True, "topic": True,
                                              "paragraphs": {"__all__": {"cards", "notes"}}})
-                             for s in fallback.narrate(chart, report, sent, lang).sections]  # fmt: skip
+                             for s in fallback.narrate(chart, report, sent, lang).sections
+                             if s.id not in fixed]  # fmt: skip
             for section in data["draft"]:  # the user's own words go out only once, redacted
                 if section["id"].startswith("question_"):
                     section["title"] = ""
         groups: dict[str, list[str]] = {"analysis": [], "simple": []}
         for sid in section_ids(person):
+            if sid in fixed:
+                continue
             groups["analysis" if sid.startswith(ANALYSIS_SECTIONS) else "simple"].append(sid)
-        sections = {}
+        sections = dict(fixed)
         for group, ids in groups.items():
             for s in self._write(group, ids, lang, data, system, usage).sections:
                 if s.id in ids:

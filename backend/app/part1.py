@@ -2,16 +2,18 @@
 
 from datetime import date, timedelta
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
-from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section
+from backend.i18n.inflect import fill
+from backend.narrator import career_section, depth_section, guidance, karma_cards, partb_section, sensitive
 from backend.narrator.composer import fingerprint, matter_windows, phrases
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
 from backend.narrator.transit_section import phrases as transit_phrases
 from backend.narrator.transit_section import plain_why
 from backend.narrator.wording import because, variant
+from engine.audience import reader_of
 from engine.constants import PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
 
@@ -34,7 +36,7 @@ def build_part1(
     """`vastu`: whether the Vastu module is switched on (B10). `person`: whose questions choose the houses read in
     detail. `trace` collects the chart conditions behind every interpretive line (change order 11, S10)."""
     trace = Trace() if trace is None else trace
-    questions = person.questions if person else []
+    questions = [q for q in person.questions if not sensitive.kind_of(q.text)] if person else []
     today = report.as_of
     horizon = today + timedelta(days=int(10 * 365.25))
     # without a birth time the dasha can be off by years: no current dasha and no dated table
@@ -65,11 +67,12 @@ def build_part1(
         }
     yogas = _yoga_rows(chart, lang)
     seed = fingerprint(chart)
-    partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace)
+    partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace, person)
     _lead_yogas(chart, yogas, lang, trace, seed)
-    windows = matter_windows(chart, report, lang, questions)
+    windows = matter_windows(chart, report, lang, questions, person)
     partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones, seed)
-    reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0)
+    reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0,
+                                   report.tones)  # fmt: skip
     partb["blocks"] += reader.blocks(trace)
     verdicts = depth_section.house_verdicts(chart, today)
     house_scores = []
@@ -78,7 +81,7 @@ def build_part1(
         reason = _house_lead(chart, owner, lang)
         band = _house_band(chart.sav_by_sign[_sign_of(chart, n)])
         if band == "strength" and verdicts[n] == "mild":  # many bindus, a weak lord: say what "good" rests on
-            reason = depth_section.phrases()["line"]["by_bindus"][lang].format(lead=reason)
+            reason = fill(depth_section.phrases()["line"]["by_bindus"][lang], lang, lead=reason)
         line = variant(f"house_{band}", seed, lang, n, theme=transit_phrases()["houses"][n][lang])
         line = because(line[:1].upper() + line[1:], reason, lang)
         trace.add(line, [f"c.house.{n}.lord.{owner}", f"c.house.{n}.sav.{chart.sav_by_sign[_sign_of(chart, n)]}"])
@@ -96,6 +99,14 @@ def build_part1(
     _karma_blocks(partb["blocks"], deck, trace, reader)
     planet_cards = [c for p in PLANETS for c in deck.planet_cards(p)]
     saturn_cards = [] if status is None else [c for c in [deck.saturn(status.kind, status.start, status.end)] if c]
+    # whom the report is for: what does not suit them is left out here, once for all blocks and cards
+    fit = audience.Filter(reader_of(chart.birth.birth_date, today, person.life if person else None,
+                                    person.activity if person else "other"), lang)  # fmt: skip
+    partb["blocks"] = [b for b in map(fit.block, partb["blocks"]) if b]
+    for row in [*house_scores, *yogas]:
+        row["line"] = fit.text(row["line"], reading=True)
+        row["cards"] = [fit.card(c) for c in row["cards"]]
+    planet_cards, saturn_cards = ([fit.card(c) for c in cards] for cards in (planet_cards, saturn_cards))
     _compact(partb["blocks"], planet_cards, house_scores, yogas, saturn_cards, lang)
     return {
         "planet_cards": planet_cards,
@@ -138,7 +149,7 @@ def build_part1(
         ],  # fmt: skip
         # why each focus planet matters, in plain words; the scores behind it are for the astrologer only (A5)
         "focus": [] if report.transit is None else [
-            {"id": s.planet, "why": " ".join(plain_why(s.reasons, _now(transits, s.planet), lang))}
+            {"id": s.planet, "why": fit.text(" ".join(plain_why(s.reasons, _now(transits, s.planet), lang)), reading=True)}
             for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
         ],  # fmt: skip
         "saturn_status": None if status is None else
@@ -264,7 +275,7 @@ def _house_lead(chart: Chart, planet: str, lang: str) -> str:
     """"With Saturn in the house of courage": where the planet stands, from the lagna (the Moon without a time)."""
     base = chart.moon_sign if chart.analysis_reference == "moon" else chart.lagna.sign
     house = (chart.planets[planet].sign - base) % 12 + 1
-    return depth_section.phrases()["line"]["placed_reason"][lang].format(
+    return fill(depth_section.phrases()["line"]["placed_reason"][lang], lang,
         p=i18n.planet(planet, lang), placed=i18n.house(house, lang))  # fmt: skip
 
 

@@ -12,7 +12,8 @@ import yaml
 
 from backend import i18n
 from backend.app.detailed.rules import localise_source
-from backend.karma import library, textcheck
+from backend.i18n.inflect import fill
+from backend.karma import library
 from backend.narrator import depth_section
 from backend.narrator.career_section import SPECULATION, definitions
 from backend.narrator.validator import signs_in
@@ -27,7 +28,7 @@ def phrases(name: str) -> dict:
 
 def say(file: str, key: str, lang: str, /, **values) -> str:
     text = phrases(file)[key][lang]
-    return textcheck.ordinals(text.format(**values), lang) if values else text
+    return fill(text, lang, **values) if values else text
 
 
 def label(kind: str, value: str, lang: str, file: str = "common") -> str:
@@ -130,7 +131,7 @@ def reason(found: dict, lang: str, chart=None) -> dict | None:
     elif ".money_link." in rid:
         text = say("income", "money_link", lang, house=i18n.num(params["house"], lang))
     elif rid in ("seventh_house", "second_from_ul"):
-        text = say("family", f"place_{found['polarity']}", lang, name=label("seventh" if rid == "seventh_house" else
+        text = say("family", f"place_{found['polarity']}", lang, place=label("seventh" if rid == "seventh_house" else
                    "second", "house" if rid == "seventh_house" else "from_ul", lang, "family"))  # fmt: skip
     elif rid == "a7_from_al":
         text = say("career", "a7_from_al", lang, place=i18n.num(params["place"], lang))

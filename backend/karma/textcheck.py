@@ -7,6 +7,7 @@ import re
 import unicodedata
 from functools import lru_cache
 
+from backend.i18n.inflect import ordinals  # noqa: F401  (the callers know it by this name)
 from backend.karma import library
 from backend.narrator.validator import contains, word_list
 
@@ -40,23 +41,10 @@ def _plain(text: str) -> str:
 # a rule text that carries on from the sentence before it ("It also asks ..."): on a card it stands alone
 _CONTINUES = {"mr": ("तसेच ", "या स्थितीत "), "hi": ("साथ ही ", "इस स्थिति में "),
               "en": ("It also asks ", "This placement asks ")}  # fmt: skip
-# digit ordinals that are not written with the general suffix (१व्या -> १ल्या, 1वें -> 1ले)
-_ORDINALS = {
-    "mr": ("व्या", {1: "ल्या", 2: "ऱ्या", 3: "ऱ्या", 4: "थ्या"}),
-    "hi": ("वें", {1: "ले", 2: "रे", 3: "रे", 4: "थे", 6: "ठे"}),
-}
-
 
 def standalone(text: str, lang: str) -> str:
     start, instead = _CONTINUES[lang]
     return instead + text[len(start) :] if text.startswith(start) else text
-
-
-def ordinals(text: str, lang: str) -> str:
-    if lang not in _ORDINALS:
-        return text
-    suffix, special = _ORDINALS[lang]
-    return re.sub(rf"(?<!\d)(\d){suffix}", lambda m: m[1] + special.get(int(m[1]), suffix), text)
 
 
 def words(text: str) -> list[str]:
@@ -106,7 +94,10 @@ def problems(text: str, lang: str) -> list[str]:
 def card_problems(card, lang: str) -> list[str]:
     """A FactorCard (or its dict) in `lang`: the text rules on every interpretive field, and the practice rules."""
     c = card if isinstance(card, dict) else card.model_dump()
-    fields = [(f, c[f]) for f in CARD_FIELDS] + [(f"actions.{i}", a) for i, a in enumerate(c["actions"])]
+    # a layer that the report has said before is left out (backend/app/once.py)
+    left_out = set(CARD_FIELDS if c.get("compact") else c.get("said") or ())
+    fields = [(f, c[f]) for f in CARD_FIELDS if c[f] or f not in left_out]
+    fields += [(f"actions.{i}", a) for i, a in enumerate(c["actions"])]
     out = [f"{name}: {p}" for name, text in fields for p in problems(text, lang)]
     if practice := c.get("practice"):
         if not practice.get("source"):

@@ -82,8 +82,10 @@ def test_card_stands_alone_names_the_chart_fact_and_its_source_is_in_the_languag
 
 @pytest.mark.parametrize(
     ("text", "lang", "wanted"),
-    [("१व्या भावाचा", "mr", "१ल्या भावाचा"), ("२व्या चरणात", "mr", "२ऱ्या चरणात"),
-     ("१२व्या भावात", "mr", "१२व्या भावात"), ("२वें चरण", "hi", "२रे चरण"), ("११वें भाव", "hi", "११वें भाव")],  # fmt: skip
+    # ordinals are written as words everywhere (Opus audit), no longer as a digit with a suffix
+    [("१व्या भावाचा", "mr", "पहिल्या भावाचा"), ("२व्या चरणात", "mr", "दुसऱ्या चरणात"),
+     ("१२व्या भावात", "mr", "बाराव्या भावात"), ("२वें चरण", "hi", "दूसरे चरण"),
+     ("११वें भाव", "hi", "ग्यारहवें भाव")],  # fmt: skip
 )
 def test_ordinals(text, lang, wanted):
     assert textcheck.ordinals(text, lang) == wanted

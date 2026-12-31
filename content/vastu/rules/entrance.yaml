@@ -308,7 +308,7 @@
   else_band: null
   text_id: vastu.rule.entrance_n1
   basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 39.62-66, pages: 219-220, says: {mr: ३२ फळांची हीच यादी, hi: ३२ फलों की यही
-        सूची, en: the same list of 32 results}, verified: true}, {text: brihat_samhita, ref: '53.75', says: {mr: शब्द १८८४ च्या इंग्रजीपेक्षा वेगळे आहेत; दोन्ही पाठ हे दार पसंत
+        सूची, en: the same list of 32 results}, verified: true}, {text: brihat_samhita, ref: '53.75', says: {mr: शब्द १८८४च्या इंग्रजीपेक्षा वेगळे आहेत; दोन्ही पाठ हे दार पसंत
               करत नाहीत, hi: शब्द १८८४ की अंग्रेज़ी से अलग हैं; दोनों पाठ इस दरवाज़े को पसंद नहीं करते, en: wording differs
               from the 1884 English; neither is favourable}, verified: true}]}
   source_type: classical
@@ -558,7 +558,7 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.door_too_low
-  basis: {text: brihat_samhita, chapter: 53, verse: '79', page: 37, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.79', pages: '37', says: {mr: 'संस्कृत पाठ प्रमाणापेक्षा लहान दाराबद्दल आहे; १८८४ च्या इंग्रजीत सखल जमिनीवरील दार असे आहे', hi: 'संस्कृत पाठ नाप से छोटे दरवाज़े पर है; १८८४ की अंग्रेज़ी में नीची ज़मीन पर बना दरवाज़ा लिखा है', en: 'the Sanskrit speaks of a door below the measure; the 1884 English says a gate in low ground'}, verified: true},
+  basis: {text: brihat_samhita, chapter: 53, verse: '79', page: 37, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.79', pages: '37', says: {mr: 'संस्कृत पाठ प्रमाणापेक्षा लहान दाराबद्दल आहे; १८८४च्या इंग्रजीत सखल जमिनीवरील दार असे आहे', hi: 'संस्कृत पाठ नाप से छोटे दरवाज़े पर है; १८८४ की अंग्रेज़ी में नीची ज़मीन पर बना दरवाज़ा लिखा है', en: 'the Sanskrit speaks of a door below the measure; the 1884 English says a gate in low ground'}, verified: true},
       {text: samarangana_sutradhara, ref: 39.52-56; 48.73-74; 48.91-94, pages: '219, 251, 252', says: {mr: दाराचे अशाच
         प्रकारचे दोष, hi: दरवाज़े के इसी तरह के दोष, en: the same kind of door faults}, verified: true}]}
   source_type: classical

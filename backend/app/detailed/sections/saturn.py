@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.i18n.inflect import fill
 from engine.detailed.saturn import saturn_table
 
 from .. import cards
@@ -21,7 +22,7 @@ def phrases(name: str) -> dict:
 
 def rule(entry: dict, lang: str, **words) -> Rule:
     return Rule(
-        text=entry["text"][lang].format(**words), rule_ids=[entry["id"]], source=entry["source"],
+        text=fill(entry["text"][lang], lang, **words), rule_ids=[entry["id"]], source=entry["source"],
         polarity=entry["polarity"],
     )  # fmt: skip
 
@@ -54,7 +55,7 @@ def build(ctx) -> Section:
     running = None
     carded: set[str] = set()  # one card of each kind, under its first period not yet over
     for episode in data["episodes"]:
-        title = said["episode_heading"][lang].format(
+        title = fill(said["episode_heading"][lang], lang,
             kind=said["kind"][episode["kind"]][lang],
             start=i18n.month_year(episode["start"], lang),
             end=i18n.month_year(episode["end"], lang),

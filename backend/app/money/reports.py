@@ -6,13 +6,14 @@ from datetime import UTC, date, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.app import flags, service
+from backend.app import flags, once, service
 from backend.app.ai_review import service as ai_review
 from backend.app.complete import builder as complete_builder
 from backend.app.complete.validator import validate as validate_complete
 from backend.app.db import User, now
 from backend.app.detailed import builder as detailed_builder
 from backend.app.detailed.contract import dump
+from backend.app.detailed.facts import without_wrong_text
 from backend.app.detailed.validator import validate as validate_detailed
 from backend.app.money import billing
 from backend.app.money.core import abandon_report_order, alert
@@ -25,6 +26,7 @@ from backend.app.vastu import report as vastu_report
 from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import section_ids
+from backend.narrator.validator import drop_wrong_statements
 from engine import compute_chart
 
 log = logging.getLogger(__name__)
@@ -41,6 +43,8 @@ def compose(data: dict, lang: str, sections: list[str], vastu: bool = False) -> 
     analysis = RulesNarrator().narrate(chart, report, person, lang, only=wanted)
     birth = profile.birth.model_dump(mode="json")
     part1 = build_part1(chart, transits, report, lang, vastu, person)
+    if dropped := drop_wrong_statements(analysis, part1, lang, chart, transits, report, person):
+        log.error("sentences the chart does not bear out were taken out: %s", dropped)
     karma_cards.compact_document(part1, analysis.sections, lang)
     return {
         "name": profile.name, "lang": lang, "status": "ready",
@@ -67,6 +71,7 @@ def _patrika_ctx(db: Session, order: ReportOrder, item: dict | None) -> tuple[de
             # KP ruling planets: the moment of the order (stored as UTC), at the birth place
             "report_time": order.created_at.replace(tzinfo=UTC),
             "track": profile.karma.track_input(),
+            "complete": profile.complete, "activity": profile.karma.activity,
             "kp_ayanamsa": (item or {}).get("kp_ayanamsa", "kp"),
         },
     )  # fmt: skip
@@ -74,10 +79,14 @@ def _patrika_ctx(db: Session, order: ReportOrder, item: dict | None) -> tuple[de
 
 
 def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
-    """The stored document of a detailed patrika: rules only, no language model."""
+    """The stored document of a detailed patrika: rules only, no language model. It is stored whole; the checks are
+    made on what the reader gets (once)."""
     ctx, profile = _patrika_ctx(db, order, item)
-    document = dump(detailed_builder.build(ctx))
-    if problems := validate_detailed(document, private=(profile.name, ctx.birth.place_name)):
+    document = dump(detailed_builder.build(ctx, whole=True))
+    private = (profile.name, ctx.birth.place_name)
+    without_wrong_text(document, ctx.chart, private=private)
+    short = once.once(document)
+    if problems := validate_detailed(short, private=private, chart=ctx.chart) + once.problems(document, short):
         log.error("a detailed report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document
@@ -86,11 +95,14 @@ def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) 
 def compose_complete(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
     """The stored document of a complete patrika (PROMPT 18): rules only, fitted to its page budget."""
     ctx, profile = _patrika_ctx(db, order, item)
-    ctx.settings |= {"complete": profile.complete, "gender": profile.gender}
-    document = dump(complete_builder.build(ctx))
+    ctx.settings |= {"gender": profile.gender}
+    document = dump(complete_builder.build(ctx, whole=True))
     own = profile.complete.own_words() if profile.complete else []
-    if problems := validate_complete(document, private=(profile.name, ctx.birth.place_name, *own),
-                                     computed=ctx.cache["complete"]):
+    private = (profile.name, ctx.birth.place_name, *own)
+    without_wrong_text(document, ctx.chart, private=private)
+    short = once.once(document)
+    if problems := validate_complete(short, private=private, computed=ctx.cache["complete"],
+                                     chart=ctx.chart) + once.problems(document, short):  # fmt: skip
         log.error("a complete report failed validation: %s", problems[:10])  # no personal words in these
         raise DetailedInvalid()
     return document

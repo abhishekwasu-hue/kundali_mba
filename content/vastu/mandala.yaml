@@ -5,8 +5,8 @@ coordinates: row 0 = north side, col 0 = west side; a cell is [row, col]; a poin
   corner in cell widths
 body:
   posture: Vastu Purusha lies face down with the head in the north-east
-  basis: {text: brihat_samhita, chapter: 53, verse: 51-54, page: 32, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 14.1-11, pages: 58-59, says: {mr: 'कान जयंत आणि अदिती, मुख वायु/आप; ८१ च्या
-        मंडलात डोके ईशान्येला, ६४ च्या मंडलात पूर्वेला', hi: 'कान जयंत और अदिति, मुख वायु/आप; ८१ के मंडल में सिर उत्तर-पूर्व
+  basis: {text: brihat_samhita, chapter: 53, verse: 51-54, page: 32, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 14.1-11, pages: 58-59, says: {mr: 'कान जयंत आणि अदिती, मुख वायु/आप; ८१च्या
+        मंडलात डोके ईशान्येला, ६४च्या मंडलात पूर्वेला', hi: 'कान जयंत और अदिति, मुख वायु/आप; ८१ के मंडल में सिर उत्तर-पूर्व
         (ईशान) में, ६४ के मंडल में पूर्व में', en: 'ears Jayanta and Aditi, face Vayu/Apa; head in the north-east
         on 81, in the east on 64'}, verified: true}, {text: brihat_samhita, ref: '53.54', says: {mr: डाव्या बाजूचे अवयव "इतर देवही तसेच" या वाक्यावरून; मित्र (पोट) समरूपतेवरून,
                 hi: बाईं ओर के अंग "बाकी देवता भी इसी तरह" वाक्य से; मित्र (पेट) समरूपता से, en: 'parts of the left side follow
@@ -28,8 +28,8 @@ grids:
       cells: [[3, 5], [4, 5], [5, 5], [3, 4], [4, 4], [5, 4], [3, 3], [4, 3], [5, 3]]
       basis: {text: brihat_samhita, chapter: 53, verse: '46', page: 32, quote: null, verified: true, variants: []}
     deities_basis: {text: brihat_samhita, chapter: 53, verse: 43-50, page: 31, quote: null, verified: true, variants: [
-        {text: brihat_samhita, ref: '53.43', pages: '31', says: {mr: '१८८४ च्या इंग्रजीत (५३.४३) ८१ आणि ७३ या चौकोनांच्या वायव्य आणि नैऋत्य या जागांची अदलाबदल झाली आहे', hi: '१८८४ की अंग्रेज़ी (५३.४३) में खाने ८१ और ७३ के उत्तर-पश्चिम और दक्षिण-पश्चिम स्थान आपस में बदल गए हैं', en: 'the 1884 English at 53.43 swaps the north-west and south-west places of squares 81 and 73'}, verified: true},
-        {text: brihat_samhita, ref: '53.63', says: {mr: '१८८४ च्या इंग्रजीत (५३.६३) मुख्य देवतेचा चौकोन ५५ ऐवजी ६५ छापला आहे', hi: '१८८४ की अंग्रेज़ी (५३.६३) में मुख्य देवता का खाना ५५ की जगह ६५ छपा है', en: 'the 1884 English at 53.63 prints square 65 for Mukhya, which is square 55'}, verified: true},
+        {text: brihat_samhita, ref: '53.43', pages: '31', says: {mr: '१८८४च्या इंग्रजीत (५३.४३) ८१ आणि ७३ या चौकोनांच्या वायव्य आणि नैऋत्य या जागांची अदलाबदल झाली आहे', hi: '१८८४ की अंग्रेज़ी (५३.४३) में खाने ८१ और ७३ के उत्तर-पश्चिम और दक्षिण-पश्चिम स्थान आपस में बदल गए हैं', en: 'the 1884 English at 53.43 swaps the north-west and south-west places of squares 81 and 73'}, verified: true},
+        {text: brihat_samhita, ref: '53.63', says: {mr: '१८८४च्या इंग्रजीत (५३.६३) मुख्य देवतेचा चौकोन ५५ ऐवजी ६५ छापला आहे', hi: '१८८४ की अंग्रेज़ी (५३.६३) में मुख्य देवता का खाना ५५ की जगह ६५ छपा है', en: 'the 1884 English at 53.63 prints square 65 for Mukhya, which is square 55'}, verified: true},
         {text: samarangana_sutradhara, ref: 11.1-14, pages: 50-51, says: {mr: 'अर्यमा, विवस्वान, मित्र, पृथ्वीधर प्रत्येकी
               ६ चौकोन; आठ बाह्य देवता प्रत्येकी २; इतर बाह्य देवता प्रत्येकी १', hi: 'अर्यमा, विवस्वान, मित्र, पृथ्वीधर
               के ६-६ खाने; आठ बाहरी देवताओं के २-२; बाकी बाहरी देवताओं का १-१', en: 'Aryama, Vivasvan, Mitra, Prithvidhara
@@ -312,7 +312,7 @@ grids:
     numbering:
       rule: 'square n: row = (n-1) % 8, col = 7 - (n-1) // 8 (1 NE, 8 SE, 57 NW, 64 SW)'
       first: NE
-      basis: {text: brihat_samhita, chapter: 53, verse: 55-56, page: 32, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.55', says: {mr: १८८४ च्या इंग्रजी छपाईत ब्रह्माच्या चौकोनांत २८ ऐवजी २३ आहे; आकृती
+      basis: {text: brihat_samhita, chapter: 53, verse: 55-56, page: 32, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.55', says: {mr: १८८४च्या इंग्रजी छपाईत ब्रह्माच्या चौकोनांत २८ ऐवजी २३ आहे; आकृती
             आणि संस्कृत २८ दाखवतात, hi: १८८४ की अंग्रेज़ी छपाई में ब्रह्मा के खानों में २८ की जगह २३ है; चित्र और संस्कृत
             २८ देते हैं, en: prints 23 for 28 among the squares of Brahma; the diagram and the Sanskrit (four central
             squares) give 28}, verified: true}]}

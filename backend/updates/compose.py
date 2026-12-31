@@ -19,6 +19,7 @@ from backend.app.flags import enabled
 from backend.app.money.models import Entitlement
 from backend.app.schemas import BirthData
 from backend.app.security import decrypt, encrypt
+from backend.audience import reader_of_profile
 from backend.updates import contract, whatsapp
 from backend.updates.contract import LANGS, MESSAGE_KINDS, Event, Message
 from backend.updates.messages import Writer, disclaimer, validate
@@ -163,7 +164,8 @@ def _plan(db: Session, profile_id: str, user_id: str, relation: str, data_enc: s
         events = [e for e in events if e.kind != "birthday"]
     name = str(profile.get("name", ""))
     named = relation != "self" or "family" in contract.grants(db, user_id, at)
-    writer = Writer(chart, prefs.lang, name, seed=profile_id, person=name if named else "")
+    writer = Writer(chart, prefs.lang, name, seed=profile_id, person=name if named else "",
+                    reader=reader_of_profile(profile, today))  # fmt: skip
     month = (UpdateMessage.profile_id == profile_id, UpdateMessage.send_on >= today.replace(day=1),
              UpdateMessage.send_on <= month_end(today))  # fmt: skip
     used = set(memory["used"])

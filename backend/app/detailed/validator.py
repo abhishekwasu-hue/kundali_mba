@@ -9,10 +9,13 @@ from pathlib import Path
 
 import yaml
 
+from backend.narrator import promises
 from backend.narrator.validator import contains, word_list
 from engine.career import rules as career_rules
 from engine.depth import rules as depth_rules
+from engine.models import Chart, Transits
 
+from . import facts
 from .contract import SECTION_IDS
 from .sections.lalkitab import ready_rules
 
@@ -118,13 +121,36 @@ def _empty(block: dict) -> bool:
     return False
 
 
+def card_problems(document: dict) -> list[str]:
+    """KUNDLI_RULES 14: the first card of a guidance entry has every layer, or names the ones an earlier point has
+    said (`said`); a later card has something of its own."""
+    out, full = [], set()
+    for section in document["sections"]:
+        for card in _blocks(section["blocks"]):
+            if card["type"] != "factor":
+                continue
+            where, name = section["id"], card["factor_id"]
+            if card["compact"]:
+                if not (card["what"] or card["why"] or card["actions"] or card["practice"]):
+                    out.append(f"{where}: empty card: {name}")
+                if name not in full:
+                    out.append(f"{where}: short card before the full one: {name}")
+                continue
+            full.add(name)
+            out += [f"{where}: card without guidance: {name}: {layer}"
+                    for layer in ("what", "why", "daily", "reduces", "actions", "improves", "closing")
+                    if not card[layer] and layer not in card["said"]]  # fmt: skip
+    return out
+
+
 def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[str], bool] | None = None,
              section_ids: tuple[str, ...] = SECTION_IDS,
-             optional: tuple[str, ...] = ("lalkitab",)) -> list[str]:  # fmt: skip
+             optional: tuple[str, ...] = ("lalkitab",), chart: Chart | None = None,
+             transits: Transits | None = None) -> list[str]:  # fmt: skip
     """`document` is contract.dump(...). `private` holds the person's own words (name, place), which are not
-    scanned."""
+    scanned. With the `chart` it was written from, every fact it states is compared with that chart."""
     resolves = resolves or resolver()
-    lang, problems = document["lang"], []
+    lang, problems = document["lang"], card_problems(document)
     present = [s["id"] for s in document["sections"]]
     for section_id in section_ids:
         off = not document["modules"].get(section_id, True)
@@ -149,14 +175,16 @@ def validate(document: dict, private: tuple[str, ...] = (), resolves: Callable[[
                 # condition ids of engine factors (c.*) are not rule records
                 problems += [f"{where}: unknown factor rule id {i}" for i in block["rule_ids"]
                              if not (i.startswith(("c.", "saturn.")) or resolves(i))]  # fmt: skip
-            if block["type"] == "claim" and not (block["for"] or block["against"]):
+            if block["type"] == "claim" and not (block["for"] or block["against"] or block.get("see")):
                 problems.append(f"{where}: claim without a rule")
         banned = {p for x in {lang, "en"} for p in word_list("banned", x)}
         found = set()
         for text in _strings(section):
-            for own in filter(None, private):
-                text = text.replace(own, " ")
-            text = _SIGN.sub("Karka", text)
+            own_out = facts.without_own(text, private)
+            problems += [f"{where}: {p}" for p in promises.problems(own_out)]
+            text = _SIGN.sub("Karka", own_out)
             found |= {p for p in banned if contains(text, p)}
         problems += [f"{where}: banned wording: {p}" for p in sorted(found)]
-    return problems
+    if chart is not None:
+        problems += facts.problems(document, chart, transits, private)
+    return list(dict.fromkeys(problems))

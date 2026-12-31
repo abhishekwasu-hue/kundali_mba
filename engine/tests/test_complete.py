@@ -41,10 +41,10 @@ def result(name="a", accuracy="exact"):
 
 def test_page_budget_is_within_the_limits():
     cfg = load()
-    assert cfg["pages"] == {"min": 95, "max": 105}
+    assert cfg["pages"] == {"max": 105}  # no minimum: the owner asked for a shorter report
     fixed = sum(s["pages"] for s in cfg["sections"])
     optional = sum(s["pages"] for s in cfg["sections"] if s.get("optional"))
-    assert cfg["pages"]["min"] <= fixed - optional and fixed <= cfg["pages"]["max"]
+    assert optional < fixed <= cfg["pages"]["max"]
     ids = [s["id"] for s in cfg["sections"]]
     assert len(ids) == len(set(ids)) == 29 and ids[0] == "cover" and ids[-1] == "glossary"
 

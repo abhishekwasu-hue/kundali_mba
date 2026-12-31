@@ -16,6 +16,8 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from backend.app import once
+from backend.app import service as kundlis
 from backend.app.ai_review import providers
 from backend.app.ai_review.apply import Answer, apply
 from backend.app.ai_review.digest import Digest, digest
@@ -101,10 +103,15 @@ def requests(given: Digest, about: str) -> list[str]:
             for chunk in given.chunks]  # fmt: skip
 
 
+def reader_copy(document: dict) -> dict:
+    """What the buyer reads: a patrika is stored whole and says each thing once when it is read (backend/app/once.py)."""
+    return once.once(document) if document.get("kind") in ("complete", "detailed") else document
+
+
 def prepare(document: dict, profile: ProfileData, as_of: date) -> tuple[Digest, list[str]]:
     own = tuple(profile.complete.own_words()) if profile.complete else ()
     own += tuple(q.text for q in profile.questions)
-    given = digest(document, private_of(profile), own)
+    given = digest(reader_copy(document), private_of(profile), own)
     return given, requests(given, facts(profile, as_of))
 
 
@@ -156,13 +163,14 @@ def _still_valid(order: ReportOrder, document: dict, profile: ProfileData) -> bo
     from backend.app.complete.validator import validate as validate_complete
     from backend.app.detailed.validator import validate as validate_detailed
 
-    private = (profile.name, profile.birth.place_name)
-    if document.get("kind") == "complete" or order.report_id == "complete":
+    if document.get("kind") not in ("complete", "detailed"):
+        return True  # the shorter reports have only the checks on each edit
+    chart = kundlis.compute(profile.birth, date.fromisoformat(document["as_of"]))[0]
+    short, private = reader_copy(document), (profile.name, profile.birth.place_name)
+    if document["kind"] == "complete":
         own = profile.complete.own_words() if profile.complete else []
-        return not validate_complete(document, private=(*private, *own))
-    if order.report_id == "detailed":
-        return not validate_detailed(document, private=private)
-    return True  # the shorter reports have only the checks on each edit
+        return not validate_complete(short, private=(*private, *own), chart=chart)
+    return not validate_detailed(short, private=private, chart=chart)
 
 
 def _conclude(db: Session, order: ReportOrder, work: dict, given: Digest, reply: providers.Reply) -> None:

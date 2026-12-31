@@ -15,8 +15,8 @@ slow_ingress.title: {mr: "{lord} राशी बदल: {date} पासून 
 slow_ingress.change: {mr: "{date} रोजी {lord} {sign} राशीत प्रवेश करतो आणि {end} पर्यंत तेथे राहतो.", hi: "{date} को {lord} {sign} राशि में प्रवेश करता है और {end} तक वहीं रहता है।", en: "On {date}, {lord} moves into the sign {sign} and stays there until {end}."}
 slow_ingress.change_open: {mr: "{date} रोजी {lord} {sign} राशीत प्रवेश करतो आणि पुढील काळात तेथे राहतो.", hi: "{date} को {lord} {sign} राशि में प्रवेश करता है और आगे के समय में वहीं रहता है।", en: "On {date}, {lord} moves into the sign {sign} and stays there for the coming period."}
 
-natal_hit.title: {mr: "{lord} तुमच्या जन्मबिंदूवरून {date} च्या सुमारास जातो", hi: "{lord} आपके जन्म बिंदु से {date} के आसपास गुज़रता है", en: "{lord} crosses a birth point of yours around {date}"}
-natal_hit.change: {mr: "{date} च्या सुमारास {lord} {sign} राशीत {point} वरून जातो.", hi: "{date} के आसपास {lord} {sign} राशि में {point} के ऊपर से गुज़रता है।", en: "Around {date}, {lord} passes over {point} in the sign {sign}."}
+natal_hit.title: {mr: "{lord} तुमच्या जन्मबिंदूवरून {date}च्या सुमारास जातो", hi: "{lord} आपके जन्म बिंदु से {date} के आसपास गुज़रता है", en: "{lord} crosses a birth point of yours around {date}"}
+natal_hit.change: {mr: "{date}च्या सुमारास {lord} {sign} राशीत {point} वरून जातो.", hi: "{date} के आसपास {lord} {sign} राशि में {point} के ऊपर से गुज़रता है।", en: "Around {date}, {lord} passes over {point} in the sign {sign}."}
 natal_hit.point_lagna: {mr: "तुमच्या कुंडलीतील लग्न बिंदू", hi: "आपकी कुंडली का लग्न बिंदु", en: "the lagna point of your chart"}
 natal_hit.point_planet: {mr: "तुमच्या जन्मकुंडलीतील {planet} बिंदू", hi: "आपके जन्मकालीन {planet} बिंदु", en: "your birth {planet} point"}
 

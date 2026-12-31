@@ -133,3 +133,21 @@ How the code keeps this (change order 10, A1-A7):
 3. Where two findings meet or pull apart, the report states the net result and what to do.
 4. An AI model, when configured (`NARRATOR_MODE=llm`), only rewords this text. It never adds a finding.
 
+## 14. Said once
+
+This replaces the older rule that every weak point carries all its layers wherever it is printed.
+
+1. **The first mention of a point is complete**: what it is, why the chart says so, a daily example, what it can delay,
+   what to do, what improves it. A layer that another point has already said in the same words is left out.
+2. **Every later mention gives only what is new there**: the verdict, the dates, the rule read at that place, its own
+   step, a new chart fact. If nothing is new, the point is not repeated; a heading left with nothing links to the
+   section that explains it. A new step is printed with the point it is for. Never fill the gap with a stock sentence such as "see above".
+3. A sentence of the running text stands once in a report. Only the answers to the person's own questions may say it a
+   second time.
+4. Texts and verses are numbers in square brackets, with one list at the end of the report.
+5. Nothing distinct is lost: every fact, verdict, date, caution, safety line and remedy stays at its first mention.
+6. A shorter copy (without private sections, a part sold alone) is made from the whole report, so its reader meets
+   every point in full in what that reader has.
+7. Page counts are upper limits. Nothing is padded.
+
+`backend/app/once.py` applies this and `once.problems` checks it; `backend/tests/test_once.py` measures it.

@@ -169,7 +169,7 @@ doshas:
     unknown: {mr: "कालसर्प रचनेचा निष्कर्ष जन्मवेळेवर अवलंबून आहे.", hi: "कालसर्प रचना का निष्कर्ष जन्म समय पर निर्भर है।", en: "Whether the Kalsarpa pattern is present depends on the birth time."}
   later: {mr: "कालसर्प ही नंतरच्या परंपरेतील संकल्पना आहे; बृहत्पाराशर होराशास्त्रात ती आढळत नाही.", hi: "कालसर्प बाद की परंपरा की धारणा है; बृहत् पाराशर होरा शास्त्र में यह नहीं मिलती।", en: "Kalsarpa is a later-tradition idea and is not found in Brihat Parashara Hora Shastra."}
 birth_time:
-  intro: {mr: "जन्मवेळेत {minutes} मिनिटांचा फरक पडला तरी {items} बदलू शकतात, म्हणून वेळ पुन्हा पडताळावी.", hi: "जन्म समय में {minutes} मिनट का अंतर भी {items} बदल सकता है, इसलिए समय दोबारा जाँचें।", en: "A difference of {minutes} minutes in the birth time would change {items}, so please confirm the time."}
+  intro: {mr: "जन्मवेळेत {minutes} मिनिटांचा फरक पडला तरी या गोष्टी बदलू शकतात: {items}. म्हणून वेळ पुन्हा पडताळावी.", hi: "जन्म समय में {minutes} मिनट के अंतर से भी ये बातें बदल सकती हैं: {items}। इसलिए समय दोबारा जाँचें।", en: "A difference of {minutes} minutes in the birth time would change {items}, so please confirm the time."}
   provisional: {mr: "तोपर्यंत {parts} याबद्दलची विधाने तात्पुरती समजा.", hi: "तब तक {parts} से जुड़े निष्कर्षों को अस्थायी मानें।", en: "Until then, treat what is said about {parts} as provisional."}
   changes:
     lagna: {mr: "लग्न रास", hi: "लग्न राशि", en: "the lagna sign"}

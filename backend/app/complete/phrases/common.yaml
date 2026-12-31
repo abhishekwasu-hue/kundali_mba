@@ -32,6 +32,7 @@ label_section_wealth: {mr: "संपत्ती, मालमत्ता आ�
 label_section_health: {mr: "आरोग्यपूरक दिनचर्या आणि मन", hi: "सेहतमंद दिनचर्या और मन", en: "Health, mind and routine"}
 label_section_houses: {mr: "बारा भावांनुसार जीवन", hi: "बारह भावों से जीवन", en: "Life areas by house"}
 label_section_planets: {mr: "ग्रहांनुसार विचार", hi: "ग्रहों के अनुसार विचार", en: "Planet by planet"}
+label_question_number: {mr: "प्रश्न", hi: "प्रश्न", en: "Question"}
 label_section_questions: {mr: "तुमचे प्रश्न", hi: "आपके प्रश्न", en: "Your questions"}
 label_section_timeline: {mr: "पंधरा वर्षांचा कालपट", hi: "पंद्रह वर्षों की समय-रेखा", en: "Fifteen year timeline"}
 label_section_remedies: {mr: "उपाय", hi: "उपाय", en: "Remedies"}

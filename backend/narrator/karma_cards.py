@@ -13,7 +13,8 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
-from backend.karma import library, textcheck
+from backend.i18n.inflect import fill
+from backend.karma import library
 from backend.karma.contract import MissingGuidance, card
 from backend.narrator import depth_section
 from backend.narrator.career_section import SPECULATION
@@ -80,7 +81,7 @@ class Deck:
         node = phrases()
         for key in path:
             node = node[key]
-        return textcheck.ordinals(node[self.lang].format(**values), self.lang)
+        return fill(node[self.lang], self.lang, **values)
 
     # -- cards ----------------------------------------------------------------------------------------------------
     def chart_why(self, conditions) -> str:
@@ -117,7 +118,7 @@ class Deck:
     def planet_factor(self, planet: str, kind: str) -> dict | None:
         key = _WEAKNESS[kind]
         name = i18n.planet(planet, self.lang)
-        weak = i18n.t("karmaWeakPlanet", self.lang).replace("{planet}", name)
+        weak = fill(i18n.t("karmaWeakPlanet", self.lang), self.lang, planet=name)
         what = self.say(key, "what", p=name, weak=weak)
         m, extra = self.maturity[planet], ""
         if m["weak"]:
@@ -220,7 +221,7 @@ class Deck:
         if years is None or start <= self.today:
             return []
         total = years_of_practice(years, self.today, start)
-        return [i18n.t("karmaExperienceNote", self.lang).replace("{years}", i18n.num(total, self.lang))]
+        return [fill(i18n.t("karmaExperienceNote", self.lang), self.lang, years=i18n.num(total, self.lang))]
 
 
 def unique(cards: list[dict]) -> list[dict]:
@@ -281,7 +282,10 @@ def compact(groups, lang: str) -> None:
 
 def compact_document(part1: dict, sections: list, lang: str) -> None:
     """One report: a guidance entry printed in full in part1 is short in the paragraphs after it (report.html prints
-    part1 first). `sections`: the analysis sections, as models or plain dicts."""
+    part1 first), and no card repeats a sentence (backend/app/once.py). `sections`: the analysis sections, as models
+    or plain dicts."""
+    from backend.app.once import once_report  # that module's package imports this one
+
     full: set[str] = set()
 
     def walk(node) -> None:
@@ -299,8 +303,8 @@ def compact_document(part1: dict, sections: list, lang: str) -> None:
         for p in section["paragraphs"] if isinstance(section, dict) else section.paragraphs:
             for c in (p.get("cards") or []) if isinstance(p, dict) else p.cards:
                 if c["factor_id"] in full and not c["compact"]:
-                    c.update(compact=True, actions=c["actions"][:1], practice=None,
-                             closing=i18n.t("karmaCardPointer", lang))  # fmt: skip
+                    c.update(compact=True, actions=c["actions"][:1], practice=None, closing="")
+    once_report(part1, sections, lang)
 
 
 class _NoCard:
@@ -372,14 +376,12 @@ def as_markdown(cards, notes, lang: str) -> list[str]:
     out = []
     for c in cards:
         head = lambda key: i18n.t(f"karmaCard{key}", lang)  # noqa: E731
-        out += [f"> **{head('Watch' if c.get('mixed') else 'What')}:** {c['what']}"]
-        if not c["compact"]:
-            out += [f"> **{head('Why')}:** {c['why']} {'[' + c['source'] + ']' if c['source'] else ''}".rstrip(),
-                    f"> **{head('Daily')}:** {c['daily']}", f"> **{head('Reduces')}:** {c['reduces']}"]  # fmt: skip
-        out += [f"> **{head('Actions')}:** " + " ".join(c["actions"])]
-        if c["practice"]:
-            out += [f"> **{head('Practice')}:** {c['practice']['text']} [{c['practice']['source']}]"]
-        if not c["compact"]:
-            out += [f"> **{head('Improves')}:** {c['improves']}"]
-        out += [f"> {c['closing']}", ""]
+        source = f" [{c['source']}]" if c["source"] else ""
+        practice = f"{c['practice']['text']} [{c['practice']['source']}]" if c["practice"] else ""
+        layers = [("Watch" if c.get("mixed") else "What", c["what"]), ("Why", c["why"] and c["why"] + source),
+                  ("Daily", c["daily"]), ("Reduces", c["reduces"]), ("Actions", " ".join(c["actions"])),
+                  ("Practice", practice), ("Improves", c["improves"])]  # fmt: skip
+        out += [f"> **{head(name)}:** {text}" for name, text in layers if text]  # a layer said before is absent
+        out += [f"> {c['closing']}"] if c["closing"] else []
+        out += [""]
     return [*out, *notes]

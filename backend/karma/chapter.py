@@ -9,7 +9,8 @@ from functools import lru_cache
 import yaml
 
 from backend import i18n
-from backend.karma import contract, library, textcheck
+from backend.i18n.inflect import fill
+from backend.karma import contract, library
 from backend.narrator.transit_section import phrases as transit_phrases
 from engine.constants import PLANETS, SIGN_LORDS, SIGNS, VIMSHOTTARI
 from engine.karma import capacity as build_capacity
@@ -56,7 +57,7 @@ class _Writer:
 
     # -- small helpers
     def p(self, key: str, **values) -> str:
-        return textcheck.ordinals(_file("phrases")[key][self.lang].format(**values), self.lang)
+        return fill(_file("phrases")[key][self.lang], self.lang, **values)
 
     def num(self, value) -> str:
         return i18n.num(value, self.lang)
@@ -206,6 +207,9 @@ class _Writer:
                               quality=self.quality(lord)), []  # fmt: skip
             state = dignity(parts[1], sign, None)
             state = {"own": "own", "moolatrikona": "own", "exalted": "exalted", "debilitated": "debilitated"}.get(state)
+            if SIGN_LORDS[sign] == parts[1]:
+                return self.p("f.d9_own", planet=self.planet(parts[1]), sign=self.sign(parts[-1]),
+                              quality=self.quality(parts[1])), []  # fmt: skip
             lead = self.p("f.d9_planet", planet=self.planet(parts[1]), sign=self.sign(parts[-1]),
                           quality=self.quality(parts[1]), lord_quality=self.quality(SIGN_LORDS[sign]))  # fmt: skip
             return f"{lead} {self.p(f'd9.{state}')}" if state else lead, []
@@ -568,7 +572,7 @@ class _Writer:
                 if row["start"] <= self.as_of:
                     text = self.p("x.now", **values)
                 else:
-                    text = self.p("x.start", when=i18n.month_year(row["start"], self.lang), **values)
+                    text = self.p("x.start", when=i18n.fmt_date(row["start"], self.lang), **values)
                 out.append(self.para(f"experience.{row['md']}.{row['ad']}.{row['start']}", [text]))
         phase = cap["naisargika"]
         record = _by_id("strength")["pers.naisargika"]

@@ -10,16 +10,19 @@ from sqlalchemy.orm import Session
 from backend.app import flags
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, PastPeriodAnswers, Place, ReportCost, User, now
+from backend.app.once import refill
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
+from backend.audience import Filter
 from backend.findings import build
 from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import LLMNarrator
 from backend.narrator.schema import Person
-from backend.narrator.validator import validate
+from backend.narrator.validator import drop_wrong_statements, validate
 from engine import BirthInput, compute_chart
+from engine.audience import reader_of
 from engine.transits import compute_transits
 
 log = logging.getLogger(__name__)
@@ -55,6 +58,7 @@ def person_of(data: KundliRequest) -> Person:
         private_name=data.name, private_places=(data.birth.place_name,),
         **data.karma.model_dump(exclude={"track"}),
         track=data.karma.track_input(),
+        life=data.complete,
     )
 
 
@@ -118,7 +122,9 @@ def narrate(db: Session, kundli: Kundli) -> None:
         # the library is fixed text, so this is a programming error worth seeing
         log.error("rules narration failed validation: %s", list(problems))
     name, usage, replaced = rules.name, [], []
-    if polisher := make_narrator():
+    minor = reader_of(data.birth.birth_date, report.as_of).minor
+    # a child's report is the rules text: nothing about a child is sent to a model
+    if polisher := None if minor else make_narrator():
         person.private_places += local_names(db, data.birth)
         try:
             narration = polisher.narrate(chart, transits, report, person, data.lang, fallback=rules)
@@ -127,6 +133,8 @@ def narrate(db: Session, kundli: Kundli) -> None:
         else:
             analysis, usage, replaced = narration.analysis, narration.usage, narration.replaced_sections
             name = polisher.name
+    if dropped := drop_wrong_statements(analysis, result["part1"], data.lang, chart, transits, report, person):
+        log.error("sentences the chart does not bear out were taken out: %s", dropped)
     models = usage_by_model(usage, get_settings().usd_inr)
     for row in models:
         db.add(ReportCost(kundli_id=kundli.id, **row))
@@ -142,12 +150,19 @@ def choose_topic(db: Session, kundli: Kundli, number: int, topic: str) -> None:
     data = KundliRequest(**decrypt(kundli.input_enc))
     data.questions[number - 1].topic = topic
     result = decrypt(kundli.result_enc)
-    chart, _, report = compute(data.birth, date.fromisoformat(result["as_of"]))
-    sid = f"question_{number}"
-    section = RulesNarrator().narrate(chart, report, person_of(data), data.lang, only=[sid]).sections[0]
-    result["analysis"]["sections"] = [
-        section.model_dump() if s["id"] == sid else s for s in result["analysis"]["sections"]
-    ]
+    chart, transits, report = compute(data.birth, date.fromisoformat(result["as_of"]))
+    sid, person = f"question_{number}", person_of(data)
+    questions = [s["id"] for s in result["analysis"]["sections"] if s["id"].startswith("question_")]
+    composed = []
+    for one in dict.fromkeys([sid, *questions]):
+        answer = RulesNarrator().narrate(chart, report, person, data.lang, only=[one])
+        if dropped := drop_wrong_statements(answer, None, data.lang, chart, transits, report, person):
+            log.error("sentences the chart does not bear out were taken out: %s", dropped)
+        composed += [s.model_dump() for s in answer.sections]
+    new = {s["id"]: s for s in composed if s["id"] == sid}
+    result["analysis"]["sections"] = [new.get(s["id"], s) for s in result["analysis"]["sections"]]
+    fit = Filter(reader_of(chart.birth.birth_date, report.as_of, person.life, person.activity), data.lang)
+    refill(result["analysis"]["sections"], composed, data.lang, fit.card)  # what the replaced answer had said first
     karma_cards.compact_document(result["part1"], result["analysis"]["sections"], data.lang)
     kundli.input_enc = encrypt(data.model_dump(mode="json"))
     kundli.result_enc = encrypt(result)

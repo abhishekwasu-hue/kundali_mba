@@ -81,3 +81,23 @@ def test_pdf_contents_links_pages_and_heads():
     # the head of the long table is printed again on every page it runs onto
     assert len(pages_with("REPEATED")) >= 3
     assert len(texts) >= len(document["sections"])
+
+
+def test_the_name_of_a_side_is_not_left_alone_at_the_foot_of_a_page():
+    rule = {"type": "rule", "text": "A long reason that fills its card. " * 25, "rule_ids": ["r.1"], "source": "S",
+            "polarity": "care"}  # fmt: skip
+    claim = {"type": "claim", "title": "Verdict", "status": "partly", "label": "Mixed", "against": [rule], "net": "Net"}
+    sections = [
+        {"id": f"s{n}", "title": f"T{n}", "intro": [],
+         "blocks": [*({"type": "note", "text": "Filler line"} for _ in range(n)), claim]}
+        for n in range(26, 42)
+    ]  # fmt: skip
+    document = sample() | {"lang": "en", "sections": sections}
+    side = i18n.t("dpWeakens", "en")
+    seen = 0
+    for page in PdfReader(io.BytesIO(render_pdf(document))).pages:
+        text = page.extract_text()
+        if side in text.split("\n"):
+            seen += 1
+            assert text.index("A long reason") > text.index(side)
+    assert seen == len(sections)

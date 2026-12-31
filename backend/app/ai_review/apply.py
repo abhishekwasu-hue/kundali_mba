@@ -10,7 +10,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from backend.app.ai_review.digest import Digest, set_at
+from backend.app.ai_review.digest import SKIP, Digest
+from backend.app.once import sentences
 from backend.narrator.redact import plain
 from backend.narrator.validator import word_list
 
@@ -127,6 +128,32 @@ def refusal(before: str, after: str, lang: str) -> str:
     return ""
 
 
+def _pairs(before: str, after: str) -> list[tuple[str, str]]:
+    """The changed sentences: what was read may be only part of the stored text, which holds the repeats too."""
+    old, new = sentences(before), sentences(after)
+    if len(old) != len(new):
+        return [(before, after)]
+    return [(a, b) for a, b in zip(old, new, strict=True) if a != b]
+
+
+def replace(node, before: str, after: str) -> int:
+    """Changes the text wherever the document says it, in place. How many texts were changed."""
+    changed = 0
+    for key, value in list(node.items() if isinstance(node, dict) else enumerate(node)):
+        if isinstance(node, dict) and key in SKIP:
+            continue
+        if isinstance(value, dict | list):
+            changed += replace(value, before, after)
+        elif isinstance(value, str):
+            new = value
+            for old, better in _pairs(before, after):
+                new = new.replace(old, better)
+            if new != value:
+                node[key] = new
+                changed += 1
+    return changed
+
+
 def apply(document: dict, given: Digest, answers: list[Answer], lang: str) -> tuple[dict, list[dict]]:
     """The document with the usable edits, and every item with what became of it."""
     result, by_number, items = deepcopy(document), {x.number: x for x in given.lines}, []
@@ -146,8 +173,9 @@ def apply(document: dict, given: Digest, answers: list[Answer], lang: str) -> tu
         if why:
             item["outcome"] = f"refused: {why}"
             continue
+        if not replace(result, line.text, item["after"]):
+            item["outcome"] = "refused: not found"
+            continue
         done.add(line.number)
-        for path in line.paths:
-            set_at(result, path, item["after"])
         item["outcome"] = "used"
     return result, items

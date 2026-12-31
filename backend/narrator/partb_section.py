@@ -15,6 +15,7 @@ from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, planet_strength
 from backend.findings.windows import window_horizon
+from backend.i18n.inflect import fill
 from backend.narrator import depth_section, guidance
 from backend.narrator.composer import _Composer, capital, fingerprint, window_text
 from backend.narrator.qa import Facts
@@ -51,13 +52,14 @@ class _Writer:
         self.chart, self.report, self.lang, self.b = chart, report, lang, partb
         self.today = report.as_of
         self.trace: Trace | None = None
+        self.person = Person(first_name="-")
 
     def say(self, *path, **values) -> str:
         node = phrases()
         for key in path:
             node = node[key]
         text = node[self.lang]
-        return text.format(**values) if values else text
+        return fill(text, self.lang, **values) if values else text
 
     def p(self, planet: str) -> str:
         return i18n.planet(planet, self.lang)
@@ -88,9 +90,11 @@ class _Writer:
     def next_window(self) -> tuple[str, str, str] | None:
         """(phrase, matter, printed dates) of the earliest favourable window of the areas, from the one window
         function. A window that has already begun is never introduced as the next one."""
-        writer = _Composer(self.chart, self.report, Person(first_name="-"), self.lang)
+        writer = _Composer(self.chart, self.report, self.person, self.lang)
         found = []
         for order, kind in enumerate(SUMMARY_MATTERS):
+            if kind == "marriage" and not (writer.reader.may_marry or writer.reader.married):
+                continue  # not raised unasked
             if ahead := [t for t in writer.type_windows(kind)[0] if t.end > self.today]:
                 first = min(ahead, key=lambda t: (t.start, t.end))
                 found.append((max(first.start, self.today), order, kind, first))
@@ -116,7 +120,7 @@ class _Writer:
         meaning = meaning[:1].lower() + meaning[1:] if self.lang == "en" else meaning
         text = phrases()["summary"]["strength"][i][self.lang]
         h = i18n.house(house, self.lang)
-        return self.placed(lord_of(self.chart, house), text.format(h=h, meaning=meaning))
+        return self.placed(lord_of(self.chart, house), fill(text, self.lang, h=h, meaning=meaning))
 
     def birth_line(self) -> str:
         """Without a birth time only what holds all day is named, as in the panchang table below it."""
@@ -167,7 +171,7 @@ class _Writer:
         that placement in brackets."""
         house = guidance.ACTION_HOUSES[area]
         lord, placed, found, text = guidance.house_step(self.chart, house, self.lang, fingerprint(self.chart))
-        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
+        reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
         line = because(text or self.say("summary", "action", area), reason, self.lang)
         if self.trace is not None:
@@ -179,7 +183,7 @@ class _Writer:
         """`text`, then where the planet it turns on stands (change order 11, S10)."""
         base = self.chart.moon_sign if self.chart.time_dependent else self.chart.houses[0].sign
         house = (self.chart.planets[planet].sign - base) % 12 + 1
-        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
+        reason = fill(depth_section.phrases()["line"]["placed_reason"][self.lang], self.lang,
             p=self.p(planet), placed=i18n.house(house, self.lang))  # fmt: skip
         line = because(text, reason, self.lang)
         if self.trace is not None:
@@ -483,10 +487,12 @@ INTERPRETIVE = ("summary", "birth_time", "vargas", "doshas", "dasha_life")
 
 def build(
     chart: Chart, report: Report, lang: str, yoga_rows: list[dict], source, vastu: bool = False,
-    trace: Trace | None = None,
+    trace: Trace | None = None, person: Person | None = None,
 ) -> dict:  # fmt: skip
-    """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place."""
+    """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place. `person`: whose age
+    and family decide which matters are dated."""
     writer = _Writer(chart, report, lang, compute_part_b(chart, report.as_of))
+    writer.person = person or writer.person
     writer.trace = trace
     writer.yoga_rows(yoga_rows, source)
     blocks = [writer.summary(), writer.birth_time(), writer.panchang(), writer.houses(), writer.vargas(),

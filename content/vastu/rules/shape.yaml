@@ -133,7 +133,7 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.shape_cut_sw
-  basis: {text: brihat_samhita, chapter: 53, verse: '68', page: 35, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.68', says: {mr: संस्कृत पाठात पाय आहेत; १८८४ च्या इंग्रजीत इंद्रिये, hi: संस्कृत
+  basis: {text: brihat_samhita, chapter: 53, verse: '68', page: 35, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.68', says: {mr: संस्कृत पाठात पाय आहेत; १८८४च्या इंग्रजीत इंद्रिये, hi: संस्कृत
         पाठ में पैर हैं; १८८४ की अंग्रेज़ी में इंद्रियाँ, en: the Sanskrit reads feet; the 1884 English has senses},
         verified: true}]}
   source_type: classical

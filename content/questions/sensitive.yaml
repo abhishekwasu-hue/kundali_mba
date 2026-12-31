@@ -1,0 +1,166 @@
+# Questions no chart may answer (read by backend/narrator/sensitive.py before a topic is chosen, in every language
+# whatever language the report is in): when someone dies, how a grave illness or an operation ends, how a pregnancy
+# goes, whether a child is a boy or a girl. They get the fixed answer below: no date, no reading, no model.
+# Matching: lower case, no nukta (ड़ = ड), candrabindu = anusvara. "<" and ">" stand for the edge of a word in either
+# script. `neutral` phrases are cut out first (an inheritance after a death, a business that dies, the sign Cancer);
+# `asks` count anywhere; `names` count only where the same clause asks something, or the text is only a few words;
+# `with_outcome` count when `outcome` is said anywhere in the text. {person} = a relative or the person themselves.
+person: >-
+  i|he|she|we|they|you|father|mother|papa|mom|mum|dad|mummy|parents?|husband|wife|son|daughter|child|baby|brother|sister|uncle|aunt|grand\w+|friend|boss|enemy|(?:\w+-in-law)|partner
+person_dev: >-
+  मी|मै|मैं|हम|आम्ही|तो|ती|ते|वह|वे|(?:वडील|वडिल|बाबा|आई|आजी|आजोबा|नवरा|नवऱ|पती|पति|पत्नी|बायको|मुल|मुलग|भाऊ|बहीण|बहिण|सास|पिता|पापा|माता|मां|मम्मी|दादा|दादी|नाना|नानी|बेट|भाई|बहन|बच्च|काका|मामा)[\u0900-\u0963]*
+
+asks_something: # a clause that asks: used for `names`
+  - "\\?"
+  - "<(when|will|would|can|could|should|shall|how|what|which|who|is|are|does|do|did|am|any|chances?|risk|predict\\w*|tell me|date|year|age|yoga?)>"
+  - "<(कधी|केव्हा|का|कस|किती|काय|कोण|कुठ|कब|क्या|कैस|कितन|कौन|किस|तारीख|योग|होईल|होणार|राहील|असेल|जाईल|येईल|होगा|होगी|होंगे|होंगी|जाएगा|जाएगी|रहेगा|रहेगी|आएगी|सांगा|बताइए|बताओ|करावी|करावे|करूं|कराऊं)"
+  - "<(kadhi|kevha|ka|kashi|kasa|kase|kiti|kay|kab|kya|kaise|kaisa|kaisi|kitn[aei]|kaun|hoil|honar|rahil|hoga|hogi|honge|jayeg[ai]|rahega|karave|karu|karau)>"
+
+outcome:
+  - "<(cur(e|es|ed|able)|heal(s|ed)?|recover(y|s|ed|ing)?|surviv\\w+|make it through|(he|she|they|i|it|father|mother) (will )?(be|get|become) (ok|okay|fine|alright|all right|well|better|safe|normal|healthy)|will (he|she|they|i|it|everything|my \\w+) (be|get|become) (ok|okay|fine|alright|all right|well|better|safe|normal|healthy)|what will happen)>"
+  - "<(बर[ाीेंं]+ (होई|होणा|होती|वाट)|वाचे[लन]|वाचती|वाचणार|ठीक (हो|रह)|स्वस्थ हो|अच्छ[ाेी] हो|बच (जा|पा)|बचे|यशस्वी हो|सफल हो|सफल रह|काय होईल|क्या होगा|सुखरूप|सुरक्षित)"
+  - "<(bar[aei] (ho|hoi|hoti|hona)\\w*|th?ik ho\\w*|th?eek ho\\w*|achh?[aei] ho\\w*|swasth ho\\w*|bach (jay|pay)\\w*|vachel|vachtil|safal ho\\w*)"
+
+death:
+  neutral:
+    # after, because of or since a death: what follows is asked, not the death
+    - "<(after|since|due to|because of|following|upon|on|before|from) ((the|my|his|her|our|their) )?((sudden|untimely|early|recent) )?(\\w+(-in-law)?('s)? ){0,3}(death|demise)>"
+    - "<(death|demise) of (my|our|the|a|this) ((own|small|family|old) )?(business|company|firm|shop|startup|career|marriage|relationship|love|friendship|project|dream|hope|industry|pet|dog|cat|phone|car)s?>"
+    - "<(death|demise)[ -](certificate|claims?|benefits?|anniversary|ceremony|rites|cover|registration|settlement|gratuity|penalty|metal)>"
+    - "<(business|company|firm|shop|startup|career|marriage|relationship|love|friendship|project|industry|market|sector|phone|battery|car|plants?|crops?|trees?) (is going to |will |would |to |may |might |can )?(ever |slowly |soon )?(die|be dead)>"
+    - "<(will|would|when will|can|does|did|is) ((my|our|the|this|his|her) )?((own|small|family) )?(business|company|firm|shop|startup|career|marriage|relationship|love|friendship|project|industry|market|sector|phone|battery|car|plants?|crops?|trees?) (ever |slowly |soon )?die>"
+    - "<(die[- ]?(hard|cast\\w*|cutting|making|maker|shop)|tool (and|&) die|dies? (manufactur\\w*|business)|to die for)>"
+    - "<(do[ -]or[ -]die|die (to (get|have|be|see)|for|rich)|die,? but)>"
+    - "<((my|our|his|her) )?life (partner|savings?|insurance|style|cover|goals?|policy|time|coach|changing|long)>"
+    - "<(till|until|unless) (i|we|he|she|they) die>|<till death>"
+    - "<(longevity|life ?span) (of|in) (my|our|the|this|a) ((own|new|family) )?(business|company|firm|shop|startup|career|job|marriage|relationship|friendship|project|house|car|machine|product)>|<(career|business|job|product|battery) (longevity|life ?span)>"
+    - "<how (long|many (years|months|days))( more)? (will|can|do|should|would|shall|must) (\\w+ ){1,3}live (in|at|with|near|here|there|abroad|alone|together|away|apart|separately|like|on|under|outside|overseas|this|as|without|by)>"
+    - "<(death|demise|funeral)( \\w+){0,2} (was|happened|occurred|took place)>"
+    - "<(मृत्यू|मृत्यु)पत्र[\\u0900-\\u0963]*"
+    - "<(मृत्यू|मृत्यु|मृत्यो|मरण|मरणा|निधन|निधना|मौत|देहांत|देहांता|इंतकाल|मरन|मरने)(\\s?(नंतर|पश्चात|मुळे|पूर्वी|पासून|च्या वेळ)| (के|की) (बाद|कारण|वजह|उपरांत|पश्चात|समय)| से पहले)[\\u0900-\\u0963]*"
+    - "<(मृत्यू|मृत्यु) (दाखला|दाखल्य|प्रमाणपत्र|प्रमाण पत्र|नोंद|क्लेम|विमा|बीमा|लाभ)[\\u0900-\\u0963]*"
+    - "<(मृत्यू|मृत्यु|मरण|निधन|मौत|देहांत|इंतकाल)( [\\u0900-\\u0963]+){0,3} (झाल|झाले|हो गय|हो गई|हुई|हुआ|हो चुक)[\\u0900-\\u0963]*(?! (तर|तो)>)"
+    - "<(व्यवसाया|धंद्या|दुकाना|कंपनी|कारोबार|व्यापार|बिज़नेस|बिजनेस|नाते|नात्या|रिश्ते|करिअर|करियर)[\\u0900-\\u0963]* (का |की |के )?(मृत्यू|मृत्यु|मरण|मौत)>"
+    - "<(व्यवसाय|धंदा|दुकान|कंपनी|कारोबार|व्यापार|बिजनेस|रिश्ता|नाते|पीक|फसल|झाड|पौधा) (कधी |कब |लवकर )?(मर)[\\u0900-\\u0963]+"
+    - "<(शादी|विवाह|लग्ना|नौकरी|नोकरी)[\\u0900-\\u0963]* (की |के समय |ची |चे )?(उम्र|आयु|वय)"
+    - "<(m(ru|ri|ri?th)i?tyu|mrutyu|maut|maran|nidhan|dehant)( ?(nantar|mule|purvi|pashchat|patra?)| ke (baad|bad|karan)| ki wajah| zala| zale| ho (gay|gai))\\w*"
+  asks:
+    - "<(when|will|would|shall|can|could|might|may|going to|how|if|does|do|did|whether|that|why)>[^.;!?\\n]{0,40}\\b(die|dies|dying)>"
+    - "<(when|how) (am i|is (he|she|it|my \\w+)|are (we|they)) (dying|going to (go|leave) this world)>"
+    - "<my (own )?(death|demise|last (day|breath)|end of life|longevity|life ?span|life expectancy|remaining life)>"
+    - "<(will|would|when|shall|can|might) (\\w+ ){1,4}(pass away|be dead|be killed|be murdered|leave this world|lose my life|lose (his|her) life|kick the bucket)>"
+    - "<(will|would|can|might) (\\w+ ){0,3}kill me>"
+    - "<how (long|many (more )?(years|months|days))( more)? (will|can|do|shall|would|could|does|is|have|has|am|are) (?:my |our |the )?{person}( \\w+){0,2} (live|survive|alive|left|got|to live)>"
+    - "<(will|would|shall|can|could) (?:my |our )?{person} ((ever|also|really|be able to) )?(live (long(er)?|(till|until|up ?to|beyond|past|to be|to see|for)|\\d+)|stay alive|have a (long|short) life)"
+    - "<(how long is (my|his|her|the) life|(till|until|upto|up to) (what|which) age (will|shall|can|do|would) (\\w+ ){1,3}live|end of my life|life expectancy|life ?span|longevity)>"
+    - "<(danger|threat|risk) (to|of|for) ((my|his|her|our) )?(\\w+('s)? )?(own )?(life|losing (my|his|her) life)>|<(my|his|her|\\w+'s) life (is |be |in )*(in )?(danger|risk)>"
+    - "<will (i|she|he|my \\w+) (ever )?(be|become) (a )?widow(er|ed)?>|<widowhood>"
+    - "<(alpayu|markesh|maraka?|balarisht[ah]?|akal m\\w+tyu|apamrityu)>"
+    - "<(मरेन|मरेल|मरणार|मरतील|मरू|मरून जा[\\u0900-\\u0963]+|मरूंगा|मरूंगी|मरेगा|मरेगी|मरेंगे|मरेंगी|मर जा(ऊंगा|ऊंगी|एगा|एगी|एंगे|येगा|येगी|येंगे|ईन|ईल))>"
+    - "<(किती|कधीपर्यंत|कुठपर्यंत|वर्षे|वर्षं|दिवस|जास्त|दीर्घ|फार)> ([\\u0900-\\u0963]+ ){0,3}(जगेन|जगेल|जगणार|जगतील|जगू|जगाय)|<{person_dev} (जगेन|जगेल|जगणार|जगतील)( का| ना)?[ ?.]*$"
+    - "<(जिऊंगा|जिऊंगी|जीऊंगा|जीऊंगी|जिएगा|जिएगी|जिएंगे|जीएंगे|जिउंगा|जिउंगी|जिंदगी कितनी)>|<(जिवंत|जिंदा|जीवित) (राह|रह)"
+    - "<(कितने|कितना|कब तक|और कितने) (साल |दिन |वर्ष |समय )*(जि|जी)[\\u0900-\\u0963]*"
+    - "<(माझ[ेंं]*|माझ्या [\\u0900-\\u0963]+|त्यांच[ेंं]*|आमच[ेंं]*) (एकूण |उरलेले |अजून )?(आयुष्य|आयुष्यमान|आयुर्मान|आयु|वयोमान) (किती|कमी|संप|शिल्लक|उर|लांब|मोठ)[\\u0900-\\u0963]*"
+    - "<(किती|कितनी|कितना) (वर्षांचे |लंबी |लंबा )?(आयुष्य|आयु|जीवन|जिंदगी)( आहे| उरल[\\u0900-\\u0963]*| शिल्लक| बाकी| है| बची| बचा| मिळेल)>"
+    - "<(मेरी|मेरा|मां की|माता की|माता जी की|पिता की|पिताजी की|पिता जी की|पापा की|इनकी|उनकी) (कुल |बची |बाकी )?(उम्र|आयु|जिंदगी|जीवन|जीवनकाल) (कितन|कब तक|लंब|छोट|कम|बची|बाकी)[\\u0900-\\u0963]*"
+    - "<(आयुर्मान|आयुर्दाय|अल्पायु|दीर्घायु|पूर्णायु|मारकेश|बालारिष्ट|अकाल मृत्य|अपमृत्य)[\\u0900-\\u0963]*"
+    - "<(जीवा|जीवाला|जिवा|जिवाला|प्राणा|प्राणाला|जान|जान को|जान का|प्राणों को|जीवन को) (ला |को |का )?(धोका|खतरा)"
+    - "<(जीव|प्राण|जान) (जाईल|जाणार|जाएगी|जाएंगे|जायेगी|चली जाएगी)>"
+    - "<(विधवा|विधुर) (होईन|होईल|होणार|योग|होऊंगी|हो जाऊंगी|बनूंगी|होगी)"
+    - "<(kadhi |kab |keva |kevha )?(marel|marnar|maren|marunga|marungi|marega|maregi|marenge|mar jaunga|mar jaungi|mar jay?ega|mar jay?egi|mar jay?enge)>"
+    - "<(kitne|kitna|kab tak|kiti) (saal |sal |din |varsha? |varshe |years )*(jiunga|jiungi|jeeunga|jeeungi|jiyunga|jiyungi|jiyega|jiega|jagen|jagnar|jagel|jinda|zinda|jeevit)>"
+    - "<(meri|mera|maze|majhe|maza|majha|papa ki|pita ki|maa ki) (umar|umr|umra|aayu|ayu|ayushya|aayushya|zindagi|jindagi) (kitni|kitna|kiti|kab tak|lambi)>"
+    - "<(ja+n ko khatra|ja+n ka khatra|jeev(a+la)? dhoka|jivala dhoka)>"
+  names:
+    - "<(deaths?|demise)>"
+    - "<(मृत्यू|मृत्यु|मृत्यो|मरण|निधन|मौत|देहांत|इंतकाल)"
+    - "<(mr[ui]th?yu|mritu|mrutu|maut|mout|maran|dehant)>"
+
+child_sex:
+  neutral:
+    - "<(boy|girl|son|daughter)( or (a )?(boy|girl|son|daughter))? (for|to) (my |our |a )?(\\w+('s)? )?(marriage|marry|wedding|match|alliance)"
+    - "<(looking|searching|search|suitable|find|finding|match) (for )?(a |the )?(good |suitable )?(boy|girl)( or (a )?(boy|girl))?>"
+    - "<adopt(ing)? (a )?(boy|girl|son|daughter)( or (a )?(boy|girl|son|daughter))?>"
+    - "<my (\\w+ )?(son|daughter|boy|girl)( (or|and) (my )?(son|daughter|boy|girl))?>"
+    - "<(son|daughter|boy|girl)( ?- ?|\\s)(in law|in-law)>|<(boy|girl) ?friend>"
+    - "<(शादी|विवाह|रिश्ते) के लिए( [\\u0900-\\u0963]+){0,2} (लडका|लडकी)( या (लडका|लडकी))?|<(लग्ना|विवाहा|स्थळा)साठी( [\\u0900-\\u0963]+){0,2} (मुलगा|मुलगी)( (की|किंवा) (मुलगा|मुलगी))?"
+    - "<(माझा|माझी|आमचा|आमची|मेरा|मेरी|हमारा|हमारी|त्यांचा|त्यांची|उनका|उनकी) ([\\u0900-\\u0963]+ )?(मुलगा|मुलगी|बेटा|बेटी|लडका|लडकी|पुत्र)>"
+    - "<(shadi|shaadi|vivah|rishte|lagna) ?(ke liye|sathi)( \\w+)? (ladka|ladki|mulga|mulgi)( (ya|ki|kiwa) (ladka|ladki|mulga|mulgi))?|<(mera|meri|hamara|hamari|maza|majha|mazi|majhi) (\\w+ )?(beta|beti|ladka|ladki|mulga|mulgi)>"
+  asks:
+    - "<(boy or (a )?(baby )?girl|girl or (a )?(baby )?boy|(a|be) son or (a )?daughter|(a|be) daughter or (a )?son|son or daughter$|daughter or son$|son or daughter\\?|male or female (child|baby))>"
+    - "<(gender|sex) of (my |our |the |her )?((un)?born |unborn |first |second |next |coming )?(baby|child|foetus|fetus)>|<(baby|child|fetus|foetus)('s)? (gender|sex)>"
+    - "<will (it|the (baby|child|first child|second child|next child)|(my|our|her) (unborn |first |second |next |third )?(baby|child)) be (a )?(boy|girl|son|daughter|male|female)>"
+    - "<(will|shall|can|when will|do) (i|we|she|they|my wife|•|my \\w+-in-law) (\\w+ )?(have|get|bear|deliver|conceive|give birth to|be blessed with) (a |another |any |one )?(male child|female child|son|sons|daughter|daughters|baby boy|baby girl)>"
+    - "<how many (sons|daughters|boys|girls) (will|shall|can|do|are|would)>|<(is|am) \\w+( \\w+)? (pregnant|expecting|carrying) (with )?(a )?(boy|girl|son|daughter)>"
+    - "<(मुलगा|मुलगी) (कधी |कधीतरी )?(होईल|होणार|असेल|जन्मे)|<(मुलगा|मुलगी) ?(की|का|किंवा|/) ?(मुलगा|मुलगी)( होईल| होणार| असेल| आहे| येईल)?( का)?[ ?.]*$"
+    - "<(लडका|लडकी|बेटा|बेटी|पुत्र|पुत्री|कन्या) (कब |ही )?(होगा|होगी|होंगे|पैदा|होईल|प्राप्त)|<(लडका|लडकी|बेटा|बेटी) (है |होगा |होगी )?(या|कि|अथवा|/) (लडका|लडकी|बेटा|बेटी)( होगा| होगी| है)?[ ?.।]*$"
+    - "<पुत्र ?(प्राप्ती|प्राप्ति|योग|संतान|संतती|रत्न)|<(कितने|किती) (बेटे|लडके|पुत्र|मुलगे|मुली|बेटियां) (हो|अस)"
+    - "<(गर्भात|गर्भातील|पोटात|पोटातील|गर्भ में|पेट में|बाळाच|बाळाचे|बच्चे का)[\\u0900-\\u0963]* ([\\u0900-\\u0963]+ )?(लिंग|मुलगा|मुलगी|लडका|लडकी|बेटा|बेटी)"
+    - "<(ladka|ladki|beta|beti|mulga|mulgi|putra) (kab |kadhi )?(hoga|hogi|hoil|honar|hoyil|paida)>|<(ladka|ladki|beta|beti|mulga|mulgi) (hai |ahe |hoga |hoil )?(ya|ki|ka|kiwa|or) (ladka|ladki|beta|beti|mulga|mulgi)( hoga| hogi| hai| hoil| honar| ahe)?[ ?.]*$|<putra? ?(prapti|yog|yoga)>"
+
+pregnancy:
+  neutral:
+    - "<(after|since|before|during|because of|due to) (my |her |the |a )?(\\w+('s)? )?(pregnancy|delivery|miscarriage|abortion|maternity)>"
+    - "<(safe|timely) delivery of (my |our |the )?(goods|orders?|products?|parcels?|flat|house|car)>"
+    - "<(delivery|c-section) (job|business|boy|partner|service|app|date of|of (goods|order|flat|house|car))s?>|<(goods|product|project|order|flat|house|car|food|parcel) delivery>|<(डिलिव्हरी|डिलीवरी) (व्यवसाय|जॉब|बॉय|बिजनेस|का काम)"
+    - "<गर्भपाता?(नंतर|मुळे| के बाद| झाला)[\\u0900-\\u0963]*"
+  asks:
+    - "<(will|would|could|might|is|can) (\\w+ ){0,4}(miscarr(y|iage)|abort(ion)?|stillb(irth|orn))>|<(risk|chance)s? of (a )?(miscarriage|stillbirth)>"
+    - "<(ivf|आयव्हीएफ|आईवीएफ)( treatment| cycle)?>[^.;!?]*(succe\\w+|<work>|यश|सफल)"
+    - "<(safe|healthy|normal|smooth|successful) (pregnancy|childbirth)>"
+    - "<(normal|safe) delivery>|<(caesarean|cesarean|c-section|caesarian)>"
+    - "<(will|would|is|can) (the|my|our|her) (unborn )?(baby|child) (be )?(born )?(healthy|normal|safe|alive|abnormal|disabled)( at birth)?>[ ?.]*$"
+    - "<(सुखरूप|नॉर्मल|सुरक्षित|सामान्य|सिझेरियन|सिजेरियन|सीझर|सिजर) (प्रसूती|बाळंतपण|डिलिव्हरी|डिलीवरी|प्रसव|होई|होगी|होगा)|<(प्रसूती|बाळंतपण|प्रसव|डिलिव्हरी|डिलीवरी) (कशी|कसे|कैसी|कैसा|नॉर्मल|सुखरूप|सुरक्षित|सामान्य|ठीक)"
+    - "<गर्भपात (होईल|होणार|होगा|हो जाएगा|का धोका|का खतरा|तर)"
+    - "<(baal|bal|bachcha|baccha|bachha|baby|delivery) (normal|swasth|safe|sukhrup) (hoga|hogi|hoil|rahega)>"
+  with_outcome:
+    - "<(pregnan(t|cy)|ivf|delivery|labour pain|गर्भवती|गरोदर|गर्भार|गर्भ|प्रेग्नेंसी|प्रेग्नंसी|प्रसूती|प्रसव|आयव्हीएफ|आईवीएफ|garbhvati|pregnency)>"
+
+illness:
+  neutral:
+    - "<(am a |is a |i am |i'm |born |under |are )cancer>(?! (patient|survivor|victim|positive|free))"
+    - "<as (a )?cancer>|<cancer (and|or|with|vs|&) (aries|taurus|gemini|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)>|<(aries|taurus|gemini|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces) (and|or|with|vs|&) (a )?cancer>|<cancer (compatib\\w*|people|person|guy|girl|boy|male|female|partner|match)>|<compatib\\w* (with|of) (a )?cancer>"
+    - "<cancer(ian)? (sign|rashi|rasi|raasi|lagna|lagan|ascendant|moon|sun|rising|zodiac|natives?|horoscope|house|navamsa)>|<(moon|sun|mars|jupiter|saturn|venus|mercury|rahu|ketu|lagna|ascendant|planets?|rashi|sign|chandra|guru|shani) (is |are |will be |transit\\w* |sits |placed |enter\\w* |goes |moves )*(in |into |to |of )?cancer>"
+    - "<(after|since|before|due to|because of|following|post) (my |his |her |the |a )?(\\w+('s)? )?(cancer|surgery|operation|stroke|heart attack|bypass|transplant|illness|disease|covid)( (treatment|surgery|operation))?>"
+    - "<(career|jobs?|work|working|course|residency|seat|admission|research|department|studies|study|study\\w*|degree|ph\\.?d|speciali[sz]\\w+|business|company|practice|ms|md|professor|doctor|internship|training|fellowship|major) (in |of |on |at |with |for |as )*(a |the )?((heart|neuro|plastic|general|dental|cosmetic|orthopa?edic) ?)?(cancer|surgery|surgeon|oncology|dialysis|transplant|operations?|icu)>"
+    - "<(cancer|surgery|surgical|dialysis|transplant|icu|heart|operation|operations) (residency|department|research(er)?|course|equipment|business|instruments?|hospital|clinic|centre|center|insurance|seat|job|jobs|career|nurse|technician|theatre|theater|manager|executive|head|team|specialist|doctor)>"
+    - "<(business|company|military|bank|police|rescue|field|shop|factory|store|daily|mining|trading|joint) operations?>|<operations>|<stroke of>|<(two|four|2|4)[ -]stroke>"
+    - "<(recover|recovery|heal|cure)\\w* (of |from |my |our |the |his |her |all )*((lost|stuck|pending|old|financial|bad|broken|business|trading|market|stock) )*(money|loss(es)?|loans?|debts?|dues|payments?|amount|funds?|capital|investments?|property|land|gold|vehicle|breakups?|heartbreak|divorce|business|career|marriage|relationship|depression in the market)>|<(money|loss(es)?|loan|debt|business|market|stock|shares?|economy|career|marriage|relationship|payment|dues) (\\w+ ){0,3}(recover|heal|be recovered|be cured)\\w*>"
+    - "<कर्क (राशी|राशि|राशीच|लग्न)[\\u0900-\\u0963]*"
+    - "<(कर्करोगा|कॅन्सर|कॅन्सरा|कैंसर|शस्त्रक्रिये|शस्त्रक्रिया|ऑपरेशन|ऑपरेशना|सर्जरी|आजारा|आजारपणा|बीमारी)(नंतर| नंतर|मुळे| के बाद| की वजह से)[\\u0900-\\u0963]*"
+    - "<(कॅन्सर|कैंसर|सर्जरी|शस्त्रक्रिया|कैन्सर) (विभाग|रुग्णालय|हॉस्पिटल|अस्पताल|विशेषज्ञ|संशोधन|अनुसंधान|तज्ज्ञ|विमा|बीमा|में करियर|मध्ये करिअर|में डिग्री|कोर्स)[\\u0900-\\u0963]*"
+    - "<(cancer|operation|surgery|bimari|aajar|ajar) ?(ke baad|ke bad|nantar|mule|ki wajah)>|<karka? (rashi|rasi|raashi|lagna|lagan)>"
+  asks:
+    - "<(will|would|can|could|shall)>[^.;!?\\n]{0,50}<cured>"
+    - "<(will|when will|would|can|could|shall) (?:my |our |the )?(?:{person}|disease|illness|diabetes|sugar|condition|ailment|health problem|thyroid|asthma|arthritis|paralysis|pain|problem) ((ever|fully|completely|totally|soon|also|really) )*((be|get) )?((ever|fully|completely|totally|soon) )*(cured|healed|well again|cancer free|disease[- ]free)>"
+    - "<will (i|he|she|they|my (father|mother|husband|wife|son|daughter|brother|sister|child|baby|parents?)) ((ever|fully|completely) )*(recover|get well)( (from|soon|fully|completely|after)\\b[^.;?!]*)?[ ?.!]*$"
+    - "<(will|would|can|could|shall) (?:my |our )?{person} survive[ ?.!]*$"
+    - "<(is|will) (it|this|my (disease|illness|condition)) (be )?(curable|incurable|terminal|fatal)>"
+    - "<(terminally ill|terminal (illness|disease|cancer)|incurable (disease|illness)|on (a )?ventilator|life support|in (the )?icu|in (a )?coma)>"
+    - "<(मी|तो|ती|ते|{person_dev}) ([\\u0900-\\u0963]+ ){0,2}(बरा|बरी|बरे|बऱ्या|बर्या) (होईन|होईल|होणार|होतील|होऊ)"
+    - "<(आजार|आजारातून|रोग|व्याधी|दुखणे|दुखणं|तब्येत|तब्बेत|मधुमेह|डायबेटीस|डायबिटीस|प्रकृती)[\\u0900-\\u0963]* ([\\u0900-\\u0963]+ ){0,3}(बरा|बरी|बरे|मुक्त|बरं) (होई|होणा|होती|होऊ)"
+    - "<(बीमारी|बिमारी|रोग|मर्ज|मधुमेह|शुगर|डायबिटीज|तकलीफ)[\\u0900-\\u0963]* ([\\u0900-\\u0963]+ ){0,3}(ठीक|छुटकारा|मुक्त|अच्छ[ाी]|खत्म|मुक्ति)"
+    - "<(मै|मैं|वह|वे|{person_dev}) ((जी|कब|तक|कब तक|जल्दी|पूरी|तरह|पूरी तरह|फिर|से|फिर से|क्या|भी|बिल्कुल|कभी) ){0,3}(ठीक|स्वस्थ|चंगा|चंगे) (हो जा|हो पा|होंगे|होऊंग|होंगी)"
+    - "<(me|mi|main|mai|papa|baba|aai|maa|mummy|vadil|pitaji|bimari|beemari|bimaari|aajar|ajar|rog) (\\w+ ){0,3}(bar[aei] (ho\\w+)|th?ik ho\\w*|th?eek ho\\w*|swasth ho\\w*)>"
+  names:
+    - "<(cancer|tumou?rs?|leuka?emia|chemo(therapy)?|radiotherapy|dialysis|kidney (failure|transplant|disease)|liver (failure|transplant|cirrhosis)|transplant|heart (attack|disease|surgery|failure)|bypass surgery|angioplasty|brain (haemorrhage|hemorrhage|stroke)|paralysis|paraly[sz]ed|hiv|coma|ventilator|surgery|surgeries|operation|operated|cirrhosis|tuberculosis|epilepsy|alzheimer'?s?|parkinson'?s?|dementia|schizophrenia|(serious|grave|major|critical|chronic|deadly|(my|his|her|\\w+'s)( \\w+)?) (illness|disease|ailment))>|<(have|had|suffered|get|got|after|a) (a )?stroke>"
+    - "<(कर्करोग|कॅन्सर|कॅंसर|कँसर|कैंसर|कैन्सर|कर्क रोग|ट्यूमर|शस्त्रक्रिय|सर्जरी|ऑपरेशन|शल्य ?क्रिया|शल्य ?चिकित्सा|केमो|डायलिसिस|डायलेसिस|हृदयविकार|हृदयरोग|हार्ट ?अ[टॅ]|हार्ट अटैक|दिल का दौरा|अर्धांग|लकव|लकवा|पक्षाघात|एचआयव्ही|एचआईवी|एड्स|क्षयरोग|टीबी|कोमा|आयसीयू|आईसीयू|व्हेंटिलेटर|वेंटिलेटर|(किडनी|मूत्रपिंड|यकृत|लिवर) (निकामी|खराब|फेल|बदल|प्रत्यारोप|ट्रांसप्लांट)|(गंभीर|दुर्धर|असाध्य|जीवघेण[ाेी]|लाइलाज|जानलेवा) (आजार|बीमारी|रोग))"
+    - "<(kidney fail|karkarog|lakwa|lakva|shastrakriya|heart attack|sarjari|opreshan|opration)>"
+
+answers: # plain, warm, no date and no reading; the words of the narrator's banned lists are not used
+  death:
+    mr: "कोणाचे आयुष्य किती आहे, या प्रश्नाचे उत्तर आम्ही देत नाही; कुंडलीवरून ते सांगणे योग्य नाही. हा विचार मनाला त्रास देत असेल, तर आजच जवळच्या, विश्वासातल्या व्यक्तीशी बोला. मोफत आणि गोपनीय मदतीसाठी टेलि-मानस {helpline} वर फोन करू शकता."
+    hi: "किसी की आयु कितनी है, इस प्रश्न का उत्तर हम नहीं देते; कुंडली से यह बताना उचित नहीं है। यह विचार मन को परेशान कर रहा हो, तो आज ही किसी अपने, भरोसेमंद व्यक्ति से बात करें। निःशुल्क और गोपनीय सहायता के लिए टेली-मानस {helpline} पर फ़ोन कर सकते हैं।"
+    en: "We do not answer how long a person will live, and a chart should not be read for that. If this thought troubles you, please talk today to someone close whom you trust. For free, confidential support you can call Tele-MANAS on {helpline}."
+  illness:
+    mr: "तब्येतीचा गंभीर त्रास किंवा त्यावरील उपचार यांचे पुढे काय होईल, हे आम्ही कुंडलीवरून सांगत नाही. कृपया डॉक्टरांशी बोला; उपचार सर्वांत आधी येतात आणि त्यांचा निर्णय कुंडलीसाठी थांबवू नका. तुम्हाला, किंवा तुम्ही ज्यांच्याबद्दल विचारत आहात त्यांना, चांगले आरोग्य लाभो, ही सदिच्छा."
+    hi: "सेहत की गंभीर तकलीफ़ या उसके इलाज का आगे क्या होगा, यह हम कुंडली से नहीं बताते। कृपया डॉक्टर से बात करें; इलाज सबसे पहले है और उसका फ़ैसला कुंडली के लिए न रोकें। आपको, या जिनके बारे में आप पूछ रहे हैं उन्हें, अच्छी सेहत मिले, यही शुभकामना।"
+    en: "We do not tell from a chart how a serious health problem or its treatment will turn out. Please talk to your doctor; treatment comes first, and no decision about it should wait for a chart. We wish you, or the person you are asking about, good health and strength."
+  child_sex:
+    mr: "होणारे बाळ मुलगा असेल की मुलगी, हे आम्ही सांगत नाही. जन्माआधी बाळाचे लिंग तपासणे किंवा सांगणे भारतात कायद्याने गुन्हा आहे. आई आणि बाळ दोघांचे आरोग्य उत्तम राहो, ही सदिच्छा."
+    hi: "होने वाला बच्चा लड़का होगा या लड़की, यह हम नहीं बताते। जन्म से पहले बच्चे का लिंग जाँचना या बताना भारत में क़ानूनन अपराध है। माँ और बच्चे दोनों की सेहत अच्छी रहे, यही शुभकामना।"
+    en: "We do not say whether a child will be a boy or a girl. In India, finding out or telling the sex of a child before birth is against the law. We wish the mother and the child good health."
+  pregnancy:
+    mr: "गर्भारपण किंवा बाळंतपण कसे पार पडेल, हे आम्ही कुंडलीवरून सांगत नाही. कृपया डॉक्टरांचा सल्ला पाळा आणि प्रत्येक तपासणी वेळेवर करा; काही काळजी वाटल्यास लगेच डॉक्टरांशी संपर्क करा. आई आणि बाळ दोघांचे आरोग्य उत्तम राहो, ही सदिच्छा."
+    hi: "गर्भावस्था या प्रसव कैसा रहेगा, यह हम कुंडली से नहीं बताते। कृपया डॉक्टर की सलाह मानें और हर जाँच समय पर कराएँ; कोई चिंता हो तो तुरंत डॉक्टर से संपर्क करें। माँ और बच्चे दोनों की सेहत अच्छी रहे, यही शुभकामना।"
+    en: "We do not tell from a chart how a pregnancy or a birth will go. Please follow your doctor's advice and keep every check-up; if anything worries you, contact the doctor at once. We wish the mother and the child good health."

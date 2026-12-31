@@ -3,7 +3,7 @@ reader, and an outline of what was calculated. Tables, charts, sources and label
 about the text."""
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from backend.narrator.redact import Private, plain, redact
 
@@ -39,7 +39,6 @@ class Line:
     number: int
     text: str  # as printed
     sent: str  # as the reviewer sees it
-    paths: list[tuple] = field(default_factory=list)  # every place it is printed
 
     @property
     def editable(self) -> bool:
@@ -53,16 +52,6 @@ class Digest:
     outline: str
 
 
-def get_at(document, path: tuple):
-    for step in path:
-        document = document[step]
-    return document
-
-
-def set_at(document, path: tuple, value: str) -> None:
-    get_at(document, path[:-1])[path[-1]] = value
-
-
 def _title(node: dict, private: Private, own: tuple[str, ...]) -> str:
     title = node.get("title") or node.get("heading") or node.get("caption") or ""
     return cover(" ".join(title.split()), private, own) if isinstance(title, str) else ""
@@ -73,23 +62,22 @@ def digest(document: dict, private: Private, own: tuple[str, ...] = (), chunk_ch
     parts: list[tuple[str, list[str]]] = [("", [])]  # (section title, its rows)
     outline: list[str] = []
 
-    def add(text: str, path: tuple) -> None:
+    def add(text: str) -> None:
         if len(text) < MIN_CHARS or not re.search(r"\s", text.strip()):
             return
         if text in lines:
-            lines[text].paths.append(path)
             return
-        line = Line(len(lines) + 1, text, cover(text, private, own), [path])
+        line = Line(len(lines) + 1, text, cover(text, private, own))
         lines[text] = line
         parts[-1][1].append(f"{line.number}|{' '.join(line.sent.split())}")
 
-    def walk(node, path: tuple, prose: bool, top: bool) -> None:
+    def walk(node, prose: bool, top: bool) -> None:
         if isinstance(node, str):
             if prose:
-                add(node, path)
+                add(node)
         elif isinstance(node, list):
-            for i, item in enumerate(node):
-                walk(item, (*path, i), prose, top)
+            for item in node:
+                walk(item, prose, top)
         elif isinstance(node, dict):
             title = _title(node, private, own)
             if top and title:
@@ -102,11 +90,11 @@ def digest(document: dict, private: Private, own: tuple[str, ...] = (), chunk_ch
                 outline.append(f"- {title} [{verdict}]")
             for key, value in node.items():
                 if key not in SKIP:
-                    walk(value, (*path, key), key in PROSE, False)
+                    walk(value, key in PROSE, False)
 
     for key, value in document.items():
         if key not in SKIP:
-            walk(value, (key,), key in PROSE, key == "sections")
+            walk(value, key in PROSE, key == "sections")
     chunks, current = [], ""
     for title, rows in parts:
         text = "\n".join(([f"# {title}"] if title else []) + _with_lines(rows))

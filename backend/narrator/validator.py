@@ -9,9 +9,13 @@ from pathlib import Path
 from backend import i18n
 from backend.findings import Report
 from backend.findings.windows import sign_changes
+from backend.narrator import promises
+from backend.narrator.facts import FactReader
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import Analysis, Person, section_ids
+from backend.narrator.sensitive import WITHHELD
 from backend.narrator.trace import sentences
+from engine.audience import edges
 from engine.models import Chart, Transits
 from engine.transits import DAYS_AHEAD, DAYS_BACK
 
@@ -71,10 +75,17 @@ class Facts:
             text = re.sub(rf"(?<!{_WORD}){re.escape(name)}(?!{_WORD})", "", text)
         return text
 
+    def written(self, text: str, person: Person) -> str:
+        """The text without the person's name and own words, which are repeated and not checked."""
+        text = self.without_name(text)
+        for own in (*(q.text for q in person.questions), person.job_title, person.goals_text):
+            text = text.replace(own, "") if own.strip() else text
+        return text
+
     def __init__(self, chart: Chart, transits: Transits, report: Report, person: Person) -> None:
         self.window = (report.as_of - timedelta(days=DAYS_BACK), report.as_of + timedelta(days=DAYS_AHEAD))
         self.names = [person.first_name]
-        dates: list[date] = [chart.birth.birth_date, report.as_of]
+        dates: list[date] = [chart.birth.birth_date, report.as_of, *edges(chart.birth.birth_date)]
         self.dasha_pairs: set[tuple[str, str]] = set()
 
         # very old birth dates run into the second 120-year cycle: allow it only as far as a report looks ahead
@@ -360,7 +371,7 @@ def karma_texts(cards: list[dict], notes: list[str] = ()) -> list[str]:
     for c in cards:
         out += [c["what"], c["why"], c["daily"], c["reduces"], *c["actions"], c["improves"], c["closing"]]
         out += [c["practice"]["text"]] if c["practice"] else []
-    return out
+    return [x for x in out if x]  # a layer said before is left out
 
 
 def _words_only(texts: list[str], lang: str) -> list[str]:
@@ -375,7 +386,7 @@ def _discipline(analysis: Analysis, lang: str) -> dict[str, list[str]]:
     seen: set[str] = set()
     tips: set[str] = set()
     for section in analysis.sections:
-        if section.id == "planets_now":
+        if section.id == "planets_now" or section.qtype == WITHHELD:  # a fixed text, which may name a helpline
             continue
         sentences = [x for p in section.paragraphs if p.kind != "basis" for x in _END.split(p.text.strip()) if x]
         problems = []
@@ -400,7 +411,7 @@ def validate(
     expected: list[str] | None = None,
 ) -> dict[str, list[str]]:  # fmt: skip
     facts = Facts(chart, transits, report, person)
-    known = set(report.by_id())
+    known, reader = set(report.by_id()), FactReader(chart, transits, lang, report.as_of)
     out: dict[str, list[str]] = {}
     present = {s.id for s in analysis.sections}
     for sid in expected or section_ids(person):
@@ -409,10 +420,8 @@ def validate(
     for section in analysis.sections:
         problems = [] if section.paragraphs else ["section is empty"]
         for paragraph in section.paragraphs:
-            text = facts.without_name(paragraph.text)
-            if facts.own_text.strip():
-                for own in (*(q.text for q in person.questions), person.job_title, person.goals_text):
-                    text = text.replace(own, "")
+            text = facts.written(paragraph.text, person)
+            problems += reader.problems(text, sky=section.id == "planets_now")
             # the planets section speaks of signs still to come; each planet's own signs are checked separately
             signs_allowed = facts.all_signs if section.id == "planets_now" else None
             problems += _check_text(text, lang, facts, signs_allowed)
@@ -432,6 +441,35 @@ def validate(
     for issue in _window_conflicts(analysis, lang):
         sid = issue.where if issue.where in present else next(iter(sorted(present)), "")
         out.setdefault(sid, []).append(f"{issue.code}: {issue.text}")
+    return out
+
+
+def drop_wrong_statements(
+    analysis: Analysis, part1: dict | None, lang: str, chart: Chart, transits: Transits, report: Report, person: Person,
+) -> list[str]:  # fmt: skip
+    """The last gate before a report is stored, whoever wrote it: a sentence that states what the chart does not hold,
+    promises an outcome or tells the reader to give up the income is taken out, in place. What stands around it stays,
+    so a report is never held back by one line. Returns what was found."""
+    facts, reader, out = Facts(chart, transits, report, person), FactReader(chart, transits, lang, report.as_of), []
+
+    def clean(text: str, sid: str) -> str:
+        sky = sid == "planets_now"
+        if not (found := reader.problems(facts.written(text, person), sky=sky)):
+            return text
+        out.extend(f"{sid}: {p}" for p in found)
+        kept = [x for x in sentences(text) if not reader.problems(facts.written(x, person), sky=sky)]
+        kept = " ".join(kept)
+        return "" if reader.problems(facts.written(kept, person), sky=sky) else kept
+
+    for section in analysis.sections:
+        for p in section.paragraphs:
+            p.text = clean(p.text, section.id)
+            p.links = [x for x in p.links if x[0] in p.text]
+        section.paragraphs = [p for p in section.paragraphs if p.text.strip()]
+    analysis.sections = [s for s in analysis.sections if s.paragraphs]
+    for block in ((part1 or {}).get("partb") or {}).get("blocks", []):
+        for part in (block, *block["groups"]):
+            part["lines"] = [x for x in (clean(line, block["id"]) for line in part["lines"]) if x]
     return out
 
 
@@ -483,7 +521,7 @@ def validate_signs(analysis: Analysis, lang: str, signs: set[int], name: str) ->
         for text in [section.title, *(x for p in section.paragraphs for x in (p.heading, p.text))]:
             if name:
                 text = re.sub(rf"(?<!{_WORD}){re.escape(name)}(?!{_WORD})", "", text)
-            problems += _check_text(text, lang, facts)
+            problems += _check_text(text, lang, facts) + promises.problems(text)
         if problems:
             out[section.id] = list(dict.fromkeys(problems))
     return out

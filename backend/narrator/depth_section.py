@@ -11,7 +11,8 @@ import yaml
 
 from backend import i18n
 from backend.findings.scoring import lord_of
-from backend.findings.windows import period_tone, tone_timeline
+from backend.findings.windows import settled, tone_timeline
+from backend.i18n.inflect import fill
 from backend.narrator import guidance, qa
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.trace import Trace
@@ -71,10 +72,8 @@ def _inline(text: str) -> str:
 def agreed(chart: Chart, row: dict, tones=()) -> dict:
     """The row's reading held against the tone the month and year plan prints for the same stretch (the dasha lords,
     Saturn over the Moon). Where the two disagree the report says "mixed", never both "favourable" and its opposite."""
-    seen = {t.tone for t in tones if t.start < row["end"] and t.end > row["start"]}
-    seen = seen or {period_tone(chart, [row["md"], row["ad"]])}
-    against = {"favourable": "prepare", "care": "support"}.get(row["verdict"])
-    return {**row, "verdict": "mixed"} if against in seen else row
+    verdict = settled(chart, tones)(row["md"], row["ad"], row["start"], row["end"], row["verdict"])
+    return {**row, "verdict": verdict}
 
 
 def question_houses(questions) -> list[int]:
@@ -93,7 +92,7 @@ class _Writer:
         for key in path:
             node = node[key]
         text = node[self.lang]
-        return text.format(**values) if values else text
+        return fill(text, self.lang, **values) if values else text
 
     def p(self, planet: str) -> str:
         return i18n.planet(planet, self.lang)
