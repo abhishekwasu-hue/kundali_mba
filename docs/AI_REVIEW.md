@@ -26,8 +26,8 @@ the buyer gets it. Off until the owner switches it on: admin web app, page "AI c
 for an API key when a product serves other people: <https://code.claude.com/docs/en/legal-and-compliance>. So Claude
 Code on the server saves nothing over the API.
 
-The most that one detailed patrika in Marathi can cost (measured on a sample, before the reports were shortened, at
-₹85 to the dollar; the real cost is lower):
+The most that one detailed patrika in Marathi can cost (measured on a sample, at ₹85 to
+the dollar):
 
 | Model | at once | in batches |
 |---|---|---|
