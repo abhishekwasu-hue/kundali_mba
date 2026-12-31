@@ -281,7 +281,7 @@ svg.mm{{width:100%;height:520px;display:block}}svg.mm foreignObject div{{font-fa
  svg.mm{{width:180mm!important}}
  #toc,#toggle,.mmbar{{display:none!important}}
  main{{margin:0;max-width:none;padding:12mm 13mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
- h2,h3,h4{{break-after:avoid;break-inside:avoid}}.ex>h3,.exam>h3{{display:block}}.ex>blockquote:not(.mr){{break-inside:auto}}h2.unit,h2.block,h2.ques{{break-before:page}}.con{{break-inside:avoid}}.kp{{break-inside:avoid}}h2.unit.first{{break-before:auto;margin-top:16px}}.key,.rev{{break-inside:avoid}}tr{{break-inside:avoid}}
+ h2,h3,h4{{break-after:avoid;break-inside:avoid}}.ex>h3,.exam>h3{{display:block}}.ex>blockquote:not(.mr){{break-inside:auto}}h2.unit,h2.block,h2.ques{{break-before:page}}pre{{break-inside:avoid}}.con{{break-inside:avoid}}.kp{{break-inside:avoid}}h2.unit.first{{break-before:auto;margin-top:16px}}.key,.rev{{break-inside:avoid}}tr{{break-inside:avoid}}
  .cover{{min-height:236mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;margin:0}}.ptoc{{break-before:page;border:0;padding:0}}blockquote,.mmwrap{{break-inside:avoid}}thead{{display:table-header-group}}
  svg.mm{{height:590px}}
  body{{line-height:1.38}} h2.plain{{margin-top:20px}} h2.unit,h2.block,h2.ques{{margin-top:0}} h3{{margin:15px 0 5px}} p{{margin:6px 0}} blockquote{{margin:6px 0;padding:5px 10px}} table{{margin:6px 0}} .card{{margin:12px 0;padding:0 12px 8px}} .dg{{margin:6px 0}} .dg img{{max-height:440px}} .mmwrap{{margin:6px 0}} ul,ol{{margin:4px 0}}

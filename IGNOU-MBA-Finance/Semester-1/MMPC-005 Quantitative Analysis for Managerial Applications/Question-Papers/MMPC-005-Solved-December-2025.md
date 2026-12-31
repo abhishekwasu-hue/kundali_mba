@@ -1,569 +1,748 @@
-# MMPC-005: Quantitative Analysis for Managerial Applications
-## Solved Question Paper – Term-End Examination, December 2025
+# MMPC-005: Quantitative Analysis for Managerial Applications — Solved Paper, December 2025
 
-**Time:** 3 Hours | **Maximum Marks:** 100 (Weightage 70%)
+*3 hours · 100 marks · Section A: any four of six (15 marks each) · Section B: compulsory, two questions (20 marks each) · calculator allowed · weightage 70%*
 
-**Note:**
-- (i) Section A has six questions, each carrying 15 marks. Attempt any **four**.
-- (ii) Section B is **compulsory** and carries 40 marks (two questions, 20 marks each).
-- (iii) Use of calculator is permissible.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> Model answers prepared from the IGNOU MMPC-005 study material (Blocks 1–4). All numerical answers were re-checked with Python. Each answer has a diagram or table you can redraw, a real-life example and a conclusion.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| 1 | Time series: components and models | U16 | Theory | 4 of 10 |
+| 2 | Frequency distribution and choice of classes | U2 | Theory | 2 of 10 |
+| 3 | Rank correlation | U14 | Numerical | 4 of 10 (this sum 3 of 10) |
+| 4 | Median and third quartile | U3 | Numerical | 3 of 10 |
+| 5 | Normal distribution, account balances | U7 | Numerical | 6 of 10 (this sum 1 of 10) |
+| 6 (a) | Precautions in use of secondary data | U1 | Short note | 2 of 10 |
+| 6 (b) | Relative skewness | U4 | Short note | 4 of 10 |
+| 6 (c) | Cluster sampling | U9 | Short note | 3 of 10 |
+| 6 (d) | Mode | U3 | Short note | 1 of 10 |
+| 6 (e) | Two-tailed tests | U11 | Short note | 2 of 10 |
+| 7 (Section B) | Forecasting: importance and applications | U13 | Theory | 4 of 10 |
+| 8 (Section B) | z test for two means | U11 | Numerical | 2 of 10 |
 
-<!-- -->
+*Table: Counted from the 10 question papers, December 2021 to June 2026.*
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:** Q7 आणि Q8 सक्तीचे आहेत; त्यांसाठी ७० मिनिटे आधीच बाजूला ठेवा. विभाग A मध्ये Q3, Q4 आणि Q5 ही तीन छोटी गणिते आहेत; सूत्रे येत असतील तर ती तिन्ही घ्या आणि चौथा प्रश्न Q1, Q2 किंवा Q6 मधून निवडा. वेळ: प्रश्न निवडणे ५ मिनिटे, १५ गुणांची चार उत्तरे × २५ = १०० मिनिटे, २० गुणांची दोन उत्तरे × ३५ = ७० मिनिटे, तपासणी ५ मिनिटे; एकूण १८० मिनिटे.
 
----
+## Q1. What do you understand by time series? What are the four major components in a time series analysis? Is the relationship between these four components multiplicative or additive or could be any of them? Give the equations of the relationship. (काळानुसार बदलणाऱ्या आकड्यांतील चार घटक आणि त्यांची दोन सूत्रे) [15 marks]
 
-# Section A
-
-## Q1. What do you understand by time series? What are the four major components in a time series analysis? Is the relationship between these four components multiplicative or additive, or could it be either? Give the equations of the relationship.
+> **In short:** A time series is a set of values recorded at equal time intervals. Its components are trend, seasonal, cyclical and random. They may be multiplied or added, but business data usually follow the multiplicative model.
 
 ### Introduction
-**A time series (कालश्रेणी) is a set of values of a variable recorded at successive, usually equal, intervals of time.** Examples are monthly two-wheeler sales, quarterly GDP, the daily closing value of the NIFTY or yearly rainfall. **Time series analysis** finds the regular patterns in past data so that they can be carried forward for forecasting (पूर्वानुमान).
 
-### Four components
+Every shop and factory keeps figures by day, month or year. These figures go up and down, but not without order. Time series analysis finds the order in them, so that the future can be estimated.
+
+### Meaning of time series (ठरावीक अंतराने नोंदलेले आकडे)
+
+A **time series** is a set of values of one variable recorded at equal intervals of time. Monthly sales, quarterly production and yearly profit are examples. *Time series analysis* studies how these values depend on each other over time. It is mostly used for short-term forecasting.
+
+### Four components (आकड्यांत मिसळलेल्या चार गोष्टी)
 
 ```mermaid
 flowchart TD
-    A["Time series value X"] --> T["Trend T - long-term direction"]
-    A --> S["Seasonal S - repeats within a year"]
-    A --> C["Cyclical C - waves longer than a year"]
-    A --> R["Random R - chance events"]
+    A["Time series X"] --> B["Trend T"]
+    A --> C["Seasonal S"]
+    A --> D["Cyclical C"]
+    A --> E["Random R"]
 ```
-*Figure: Four components of a time series (draw as a tree in the exam)*
 
-1. **Trend (T – दीर्घकालीन कल)** – the smooth, long-term rise or fall over many years, e.g. steady growth in mobile-data use in India. It may be linear, parabolic, exponential (constant % growth) or S-shaped (slow start, fast growth, then saturation).
-2. **Seasonal variation (S – हंगामी चढउतार)** – regular ups and downs that repeat within a year because of weather, festivals and customs, e.g. umbrella sales in the monsoon, or consumer durables around Diwali.
-3. **Cyclical variation (C – चक्रीय चढउतार)** – wave-like swings lasting more than a year, linked to the business cycle (व्यापारचक्र) of boom, recession, depression and recovery.
-4. **Random / irregular variation (R – अनियमित चढउतार)** – unpredictable movements due to floods, strikes, pandemics or sudden policy changes. They cannot be forecast.
+*Figure: Four components of a time series (draw this in the exam)*
 
-(IGNOU also notes that the patterns usually met are horizontal, trend, seasonal and cyclical, with randomness on top.)
+1. **Trend (T)** (अनेक वर्षांची वाढ किंवा घट). This is the long-term rise or fall over many years. *Example:* the steady rise in demand for mobile data.
+2. **Seasonal variation (S)** (दरवर्षी त्याच काळात होणारा बदल). This pattern repeats within a year because of weather, festivals or customs. *Example:* umbrellas in the monsoon and woollens in winter.
+3. **Cyclical variation (C)** (तेजी-मंदीमुळे अनेक वर्षांची लाट). These are waves that last more than a year. They come from the business cycle: boom, recession, depression and recovery.
+4. **Random variation (R)** (आधी सांगता न येणारे अचानक बदल). These are sudden changes due to strikes, floods or epidemics. They cannot be forecast.
 
-### Relationship between the components
+### Relationship between the components (गुणाकार की बेरीज)
 
-**(a) Multiplicative model (गुणाकार प्रतिमान)** – treated in the IGNOU unit as the usual case:
+It can be **either** of the two. The choice depends on the data.
 
-> **Xₜ = Tₜ × Sₜ × Cₜ × Rₜ**
+**(a) Multiplicative model:** X = T × S × C × R
 
-T is in original units; S, C and R are indices or ratios (S = 1.20 means 20% above trend in that season). Seasonal swings grow with the level of the series – common in business data.
+**(b) Additive model:** X = T + S + C + R
 
-**(b) Additive model (बेरीज प्रतिमान):**
+Here X is the observed value, and all values belong to the same time t.
 
-> **Xₜ = Tₜ + Sₜ + Cₜ + Rₜ**
-
-All parts are in original units, and seasonal swings stay the same size whatever the level. IGNOU notes that additive models are less common in practice.
-
-| Basis | Multiplicative | Additive |
+| Point | Multiplicative | Additive |
 |---|---|---|
-| Equation | X = T × S × C × R | X = T + S + C + R |
-| Units of S, C, R | Ratios / indices | Original units |
-| Seasonal swing | Grows with the trend | Constant size |
-| Use | Most economic and sales data | Stable series with fixed swings |
+| T is in | Original unit, such as ₹ lakh | Original unit |
+| S, C and R are | Ratios around 1; S = 1.15 means 15% above normal | Amounts in the same unit; S = +3 lakh |
+| Seasonal swing | Grows as the trend grows | Stays the same size |
+| Suitable for | Most business data | Steady series with a fixed swing |
+| Use in practice | Usual choice | Less common |
 
-**Could it be either? – Yes.** The choice depends on the data. If seasonal swings grow with the trend, use the multiplicative form; if they stay constant, use the additive form. Mixed forms such as Xₜ = Tₜ × Sₜ × Cₜ + Rₜ are also possible.
+*Table: The two models compared (draw this in the exam)*
 
-### Use in decomposition
-A moving average (चल सरासरी) of L periods (L = length of the season) removes seasonality and most randomness: Mₜ = Tₜ × Cₜ. Then Xₜ ÷ Mₜ = Sₜ × Rₜ gives seasonal indices; a fitted trend line separates T from C; and the forecast recombines the projected trend with the seasonal and cyclical factors.
+**How to choose:** Plot the data. If the festival jump becomes bigger every year along with sales, use the multiplicative model. If the jump is of about the same amount every year, use the additive model.
 
-> **Example:** Indian two-wheeler and car sales show a clear upward trend over the years, a strong seasonal peak around Navratri–Diwali every October–November, a cyclical dip in slow-economy years, and a random shock in 2020 from the COVID-19 lockdown (SIAM monthly sales reports). Because the festive jump grows as the market grows, a multiplicative model fits best.
+### Example (एकाच महिन्याचे दोन्ही सूत्रांनी उत्तर)
 
-### Conclusion
-Time series analysis splits past data into trend, seasonal, cyclical and random parts. The multiplicative model is the usual choice for business data, but the additive model suits series with steady swings. Getting the model right is the first step to good sales, production and inventory forecasts.
+*Hypothetical:* A sweet shop's trend value for October is ₹10 lakh.
 
-> **मराठीत समजून घ्या:** कालश्रेणी म्हणजे वेळेनुसार (महिना, वर्ष) नोंदवलेले आकडे – उदा. दर महिन्याची विक्री. त्यात चार भाग असतात: (1) कल – वर्षानुवर्षे वाढ किंवा घट; (2) हंगामी – दरवर्षी ठराविक काळात येणारा चढउतार (दिवाळीत कपडे, पावसाळ्यात छत्र्या); (3) चक्रीय – तेजी-मंदीच्या एक वर्षापेक्षा मोठ्या लाटा; (4) अनियमित – पूर, संप, साथ यांसारखे अचानक धक्के.
-> संबंध: गुणाकार प्रतिमान X = T × S × C × R (हंगामी फरक धंद्याच्या आकारासोबत वाढतो) किंवा बेरीज प्रतिमान X = T + S + C + R (फरक नेहमी तितकाच). आकड्यांच्या स्वभावानुसार दोन्ही वापरता येतात.
-> साधे उदाहरण: कपड्याच्या दुकानाची विक्री दरवर्षी वाढते (कल), दिवाळीत जास्त (हंगामी), मंदीच्या वर्षी कमी (चक्रीय) आणि टाळेबंदीत अचानक बंद (अनियमित).
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि चारही घटक प्रत्येकी उदाहरणासह लिहा. (2) दोन्ही समीकरणे ठळक लिहा आणि तुलनेचा तक्ता द्या. (3) "Could it be either?" ला स्पष्ट "होय – आकड्यांवर अवलंबून" असे उत्तर द्या.
-
-*Source: Block 4, Unit 16 – Time Series Analysis (16.2 Decomposition Methods)*
-
----
-
-## Q2. What is a frequency distribution? What are the general guidelines for forming a frequency distribution with particular reference to the choice of class intervals and number of classes?
-
-### Introduction
-**A frequency distribution (वारंवारता वितरण) is a table that groups raw data into classes and shows how many observations (frequency) fall in each class.** It condenses a large mass of figures into a short table that shows the pattern. For example, wages of 500 workers can be grouped as ₹10,000–15,000, ₹15,000–20,000 and so on.
-
-**Types:** discrete (ungrouped) distributions for discrete variables such as number of children per family, and continuous (grouped) distributions for variables such as height or income. "Less than" and "more than" **cumulative distributions (संचयी वारंवारता)** are derived from them.
-
-### Key terms
-- **Class limits (वर्ग मर्यादा)** – lowest and highest values of a class.
-- **Class interval / width (वर्गांतर)** – upper limit − lower limit.
-- **Mid-point (मध्यबिंदू)** – (lower + upper limit) ÷ 2.
-- **Exclusive method** – upper limit of one class is the lower limit of the next (10–20, 20–30); upper limit excluded. Best for continuous data.
-- **Inclusive method** – both limits included (10–19, 20–29); for calculations convert to 9.5–19.5 etc.
-- **Open-end classes** – "below 10" or "60 and above"; avoid where possible.
-
-### Guidelines for choosing classes (IGNOU)
-1. **Number of classes** – neither too few (detail lost) nor too many (no condensation); preferably **between 5 and 15**. Fewer classes for few observations, more for many. Sturges' rule, k ≈ 1 + 3.322 log₁₀N, is a handy guide (N = 44 gives k ≈ 6.5, so 6–7 classes).
-2. **Simple widths** – use convenient widths such as 5, 10 or 25; avoid 3, 7 or 19.
-3. **Equal widths** – preferably equal so that frequencies compare fairly; unequal classes only for a very wide range such as incomes.
-4. **Starting point** – start at 0, 5, 10 or a multiple. If the minimum is 3 and width 10, start at 0–10, not 3–13.
-5. **Width from range** – width ≈ (maximum − minimum) ÷ number of classes. If 20 incomes range from ₹1,100 to ₹5,900 and 5 classes are wanted, (5,900 − 1,100) ÷ 5 = 960, so use ₹1,000.
-6. **Other good practices** – classes must be **mutually exclusive and exhaustive (परस्पर-अपवर्जी व सर्वसमावेशक)** – every value in exactly one class; prefer the exclusive method; keep values close to mid-points; count with tally marks.
-
-### Steps
-
-```mermaid
-flowchart LR
-    A["Find the range"] --> B["Decide number of classes"]
-    B --> C["Fix a simple width"]
-    C --> D["Set class limits"]
-    D --> E["Tally the values"]
-    E --> F["Total and check with N"]
-```
-*Figure: Steps in forming a frequency distribution (draw this as a simple box diagram in the exam)*
-
-| Mistake | Better practice |
-|---|---|
-| 25 classes for 40 values | 5–7 classes |
-| Width of 7 | Width of 5 or 10 |
-| 3–13, 13–23 … | 0–10, 10–20 … |
-| Overlapping 10–20, 15–25 | Non-overlapping, exhaustive classes |
-
-> **Example:** The Census of India publishes population by age in five-year classes (0–4, 5–9, 10–14 …), with an open class at the top such as "80+" (Census of India 2011 tables). This follows the guidelines: equal, simple widths, a clear start at 0, and an open class only where the data thin out.
-
-### Conclusion
-A well-formed frequency distribution, with 5–15 classes of simple, equal width, turns raw data into a clear picture. It is the base for histograms, ogives, averages and measures of dispersion, so errors at this stage spoil all later analysis.
-
-> **मराठीत समजून घ्या:** वारंवारता वितरण म्हणजे पसरलेले आकडे गटांत (वर्गांत) बसवून प्रत्येक गटात किती आकडे आले ते दाखवणारा तक्ता. उदा. 500 कामगारांचे पगार ₹10,000–15,000, ₹15,000–20,000 असे गट करून मोजणे.
-> नियम: वर्गांची संख्या 5 ते 15; वर्गांतर सोपे (5, 10, 25) आणि शक्यतो सारखे; सुरुवात 0, 5, 10 अशा आकड्यापासून; प्रत्येक आकडा एकाच वर्गात बसला पाहिजे; खुले वर्ग टाळावेत. वर्गांतर ≈ (सर्वात मोठा − सर्वात लहान) ÷ वर्गसंख्या.
-> साधे उदाहरण: शाळेत 40 मुलांचे गुण 0–10, 10–20 … 90–100 अशा 10 गटांत मोजले की वर्गाची एकूण कामगिरी एका नजरेत कळते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, प्रकार आणि महत्त्वाच्या संज्ञा (class limits, width, mid-point, exclusive/inclusive) लिहा. (2) वर्गसंख्या व वर्गांतर यांचे नियम आकडी उदाहरणासह द्या – प्रश्नाचा हाच मुख्य भाग आहे. (3) पायऱ्यांचा फ्लोचार्ट काढा.
-
-*Source: Block 1, Unit 2 – Presentation of Data (2.5–2.6 Construction of frequency distributions; 2.7 Guidelines for Choosing the Classes)*
-
----
-
-## Q3. Seven methods of imparting business education were ranked by MBA students of two universities as follows. Calculate the rank correlation coefficient and interpret the results.
-
-### Introduction
-**Spearman's rank correlation coefficient (क्रम सहसंबंध गुणांक) measures how closely two sets of ranks agree.** It is used when data are qualitative – like preferences for teaching methods – and only ranks (क्रमांक) are available. Its value lies between −1 (complete disagreement) and +1 (complete agreement).
-
-### Working
-
-| Method | Rank by Univ. A (R₁) | Rank by Univ. B (R₂) | d = R₁ − R₂ | d² |
+| Model | Seasonal | Cyclical | Random | Observed value X |
 |---|---|---|---|---|
-| I | 2 | 1 | 1 | 1 |
-| II | 1 | 3 | −2 | 4 |
-| III | 5 | 2 | 3 | 9 |
-| IV | 3 | 4 | −1 | 1 |
-| V | 4 | 7 | −3 | 9 |
-| VI | 7 | 5 | 2 | 4 |
-| VII | 6 | 6 | 0 | 0 |
-| Total | | | 0 | Σd² = 28 |
+| Multiplicative | 1.20 | 0.95 | 1.01 | 10 × 1.20 × 0.95 × 1.01 = **₹11.51 lakh** |
+| Additive | +2.0 | −0.5 | +0.1 | 10 + 2.0 − 0.5 + 0.1 = **₹11.60 lakh** |
 
-Check: Σd = 0, as it must be.
+If the trend doubles to ₹20 lakh, the seasonal rise in the first model becomes ₹4 lakh. In the second model it stays at ₹2 lakh. This is the main difference.
 
-> **rₛ = 1 − 6Σd² ÷ [n(n² − 1)]** (no tied ranks)
+### Use in forecasting (घटक वेगळे केल्याचा उपयोग)
 
-| Step | Working | Value |
-|---|---|---|
-| n | 7 methods | 7 |
-| 6Σd² | 6 × 28 | 168 |
-| n(n² − 1) | 7 × (49 − 1) | 336 |
-| Ratio | 168 ÷ 336 | 0.5 |
-| rₛ | 1 − 0.5 | **+0.50** |
-
-**Answer: rₛ = +0.50**
-
-### Interpretation
-
-```mermaid
-flowchart LR
-    A["-1 complete disagreement"] --> B["0 no relation"]
-    B --> C["+0.5 moderate agreement - our result"]
-    C --> D["+1 complete agreement"]
-```
-*Figure: Where +0.5 lies on the scale of rank correlation (draw as a number line in the exam)*
-
-- rₛ = +0.5 shows a **moderate positive correlation (मध्यम धन सहसंबंध)** between the rankings of the two universities.
-- Students broadly agree: method VII is 6th in both, and methods I and II are near the top in both.
-- But agreement is far from perfect: method III is 5th for A but 2nd for B; method V is 4th for A but 7th for B.
-- With only 7 pairs, this value shows similarity of preference, not identical opinion.
-
-**Why Spearman's method:** the data are preferences (qualitative), and only ranks are given.
-
-> **Example:** Spearman's method is commonly used to compare two rankings of the same items – for instance, how closely two judges rank contestants in a competition, or how closely two different ranking lists of Indian business schools agree with each other.
+In *decomposition* the four parts are separated. A moving average gives T × C. Actual value ÷ moving average gives S × R. Averaging these ratios gives the seasonal index. Then forecast = trend × seasonal index.
 
 ### Conclusion
-The rank correlation is +0.50, so the MBA students of the two universities moderately agree on which teaching methods work best. A university planning its pedagogy can rely on the shared views (methods I and II near the top, VII near the bottom) but should study methods III and V further, where opinions differ.
 
-> **मराठीत समजून घ्या:** क्रम सहसंबंध म्हणजे दोन गटांनी दिलेले क्रमांक किती जुळतात हे मोजणे. +1 म्हणजे पूर्ण जुळले, 0 म्हणजे काहीच संबंध नाही, −1 म्हणजे पूर्ण उलटे.
-> पायरी 1: प्रत्येक पद्धतीसाठी दोन क्रमांकांतील फरक d = R₁ − R₂ काढला (बेरीज 0 येते – ही पडताळणी). पायरी 2: फरकाचा वर्ग d² काढला कारण उणे-अधिक चिन्हे रद्द होऊ नयेत; Σd² = 28.
-> पायरी 3: सूत्र 1 − 6 × 28 ÷ (7 × 48) = 1 − 168 ÷ 336 = 1 − 0.5 = 0.5.
-> अर्थ: दोन विद्यापीठांतील विद्यार्थ्यांची मते मध्यम प्रमाणात जुळतात – काही पद्धतींवर एकमत, काहींवर (III, V) मतभेद.
-> साधे उदाहरण: दोन परीक्षक गायन स्पर्धेत 7 स्पर्धकांना क्रमांक देतात; त्यांचे क्रमांक किती जुळतात ते हाच गुणांक सांगतो.
-> **परीक्षेत लिहिताना:** (1) सूत्र आधी लिहा आणि d, d² चा पूर्ण तक्ता द्या. (2) Σd = 0 ही पडताळणी दाखवा. (3) उत्तरानंतर 3–4 ओळींचा अर्थ (interpretation) नक्की लिहा – त्याला वेगळे गुण असतात.
+A time series has trend, seasonal, cyclical and random components. They may be joined by multiplication or by addition. For most business data the multiplicative model is suitable, because seasonal changes grow with the size of the business.
 
-*Source: Block 4, Unit 14 – Correlation (Rank correlation)*
+> **मराठीत समजून घ्या:** कापडाच्या दुकानाची विक्री पाहा. गाव वाढत आहे म्हणून विक्री दरवर्षी थोडी वाढते, हा कल. दिवाळी आणि लग्नसराईत ती उसळते, हा हंगाम. बाजारात मंदी आली की दोन-तीन वर्षे कमी राहते, हे चक्र. एखाद्या दिवशी पूर आला आणि दुकान बंद राहिले, हा अचानक बदल. दुकान मोठे झाले तशी दिवाळीची वाढही मोठी होत असेल तर गुणाकाराचे सूत्र वापरायचे; वाढ दरवर्षी तेवढीच असेल तर बेरजेचे.
 
----
+<!-- -->
 
-## Q4. Find the median and the 3rd quartile for the following distribution.
+> **परीक्षेत लिहिताना:** (१) चारही घटकांना प्रत्येकी एक उदाहरण द्या. (२) "multiplicative or additive?" याला स्पष्ट उत्तर द्या: दोन्ही शक्य, पण व्यवसायात बहुतेक वेळा multiplicative. (३) दोन्ही समीकरणे वेगळ्या ओळीत लिहा; गुणाकारात S, C, R हे गुणोत्तर असतात, रुपये नव्हेत.
+
+*📘 Source: Block 4, Unit 16 "Time Series Analysis" — §16.1–16.2*
+
+## Q2. What is a frequency distribution? What are the general guidelines of forming a frequency distribution with particular reference to the choice of class intervals and number of classes? (आकड्यांचे गट किती आणि केवढे ठेवायचे याचे नियम) [15 marks]
+
+> **In short:** A frequency distribution is a table showing how many items fall in each class. Use 5 to 15 classes of simple, equal width, starting at 0, 5, 10 or a multiple.
 
 ### Introduction
-**The median (मध्यगा) is the middle value that splits the data into two equal halves; the third quartile Q₃ (तृतीय चतुर्थक) is the value below which 75% of the observations lie.** For grouped data, both are found from the **cumulative frequency (संचयी वारंवारता)** and an interpolation formula.
 
-### Cumulative frequency table
+A long list of raw figures tells us nothing at first sight. When the same figures are put into groups, the pattern becomes clear. This grouped table is a frequency distribution.
 
-| Class | f | Cumulative frequency (cf) |
+### Meaning of frequency distribution (प्रत्येक गटात किती आकडे ते दाखवणारा तक्ता)
+
+A **frequency distribution** arranges data into classes and shows the number of items in each class. The groups are called *classes*. The number of items in a class is its *frequency*. There are two types:
+
+- **Discrete:** each value is listed separately, such as 1, 2, 3 children per family.
+- **Continuous:** values are put into class intervals, such as ages 20–30, 30–40.
+
+**Terms to know:**
+
+| Term | Meaning | For class 20–30 |
 |---|---|---|
-| 50–60 | 1 | 1 |
-| 60–70 | 4 | 5 |
-| 70–80 | 5 | 10 |
-| 80–90 | 3 | 13 |
-| 90–100 | 5 | 18 |
-| **100–110** | **6** | **24** ← median class |
-| 110–120 | 4 | 28 |
-| **120–130** | **6** | **34** ← Q₃ class |
-| 130–140 | 4 | 38 |
-| 140–150 | 4 | 42 |
-| 150–160 | 2 | 44 |
-| Total | N = 44 | |
+| Class limits (गटाचा सर्वात लहान व मोठा आकडा) | Smallest and largest value of the class | 20 and 30 |
+| Class interval (गटाची रुंदी) | Upper limit − lower limit | 10 |
+| Mid-point (गटाच्या बरोबर मधला आकडा) | (Lower + upper) ÷ 2 | 25 |
 
-> **Value = L + [(Position − cf) ÷ f] × h**
-> L = lower limit of the class, cf = cumulative frequency of the class before it, f = frequency of the class, h = class width
+### Guidelines on number of classes (गट किती ठेवायचे)
+
+1. **Take 5 to 15 classes.** Too few classes hide the details. Too many classes do not shorten the data.
+2. **Look at the number of observations.** With few items stay near 5 classes. With many items move towards 15.
+
+*Sturges' rule* can be used as a rough guide: number of classes = 1 + 3.322 log N (not in the IGNOU book — addition).
+
+### Guidelines on class intervals (गट केवढे आणि कुठून सुरू करायचे)
+
+3. **Keep simple widths.** Use 5, 10 or 25. Avoid odd widths such as 3, 7 or 19.
+4. **Keep equal widths.** Then frequencies can be compared directly. Use unequal widths only when the range is very wide, as in incomes.
+5. **Choose a proper starting point.** Start at 0, 5, 10 or a multiple. If the smallest value is 3 and the width is 10, begin with 0–10 and not 3–13.
+6. **Find the width from the range.** Approximate width = (Largest value − Smallest value) ÷ Number of classes. For salaries from ₹1,100 to ₹5,900 in 5 classes, (5,900 − 1,100) ÷ 5 = 960. So take ₹1,000.
+7. **Every value must fit in one class only.** Two methods are used:
+    - *Exclusive method* (वरचे टोक पुढच्या गटात मोजायचे): 20–30, 30–40. The value 30 goes into 30–40.
+    - *Inclusive method* (वरचे टोक त्याच गटात मोजायचे): 20–29, 30–39. The value 29 stays in the first class.
+8. **Avoid open-end classes**, such as "60 and above", unless a few values are very far from the rest.
+
+### Steps in forming the table (तक्ता करण्याचा क्रम)
 
 ```mermaid
 flowchart LR
-    A["Find N = 44"] --> B["Position: N/2 = 22, 3N/4 = 33"]
-    B --> C["Locate class in cf column"]
-    C --> D["Read L, cf, f, h"]
+    A["Find range"] --> B["Fix number of classes"]
+    B --> C["Fix width"]
+    C --> D["Write classes"]
+    D --> E["Tally marks"]
+    E --> F["Total = N"]
+```
+
+*Figure: Steps in forming a frequency distribution (draw this in the exam)*
+
+### Example (पुस्तकातील ५० कर्मचाऱ्यांची वये)
+
+The ages of 50 employees run from 21 to 65. We want 5 classes. Width = (65 − 21) ÷ 5 = 8.8, so we take 10. We start at 20.
+
+| Age (years) | Number of employees |
+|---|---|
+| 20–30 | 7 |
+| 30–40 | 16 |
+| 40–50 | 15 |
+| 50–60 | 9 |
+| 60–70 | 3 |
+| **Total** | **50** |
+
+Now one look shows that most employees (31 of 50) are between 30 and 50 years.
+
+### Common mistakes (या चुका टाळा)
+
+| Wrong | Right |
+|---|---|
+| 25 classes for 40 values | 5 to 7 classes |
+| Overlapping classes 10–20, 15–25 | 10–20, 20–30 |
+| Width of 7 | Width of 5 or 10 |
+
+### Conclusion
+
+A good frequency distribution has 5 to 15 classes with simple and equal widths. It is the base for charts, averages and measures of variation. If the classes are badly chosen, all later results suffer.
+
+> **मराठीत समजून घ्या:** धान्याच्या दुकानात तांदूळ, डाळ, साखर वेगवेगळ्या डब्यांत ठेवतात, म्हणून लगेच सापडते. दोनच डबे ठेवले तर सगळे मिसळते, आणि शंभर डबे ठेवले तर शोधत बसावे लागते. आकड्यांच्या गटांचेही तसेच आहे: फार थोडे नकोत, फार जास्त नकोत. गट सारख्या आकाराचे असावेत आणि एक वस्तू एकाच डब्यात जावी. सुरुवातही ० किंवा १० अशा सोप्या आकड्यापासून करावी, म्हणजे तक्ता वाचणे सोपे होते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) नियम दोन शीर्षकांखाली लिहा: number of classes आणि class intervals; प्रश्नात तेच विचारले आहे. (२) रुंदी काढण्याचे सूत्र ₹960 → ₹1,000 या आकड्यांसह द्या. (३) एक छोटा वारंवारता तक्ता काढा आणि बेरीज N इतकी येते ते दाखवा.
+
+*📘 Source: Block 1, Unit 2 "Presentation of Data" — §2.5–2.7*
+
+## Q3. Seven methods of imparting business education were ranked by MBA students of two universities as follows. Calculate Rank Correlation Coefficient and interpret the results. (दोन विद्यापीठांतील विद्यार्थ्यांची पसंती किती जुळते) [15 marks]
+
+**Data (as given in the paper):**
+
+| Method of teaching | I | II | III | IV | V | VI | VII |
+|---|---|---|---|---|---|---|---|
+| Rank by students of Univ. A | 2 | 1 | 5 | 3 | 4 | 7 | 6 |
+| Rank by students of Univ. B | 1 | 3 | 2 | 4 | 7 | 5 | 6 |
+
+> **In short:** Σd² = 28 and n = 7, so the rank correlation is +0.50. The two groups of students agree only to a moderate extent.
+
+### Introduction
+
+The students have only given ranks, not marks. For such data we use **Spearman's rank correlation coefficient, rₛ** (दोन क्रमवारी किती जुळतात ते सांगणारा आकडा). It lies between −1 (exactly opposite rankings) and +1 (exactly the same rankings).
+
+### Formula (आधी हे सूत्र लिहा)
+
+**rₛ = 1 − [6 Σd²] ÷ [n (n² − 1)]**
+
+- d = difference between the two ranks of the same method
+- n = number of methods ranked = 7
+
+No two methods have the same rank, so no correction for ties (दोघांना एकच जागा मिळणे) is needed.
+
+```mermaid
+flowchart LR
+    A["Write both ranks"] --> B["Find d"]
+    B --> C["Find d²"]
+    C --> D["Add d²"]
     D --> E["Apply formula"]
 ```
-*Figure: Steps for median and quartiles of grouped data (draw this as a simple box diagram in the exam)*
 
-### Median
+*Figure: Order of working (draw this in the exam)*
 
-| Item | Value |
+### Step 1: Working table (d आणि d² चा तक्ता)
+
+| Method | Rank by A (R₁) | Rank by B (R₂) | d = R₁ − R₂ | d² |
+|---|---|---|---|---|
+| I | 2 | 1 | +1 | 1 |
+| II | 1 | 3 | −2 | 4 |
+| III | 5 | 2 | +3 | 9 |
+| IV | 3 | 4 | −1 | 1 |
+| V | 4 | 7 | −3 | 9 |
+| VI | 7 | 5 | +2 | 4 |
+| VII | 6 | 6 | 0 | 0 |
+| **Total** | **28** | **28** | **0** | **28** |
+
+*Check:* Σd must always be 0. Here +1 − 2 + 3 − 1 − 3 + 2 + 0 = 0 ✔
+
+### Step 2: Calculation (सूत्रात आकडे भरणे)
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Top part | 6 Σd² | 6 × 28 | 168 |
+| 2. Bottom part | n (n² − 1) | 7 × (49 − 1) = 7 × 48 | 336 |
+| 3. Ratio | Step 1 ÷ Step 2 | 168 ÷ 336 | 0.50 |
+| 4. rₛ | 1 − ratio | 1 − 0.50 | **+0.50** |
+
+**Final answer:** Rank correlation coefficient = **+0.50**.
+
+### Interpretation (या उत्तराचा अर्थ काय)
+
+| Value of rₛ | Meaning |
 |---|---|
-| Position | N/2 = 44/2 = 22nd item |
-| Class | 100–110 (cf first reaches 22 here) |
-| L, cf, f, h | 100, 18, 6, 10 |
-| Median | 100 + [(22 − 18) ÷ 6] × 10 = 100 + 6.67 |
+| +1 | Complete agreement |
+| **+0.50 (our result)** | **Moderate agreement** |
+| 0 | No relation between the rankings |
+| −1 | Complete disagreement |
 
-**Median = 106.67**
+1. The sign is **plus**, so a method liked in one university tends to be liked in the other also.
+2. The size is only **0.50**, so the agreement is moderate and not strong.
+3. **Where they agree:** Method VII has rank 6 in both. Methods I and II are among the first three in both.
+4. **Where they differ:** Method III is 5th for A but 2nd for B. Method V is 4th for A but 7th for B. Each gives d² = 9. Together they make 18 of the total 28.
+5. **Caution:** Only 7 methods are ranked. With so few items, a value of 0.50 may arise by chance.
 
-### Third quartile (Q₃)
+The caution can be checked by the t test: t = rₛ × √[(n − 2) ÷ (1 − rₛ²)] = 0.5 × √(5 ÷ 0.75) = **1.29**. The table value at 5% for 5 degrees of freedom is 2.571. As 1.29 is smaller, the relation is **not significant** (योगायोगाने येऊ शकणारा).
 
-| Item | Value |
-|---|---|
-| Position | 3N/4 = 3 × 44/4 = 33rd item |
-| Class | 120–130 (cf first reaches 33 here) |
-| L, cf, f, h | 120, 28, 6, 10 |
-| Q₃ | 120 + [(33 − 28) ÷ 6] × 10 = 120 + 8.33 |
-
-**Q₃ = 128.33**
-
-**Interpretation:** half of the observations are below 106.67, and three-quarters are below 128.33.
-
-> **Example:** Official statistics often report the median, not the mean, for income or wages because a few very high values pull the mean up. Quartiles are used the same way – e.g., the top 25% of earners are those above Q₃ (general practice in labour-force and salary surveys).
+*Example (hypothetical):* Two judges rank ten singers in a contest. If rₛ is 0.9, their tastes match and the result is fair. If rₛ is near 0, the organiser should call a third judge.
 
 ### Conclusion
-The median of the distribution is 106.67 and the third quartile is 128.33. The gap Q₃ − Median = 21.67 tells us how spread out the upper middle part of the data is. Both measures are positional, so they are not upset by extreme values.
 
-> **मराठीत समजून घ्या:** मध्यगा म्हणजे सर्व आकडे क्रमाने लावल्यावर अगदी मधला आकडा; Q₃ म्हणजे असा आकडा ज्याच्या खाली 75% आकडे येतात.
-> पायरी 1: संचयी वारंवारता (cf) काढली – वरून खाली बेरीज करत गेलो; शेवटी N = 44.
-> पायरी 2: मध्यगेचे स्थान 44 ÷ 2 = 22 वा आकडा. cf पहिल्यांदा 22 पेक्षा जास्त (24) होते तो वर्ग 100–110. सूत्र: 100 + (22 − 18) ÷ 6 × 10 = 100 + 6.67 = 106.67. (18 = आधीच्या वर्गापर्यंतचे आकडे, 6 = या वर्गातील आकडे.)
-> पायरी 3: Q₃ चे स्थान 3 × 44 ÷ 4 = 33 वा आकडा; वर्ग 120–130. सूत्र: 120 + (33 − 28) ÷ 6 × 10 = 128.33.
-> साधे उदाहरण: 44 विद्यार्थ्यांना उंचीनुसार रांगेत उभे केले तर 22 व्या मुलाची उंची म्हणजे मध्यगा, 33 व्याची उंची म्हणजे Q₃.
-> **परीक्षेत लिहिताना:** (1) cf चा पूर्ण तक्ता आणि सूत्र लिहा. (2) स्थान (position), वर्ग, L, cf, f, h स्पष्ट दाखवा. (3) अंतिम उत्तरे ठळक लिहा आणि एक ओळ अर्थ द्या.
+The rank correlation is +0.50. Students of the two universities agree in part about the best teaching methods. Methods I and II can be used in both places, but Methods III and V need a separate decision in each university.
 
-*Source: Block 1, Unit 3 – Measures of Central Tendency (Median, Quartiles)*
+> **मराठीत समजून घ्या:** गावच्या पाककला स्पर्धेत दोन परीक्षक सात पदार्थांना क्रमांक देतात. दोघांचे क्रमांक अगदी सारखे असतील तर उत्तर +१ येते, अगदी उलटे असतील तर −१. इथे उत्तर अर्धे, म्हणजे ०.५ आले. याचा अर्थ काही पदार्थांबाबत दोघांचे मत जुळते, काहींबाबत नाही. फरकाचा वर्ग करतात, कारण साधी बेरीज घेतली तर अधिक आणि उणे फरक रद्द होऊन नेहमी शून्यच येते.
 
----
+<!-- -->
 
-## Q5. The customer accounts of a departmental store have an average balance of ₹120 and a standard deviation of ₹40. Assuming the balances are normally distributed, what proportion of the accounts is over ₹150? (Area between the mean and the calculated value = 0.2734.)
+> **परीक्षेत लिहिताना:** (१) Σd = 0 ही तपासणी तक्त्याखाली दाखवा. (२) सूत्रातील "1 −" विसरू नका; 168 ÷ 336 हे उत्तर नाही, ते 1 मधून वजा करायचे आहे. (३) अर्थही विचारला आहे: +0.50 म्हणजे मध्यम सहमती, आणि कोणत्या पद्धतींवर मतभेद आहे ते नावासह लिहा.
+
+*📘 Source: Block 4, Unit 14 "Correlation" — §14.4*
+
+## Q4. Find the median and 3rd quartile for the following distribution. (मधला आकडा आणि ७५% आकड्यांची वरची मर्यादा) [15 marks]
+
+**Data (as given in the paper):**
+
+| Class | 50–60 | 60–70 | 70–80 | 80–90 | 90–100 | 100–110 | 110–120 | 120–130 | 130–140 | 140–150 | 150–160 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Frequency | 1 | 4 | 5 | 3 | 5 | 6 | 4 | 6 | 4 | 4 | 2 |
+
+> **In short:** N = 44. The median is 106.67 and the third quartile is 128.33.
 
 ### Introduction
-**The normal distribution (प्रसामान्य वितरण) is the bell-shaped, symmetrical curve in which the mean is at the centre and half of the area lies on each side.** To find a probability, we convert the value into a **Z-score (प्रमाणित गुण)** – the number of standard deviations (प्रमाणित विचलन) away from the mean – and read the area from the normal table.
 
-### Given
-μ = ₹120, σ = ₹40, X = ₹150; balances are normally distributed.
+The **median** (क्रमाने लावल्यावर बरोबर मधला आकडा) divides arranged data into two equal halves. The **third quartile, Q₃**, is the value below which 75% of the items lie. Both are positional values (रांगेतील जागेवरून ठरणारे आकडे).
 
-> **Z = (X − μ) ÷ σ**
+### Formulae used (आधी ही सूत्रे लिहा)
 
-### Working
-
-| Step | Working | Result |
+| Measure | Position | Formula |
 |---|---|---|
-| 1. Standardise | (150 − 120) ÷ 40 = 30 ÷ 40 | Z = 0.75 |
-| 2. Area from mean to Z = 0.75 | given | 0.2734 |
-| 3. Area to the right of the mean | half the curve | 0.5000 |
-| 4. Area beyond Z = 0.75 | 0.5000 − 0.2734 | **0.2266** |
+| Median | N ÷ 2 | L + [(N/2 − pcf) ÷ f] × i |
+| Q₃ | 3N ÷ 4 | L + [(3N/4 − pcf) ÷ f] × i |
 
-P(X > 150) = P(Z > 0.75) = 0.5 − 0.2734 = **0.2266**
-
-```mermaid
-pie showData
-    title "Share of accounts by balance"
-    "Above Rs 150" : 22.66
-    "Rs 150 or below" : 77.34
-```
-*Figure: About 23% of accounts lie in the right tail above ₹150 (in the exam, draw a bell curve with the area to the right of 150 shaded)*
-
-**Answer:** about **22.66%** of the customer accounts have a balance of more than ₹150.
-
-> **Example (hypothetical):** If the store has 1,000 accounts, about 227 of them would have balances above ₹150. A bank uses the same method to estimate how many savings accounts will fall below the minimum balance in a month.
-
-### Conclusion
-Converting ₹150 into Z = 0.75 lets us use the standard normal table. Since the area from the mean to 0.75 is 0.2734, the tail beyond it is 0.2266. So roughly 23 out of every 100 accounts carry a balance above ₹150.
-
-> **मराठीत समजून घ्या:** प्रसामान्य वितरण म्हणजे घंटेच्या आकाराचा, दोन्ही बाजूंनी समान वक्र; मध्यभागी सरासरी आणि प्रत्येक बाजूला अर्धा (0.5) भाग.
-> पायरी 1: ₹150 हा सरासरीपासून किती प्रमाणित विचलन दूर आहे? (150 − 120) ÷ 40 = 0.75 – यालाच Z म्हणतात. असे केल्यानेच तयार तक्ता (normal table) वापरता येतो.
-> पायरी 2: सरासरी ते Z = 0.75 मधील क्षेत्रफळ 0.2734 दिले आहे. सरासरीच्या उजवीकडे एकूण 0.5 असतो, म्हणून 150 च्या पुढचा भाग = 0.5 − 0.2734 = 0.2266.
-> अर्थ: सुमारे 22.66% खात्यांत ₹150 पेक्षा जास्त शिल्लक आहे – 1,000 खात्यांपैकी सुमारे 227.
-> **परीक्षेत लिहिताना:** (1) दिलेले μ, σ, X आणि Z चे सूत्र लिहा. (2) घंटा-वक्र काढून 150 च्या उजवीकडील भाग छायांकित करा. (3) उत्तर दशांश व टक्के दोन्हीमध्ये लिहा.
-
-*Source: Block 2, Unit 7 – Continuous Probability Distributions (Normal distribution, use of normal tables)*
-
----
-
-## Q6. Write short notes on any three of the following.
-
-*(All five are answered so that you can choose any three.)*
-
-### (a) Precautions in the use of secondary data
-**Secondary data (दुय्यम माहिती) are data already collected by someone else for another purpose** – Census, RBI bulletins, CMIE databases, company annual reports, published research. Before using them, check:
-1. **Suitability (योग्यता)** – do definitions, units, coverage and period match the present study?
-2. **Adequacy (पुरेसेपणा)** – is coverage enough? Data for one state cannot represent all India.
-3. **Reliability (विश्वासार्हता)** – who collected them, how, and with what bias? Was the sample adequate?
-4. **Accuracy and timeliness** – are they error-free and recent enough?
-5. **Comparability** – have methods or base years changed?
-
-> **Data point:** India's Consumer Price Index (Combined) moved to base year 2012 = 100 in January 2015 (MoSPI). Comparing old-base and new-base figures without linking them would be a classic misuse of secondary data.
-
-Bowley's caution: never accept secondary data at face value – scrutinise and edit them first.
-*Takeaway:* Secondary data save time and money, but only if they are checked for fit and reliability.
-
-> **मराठीत समजून घ्या:** दुय्यम माहिती म्हणजे दुसऱ्याने आधी गोळा केलेली माहिती (जनगणना, RBI अहवाल). वापरण्याआधी ती आपल्या कामाला योग्य, पुरेशी, विश्वासार्ह, अचूक आणि ताजी आहे का, व्याख्या व आधारवर्ष बदलले का हे तपासावे. उदाहरण: बाजारभावाची जुनी यादी आजच्या खरेदीसाठी वापरली तर फसगत होते.
-> **परीक्षेत लिहिताना:** पाच खबरदारी क्रमांकाने आणि Bowley चे वाक्य लिहा.
-
-*Source: Block 1, Unit 1 – Collection of Data*
-
-<!-- -->
-
-### (b) Relative skewness
-**Skewness (विषमता) means lack of symmetry in a distribution.** Absolute skewness (Mean − Mode) is in original units, so distributions cannot be compared with it. **Relative measures (coefficients)** are therefore used:
-- **Karl Pearson's coefficient:** Sk = (Mean − Mode) ÷ σ, or Sk = 3(Mean − Median) ÷ σ when the mode is ill-defined. In theory ±3; in practice usually within ±1.
-- **Bowley's coefficient** (quartile-based; suits open-end classes): Sk = (Q₃ + Q₁ − 2 Median) ÷ (Q₃ − Q₁), between −1 and +1.
-
-| Value | Shape | Order of averages |
-|---|---|---|
-| 0 | Symmetrical | Mean = Median = Mode |
-| Positive | Longer right tail | Mean > Median > Mode |
-| Negative | Longer left tail | Mean < Median < Mode |
-
-> **Example:** Income distributions are positively skewed – a few very rich people pull the mean above the median, which is why median income is often quoted.
-
-*Takeaway:* Relative skewness is unit-free, so the shapes of different distributions can be compared.
-
-> **मराठीत समजून घ्या:** विषमता म्हणजे वितरण एका बाजूला झुकलेले असणे. सापेक्ष विषमता गुणांक (Pearson, Bowley) एककरहित असल्याने वेगवेगळ्या वितरणांची तुलना करता येते. उदाहरण: गावातील उत्पन्न – बहुतेकांचे कमी, काहींचे खूप जास्त – म्हणून उजवीकडे झुकलेले (धन विषमता).
-> **परीक्षेत लिहिताना:** दोन्ही सूत्रे, त्यांच्या मर्यादा (±3, ±1) आणि अर्थाचा तक्ता लिहा.
-
-*Source: Block 1, Unit 4 – Measures of Variation and Skewness (4.11 Relative Skewness)*
-
-<!-- -->
-
-### (c) Cluster sampling
-**Cluster sampling (गुच्छ नमुना निवड) divides the population into groups (clusters), usually by area, selects some clusters at random, and then studies all (or a sample of) units in the chosen clusters.**
+- L = lower limit of the class in which the position falls
+- pcf = cumulative frequency (वरून खाली वाढत जाणारी बेरीज) of the class before it
+- f = frequency of that class, i = class width = 10
 
 ```mermaid
 flowchart LR
-    A["City population"] --> B["Divide into wards - clusters"]
-    B --> C["Randomly pick 20 wards"]
-    C --> D["Survey every household in them"]
+    A["Find c.f."] --> B["Find position"]
+    B --> C["Locate class"]
+    C --> D["Note L, pcf, f, i"]
+    D --> E["Apply formula"]
 ```
-*Figure: Cluster sampling in a city household survey (draw as boxes in the exam)*
 
-- **Merits:** needs only a list of clusters, not of every unit; cheaper and faster because fieldwork is concentrated.
-- **Demerits:** less precise than simple random sampling of the same size, because units in a cluster tend to be alike.
-- **Versus stratified sampling:** strata are internally similar and every stratum is sampled; clusters should ideally be internally mixed, and only some clusters are drawn. Multi-stage sampling is an extension.
+*Figure: Order of working (draw this in the exam)*
 
-> **Example:** NSSO / NSO household surveys use multi-stage sampling in which villages (rural) and urban blocks (urban) are the first-stage units – a form of cluster sampling (NSO survey design documents).
+### Step 1: Cumulative frequency table (चालू बेरजेचा तक्ता)
 
-*Takeaway:* Cluster sampling trades a little precision for big savings in cost and time.
+| Class | f | c.f. | Remark |
+|---|---|---|---|
+| 50–60 | 1 | 1 | |
+| 60–70 | 4 | 5 | |
+| 70–80 | 5 | 10 | |
+| 80–90 | 3 | 13 | |
+| 90–100 | 5 | 18 | pcf for median |
+| **100–110** | **6** | **24** | **Median class** |
+| 110–120 | 4 | 28 | pcf for Q₃ |
+| **120–130** | **6** | **34** | **Q₃ class** |
+| 130–140 | 4 | 38 | |
+| 140–150 | 4 | 42 | |
+| 150–160 | 2 | 44 | |
+| **Total** | **44** | | |
 
-> **मराठीत समजून घ्या:** गुच्छ नमुना निवड म्हणजे लोकसंख्या गटांत (वॉर्ड, गावे) वाटून काही गट यादृच्छिक पद्धतीने निवडणे आणि त्या गटांतील सर्वांचा अभ्यास करणे. स्वस्त व जलद, पण अचूकता थोडी कमी. उदाहरण: जिल्ह्यातील सर्व घरांऐवजी 10 गावे निवडून त्यांतील प्रत्येक घराचे सर्वेक्षण.
-> **परीक्षेत लिहिताना:** व्याख्या, उदाहरण, फायदे-तोटे आणि stratified sampling शी फरक लिहा.
+### Step 2: Calculation (दोन्ही आकडे शेजारी-शेजारी)
 
-*Source: Block 3, Unit 9 – Sampling Methods*
+| Step | Median | Third quartile Q₃ |
+|---|---|---|
+| 1. Position | 44 ÷ 2 = 22nd item | 3 × 44 ÷ 4 = 33rd item |
+| 2. Class (c.f. first reaches it) | 100–110 | 120–130 |
+| 3. L, pcf, f, i | 100, 18, 6, 10 | 120, 28, 6, 10 |
+| 4. Substitution | 100 + [(22 − 18) ÷ 6] × 10 | 120 + [(33 − 28) ÷ 6] × 10 |
+| 5. Working | 100 + 6.67 | 120 + 8.33 |
+| 6. Answer | **106.67** | **128.33** |
+
+**Final answer:** Median = **106.67** and Q₃ = **128.33**.
+
+### Check (उत्तर बरोबर आहे का ते पाहणे)
+
+- The last c.f. is 44, equal to N ✔
+- The median 106.67 lies inside its class 100–110 ✔
+- Q₃ = 128.33 lies inside its class 120–130 and is larger than the median ✔
+
+### What the answers mean (या आकड्यांचा अर्थ)
+
+1. **Median = 106.67.** Half of the items (22 of 44) are below 106.67, and half are above it.
+2. **Q₃ = 128.33.** Three-fourths of the items (33 of 44) are below 128.33. Only one-fourth (11 items) are above it.
+3. Between the two values, about 106.67 to 128.33, lies the third quarter of the items (11 items).
+4. A few very large or very small values do not disturb these measures. So they are preferred for incomes and wages.
+
+*Example (hypothetical):* Suppose the figures are the daily sales (₹ hundred) of 44 shops. The owner wants to reward the top 25% of shops. Q₃ gives the cut-off: every shop with daily sales above ₹12,833 gets the reward.
+
+The same answers can be read from a less-than ogive (चालू बेरजेचा चढता आलेख). Mark 22 and 33 on the Y-axis, go across to the curve and come down to the X-axis.
+
+### Conclusion
+
+The median is 106.67 and the third quartile is 128.33. Together they show the middle point and the upper quarter point of the data. The same formula gives any quartile, decile or percentile when only the position is changed.
+
+> **मराठीत समजून घ्या:** चव्वेचाळीस शेतकऱ्यांना त्यांच्या उत्पन्नाप्रमाणे कमी ते जास्त असे रांगेत उभे केले. बाविसाव्याचे उत्पन्न म्हणजे मध्यगा. तेहतिसाव्याचे उत्पन्न म्हणजे तिसरे चतुर्थक; त्याच्यापुढे फक्त अकरा जण जास्त कमावणारे राहतात. एखाद्या मोठ्या शेतकऱ्याचे उत्पन्न दुप्पट झाले तरी हे दोन्ही आकडे बदलत नाहीत, कारण रांगेतील मधली माणसे तीच राहतात. सरासरी मात्र लगेच वर गेली असती.
 
 <!-- -->
 
-### (d) Mode
-**The mode (बहुलक) is the value that occurs most often in a distribution – the point of maximum concentration.**
-- For discrete data: the value with the highest frequency.
-- For grouped data:
+> **परीक्षेत लिहिताना:** (१) c.f. चा पूर्ण तक्ता द्या आणि दोन्ही वर्ग ठळक करा. (२) pcf म्हणजे आधीच्या वर्गाची बेरीज: मध्यगेसाठी 18, Q₃ साठी 28. (३) Q₃ चे स्थान 3N ÷ 4 = 33 आहे, 11 नाही; 11 हे Q₁ चे स्थान आहे.
 
-> **Mode = L + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h**
-> f₁ = frequency of modal class; f₀, f₂ = frequencies of the classes before and after it
+*📘 Source: Block 1, Unit 3 "Measures of Central Tendency" — §3.7–3.10*
 
-- Empirical relation (moderately skewed data): Mode ≈ 3 Median − 2 Mean.
-- **Merits:** easy to understand; not affected by extreme values; can be located from a histogram; works for qualitative data (most popular shirt size, commonest brand).
-- **Demerits:** may be ill-defined or there may be two modes (bimodal); not based on all observations; not suited to further algebra.
+## Q5. The customer accounts of a certain departmental store have an average balance of ₹120 and a standard deviation of ₹40. Assuming that the account balances are normally distributed, what proportion of the accounts is over ₹150? (₹१५० पेक्षा जास्त शिल्लक असलेल्या खात्यांचा वाटा) [15 marks]
 
-> **Example:** A shoe shop stocks most pairs in size 8 if size 8 is the mode of its customers' sizes – the mean size (say 7.6) is of no use for stocking.
+**Given in the paper:** The area between the mean and the required value for the calculated statistic is 0.2734.
 
-*Takeaway:* The mode is the "most popular" value – ideal for stocking and design decisions.
+> **In short:** Z = 0.75, so the proportion above ₹150 is 0.5 − 0.2734 = 0.2266, or about 22.7% of the accounts.
 
-> **मराठीत समजून घ्या:** बहुलक म्हणजे सर्वात जास्त वेळा येणारा आकडा. उदाहरण: दुकानात सर्वात जास्त खपणारा शर्टचा आकार (M) – दुकानदार तोच जास्त ठेवतो. टोकाच्या आकड्यांचा परिणाम होत नाही, पण कधी दोन बहुलक असू शकतात.
-> **परीक्षेत लिहिताना:** गटबद्ध माहितीचे सूत्र, 3 Median − 2 Mean हा संबंध आणि फायदे-तोटे लिहा.
+### Introduction
 
-*Source: Block 1, Unit 3 – Measures of Central Tendency*
+The balances follow the **normal distribution** (सरासरीभोवती घंटेसारखा वक्र). In this curve the area shows probability. The total area is 1, and half of it (0.5) lies on each side of the mean. So the share of accounts above ₹150 is the area to the right of 150.
+
+### Given data (पेपरमध्ये दिलेली माहिती)
+
+| Item | Symbol | Value |
+|---|---|---|
+| Average balance | μ | ₹120 |
+| Standard deviation (आकडे सरासरीपासून साधारण किती दूर पसरले) | σ | ₹40 |
+| Required value | X | ₹150 |
+| Area from mean to Z | | 0.2734 |
+
+### Formulae used (आधी ही सूत्रे लिहा)
+
+| No. | Formula |
+|---|---|
+| 1 | Z = (X − μ) ÷ σ |
+| 2 | P(X above 150) = 0.5 − area between the mean and Z |
+
+**Z** tells how many standard deviations X is away from the mean. It lets us use one table for every normal curve.
+
+### Working (पायरी-पायरीने आकडेमोड)
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Z value | (X − μ) ÷ σ | (150 − 120) ÷ 40 = 30 ÷ 40 | **0.75** |
+| 2. Area, mean to Z | Given | Z = 0 to 0.75 | 0.2734 |
+| 3. Area right of the mean | Half the curve | | 0.5000 |
+| 4. Area beyond Z | 0.5 − area | 0.5000 − 0.2734 | **0.2266** |
+| 5. In percentage | × 100 | 0.2266 × 100 | 22.66% |
+
+```mermaid
+xychart-beta
+    x-axis "Account balance (₹)" 0 --> 240
+    y-axis "Height of curve" 0 --> 100
+    bar [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71.7, 64.8, 57.6, 50.5, 43.5, 36.9, 30.8, 25.4, 20.5, 16.4, 12.9, 9.9, 7.6, 5.7, 4.2, 3.0, 2.2, 1.5, 1.1]
+    line [1.1, 1.5, 2.2, 3.0, 4.2, 5.7, 7.6, 9.9, 12.9, 16.4, 20.5, 25.4, 30.8, 36.9, 43.5, 50.5, 57.6, 64.8, 71.7, 78.1, 83.8, 88.5, 92.1, 94.3, 95.0, 94.3, 92.1, 88.5, 83.8, 78.1, 71.7, 64.8, 57.6, 50.5, 43.5, 36.9, 30.8, 25.4, 20.5, 16.4, 12.9, 9.9, 7.6, 5.7, 4.2, 3.0, 2.2, 1.5, 1.1]
+```
+
+*Figure: Normal curve with mean ₹120; the shaded right tail is the share of accounts above ₹150 (draw this in the exam)*
+
+**Final answer:** About **0.2266, or 22.7%**, of the accounts have a balance over ₹150.
+
+### Which rule to use (०.५ मध्ये मिळवायचे की वजा करायचे)
+
+| Asked in the question | Rule | Answer here |
+|---|---|---|
+| Over ₹150 | 0.5 − area | 0.2266 |
+| Up to ₹150 | 0.5 + area | 0.7734 |
+| Between ₹120 and ₹150 | Area itself | 0.2734 |
+
+*Check:* 0.2266 + 0.7734 = 1.0000 ✔
+
+### What the answer means (दुकानाला याचा उपयोग)
+
+1. Nearly 23 out of every 100 accounts have balances above ₹150.
+2. *Example (hypothetical):* If the store has 2,000 accounts, about 2,000 × 0.2266 = **453 accounts** are above ₹150.
+3. The store can plan credit limits and reminders for this group, without checking every account.
+4. The curve is symmetrical (दोन्ही बाजू आरशासारख्या सारख्या). So the share below ₹90, which is also ₹30 away from the mean, is the same 0.2266.
+
+**Assumption:** The answer is right only if the balances are really normal. In practice a few customers may have very large balances, and then the true share will differ.
+
+### Conclusion
+
+By changing ₹150 into Z = 0.75, we can read the area from one standard table. The proportion of accounts over ₹150 is 0.2266. This quick method needs only the mean and the standard deviation.
+
+> **मराठीत समजून घ्या:** किराणा दुकानात अनेक गिऱ्हाइकांचे उधारीचे खाते असते. बहुतेकांची बाकी सरासरी १२० रुपयांच्या आसपास असते. खूप कमी किंवा खूप जास्त बाकी असलेले थोडेच असतात. आलेख काढला तर घंटेसारखा दिसतो. १५० च्या पुढे किती जण आहेत हे विचारले, तर उजव्या अर्ध्या भागातून १२० ते १५० मधला भाग काढून टाकायचा. जे उरते ते उत्तर: शंभरात सुमारे तेवीस गिऱ्हाईक.
 
 <!-- -->
 
-### (e) Two-tailed tests
-**In a two-tailed test (द्विपुच्छ चाचणी) the alternative hypothesis has no direction, H₁: μ ≠ μ₀, so the rejection region is split equally between both tails of the curve.**
-- At α = 5%, each tail has 2.5%; critical values are **Z = ±1.96** (±2.58 at 1%).
-- Reject H₀ if |Z calculated| > 1.96.
-- A **one-tailed test** (H₁: μ > μ₀ or μ < μ₀) puts all of α in one tail (critical Z = 1.645 at 5%), used when only one direction matters.
+> **परीक्षेत लिहिताना:** (१) 0.2734 हे अंतिम उत्तर नाही; ते 0.5 मधून वजा करा. (२) घंटाकृती वक्रावर 120 आणि 150 दाखवून उजवे टोक रंगवा. (३) उत्तर दशांश आणि टक्के अशा दोन्ही रूपांत लिहा: 0.2266, म्हणजे 22.66%.
 
-| Test | H₁ | Critical Z at 5% |
+*📘 Source: Block 2, Unit 7 "Continuous Probability Distributions" — §7.3*
+
+## Q6. Write short notes on any three of the following: (a) Precautions in the use of secondary data (b) Relative Skewness (c) Cluster Sampling (d) Mode (e) Two-tailed tests (पाचपैकी कोणत्याही तीन विषयांवर छोटी टीप) [15 marks]
+
+> **In short:** These notes cover checks before using others' data, a unit-free measure of lopsidedness, sampling by whole groups, the most frequent value, and tests in both directions.
+
+*All five notes are given here. In the exam write any three (5 marks each, about 8 minutes each).*
+
+### (a) Precautions in the use of secondary data (आयते आकडे वापरण्याआधी काय तपासायचे)
+
+**Secondary data** (दुसऱ्याने वेगळ्या कामासाठी गोळा केलेली माहिती) are collected by another agency for its own purpose. They may contain bias, a small sample, different definitions or calculation errors. So they must never be accepted at face value. Check three things:
+
+| Test | Question to ask | Example |
+|---|---|---|
+| **Suitability** | Do purpose, definitions and units match our study? | "Income" may be of a person or of a family |
+| **Reliability** | Was the agency unbiased and the sample fair? | A trade body may favour its members |
+| **Adequacy** | Does it cover our full area and period? | Data of one state cannot speak for India |
+
+*Example:* Ten-year-old data of Pune are not adequate for a decision about Nashik today. The data should be used only when all three tests are passed.
+
+### (b) Relative skewness (झुकाव किती आहे ते एका आकड्यात सांगणे)
+
+**Skewness** means lack of symmetry (एका बाजूला लांब शेपूट). Mean − Mode is an absolute measure. It has a unit, so two series cannot be compared by it. A **relative** measure, called the coefficient of skewness, has no unit.
+
+| Point | Karl Pearson | Bowley |
+|---|---|---|
+| Formula | (Mean − Mode) ÷ σ | (Q₃ + Q₁ − 2 Median) ÷ (Q₃ − Q₁) |
+| If mode is not clear | 3 (Mean − Median) ÷ σ | Not needed |
+| Usual range | −1 to +1 (median form −3 to +3) | −1 to +1 |
+| Best for | Closed classes | Open-end classes |
+
+*Reading:* Zero means symmetry, plus means a longer right tail, and minus means a longer left tail.
+
+*Example:* Q₁ = 60, Median = 70, Q₃ = 78. Bowley's coefficient = (78 + 60 − 140) ÷ 18 = **−0.11**, a slight negative skewness.
+
+### (c) Cluster sampling (काही गट सोडतीने निवडून त्यांतील सर्वांना तपासणे)
+
+The population is divided into many groups called **clusters**. A few clusters are chosen at random. Then **every member** of each chosen cluster is studied.
+
+```mermaid
+flowchart LR
+    A["Divide into clusters"] --> B["Pick few at random"]
+    B --> C["Study everyone in them"]
+```
+
+*Figure: Cluster sampling (draw this in the exam)*
+
+- *Example:* A colony has 11 blocks. Two blocks are picked at random and all families in them are surveyed. When clusters are places, it is called area sampling.
+- *Merits:* There is less travel. A list is needed only for the chosen clusters.
+- *Limit:* Members of one cluster tend to be alike. So for the same sample size it is less precise than simple random sampling.
+- A good cluster is mixed inside, like a small population. A stratum is similar inside, and every stratum is sampled.
+
+### (d) Mode (सर्वात जास्त वेळा येणारा आकडा)
+
+The **mode** is the value that occurs most often. In 3, 4, 5, 5, 6, 7, 8, 8, 8, 9 the mode is 8.
+
+For grouped data: **Mode = L + [d₁ ÷ (d₁ + d₂)] × i**
+
+Here L is the lower limit of the modal class (सर्वात जास्त आकडे असलेला गट) and i is its width. d₁ and d₂ are the differences between its frequency and that of the class before it and after it.
+
+*Example:* The modal class is 30–40 with f = 15. The class before has 9 and the class after has 11. So d₁ = 6 and d₂ = 4. Mode = 30 + (6 ÷ 10) × 10 = **36**.
+
+- *Merits:* It is easy to understand and is not affected by extreme values. It can be found for open-end classes and even for qualities such as colour.
+- *Limits:* There may be two modes or none. It is not based on all values and has no algebraic use.
+- *Use:* A shoe shop keeps the largest stock of the size that sells most.
+
+### (e) Two-tailed tests (वाढ किंवा घट, कोणताही बदल तपासणे)
+
+In a **two-tailed test** the alternative hypothesis has no direction. H₀: μ = μ₀ and H₁: μ ≠ μ₀. So H₀ is rejected if the sample result is too high **or** too low.
+
+| Test | H₁ | Critical z at 5% |
 |---|---|---|
 | Two-tailed | μ ≠ μ₀ | ±1.96 |
 | Right-tailed | μ > μ₀ | +1.645 |
 | Left-tailed | μ < μ₀ | −1.645 |
 
-> **Example:** A machine is set to fill 500 g packets. Both over-filling (loss to the firm) and under-filling (legal trouble) are bad, so H₀: μ = 500 vs H₁: μ ≠ 500 is tested two-tailed.
+- The level α (चुकून खरे H₀ नाकारण्याचा किती धोका चालेल) is divided equally. At 5%, each tail has 2.5%.
+- *Example:* A machine should fill 500 g in each packet. Over-filling is a loss to the firm. Under-filling cheats the customer. Both are bad, so H₁ is μ ≠ 500 and the test is two-tailed. If z = 2.3, then 2.3 is more than 1.96, so H₀ is rejected.
 
-*Takeaway:* Use a two-tailed test whenever a difference in either direction matters.
+### Conclusion
 
-> **मराठीत समजून घ्या:** द्विपुच्छ चाचणीत आपण "फरक आहे का" एवढेच तपासतो – वाढ असो वा घट. म्हणून 5% धोका दोन्ही टोकांना 2.5% असा वाटला जातो आणि सीमा ±1.96. उदाहरण: तेलाचा डबा 1 लिटरपेक्षा कमी भरला तरी चूक आणि जास्त भरला तरी तोटा – म्हणून दोन्ही बाजू तपासतो.
-> **परीक्षेत लिहिताना:** H₀, H₁, ±1.96 सीमा, आकृती आणि one-tailed शी फरकाचा तक्ता लिहा.
+Each note needs a definition, a formula or table, and one example. These ideas help a manager to choose safe data, describe its shape, sample at low cost and test a claim correctly.
 
-*Source: Block 3, Unit 11 – Testing of Hypotheses*
+> **मराठीत समजून घ्या:** शेजाऱ्याच्या वहीतील जुने भाव पाहून खरेदी केली तर फसगत होते, म्हणून आयती माहिती आधी तपासावी. सर्वात जास्त खपणारा शर्टाचा आकार म्हणजे बहुलक; दुकानदार तोच जास्त ठेवतो. तालुक्यातील सर्व गावांऐवजी सोडतीने चार गावे निवडून प्रत्येक घर पाहणे म्हणजे समूह नमुना. दुधाची पिशवी कमी भरली तरी चूक आणि जास्त भरली तरी तोटा; दोन्ही बाजू तपासणारी चाचणी म्हणजे द्विपुच्छ चाचणी.
 
----
+<!-- -->
 
-# Section B (Compulsory)
+> **परीक्षेत लिहिताना:** (१) तीनच टिपा लिहा, प्रत्येकी ८ ते १० ओळी. (२) (a) मध्ये suitability, reliability, adequacy हे तीन शब्द आलेच पाहिजेत. (३) (b) आणि (d) मध्ये सूत्र व छोटे गणित द्या. (४) (e) मध्ये दोन्ही टोके रंगवलेला वक्र काढून ±1.96 लिहा.
 
-## Q7. Why is forecasting so important in business? Identify applications of forecasting for (a) long-term decisions, (b) medium-term decisions and (c) short-term decisions.
+*📘 Source: Block 1, Unit 1 — §1.8; Block 1, Unit 3 — §3.11–3.12; Block 1, Unit 4 — §4.10–4.11; Block 3, Unit 9 — §9.4; Block 3, Unit 11 — §11.2*
+
+## Q7. Why is forecasting so important in business? Identify applications of forecasting for the following: (a) Long-term decisions (b) Medium-term decisions (c) Short-term decisions. (पुढची मागणी आधीच का अंदाजायची आणि तो अंदाज कुठे वापरायचा) [20 marks]
+
+> **In short:** Forecasting matters because every plan depends on future demand, which is uncertain. Long-term forecasts guide new plants and products, medium-term forecasts guide next year's plan, and short-term forecasts guide daily scheduling.
 
 ### Introduction
-**Forecasting (पूर्वानुमान) is the scientific estimation of future values – demand, sales, prices, costs – using past data and a clear model.** IGNOU separates it from **prediction (भाकीत)**, which is a subjective guess based on a person's hunch. Forecasting is objective and repeatable, though judgement is often added.
 
-### Why forecasting is important
-1. **Basis of planning (नियोजनाचा पाया)** – every plan (production, finance, manpower, marketing) starts with a demand forecast.
-2. **Long lead times** – a factory takes 1–5 years to build, so it must be designed for future demand; a wrong forecast means idle capacity or shortages.
-3. **Managing uncertainty (अनिश्चितता)** – competitors, technology, policy, weather and tastes change; forecasting reduces, though it cannot remove, this risk.
-4. **Resource allocation** – guides investment, raw-material purchase, recruitment and borrowing.
-5. **Cost control** – avoids excess inventory (साठा), stock-outs, overtime and idle time.
-6. **Pricing, distribution and promotion** – e.g. umbrella makers plan for the monsoon.
-7. **Control** – comparing forecast with actual shows deviations early.
+**Forecasting** (जुने आकडे आणि ठरलेली पद्धत वापरून काढलेला अंदाज) means estimating a future value, such as demand, from past data and a stated method. *Prediction* (मनातला अंदाज) is different. It is a personal hunch, so it changes from person to person. Forecasting is objective, because the same method gives the same answer to everyone.
 
-### Applications by planning horizon
+### Why forecasting is important in business (मागणी आधीच माहीत असावी असे का)
+
+A business must act today for a demand that comes later. The forecast of demand is needed for these decisions:
+
+1. **Production targets.** How much should be produced in each month or quarter?
+2. **Equipment and manpower.** How many machines and workers will be needed?
+3. **Budget.** Money for each department depends on expected sales.
+4. **Inventory policy** (किती माल साठवायचा, कधी मागवायचा). Too much stock blocks money. Too little stock loses customers.
+5. **Expansion.** Should capacity be added or the process be changed?
+6. **Products.** Which products should be developed, and which should be stopped?
+7. **Pricing, distribution and promotion.** Price, depots and advertising are planned for the expected demand.
+
+**Two more reasons:**
+
+- **Long lead time** (प्रकल्प सुरू करण्यापासून तो चालू होईपर्यंतचा काळ). A capital project needs 1 to 5 years. So a factory planned today will serve the demand of a later year.
+- **Uncertain future.** Technology, government policy, competitors and weather keep changing. A forecast cannot remove this uncertainty, but it reduces surprises.
+
+### Applications by time horizon (किती पुढच्या काळासाठी कोणता निर्णय)
 
 ```mermaid
 flowchart TD
-    A["Business forecasting"] --> L["Long term - years"]
-    A --> M["Medium term - months to 2 years"]
-    A --> S["Short term - days to months"]
-    L --> L1["New plant, new product, markets - Delphi, technological forecasting"]
-    M --> M1["Annual production, manpower, budgets - regression, decomposition"]
-    S --> S1["Scheduling, inventory, cash - moving average, exponential smoothing"]
+    A["Uses of forecasting"] --> B["Long term: new plant, product"]
+    A --> C["Medium term: next year's plan"]
+    A --> D["Short term: daily schedule"]
 ```
-*Figure: Forecasting horizons, decisions and methods (draw as a tree in the exam)*
 
-**(a) Long-term decisions (दीर्घकालीन निर्णय – several years)**
-- *Decisions:* new or bigger plant, new product, entry into new markets, new technology, mergers, **capital budgeting (भांडवली अंदाजपत्रक)**, location.
-- *Nature:* little past data; high uncertainty.
-- *Methods:* **technological forecasting**, the **Delphi technique** (anonymous expert opinion in rounds until consensus – तज्ज्ञांचे एकमत), surveys, scenario building, growth curves, cross-impact analysis.
-- *Example:* a car maker estimating electric-vehicle demand for 2032 before building a battery plant.
+*Figure: Three time horizons of forecasting (draw this in the exam)*
 
-**(b) Medium-term decisions (मध्यमकालीन निर्णय – a few months to about two years)**
-- *Decisions:* aggregate production planning for next year, manpower and recruitment, inventory policy, annual budgets, sales targets, supplier contracts.
-- *Methods:* **regression (प्रतीपगमन)** and causal / econometric models (sales linked to income, price, advertising), time series decomposition (trend × seasonal), buyer-intention surveys.
-- *Example:* an FMCG firm forecasting next year's quarterly demand to fix production and hire seasonal workers before the festive season.
+### (a) Long-term decisions (अनेक वर्षांवर परिणाम करणारे निर्णय)
 
-**(c) Short-term decisions (अल्पकालीन निर्णय – days to a few months)**
-- *Decisions:* daily or weekly production scheduling, job assignment, purchase orders, stock replenishment, cash management, shift staffing, dispatch.
-- *Methods:* simple and weighted **moving averages**, **exponential smoothing (घातांकीय सपाटीकरण)**, short-term Box-Jenkins models.
-- *Example:* a dairy forecasting tomorrow's milk demand zone-wise; a bank branch forecasting cash withdrawals before a long weekend.
+These decisions affect the firm for many years and need large money.
 
-| Horizon | Typical decisions | Data available | Typical methods |
+- **Applications:** building or expanding a plant, choosing its location, developing a new product, and adopting a new technology.
+- **Nature:** past data are scarce. So expert opinion plays a big role.
+- **Methods:**
+    - *Technological forecasting* studies growth trends, S-curves (वाढ आधी मंद, मग जलद, शेवटी पुन्हा मंद) and scenarios.
+    - The *Delphi method* (तज्ज्ञांना नावे न सांगता अनेक फेऱ्यांत विचारणे) collects expert opinion in rounds, until the answers become stable.
+    - *Opinion polls* collect the views of many people.
+- *Example:* A two-wheeler company estimates the demand for electric scooters ten years ahead before it builds a battery plant.
+
+### (b) Medium-term decisions (साधारण पुढच्या वर्षाचे निर्णय)
+
+These decisions fix how the present capacity will be used over about the next year.
+
+- **Applications:** production level for next year, manpower needs, yearly budget, inventory policy and purchase contracts.
+- **Nature:** past data are available, and the product is well known.
+- **Methods:**
+    - *Regression* fits a line to past demand and carries it forward.
+    - *Causal or econometric models* (मागणी तिच्या कारणांशी जोडणारे सूत्र) link demand to its causes. For example, demand for tyres depends on vehicle production and petrol sales.
+    - *Subjective methods* combine the estimates of salesmen, distributors and executives.
+- *Example:* A biscuit company forecasts next year's demand to decide how many workers to recruit.
+
+### (c) Short-term decisions (रोजचे किंवा आठवड्याचे निर्णय)
+
+These are routine decisions, taken again and again.
+
+- **Applications:** daily or weekly production schedule, stock replenishment, staff duty chart, cash needed, and dispatch.
+- **Nature:** plenty of recent data are available. The forecast must be quick and cheap.
+- **Methods:**
+    - *Moving average* (शेवटच्या काही महिन्यांची पुढे सरकणारी सरासरी).
+    - *Exponential smoothing* (ताज्या आकड्यांना जास्त महत्त्व देणारी सरासरी).
+    - *Time series methods*, such as decomposition and Box-Jenkins models.
+- *Example:* The demand of the last three months was 200, 210 and 220 units. The 3-month moving average is 630 ÷ 3 = **210 units**. This is the forecast for the next month.
+
+### The three horizons compared (तिन्ही एका तक्त्यात)
+
+| Point | Long term | Medium term | Short term |
 |---|---|---|---|
-| Long | Plant, product, market entry | Little | Delphi, technological forecasting, scenarios |
-| Medium | Annual plan, budget, manpower | Moderate | Regression, decomposition, surveys |
-| Short | Scheduling, inventory, cash | Plenty | Moving average, exponential smoothing |
+| Period | Many years | About the next year | Days, weeks, a few months |
+| Main use | Plant, product, technology | Yearly production, manpower, budget | Schedule, stock, cash |
+| Past data | Scarce | Available | Plenty |
+| Main methods | Delphi, polls, S-curves | Regression, causal models | Moving average, smoothing |
 
-### Choosing a method
-The choice depends on the time horizon, data available, data pattern, accuracy needed, cost and ease of understanding. Forecasts must be tracked (forecast errors, tracking signal) and revised.
+*Table: Forecasting for three kinds of decisions (draw this in the exam)*
 
-> **Example:** The India Meteorological Department issues a long-range monsoon forecast every April and updates it in late May or June (IMD). Fertiliser, tractor, two-wheeler and FMCG companies use it to plan rural supply, and the RBI's Monetary Policy Committee publishes inflation projections every policy meeting – forecasting at the national level (RBI Monetary Policy Statements).
+### Forecast control (अंदाज किती चुकतो यावर लक्ष)
+
+No forecast is perfect. The firm should compare the forecast with the actual demand every month. If the error grows, the method must be changed. Managers also adjust the figure by their judgment before using it.
 
 ### Conclusion
-Forecasting turns past data and expert judgement into estimates of the future. Long-term forecasts guide strategy, medium-term forecasts guide tactical plans, and short-term forecasts guide daily operations. No forecast is perfect, but a firm that forecasts and revises regularly makes fewer costly mistakes than one that relies on guesswork.
 
-> **मराठीत समजून घ्या:** पूर्वानुमान म्हणजे भूतकाळातील आकडे आणि ठराविक पद्धत वापरून भविष्यातील मागणी, विक्री किंवा खर्चाचा शास्त्रीय अंदाज. "मला वाटते" असा अंदाज म्हणजे भाकीत, तर पूर्वानुमान आकड्यांवर आधारित असते.
-> महत्त्व: सर्व नियोजनाचा पाया, कारखाना उभारायला वर्षे लागतात, अनिश्चितता कमी होते, साठा व खर्च नियंत्रणात राहतो.
-> दीर्घकालीन (वर्षे): नवीन कारखाना, नवीन उत्पादन – डेल्फी पद्धत (तज्ज्ञांची मते). मध्यमकालीन (महिने ते 2 वर्षे): वार्षिक उत्पादन, भरती, अंदाजपत्रक – प्रतीपगमन. अल्पकालीन (दिवस-आठवडे): रोजचे उत्पादन, साठा, रोकड – चल सरासरी.
-> साधे उदाहरण: शेतकरी हवामान अंदाज पाहून कोणते पीक घ्यायचे (दीर्घ), खत कधी आणायचे (मध्यम) आणि उद्या पाणी द्यायचे का (अल्प) हे ठरवतो.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि forecasting vs prediction फरक लिहा. (2) महत्त्वाचे 6–7 मुद्दे द्या. (3) तिन्ही कालावधींसाठी निर्णय, पद्धती व उदाहरण लिहून शेवटी तुलनेचा तक्ता द्या – हा 20 गुणांचा प्रश्न आहे.
+Forecasting is the first step of all planning. Long-term forecasts guide investment, medium-term forecasts guide the yearly plan, and short-term forecasts guide daily work. A firm that forecasts regularly and checks its errors wastes less and serves customers better.
 
-*Source: Block 4, Unit 13 – Business Forecasting (13.1 Introduction, 13.2 Long-term, 13.3 Medium and short-term decisions, 13.4 Choice of method)*
+> **मराठीत समजून घ्या:** शेतकरी तीन प्रकारचे अंदाज बांधतो. विहीर खोदायची की फळबाग लावायची, हा पुढच्या अनेक वर्षांचा विचार; त्यासाठी तो जाणकारांना विचारतो. यंदा किती एकरात सोयाबीन घ्यायचे, हा वर्षाचा विचार; त्यासाठी मागील वर्षांचे भाव पाहतो. उद्या पाणी द्यायचे की नाही, हा रोजचा विचार. अंदाज चुकू शकतो, पण अंदाजच बांधला नाही तर बियाणे, खत आणि मजूर वेळेवर मिळत नाहीत.
 
----
+<!-- -->
 
-## Q8. A marketing manager wants to know if a display at the point of purchase helps increase sales. Unless there is strong evidence to the contrary, he believes such displays do not affect sales. Shops without display: n₁ = 70, mean = ₹6,000, S.D. = ₹1,004. Shops with display: n₂ = 36, mean = ₹6,500, S.D. = ₹1,200. What should he conclude at the 5% level? (Tabulated value = 1.645.)
+> **परीक्षेत लिहिताना:** (१) प्रश्नाचे दोन भाग आहेत: महत्त्व आणि तीन कालावधींतील उपयोग; दोन्हींना जागा द्या. (२) प्रत्येक कालावधीसाठी निर्णय, पद्धत आणि एक उदाहरण लिहा. (३) Delphi दीर्घकालीन, moving average अल्पकालीन; हे उलट लिहू नका. (४) शेवटी तुलनेचा तक्ता द्या.
+
+*📘 Source: Block 4, Unit 13 "Business Forecasting" — §13.1–13.4*
+
+## Q8. A marketing manager wants to know if display at point of purchase helps in increasing the sales of his product. What should he conclude at a significance level of 5%? (दुकानात वस्तू मांडल्याने विक्री खरोखर वाढते का) [20 marks]
+
+**The case (as given in the paper):** Unless there is strong evidence to the contrary, the manager is likely to believe that such displays do not affect sales. He picks up 70 retail shops where there is no display and finds that the weekly sale in these shops has a mean of ₹6,000 and S.D. of ₹1,004. Similarly, he picks up a second sample of 36 retail shops with display at point of purchase and finds that the weekly sale in these shops has a mean of ₹6,500 and S.D. of ₹1,200. (Given the tabulated value of test statistic is 1.645.)
+
+> **In short:** The calculated z is −2.14, which is beyond −1.645. So H₀ is rejected. Display at the point of purchase does increase sales.
 
 ### Introduction
-**Hypothesis testing (गृहीतक चाचणी) is a method of deciding, from sample evidence, whether a claim about a population should be accepted or rejected.** Here we test whether shops with a point-of-purchase display have higher average sales. Both samples are large (n ≥ 30), so we use the **Z-test for the difference between two means**.
+
+The shops with display sold ₹500 more on average. But samples always differ a little. The question is whether ₹500 is a real difference or only chance. We use the **z test for the difference between two means** (दोन गटांच्या सरासरीत खरा फरक आहे का), because both samples are large and independent (दोन वेगवेगळ्या गटांतून घेतलेले).
+
+### Given data (पेपरमध्ये दिलेली माहिती)
+
+| Item | Without display (1) | With display (2) |
+|---|---|---|
+| Number of shops, n | 70 | 36 |
+| Mean weekly sales, x̄ | ₹6,000 | ₹6,500 |
+| Standard deviation, s | ₹1,004 | ₹1,200 |
+
+Significance level α = 5%. Table value of z = 1.645 (one-tailed).
 
 ```mermaid
 flowchart LR
-    A["1 State H0 and H1"] --> B["2 Choose test and level 5%"]
-    B --> C["3 Compute SE and Z"]
-    C --> D["4 Compare with 1.645"]
-    D --> E["5 Decide and interpret"]
+    A["State H₀ and H₁"] --> B["Choose z test"]
+    B --> C["α = 5%"]
+    C --> D["Critical z = −1.645"]
+    D --> E["Compute z and decide"]
 ```
-*Figure: Steps of a hypothesis test (draw this as a simple box diagram in the exam)*
 
-### Step 1 – Hypotheses
-Let μ₁ = mean weekly sales without display, μ₂ = mean weekly sales with display.
-- **H₀ (शून्य गृहीतक): μ₂ ≤ μ₁** – display does not increase sales (the manager's prior belief).
-- **H₁ (पर्यायी गृहीतक): μ₂ > μ₁** – display increases sales.
+*Figure: Five steps of the test (draw this in the exam)*
 
-This is a **right-tailed (one-tailed) test**, consistent with the given critical value 1.645.
+### Step 1: Hypotheses (जुनी समजूत आणि नवा दावा)
 
-### Step 2 – Test statistic
-
-> **SE = √(s₁²/n₁ + s₂²/n₂)** and **Z = (x̄₂ − x̄₁) ÷ SE**
-
-| Item | Working | Value |
+| Hypothesis | Statement | Meaning |
 |---|---|---|
-| s₁²/n₁ | 1,004² ÷ 70 = 10,08,016 ÷ 70 | 14,400.23 |
-| s₂²/n₂ | 1,200² ÷ 36 = 14,40,000 ÷ 36 | 40,000.00 |
-| Sum | 14,400.23 + 40,000 | 54,400.23 |
-| Standard error (प्रमाणित त्रुटी) | √54,400.23 | 233.24 |
-| Difference in means | 6,500 − 6,000 | 500 |
-| Z | 500 ÷ 233.24 | **2.14** |
+| H₀ (null) | μ₁ ≥ μ₂ | Display does **not** increase sales. This is the manager's present belief. |
+| H₁ (alternative) | μ₁ < μ₂ | Display **does** increase sales |
 
-### Step 3 – Decision rule
-At α = 0.05 (right tail), Z critical = **1.645**. Reject H₀ if Z calculated > 1.645.
+The manager asks only about an increase. So it is a **one-tailed test** (फक्त एका दिशेचा बदल तपासणे). H₁ has the sign "<", so the whole rejection area is in the left tail.
 
-### Step 4 – Decision
-Z calculated = 2.14 > 1.645, so **H₀ is rejected**.
+### Step 2: Test statistic (वापरायची सूत्रे)
 
-*(Even with a two-tailed test at 5%, |Z| = 2.14 > 1.96, so the conclusion would be the same.)*
+| No. | Formula |
+|---|---|
+| 1 | Standard error, SE (योगायोगाने फरक साधारण किती पडू शकतो) = √(s₁² ÷ n₁ + s₂² ÷ n₂) |
+| 2 | z = (x̄₁ − x̄₂) ÷ SE |
 
-**Assumptions:** independent random samples; large samples, so the difference of means is approximately normal (central limit theorem – केंद्रीय सीमा प्रमेय); other factors such as location and season are comparable for both groups.
+### Steps 3 and 4: Significance level and critical region (कुठे नकार द्यायचा)
 
-> **Example:** Supermarkets such as large Indian retail chains routinely run "end-cap" or counter displays for new products; tests like this one tell them whether the display earns more than its cost before rolling it out to all stores (general retail practice; figures in this question are the examiner's).
+At α = 5% in one tail, the critical value is −1.645. **Rule:** reject H₀ if the calculated z is less than −1.645.
+
+### Step 5: Calculation and decision (z काढून निर्णय)
+
+| Step | Working | Answer |
+|---|---|---|
+| 1. s₁² ÷ n₁ | 1,004² ÷ 70 = 10,08,016 ÷ 70 | 14,400.23 |
+| 2. s₂² ÷ n₂ | 1,200² ÷ 36 = 14,40,000 ÷ 36 | 40,000.00 |
+| 3. Sum | 14,400.23 + 40,000 | 54,400.23 |
+| 4. Standard error | √54,400.23 | **₹233.24** |
+| 5. Difference of means | 6,000 − 6,500 | −₹500 |
+| 6. z | −500 ÷ 233.24 | **−2.14** |
+| 7. Compare | −2.14 is less than −1.645 | In the critical region |
+
+```mermaid
+xychart-beta
+    x-axis "Value of Z" -3.5 --> 3.5
+    y-axis "Height of curve" 0 --> 100
+    bar [0.2, 0.3, 0.4, 0.6, 0.8, 1.1, 1.4, 1.9, 2.5, 3.2, 4.2, 5.3, 6.7, 8.4, 10.5, 12.9, 15.6, 18.8, 22.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    line [0.2, 0.3, 0.4, 0.6, 0.8, 1.1, 1.4, 1.9, 2.5, 3.2, 4.2, 5.3, 6.7, 8.4, 10.5, 12.9, 15.6, 18.8, 22.4, 26.4, 30.8, 35.7, 40.8, 46.2, 51.9, 57.6, 63.4, 69.0, 74.4, 79.4, 83.8, 87.7, 90.8, 93.1, 94.5, 95.0, 94.5, 93.1, 90.8, 87.7, 83.8, 79.4, 74.4, 69.0, 63.4, 57.6, 51.9, 46.2, 40.8, 35.7, 30.8, 26.4, 22.4, 18.8, 15.6, 12.9, 10.5, 8.4, 6.7, 5.3, 4.2, 3.2, 2.5, 1.9, 1.4, 1.1, 0.8, 0.6, 0.4, 0.3, 0.2]
+```
+
+*Figure: The shaded left tail is the rejection region below −1.645; our z = −2.14 falls inside it (draw this in the exam)*
+
+**Decision:** H₀ is **rejected** at the 5% level of significance.
+
+**Final answer:** z = −2.14. The manager should conclude that display at the point of purchase **does increase sales**.
+
+### The other way of writing it (फरक उलट घेतला तर)
+
+If we take x̄₂ − x̄₁, then z = 500 ÷ 233.24 = **+2.14**, H₁ is μ₂ > μ₁, and we compare with +1.645. The conclusion is the same. Use one way only, and keep the signs the same throughout.
+
+### Check with the critical difference (रुपयांतही तपासून पाहू)
+
+Critical difference = 1.645 × 233.24 = **₹383.68**. By chance alone, a gap larger than this would come only 5 times in 100. The actual gap is ₹500, which is more than ₹383.68. So the result is confirmed ✔
+
+### What it means for the manager (व्यवस्थापकाने काय करावे)
+
+1. **Use the display.** The evidence is strong enough to change his old belief.
+2. **Compare with its cost.** The best estimate of the gain is ₹500 of sales per shop per week. *Example (hypothetical):* If the margin is 20%, the extra profit is ₹100 a week. The display is useful only if it costs less than ₹100 a week.
+3. **Remember the risk.** At the 5% level there is a small chance of a Type I error, that is, rejecting an H₀ which is true.
+4. **Compare like with like.** The two groups of shops should be similar in size and area. Otherwise the difference may come from the shops and not from the display.
 
 ### Conclusion
-There is significant evidence at the 5% level of significance (सार्थकता पातळी) that point-of-purchase displays increase weekly sales. The ₹500 difference in average sales is too large to be due to chance alone. The manager should use displays, after checking that the extra margin on ₹500 more weekly sales exceeds the cost of the display.
 
-> **मराठीत समजून घ्या:** प्रश्न: दुकानात वस्तूचे प्रदर्शन (display) लावल्याने विक्री खरोखर वाढते का?
-> पायरी 1: शून्य गृहीतक – "प्रदर्शनाने विक्री वाढत नाही" (व्यवस्थापकाचे मत); पर्यायी – "विक्री वाढते". फक्त वाढ तपासायची म्हणून उजव्या टोकाची चाचणी, सीमा 1.645.
-> पायरी 2: दोन्ही नमुने मोठे (70 व 36), म्हणून Z चाचणी. प्रमाणित त्रुटी = √(1004² ÷ 70 + 1200² ÷ 36) = √54,400 ≈ 233.24 – म्हणजे नमुन्यांमुळे सरासरीत सहज किती फरक पडू शकतो याचे माप.
-> पायरी 3: प्रत्यक्ष फरक 500; Z = 500 ÷ 233.24 = 2.14. म्हणजे हा फरक सहज येणाऱ्या फरकाच्या दुपटीपेक्षा जास्त आहे.
-> पायरी 4: 2.14 > 1.645, म्हणून शून्य गृहीतक नाकारले – प्रदर्शनाने विक्री वाढते.
-> साधे उदाहरण: किराणा दुकानात काउंटरजवळ चॉकलेट ठेवल्यावर विक्री वाढते का, हे दोन गटांतील दुकानांची तुलना करून याच पद्धतीने तपासता येते.
-> **परीक्षेत लिहिताना:** (1) H₀ व H₁ स्पष्ट लिहा आणि one-tailed का ते सांगा. (2) SE व Z ची पूर्ण गणना तक्त्यात दाखवा. (3) निर्णय नियम, निर्णय आणि व्यवहारातील अर्थ (display वापरावे) असा निष्कर्ष लिहा.
+The calculated z of −2.14 lies beyond the critical value of −1.645. So the increase of ₹500 in average weekly sales is significant and not a chance result. The manager should use point-of-purchase displays, after checking that the extra profit covers their cost.
 
-*Source: Block 3, Unit 11 – Testing of Hypotheses (Test for difference between two population means, large samples); Unit 10 – Sampling Distributions*
+> **मराठीत समजून घ्या:** किराणा दुकानदार बिस्किटे काउंटरजवळ मांडतो आणि विक्री वाढली असे म्हणतो. पण ती वाढ मांडणीमुळे की नुसता योगायोग? आधी मानायचे की मांडणीचा काही उपयोग नाही. मग पाहायचे की नुसत्या योगायोगाने किती फरक पडू शकतो. इथे योगायोगाने सुमारे ३८४ रुपयांपर्यंत फरक समजून घेता आला असता, पण प्रत्यक्ष फरक ५०० रुपये आहे. म्हणून जुनी समजूत सोडायची: मांडणीमुळे विक्री वाढते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) H₀ आणि H₁ स्पष्ट लिहा; ही one-tailed चाचणी आहे, म्हणून 1.645 दिले आहे, 1.96 नाही. (२) SE काढताना S.D. चा वर्ग करायला विसरू नका. (३) z ऋण घेतला तर −1.645 शी, धन घेतला तर +1.645 शी तुलना करा. (४) शेवटचे वाक्य व्यवसायाच्या भाषेत लिहा: display मुळे विक्री वाढते.
+
+*📘 Source: Block 3, Unit 11 "Testing of Hypotheses" — §11.2–11.3, §11.6*

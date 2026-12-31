@@ -1,673 +1,808 @@
-# MMPC-005: Quantitative Analysis for Managerial Applications
-## Solved Question Paper – Term-End Examination, June 2026
+# MMPC-005: Quantitative Analysis for Managerial Applications — Solved Paper, June 2026
 
-**Time:** 3 Hours | **Maximum Marks:** 100 (Weightage 70%)
+*3 hours · 100 marks · Section A: any four of six (15 marks each) · Section B: compulsory, two questions (20 marks each) · calculator allowed · weightage 70%*
 
-**Note:** Section A has six questions of 15 marks each; attempt any four. Section B is compulsory (40 marks); attempt both questions. Calculators are allowed.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All six Section-A questions are solved below so the student can choose. Every number in the numericals has been re-checked. Each answer is written in simple words, with a table or diagram you can redraw in the exam, a real-life example and a conclusion.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| 1 | Secondary data: reliability, sources, precautions | U1 | Theory | 2 of 10 |
+| 2 | Measuring variability and its importance | U4 | Theory | 1 of 10 |
+| 3 | z test for two means | U11 | Numerical | 2 of 10 |
+| 4 | Addition rule, diamond or jack | U5 | Numerical | 2 of 10 |
+| 5 | Normal distribution, height of soldiers | U7 | Numerical | 6 of 10 (this sum 2 of 10) |
+| 6 (a) | Types of classification of data | U2 | Short note | 2 of 10 |
+| 6 (b) | Bayes' theorem | U5 | Short note | 2 of 10 |
+| 6 (c) | Systematic sampling | U9 | Short note | 1 of 10 |
+| 6 (d) | Chi-square distribution | U10, U12 | Short note | 3 of 10 |
+| 6 (e) | Opinion polls | U13 | Short note | 1 of 10 |
+| 7 (Section B) | Correlation and scatter diagrams | U14 | Theory | 6 of 10 |
+| 8 (Section B) | Regression of sales on advertising | U15 | Numerical | 7 of 10 (this sum 2 of 10) |
 
-<!-- -->
+*Table: Counted from the 10 question papers, December 2021 to June 2026.*
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:** Q7 आणि Q8 सक्तीचे आहेत; Q8 चे प्रतीपगमनाचे गणित नक्की सरावा. विभाग A मध्ये Q3, Q4 आणि Q5 ही तीन छोटी गणिते आहेत; ती तिन्ही आणि Q1 किंवा Q6 घेतला तर वेळ वाचतो. वेळ: प्रश्न निवडणे ५ मिनिटे, १५ गुणांची चार उत्तरे × २५ = १०० मिनिटे, २० गुणांची दोन उत्तरे × ३५ = ७० मिनिटे, तपासणी ५ मिनिटे; एकूण १८० मिनिटे.
 
----
+## Q1. Discuss the validity of the statement: "A secondary source is not as reliable as a primary source." Also, discuss the various sources of secondary data. Point out the precautions to be taken while using such data. (दुसऱ्याने गोळा केलेली माहिती किती भरवशाची, कुठे मिळते, काय तपासावे) [15 marks]
 
-# SECTION A
-
-## Q1. Discuss the validity of the statement: "A secondary source is not as reliable as a primary source". Also discuss the various sources of secondary data. Point out the precautions to be taken while using such data.
+> **In short:** The statement is broadly true, but not always. Secondary data come from published and unpublished sources. Before using them, check suitability, reliability and adequacy.
 
 ### Introduction
-**Primary data (प्राथमिक माहिती)** is data that the investigator collects first-hand (स्वतः प्रत्यक्ष गोळा केलेली), for the study in hand. **Secondary data (दुय्यम माहिती)** is data that someone else collected for another purpose, and we now reuse it. The line between them is thin: the Census is **primary** for the Registrar General but **secondary** for a marketing student who uses it.
 
 | Point | Primary data | Secondary data |
 |---|---|---|
-| Collected by | The investigator | Some other agency |
-| Purpose | Fits the present study | Collected for another purpose |
+| Meaning | Collected first-hand for our own study (स्वतः गोळा केलेली माहिती) | Collected earlier by others for another purpose (आयती मिळालेली माहिती) |
 | Cost and time | High | Low |
-| Control over method | Full | None |
-| Example | Own customer survey | RBI bulletin, Census tables |
+| Control over quality | In our hands | Not in our hands |
+| Example | Our own customer survey | Census report |
 
-*Table: Primary vs secondary data (draw as a two-column comparison in the exam)*
+*Table: Primary and secondary data compared (draw this in the exam)*
 
-### Is the statement valid?
-The statement is **broadly true, but not always true**.
+### Is the statement valid? (विधान कितपत खरे आहे)
 
-**Why secondary data is often less reliable (कमी विश्वासार्ह)**
-1. **Different purpose** – its definitions (व्याख्या), coverage (व्याप्ती) and units may not match our needs.
-2. **No control** – we cannot see hidden bias (पक्षपात), a weak sample (नमुना) or calculation errors.
-3. **Out of date** – it may relate to another period or another region.
-4. **Already summarised** – the detail we need may have been lost.
+**Why it is generally true.** In primary data we know the purpose, the method and the definitions. In secondary data these are in someone else's hands. The data may have these faults:
 
-**Why the statement is not always true**
-1. **Reputed agencies** such as the **Census of India**, **NSO (formerly NSSO)** and the **RBI** use trained staff and scientific sampling (शास्त्रीय नमुना निवड). Their data is often better than a small, hurried personal survey.
-2. **Internal records (संस्थेतील अंतर्गत नोंदी)** – payroll (पगार पत्रक), cash book (रोख पुस्तक), stock register (साठा नोंदवही) – are authentic and cheap.
-3. A **badly designed questionnaire (प्रश्नावली)** gives poor primary data.
+- **Bias** (एका बाजूला झुकलेली माहिती). The agency may have wanted to prove its own point.
+- **Small or poor sample.** It may not represent the whole group.
+- **Different definitions.** "Income" may be of a person or of a family.
+- **Errors.** Mistakes in calculation or copying may remain hidden.
 
-So reliability depends on **who collected the data, how, and why** — not on the label "primary" or "secondary".
+**Why it is not always true.** A government census is done by trained staff on a huge scale. It can be more reliable than a small survey made by an untrained student. A primary survey can also go wrong through a bad questionnaire or careless interviewers.
 
-### Sources of secondary data
+**Verdict:** The statement is *partly valid*. Reliability depends on who collected the data and how, and not only on the label "primary" or "secondary".
+
+### Sources of secondary data (आयती माहिती कुठे मिळते)
 
 ```mermaid
 flowchart TD
     A["Secondary data"] --> B["Published sources"]
     A --> C["Unpublished sources"]
-    B --> D["National: Census, NSO, RBI, Labour Bureau"]
-    B --> E["International: UN, IMF, World Bank, ILO, WHO"]
-    B --> F["Others: committee reports, trade bodies, journals, annual reports, newspapers"]
-    C --> G["Internal records: payroll, cash book, stock registers"]
-    C --> H["Records of researchers and trade bodies"]
+    B --> D["Government"]
+    B --> E["Journals, institutions"]
+    B --> F["International bodies"]
+    C --> G["Firm's own records"]
 ```
-*Figure: Sources of secondary data (draw this as a simple tree in the exam)*
 
-- **Published – national (प्रकाशित – राष्ट्रीय):** CSO/NSO, NSSO, Registrar General and Census Commissioner, Labour Bureau, RBI, FICCI, ICAR, and business papers like *The Economic Times*.
-- **Published – international:** UNO, WHO, ILO, IMF, World Bank.
-- **Unpublished (अप्रकाशित):** internal files of government and private bodies. They are **authentic and cheap**, but access is often hard.
+*Figure: Sources of secondary data (draw this in the exam)*
 
-### Precautions while using secondary data
-Never accept secondary data at face value. Test it on three points:
+**1. Published sources** (छापून प्रसिद्ध झालेली माहिती)
 
-| Test | Question to ask | Simple illustration |
-|---|---|---|
-| **Suitability** (योग्यता) | Do purpose, scope, definitions and units match? | "Income" may be family or individual, monthly or yearly |
-| **Reliability** (विश्वासार्हता) | Was the agency unbiased and competent? Was the sample fair? | A trade body's survey may favour its members |
-| **Adequacy** (पुरेसेपणा) | Does it cover the full area, period and detail? | Data for one state cannot speak for all India |
+- **Government publications:** reports of the Census Commissioner, the Labour Bureau, the Central Statistical Organisation (CSO) and the National Sample Survey (NSS). CSO and NSS now work together as the National Statistical Office (not in the IGNOU book — addition).
+- **Semi-government and research bodies:** ICAR, FICCI and the Reserve Bank of India.
+- **Newspapers and journals:** *The Economic Times* and *The Financial Express*.
+- **International bodies:** UN, WHO, ILO, IMF and World Bank.
 
-*Table: The three tests for secondary data*
+**2. Unpublished sources** (संस्थेच्या आतल्या नोंदी)
 
-Also check the **time period**, the **accuracy level (अचूकतेची पातळी)** and any **change in definitions or base year (आधारभूत वर्ष)** over time.
+- **Records of the firm:** payroll, stores register, cash book and sales records.
+- **Studies** by universities, scholars and trade associations that were never printed.
 
-> **Example:** In January 2015, India's CSO changed the GDP **base year** from 2004-05 to 2011-12 and also changed the method (MoSPI press release, 2015). Growth figures from the old and new series are therefore not directly comparable. A student who joins the two series without noticing this would draw wrong conclusions (चुकीचे निष्कर्ष) — a classic secondary-data trap.
+### Precautions while using such data (वापरण्याआधी काय तपासायचे)
+
+| Test | Questions to ask |
+|---|---|
+| **Suitability** (आपल्या कामाला योग्य आहे का) | Are the purpose, definitions and units the same as ours? |
+| **Reliability** (भरवसा ठेवता येतो का) | Who collected it? Was the agency unbiased? Was the sample fair and the staff trained? |
+| **Adequacy** (पुरेशी आहे का) | Does it cover our full area and period? Is it recent and detailed enough? |
+
+If the data fail in any one test, do not use them. Collect primary data for that part.
+
+### Example (दुकान उघडण्याआधी)
+
+*Hypothetical:* Meera wants to open a baby-care shop in Nashik. She finds a ten-year-old report on all towns of Maharashtra.
+
+- *Suitability:* It counts families, but she needs children below 3 years.
+- *Reliability:* It comes from a government office, so it is trustworthy.
+- *Adequacy:* It is old and not specific to Nashik.
+
+So she uses the report only for background and surveys 200 homes herself.
 
 ### Conclusion
-Secondary data is not unreliable by nature; it becomes unreliable when used without checking. If it passes the tests of **suitability, reliability and adequacy**, it saves time and money. If it fails, the investigator should collect primary data.
 
-> **मराठीत समजून घ्या:** प्राथमिक माहिती म्हणजे आपण स्वतः, आपल्या कामासाठी गोळा केलेली माहिती; दुय्यम माहिती म्हणजे दुसऱ्याने दुसऱ्या कामासाठी गोळा केलेली आणि आपण वापरलेली माहिती (उदा. जनगणना, RBI अहवाल).
-> "दुय्यम माहिती कमी विश्वासार्ह" हे बहुतेक वेळा खरे आहे, कारण तिचा हेतू, व्याख्या आणि पद्धत आपल्या हातात नसतात. पण जनगणना, RBI यांसारख्या नामांकित संस्थांची माहिती आपल्या घाईघाईच्या छोट्या सर्वेक्षणापेक्षा चांगली असू शकते.
-> साधे उदाहरण: दुकानदाराने स्वतः ग्राहकांना विचारले तर ती प्राथमिक माहिती; वर्तमानपत्रातील बाजारभावाचा आकडा वापरला तर दुय्यम माहिती – तो वापरण्यापूर्वी कोणत्या दिवसाचा, कोणत्या बाजाराचा आहे हे तपासावे लागते.
-> **परीक्षेत लिहिताना:** (1) प्राथमिक व दुय्यम यांचा तुलनात्मक तक्ता द्या. (2) "विधान अंशतः खरे" असे दोन्ही बाजूंनी मुद्दे लिहा. (3) स्रोतांचे झाड आणि Suitability, Reliability, Adequacy या तीन कसोट्या नक्की लिहा.
+A secondary source is generally less reliable than a primary one, but a good official source may be better than a poor survey. Secondary data save time and money. They should be used only after checking suitability, reliability and adequacy.
 
-*Source: Block 1, Unit 1 – Collection of Data (Sections 1.2, 1.7, 1.8)*
+> **मराठीत समजून घ्या:** मुलीचे स्थळ पाहताना स्वतः जाऊन घर पाहणे म्हणजे प्राथमिक माहिती, आणि ओळखीच्याने सांगितलेले ऐकणे म्हणजे दुय्यम माहिती. ऐकीव माहिती स्वस्त आणि लगेच मिळते, पण सांगणारा कोण, त्याने कधी पाहिले, त्याचा काही स्वार्थ आहे का, हे तपासावे लागते. मात्र सांगणारा जाणकार असेल तर त्याची माहिती आपल्या घाईत केलेल्या भेटीपेक्षा चांगलीही असू शकते. म्हणून विधान बरेचसे खरे आहे, पण नेहमीच नाही.
 
----
+<!-- -->
 
-## Q2. What do you understand by measuring variability? Discuss the importance of measuring variability for managerial decision-making.
+> **परीक्षेत लिहिताना:** (१) प्रश्नाचे तीन भाग आहेत: विधानाची सत्यता, स्रोत, आणि खबरदारी; प्रत्येकाला वेगळे शीर्षक द्या. (२) विधानावर स्पष्ट निकाल लिहा: बहुतांशी खरे, पण नेहमी नाही. (३) suitability, reliability, adequacy हे तीन शब्द नक्की वापरा.
+
+*📘 Source: Block 1, Unit 1 "Collection of Data" — §1.2, §1.7–1.8*
+
+## Q2. What do you understand by measuring variability? Discuss the importance of measuring variability for managerial decision-making. (आकडे सरासरीपासून किती विखुरले आहेत आणि व्यवस्थापकाला त्याचा उपयोग) [15 marks]
+
+> **In short:** Measuring variability means finding how far the values are spread around the average. It shows whether the average can be trusted, how risky a choice is, and where control is needed.
 
 ### Introduction
-An **average (सरासरी)** gives one typical value, but it hides how the data is spread. **Variability (dispersion)** (अपस्करण – आकडे किती पसरलेले आहेत) means the **spread or scatter of values around the central value (मध्यवर्ती मूल्य)**. Measuring it tells us how far the average can be trusted.
 
-### The idea in one table
-The IGNOU book gives daily sales of three firms. All have the **same mean**, but very different spread. (Range (विस्तार) is from the book; SD and CV are worked out here.)
+An average gives only one central figure. Two groups can have the same average and still be very different. So a manager must also know how scattered the values are.
 
-| Day | Firm A (₹) | Firm B (₹) | Firm C (₹) |
+### Meaning of measuring variability (विखुरलेपणा मोजणे म्हणजे काय)
+
+**Variability**, or dispersion (आकड्यांचा विखुरलेपणा), is the extent to which the values differ from one another and from their average. A small measure means the values are close together. A large measure means they are widely scattered.
+
+*Example from the book:* Three firms have the same average profit, ₹5,000.
+
+| Measure | Firm A | Firm B | Firm C |
 |---|---|---|---|
-| 1 | 5000 | 5050 | 4900 |
-| 2 | 5000 | 5025 | 3100 |
-| 3 | 5000 | 4950 | 2200 |
-| 4 | 5000 | 4835 | 1800 |
-| 5 | 5000 | 5140 | 13000 |
-| **Mean** | **5000** | **5000** | **5000** |
-| Range | 0 | 305 | 11,200 |
-| Standard deviation (σ) (प्रमाण विचलन) | 0 | 102.4 | 4,140 |
-| **CV = σ/x̄ × 100** | **0%** | **2.05%** | **82.8%** |
+| Average profit (₹) | 5,000 | 5,000 | 5,000 |
+| Range (₹) | 0 | 305 | 11,200 |
+| Standard deviation (₹) | 0 | 102.4 | 4,140 |
+| Coefficient of variation | 0% | 2.05% | 82.8% |
+| Picture | Fully steady | Nearly steady | Very unsteady |
 
-*Table: Same average, very different risk*
+*Table: Same average, different variability (draw this in the exam)*
 
-Firm A has no variation, Firm B very little, Firm C a great deal. The mean alone cannot show this.
+The average alone says that the three firms are equal. The measures of variation show that Firm C is far more risky.
 
-### Measures of variation
+### How it is measured (मोजण्याच्या पद्धती)
+
+| Measure | Formula | Best for |
+|---|---|---|
+| Range | Largest − Smallest | Quick check, quality control |
+| Quartile deviation | (Q₃ − Q₁) ÷ 2 | Open-end classes |
+| Average deviation | Σ\|X − Mean\| ÷ N | Simple studies |
+| Standard deviation, σ (सर्वात जास्त वापरले जाणारे माप) | √[Σ(X − X̄)² ÷ N] | Most uses |
+| Coefficient of variation, CV (सरासरीच्या तुलनेत विखुरलेपणा, टक्क्यांत) | (σ ÷ X̄) × 100 | Comparing two series |
+
+The first four are *absolute* measures and carry the unit of the data. CV is a *relative* measure and has no unit. So only CV can compare, say, rupees with kilograms.
+
+### Importance for managerial decisions (निर्णय घेताना याचा काय उपयोग)
 
 ```mermaid
 flowchart TD
-    A["Measures of variation"] --> B["Absolute: in units of data"]
-    A --> C["Relative: unit-free, for comparison"]
-    B --> D["Range"]
-    B --> E["Quartile deviation"]
-    B --> F["Mean deviation"]
-    B --> G["Standard deviation"]
-    C --> H["Coefficient of range, QD, MD"]
-    C --> I["Coefficient of variation"]
+    A["Why measure variability?"] --> B["Is average reliable?"]
+    A --> C["Find and control causes"]
+    A --> D["Compare groups"]
+    A --> E["Base for other methods"]
 ```
-*Figure: Absolute and relative measures (draw this as a simple tree in the exam)*
 
-A good measure is **rigidly defined (नेमकी, एकच व्याख्या असलेले)**, easy to compute, **based on all values**, fit for **further algebra (पुढील गणिती प्रक्रिया)** and little affected by extreme values (टोकाची मूल्ये). The **standard deviation** meets most of these, so it is the most used.
+*Figure: Four main uses of measuring variability (draw this in the exam)*
 
-> **Formula:** CV = (σ / x̄) × 100. The **lower** the CV, the **more consistent (स्थिर, सातत्यपूर्ण)** the series.
+1. **It tests the reliability of the average.** If variability is small, the average represents all the items well. If it is large, a decision based only on the average is unsafe.
+2. **It helps to control the variation.** When output varies too much, the manager looks for the cause, such as a worn-out machine or poor material. This is the basis of quality control.
+3. **It helps to compare two or more groups.** The group with the lower CV is more uniform and dependable.
+4. **It is the base of advanced methods.** Correlation, regression, sampling and testing of hypotheses all need the standard deviation.
 
-### Importance for managerial decision-making
-1. **Reliability of the average (सरासरीवरील विश्वास)** – small spread means the mean is a safe basis. Planning output on mean demand is safe for Firm A, risky for Firm C.
-2. **Quality control (गुणवत्ता नियंत्रण)** – control charts use **±3σ limits** to judge whether a process is in control (प्रक्रिया नियंत्रणात आहे).
-3. **Comparing consistency** – **CV (विचलन गुणांक)** compares two salesmen, two plants or two funds with different averages.
-4. **Risk in finance (वित्तातील जोखीम)** – the **SD of returns (परताव्यांचे प्रमाण विचलन)** is the basic measure of risk; used in portfolio choice and the **Sharpe ratio**.
-5. **Base for inference (अनुमानाचा पाया)** – sampling, estimation (अंदाज), testing, correlation and regression all rest on variability.
-6. **Inventory and staffing** – **safety stock (राखीव साठा)** depends on how much demand and lead time (मागणी नोंदवल्यापासून माल येईपर्यंतचा काळ) vary; bank counters are staffed for peaks, not averages.
-7. **Wage and income policy** – spread of wages shows inequality (विषमता) and guides HR policy.
+**Areas of decision:**
 
-> **Data point:** India's monetary policy itself targets variability. Under the flexible inflation-targeting framework (महागाई-लक्ष्य आराखडा) (RBI Act amended 2016), the RBI must keep CPI inflation at **4%** within a band of **±2%** (सहनशील मर्यादा) (RBI / Government of India notification, 2016). The band is a tolerance for spread around the target, not just the average.
+| Area | How variability helps |
+|---|---|
+| Finance | Unsteady returns mean higher risk |
+| Purchase | Choose the supplier whose delivery time varies less |
+| Inventory | Unsteady demand needs more safety stock (अचानक मागणीसाठी जादा साठा) |
+| Personnel | Find the wide gaps in wages of the same grade |
 
-### Conclusion
-The average tells us **where** the data is centred. Variability tells us **how much we can trust it** and **how much risk** we carry. A good manager always reads the mean and the dispersion together before deciding.
+### Example (कोणता पुरवठादार निवडावा)
 
-> **मराठीत समजून घ्या:** सरासरी फक्त एक "मधला" आकडा सांगते; आकडे त्याच्याभोवती किती पसरलेले आहेत हे अपस्करण (variability) सांगते.
-> तिन्ही कंपन्यांची सरासरी विक्री ₹5000 आहे, पण A ची रोज सारखी, B ची थोडी कमी-जास्त आणि C ची खूप वर-खाली होते. म्हणजे सरासरी सारखी असूनही जोखीम वेगळी आहे.
-> प्रमाण विचलन (SD) हे सर्वात जास्त वापरले जाणारे माप आहे; विचलन गुणांक (CV) वेगवेगळ्या सरासरीच्या मालिकांची तुलना करतो – CV कमी तितकी मालिका स्थिर.
-> साधे उदाहरण: दोन भाजीवाल्यांची सरासरी कमाई सारखी असली, तरी ज्याची कमाई रोज स्थिर असते त्याला बँक कर्ज देताना कमी जोखीम वाटते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि तीन कंपन्यांचा तक्ता द्या. (2) निरपेक्ष व सापेक्ष मापांचे झाड काढा. (3) व्यवस्थापकीय उपयोगाचे सात मुद्दे (गुणवत्ता नियंत्रण, जोखीम, राखीव साठा इ.) लिहा.
+*Hypothetical:* Two suppliers deliver in 10 days on average.
 
-*Source: Block 1, Unit 4 – Measures of Variation and Skewness (Sections 4.1–4.4, 4.8, 4.9)*
-
----
-
-## Q3. The means of two large samples of sizes 1000 and 2000 are 67.5 and 68.0 respectively. Test the equality of the means of the two samples, each with a standard deviation of 2.5. (Tabulated value of the test statistic at the required level = 1.96.)
-
-### Introduction
-This is a **Z-test for the difference between two means (दोन सरासऱ्यांमधील फरकाची Z-कसोटी)** of **large, independent samples (मोठे, एकमेकांवर अवलंबून नसलेले नमुने)**. We check whether a gap of 0.5 is real or just sampling chance (नमुन्यामुळे आलेला योगायोग).
-
-### Given
-
-| Sample | Size (n) | Mean (x̄) | SD (σ) |
+| Supplier | Mean (days) | σ (days) | CV |
 |---|---|---|---|
-| 1 | 1000 | 67.5 | 2.5 |
-| 2 | 2000 | 68.0 | 2.5 |
+| P | 10 | 1 | 1 ÷ 10 × 100 = **10%** |
+| Q | 10 | 4 | 4 ÷ 10 × 100 = **40%** |
 
-Level of significance (सार्थकता पातळी) **5%** (two-tailed – दोन्ही बाजूंची कसोटी); **Z table = 1.96**.
+The average is the same. But Q is sometimes very late, so the factory may stop. The manager should choose **Supplier P**.
 
-### Steps of the test
+### Conclusion
+
+Measuring variability completes the story that an average only begins. It tells a manager how far the average can be trusted and how much risk is present. So an average should always be reported along with a measure of variation.
+
+> **मराठीत समजून घ्या:** नदीची सरासरी खोली तीन फूट आहे असे ऐकून कोणी पाण्यात उतरला, तर मध्ये दहा फूट खोल खड्डा असू शकतो. सरासरी खरी असते, पण अपुरी असते. खोली जागोजागी किती बदलते हेही कळायला हवे. तसेच दोन बस सरासरी आठ वाजता येतात; एक नेहमी वेळेवर, दुसरी कधी साडेसातला तर कधी साडेआठला. आपण पहिल्याच बसवर अवलंबून राहतो. हेच विखुरलेपणा मोजण्याचे महत्त्व आहे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) सारखी सरासरी पण वेगळा विखुरलेपणा दाखवणारा तीन कंपन्यांचा तक्ता नक्की द्या. (२) मापांची सूत्रे एका छोट्या तक्त्यात लिहा; त्यावर जास्त वेळ घालवू नका. (३) मुख्य प्रश्न महत्त्वाचा आहे, म्हणून चार मुद्दे आणि व्यवसायातील उदाहरणे सविस्तर लिहा.
+
+*📘 Source: Block 1, Unit 4 "Measures of Variation and Skewness" — §4.2–4.4, §4.8–4.9*
+
+## Q3. The means of two large samples of sizes 1000 and 2000 are 67.5 and 68.0 respectively. Test the equality of the means of the two samples each with a standard deviation of 2.5. (दोन नमुन्यांच्या सरासरीत खरा फरक आहे का) [15 marks]
+
+**Given in the paper:** The tabulated value of the test statistic at the required level of significance is 1.96.
+
+> **In short:** The calculated z is −5.16. Its size is far more than 1.96. So H₀ is rejected, and the two means are significantly different.
+
+### Introduction
+
+The two sample means differ by only 0.5. Is this a real difference between the populations, or only chance? Both samples are large, so we use the **z test for the difference between two means** (दोन सरासरींतील फरक तपासणारी चाचणी).
+
+### Given data (पेपरमध्ये दिलेली माहिती)
+
+| Item | Sample 1 | Sample 2 |
+|---|---|---|
+| Size, n | 1,000 | 2,000 |
+| Mean, x̄ | 67.5 | 68.0 |
+| Standard deviation, σ | 2.5 | 2.5 |
+
+The table value 1.96 is for a two-tailed test at the 5% level.
+
+### Steps 1 to 4: Setting up the test (चाचणीची तयारी)
+
+| Step | Decision |
+|---|---|
+| 1. Null hypothesis, H₀ (नाकारता येते का ते तपासायची जुनी समजूत) | μ₁ = μ₂. The two population means are equal. |
+| Alternative hypothesis, H₁ | μ₁ ≠ μ₂. The means are not equal. |
+| 2. Test statistic | z = (x̄₁ − x̄₂) ÷ SE |
+| Standard error, SE (योगायोगाने फरक साधारण किती पडू शकतो) | √(σ₁² ÷ n₁ + σ₂² ÷ n₂) |
+| 3. Significance level | α = 5%, two-tailed |
+| 4. Critical region | Reject H₀ if z is below −1.96 or above +1.96 |
+
+The question says "test the equality". No direction is given, so the test is **two-tailed** (वाढ आणि घट दोन्ही बाजूंनी तपासणे).
+
+### Step 5: Calculation (z काढणे)
+
+| Step | Working | Answer |
+|---|---|---|
+| 1. σ₁² ÷ n₁ | 2.5² ÷ 1,000 = 6.25 ÷ 1,000 | 0.006250 |
+| 2. σ₂² ÷ n₂ | 6.25 ÷ 2,000 | 0.003125 |
+| 3. Sum | 0.006250 + 0.003125 | 0.009375 |
+| 4. Standard error | √0.009375 | **0.0968** |
+| 5. Difference of means | 67.5 − 68.0 | −0.5 |
+| 6. z | −0.5 ÷ 0.0968 | **−5.16** |
+| 7. Compare | 5.16 is greater than 1.96 | In the critical region |
+
+```mermaid
+xychart-beta
+    x-axis "Value of Z" -3.5 --> 3.5
+    y-axis "Height of curve" 0 --> 100
+    bar [0.2, 0.3, 0.4, 0.6, 0.8, 1.1, 1.4, 1.9, 2.5, 3.2, 4.2, 5.3, 6.7, 8.4, 10.5, 12.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12.9, 10.5, 8.4, 6.7, 5.3, 4.2, 3.2, 2.5, 1.9, 1.4, 1.1, 0.8, 0.6, 0.4, 0.3, 0.2]
+    line [0.2, 0.3, 0.4, 0.6, 0.8, 1.1, 1.4, 1.9, 2.5, 3.2, 4.2, 5.3, 6.7, 8.4, 10.5, 12.9, 15.6, 18.8, 22.4, 26.4, 30.8, 35.7, 40.8, 46.2, 51.9, 57.6, 63.4, 69.0, 74.4, 79.4, 83.8, 87.7, 90.8, 93.1, 94.5, 95.0, 94.5, 93.1, 90.8, 87.7, 83.8, 79.4, 74.4, 69.0, 63.4, 57.6, 51.9, 46.2, 40.8, 35.7, 30.8, 26.4, 22.4, 18.8, 15.6, 12.9, 10.5, 8.4, 6.7, 5.3, 4.2, 3.2, 2.5, 1.9, 1.4, 1.1, 0.8, 0.6, 0.4, 0.3, 0.2]
+```
+
+*Figure: The two shaded tails are the rejection regions beyond ±1.96; our z = −5.16 lies far outside on the left (draw this in the exam)*
+
+**Final answer:** z = −5.16. H₀ is **rejected** at the 5% level. The two means are **not equal**.
+
+### Check with the critical difference (दुसऱ्या पद्धतीने ताळा)
+
+Largest difference allowed by chance = 1.96 × 0.0968 = **0.19**. The actual difference is 0.50, which is much more than 0.19. So the result is confirmed ✔
+
+### What the answer means (एवढासा फरकही महत्त्वाचा का)
+
+1. **The difference is real.** The two samples do not come from populations with the same mean.
+2. **Why so small a gap is significant.** The samples are very large, so the standard error is very small. Even a gap of 0.5 is then more than five standard errors.
+3. **It is strong evidence.** Even at the 1% level the limit is 2.576. Since 5.16 is more than this too, H₀ is rejected there also.
+4. **Significant does not mean important.** The gap is only 0.5 ÷ 67.5 × 100 = 0.74% of the mean. The manager must still decide whether such a gap matters in practice.
+
+*Example (hypothetical):* Two machines fill packets with averages of 67.5 g and 68.0 g. The test proves that the machines differ. If buyers do not notice half a gram, no change is needed. If the material is costly, the second machine should be adjusted.
+
+### Conclusion
+
+The calculated z of −5.16 lies far beyond ±1.96. So the hypothesis of equal means is rejected. The gap of 0.5 cannot be explained by sampling chance alone.
+
+> **मराठीत समजून घ्या:** दोन पोती तांदूळ वरून सारखीच दिसतात. दहा दाणे मोजले तर थोडा फरक योगायोगाने येऊ शकतो. पण हजार आणि दोन हजार दाणे मोजल्यावरही सरासरीत फरक राहिला, तर तो योगायोग नसतो, तांदूळच वेगळा असतो. इथे योगायोगाने जास्तीत जास्त ०.१९ चा फरक चालला असता, पण प्रत्यक्ष फरक ०.५ आहे. म्हणून दोन्ही गटांची सरासरी सारखी आहे ही समजूत सोडून द्यायची.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) पाचही पायऱ्या क्रमाने लिहा; H₀ आणि H₁ विसरू नका. (२) z ऋण आला तरी तुलना करताना 5.16 आणि 1.96 यांची करा. (३) 2.5 चा वर्ग 6.25 घ्या. (४) शेवटी साध्या वाक्यात लिहा: दोन्ही सरासरी सारख्या नाहीत.
+
+*📘 Source: Block 3, Unit 11 "Testing of Hypotheses" — §11.2–11.3, §11.6*
+
+## Q4. A card is drawn from a pack of 52. What is the probability that it is a diamond or jack? (एक पत्ता काढला तर तो चौकट किंवा गुलाम असण्याची शक्यता) [15 marks]
+
+**Given in the paper:** In a pack of cards there are 13 diamonds and 4 jacks.
+
+> **In short:** P(diamond or jack) = 13/52 + 4/52 − 1/52 = 16/52 = 4/13, or about 0.31. The jack of diamonds is counted twice, so it is subtracted once.
+
+### Introduction
+
+**Probability** (एखादी गोष्ट घडण्याची शक्यता) of an event = favourable outcomes ÷ total outcomes, when all outcomes are equally likely (सगळ्यांना सारखी संधी). The question asks for one event **or** another. So we use the **addition rule**.
+
+### Given data (पेपरमध्ये दिलेली माहिती)
+
+Let D = the card is a diamond, and J = the card is a jack.
+
+| Item | Cards | Probability |
+|---|---|---|
+| Total cards | 52 | 1 |
+| Diamonds, D | 13 | 13/52 |
+| Jacks, J | 4 | 4/52 |
+| Both: the jack of diamonds | 1 | 1/52 |
+
+### Which form of the rule? (सूत्राचे कोणते रूप घ्यायचे)
+
+| Type of events | Rule | Example with cards |
+|---|---|---|
+| Mutually exclusive (दोन्ही एकदम घडत नाहीत) | P(A or B) = P(A) + P(B) | King or queen |
+| Not mutually exclusive (दोन्ही एकदम घडू शकतात) | P(A or B) = P(A) + P(B) − P(A and B) | Diamond or jack |
+
+One card, the **jack of diamonds**, is both a diamond and a jack. So the events can happen together, and the second form is needed.
 
 ```mermaid
 flowchart LR
-    A["Set H0 and H1"] --> B["Find standard error"]
-    B --> C["Compute Z"]
-    C --> D["Compare with 1.96"]
-    D --> E["Accept or reject H0"]
+    A["Name the events"] --> B["Can both happen?"]
+    B --> C["Yes: find overlap"]
+    C --> D["Add, subtract overlap"]
 ```
-*Figure: Five steps of a hypothesis test (draw this as a simple box diagram in the exam)*
 
-**Step 1 – Hypotheses (परिकल्पना)**
-- **H₀:** μ₁ = μ₂ (no real difference – शून्य परिकल्पना)
-- **H₁:** μ₁ ≠ μ₂ (two-tailed)
+*Figure: How to choose and use the rule (draw this in the exam)*
 
-**Step 2 – Standard error of the difference (फरकाची प्रमाण त्रुटी)**
+### Working (पायरी-पायरीने आकडेमोड)
 
-> **Formula:** SE(x̄₁ − x̄₂) = √(σ₁²/n₁ + σ₂²/n₂)
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. P(D) | Diamonds ÷ total | 13 ÷ 52 | 0.2500 |
+| 2. P(J) | Jacks ÷ total | 4 ÷ 52 | 0.0769 |
+| 3. P(D and J) | Common card ÷ total | 1 ÷ 52 | 0.0192 |
+| 4. P(D or J) | P(D) + P(J) − P(D and J) | (13 + 4 − 1) ÷ 52 = 16/52 | **4/13 = 0.3077** |
 
-| Term | Working | Value |
+**Final answer:** The probability of a diamond or a jack is **4/13, or about 0.31 (30.8%)**.
+
+### Check by direct counting (प्रत्यक्ष पत्ते मोजून ताळा)
+
+In the exam, draw a Venn diagram: one rectangle with two circles that overlap. Write these numbers in it:
+
+| Part of the diagram | Cards | Number |
 |---|---|---|
-| σ₁²/n₁ | 6.25 ÷ 1000 | 0.006250 |
-| σ₂²/n₂ | 6.25 ÷ 2000 | 0.003125 |
-| Sum | | 0.009375 |
-| **SE** | √0.009375 | **0.0968** |
+| Diamonds that are not jacks | A, 2 to 10, Q, K | 12 |
+| Both (overlap) | Jack of diamonds | 1 |
+| Jacks that are not diamonds | Jacks of spades, hearts, clubs | 3 |
+| **Favourable cards** | | **16** |
+| Neither (outside the circles) | | 36 |
+| **Total** | | **52** |
 
-**Step 3 – Test statistic (कसोटी सांख्यिकी)**
+16 ÷ 52 = 4 ÷ 13 ✔ The answer is the same.
 
-> **Formula:** Z = (x̄₁ − x̄₂) / SE
+### Why do we subtract 1/52? (तो एक पत्ता वजा का करायचा)
 
-| Item | Value |
-|---|---|
-| x̄₁ − x̄₂ | 67.5 − 68.0 = −0.5 |
-| Z | −0.5 ÷ 0.0968 = **−5.16** |
-| \|Z\| calculated | **5.16** |
-| Z table (5%) | 1.96 |
+- The 13 diamonds already include the jack of diamonds.
+- The 4 jacks also include the same card.
+- So 13 + 4 = 17 counts it twice. The true number of different cards is 16.
 
-**Step 4 – Decision (निर्णय)**
-|Z| = 5.16 **>** 1.96, so **H₀ is rejected (शून्य परिकल्पना नाकारली)** at the 5% level.
+If we forget this step, we get 17/52 = 0.327, which is wrong.
 
-> **Example (hypothetical):** A bank compares the average loan-processing time at two regional hubs using large samples of files. A Z-test like this tells the head office whether one hub is truly slower, or whether the gap is just chance, before it moves staff.
+### Two related results (याच गणितातून मिळणारी दोन उत्तरे)
+
+1. **Neither a diamond nor a jack:** 1 − 16/52 = 36/52 = 9/13 = 0.6923.
+2. **Are the two events independent?** (एकाचा दुसऱ्यावर परिणाम होतो का) P(D) × P(J) = 13/52 × 4/52 = 1/52. This equals P(D and J). So they are independent, though they are not mutually exclusive. The two ideas are different.
+
+### Example from business (व्यवसायात हाच नियम)
+
+*Hypothetical:* A company has 500 customers. 200 use its mobile app, 150 have its loyalty card and 50 use both. If one customer is picked at random:
+
+P(app or card) = (200 + 150 − 50) ÷ 500 = 300 ÷ 500 = **0.60**
+
+An offer sent to both groups will reach 300 different people, not 350. So the firm prints 300 coupons and saves money.
 
 ### Conclusion
-The gap of 0.5 is more than **five times its standard error**, far too large to be sampling chance. The two samples **do not come from populations with the same mean**; the means **differ significantly (अर्थपूर्ण फरक आहे)**. With large samples, even a small gap can be significant.
 
-**Final answer: Z = −5.16; |Z| > 1.96, so the difference between the means is significant.**
+The probability of drawing a diamond or a jack is 4/13. The addition rule works for any two events if the common part is subtracted once. The same rule helps managers to avoid double counting of customers, orders or complaints.
 
-> **मराठीत समजून घ्या:** दोन मोठ्या नमुन्यांच्या सरासरीत 0.5 चा फरक आहे; तो खरा फरक आहे की केवळ योगायोग, हे Z-कसोटीने ठरवतो.
-> पायरी 1: शून्य परिकल्पना (H₀) – "दोन्ही सरासऱ्या सारख्याच आहेत" असे गृहीत धरतो. पायरी 2: फरकाची प्रमाण त्रुटी (SE) काढतो – म्हणजे योगायोगाने साधारण किती फरक पडू शकतो ते (0.0968). पायरी 3: प्रत्यक्ष फरकाला SE ने भागून Z काढतो (−5.16). पायरी 4: |Z| = 5.16 हे 1.96 पेक्षा मोठे आहे, म्हणून H₀ नाकारतो.
-> म्हणजे फरक योगायोगापेक्षा पाचपट मोठा आहे – दोन्ही सरासऱ्यांमध्ये खरा फरक आहे.
-> साधे उदाहरण: बँकेच्या दोन शाखांमध्ये कर्ज मंजुरीचा सरासरी वेळ वेगळा दिसला, तर तो खरोखर वेगळा आहे का हे अशीच कसोटी सांगते.
-> **परीक्षेत लिहिताना:** (1) H₀ आणि H₁ स्पष्ट लिहा. (2) सूत्र आधी लिहून मग आकडे भरा. (3) शेवटी "|Z| > 1.96, म्हणून फरक सार्थक" असा स्पष्ट निष्कर्ष द्या.
+> **मराठीत समजून घ्या:** लग्नाच्या जेवणाला गोड आवडणारे तेरा जण आणि तिखट आवडणारे चार जण आले, पण एकाला दोन्ही आवडतात. ताटे मोजताना तेरा अधिक चार म्हणजे सतरा म्हटले तर एक ताट जास्त होईल, कारण तो माणूस दोनदा मोजला. खरी संख्या सोळा. पत्त्यांतही चौकटचा गुलाम हा असाच दोन्हीकडे मोजला जाणारा पत्ता आहे. म्हणून तो एकदा वजा करायचा: बावन्न पत्त्यांपैकी सोळा.
 
-*Source: Block 3, Unit 11 – Testing of Hypotheses (Section 11.6 Testing for Difference between Means – large independent samples)*
+<!-- -->
 
----
+> **परीक्षेत लिहिताना:** (१) आधी लिहा की चौकटचा गुलाम दोन्हीत येतो, म्हणून घटना mutually exclusive नाहीत. (२) सूत्र, आकडे आणि 16/52 = 4/13 = 0.3077 दाखवा. (३) गणित छोटे आहे, म्हणून दोन वर्तुळांची आकृती (12, 1, 3 आणि बाहेर 36) आणि "वजा का" याचे कारण लिहा.
 
-## Q4. A card is drawn from a pack of 52. What is the probability that it is a diamond or a jack?
+*📘 Source: Block 2, Unit 5 "Basic Concepts of Probability" — §5.3–5.4*
+
+## Q5. Assume the mean height of soldiers to be 68.22 inches with a variance of 10.8 inches. How many soldiers in a regiment of 1000 would you expect to be over 6 ft. tall? Assume a normal distribution. (१००० सैनिकांत सहा फुटांपेक्षा उंच किती) [15 marks]
+
+**Given in the paper:** The area between the mean and your calculated value is 0.3749.
+
+> **In short:** 6 ft = 72 inches. Z = 1.15, so the area above 72 is 0.5 − 0.3749 = 0.1251. About 125 of the 1,000 soldiers are over 6 ft tall.
 
 ### Introduction
-This uses the **addition rule (संभाव्यतेचा बेरजेचा नियम)** for events that are **not mutually exclusive (परस्पर अपवर्जी नसलेल्या – एकाच वेळी घडू शकणाऱ्या)**. A diamond and a jack can happen together — the **jack of diamonds** — so we must not count it twice (दोनदा मोजणे).
 
-> **Formula:** P(A or B) = P(A) + P(B) − P(A and B)
+Height is a continuous variable (मधले कोणतेही मूल्य घेणारी गोष्ट). It follows the **normal distribution** (सरासरीभोवती घंटेसारखा वक्र). In this curve the area shows probability. So the share of soldiers above 6 feet is the area to the right of 72 inches.
 
-### Working
-Let **A** = card is a diamond and **B** = card is a jack.
+### Given data (पेपरमध्ये दिलेली माहिती)
 
-| Event | Favourable cards (अनुकूल पत्ते) | Probability (संभाव्यता) |
+| Item | Symbol | Value |
 |---|---|---|
-| A (diamond) | 13 | 13/52 |
-| B (jack) | 4 | 4/52 |
-| A and B (jack of diamonds) | 1 | 1/52 |
-| **A or B** | 13 + 4 − 1 = **16** | **16/52 = 4/13** |
+| Mean height | μ | 68.22 inches |
+| Variance (प्रमाणित विचलनाचा वर्ग) | σ² | 10.8 |
+| Required height | X | 6 ft = 6 × 12 = **72 inches** |
+| Number of soldiers | N | 1,000 |
+| Area from mean to Z | | 0.3749 |
 
-P(A ∪ B) = 13/52 + 4/52 − 1/52 = 16/52 = **4/13 ≈ 0.3077**
+**Two traps:** the height is in feet but the mean is in inches. Also, the paper gives the *variance*, so its square root must be taken first.
 
-### Picture of the pack
+### Formulae used (आधी ही सूत्रे लिहा)
 
-```mermaid
-pie
-    "Diamonds other than jack" : 12
-    "Jack of diamonds" : 1
-    "Other three jacks" : 3
-    "Neither diamond nor jack" : 36
-```
-*Figure: The 52 cards split by our events — 16 are favourable (12 + 1 + 3) — draw as a Venn diagram of two overlapping circles in the exam*
-
-**Check:** 13 diamonds + 3 non-diamond jacks = 16 cards.
-
-> **Example:** The same rule is used in credit risk (कर्ज बुडण्याची जोखीम). If a lender knows the share of borrowers who are "late payers" and the share who are "over-leveraged", the share who are either is the sum **minus** those who are both — otherwise risky borrowers are double-counted.
-
-### Conclusion
-**The probability that the card is a diamond or a jack is 4/13 (about 30.8%).** The key step is subtracting the overlap (दोन्हीत येणारा सामायिक भाग), because the events are not mutually exclusive.
-
-> **मराठीत समजून घ्या:** पत्त्यांच्या 52 च्या कॅटमध्ये 13 चौकट (diamond) आणि 4 गुलाम (jack) आहेत. पण चौकटचा गुलाम दोन्हीत येतो, म्हणून तो एकदाच मोजायचा.
-> म्हणून बेरजेचा नियम: P(A किंवा B) = P(A) + P(B) − P(दोन्ही) = 13/52 + 4/52 − 1/52 = 16/52 = 4/13 (सुमारे 30.8%).
-> जेव्हा दोन घटना एकाच वेळी घडू शकतात (परस्पर अपवर्जी नसतात), तेव्हा सामायिक भाग वजा करणे ही मुख्य पायरी आहे.
-> साधे उदाहरण: वर्गात 20 जणांना क्रिकेट आवडते, 10 जणांना फुटबॉल, आणि 5 जणांना दोन्ही; तर किमान एक खेळ आवडणारे 20 + 10 − 5 = 25 जण.
-> **परीक्षेत लिहिताना:** (1) A आणि B काय आहेत ते आधी लिहा. (2) सूत्र, तक्ता आणि उत्तर 4/13 लिहा. (3) दोन वर्तुळे एकमेकांवर आलेली Venn आकृती काढा.
-
-*Source: Block 2, Unit 5 – Basic Concepts of Probability (Section 5.4 Calculating probabilities – addition rule)*
-
----
-
-## Q5. Assume the mean height of soldiers to be 68.22 inches with a variance of 10.8 (sq.) inches. How many soldiers in a regiment of 1000 would you expect to be over 6 ft tall? Assume a normal distribution. (The area between the mean and the calculated value is 0.3749.)
-
-### Introduction
-Heights follow the **normal distribution (प्रसामान्य वितरण)** — a bell-shaped (घंटेच्या आकाराचा), symmetric (दोन्ही बाजूंनी सारखा) curve. We convert 6 ft into a **Z-score (प्रमाणित मूल्य)**, read the area (वक्राखालील क्षेत्रफळ), and multiply by 1000.
-
-### Given
-
-| Item | Value |
+| No. | Formula |
 |---|---|
-| Mean μ | 68.22 inches |
-| Variance σ² (प्रसरण) | 10.8 |
-| **SD σ = √10.8** | **3.286 inches** |
-| 6 ft | 72 inches |
-| N | 1000 soldiers |
+| 1 | σ = √variance |
+| 2 | Z (X सरासरीपासून किती प्रमाणित विचलन दूर आहे) = (X − μ) ÷ σ |
+| 3 | P(X above 72) = 0.5 − area between the mean and Z |
+| 4 | Expected number = N × P |
 
-### Working
+### Working (पायरी-पायरीने आकडेमोड)
 
-> **Formula:** Z = (X − μ) / σ
-
-| Step | Working | Result |
-|---|---|---|
-| 1. Standardise (प्रमाणित करणे) | (72 − 68.22) ÷ 3.286 = 3.78 ÷ 3.286 | **Z = 1.15** |
-| 2. Area mean to Z | given | 0.3749 |
-| 3. Area beyond Z (Z च्या पुढील क्षेत्र) | 0.5 − 0.3749 | **0.1251** |
-| 4. Expected number (अपेक्षित संख्या) | 1000 × 0.1251 | **125.1 ≈ 125** |
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Standard deviation | √variance | √10.8 | 3.286 inches |
+| 2. Z value | (X − μ) ÷ σ | (72 − 68.22) ÷ 3.286 = 3.78 ÷ 3.286 | **1.15** |
+| 3. Area, mean to Z | Given | Z = 0 to 1.15 | 0.3749 |
+| 4. Area beyond Z | 0.5 − area | 0.5000 − 0.3749 | **0.1251** |
+| 5. Number of soldiers | N × P | 1,000 × 0.1251 = 125.1 | **125** |
 
 ```mermaid
-pie
-    "Up to 6 ft, 875 soldiers" : 875
-    "Over 6 ft, 125 soldiers" : 125
+xychart-beta
+    x-axis "Height in inches" 56 --> 80
+    y-axis "Height of curve" 0 --> 100
+    bar [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49.0, 40.7, 33.0, 26.1, 20.2, 15.3, 11.3, 8.2, 5.8, 4.0, 2.7, 1.8, 1.1, 0.7, 0.4, 0.3, 0.2]
+    line [0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 1.9, 2.8, 4.2, 6.0, 8.5, 11.7, 15.8, 20.9, 26.9, 33.9, 41.6, 50.1, 58.8, 67.4, 75.6, 82.8, 88.7, 92.7, 94.8, 94.7, 92.4, 88.1, 82.0, 74.7, 66.4, 57.7, 49.0, 40.7, 33.0, 26.1, 20.2, 15.3, 11.3, 8.2, 5.8, 4.0, 2.7, 1.8, 1.1, 0.7, 0.4, 0.3, 0.2]
 ```
-*Figure: Regiment of 1000 soldiers, expected split — in the exam, draw a bell curve and shade the right tail beyond Z = 1.15*
 
-> **Example:** Garment and footwear makers use the same normal-curve method. They estimate what share of customers fall in each size band (मापाचा गट), then plan how many pieces of each size to produce, so fewer odd sizes are left unsold.
+*Figure: Normal curve with mean 68.22 inches; the shaded right tail is the share of soldiers above 72 inches (draw this in the exam)*
+
+**Final answer:** About **125 soldiers** out of 1,000 are expected to be over 6 ft tall.
+
+### Why do we subtract from 0.5? (०.५ मधून वजा का करायचे)
+
+- The curve is symmetrical (दोन्ही बाजू आरशासारख्या सारख्या), so half of the soldiers (0.5) are above the mean.
+- The given 0.3749 covers those between 68.22 and 72 inches.
+- The rest of the right half, 0.1251, is above 72 inches.
+
+| Height group | Area | Soldiers |
+|---|---|---|
+| Below 68.22 inches | 0.5000 | 500 |
+| 68.22 to 72 inches | 0.3749 | 375 |
+| Above 72 inches | 0.1251 | 125 |
+| **Total** | **1.0000** | **1,000** |
+
+*Check:* 500 + 375 + 125 = 1,000 ✔
+
+### What the answer means (या आकड्याचा उपयोग)
+
+1. About 1 in every 8 soldiers is taller than 6 feet.
+2. *Example (hypothetical):* The stores officer can order 125 extra-long uniforms and beds. He need not measure all the soldiers first.
+3. A garment company uses the same method to decide how many large, medium and small shirts to make.
+4. The number 125 is an *expected* figure. The real count in one regiment may be a little more or less.
 
 ### Conclusion
-About **12.5%** of soldiers lie above 6 ft. **So about 125 soldiers out of 1000 are expected to be taller than 6 feet.** The normal curve lets us turn a mean and SD into a practical head-count.
 
-> **मराठीत समजून घ्या:** सैनिकांची उंची प्रसामान्य वितरणाप्रमाणे (घंटेच्या आकाराचा वक्र) असते असे मानले आहे. 6 फूट म्हणजे 72 इंच.
-> पायरी 1: प्रसरण 10.8 चे वर्गमूळ घेऊन प्रमाण विचलन 3.286 काढले. पायरी 2: Z = (72 − 68.22) ÷ 3.286 = 1.15 – म्हणजे 72 इंच हे सरासरीपासून किती प्रमाण विचलन दूर आहे. पायरी 3: सरासरीपासून Z पर्यंतचे क्षेत्र 0.3749 दिले आहे; वक्राचा अर्धा भाग 0.5 असतो, म्हणून 0.5 − 0.3749 = 0.1251 हे 6 फुटांपेक्षा उंचांचे प्रमाण. पायरी 4: 1000 × 0.1251 ≈ 125 सैनिक.
-> साधे उदाहरण: बूट कंपनी याच पद्धतीने ठरवते की कोणत्या मापाचे किती जोड बनवायचे.
-> **परीक्षेत लिहिताना:** (1) SD = √variance ही पायरी विसरू नका. (2) घंटेचा वक्र काढून Z = 1.15 च्या उजवीकडचा भाग छायांकित करा. (3) उत्तर "सुमारे 125 सैनिक" असे स्पष्ट लिहा.
+After changing 6 feet into 72 inches and variance into standard deviation, Z is 1.15. The area beyond it is 0.1251. So about 125 of the 1,000 soldiers are expected to be over 6 feet tall.
 
-*Source: Block 2, Unit 7 – Continuous Probability Distributions (Section 7.3 Normal Distribution – probability calculation)*
+> **मराठीत समजून घ्या:** गावातील माणसे उंचीनुसार मैदानात उभी केली तर मध्यम उंचीची जास्त, आणि फार उंच किंवा फार बुटकी थोडी असतात. आलेख घंटेसारखा दिसतो. सरासरीपेक्षा उंच असलेले निम्मे, म्हणजे ५०० सैनिक. त्यांतील ३७५ जण सहा फुटांपर्यंतच आहेत. उरलेले १२५ जण सहा फुटांपेक्षा उंच. प्रत्येकाला फूटपट्टी न लावता केवळ सरासरी आणि विचरण यांवरून हा अंदाज मिळतो.
 
----
+<!-- -->
 
-## Q6. Write short notes on any three of the following
-(All five are given.)
+> **परीक्षेत लिहिताना:** (१) 6 ft = 72 inches हे आधी लिहा. (२) 10.8 हे विचरण आहे; थेट 10.8 ने भागू नका, √10.8 = 3.286 ने भागा. (३) वक्र काढून 72 च्या उजवीकडचा भाग रंगवा. (४) उत्तर पूर्ण संख्येत द्या: 125 सैनिक.
 
-### (a) Types of classification of data
-**Classification (वर्गीकरण)** means arranging data into groups by their **similarities (साम्य)**, just as a post office sorts letters by area. It **condenses (संक्षिप्त करते)** data, brings out key features, eases **comparison (तुलना)** and prepares data for **tabulation (सारणीकरण)**.
+*📘 Source: Block 2, Unit 7 "Continuous Probability Distributions" — §7.3*
 
-```mermaid
-mindmap
-  root(("Classification"))
-    Geographical
-      State-wise wheat output
-    Chronological
-      Sales year by year
-    Qualitative
-      Simple - employed or not
-      Manifold - level of education
-    Quantitative
-      Discrete - number of machines
-      Continuous - age, weight
-```
-*Figure: Four bases of classification*
+## Q6. Write short notes on any three of the following: (a) Types of classification of data (b) Bayes' Theorem (c) Systematic Sampling (d) Chi-square distribution (e) Opinion polls (पाचपैकी कोणत्याही तीन विषयांवर छोटी टीप) [15 marks]
 
-1. **Geographical (भौगोलिक)** – by place or region.
-2. **Chronological (कालानुक्रमिक)** – by time.
-3. **Qualitative (गुणात्मक)** – by attributes (गुणधर्म) that cannot be measured; **simple (dichotomous)** (दोनच गट – होय/नाही) or **manifold (अनेक गट)**.
-4. **Quantitative (संख्यात्मक)** – by measurable size; the base of the **frequency distribution (वारंवारता वितरण)**.
+> **In short:** These notes cover four ways to group data, revising a probability with new information, picking every k-th item, a right-skewed curve used in tests, and forecasting from people's views.
 
-**Takeaway:** the right classification turns a heap of raw figures into a clear story.
+*All five notes are given here. In the exam write any three (5 marks each, about 8 minutes each).*
 
-> **मराठीत समजून घ्या:** वर्गीकरण म्हणजे कच्चे आकडे साम्यानुसार गटांत लावणे – जसे पोस्ट ऑफिस पत्रे भागानुसार वेगळी करते. यामुळे माहिती थोडक्यात येते आणि तुलना सोपी होते.
-> चार आधार: भौगोलिक (ठिकाणानुसार), कालानुक्रमिक (वर्षानुसार), गुणात्मक (मोजता न येणारे गुण – उदा. शिक्षण) आणि संख्यात्मक (मोजता येणारे – उदा. वय, वजन).
-> साधे उदाहरण: किराणा दुकानदार वर्षभराची विक्री महिन्यानुसार (कालानुक्रमिक) किंवा मालाच्या प्रकारानुसार (गुणात्मक) मांडतो.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि उद्देश लिहा. (2) चार प्रकार प्रत्येकी एका उदाहरणासह लिहा. (3) mind map आकृती काढा.
+### (a) Types of classification of data (माहितीचे गट करण्याचे चार प्रकार)
 
-*Source: Block 1, Unit 2 – Presentation of Data (Sections 2.2–2.4)*
+**Classification** means arranging data into groups with a common feature (सारख्या गोष्टी एका गटात). It removes unnecessary detail and makes comparison easy.
 
-### (b) Bayes' Theorem
-**Bayes' Theorem** revises **prior probabilities (पूर्व संभाव्यता)** in the light of **new information (नवी माहिती)**, giving **posterior probabilities (सुधारित / उत्तर संभाव्यता)**. If A and B are mutually exclusive (परस्पर अपवर्जी) and exhaustive (सर्व शक्यता व्यापणाऱ्या) and C is observed:
+| Type | Basis | Example |
+|---|---|---|
+| Geographical | Place | Sales in Pune, Nagpur, Nashik |
+| Chronological | Time | Sales in 2023, 2024, 2025 |
+| Qualitative | A quality that cannot be measured | Gender, religion, literacy |
+| Quantitative | A quantity that can be measured | Income, age, weight |
 
-> **Formula:** P(A|C) = P(C|A)·P(A) / [P(C|A)·P(A) + P(C|B)·P(B)]
+- *Qualitative* classification may be **simple**, with one quality such as literate and illiterate. It may be **manifold**, with two or more qualities together.
+- *Quantitative* classification may be **discrete** (1, 2, 3 children) or **continuous** (income ₹10,000–20,000).
 
-**IGNOU illustration:** a machine is set **correctly** with probability 0.6 and **incorrectly** with 0.4. A correct set-up gives 10% defectives; an incorrect one 60%. The first unit is **defective (सदोष)**.
+*Example:* A college lists its students by district (geographical), by year of admission (chronological), by stream (qualitative) and by marks (quantitative).
 
-```mermaid
-flowchart LR
-    M["Machine set-up"] --> A["Correct, 0.6"]
-    M --> B["Incorrect, 0.4"]
-    A --> C1["Defective, 0.1 → 0.06"]
-    B --> C2["Defective, 0.6 → 0.24"]
-```
-*Figure: Probability tree — total P(defective) = 0.30*
+### (b) Bayes' theorem (नवी माहिती मिळाल्यावर शक्यता सुधारणे)
 
-| Set-up | Prior | P(defective given set-up) | Joint | **Posterior** |
+Bayes' theorem revises an old probability when new information arrives. The old value is the **prior** probability (माहिती येण्याआधीची शक्यता). The new value is the **posterior** probability (माहिती आल्यानंतरची शक्यता).
+
+**P(A/D) = P(A) × P(D/A) ÷ Σ [prior × conditional] over all causes**
+
+*Example (hypothetical):* Machine A makes 60% of the items, and 2% of them are defective. Machine B makes 40%, and 5% are defective. One item is found defective. Which machine made it?
+
+| Machine | Prior | P(defective) | Joint = product | Posterior |
 |---|---|---|---|---|
-| Correct | 0.6 | 0.1 | 0.06 | 0.06/0.30 = **0.20** |
-| Incorrect | 0.4 | 0.6 | 0.24 | 0.24/0.30 = **0.80** |
+| A | 0.60 | 0.02 | 0.012 | 0.012 ÷ 0.032 = 0.375 |
+| B | 0.40 | 0.05 | 0.020 | 0.020 ÷ 0.032 = **0.625** |
+| **Total** | **1.00** | | **0.032** | **1.000** |
 
-One defective item cuts the chance of a correct set-up from **0.6 to 0.2**. **Uses:** test marketing (प्रायोगिक विक्री), oil exploration with seismic tests, quality control, credit scoring (कर्जपात्रतेचे गुणांकन), medical tests.
+At first A looked more likely (0.60). After seeing the defect, B is more likely (0.625). So the engineer checks Machine B first.
 
-**Takeaway:** Bayes' theorem is the formula for "learning from evidence".
+### (c) Systematic sampling (ठरावीक अंतराने प्रत्येक k वा घटक)
 
-> **मराठीत समजून घ्या:** बेज प्रमेय म्हणजे नवी माहिती मिळाल्यावर आधीची संभाव्यता सुधारणे.
-> उदाहरणात मशीन बरोबर लावलेले असण्याची आधीची शक्यता 0.6 होती. पहिला नग सदोष निघाला – ही नवी माहिती. बरोबर मशीनमधून सदोष नग 0.6 × 0.1 = 0.06, चुकीच्या मशीनमधून 0.4 × 0.6 = 0.24; एकूण 0.30. म्हणून मशीन बरोबर असण्याची सुधारित शक्यता 0.06 ÷ 0.30 = 0.2 एवढी घटली.
-> साधे उदाहरण: डॉक्टरला आधी आजाराची थोडी शंका असते; रक्ततपासणीचा अहवाल आल्यावर ती शंका वाढते किंवा कमी होते.
-> **परीक्षेत लिहिताना:** (1) सूत्र लिहा. (2) संभाव्यता-वृक्ष (tree) आणि तक्ता काढा. (3) उपयोग (गुणवत्ता नियंत्रण, कर्जपात्रता) लिहा.
+The population is arranged in a list. The first item is chosen at random, and then **every k-th item** is taken. The sampling interval is **k = N ÷ n** (दोन निवडींमधले अंतर).
 
-*Source: Block 2, Unit 5 – Basic Concepts of Probability (Section 5.5)*
+*Example:* N = 100 and n = 10, so k = 10. A random start between 1 and 10 gives 7. The sample is 7, 17, 27, …, 97.
 
-### (c) Systematic Sampling
-**Systematic sampling (क्रमबद्ध नमुना निवड)** picks **every k-th unit** from a list (यादी), where **k = N/n**. Only the **first unit is random**, chosen from the first k units.
+- *Merits:* It is easy and quick. Only one random number is needed, and the sample spreads over the whole list. It suits bills, accounts and items on an assembly line.
+- *Limit:* It fails if the list has a hidden cycle equal to k. For example, taking every 7th day of shop sales gives the same weekday every time, such as only Sundays.
+- *Remedy:* Shuffle the list or use several random starts.
 
-```mermaid
-flowchart LR
-    A["List N units"] --> B["Find k = N/n"]
-    B --> C["Random start between 1 and k"]
-    C --> D["Take every k-th unit"]
-```
-*Figure: Steps in systematic sampling*
+It is a *probability* method, because the start is random and every item has an equal chance, 1/k.
 
-**Example:** N = 100, n = 10, so k = 10. With a random start of 7, the sample is 7, 17, 27, …, 97.
+### (d) Chi-square distribution (वर्ग केलेल्या z किमतींची बेरीज कशी पसरते)
 
-- **Merits:** very easy and quick; if similar units sit together in the list, it acts like a **proportional stratified sample (प्रमाणशीर स्तरित नमुना)**.
-- **Limitation – periodicity (ठरावीक अंतराने पुनरावृत्ती):** if the list repeats in a cycle equal to k, bias (पक्षपात) is serious. A 1-in-7 sample of daily bank data always picks the **same weekday**.
-- With a ranked list, **multiple random starts (अनेक यादृच्छिक सुरुवाती)** reduce the effect of the starting point.
+If z₁, z₂, …, zᵥ are independent standard normal variables, the sum of their squares follows the **chi-square (χ²)** distribution with v degrees of freedom (मोकळेपणाने बदलू शकणाऱ्या किमतींची संख्या).
 
-**Takeaway:** simple and efficient, as long as the list has no hidden cycle.
+*Properties:*
 
-> **मराठीत समजून घ्या:** क्रमबद्ध नमुना निवड म्हणजे यादीतील प्रत्येक k-वा घटक घेणे; k = N ÷ n. फक्त पहिला घटक लॉटरीसारखा (यादृच्छिक) निवडतात.
-> उदाहरण: 100 पैकी 10 निवडायचे, तर k = 10; सुरुवात 7 आली तर 7, 17, 27, … 97.
-> फायदा – सोपी आणि जलद. धोका – यादीत ठरावीक अंतराने पुनरावृत्ती असेल तर पक्षपात होतो (उदा. रोजच्या नोंदीतून दर 7 वी घेतली तर नेहमी एकच वार येतो).
-> साधे उदाहरण: बँक तपासणीसाठी खातेवहीतील दर 50 वे खाते तपासते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या व k = N/n सूत्र. (2) उदाहरण आणि पायऱ्यांची आकृती. (3) गुण व मर्यादा.
+1. It is never negative, because it is a sum of squares.
+2. The curve is skewed to the right. It becomes nearly normal as v grows.
+3. Its mean is v and its variance is 2v.
+4. The sum of two independent χ² variables is also χ², and their degrees of freedom are added.
+5. For a normal population, (n − 1)s² ÷ σ² follows χ² with n − 1 degrees of freedom.
 
-*Source: Block 3, Unit 9 – Sampling Methods (Section 9.4)*
+*Uses:* testing one population variance, goodness of fit (प्रत्यक्ष आकडे अपेक्षेशी जुळतात का), and independence of two attributes.
 
-### (d) Chi-square distribution
-If Z is a **standard normal (प्रमाणित प्रसामान्य)** variable, Z² follows a **chi-square (χ²)** (काय-वर्ग) distribution with 1 degree of freedom (स्वातंत्र्य मात्रा). Sums of independent χ² variables are also χ².
+*Example:* A coin is tossed 100 times and gives 60 heads and 40 tails. Expected values are 50 and 50. χ² = Σ(O − E)² ÷ E = 100/50 + 100/50 = **4**. The table value for 1 degree of freedom at 5% is 3.841. As 4 is larger, the coin does not appear to be fair.
 
-| Feature | Value |
-|---|---|
-| Parameter | **Degrees of freedom (v)** only |
-| Values | Never negative (कधीही ऋण नाही) (0 to ∞) |
-| Shape | **Positively skewed** (उजवीकडे झुकलेले); more symmetric as v rises |
-| **Mean** | **v** |
-| **Variance** | **2v** |
+### (e) Opinion polls (लोकांची मते विचारून मागणीचा अंदाज)
 
-From a normal population, (n − 1)s²/σ² follows χ² with (n − 1) d.f.
-
-> **Formula:** χ² = Σ (O − E)² / E
-
-**Uses:** testing a **population variance (समष्टीचे प्रसरण)**; testing equality of several **proportions**; **goodness of fit (अनुरूपता कसोटी)** (binomial, Poisson, normal); **independence of attributes (गुणधर्मांचे परस्पर स्वातंत्र्य)** in contingency tables (आकस्मिकता सारणी).
-
-**Takeaway:** χ² is the main tool for testing counts and attributes.
-
-> **मराठीत समजून घ्या:** काय-वर्ग (χ²) वितरण प्रमाणित प्रसामान्य चलाच्या वर्गांच्या बेरजेतून येते. त्याचे मूल्य कधीही ऋण नसते आणि ते उजवीकडे झुकलेले असते; स्वातंत्र्य मात्रा (v) वाढल्या की ते सममित होत जाते. सरासरी = v, प्रसरण = 2v.
-> χ² = Σ(O − E)²/E – म्हणजे प्रत्यक्ष आकडे (O) आणि अपेक्षित आकडे (E) यांत किती फरक आहे ते मोजणे.
-> साधे उदाहरण: शेतकऱ्याला अपेक्षा होती की चार प्रकारचे बियाणे सारखे विकले जातील; प्रत्यक्ष विक्री किती वेगळी आहे हे χ² कसोटी सांगते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या व वैशिष्ट्यांचा तक्ता. (2) सूत्र. (3) चार उपयोग (प्रसरण, प्रमाणे, अनुरूपता, गुणधर्मांचे स्वातंत्र्य).
-
-*Source: Block 3, Unit 12 – Chi-square Tests (Section 12.1); Unit 10 (Section 10.4)*
-
-### (e) Opinion polls
-An **opinion poll (जनमत चाचणी)** is a **subjective forecasting method (व्यक्तिनिष्ठ पूर्वानुमान पद्धत)**. It gathers views on **consumer tastes (ग्राहकांची आवड)**, response to a **new product**, a leader's popularity or likely **election results**.
+An **opinion poll** is a method of forecasting that collects the views of a selected group of people. It is useful when past data are not available, as for a new product.
 
 ```mermaid
 flowchart LR
-    A["Decide information needed"] --> B["Define target population"]
-    B --> C["Choose method: interview, questionnaire, meeting"]
-    C --> D["Ask short, clear questions"]
-    D --> E["Summarise: 80% A, 10% B..."]
+    A["Decide information needed"] --> B["Choose the group"]
+    B --> C["Ask short questions"]
+    C --> D["Combine the views"]
+    D --> E["Forecast"]
 ```
-*Figure: Running an opinion poll*
 
-- The two key choices are the **information sought** and the **target population (लक्ष्य समूह)**.
-- Methods: **personal interviews (प्रत्यक्ष मुलाखती)**, mailed **questionnaires**, group meetings, seminars.
-- **Sales-force opinion (विक्री प्रतिनिधींचे मत)** and **expert opinion (तज्ज्ञांचे मत)** are business forms of polling.
-- **Merit:** pools many views and reduces one person's bias. **Limit:** quality depends on sample design and honest replies.
+*Figure: Steps in an opinion poll (draw this in the exam)*
 
-> **Example:** Before Lok Sabha elections, media houses in India publish exit polls (मतदानानंतरची चाचणी) and opinion polls. Their mixed record shows how much the result depends on sample design.
+- *Ways to collect:* personal interviews, mailed questionnaires, meetings and seminars. The views of salesmen are also used.
+- *Merits:* It is simple and gives fresh information from the market.
+- *Limits:* A wrong sample or an unclear question gives a biased result. People may say one thing and do another.
+- *Difference from Delphi:* Delphi asks experts in several rounds and shows them the group's answers. A poll usually asks many people once.
 
-**Takeaway:** a well-designed poll is a cheap window into future demand.
-
-> **मराठीत समजून घ्या:** जनमत चाचणी म्हणजे लोकांना प्रश्न विचारून त्यांचे मत जाणणे आणि त्यावरून पुढचा अंदाज बांधणे – उदा. नव्या उत्पादनाला प्रतिसाद, निवडणुकीचा निकाल.
-> दोन महत्त्वाचे निर्णय: कोणती माहिती हवी आणि कोणाला विचारायचे (लक्ष्य समूह). पद्धती: मुलाखत, प्रश्नावली, बैठका. व्यवसायात विक्री प्रतिनिधींचे मत आणि तज्ज्ञांचे मत हीसुद्धा याचीच रूपे आहेत.
-> साधे उदाहरण: नवीन मिठाई सुरू करण्यापूर्वी हलवाई 50 नेहमीच्या ग्राहकांना चव घेऊन मत विचारतो.
-> **परीक्षेत लिहिताना:** (1) व्याख्या – subjective forecasting method. (2) पायऱ्यांची आकृती. (3) गुण व मर्यादा आणि निवडणूक उदाहरण.
-
-*Source: Block 4, Unit 13 – Business Forecasting (Section 13.2)*
-
----
-
-# SECTION B
-
-## Q7. What is correlation? Mention its properties. Explain the implication of positive and negative correlation. Show, by means of scatter diagrams, the presence of perfect positive, perfect negative and zero correlation.
-
-### Introduction
-**Correlation (सहसंबंध) measures the degree and direction of the relationship between two variables** that move naturally, such as advertising and sales, or price and demand. The usual measure is **Karl Pearson's coefficient of correlation (r)** (सहसंबंध गुणांक).
-
-> **Formula:** r = Σ(X − X̄)(Y − Ȳ) / (n·σₓ·σᵧ) = Σxy / √(Σx² · Σy²)
-
-The top part divided by n is the **covariance (सहविचलन)** of X and Y.
-
-### Properties of r
-1. **Range** – always between **−1 and +1**.
-2. **Pure number (एककरहित संख्या)** – no units, so different units can be compared.
-3. **Independent of origin and scale (आरंभबिंदू व प्रमाण बदलले तरी न बदलणारा)** – subtracting or dividing by a constant does not change r (why short-cut methods work).
-4. **Symmetric (सममित)** – rₓᵧ = rᵧₓ.
-5. **Geometric mean of regression coefficients (प्रतिगमन गुणांकांचा गुणोत्तर मध्य)** – r = ±√(bᵧₓ · bₓᵧ).
-6. **r² (coefficient of determination)** (निर्धारण गुणांक) – share of variation in Y explained by X.
-7. **Linear only (फक्त सरळ-रेषीय संबंध)** – r = 0 means no *straight-line* link; a curved link may still exist.
-8. **Not causation (कार्यकारणभाव नव्हे)** – a high r may be chance or due to a third factor.
-9. **Significance test (सार्थकता कसोटी)** – t = r√(n − 2) / √(1 − r²) with (n − 2) d.f.
-
-### Implication of positive and negative correlation
-
-| Feature | Positive correlation (धन सहसंबंध) | Negative correlation (ऋण सहसंबंध) |
-|---|---|---|
-| Value of r | 0 < r ≤ +1 | −1 ≤ r < 0 |
-| Direction | Both move the **same way** | They move in **opposite ways** |
-| Examples | Ad spend and sales; income and consumption | Price and demand; interest rate and bond price |
-| Manager's reading | Raising X should raise Y | Raising X will tend to lower Y |
-
-*Table: Positive vs negative correlation*
-
-**Strength:** |r| near 1 = strong; around 0.5 = moderate; near 0 = weak or none (दुर्बल किंवा नाही).
-
-### Scatter diagrams (विकीर्ण आकृती)
-
-```mermaid
-quadrantChart
-    title Perfect positive correlation, r = +1
-    x-axis Low X --> High X
-    y-axis Low Y --> High Y
-    P1: [0.1, 0.1]
-    P2: [0.3, 0.3]
-    P3: [0.5, 0.5]
-    P4: [0.7, 0.7]
-    P5: [0.9, 0.9]
-```
-*Figure (i): All points lie on a straight line rising to the right*
-
-```mermaid
-quadrantChart
-    title Perfect negative correlation, r = -1
-    x-axis Low X --> High X
-    y-axis Low Y --> High Y
-    P1: [0.1, 0.9]
-    P2: [0.3, 0.7]
-    P3: [0.5, 0.5]
-    P4: [0.7, 0.3]
-    P5: [0.9, 0.1]
-```
-*Figure (ii): All points lie on a straight line falling to the right*
-
-```mermaid
-quadrantChart
-    title Zero correlation, r = 0
-    x-axis Low X --> High X
-    y-axis Low Y --> High Y
-    P1: [0.1, 0.7]
-    P2: [0.2, 0.2]
-    P3: [0.35, 0.85]
-    P4: [0.45, 0.4]
-    P5: [0.6, 0.15]
-    P6: [0.65, 0.75]
-    P7: [0.8, 0.5]
-    P8: [0.9, 0.25]
-```
-*Figure (iii): Points scattered with no trend; no line fits them*
-
-In the exam, draw three small X–Y graphs side by side. The closer the dots hug a line, the higher |r|.
-
-> **Example:** India's two main stock indices, the **Nifty 50** (NSE) and the **Sensex** (BSE), track large, overlapping sets of companies. Their daily movements show a correlation very close to **+1**. On the other hand, when the RBI raises interest rates, **bond prices fall (रोख्यांच्या किमती घसरतात)** — a clear negative relationship.
+*Example (hypothetical):* 120 of 400 families say they will buy a solar cooker. That is 30%. For a town of 10,000 families, the first estimate is 3,000 buyers. The manager reduces it, because not all who say yes will buy.
 
 ### Conclusion
-Correlation tells a manager **whether** two variables move together, **in which direction** and **how strongly**. It does not prove cause and effect. It is the first step before **regression (प्रतिगमन)**, which then estimates the exact relationship for forecasting.
 
-> **मराठीत समजून घ्या:** सहसंबंध म्हणजे दोन गोष्टी एकत्र कशा बदलतात – एकाच दिशेने, उलट दिशेने की अजिबात संबंध नाही – आणि तो संबंध किती मजबूत आहे.
-> सहसंबंध गुणांक r नेहमी −1 ते +1 दरम्यान असतो. धन सहसंबंध: जाहिरात वाढली की विक्री वाढते. ऋण सहसंबंध: किंमत वाढली की मागणी कमी होते. r = 0: सरळ-रेषीय संबंध नाही.
-> महत्त्वाचे: r जास्त असला तरी एकामुळे दुसरे घडते (कार्यकारणभाव) असे सिद्ध होत नाही.
-> साधे उदाहरण: उन्हाळ्यात तापमान वाढते तशी आइसक्रीमची विक्री वाढते – धन सहसंबंध.
-> **परीक्षेत लिहिताना:** (1) व्याख्या व Karl Pearson चे सूत्र. (2) गुणधर्म क्रमांकाने लिहा. (3) तीन विकीर्ण आकृत्या (r = +1, −1, 0) शेजारी शेजारी काढा.
+Each note needs a definition, a formula or table, and one example. These tools help a manager to arrange data, revise beliefs, choose a fair sample, test a claim and forecast a new market.
 
-*Source: Block 4, Unit 14 – Correlation (Sections 14.1, 14.2, 14.3); Unit 15 – Regression*
+> **मराठीत समजून घ्या:** घरातील सामान खोलीनुसार, वापरानुसार किंवा वजनानुसार लावता येते, तसेच माहितीचे गट. ढग दिसले की पावसाचा अंदाज आपण बदलतो; हेच बेजचे प्रमेय. रांगेतील प्रत्येक दहाव्या माणसाला विचारणे म्हणजे पद्धतशीर नमुना. नाणे खरे आहे का हे अपेक्षित आणि प्रत्यक्ष आकड्यांच्या फरकावरून तपासते ती काय-वर्ग चाचणी. नवे दुकान उघडण्याआधी गावकऱ्यांना विचारणे म्हणजे मत चाचणी.
 
----
+<!-- -->
 
-## Q8. In trying to evaluate the effectiveness of its advertisement campaign, a firm compiled the following information. Calculate the regression equation of sales on advertisement expenditure. Estimate the probable sales when advertisement expenditure is ₹60 thousand.
+> **परीक्षेत लिहिताना:** (१) तीनच टिपा लिहा, प्रत्येकी ८ ते १० ओळी. (२) (b) मध्ये prior, joint, posterior असा तक्ता काढा; उत्तर लवकर येते. (३) (c) मध्ये k = N ÷ n आणि 7, 17, 27 असे आकडे द्या. (४) (d) मध्ये डावीकडे उंच आणि उजवीकडे लांब शेपूट असलेला वक्र काढा.
 
-| Year | Ad. expenditure X (₹ '000) | Sales Y (₹ lakh) |
-|---|---|---|
-| 2015 | 12 | 5.0 |
-| 2016 | 15 | 5.6 |
-| 2017 | 15 | 5.8 |
-| 2018 | 23 | 7.0 |
-| 2019 | 24 | 7.2 |
-| 2020 | 38 | 8.8 |
-| 2021 | 42 | 9.2 |
-| 2022 | 48 | 9.5 |
+*📘 Source: Block 1, Unit 2 — §2.4; Block 2, Unit 5 — §5.5; Block 3, Unit 9 — §9.4; Block 3, Unit 10 — §10.4; Block 3, Unit 12 — §12.1; Block 4, Unit 13 — §13.3*
+
+## Q7. What is correlation? Mention its properties. Explain the implication of positive and negative correlation. Show by means of scatter diagram, the presence of perfect positive, perfect negative correlation and zero correlation. (दोन गोष्टी एकत्र किती बदलतात आणि त्याची चित्रे) [20 marks]
+
+> **In short:** Correlation measures how strongly two variables move together. Its coefficient r lies between −1 and +1. Plus means the same direction, minus means opposite directions, and zero means no straight-line relation.
 
 ### Introduction
-**Regression (प्रतिगमन)** estimates the average change in one variable (**sales, Y**) for a unit change in another (**advertising, X**). We fit the line of **Y on X (X वरून Y चा अंदाज देणारी रेषा)** by the **least-squares method (न्यूनतम वर्ग पद्धत)**.
 
-> **Formula:** Ŷ = a + bX, where b = [nΣXY − ΣXΣY] / [nΣX² − (ΣX)²] and a = Ȳ − bX̄
+Sales often rise when advertising rises. Demand often falls when price rises. A manager wants to know how strong such links are. Correlation gives the answer in one number.
 
-### Step 1: Calculation table
+### Meaning of correlation (दोन गोष्टींतील नात्याची ताकद)
 
-| X | Y | X² | XY |
-|---|---|---|---|
-| 12 | 5.0 | 144 | 60.0 |
-| 15 | 5.6 | 225 | 84.0 |
-| 15 | 5.8 | 225 | 87.0 |
-| 23 | 7.0 | 529 | 161.0 |
-| 24 | 7.2 | 576 | 172.8 |
-| 38 | 8.8 | 1444 | 334.4 |
-| 42 | 9.2 | 1764 | 386.4 |
-| 48 | 9.5 | 2304 | 456.0 |
-| **ΣX = 217** | **ΣY = 58.1** | **ΣX² = 7211** | **ΣXY = 1741.6** |
+**Correlation** is the degree of association between two variables. It is measured by Karl Pearson's coefficient, **r** (नात्याची ताकद आणि दिशा सांगणारा आकडा):
 
-n = 8; **X̄ = 217/8 = 27.125**; **Ȳ = 58.1/8 = 7.2625**
+**r = Σxy ÷ √(Σx² × Σy²)**, where x = X − X̄ and y = Y − Ȳ
 
-### Step 2: Slope b (उतार) and intercept a (अंतःखंड)
+*Example:* X = 1, 2, 3, 4, 5 and Y = 2, 4, 5, 4, 5. The means are 3 and 4.
 
-| Item | Working | Value |
+| X | Y | x | y | x² | y² | xy |
+|---|---|---|---|---|---|---|
+| 1 | 2 | −2 | −2 | 4 | 4 | 4 |
+| 2 | 4 | −1 | 0 | 1 | 0 | 0 |
+| 3 | 5 | 0 | 1 | 0 | 1 | 0 |
+| 4 | 4 | 1 | 0 | 1 | 0 | 0 |
+| 5 | 5 | 2 | 1 | 4 | 1 | 2 |
+| **Total** | | **0** | **0** | **10** | **6** | **6** |
+
+r = 6 ÷ √(10 × 6) = 6 ÷ 7.746 = **+0.77**. This is a fairly strong positive correlation.
+
+### Properties of correlation (r कसा वागतो याचे नियम)
+
+1. **Range.** r always lies between −1 and +1.
+2. **No unit.** It is a pure number. Rupees and kilograms cancel out.
+3. **Not affected by origin and scale** (सर्व आकड्यांत तीच संख्या मिळवली किंवा त्यांना गुणले तरी). Adding a number to all values, or multiplying them by a positive number, does not change r.
+4. **Symmetric.** Correlation of X with Y is the same as that of Y with X.
+5. **Linked to regression.** r = ±√(byx × bxy), where the two b values are the regression coefficients. All three have the same sign.
+6. **Only linear.** r measures only a straight-line relation (सरळ रेषेतील नाते). If r = 0, a curved relation may still exist.
+
+### Implication of positive and negative correlation (चिन्हाचा अर्थ काय)
+
+| Point | Positive correlation | Negative correlation |
 |---|---|---|
-| Numerator (अंश) | 8 × 1741.6 − 217 × 58.1 = 13,932.8 − 12,607.7 | 1,325.1 |
-| Denominator (छेद) | 8 × 7211 − 217² = 57,688 − 47,089 | 10,599 |
-| **b** | 1,325.1 ÷ 10,599 | **0.1250** |
-| **a** | 7.2625 − 0.1250 × 27.125 = 7.2625 − 3.3913 | **3.8713** |
+| Sign of r | Plus | Minus |
+| Movement | Both rise together or fall together | One rises while the other falls |
+| Examples | Income and spending; advertising and sales | Price and demand |
+| Scatter diagram | Points go from lower left to upper right | Points go from upper left to lower right |
+| Use for the manager | Raise X to look for a rise in Y | Watch for a fall in Y when X is raised |
 
-(Check by deviations (विचलन पद्धतीने पडताळणी): Σxy = 165.6375 and Σx² = 1324.875, so b = 0.1250.)
+*Table: Positive and negative correlation compared (draw this in the exam)*
 
-### Step 3: Regression equation of sales on advertising
+The **sign** shows the direction and the **size** shows the strength. So −0.9 is stronger than +0.4.
 
-> **Ŷ = 3.871 + 0.125 X** (Y in ₹ lakh, X in ₹ thousand)
+**Caution:** correlation does not prove cause and effect. Sales of ice cream and of cotton clothes rise together because of summer, a third factor.
 
-**Meaning:** each extra **₹1,000** of advertising goes with about **₹0.125 lakh (₹12,500)** more sales. With zero advertising, base sales would be about **₹3.87 lakh**.
+### Scatter diagrams (ठिपक्यांचे चित्र पाहून नाते ओळखणे)
 
-### Step 4: Estimate (अंदाज) for X = 60
+A **scatter diagram** has X on the horizontal axis and Y on the vertical axis. Each pair of values is one dot.
 
-Ŷ = 3.871 + 0.125 × 60 = 3.871 + 7.501 = **₹11.37 lakh (approx.)**
-
-### How well does the line fit?
+**1. Perfect positive correlation (r = +1).** All dots lie exactly on one rising straight line. *Example:* number of litres of petrol and the bill, at a fixed price.
 
 ```mermaid
 quadrantChart
-    title Sales vs ad spend, X scaled to 50 and Y to 10
-    x-axis "Ad spend low" --> "Ad spend high"
-    y-axis "Sales low" --> "Sales high"
-    Y2015: [0.24, 0.50]
-    Y2016: [0.30, 0.56]
-    Y2017: [0.30, 0.58]
-    Y2018: [0.46, 0.70]
-    Y2019: [0.48, 0.72]
-    Y2020: [0.76, 0.88]
-    Y2021: [0.84, 0.92]
-    Y2022: [0.96, 0.95]
+    title r = +1
+    x-axis Low X --> High X
+    y-axis Low Y --> High Y
+    0: [0.1, 0.1]
+    1: [0.26, 0.26]
+    2: [0.42, 0.42]
+    3: [0.58, 0.58]
+    4: [0.74, 0.74]
+    5: [0.9, 0.9]
 ```
-*Figure: Scatter of the eight years — points climb steadily but flatten at the top (draw as a scatter diagram with the fitted line in the exam)*
 
-| X | Actual Y (प्रत्यक्ष) | Fitted Ŷ = 3.871 + 0.125X (रेषेवरून) | Error (Y − Ŷ) (त्रुटी) |
+*Figure: Perfect positive correlation, r = +1 (draw this in the exam)*
+
+**2. Perfect negative correlation (r = −1).** All dots lie exactly on one falling straight line. *Example:* money spent and money left, out of a fixed ₹500.
+
+```mermaid
+quadrantChart
+    title r = −1
+    x-axis Low X --> High X
+    y-axis Low Y --> High Y
+    0: [0.1, 0.9]
+    1: [0.26, 0.74]
+    2: [0.42, 0.58]
+    3: [0.58, 0.42]
+    4: [0.74, 0.26]
+    5: [0.9, 0.1]
+```
+
+*Figure: Perfect negative correlation, r = −1 (draw this in the exam)*
+
+**3. Zero correlation (r = 0).** The dots are scattered everywhere with no direction. *Example:* shoe size of a worker and his monthly savings.
+
+```mermaid
+quadrantChart
+    title r = 0
+    x-axis Low X --> High X
+    y-axis Low Y --> High Y
+    1: [0.12, 0.68]
+    2: [0.2, 0.2]
+    3: [0.36, 0.86]
+    4: [0.44, 0.42]
+    5: [0.6, 0.14]
+    6: [0.66, 0.76]
+    7: [0.82, 0.4]
+    8: [0.9, 0.58]
+```
+
+*Figure: Zero correlation, r = 0 (draw this in the exam)*
+
+If the dots are close to a line but not on it, r is high but not perfect, such as 0.9 or −0.9. Business data are usually of this kind.
+
+### Use in business (व्यवसायात उपयोग)
+
+- **Marketing:** to see whether advertising and sales move together.
+- **Forecasting:** a strong r means regression will give good estimates.
+- **Personnel:** to check whether test scores at selection match later performance.
+
+### Conclusion
+
+Correlation tells the direction and strength of the link between two variables in one number from −1 to +1. The scatter diagram shows the same thing to the eye. A manager should use both, and should not treat correlation as proof of cause.
+
+> **मराठीत समजून घ्या:** पाऊस चांगला झाला की पीक वाढते; दोन्ही एकाच दिशेने, म्हणजे धन सहसंबंध. कांद्याचा भाव वाढला की खरेदी कमी होते; विरुद्ध दिशेने, म्हणजे ऋण सहसंबंध. चपलेचा आकार आणि बचत यांचा काहीच संबंध नाही, म्हणजे शून्य. कागदावर ठिपके मांडले तर हे लगेच दिसते: चढती रेषा, उतरती रेषा किंवा विखुरलेले ठिपके. पण कोंबडा आरवतो म्हणून सूर्य उगवत नाही; सोबत घडणे म्हणजे कारण असणे नव्हे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) प्रश्नाचे चार भाग आहेत: अर्थ, गुणधर्म, धन-ऋण अर्थ आणि आकृत्या; चारही लिहा. (२) तीन वेगळ्या scatter आकृत्या काढा, अक्षांना X आणि Y नावे द्या आणि खाली r = +1, −1, 0 लिहा. (३) correlation म्हणजे cause नव्हे, हे एका उदाहरणासह लिहा.
+
+*📘 Source: Block 4, Unit 14 "Correlation" — §14.1–14.3*
+
+## Q8. In trying to evaluate the effectiveness of its advertisement campaign, a firm compiled the following information. Calculate the regression equation of sales on advertisement expenditure. Estimate the probable sales when advertisement expenditure is ₹60 thousand. (जाहिरात खर्चावरून विक्रीचे सूत्र आणि ₹६० हजारांचा अंदाज) [20 marks]
+
+**Data (as given in the paper):**
+
+| Year | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 |
+|---|---|---|---|---|---|---|---|---|
+| Ad. expenditure (₹ '000) | 12 | 15 | 15 | 23 | 24 | 38 | 42 | 48 |
+| Sales (₹ lakh) | 5.0 | 5.6 | 5.8 | 7.0 | 7.2 | 8.8 | 9.2 | 9.5 |
+
+> **In short:** The regression equation is Y = 3.871 + 0.125 X. When advertising is ₹60 thousand, probable sales are about ₹11.37 lakh.
+
+### Introduction
+
+**Regression** (एकावरून दुसऱ्याचा अंदाज काढणारे सूत्र) fits an equation that estimates one variable from another. Here sales (Y) depend on advertising (X). So we need the line of Y on X. We use the method of **least squares** (चुकांच्या वर्गांची बेरीज सर्वात कमी ठेवणारी रेषा निवडणे).
+
+### Formulae used (आधी ही सूत्रे लिहा)
+
+| No. | Formula |
+|---|---|
+| 1 | Equation: Y = a + bX |
+| 2 | b = [nΣXY − ΣX × ΣY] ÷ [nΣX² − (ΣX)²] |
+| 3 | a = Ȳ − bX̄ |
+
+Here b is the slope (X एकाने वाढला तर Y किती वाढतो) and a is the intercept (X शून्य असताना Y). n is the number of pairs.
+
+### Step 1: Working table (चार स्तंभ आणि त्यांच्या बेरजा)
+
+| Year | X | Y | X² | XY |
+|---|---|---|---|---|
+| 2015 | 12 | 5.0 | 144 | 60.0 |
+| 2016 | 15 | 5.6 | 225 | 84.0 |
+| 2017 | 15 | 5.8 | 225 | 87.0 |
+| 2018 | 23 | 7.0 | 529 | 161.0 |
+| 2019 | 24 | 7.2 | 576 | 172.8 |
+| 2020 | 38 | 8.8 | 1,444 | 334.4 |
+| 2021 | 42 | 9.2 | 1,764 | 386.4 |
+| 2022 | 48 | 9.5 | 2,304 | 456.0 |
+| **Total** | **217** | **58.1** | **7,211** | **1,741.6** |
+
+### Step 2: Regression equation (b आणि a काढणे)
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Means | ΣX ÷ n and ΣY ÷ n | 217 ÷ 8 and 58.1 ÷ 8 | 27.125 and 7.2625 |
+| 2. Top part of b | nΣXY − ΣX × ΣY | 8 × 1,741.6 − 217 × 58.1 = 13,932.8 − 12,607.7 | 1,325.1 |
+| 3. Bottom part of b | nΣX² − (ΣX)² | 8 × 7,211 − 217² = 57,688 − 47,089 | 10,599 |
+| 4. Slope b | Step 2 ÷ Step 3 | 1,325.1 ÷ 10,599 | **0.12502** |
+| 5. Intercept a | Ȳ − bX̄ | 7.2625 − 0.12502 × 27.125 = 7.2625 − 3.3912 | **3.871** |
+
+The regression equation is **Y = 3.871 + 0.125 X**, where Y is sales in ₹ lakh and X is ad. expenditure in ₹ '000.
+
+*Check:* The first normal equation is ΣY = na + bΣX. So 8 × 3.871 + 217 × 0.12502 = 30.97 + 27.13 = 58.1 ✔
+
+### Step 3: Estimate for X = 60 (₹६० हजार खर्च केला तर)
+
+| Step | Working | Answer |
+|---|---|---|
+| Put X = 60 | 3.871 + 0.12502 × 60 | 3.871 + 7.501 |
+| Estimated sales | | **₹11.37 lakh** |
+
+X is already in ₹ thousand, so we put 60 and not 60,000.
+
+**Final answer:** Y = 3.871 + 0.125 X. Probable sales at ₹60 thousand of advertising = **₹11.37 lakh** (about ₹11,37,000).
+
+### Scatter of the data (ठिपके रेषेच्या किती जवळ आहेत)
+
+```mermaid
+quadrantChart
+    title Sales against ad expenditure
+    x-axis "Low ad spend" --> "High ad spend"
+    y-axis "Low sales" --> "High sales"
+    1: [0.24, 0.50]
+    2: [0.30, 0.55]
+    3: [0.31, 0.59]
+    4: [0.46, 0.70]
+    5: [0.49, 0.73]
+    6: [0.76, 0.88]
+    7: [0.84, 0.92]
+    8: [0.95, 0.95]
+```
+
+*Figure: The eight years, numbered 1 to 8; the points rise together (in the exam, draw the points and pass the line through them)*
+
+### How well does the line fit? (सूत्र किती अचूक आहे)
+
+| X | Actual Y | Estimated Y | Error |
 |---|---|---|---|
 | 12 | 5.0 | 5.37 | −0.37 |
-| 15 | 5.6 | 5.75 | −0.15 |
-| 15 | 5.8 | 5.75 | +0.05 |
-| 23 | 7.0 | 6.75 | +0.25 |
 | 24 | 7.2 | 6.87 | +0.33 |
 | 38 | 8.8 | 8.62 | +0.18 |
-| 42 | 9.2 | 9.12 | +0.08 |
 | 48 | 9.5 | 9.87 | −0.37 |
 
-*Table: Actual vs fitted sales*
+The errors are small. For all eight years r = 0.988 and r² = 0.976. So the line explains about 98% of the variation in sales.
 
-- Correlation **r = 165.6375 / √(1324.875 × 21.2188) ≈ 0.988**, so **r² ≈ 0.976**: about 98% of the variation in sales is explained (स्पष्ट होतो) by advertising.
-- X = 60 lies **outside** the observed range (12–48), so the estimate is an **extrapolation (उपलब्ध आकड्यांच्या पलीकडे अंदाज)**. The negative error at X = 48 hints at **diminishing returns (घटता परतावा)**, so the true figure may be a little lower.
+### What it tells the firm (जाहिरात मोहीम उपयोगी आहे का)
 
-> **Example:** Indian consumer firms such as FMCG companies track "advertising-to-sales" ratios (जाहिरात खर्च ÷ विक्री) every year in their annual reports. A regression like this helps the marketing team justify the ad budget (जाहिरात अंदाजपत्रक) to the board — and warns them when extra spending stops paying back.
+1. **The campaign appears effective.** For every extra ₹1,000 spent, sales are higher by ₹0.125 lakh, which is ₹12,500.
+2. **Base sales.** With no advertising, the line gives sales of about ₹3.87 lakh.
+3. **Take care with the estimate for ₹60 thousand.** It lies outside the data, which run only from 12 to 48. This is called *extrapolation* (दिलेल्या आकड्यांच्या पलीकडचा अंदाज).
+4. **Growth is slowing.** From X = 42 to 48, sales rose by only 0.3, though the line expects 0.75. So actual sales at ₹60 thousand may be below ₹11.37 lakh.
+5. **Other causes.** Price, quality and competition also affect sales. A strong relation alone does not prove that advertising caused the rise.
+
+*Example (hypothetical):* If the profit margin is 10%, extra sales of ₹12,500 give ₹1,250 of profit. This is more than the ₹1,000 spent, so the extra advertising pays.
 
 ### Conclusion
-The regression equation of sales on advertising is **Ŷ = 3.871 + 0.125X**. **Probable sales at ₹60 thousand of advertising ≈ ₹11.37 lakh.** The fit is very strong, but because ₹60 thousand is beyond the data, the manager should treat the figure as a guide and watch for diminishing returns.
 
-> **मराठीत समजून घ्या:** प्रतिगमन म्हणजे एका चलावरून (जाहिरात खर्च X) दुसऱ्याचा (विक्री Y) अंदाज बांधणारी सरळ रेषा Ŷ = a + bX शोधणे.
-> पायरी 1: X, Y, X², XY यांचा तक्ता करून बेरजा काढल्या. पायरी 2: सूत्राने उतार b = 0.125 (जाहिरात ₹1000 वाढली की विक्री सुमारे ₹12,500 वाढते) आणि अंतःखंड a = 3.871 (जाहिरात शून्य असताना मूळ विक्री) काढले. पायरी 3: समीकरण Ŷ = 3.871 + 0.125X. पायरी 4: X = 60 ठेवून विक्री ≈ ₹11.37 लाख.
-> r² ≈ 0.976 म्हणजे रेषा आकड्यांशी खूप जुळते. पण 60 हा आकडा उपलब्ध माहितीच्या (12–48) बाहेर आहे, आणि जास्त खर्चावर परतावा घटतो, म्हणून खरी विक्री थोडी कमी असू शकते.
-> साधे उदाहरण: शेतकरी खत वाढवतो तसे उत्पन्न वाढते, पण एका मर्यादेनंतर वाढ मंदावते.
-> **परीक्षेत लिहिताना:** (1) गणनेचा तक्ता व बेरजा स्पष्ट लिहा. (2) b आणि a ची सूत्रे आधी लिहा. (3) अंतिम समीकरण व ₹11.37 लाख हे उत्तर अधोरेखित करा.
+The regression equation of sales on advertising is Y = 3.871 + 0.125 X. It gives probable sales of ₹11.37 lakh when ₹60 thousand is spent. The relation is strong, but the estimate goes beyond the data. So the firm should raise the budget in steps and watch the results.
 
-*Source: Block 4, Unit 15 – Regression (Sections 15.2 Fitting a straight line, 15.4 Example of calculations); Unit 14 – Correlation*
+> **मराठीत समजून घ्या:** शेतकरी अनेक वर्षांची नोंद ठेवतो: किती खत घातले आणि किती पीक आले. त्यावरून एक गोणी जास्त घातली तर पीक साधारण किती वाढते ते कळते. इथे खताच्या जागी जाहिरात खर्च आणि पिकाच्या जागी विक्री आहे. ६० हजारांचा अंदाज मात्र आजवर कधीच न घातलेल्या खताचा अंदाज आहे. काही मर्यादेनंतर जास्त खत घालूनही पीक तेवढे वाढत नाही, म्हणून हा आकडा जपून वापरायचा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:** (१) "sales on advertisement" म्हणजे Y = विक्री आणि X = जाहिरात; उलट घेऊ नका. (२) चारही बेरजा दाखवा: 217, 58.1, 7,211, 1,741.6. (३) X = 60 घाला, 60,000 नव्हे. (४) अंदाजाला एकक द्या (₹11.37 लाख) आणि 60 हा आकडा माहितीच्या बाहेर आहे, हे लिहा.
+
+*📘 Source: Block 4, Unit 15 "Regression" — §15.1–15.2; Unit 14 "Correlation" — §14.2*
