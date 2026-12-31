@@ -23,6 +23,7 @@ from backend.app.flags import enabled, feature
 from backend.app.schemas import BirthData
 from backend.app.security import check_download_key, decrypt, encrypt, keyed_hash, limiter, make_download_key, new_id
 from backend.app.service import birth_input
+from backend.audience import reader_of_profile
 from backend.i18n import t
 from backend.narrator.schema import Lang
 from engine import compute_chart
@@ -160,17 +161,18 @@ def horoscope(
     if abs((day - today_ist()).days) > HOROSCOPE_DAYS:
         raise HTTPException(422, "dateRange")
     start = period_start(period, day)
-    me = row = birth = None
+    me = row = birth = reader = None
     if profile:
         found = token_user(db, authorization)
         if found is None:
             raise HTTPException(401, "not signed in")
         me = found[0]
         row = owned(db, Profile, profile, me)
-        birth = decrypt(row.data_enc)["birth"]
+        data = decrypt(row.data_enc)
+        birth, reader = data["birth"], reader_of_profile(data, day)
     elif moon_sign is None:
         raise HTTPException(422, "profileNeeded")
-    identity = f"{row.id}|{json.dumps(birth, sort_keys=True)}" if row else f"moon{moon_sign}"
+    identity = f"{row.id}|{json.dumps(birth, sort_keys=True)}|{reader}" if row else f"moon{moon_sign}"
     key = keyed_hash(f"horoscope|{identity}|{period}|{start}|{lang}")
     cached = db.get(HoroscopeCache, key)
     if cached and cached.expires_at > now():
@@ -187,7 +189,8 @@ def horoscope(
             SentenceSeen.profile_id == row.id, SentenceSeen.seen_on > start - span, SentenceSeen.seen_on < start + span
         )
         seen = set(db.scalars(query))
-    document, used = free_narrator.compose_horoscope(horoscope_facts(period, start, sign, chart), lang, seen)
+    document, used = free_narrator.compose_horoscope(horoscope_facts(period, start, sign, chart), lang, seen,
+                                                      reader)  # fmt: skip
     reply = {"period": period, "date": start.isoformat(), "end": period_end(period, start).isoformat(),
              "moon_sign": sign, "text": document}  # fmt: skip
     if me and not notices.active(db, me, "storage"):
@@ -325,6 +328,10 @@ def _person(db: DB, me, person: Person) -> tuple[str, dict]:
     return person.name, person.birth.model_dump(mode="json")
 
 
+def _under_age(birth: dict) -> bool:
+    return reader_of_profile({"birth": birth}, today_ist()).minor
+
+
 def _keep(db: DB, me, model, row) -> None:
     db.add(row)
     db.flush()
@@ -356,6 +363,8 @@ def create_matching(db: DB, me: Me, body: MatchingIn, lang: Lang = "en"):
         raise HTTPException(422, "needConsent")
     heavy(me.id)
     (name_a, birth_a), (name_b, birth_b) = _person(db, me, body.a), _person(db, me, body.b)
+    if any(_under_age(birth) for birth in (birth_a, birth_b)):  # marriage is for adults
+        raise HTTPException(422, "matchingAdults")
     groom, bride = chart_of(birth_a), chart_of(birth_b)
     data = {
         "a": {"name": name_a, "birth": birth_a, "profile_id": body.a.profile_id},
@@ -465,6 +474,10 @@ def muhurta_search(me, kind: str, start: date, end: date, latitude: float, longi
 @router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
 def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
     """The search is saved only with storage consent; `id` is null otherwise."""
+    if body.kind == "marriage" and any(
+        _under_age(decrypt(owned(db, Profile, i, me).data_enc)["birth"]) for i in body.profile_ids
+    ):
+        raise HTTPException(422, "matchingAdults")
     moons = [moon_of(db, me, profile_id) for profile_id in body.profile_ids]
     result = muhurta_search(me, body.kind, body.start, body.end, body.place.latitude, body.place.longitude, moons,
                             body.place.utc_offset_minutes)  # fmt: skip

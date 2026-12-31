@@ -13,6 +13,7 @@ from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips
 from backend.narrator.schema import Analysis, Person, section_ids
 from backend.narrator.sensitive import WITHHELD
 from backend.narrator.trace import sentences
+from engine.audience import edges
 from engine.models import Chart, Transits
 from engine.transits import DAYS_AHEAD, DAYS_BACK
 
@@ -75,7 +76,7 @@ class Facts:
     def __init__(self, chart: Chart, transits: Transits, report: Report, person: Person) -> None:
         self.window = (report.as_of - timedelta(days=DAYS_BACK), report.as_of + timedelta(days=DAYS_AHEAD))
         self.names = [person.first_name]
-        dates: list[date] = [chart.birth.birth_date, report.as_of]
+        dates: list[date] = [chart.birth.birth_date, report.as_of, *edges(chart.birth.birth_date)]
         self.dasha_pairs: set[tuple[str, str]] = set()
 
         # very old birth dates run into the second 120-year cycle: allow it only as far as a report looks ahead

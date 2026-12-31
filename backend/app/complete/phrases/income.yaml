@@ -32,3 +32,8 @@ family_business_wish_no: {mr: "व्यवसायात सामील ह�
 trading_years: {mr: "तुम्ही दिलेला व्यापाराचा अनुभव: {years} वर्षे. या अनुभवाची लेखी नोंद तपासूनच पुढचा टप्पा ठरवा.", hi: "आपका बताया व्यापार का अनुभव: {years} वर्ष। इस अनुभव का लिखित लेखा देखकर ही अगला चरण तय करें।", en: "The trading experience you gave is {years} years. Decide the next phase only after reading your written record of it."}
 phase_from: {mr: "{phase}: {start} पासून; पुढील टप्प्याची तारीख अजून ठरवता येत नाही.", hi: "{phase}: {start} से; अगले चरण की तारीख अभी तय नहीं होती।", en: "The {phase} phase runs from {start}; the next phase cannot be dated yet."}
 label_stream_places: {mr: "{stream}: पाहिलेली स्थाने", hi: "{stream}: देखे गए भाव", en: "Places read for {stream}"}
+# for a retired person or one past the ages of a career (engine/audience.py)
+label_section_settled: {mr: "उत्पन्न आणि आर्थिक शिस्त", hi: "आय और आर्थिक अनुशासन", en: "Income and care with money"}
+intro_settled: {mr: "उत्पन्नाच्या कोणत्या मार्गांना कुंडलीचा आधार आहे आणि कोणत्या काळात सांभाळून राहावे, हे या भागात आहे.", hi: "आय के किन रास्तों को कुंडली का सहारा है और किस समय सँभलकर रहना है, यह इस भाग में है।", en: "This part shows which ways of income the chart supports and when to be careful."}
+action_known_people: {mr: "पैशांच्या व्यवहारात घाई करायला सांगणाऱ्या फोनवर विश्वास ठेवू नका; आधी ओळखीच्या व्यक्तीशी बोला.", hi: "पैसों के लेन-देन में जल्दी करने को कहने वाले फ़ोन पर भरोसा न करें; पहले जान-पहचान के व्यक्ति से बात करें।", en: "Do not trust a call that hurries you over money; speak first with someone you know."}
+label_places_settled: {mr: "उत्पन्नासाठी पाहिलेली स्थाने", hi: "आय के लिए देखे गए स्थान", en: "Places read for income"}

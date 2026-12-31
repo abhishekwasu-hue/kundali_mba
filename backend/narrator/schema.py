@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from engine.complete.inputs import CompleteInputs
+
 Lang = Literal["mr", "hi", "en"]
 Category = Literal["career", "money", "education", "family", "marriage", "health_lifestyle", "business", "other"]
 
@@ -38,6 +40,9 @@ class Person(BaseModel):
     meditation: str = "none"
     questions: list[Question] = []
     track: dict | None = None  # Karma.track_input(): change order 15, K3
+    # what the person told of their family and work: it only decides what suits them (engine/audience.py). Never dumped,
+    # so never sent or stored with a report
+    life: CompleteInputs | None = Field(None, exclude=True)
     # only to be taken out of the free text before it is sent; never dumped, so never sent
     private_name: str = Field("", exclude=True)
     private_places: tuple[str, ...] = Field((), exclude=True)

@@ -10,9 +10,10 @@ from pypdf import PdfReader
 
 from backend import i18n
 from backend.app.detailed import builder as detailed
-from backend.app.detailed import cards, rules
+from backend.app.detailed import cards, rules, suit
 from backend.app.detailed.contract import Claim, Collapse, Document, Factor, Grid, Heading, Note, Section, Table, dump
 from backend.app.detailed.render import render_pdf
+from backend.audience import Filter
 from engine.complete import CompleteInputs, compute_complete
 from engine.complete.config import load
 from engine.detailed.saturn import saturn_table
@@ -247,12 +248,27 @@ def _numeric_dates(document: Document, own: tuple[str, ...] = ()) -> Document:
     return Document.model_validate(walk(dump(document)))
 
 
+def _questions(ctx, sections: list[Section]) -> None:
+    """The last pass over the answers: the heading is the person's own question, and its subject may be spoken of."""
+    fit, asked = Filter(suit.reader(ctx), ctx.lang), iter(ctx.cache.get("asked_about") or [])
+    for section in sections:
+        if section.id != "questions":
+            continue
+        out: list = []
+        starts = [i for i, b in enumerate(section.blocks) if isinstance(b, Heading) and b.level == 2]
+        for start, end in zip(starts, [*starts[1:], len(section.blocks)], strict=True):
+            part = section.blocks[start + 1 : end]
+            suit.blocks(part, fit, next(asked))
+            out += [section.blocks[start], *(part or [Note(text=fit.advice())])]
+        section.blocks = out or section.blocks
+
+
 def _computed(ctx) -> None:
     """compute_complete runs once; every section reads ctx.cache["complete"]."""
     ctx.settings["complete"] = ctx.settings.get("complete") or CompleteInputs()
     if "complete" not in ctx.cache:
         ctx.cache["complete"] = compute_complete(ctx.chart, ctx.as_of, ctx.settings["complete"],
-                                                 ctx.settings.get("gender"))  # fmt: skip
+                                                 ctx.settings.get("gender"), suit.reader(ctx).activity)  # fmt: skip
 
 
 ADJUST = {
@@ -290,6 +306,8 @@ def compose(ctx, level: int = 0) -> Document:
     cards.compact_repeats(sections, ctx.lang)
     _once(sections, ctx.lang)
     _money_habits(sections, ctx.lang)
+    suit.apply(ctx, sections, skip=("questions",))
+    _questions(ctx, sections)
     document = Document(kind="complete", name=ctx.name, lang=ctx.lang, as_of=ctx.as_of.isoformat(),
                         chart_style=ctx.chart_style, modules=on, sections=sections)  # fmt: skip
     return _numeric_dates(document, (ctx.name, *ctx.settings["complete"].own_words()))

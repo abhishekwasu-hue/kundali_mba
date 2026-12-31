@@ -76,6 +76,7 @@ purposes:
   home_move: {houses: [4, 3, 12], transit: [4], mark: plan_ahead}
   property_purchase: {houses: [4, 11, 2], transit: [4]}
   investment: {houses: [2, 11, 5], transit: [2, 11]}
+  education: {houses: [4, 5], transit: [4, 5]}
 # the ages (completed years, both ends included) at which a window of a purpose or question topic is given at all:
 # judged at the window's own dates, so a window is cut to them
 ages:
@@ -97,6 +98,10 @@ ages:
   investment: [18, 80]
   education: [5, 60]
   spiritual: [18, 100]
+# whom a report is for (engine/audience.py): completed years. Under `adult` there is nothing on marriage, a partner,
+# parenthood, a job, trading or loans; from `elder` on living parents are not presumed; children whose years of birth
+# were not given are taken as grown up once the reader is `children_grown`.
+reader_ages: {teen: 13, adult: 18, children_grown: 50, elder: 60}
 # past life events (C1.6, C4.2)
 events:
   first_job: {houses: [10, 6, 2, 11], transit: [10]}

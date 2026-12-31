@@ -19,6 +19,7 @@ from engine.complete.dasha_phala import dasha_phala
 from engine.complete.family import family_chapter
 from engine.complete.income import income_chapter
 from engine.complete.inputs import CompleteInputs
+from engine.complete.questions import young_verdicts
 from engine.complete.timeline import rows as timeline_rows
 from engine.complete.validation import check_events
 from engine.complete.wealth import wealth_chapter
@@ -30,14 +31,16 @@ CHAPTERS = (career_chapter, income_chapter, family_chapter, wealth_chapter)
 
 
 def compute_complete(chart: Chart, as_of: date | None = None, inputs: CompleteInputs | None = None,
-                     gender: str | None = None) -> dict:  # fmt: skip
+                     gender: str | None = None, activity: str = "other") -> dict:  # fmt: skip
     """{as_of, provisional, validation (C4.2), sensitivity (C4.3), compare (C4.7), chapters: {career, income,
-    family, wealth}, timeline (C3.6), dasha_phala (C2.11), career_engine: the PROMPT 13 result to the horizon}."""
-    cx = ChapterContext(chart, as_of, inputs, gender)
+    family, wealth}, timeline (C3.6), dasha_phala (C2.11), career_engine: the PROMPT 13 result to the horizon,
+    young: {matter: verdict} of what a child or teenager is read for, None for an adult}."""
+    cx = ChapterContext(chart, as_of, inputs, gender, activity=activity)
     validation = check_events(cx)  # first: it sets the factors the windows need
     chapters = [make(cx) for make in CHAPTERS]
     return {
         "as_of": cx.as_of, "provisional": not cx.timed, "validation": validation,
         "sensitivity": cx.sensitivity, "compare": compare(cx), "chapters": {c["id"]: c for c in chapters},
         "timeline": timeline_rows(cx, chapters), "career_engine": cx.career, "dasha_phala": dasha_phala(cx),
+        "young": young_verdicts(cx) if cx.reader.minor else None,
     }  # fmt: skip

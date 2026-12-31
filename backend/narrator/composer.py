@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from backend import i18n
+from backend import audience, i18n
 from backend.findings import Report
 from backend.findings.models import Timing
 from backend.findings.scoring import config, connected, lord_of, planet_strength, reference_houses
@@ -40,6 +40,7 @@ from backend.narrator.trace import sentences as split_sentences
 from backend.narrator.transit_section import phrases as transit_phrases
 from backend.narrator.transit_section import transit_section
 from backend.narrator.wording import because, rank, variant
+from engine.audience import MATTER_AGES, cut_to_life, reader_of
 from engine.career import settings as career_settings
 from engine.constants import SIGNS
 from engine.depth import houses as depth_houses
@@ -57,6 +58,7 @@ MIN_WORDS = {
     "personality": 40, "career": 40, "money": 40, "learning": 40, "family": 30, "partnership": 30,
     "health_mind": 40, "question": 40, "plan_12m": 150, "coming_years": 60, "closing": 15,
 }  # fmt: skip
+MIN_FOCUS_WORDS = 20  # of a focus planet in the planets section
 # the natural significator of a question's topic is in narrator/qa.py; here only the report's own sections
 AREAS = {
     "personality": "personality", "career": "career", "money": "money", "learning": "learning",
@@ -120,14 +122,17 @@ PLACELESS = frozenset(
 )
 
 
-def matter_windows(chart: Chart, report: Report, lang: str, questions=()) -> list[dict]:
-    """The dated windows of the matters asked about (and of career and marriage), for the ten-year timeline."""
-    writer = _Composer(chart, report, Person(first_name="-"), lang)
+def matter_windows(chart: Chart, report: Report, lang: str, questions=(), person: Person | None = None) -> list[dict]:
+    """The dated windows of the matters asked about (and of career and marriage), for the ten-year timeline. A child's
+    are those of study; marriage is not raised unasked for someone it does not suit."""
+    writer = _Composer(chart, report, person or Person(first_name="-"), lang)
+    reader = writer.reader
+    always = ("education",) if reader.minor else ("career_direction", *(["marriage"] if reader.may_marry else []))
     asked = [qa.question_type(topics_of.classify(q.text, lang) or "", q.text, q.category, lang, topics_of._found)
              for q in questions]  # fmt: skip
     return [
         {"subject": kind, "start": t.start, "end": t.end}
-        for kind in dict.fromkeys([*filter(None, asked), "career_direction", "marriage"])
+        for kind in dict.fromkeys([*filter(None, asked), *always])
         for t in writer.type_windows(kind)[0]
     ]
 
@@ -165,6 +170,9 @@ class _Composer:
         self.library, self.words = library(lang), connectives(lang)
         self.sign_of, self.house, self.sav = reference_houses(chart)
         self.today: date = report.as_of
+        # whom the text is for: what does not suit them is not picked, not dated, and at the end not left (suit)
+        self.reader = reader_of(chart.birth.birth_date, self.today, person.life, person.activity)
+        self.fit = audience.Filter(self.reader, lang)
         # the steps the summary block prints are not given a second time
         self.used: set[str] = guidance.summary_steps(chart, report, lang, self.seed)
         # without a birth time the dasha can be off by years: nothing is composed from it
@@ -219,7 +227,7 @@ class _Composer:
 
     def theme(self, house: int) -> str:
         """What a house stands for, in daily words."""
-        return transit_phrases()["houses"][house][self.lang]
+        return self.fit.terms(transit_phrases()["houses"][house][self.lang])
 
     def themes_of(self, planet: str) -> str:
         """What the houses a period lord brings forward stand for."""
@@ -242,7 +250,7 @@ class _Composer:
             choices = [*choices, (rule.get("action") or {}).get(self.lang, "")]  # the rule's own words come last
             for i in [*order, len(choices) - 1]:
                 fits = depth_section.usable(choices[i], self.lang) and not tips_in(choices[i], self.lang)
-                if choices[i] and choices[i] not in self.used and fits:
+                if choices[i] and choices[i] not in self.used and fits and self.fit.fits(choices[i]):
                     self.used.add(choices[i])
                     return choices[i], [rule["id"]]
         return "", []
@@ -254,6 +262,8 @@ class _Composer:
         if "removed" in tags:
             return False
         text = self.library[key][band][i]
+        if not self.fit.fits(text):
+            return False
         tips = set(tips_in(text, self.lang))
         if tips and (section != "health_mind" or self.tips & tips):
             return False
@@ -474,7 +484,7 @@ class _Composer:
                 found = self.yoga_record(item)
                 if found and (text := guidance.choose(found, "alt", self.lang, self.seed, turn=1)) in self.used:
                     continue
-                if found:
+                if found and self.fit.fits(text):
                     self.used.add(text)
                 else:
                     text = self.pick(item.key, item.band, section, own)
@@ -554,18 +564,35 @@ class _Composer:
         return [because(text, item.dasha, self.lang) if item.dasha else text for text, item in sentences]
 
     def type_windows(self, kind: str) -> tuple[list[Timing], list[Timing], date | None]:
-        """The dated windows of a question type, computed once per report (A3)."""
+        """The dated windows of a question type, computed once per report (A3), within the person's life and the ages
+        at which the matter is dated."""
         if kind not in self._windows:
-            self._windows[kind] = type_windows(
+            good, care, review = type_windows(
                 self.chart, self.tones, self.today, qa.core_planets(self.chart, kind),
                 qa.care_lords(self.chart, kind), qa.target_signs(self.chart, kind),
                 [(t.start, t.end) for t in self.report.saturn],
             )  # fmt: skip
+            good, care = self.of_age(good, kind), self.of_age(care, kind)
+            self._windows[kind] = good, care, None if self.not_read(kind) else review
         return self._windows[kind]
+
+    def not_read(self, kind: str) -> bool:
+        """A matter that is not dated at this person's age."""
+        return self.reader.too_young_for(kind) or self.reader.past_age_for(kind)
+
+    def of_age(self, found: list[Timing], kind: str) -> list[Timing]:
+        """Only a window that crosses an edge of the person's life or of the matter's ages is cut."""
+        if self.not_read(kind):
+            return []
+        out = []
+        for t in found:
+            if cut := cut_to_life(t.start, t.end, self.chart.birth.birth_date, kind):
+                out.append(t if cut == (t.start, t.end) else t.model_copy(update={"start": cut[0], "end": cut[1]}))
+        return out
 
     def windows(self, subject: str) -> list[Timing]:
         """The windows of a matter that has no question type: home, spiritual practice, timing, the person."""
-        return subject_windows(self.chart, self.tones, self.today, subject)
+        return self.of_age(subject_windows(self.chart, self.tones, self.today, subject), "")
 
     def timing_line(self, key: str, matter: str, windows: list[Timing]) -> str:
         again = f"{key}:{matter}" in self.printed_types
@@ -588,7 +615,7 @@ class _Composer:
         found = None if self.chart.time_dependent else guidance.record(f"bl.{house:02d}.{x['lord']['house']:02d}")
         rules = []
         text = guidance.choose(found, "alt", self.lang, self.seed, turn=1) if found else ""
-        if text and text not in self.used and depth_section.usable(text, self.lang):
+        if text and text not in self.used and depth_section.usable(text, self.lang) and self.fit.fits(text):
             self.used.add(text)
             rules = found.get("rule_ids") or []
             line = f"{self.person.first_name}, {self.lower(text)}"
@@ -747,7 +774,10 @@ class _Composer:
             choices = list(topics_of.closest(question.text, lang, question.category))
             chosen = choices[0]
         kind = qa.question_type(chosen, question.text, question.category, lang, topics_of._found)
-        if route := self.work_route(question.text, chosen):
+        route = self.work_route(question.text, chosen)
+        if (matter := next((m for m in (route, kind, chosen) if m in MATTER_AGES), "")) and self.not_read(matter):
+            return self.aside(question, number, chosen, matter)
+        if route:
             return self.work_answer(question, number, chosen, choices, route)
         intent, months = topics_of.intent(question.text, lang)
         year = topics_of.asked_year(question.text, lang)
@@ -912,6 +942,22 @@ class _Composer:
         return Section(id=f"question_{number}", title=title, paragraphs=paragraphs, topic=chosen, choices=choices,
                        qtype=kind or "", tables=[Table(id=f"q{number}.{n}", **_table(t))
                                                  for n, t in enumerate(work.tables() if work else [])])  # fmt: skip
+
+    def aside(self, question: Question, number: int, chosen: str, matter: str) -> Section:
+        """The answer about a matter that is not read at this age: it says so kindly, gives the dates of study to a
+        young person, and advice that suits the reader."""
+        asked = ["c.reader.age"]
+        answer = audience.aside(self.reader, matter, self.lang, number - 1, self.person.first_name)
+        self.trace.add(answer, asked)
+        body = [self.trace.add(self.fit.advice(), asked) for _ in range(2)]
+        notes = []
+        if self.reader.minor and "good:education" not in self.printed_types:
+            if good := self.type_windows("education")[0]:
+                notes.append(self.timing_line("good", "education", good))
+        step = self.trace.add(self.fit.advice(), asked)
+        labels = [self.say("basis", "planet").format(p=self.planet("jupiter"))] if notes else []
+        return Section(id=f"question_{number}", title=f"{self.phrase('titles', 'question')}: {question.text}",
+                       paragraphs=self.assemble(answer, body, step, labels, notes=notes), topic=chosen)  # fmt: skip
 
     # -- work and trade (change order 13) ------------------------------------------------------------------------
     def work_route(self, text: str, topic: str) -> str:
@@ -1220,6 +1266,43 @@ class _Composer:
                 line = s.paragraphs[-1]
                 line.text = f"{line.text.removesuffix(stop)}; {note}{stop}"
 
+    def suit(self, sections: list[Section]) -> None:
+        """The last look at whom the text is for: whatever sentence still does not suit the reader is left out, and a
+        paragraph that would be empty gets the advice of their stage of life."""
+        for section in sections:
+            asked = audience.asked_about(self.reader, section.topic) if section.topic else frozenset()
+            if not section.topic:
+                section.title = self.fit.terms(section.title)
+            for p in section.paragraphs:
+                p.heading = self.fit.terms(p.heading)
+                kept = self.fit.clean(p.text, asked, reading=bool(asked) or p.kind == "basis")
+                if not kept and p.kind != "basis":
+                    kept = self.trace.add(self.fit.advice(), ["c.reader.age"])
+                elif kept != p.text:
+                    self.follow(p.text, kept)
+                p.text = kept
+            section.paragraphs = [p for p in section.paragraphs if p.text]
+            for table in section.tables:
+                table.caption = self.fit.terms(table.caption)
+                table.rows = [[self.fit.text(cell, asked) for cell in row] for row in table.rows]
+            for planet in dict.fromkeys(p.planet for p in section.paragraphs if p.planet and section.id == "planets_now"):
+                own = [p for p in section.paragraphs if p.planet == planet]
+                while planet in self.focus and sum(len(p.text.split()) for p in own) < MIN_FOCUS_WORDS:
+                    own[-1].text += f" {self.trace.add(self.fit.advice(), ['c.reader.age'])}"
+            count = sum(len(p.text.split()) for p in section.paragraphs if p.kind != "basis")
+            while section.id in AREAS and count < MIN_WORDS[section.id]:
+                more = self.trace.add(self.fit.advice(), ["c.reader.age"])
+                section.paragraphs[0].text += f" {more}"
+                count += len(more.split())
+
+    def follow(self, before: str, after: str) -> None:
+        """A sentence said in the reader's words rests on what it rested on before."""
+        links = [self.trace.find(x) for x in split_sentences(before)]
+        found = [x for x in links if x]
+        for one in split_sentences(after):
+            if not self.trace.find(one) and found:
+                self.trace.add(one, found[0][0], found[0][1])
+
     def attach_links(self, sections: list[Section]) -> None:
         """Every reading sentence with what it rests on; one with nothing behind it keeps empty ids (S10)."""
         for section in sections:
@@ -1236,7 +1319,8 @@ class _Composer:
         for section in sections:
             for paragraph in section.paragraphs:
                 paragraph.cards = karma_cards.unique(
-                    [c for text, conditions, rules in paragraph.links for c in deck.sentence(conditions, rules, text)])
+                    [self.fit.card(c) for text, conditions, rules in paragraph.links
+                     for c in deck.sentence(conditions, rules, text)])
                 if any(self.adverse(conditions) for _, conditions, _ in paragraph.links):
                     paragraph.notes = deck.temper_notes()
             # the tables of these answers hold periods that are running or coming; a relabelled one carries the note
@@ -1292,6 +1376,7 @@ class RulesNarrator:
         composer = _Composer(chart, report, person, lang)
         # every section is composed, so that a single section reads the same as inside the whole report
         sections = [composer.section(sid) for sid in section_ids(person)]
+        composer.suit(sections)
         composer.once_only(sections)
         composer.confirm_time(sections)
         if chart.time_dependent:  # said once, at the first dated section; the others carry it on their basis line

@@ -4,6 +4,7 @@ from backend.app.detailed.contract import Note
 
 from .. import common as c
 from .. import phrases
+from . import young
 
 
 def _say(ctx, key: str, **values) -> str:
@@ -11,6 +12,8 @@ def _say(ctx, key: str, **values) -> str:
 
 
 def build(ctx):
+    if c.reader(ctx).minor:
+        return young.build(ctx, "wealth")
     lang, chapter = ctx.lang, c.result(ctx)["chapters"]["wealth"]
     assets = chapter["data"]["assets"]
     blocks = [*c.provisional(ctx), Note(text=_say(ctx, "not_financial_advice")),

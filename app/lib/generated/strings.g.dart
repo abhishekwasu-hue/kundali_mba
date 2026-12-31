@@ -1718,6 +1718,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'liveEmpty' => l.liveEmpty,
       'upd_addKundli' => l.upd_addKundli,
       'upd_noQuestions' => l.upd_noQuestions,
+      'matchingAdults' => l.matchingAdults,
       'p17Ai' => l.p17Ai,
       'p17NotOpen' => l.p17NotOpen,
       'p17None' => l.p17None,

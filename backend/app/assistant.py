@@ -36,6 +36,7 @@ from backend.app.schemas import BirthData, Karma
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
 from backend.app.trust import guard
+from backend.audience import life_of, reader_of_profile
 from backend.narrator import sensitive
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import PRICES, Usage
@@ -279,13 +280,14 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
     chart, _, report = compute(BirthData(**birth))
     # the typed words stay out of the composer: what is sent of them is decided by `shareable` alone
     person = Person(first_name=names[0], questions=[Question(category="other", text="", topic=topic)],
-                    track=Karma(**profile.get("karma") or {}).track_input())  # tempering only; never sent
+                    track=Karma(**profile.get("karma") or {}).track_input(), life=life_of(profile))  # never sent
     rules = RulesNarrator().narrate(chart, report, person, body.lang, only=["question_1"]).sections[0]
     answer, source = [p.text for p in rules.paragraphs], "rules"
     # change order 15: the guidance under the answer is the library's own text, shown as it is and never sent
     cards = [c for p in rules.paragraphs for c in p.cards]
     notes = list(dict.fromkeys(n for p in rules.paragraphs for n in p.notes))
-    if ai_available() and notices.active(db, me, PURPOSE):
+    # nothing about someone under 18 goes to a model
+    if ai_available() and notices.active(db, me, PURPOSE) and not reader_of_profile(profile, report.as_of).minor:
         db.commit()
         sentences = [x for p in answer for x in re.split(r"(?<=[.।?!])\s+", p) if x]
         # no name goes out: the model only picks numbers, the sentences shown are the ones kept here

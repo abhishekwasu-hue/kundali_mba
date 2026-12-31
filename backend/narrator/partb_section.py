@@ -51,6 +51,7 @@ class _Writer:
         self.chart, self.report, self.lang, self.b = chart, report, lang, partb
         self.today = report.as_of
         self.trace: Trace | None = None
+        self.person = Person(first_name="-")
 
     def say(self, *path, **values) -> str:
         node = phrases()
@@ -88,9 +89,11 @@ class _Writer:
     def next_window(self) -> tuple[str, str, str] | None:
         """(phrase, matter, printed dates) of the earliest favourable window of the areas, from the one window
         function. A window that has already begun is never introduced as the next one."""
-        writer = _Composer(self.chart, self.report, Person(first_name="-"), self.lang)
+        writer = _Composer(self.chart, self.report, self.person, self.lang)
         found = []
         for order, kind in enumerate(SUMMARY_MATTERS):
+            if kind == "marriage" and not (writer.reader.may_marry or writer.reader.married):
+                continue  # not raised unasked
             if ahead := [t for t in writer.type_windows(kind)[0] if t.end > self.today]:
                 first = min(ahead, key=lambda t: (t.start, t.end))
                 found.append((max(first.start, self.today), order, kind, first))
@@ -483,10 +486,12 @@ INTERPRETIVE = ("summary", "birth_time", "vargas", "doshas", "dasha_life")
 
 def build(
     chart: Chart, report: Report, lang: str, yoga_rows: list[dict], source, vastu: bool = False,
-    trace: Trace | None = None,
+    trace: Trace | None = None, person: Person | None = None,
 ) -> dict:  # fmt: skip
-    """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place."""
+    """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place. `person`: whose age
+    and family decide which matters are dated."""
     writer = _Writer(chart, report, lang, compute_part_b(chart, report.as_of))
+    writer.person = person or writer.person
     writer.trace = trace
     writer.yoga_rows(yoga_rows, source)
     blocks = [writer.summary(), writer.birth_time(), writer.panchang(), writer.houses(), writer.vargas(),

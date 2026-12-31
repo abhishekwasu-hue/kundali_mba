@@ -32,6 +32,7 @@ from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 from backend.app.service import compute
 from backend.app.trust import guard
 from backend.app.trust.models import WellbeingHold
+from backend.audience import life_of
 from backend.narrator import sensitive
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.questions import classify
@@ -832,7 +833,7 @@ def engine_answer(profile: dict, topic: str, lang: str) -> str:
     chart, _, report = compute(BirthData(**profile["birth"]))
     person = Person(first_name=profile["name"].split()[0],
                     questions=[Question(category="other", text="", topic=topic)],
-                    track=Karma(**profile.get("karma") or {}).track_input())  # fmt: skip
+                    track=Karma(**profile.get("karma") or {}).track_input(), life=life_of(profile))  # fmt: skip
     section = RulesNarrator().narrate(chart, report, person, lang, only=["question_1"]).sections[0]
     out = []
     for p in section.paragraphs:

@@ -5,6 +5,7 @@ from backend.app.detailed.contract import Note, Table
 
 from .. import common as c
 from .. import phrases
+from . import young
 
 
 def _say(ctx, key: str, **values) -> str:
@@ -99,12 +100,18 @@ def _timeline(ctx, chapter: dict) -> list:
 
 
 def build(ctx):
+    who = c.reader(ctx)
+    if who.minor:
+        return young.build(ctx, "income")
     lang, chapter = ctx.lang, c.result(ctx)["chapters"]["income"]
     used = {f["condition_id"] for f in chapter["data"]["trading"]["weak_factors"]}
     rest = [f for f in chapter["factors"] if f["condition_id"] not in used]
-    blocks = [*c.provisional(ctx), *c.verdict_table(ctx, chapter["verdicts"]),
+    trades = ctx.settings["complete"].trading not in (None, "none")
+    verdicts = {k: v for k, v in chapter["verdicts"].items() if who.works or k == "income" or k == "trading" and trades}
+    blocks = [*c.provisional(ctx), *c.verdict_table(ctx, verdicts),
               c.heading(c.own("detail_reasons", lang), 3), *c.reasons(ctx, chapter["reasons"], c.limit(ctx, "reasons")),
               *(_places(ctx) if not c.result(ctx)["provisional"] else []), *_given(ctx), *_streams(ctx, chapter),
-              *_business(ctx, chapter), *_trading(ctx, chapter, rest), *_timeline(ctx, chapter),
-              *c.actions(ctx, chapter["actions"])]  # fmt: skip
-    return c.section(ctx, "income", blocks)
+              *(_business(ctx, chapter) if who.works else []),
+              *(_trading(ctx, chapter, rest) if who.works or trades else c.factor_cards(ctx, chapter["factors"])),
+              *_timeline(ctx, chapter), *c.actions(ctx, chapter["actions"])]  # fmt: skip
+    return c.section(ctx, "income", blocks, None if who.works else ("income", "settled"))

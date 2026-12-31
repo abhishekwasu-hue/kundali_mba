@@ -3,6 +3,7 @@ strengths and house scores, and the factors a forward window has to meet (C4.2).
 
 from datetime import UTC, date, datetime, timedelta
 
+from engine.audience import reader_of
 from engine.career import compute_career
 from engine.career import settings as career_settings
 from engine.career.verdict import base_score, name_of
@@ -22,11 +23,12 @@ LEVELS = {"strong": "strong", "moderate_good": "good", "moderate": "moderate", "
 
 class ChapterContext:
     def __init__(self, chart: Chart, as_of: date | None = None, inputs: CompleteInputs | None = None,
-                 gender: str | None = None, cfg: dict | None = None) -> None:  # fmt: skip
+                 gender: str | None = None, cfg: dict | None = None, activity: str = "other") -> None:  # fmt: skip
         self.chart, self.gender = chart, gender
         self.as_of = as_of or (datetime.now(UTC) + timedelta(minutes=chart.time.utc_offset_minutes)).date()
         self.inputs = inputs or CompleteInputs()
         self.cfg = cfg or load()
+        self.reader = reader_of(chart.birth.birth_date, self.as_of, self.inputs, activity)
         self.timed = not chart.time_dependent
         # C4.3 first: a division whose lagna is near a boundary counts for less in every verdict
         self.sensitivity = varga_sensitivity(self)
