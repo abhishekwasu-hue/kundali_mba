@@ -1,576 +1,881 @@
-# MMPC-012: Strategic Management – Solved Question Paper (Term-End, December 2025)
+# MMPC-012: Strategic Management — Solved Paper, December 2025
 
-**Programme:** MBA / MBF | **Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
-**Note:** (i) Attempt any five questions. (ii) All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> Model answers based on the IGNOU MMPC-012 blocks (Block 1 Introduction to Strategic Management, Block 2 Environmental Analysis, Block 3 Formulation of Strategy, Block 4 Strategy Implementation and Control). Each answer is written in simple words, with a diagram or table you can redraw in the exam, a real-life example and a conclusion.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Structure in implementation; profit centres | 10, 13 | Theory | 4 of 9 |
+| Q2 | Transfer pricing in multinational firms | 13 | Theory | 1 of 9 |
+| Q3 | Balanced Scorecard | 13 | Theory | 4 of 9 |
+| Q4 | Strategic management process | 2 | Theory | 4 of 9 |
+| Q5 | Balancing portfolios; risks of diversification | 9, 13 | Theory | 1 of 9 (corporate strategies: 6 of 9) |
+| Q6 (a) | Core values | 2 | Short notes | 2 of 9 (strategic intent topics: 6 of 9) |
+| Q6 (b) | Core purpose | 2 | Short notes | 1 of 9 |
+| Q6 (c) | Strategic alternatives | 2, 9 | Short notes | 1 of 9 |
+| Q7 | Strategic control process | 12 | Theory | 3 of 9 |
+| Q8 (i) | Porter's generic strategies | 7 | Theory | 4 of 9 |
+| Q8 (ii) | Diversification: process and types | 9 | Theory | 2 of 9 |
+
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. Q1 counts every question on implementing a strategy.*
+
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटची ५ मिनिटे तपासणीसाठी ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. या पेपरमधील चार प्रश्न (Q1, Q2, Q3, Q5) घटक १३ मधून आले आहेत. Q3, Q4 आणि Q8 यांचे विषय इतर पेपरमध्येही आले आहेत, म्हणून ते आधी पाहा. Q2 तेव्हाच निवडा जेव्हा पद्धती आणि ₹१०० व ₹८५ चे उदाहरण नीट येत असेल.
+
+## Q1. Evaluate the significance of organizational structure in the strategy implementation process. How do profit centres contribute to strategic decision-making? Explain with examples. (विभागांची योग्य मांडणी का हवी आणि नफ्याला जबाबदार विभाग निर्णयांना कशी मदत करतात) [20 marks]
+
+> **In short:** Structure decides who does what and who decides. Profit centres show the real result of each business, so top management can invest, correct or close with facts.
+
+### Introduction
+
+A strategy is only an idea until people carry it out. **Organisation structure** (कोण काय करणार व कोणाला उत्तर देणार याची मांडणी) connects the idea with daily work. If the structure does not suit the strategy, even a good strategy fails.
+
+### Significance of structure in implementation (रचना व्यूहरचनेला कशी साथ देते)
+
+```mermaid
+flowchart LR
+    A["Strategy chosen"] --> B["Find critical activities"]
+    B --> C["Group work into units"]
+    C --> D["Decide authority"]
+    D --> E["Provide coordination"]
+```
+
+*Figure: Matching structure to strategy (draw this in the exam)*
+
+1. **It puts attention on critical work.** Every strategy depends on a few **strategy-critical activities** (जी चुकली तर व्यूहरचना फसते अशी कामे). For a low-cost firm it is cost control. For a firm that sells uniqueness it is design and quality. The structure should be built around them.
+2. **It gives clear responsibility.** Each unit knows its task and its boss. Work is not repeated or forgotten.
+3. **It decides authority.** Top management may keep decisions at the centre. Or it may choose **decentralisation** (निर्णयाचा अधिकार खालच्या पातळीपर्यंत देणे). Local managers then decide faster.
+4. **It gives coordination.** The hierarchy, committees, task forces and review meetings keep all units together.
+5. **It makes control possible.** Results can be checked unit by unit.
+
+Alfred Chandler said in 1962 that **"structure follows strategy"**. When a firm diversifies, it must usually move from a functional to a divisional structure. *(not in the IGNOU book — addition)*
+
+#### Evaluation: structure is necessary, but not enough
+
+A structure is hard to change, because it holds the power and habits of senior people. A wrong structure causes delay and conflict. Even a right structure needs good leaders, money and a supportive culture. So structure is a necessary condition for success, not the only one.
+
+### Profit centres: meaning (विक्री व खर्च दोन्ही पाहून नफ्याला जबाबदार विभाग)
+
+The firm creates **responsibility centres** (ज्याचा प्रमुख निकालाला जबाबदार असतो असे विभाग). There are three kinds:
+
+| Centre | Head answers for | Example |
+|---|---|---|
+| Cost or expense centre | Output within a given cost | Factory |
+| Revenue centre | Sales within approved expenses | Sales office |
+| **Profit centre** | Revenue minus cost | A separate product division |
+
+*Table: Three kinds of responsibility centres*
+
+The head of a profit centre decides sales levels, margins, production, and whether to make or buy. Usually he or she does not decide financing or basic personnel policy.
+
+### Contribution of profit centres to strategic decisions (मोठे निर्णय घेताना होणारी मदत)
+
+1. **Shows where profit is made.** Top management can decide which business to grow, hold or sell.
+2. **Better use of capital.** Money goes to the unit that can use it best.
+3. **Faster decisions.** The manager near the customer acts quickly. Top management gets time for long-term questions.
+4. **Helps make-or-buy decisions.** The manager compares inside and outside prices.
+5. **Supports diversification.** The book says that profit centres in a divisional structure suit a diversified firm best. A new business can be added, and a weak one can be separated easily.
+6. **Trains future leaders.** A profit-centre head learns to handle the whole business, not one function.
+
+### When a profit centre does not suit
+
+- In a functional structure, one head controls only one function. So only cost and revenue centres are suitable.
+- In **vertical integration** (कच्चा माल ते विक्री हे टप्पे एकाच कंपनीत), all stages rise and fall together. Profit centres help only if the middle product also has a big outside market.
+
+### Problems of profit centres
+
+1. Divisions may quarrel over internal prices and shared costs.
+2. Managers may think only of this year's profit.
+3. A decision good for one division may hurt the whole company.
+
+The remedy is fair internal pricing, long-term measures and regular review by top management.
+
+### Examples
+
+1. **ITC** runs several businesses, such as cigarettes, packaged foods, paperboards and agri-business, in separate divisions. Its hotel business became a separate listed company, ITC Hotels Ltd, in January 2025. *(not in the IGNOU book — addition)*
+2. **A hypothetical restaurant chain** in Nagpur has five outlets. It treats each outlet as a profit centre:
+
+| Outlets | Yearly profit (₹ lakh) | Decision |
+|---|---|---|
+| A, B, C | 12 each | Continue |
+| D | 25 | Open a second branch nearby |
+| E | Loss of 6 | Shift to a better place |
+
+*Table: Total profit is ₹55 lakh, but only outlet-wise figures show the problem at E*
+
+### Conclusion
+
+Structure is the bridge between strategy and results. It should be built around critical work and changed when the strategy changes. Profit centres add clear accountability and useful facts, but they need fair pricing and a company-wide view.
+
+> **मराठीत समजून घ्या:** एका कुटुंबाचे किराणा दुकान, डेअरी आणि शेती आहे. सगळा पैसा एकाच डब्यात टाकला तर कोणता धंदा कमावतो ते कळत नाही. प्रत्येक धंद्याचा वेगळा प्रमुख आणि वेगळी वही ठेवली की लगेच दिसते की डेअरी फायद्यात आणि दुकान तोट्यात आहे. मग पैसा कुठे लावायचा हे ठरवता येते. वेगळा प्रमुख म्हणजे रचना, वेगळी वही म्हणजे नफा केंद्र.
 
 <!-- -->
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही भागांना जवळजवळ सारखी जागा द्या: रचना आणि नफा केंद्र.
+> - "Evaluate" आहे, म्हणून रचना पुरेशी का नाही आणि नफा केंद्राचे तोटे काय हेही लिहा.
+> - Profit centre, revenue centre आणि cost centre यांतील फरक तक्त्यात दाखवा.
 
----
+*📘 Source: Block 4, Unit 10 "Implementation: Behavioural Dimensions" — §10.1–10.3; Unit 13 "Evaluation" — §13.6*
 
-## Q1. Evaluate the significance of organizational structure in the strategy implementation process. How do profit centres contribute to strategic decision-making? Explain with examples.
+## Q2. Critically assess the purpose and implications of transfer pricing in multinational corporations. What are the methods of transfer pricing and the impact it has on external stakeholder relationships? Discuss with examples. (एकाच समूहातील कंपन्यांनी आपसात लावलेली किंमत आणि तिचे परिणाम) [20 marks]
+
+> **In short:** A transfer price is charged between units of the same group. It should measure each unit fairly. Used wrongly, it shifts profit and damages trust with outside parties.
 
 ### Introduction
-**Strategy implementation (धोरणाची अंमलबजावणी) turns plans into action.** It involves setting goals and plans, structuring the organisation, allocating resources, communicating, motivating and leading (Unit 2.7). Its core is operationalising the strategy and institutionalising (संस्थेत रुजवणे) it through structure and leadership. Chandler's maxim, "structure follows strategy", sums up why organisation structure (संघटना रचना) matters.
 
-### Significance of organisation structure in implementation (Unit 10.3)
+A large company has many divisions, often in different countries. One division supplies goods or services to another. The price charged is the **transfer price** (एका विभागाने दुसऱ्या विभागाला माल देताना लावलेली किंमत). No outside customer is involved, yet this price decides the profit shown by each division.
 
-```mermaid
-flowchart LR
-    A["Strategy"] --> B["Structure: units, authority, reporting"]
-    B --> C["Responsibility centres: cost, revenue, profit"]
-    C --> D["Information and control"]
-    D --> E["Strategic results"]
-    E -->|"Feedback"| A
-```
-*Figure: Structure is the bridge between strategy and results (draw as boxes and arrows in the exam)*
+### Purpose of transfer pricing (ही किंमत का ठरवावी लागते)
 
-1. **Built around strategy-critical activities** – design the structure around the key success factors (यशाचे निर्णायक घटक). Ask: what must be done exceedingly well, and where would weak performance endanger the strategy? Tight cost control matters for a cost leader; design and quality for a differentiator.
-2. **Allocation of authority** – structure fixes the degree of decentralisation (विकेंद्रीकरण): whether decisions stay at the corporate level or go to business units. This affects the speed and quality of decisions.
-3. **Co-ordination and control** – the hierarchy, general managers, committees, task forces and review meetings join the efforts of different units.
-4. **Accountability (उत्तरदायित्व) and evaluation (Unit 13.6)** – structure creates responsibility centres (जबाबदारी केंद्रे), making someone answerable for each part of the strategy.
-5. **Information flow** – it shapes reporting, management accounting and control systems.
-6. **Fit with type of strategy:**
+1. **Fair evaluation.** It shows the true profit of each division.
+2. **Common interest.** It keeps the interest of divisions and of the company together.
+3. **Sourcing decision** (आतून घ्यायचे की बाहेरून). It helps decide whether to buy inside or outside.
+4. **In multinationals**, it also decides how much profit appears in each country. So it affects tax, customs duty and the movement of funds.
 
-| Strategy | Suitable structure |
+The book makes one point clear. The purpose is not to protect an inefficient division. It is to fix a fair price where no open market price exists.
+
+### Example from the book: how a wrong price hurts (चुकीच्या किमतीमुळे सर्वांचे नुकसान)
+
+Division A makes a component. Its price is ₹100 and its margin is ₹30. Division B needs it, but B can earn its required return only at ₹85.
+
+| Step | Working | Result |
+|---|---|---|
+| Cost to A | 100 − 30 | ₹70 |
+| A's margin at ₹85 | 85 − 70 | ₹15 |
+| A's loss of margin | 30 − 15 | ₹15 |
+| A refuses; B drops its product | — | Company loses the whole margin on B's product |
+
+*Table: At ₹85, both divisions could have earned a profit*
+
+So each division may protect itself and still harm the company. Top management may have to step in.
+
+### Methods of transfer pricing (किंमत ठरवण्याच्या पद्धती)
+
+| Method | Basis | Merit | Limit |
+|---|---|---|---|
+| Market-based | Outside market price | Fair and objective | Needs a real outside market |
+| Full cost or cost-plus | Total cost plus a mark-up | Simple | Passes on inefficiency |
+| Variable cost | Only variable cost | Useful for company-wide decisions | Seller shows no profit |
+| Negotiated | Bargaining between divisions | Keeps freedom | Slow; may cause conflict |
+| Dual pricing (विकणाऱ्याला एक, घेणाऱ्याला दुसरी किंमत) | Seller gets market price, buyer pays cost | Both are motivated | Complex accounts |
+
+*Table: Methods of transfer pricing (not in the IGNOU book — addition)*
+
+For tax, countries use the **arm's length principle** (अनोळखी दोन कंपन्यांत जी किंमत ठरली असती तीच). In India the rules are in sections 161 to 173 of the Income-tax Act, 2025, in force from 1 April 2026. Earlier they were in sections 92 to 92F of the 1961 Act. *(addition)*
+
+### Implications for multinationals: critical assessment (फायदे आणि धोके)
+
+**Positive side**
+
+- Divisions become responsible for profit.
+- Resources go to efficient units.
+- The make-or-buy decision improves.
+
+**Negative side**
+
+1. **Profit shifting** (जिथे कर कमी त्या देशात नफा दाखवणे). See this *hypothetical* case. A fair export price is ₹100, but the Indian unit charges its foreign unit ₹80. Tax is 25% in India and 10% abroad.
+
+| Item | Working | Amount per unit |
+|---|---|---|
+| Profit moved out of India | 100 − 80 | ₹20 |
+| Tax lost in India | 25% of 20 | ₹5 |
+| Tax paid abroad | 10% of 20 | ₹2 |
+| **Tax saved by the group** | 5 − 2 | **₹3** |
+
+*Table: How a low transfer price shifts profit*
+
+2. **Tax disputes.** Officers may correct the price and add penalty. The same income may even be taxed twice.
+3. **False picture.** A good local manager may show low profit only because of the price.
+4. **Conflict** between divisions and loss of time.
+
+### Impact on external stakeholders (कंपनीबाहेरील लोकांशी नाते कसे बदलते)
+
+| Stakeholder | Possible impact |
 |---|---|
-| Single business | Functional structure (कार्यात्मक रचना) |
-| Diversification | Divisional or SBU structure (विभागीय रचना) |
-| Multinational | Matrix or global structure |
+| Government and tax department | Loss of revenue, enquiries, court cases |
+| Customs department | A low import value reduces duty and creates doubt |
+| Minority shareholders (कमी हिस्सा असलेले भागधारक) | Local profit and dividend fall |
+| Joint-venture partner | Feels cheated if the foreign partner overcharges for parts |
+| Customers and suppliers | Prices may be distorted; outside suppliers may lose orders |
+| Society | The firm looks like a tax avoider; its name suffers |
 
-*Table: Matching structure to strategy — a mismatch causes confusion, delay and failure*
+*Table: Effect on external stakeholders*
 
-### Profit centres and strategic decision-making
-- **A profit centre (नफा केंद्र) is a responsibility centre whose manager answers for both revenue and cost, and therefore for profit.**
-- Its manager controls sales volume, margins, production and make-or-buy, but usually not financing or basic personnel policy.
-- A revenue centre answers for revenue within approved costs; a cost (expense) centre answers for output at a given cost.
+A fair and well-explained price has the opposite effect. It builds trust.
 
-**How profit centres contribute:**
-1. **Measure each business's contribution** – divisional profit shows which businesses create value. This guides portfolio decisions (व्यवसाय संच निर्णय): invest, hold, harvest or divest.
-2. **Faster, better-informed decisions** – managers close to the market decide, freeing top management for corporate strategy.
-3. **Support growth through diversification** – the unit notes that a divisional structure with profit centres best suits diversification. Adding or divesting a business also becomes easier.
-4. **Motivation and management development** – profit responsibility motivates managers and grooms functional heads into general managers.
-5. **Benchmarking (तुलनात्मक मापदंड) and resource allocation** – comparing profit centres helps allocate capital using a hurdle rate (किमान अपेक्षित परतावा) and set targets.
+**Real example:** the Indian tax department challenged Vodafone India over the price of shares issued to its foreign parent. The Bombay High Court decided in favour of Vodafone in 2014. The case shows how long and costly such disputes can be. *(addition)*
 
-**Cautions:**
-- Divisions may chase their own profit against the company's interest; transfer pricing (अंतर्गत हस्तांतरण किंमत) must be designed carefully.
-- Profit centres may encourage short-term thinking.
-- In vertically integrated chains, middle units may be better treated as cost or revenue centres unless their products have an outside market.
+### What a responsible company should do
 
-> **Example:** ITC Ltd runs FMCG, paperboards, agri-business and other businesses as separate divisions with profit responsibility; cash from cigarettes has funded the growth of FMCG. Divisional results also made it possible to demerge the hotels business into a separately listed company, ITC Hotels Ltd, in January 2025 (company announcements). Hotel chains likewise treat each property as a profit centre when deciding on renovation, expansion or closure.
+1. Use the market price wherever it exists.
+2. Follow the arm's length principle and keep records.
+3. Agree on the method with the tax department in advance, where the law allows it.
+4. Judge managers on more than divisional profit.
 
 ### Conclusion
-A suitable structure, with well-designed profit centres, turns strategy into accountable units and produces the information needed for strategic decisions. Structure is therefore central to implementation, but it must be revised whenever the strategy changes.
 
-> **मराठीत समजून घ्या:** धोरण कागदावर कितीही चांगले असले तरी ते राबवण्यासाठी योग्य रचना लागते – कोण कोणाला जबाबदार, कोणाला कोणते अधिकार, कोणती माहिती कोणाकडे जाते. म्हणून "रचना धोरणामागे येते" (Chandler).
-> रचनेचे महत्त्व: महत्त्वाच्या कामांभोवती रचना, अधिकारांचे वाटप, समन्वय, जबाबदारी निश्चित करणे, माहितीचा प्रवाह, आणि धोरणाशी जुळणारी रचना (एक व्यवसाय → कार्यात्मक; अनेक व्यवसाय → विभागीय).
-> नफा केंद्र म्हणजे असा विभाग ज्याचा प्रमुख उत्पन्न आणि खर्च दोन्हींसाठी, म्हणजे नफ्यासाठी, जबाबदार असतो. त्यामुळे कोणता व्यवसाय फायद्याचा आहे ते कळते आणि कुठे गुंतवणूक करायची, कुठून बाहेर पडायचे हे ठरवता येते.
-> उदाहरण: एका कुटुंबाचे किराणा दुकान, दूध डेअरी आणि शेती आहे; प्रत्येकाचा हिशोब वेगळा ठेवला तर कोणता धंदा खरा नफा देतो ते लगेच कळते.
-> **परीक्षेत लिहिताना:** (1) अंमलबजावणीचे घटक आणि Chandler चे वाक्य लिहा. (2) रचनेच्या महत्त्वाचे सहा मुद्दे आणि structure-strategy तक्ता द्या. (3) नफा केंद्राची व्याख्या, पाच योगदाने, धोके आणि ITC उदाहरण देऊन निष्कर्ष लिहा.
+Transfer pricing is a useful and necessary tool. It is not wrong by itself; its misuse is wrong. A company that puts tax saving above fairness may gain a little today and lose the trust of governments, partners and investors.
 
-Source: Block 4, Unit 10 (10.3 Matching Organisation Structure to Strategy); Unit 13 (13.6 Structure for Evaluation); Block 1, Unit 2 (2.7 Strategic Implementation)
+> **मराठीत समजून घ्या:** भाऊ कैऱ्या पिकवतो आणि बहीण लोणचे बनवते. भावाने कैऱ्या फार महाग दिल्या तर बहिणीचा धंदा बंद पडतो आणि घराचे उत्पन्न घटते. फार स्वस्त दिल्या तर भावाचा नफा कमी दिसतो. भावाच्या शेतात दुसऱ्याचा हिस्सा असेल तर तोही नाराज होतो. म्हणून घरातल्या व्यवहारालाही बाजारभावाप्रमाणे योग्य किंमत लावावी. मोठ्या कंपनीत हाच प्रश्न देशादेशांत येतो.
 
----
+<!-- -->
 
-## Q2. Critically assess the purpose and implications of transfer pricing in multinational corporations. What are the methods of transfer pricing and the impact it has on external stakeholder relationships? Discuss with examples.
+> **परीक्षेत लिहिताना:**
+>
+> - चार भाग आहेत: purpose, implications, methods आणि stakeholders. एकही सोडू नका.
+> - पुस्तकातील ₹१००, ₹८५ आणि ₹७० चे उदाहरण तक्त्यात लिहा.
+> - "Critically assess" साठी फायदे आणि धोके दोन्ही लिहून शेवटी आपले मत द्या.
+
+*📘 Source: Block 4, Unit 13 "Evaluation" — §13.7; methods, tax rules and the Vodafone case are additions*
+
+## Q3. Examine the relevance of the Balanced Scorecard (BSC) in contemporary strategic management. How can it be adapted to address evolving challenges in measuring organizational performance? Discuss the components of BSC. (चार बाजूंनी मोजण्याची पद्धत आज का उपयोगी आणि ती कशी सुधारायची) [20 marks]
+
+> **In short:** The Balanced Scorecard is still relevant because profit alone hides many causes of success. It can be adapted with digital, sustainability and risk measures and faster review.
 
 ### Introduction
-**A transfer price (हस्तांतरण किंमत) is the price at which goods, services, technology or intangibles (अमूर्त मालमत्ता) are exchanged between divisions or affiliated companies of the same group.** Examples are a component made by Division A and used by Division B, or a parent supplying its foreign subsidiary (उपकंपनी). In MNCs these deals cross national borders and tax systems, so the price affects profit, tax and relationships.
 
-### Purpose (Unit 13.7)
-In a group with several profit centres, inter-unit transfers can distort the true profit of each unit. Transfer pricing aims to:
-1. **Evaluate performance fairly** – a fair price for both divisions when there is no free market price.
-2. **Achieve goal congruence (उद्दिष्टांची एकरूपता)** – link divisional interest with the interest of the whole group.
-3. **Guide sourcing decisions** – whether to buy or sell inside or outside the group.
-4. **For MNCs, additionally** – allocate profits among countries; manage taxes, tariffs, currency and remittance limits; position funds; comply with the law.
+Today a firm's strength lies in customers, skills, data and trust. These do not appear clearly in a profit figure. The **Balanced Scorecard (BSC)** (पैशाच्या व इतर मोजमापांचा समतोल साधणारी पद्धत) measures them along with money. Robert Kaplan and David Norton developed it in the early 1990s.
 
-**The unit's illustration:**
-- Division A makes a monopoly component priced at Rs 100 with a Rs 30 margin. Division B makes no profit at Rs 100; it could earn a 10% return only if A cut the price to Rs 85.
-- A refuses (its margin would fall by Rs 15), so B drops the product, and the group loses the margin it could have earned.
-- In a glut, B may buy outside more cheaply, A may shut down, and prices may later rise, hurting both.
-- Lesson: the aim is a fair price, not protecting inefficient units; top management may need to step in.
-
-### Methods of transfer pricing
-
-| Method | Basis | Comment |
-|---|---|---|
-| Market-based price (बाजारभावावर आधारित) | External market price, less selling costs saved | Best when a competitive market exists; objective |
-| Full cost / cost-plus | Full cost plus a mark-up | Simple, but inefficiencies may pass on; use standard cost |
-| Variable (marginal) cost | Variable cost only | Good short-run decisions, but the seller shows a loss |
-| Negotiated price (वाटाघाटीने ठरलेली) | Bargaining between divisions | Keeps autonomy; depends on bargaining power; slow |
-| Dual pricing | Seller credited at market price, buyer charged at cost | Motivates both; complex; group profit overstated |
-| Arm's-length price (स्वतंत्र पक्षांमधील रास्त किंमत) | Price unrelated parties would charge | Mandatory in tax law for cross-border and specified domestic deals |
-
-*Table: Methods of transfer pricing*
+### Components of the BSC (कामगिरीच्या चार बाजू)
 
 ```mermaid
 flowchart TD
-    A["Arm's length price methods - OECD and Income Tax Act ss. 92 to 92F"] --> B["Comparable Uncontrolled Price"]
-    A --> C["Resale Price Method"]
-    A --> D["Cost Plus Method"]
-    A --> E["Profit Split Method"]
-    A --> F["Transactional Net Margin Method"]
+    V["Vision and strategy"] --> F["Financial"]
+    V --> C["Customer"]
+    V --> I["Internal process"]
+    V --> L["Learning and growth"]
 ```
-*Figure: Tax-law methods for fixing the arm's-length price (draw as a tree in the exam)*
 
-Advance Pricing Agreements (APAs – कर विभागाशी आगाऊ किंमत करार) and safe-harbour rules reduce disputes.
+*Figure: Balanced Scorecard with four perspectives (draw this in the exam)*
 
-### Critical assessment: implications for MNCs
-- **Benefits** – tax efficiency, better resource allocation, motivated subsidiaries, ability to move funds where needed, lower exposure to currency or political risk.
-- **Problems:**
-  - Profit shifting (नफा कमी कराच्या देशात हलवणे) – under-pricing exports to low-tax subsidiaries or over-pricing imports into high-tax countries erodes the tax base. This is the target of the OECD BEPS project and the 15% global minimum tax.
-  - Disputes, penalties and double taxation (दुहेरी कर आकारणी).
-  - Distorted performance measures that demotivate local managers.
-  - Conflict with joint-venture partners and minority shareholders (अल्पसंख्य भागधारक), whose share of profit falls.
-
-### Impact on external stakeholders
-
-| Stakeholder | Impact |
-|---|---|
-| Host governments and tax authorities | Lost revenue if profits are shifted; audits, litigation, APAs, Country-by-Country Reporting, strained relations |
-| Minority shareholders and JV partners | Lower local profits and dividends; e.g., concern over royalty payments by some listed Indian subsidiaries of MNCs; SEBI requires shareholder approval of material related-party transactions (संबंधित पक्ष व्यवहार) |
-| Customs authorities | Low import values cut duty; value adjustments may follow |
-| Employees and unions | Profit-linked bonuses and wage claims are affected |
-| Customers and suppliers | Local prices may be distorted |
-| Society and investors | Perceived tax avoidance hurts reputation (प्रतिष्ठा) and ESG ratings, as with criticism of large tech MNCs in Europe |
-
-*Table: Effect of transfer pricing on external stakeholders*
-
-> **Example:** In the Vodafone India transfer-pricing case, the tax department sought to add income on shares issued by the Indian arm to its parent; the Bombay High Court ruled in Vodafone's favour in 2014. Globally, over 130 countries agreed in 2021 to the OECD/G20 two-pillar plan, including a 15% global minimum corporate tax, to curb profit shifting (OECD, 2021).
-
-### Conclusion
-Transfer pricing is a legitimate tool for judging divisions and allocating resources. Used aggressively for tax or profit shifting, it damages relations with governments, minority investors and society. MNCs should follow arm's-length pricing, document it, use APAs and keep pricing fair to all units.
-
-> **मराठीत समजून घ्या:** हस्तांतरण किंमत म्हणजे एकाच समूहातील दोन विभाग किंवा दोन देशांतील कंपन्या आपापसात माल किंवा सेवा देतात तेव्हा लावलेली किंमत.
-> उद्देश: प्रत्येक विभागाचा खरा नफा कळावा, संपूर्ण समूहाचे हित साधावे, आत घ्यायचे की बाहेरून हे ठरवता यावे. गणिताचा अर्थ: A ने ₹100 वरून ₹85 केले असते तर B चे उत्पादन चालू राहिले असते आणि समूहाला एकूण नफा मिळाला असता; A च्या हट्टामुळे सर्वांचे नुकसान झाले.
-> पद्धती: बाजारभाव, खर्च + नफा, फक्त बदलता खर्च, वाटाघाटी, दुहेरी किंमत, आणि कायद्याने बंधनकारक "स्वतंत्र पक्षांमधील रास्त किंमत".
-> धोका: कमी कर असलेल्या देशात नफा हलवला तर सरकार, अल्पसंख्य भागधारक, कर्मचारी आणि समाज यांचा विश्वास तुटतो.
-> उदाहरण: भावाच्या दुकानातून स्वतःच्या दुकानासाठी माल खूप स्वस्तात घेतला तर भावाचा नफा कमी दिसतो आणि भागीदार नाराज होतो.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, उद्देश आणि IGNOU चे ₹100/₹85 उदाहरण लिहा. (2) पद्धतींचा तक्ता आणि arm's-length च्या पाच पद्धती द्या. (3) फायदे-तोटे आणि भागधारकांवरील परिणामांचा तक्ता, Vodafone/OECD उदाहरण देऊन निष्कर्ष लिहा.
-
-Source: Block 4, Unit 13 – Evaluation (13.6 Structure for Evaluation; 13.7 Evaluation System in a Multi-business Organisation – Transfer Pricing); transfer-pricing methods and tax rules from standard references
-
----
-
-## Q3. Examine the relevance of the Balanced Scorecard (BSC) in contemporary strategic management. How can it be adapted to address evolving challenges in measuring organizational performance? Discuss the components of BSC.
-
-### Introduction
-**The Balanced Scorecard (संतुलित गुणपत्रक) is a management system that helps an organisation clarify its vision and strategy and translate them into action.** It was developed by Robert Kaplan and David Norton in the early 1990s. It "balances" financial measures, which tell the story of the past, with non-financial drivers of future value, and gives feedback on both internal processes and external outcomes.
-
-### Components (four perspectives)
-
-| Perspective (दृष्टिकोन) | Key question | Illustrative measures |
+| Component | Question | Measures (hypothetical bank) |
 |---|---|---|
-| Financial (आर्थिक) | How do we look to shareholders? | ROI, EVA, cost ratios, revenue growth, cash flow |
-| Customer (ग्राहक) | How do customers see us? | Satisfaction, retention, market share |
-| Internal business process (अंतर्गत प्रक्रिया) | What must we excel at? | Cycle time, defects, wastage, capacity use, deadlines met |
-| Learning and growth (शिकणे व वाढ) | Can we keep improving and creating value? | Training hours, employee satisfaction, IT capability, culture |
+| **Financial** | How do shareholders see us? | Return on assets, cost-to-income ratio |
+| **Customer** | How do customers see us? | Satisfaction, complaints solved in 7 days |
+| **Internal business process** (आतली कामे किती नीट होतात) | What must we do very well? | Loan approval time, error rate |
+| **Learning and growth** (कर्मचाऱ्यांचे शिकणे व सुधारणा) | Can we keep improving? | Training hours, staff retention |
 
-*Table: The four perspectives of the Balanced Scorecard*
+*Table: Four components of the BSC*
 
-Each perspective has critical success factors, measures, targets and initiatives (उपक्रम). They are linked by cause and effect (कार्यकारणभाव):
+For each component the firm decides **critical success factors** (जमल्या तर यश, चुकल्या तर घसरण अशा मोजक्या गोष्टी), measures and targets.
 
-```mermaid
-flowchart LR
-    A["Learning and growth: skilled people, IT"] --> B["Internal process: faster, fewer defects"]
-    B --> C["Customer: satisfied, loyal"]
-    C --> D["Financial: higher profit and growth"]
-```
-*Figure: Cause-and-effect chain of the BSC (a simple strategy map to draw in the exam)*
+The four are connected. Trained staff improve processes. Better processes satisfy customers. Satisfied customers bring profit.
 
-*Unit illustration (a local newspaper):* financial – low cost ratios; customer – one-to-one relations with advertisers; process – rapid production and low wastage; learning – a flat structure and efficient information systems.
+### Relevance today (आजही ही पद्धत का कामाची)
 
-### Relevance in contemporary strategic management
-1. **Intangibles drive value** – brands, data, talent and customer relations drive value, so financial measures alone are not enough.
-2. **Translates strategy into operational terms** – it is also a communication tool that makes strategy clear to all.
-3. **Aligns the organisation** – goals cascade to SBUs, teams and individuals and link to budgets and incentives.
-4. **Strategic feedback and learning** – leading indicators (आगाऊ सूचक) give early warning, so evaluation becomes continuous.
-5. **Wide use** – businesses, banks, hospitals, government and NGOs, where profit is not the only aim.
+1. **Profit tells the past.** Financial results come after the event. Customer and process measures give an early signal.
+2. **Many assets cannot be seen.** Brand, skill and data create value. The BSC gives them a place.
+3. **Strategy must reach everyone.** The BSC converts vision into simple measures. So it is also a tool of communication.
+4. **Short-term pressure is high.** The BSC protects long-term work such as training.
+5. **It suits all kinds of organisations.** Hospitals, universities and government offices do not work only for profit.
+6. **It joins departments.** Each one can see how its work affects the others.
 
-### Evolving challenges in measuring performance
-Rapid digital disruption, ESG and sustainability (शाश्वतता) expectations, stakeholder capitalism, remote and hybrid work, innovation-driven competition, risk and resilience (लवचिक टिकाऊपणा), and an explosion of data.
+### Evolving challenges in measuring performance (मोजमापापुढची नवी आव्हाने)
 
-### Adapting the BSC
-1. **Add perspectives** – sustainability and ESG (carbon footprint, diversity, community), stakeholders (suppliers, regulators), and risk and resilience. A "sustainability balanced scorecard" links these to strategy.
-2. **Digital and innovation metrics** – digital adoption, share of revenue from new products, speed to market, data quality, cyber-security.
-3. **Real-time dashboards** – analytics and AI give continuous monitoring instead of periodic reports.
-4. **Agile review** – revise strategy maps and measures quarterly; combine with scenario planning and OKRs.
-5. **People metrics** – engagement, well-being, reskilling and hybrid-work productivity.
-6. **Fewer, sharper measures** – balance leading and lagging (मागाहून कळणारे) indicators; test the cause-and-effect assumptions.
-7. **Link to rewards carefully** – to avoid gaming the numbers.
+- Technology and customer needs change very fast.
+- Investors and society ask about **ESG** (पर्यावरण, समाज आणि चांगला कारभार).
+- People work from home or in mixed teams.
+- There is too much data, and data security is a risk.
+- Sudden shocks, such as COVID-19, make old targets useless.
 
-> **Example:** Indian banks use scorecard-style dashboards covering financial ratios (NPA, ROA), customer metrics (digital transactions, complaints), process metrics (turnaround time) and people metrics (training). Since FY2022-23, SEBI has required the top 1,000 listed companies to publish a Business Responsibility and Sustainability Report (BRSR) — pushing ESG measures into the scorecard (SEBI circular, 2021).
+### How the BSC can be adapted (नव्या गरजांनुसार बदल)
+
+| Challenge | Adaptation | Sample measure |
+|---|---|---|
+| Sustainability | Add a fifth perspective, or add ESG measures to the four | Energy used per unit, waste recycled |
+| Digital change | Add digital measures in the process side | Share of online transactions |
+| Data risk | Add a security measure | Number of data incidents |
+| New ways of working | Widen the learning side | New skills learnt, staff well-being |
+| Fast change | Review monthly or quarterly; use live **dashboards** (आकडे लगेच दाखवणारा फलक) | Weekly complaint trend |
+| Too many measures | Keep a few important ones | Two or three per side |
+
+*Table: Adapting the BSC (not in the IGNOU book — addition)*
+
+Three more steps help:
+
+1. **Draw a strategy map** (कोणत्या कारणाने कोणता परिणाम होतो याचे चित्र). It shows how one measure affects another.
+2. **Use two types of indicators.** **Leading indicators** (पुढे काय होईल याची आधीच सूचना देणारी मापे) include training and complaints. **Lagging indicators** (झालेला परिणाम सांगणारी मापे) include profit.
+3. **Test the links.** If training rises but service does not improve, change the training or the measure.
+
+### Critical view: limits of the BSC
+
+- Selecting the right measures is difficult.
+- Some measures depend on opinion.
+- It needs time, money and support from the top.
+- If rewards depend on it, people may work only for the number.
+
+So the BSC is a guide for thinking, not an automatic machine.
+
+### Example
+
+*(hypothetical)* A Pune hospital used only two figures: income and occupied beds. Complaints were rising, but the figures looked good. It then made a scorecard. The customer side measured waiting time. The process side measured infection rate. The learning side measured nurse training. It also added electricity used per bed for sustainability. Within a year, waiting time fell and more patients returned. Income rose after that.
+
+In India, large listed companies must now publish a yearly sustainability report called BRSR under SEBI rules. Such reports give ready data for a sustainability side. *(addition)*
 
 ### Conclusion
-The BSC remains highly relevant as a strategic performance management system because it links vision to daily measures. Its continued usefulness depends on adapting the perspectives and measures to new realities such as sustainability, digitisation and agility.
 
-> **मराठीत समजून घ्या:** संतुलित गुणपत्रक म्हणजे कंपनीची कामगिरी फक्त नफ्यावरून न मोजता चार बाजूंनी मोजणे: आर्थिक, ग्राहक, अंतर्गत प्रक्रिया, आणि कर्मचाऱ्यांचे शिकणे व वाढ.
-> हे चारही एकमेकांशी जोडलेले आहेत: कर्मचारी प्रशिक्षित झाले → काम जलद व बिनचूक झाले → ग्राहक खूश झाले → नफा वाढला.
-> आजच्या काळात पर्यावरण, सामाजिक जबाबदारी, डिजिटल बदल, घरून काम यांचीही मोजणी करायला हवी; म्हणून नवे दृष्टिकोन जोडणे, थेट डॅशबोर्ड, आणि दर तिमाहीला आढावा असे बदल करावे लागतात.
-> उदाहरण: विद्यार्थ्याचे प्रगतीपुस्तक फक्त गुण (नफा) न दाखवता उपस्थिती, वर्तन आणि खेळ (इतर बाजू) दाखवते – तसेच हे गुणपत्रक.
-> **परीक्षेत लिहिताना:** (1) Kaplan-Norton ची व्याख्या आणि चार दृष्टिकोनांचा तक्ता द्या. (2) कार्यकारण साखळीची आकृती आणि आजची प्रासंगिकता लिहा. (3) नवी आव्हाने आणि बदलण्याचे सात मार्ग, BRSR उदाहरणासह लिहून निष्कर्ष द्या.
+The idea of the BSC is still strong: do not judge a firm by profit alone. But its measures must change with time. A small, regularly reviewed scorecard with digital and sustainability measures is suitable for today's organisation.
 
-Source: Block 4, Unit 13 – Evaluation (13.5 Balanced Score Card); Unit 12 – Control
+> **मराठीत समजून घ्या:** शेताचे आरोग्य फक्त या वर्षीच्या उत्पन्नावरून कळत नाही. मातीचा कस, विहिरीचे पाणी, अवजारे आणि मजुरांचे कौशल्य हेही पाहावे लागते. रासायनिक खताचा मारा केला तर यंदा पीक जास्त येते, पण माती खराब होते. हवामान बदलले की नव्या गोष्टी मोजाव्या लागतात, जसे जमिनीतला ओलावा. नुसत्या पोत्यांची संख्या पुरेशी नसते. कंपनीनेही चार बाजू पाहाव्यात आणि काळानुसार मोजमापे बदलावीत.
 
----
+<!-- -->
 
-## Q4. What is the process of strategic management? Discuss the stages involved in strategic management of any business.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे तीन भाग: components, relevance आणि adaptation. तिन्हींसाठी वेगळी शीर्षके द्या.
+> - चार चौकटींची आकृती काढा आणि प्रत्येक बाजूला एक मोजमाप लिहा.
+> - नवे बदल लिहिताना "ESG" आणि "digital" यांपैकी किमान एकाचे मोजमाप लिहा; फक्त शब्द लिहून सोडू नका.
+
+*📘 Source: Block 4, Unit 13 "Evaluation" — §13.5; adaptations are additions*
+
+## Q4. What is the process of strategic management? Discuss the stages involved in strategic management of any business. (ध्येय ठरवण्यापासून तपासणीपर्यंतच्या पायऱ्या) [20 marks]
+
+> **In short:** Strategic management moves from intent to analysis, formulation, choice, implementation and control. Control gives feedback, so the process works like a cycle.
 
 ### Introduction
-**Strategic management (व्यूहात्मक व्यवस्थापन) is the process of creating a strategic intent, analysing the environment, formulating and implementing strategies, and evaluating them to achieve organisational goals.**
-It is continuous. It links the firm's strengths with opportunities in the environment and decides how resources are allocated.
 
-**Activities involved (Unit 2.2)** – envisioning a desirable future; stating the base values; analysing the external and internal environment; linking strengths with opportunities; allocating resources; formulating alternative strategies and selecting the most feasible; implementing it; evaluating, reviewing and controlling; and taking corrective action.
+A business cannot be run for long on daily decisions alone. It needs a long-term direction and a method to follow it. The **strategic management process** (दिशा ठरवणे, मार्ग निवडणे, राबवणे, तपासणे) gives this method.
 
-### Stages of the strategic management process (Fig. 2.1)
+### Meaning of the process (ही प्रक्रिया दोन प्रश्नांची उत्तरे देते)
+
+It is a set of decisions and actions that decides the long-run direction and performance of an organisation. It has two sides:
+
+- **Substantive side:** *what* is the strategy?
+- **Procedural side:** *who* will do *which* task to carry it out?
+
+It is continuous. It matches the strengths of the firm with the opportunities outside.
+
+### Stages in the process (सहा टप्पे)
 
 ```mermaid
 flowchart LR
     A["1. Strategic intent"] --> B["2. Strategic analysis"]
-    B --> C["3. Strategy formulation"]
-    C --> D["4. Strategic choice"]
+    B --> C["3. Formulation"]
+    C --> D["4. Choice"]
     D --> E["5. Implementation"]
     E --> F["6. Evaluation and control"]
-    F -->|"Feedback"| A
 ```
-*Figure: The strategic management process as a cycle (draw as six boxes with a feedback arrow)*
 
-**1. Strategic intent (व्यूहात्मक हेतू) – vision, mission, goals, objectives**
-- Vision (दूरदृष्टी) – what the organisation wants to become.
-- Mission (ध्येय) – what it does and why it exists.
-- Goals and objectives – measurable targets.
-- Strategic intent (Hamel and Prahalad) gives direction and is the basic input.
+*Figure: Process of strategic management; draw a feedback arrow from box 6 back to box 1 (draw this in the exam)*
 
-**2. Strategic analysis (environmental analysis – पर्यावरण विश्लेषण)**
-- PESTLE for the macro environment; Porter's five forces for the industry.
-- Value chain (मूल्य साखळी) and the resource-based view for internal capabilities.
-- SWOT to combine strengths and weaknesses with opportunities and threats; also check whether current strategies meet the goals.
+### Example used in this answer
 
-**3. Strategy formulation (धोरण निर्मिती)**
+We follow one business through all the stages *(hypothetical)*. "Krushi Fresh Foods" is a dairy company in Pune that sells milk and curd.
 
-| Level | Question | Strategies |
+### The six stages explained
+
+#### Stage 1: Strategic intent (संस्थेला काय बनायचे व का)
+
+The firm fixes its vision, mission, core values and objectives.
+
+- **Vision:** what we want to become.
+- **Mission:** what we do, and for whom.
+- **Objectives:** measurable targets with a date.
+
+*Krushi:* its vision is to be the most trusted dairy in Maharashtra by 2035. This year's objective is 15 per cent more milk collection.
+
+#### Stage 2: Strategic analysis (आतली व बाहेरची परिस्थिती समजून घेणे)
+
+The firm studies its environment before deciding.
+
+- **Outside:** PESTLE and Porter's five forces.
+- **Inside:** **value chain** analysis (कोणत्या कामातून ग्राहकासाठी किंमत वाढते ते पाहणे).
+- **Together:** **SWOT** (आपली ताकद-कमजोरी व बाहेरच्या संधी-धोके).
+
+*Krushi:* its strength is a wide farmer network. The opportunity is rising demand for packaged paneer. Its weakness is small cold storage.
+
+#### Stage 3: Strategy formulation (प्रत्येक पातळीवर मार्ग तयार करणे)
+
+Alternatives are prepared at three levels:
+
+| Level | Question | Options | Krushi |
+|---|---|---|---|
+| Corporate | Which businesses? | Stability, growth, retrenchment, combination | Growth |
+| Business | How to compete? | Cost leadership, differentiation, focus | Differentiation by purity |
+| Functional | How will departments help? | Plans for marketing, finance, HR, operations | Cold-storage plan |
+
+*Table: Strategy at three levels*
+
+#### Stage 4: Strategic choice (अनेक मार्गांतून सर्वांत योग्य निवडणे)
+
+The firm compares the alternatives and selects one. It considers **objective factors** (आकड्यांत मोजता येणाऱ्या गोष्टी), such as cost and profit. It also considers **subjective factors** (अनुभव व मतावर अवलंबून गोष्टी), such as experience and attitude to risk. Portfolio, competitor and industry analysis help here.
+
+*Krushi* decides to build its own paneer unit instead of buying another dairy.
+
+#### Stage 5: Implementation (ठरवलेली योजना प्रत्यक्ष कामात उतरवणे)
+
+The plan is put into action. The work has two main parts:
+
+1. **Operationalisation** (योजनेचे लक्ष्य, काम व साधनांत रूपांतर): targets, plans, money and communication.
+2. **Institutionalisation** (नवी पद्धत संस्थेच्या सवयीत रुजवणे): suitable structure and leadership.
+
+*Krushi* takes a loan, buys machines, appoints a unit head and trains 30 workers.
+
+#### Stage 6: Evaluation and control (योजना यशस्वी होते का ते तपासून सुधारणे)
+
+The firm sets standards, measures results, finds the gap and takes **corrective action** (चूक सापडल्यावर केलेली दुरुस्ती). There are two types:
+
+| Type | Time | What it checks |
 |---|---|---|
-| Corporate (grand strategies) | Which businesses to be in? | Stability, growth (expansion, integration, diversification), retrenchment, combination |
-| Business (competitive) | How to compete? | Cost leadership, differentiation, focus |
-| Functional | How to support? | Marketing, finance, HR, operations and R&D policies |
+| Strategic control | Five years or more | Is the direction still right? |
+| Operational control | Less than one year | Is daily work as planned? |
 
-*Table: Three levels of strategy formulation*
+*Table: Two types of control*
 
-**4. Strategic choice (धोरणाची निवड)**
-- Generate and evaluate alternatives using objective factors (quantifiable) and subjective factors (judgement, management values, risk attitude).
-- Tools – corporate portfolio analysis (experience curve, product life cycle, BCG matrix, GE nine-cell, SPACE, Hofer's matrix, directional policy matrix), competitor analysis and industry analysis.
+*Krushi* finds after three months that paneer sales are only 80 per cent of the target. The cause is late delivery to shops. It adds two vehicles and changes the timing.
 
-**5. Strategy implementation**
-- Set annual goals, develop plans, structure the organisation, allocate resources, communicate, motivate and lead.
-- Two parts: operationalisation (targets, plans, resources) and institutionalisation (structure, leadership, culture). Resource allocation (साधनांचे वाटप) is the key factor.
+### Why the stages cannot be separated (एक टप्पा चुकला की पुढचे बिघडतात)
 
-**6. Strategic evaluation and control (मूल्यमापन व नियंत्रण)**
-- Check that strategies meet their objectives and take corrective action.
-- Strategic control – premise control, implementation control, special-alert control, strategic surveillance.
-- Operational control – budgets (zero-based, programme, performance), scheduling, management control systems, divisional performance measures.
-- It gives feedback to all earlier stages, making the process a cycle.
+1. Wrong analysis leads to a wrong choice.
+2. A brilliant strategy fails if implementation is poor.
+3. Good implementation cannot save a wrong strategy.
+4. Without control, the firm does not notice its mistake.
+5. The feedback from control improves the next intent and plan.
 
-> **Example:** Asian Paints aims to be a leading home-décor company (intent). It studies housing demand, rivals — including Grasim's Birla Opus paints, launched in 2024 — and its own dealer strength (analysis). It differentiates through brand, tinting technology and dealer reach, and diversifies into home décor (formulation and choice). It implements through supply chain, IT and dealer networks, and controls through market share, margins and service levels.
+So formulation, implementation and control are **integrated**. In real life the stages also overlap. A manager may go back to an earlier stage at any time.
 
 ### Conclusion
-The strategic management process is an integrated, repeating cycle. Each stage feeds the next, and evaluation feeds back into intent and analysis. This keeps the organisation in tune with a changing environment instead of following a fixed, one-time plan.
 
-> **मराठीत समजून घ्या:** व्यूहात्मक व्यवस्थापन म्हणजे "आपल्याला कुठे पोहोचायचे, आज आपण कुठे आहोत, तिथे कसे जायचे, आणि बरोबर चाललो आहोत का" याचे सतत चालणारे चक्र.
-> सहा टप्पे: (1) हेतू – दूरदृष्टी, ध्येय, उद्दिष्टे; (2) विश्लेषण – बाहेरचे वातावरण (PESTLE, पाच शक्ती) व आतली ताकद (SWOT); (3) धोरण निर्मिती – कंपनी, व्यवसाय, विभाग या तीन पातळ्यांवर; (4) योग्य पर्यायाची निवड (BCG, GE); (5) अंमलबजावणी – रचना, साधने, नेतृत्व; (6) मूल्यमापन व नियंत्रण – चूक दिसली तर सुधारणा आणि पुन्हा पहिल्या टप्प्याला माहिती.
-> उदाहरण: शेतकरी ठरवतो की उत्पन्न दुप्पट करायचे (हेतू), पाणी, माती, बाजारभाव पाहतो (विश्लेषण), भाजीपाला की ऊस हे ठरवतो (निवड), लागवड करतो (अंमलबजावणी) आणि हंगामानंतर हिशोब पाहून पुढचा बदल करतो (नियंत्रण).
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि Unit 2.2 चे उपक्रम लिहा. (2) सहा टप्प्यांचे चक्र आकृतीसह, प्रत्येक टप्पा 3-4 ओळींत आणि तीन पातळ्यांचा तक्ता द्या. (3) Asian Paints सारखे एका व्यवसायाचे उदाहरण टप्प्यांनुसार लिहून निष्कर्ष द्या.
+The process begins with a dream and ends with a check, and then begins again. It is useful for a large company as well as a small dairy. Its value lies in completing all six stages and learning from the feedback.
 
-Source: Block 1, Unit 2 – Strategic Framework (2.2–2.8); Unit 1 (1.4, 1.7)
+> **मराठीत समजून घ्या:** शेतकऱ्याला उत्पन्न वाढवायचे आहे (हेतू). तो पाणी, माती आणि बाजार पाहतो (विश्लेषण). कांदा, टोमॅटो किंवा डाळिंब असे पर्याय मांडतो (आखणी) आणि एक निवडतो (निवड). मग लागवड करतो (अंमलबजावणी) आणि पिकाची रोज पाहणी करतो (नियंत्रण). हंगामानंतर हिशेब पाहून पुढच्या वर्षीचा निर्णय सुधारतो. एकही पायरी वगळली तर हंगाम वाया जाऊ शकतो. म्हणूनच ही प्रक्रिया सरळ रेषा नसून चक्र आहे.
 
----
+<!-- -->
 
-## Q5. What advanced considerations must be taken into account when balancing portfolios? How can strategic managers mitigate the risks of diversification while ensuring alignment with organizational objectives?
+> **परीक्षेत लिहिताना:**
+>
+> - सहा चौकटी काढा आणि शेवटून पहिल्या चौकटीकडे feedback चा बाण नक्की दाखवा.
+> - "Any business" म्हटले आहे, म्हणून एकच कंपनी निवडून सर्व टप्प्यांत तिचे उदाहरण द्या.
+> - Formulation मध्ये तीन पातळ्यांचा तक्ता द्या; तो विसरणे ही नेहमीची चूक आहे.
+
+*📘 Source: Block 1, Unit 2 "Strategic Framework" — §2.2–2.8*
+
+## Q5. What advanced considerations must be taken into account when balancing portfolios? How can strategic managers mitigate the risks of diversification while ensuring alignment with organizational objectives? (अनेक व्यवसायांचा समतोल आणि नव्या धंद्याचा धोका कमी करणे) [20 marks]
+
+> **In short:** A portfolio must be balanced on cash, stage of growth, risk and synergy. Managers reduce diversification risk by staying near core skills, entering in steps and reviewing regularly.
 
 ### Introduction
-**Portfolio analysis (व्यवसाय संच विश्लेषण) treats the corporation as a portfolio of businesses — divisions, subsidiaries or SBUs — managed for the best return on its resources.**
-Corporate managers keep deciding which businesses to expand, add, curtail or dispose of. The unit says SBUs must be balanced on three aspects: net cash flow (निव्वळ रोख प्रवाह), state of development and risk. Display matrices include BCG growth-share, McKinsey/GE, PIMS, Arthur D. Little and Hofer's product/market evolution matrix.
 
-### BCG logic (the starting point)
+A company may own several businesses. Some give cash; others need cash. Some are safe; others are risky. The set of all its businesses is its **portfolio** (एका कंपनीकडे असलेल्या सर्व व्यवसायांचा संच). Top management must keep it in balance, like a family that balances its savings, land and shop.
 
-| | High market share | Low market share |
+### Portfolio analysis: the starting point (पैसा कुठे लावायचा ते ठरवणे)
+
+The basic tool is the **BCG matrix**. It uses market growth and **relative market share** (सर्वात मोठ्या स्पर्धकाच्या तुलनेत आपला हिस्सा).
+
+| Market growth | High relative share | Low relative share |
 |---|---|---|
-| High market growth | Star (तारा) – invest to keep position | Question mark (प्रश्नचिन्ह) – invest selectively or divest |
-| Low market growth | Cash cow (दुभती गाय) – maintain, collect cash | Dog – harvest or divest |
+| **High** | Star: invest to keep the lead | Question mark: invest selectively or sell |
+| **Low** | Cash cow (कमी खर्चात भरपूर रोख देणारा व्यवसाय): use its cash elsewhere | Dog (वाढही नाही, हिस्साही कमी): harvest or sell |
 
-*Table: BCG growth-share matrix — cash flows from cows to stars and chosen question marks*
+*Table: BCG matrix (draw this 2 × 2 grid in the exam)*
 
-### Advanced considerations in balancing portfolios
+*Hypothetical example.* Relative share = our share ÷ share of the largest rival:
 
-```mermaid
-mindmap
-  root(("Balancing the portfolio"))
-    Beyond growth and share
-    Market definition
-    Synergy and parenting
-    Risk balance
-    Life-cycle stage
-    Cash and funding capacity
-    Human and political issues
-    Fit with core competence and ESG
-    Dynamic review
-```
-*Figure: Advanced considerations in portfolio balancing (draw as a spider diagram in the exam)*
+| Business | Working | Relative share | Market growth | Cell |
+|---|---|---|---|---|
+| Toothpaste | 30 ÷ 15 | 2.0 | 4% | Cash cow |
+| Millet snacks | 25 ÷ 20 | 1.25 | 18% | Star |
+| Energy drink | 5 ÷ 25 | 0.2 | 22% | Question mark |
+| Soap bars | 6 ÷ 30 | 0.2 | 2% | Dog |
 
-1. **Beyond growth and share** – industry attractiveness is more than growth; competitive strength is more than share. Use multi-factor matrices (GE/McKinsey: market size, margins, technology, competitive intensity). Well-managed "dogs" can earn ROI above 20%.
-2. **Market definition** – share depends on how the market is defined (all helicopters or heavy military helicopters; world or region).
-3. **Synergy (समन्वयातून अधिक लाभ) and interdependence** – BCG treats units as independent, but skills in a "dog" may cut costs in stars. Shared customers or technology create a corporate parenting advantage.
-4. **Risk balance (जोखमीचा समतोल)** – mix cyclical with stable businesses, high-risk with low-risk projects, short-term with long-term; consider correlation of cash flows and geographic and currency risk.
-5. **Stage of development (life cycle – जीवनचक्र)** – balance mature cash generators with emerging growth businesses to keep a pipeline.
-6. **Cash and financial capacity** – internal funds, debt capacity and dividend expectations must fit the investment plan.
-7. **Human and political aspects** – managers of cash cows may resist giving up cash; staff of a unit being sold may resist.
-8. **Strategic fit** with core competence (मूलभूत क्षमता), mission and values, plus ESG, regulatory and reputation risk.
-9. **Dynamic review** – scenario analysis, real-options thinking and periodic re-evaluation.
+*Table: Four businesses of one company (dividing lines: relative share 1.0, growth 10%)*
 
-### Mitigating the risks of diversification
-Risks include entering unfamiliar businesses, overpaying for acquisitions, integration failure, management overload, loss of focus and the "conglomerate discount".
+Cash from toothpaste should support millet snacks first. Then a part may go to the energy drink.
 
-1. **Prefer related (concentric) diversification (संबंधित विविधीकरण)** – evidence cited in the unit shows it creates more value than unrelated diversification through shared technology, customers, channels and skills.
-2. **Use screening tests** – industry attractiveness, cost of entry and the "better-off" test.
-3. **Choose the right route (Unit 9.7)** – internal development for control; joint ventures, alliances and long-term contracts to share risk and learn; mergers and acquisitions for speed, with careful due diligence (सखोल तपासणी).
-4. **Enter in stages** – pilots, phased investment and option-like commitments.
-5. **Strong corporate parenting** – transfer capabilities, share resources, link units to the centre.
-6. **Governance and control** – profit centres, portfolio reviews, hurdle rates, balanced scorecards, premise and implementation control, clear exit criteria.
-7. **Alignment with objectives (उद्दिष्टांशी सुसंगती)** – test each move against vision, mission, risk appetite (जोखीम घेण्याची तयारी) and stakeholder expectations, and explain the logic to investors.
+### Advanced considerations in balancing (फक्त वाढ आणि हिस्सा पाहणे का पुरेसे नाही)
 
-> **Example:** Reliance Industries moved step by step from textiles to polyester, petrochemicals and refining (related, vertical moves), then into telecom and retail. In 2020 it reduced the risk of these big bets by selling minority stakes in Jio Platforms to investors including Facebook (Meta) and Google, raising over Rs 1.5 lakh crore (company announcements, 2020).
+1. **Three-way balance.** The book asks managers to balance net cash flow, state of development and risk.
+2. **Synergy** (एकत्र आल्याने होणारा जादा फायदा). A weak business may support a strong one. Selling it may hurt both. The BCG matrix does not show this.
+3. **Many factors, not two.** The **GE nine-cell matrix** scores industry attractiveness and business strength. It uses several factors, such as profitability, technology and management skill.
+4. **Definition of the market.** A firm may be small in "all soaps" but the leader in "herbal soaps". The definition changes the cell.
+5. **Pipeline.** Today's question mark can be tomorrow's star. All old businesses mean no future; all new ones mean no cash.
+6. **Human side.** Managers of a cash cow may not like to give away its cash. Workers may oppose a sale.
+7. **Qualitative questions.** Does the portfolio suit our resources, values and duty to society?
 
-### Conclusion
-Balancing a portfolio needs more than simple matrices; it must weigh synergy, risk, cash, life cycle and people. Diversification risk is best managed through related moves, staged entry, partnerships and disciplined governance — always tested against the organisation's objectives.
+### Risks of diversification (नव्या व्यवसायात काय चुकू शकते)
 
-> **मराठीत समजून घ्या:** मोठ्या कंपनीकडे अनेक व्यवसाय असतात – हा तिचा "संच". BCG नुसार दुभती गाय (पैसा देणारा जुना व्यवसाय), तारा (वेगाने वाढणारा), प्रश्नचिन्ह (अनिश्चित) आणि कुत्रा (कमजोर). गायीचा पैसा ताऱ्याला आणि निवडक प्रश्नचिन्हांना द्यायचा.
-> पण फक्त वाढ आणि बाजार हिस्सा पुरेसे नाहीत: व्यवसायांमधील सहकार्य, जोखमीचा समतोल, जुने-नवे व्यवसाय यांचे मिश्रण, पैशाची उपलब्धता, माणसांचा विरोध आणि कंपनीच्या मूल्यांशी जुळणी हेही पाहावे लागते.
-> विविधीकरणाचा धोका कमी करण्यासाठी: संबंधित व्यवसायात जा, आधी तपासणी करा, भागीदारीत किंवा टप्प्याटप्प्याने प्रवेश करा, चांगले नियंत्रण ठेवा आणि गरज पडल्यास बाहेर पडा.
-> उदाहरण: शेतकरी सगळी जमीन एकाच पिकाला न देता ऊस (निश्चित उत्पन्न), भाजीपाला (जलद पैसा) आणि फळबाग (भविष्य) असे मिश्रण करतो आणि दूधधंदा (संबंधित व्यवसाय) सुरू करतो.
-> **परीक्षेत लिहिताना:** (1) Portfolio analysis ची व्याख्या, तीन बाबी आणि BCG तक्ता लिहा. (2) नऊ प्रगत मुद्दे mind-map सह लिहा. (3) विविधीकरणाचे धोके आणि सात उपाय, Reliance उदाहरणासह लिहून निष्कर्ष द्या.
+- The firm does not know the new industry.
+- It pays too much to buy a company.
+- Two work cultures do not mix.
+- Top managers lose attention on the main business.
+- Expected synergy does not appear.
 
-Source: Block 4, Unit 13 – Evaluation (13.3 Business Portfolio Analysis; 13.4 Qualitative Factors); Block 3, Unit 9 – Corporate Level Strategy (9.1, 9.6 Diversification, 9.7 Alternative Routes)
-
----
-
-## Q6. Explain the following: (a) Core Values (b) Core Purpose (c) Strategic Alternatives
-
-### Introduction
-Collins and Porras explain that a well-conceived vision has two parts: core ideology (मूलभूत विचारसरणी) and an envisioned future. Core ideology rests on core values and core purpose and stays unchanged over time. Strategic alternatives are the options from which the firm chooses how to reach that vision.
-
-```mermaid
-flowchart TD
-    A["Vision"] --> B["Core ideology: does not change"]
-    A --> C["Envisioned future: bold goals"]
-    B --> D["Core values: what we believe"]
-    B --> E["Core purpose: why we exist"]
-    C --> F["Strategic alternatives: how we get there"]
-```
-*Figure: Where core values, core purpose and strategic alternatives fit (draw as a tree in the exam)*
-
-### (a) Core Values
-- **Core values (मूलभूत मूल्ये) are the essential and enduring beliefs of an organisation — its basic principles.** They may concern employee welfare, customers' interests or shareholders' wealth, with an economic or social orientation.
-- **Features:**
-  - few in number and held for their own sake, not for short-term gain;
-  - unique to each organisation;
-  - the whole structure and philosophy revolve around them;
-  - the basis of vision and mission statements;
-  - they guide behaviour and decisions, especially in hard situations.
-- **Examples** – Tata Group: integrity, responsibility, excellence, pioneering, unity. Infosys: C-LIFE (Client value, Leadership by example, Integrity and transparency, Fairness, Excellence).
-
-### (b) Core Purpose
-- **Core purpose (मूलभूत उद्देश – अस्तित्वाचे कारण) is the reason for the existence of the organisation — its "why".**
-- **Characteristics (unit)** – the overall reason for existence; the "why" of the organisation; mainly what it wishes to achieve internally; a broad, philosophical, long-term rationale; the link between the organisation and its own people.
-- Unlike goals, a purpose is never fully achieved; it guides and inspires for ever.
-- **Examples** – Walt Disney: "to make people happy"; Tata Steel: improving the quality of life of the communities it serves; a hospital: to heal and care.
-
-| Basis | Core values | Core purpose |
-|---|---|---|
-| Answers | What do we believe in? | Why do we exist? |
-| Nature | Principles of conduct (आचरणाची तत्त्वे) | Fundamental reason for being |
-| Example | Integrity, excellence | "To make people happy" |
-
-*Table: Core values vs core purpose*
-
-### (c) Strategic Alternatives
-- **Strategic alternatives (व्यूहात्मक पर्याय) are the different courses of action open to an organisation for achieving its objectives.** They are generated after strategic analysis, then evaluated, and the best is chosen.
-- **Corporate-level (grand) alternatives:**
-  - stability (स्थैर्य) – same products and markets, small growth;
-  - expansion (विस्तार) – intensification (market penetration, market development, product development), integration (vertical or horizontal), diversification (related or unrelated), international expansion;
-  - retrenchment (आकुंचन) – turnaround, divestment, liquidation;
-  - combination.
-- **Business-level alternatives** – cost leadership, differentiation, focus (cost or differentiation focus).
-- **Global alternatives (Unit 3.7)** – international, multi-domestic, global or transnational strategy; entry modes such as exporting, licensing, franchising, joint ventures and wholly owned subsidiaries.
-- **Routes** – internal development, mergers and acquisitions, joint ventures, strategic alliances.
-- **Choice (Unit 2.6)** – objective factors (portfolio analysis: BCG, GE, Hofer; competitor and industry analysis) and subjective factors (management values, risk attitude, past strategy). Steps: focus on alternatives → evaluate → consider decision factors → choose.
-
-> **Example:** Tata Group companies apply the group's shared values through the Tata Code of Conduct, while each company chooses its own strategic alternatives — for instance, Tata Motors chose expansion into electric vehicles, while Tata Steel has pursued growth through acquisitions and capacity expansion.
-
-### Conclusion
-Core values and core purpose form the unchanging core ideology that gives an organisation its identity. Strategic alternatives are the changing means by which it pursues its goals. A good strategist keeps the core fixed and changes the strategies as the environment changes.
-
-> **मराठीत समजून घ्या:** (अ) मूलभूत मूल्ये म्हणजे संस्थेचे कायमचे विश्वास – प्रामाणिकपणा, उत्कृष्टता, ग्राहकहित. ती थोडी, कायम आणि प्रत्येक संस्थेची वेगळी असतात; अवघड प्रसंगी निर्णय त्यावरूनच घेतले जातात.
-> (आ) मूलभूत उद्देश म्हणजे "आपण का आहोत?" याचे उत्तर – Disney चा उद्देश "लोकांना आनंदी करणे". उद्दिष्ट पूर्ण होते, पण उद्देश कधीच संपत नाही; तो सतत प्रेरणा देतो.
-> (इ) व्यूहात्मक पर्याय म्हणजे ध्येय गाठण्याचे वेगवेगळे मार्ग: स्थैर्य, विस्तार (नवे बाजार, नवी उत्पादने, विविधीकरण), आकुंचन (तोट्याचा व्यवसाय बंद करणे), किंवा यांचे मिश्रण; व्यवसाय पातळीवर स्वस्तात विकणे, वेगळेपण किंवा विशिष्ट गट.
-> उदाहरण: एका कुटुंबाचे मूल्य "प्रामाणिकपणा", उद्देश "मुलांचे चांगले शिक्षण", आणि पर्याय – शेती वाढवणे, दुकान काढणे किंवा नोकरी करणे.
-> **परीक्षेत लिहिताना:** (1) Collins and Porras ची vision आकृती आधी काढा. (2) मूल्ये आणि उद्देश यांची व्याख्या, वैशिष्ट्ये, उदाहरणे आणि फरकाचा तक्ता द्या. (3) पर्यायांचे corporate, business, global स्तर आणि निवडीचे घटक लिहा.
-
-Source: Block 1, Unit 2 – 2.3 Strategic Intent (Core Values and Core Purposes), 2.5, 2.6; Block 3, Unit 9 – 9.3
-
----
-
-## Q7. Critically evaluate the strategic control processes and their impact on organizational performance. How do these processes ensure effective strategy execution and what factors might undermine their success in rapidly changing business environments?
-
-### Introduction
-A strategy may fail to give results because the environment does not follow the expected trend, structure and policies are out of harmony with the strategy, managers lose control of operations, or competitors make unexpected moves. So evaluation must start early, allowing mid-course corrections (मध्येच दुरुस्ती). **Strategic control (व्यूहात्मक नियंत्रण) checks whether the strategy is being implemented as planned and whether it is still valid.**
-
-### Strategic control process (Unit 12.3)
+### How to reduce the risks (धोका कमी करण्याचे उपाय)
 
 ```mermaid
 flowchart LR
-    A["1. Set evaluation criteria"] --> B["2. Evaluate performance against standards"]
-    B --> C["3. Control action and follow-up"]
-    C -->|"Revise targets or strategy"| A
+    A["Check fit with objectives"] --> B["Stay near core skills"]
+    B --> C["Enter in small steps"]
+    C --> D["Share risk with partner"]
+    D --> E["Review: grow or exit"]
 ```
-*Figure: Three phases of the strategic control process (draw as a cycle)*
 
-1. **Evaluation criteria (मूल्यमापनाचे निकष)** – choose key success factors, develop measures, set standards and collect data.
-   - Quantitative – ROI, ROE, profit margin, market share, debt-equity, EPS, sales and asset growth; compared over time, with rivals and with industry averages.
-   - Qualitative – internal consistency, fit with resources, balance of high-risk and low-risk investments.
-2. **Performance evaluation** – compare actual results with standards: historical, industry or present (planned). Present standards are the most realistic for a deliberate strategy.
-3. **Control methods and follow-up** – if results are poor, ask the responsibility-centre manager to improve or revise targets; change the strategy only after checking whether implementation was adequate. Keep motivational reports (controllable items) separate from economic reports (all factors).
+*Figure: Reducing the risk of diversification (draw this in the exam)*
 
-### Types of strategic control (Unit 12.8)
+1. **Prefer related diversification** (सध्याच्या व्यवसायाशी जुळणारा नवा व्यवसाय). It generally creates more value, because skills and channels are shared. *Example:* Titan moved from watches to jewellery and eyewear.
+2. **Enter in steps.** Start with a small unit and invest more only after good results.
+3. **Choose the right route.** A joint venture or alliance shares cost and knowledge. An acquisition is fast but needs careful checking.
+4. **Limit the money at risk.** Fix a maximum investment for each new business.
+5. **Give strong parent support.** The group can share technology, buying power and trained people.
+6. **Make each business a profit centre.** Its real result is then clear.
+7. **Keep an exit rule.** Decide in advance when to stop.
 
-| Type | What it does | Example |
-|---|---|---|
-| Premise control (गृहीतकांवरील नियंत्रण) | Checks continuously whether planning assumptions are still valid | Is the expected interest rate or demand growth still true? |
-| Special-alert control (आकस्मिक इशारा नियंत्रण) | Rapid rethink after a sudden, unexpected event, handled by crisis teams | A key competitor is acquired; a pandemic lockdown |
-| Implementation control | Monitors strategic thrusts, projects and milestone reviews | New plant behind schedule |
-| Strategic surveillance (व्यापक टेहळणी) | Broad watch on internal and external events | Trade journals, conferences, observation |
+### Alignment with organisational objectives (नवा व्यवसाय आपल्या ध्येयाशी जुळतो का)
 
-*Table: Four types of strategic control*
+Before every move, managers should ask:
 
-These are supported by operational controls (परिचालन नियंत्रण) – DuPont financial analysis, budgets, audits, PERT/CPM, MBO, MIS and DSS.
+1. Does it support our vision and mission?
+2. Does it help a definite objective, such as growth or stable profit?
+3. Do we have the money, skill and time?
+4. Is the risk acceptable to owners and lenders?
 
-### Impact on performance and execution
-- **Alignment** – keeps actions in line with objectives; checks effectiveness and efficiency.
-- **Early correction** – spots deviations and wrong assumptions early, saving resources and avoiding strategic drift (धोरणापासून हळूहळू भरकटणे).
-- **Accountability and motivation** – through responsibility centres and MBO.
-- **Learning** – feedback improves future formulation.
-- **Feed-forward orientation** – strategic control is future-oriented, external and long-term; operational control is feedback-based, internal and short-term (Table 12.4). Together they ensure execution.
+After entry, a scorecard and a yearly portfolio review should check the same questions. If a business no longer helps the objectives, it may be sold even when it earns some profit.
 
-### Critical evaluation: factors that undermine success (Unit 12.7)
-- No agreement on criteria for effectiveness and efficiency.
-- Invalid or late data, so corrective action comes too late.
-- Norms based on outputs that managers cannot control.
-- Contradictory standards (higher market share with lower marketing spend).
-- Perceived unfairness, so employees reject the system.
-- Overemphasis on short-term measures.
-- Difficulty in defining "good", "average" and "poor" performance.
-- Too much or too little control or information – rigidity (ताठरपणा) or chaos.
-- **In rapidly changing environments** – premises go out of date quickly, annual budgets lag, managers react hastily to short-term results, rigid systems stifle innovation, and real-time data is missing.
+### Example
 
-**Making control work in turbulent times** – stress premise control, surveillance and special-alert control; use rolling forecasts (सतत अद्ययावत अंदाज) and scenario planning; use scorecards with leading indicators and live dashboards; empower teams and build a learning culture.
-
-> **Example:** The sudden COVID-19 lockdown in India in March 2020 was a classic trigger for special-alert control. Firms set up crisis teams, dropped outdated premises about demand and supply chains, and quickly shifted plans — for instance, many restaurants and retailers moved to delivery and online sales.
+Reliance Industries first moved into related fields: textiles, polyester, petrochemicals and refining. Later it entered retail and telecom. In 2020 it sold minority stakes in Jio Platforms to investors such as Facebook and Google. So the cost and risk of a very large new business were shared. *(not in the IGNOU book — addition)*
 
 ### Conclusion
-Strategic control is essential for converting strategy into performance. It works only when the criteria are relevant, information is timely and the system is flexible, fair and forward-looking. In fast-changing markets, control must be a continuous learning process, not a yearly check.
 
-> **मराठीत समजून घ्या:** व्यूहात्मक नियंत्रण म्हणजे ठरवलेले धोरण बरोबर राबवले जात आहे का आणि ते अजूनही योग्य आहे का, याची सतत तपासणी.
-> प्रक्रिया: निकष ठरवा (नफा, बाजार हिस्सा इ.) → प्रत्यक्ष कामगिरीची मानकांशी तुलना करा → कमी पडल्यास सुधारणा करा. प्रकार: गृहीतके तपासणे, अचानक संकटासाठी इशारा नियंत्रण, प्रकल्पांचे टप्पे तपासणे, आणि बाहेरच्या घडामोडींवर व्यापक लक्ष.
-> अडथळे: निकषांवर एकमत नाही, उशिरा माहिती, विरोधी मानके, अन्याय वाटणे, फक्त अल्पकालीन निकाल पाहणे; वेगाने बदलणाऱ्या काळात वार्षिक अंदाजपत्रक जुने होते.
-> उदाहरण: चालक प्रवासात सतत GPS पाहतो; रस्ता बंद झाला (अचानक घटना) तर लगेच मार्ग बदलतो – हेच व्यूहात्मक नियंत्रण. 2020 च्या टाळेबंदीत हॉटेलांनी घरपोच सेवा सुरू केली.
-> **परीक्षेत लिहिताना:** (1) नियंत्रणाची गरज आणि तीन टप्प्यांची आकृती द्या. (2) चार प्रकारांचा तक्ता आणि कामगिरीवरील परिणाम लिहा. (3) "Critically evaluate" साठी अडथळे आणि बदलत्या वातावरणातील उपाय लिहून निष्कर्ष द्या.
+A matrix starts the discussion, but it does not finish it. Managers must also see synergy, people and future risk. Diversification is safer when it is close to the firm's skills and entered in steps. It must also be tested regularly against the objectives.
 
-Source: Block 4, Unit 12 – Control (12.1, 12.3–12.9); Block 1, Unit 2 (2.8)
+> **मराठीत समजून घ्या:** शेतकरी सगळ्या जमिनीत एकच पीक घेत नाही. ऊस वर्षाला एकदा मोठी रक्कम देतो, भाजीपाला दर आठवड्याला रोख देतो आणि आंब्याची बाग पुढच्या पिढीसाठी असते. नवे पीक घेताना तो आधी अर्ध्या एकरात करून पाहतो. जमले तर वाढवतो, नाहीतर तोटा वाढण्याआधीच थांबतो. समतोल, छोटी सुरुवात आणि वेळेवर माघार हेच मोठ्या कंपनीलाही लागू होते.
 
----
+<!-- -->
 
-## Q8. What are the Generic Strategies as discussed by Porter? Discuss them with examples. Explain the process of diversification and the types with examples.
+> **परीक्षेत लिहिताना:**
+>
+> - BCG चा चौकोन काढा, पण तिथेच थांबू नका; प्रश्न "advanced considerations" विचारतो, म्हणून synergy, GE आणि माणसांचे मुद्दे लिहा.
+> - दुसऱ्या भागात धोके वेगळे आणि उपाय वेगळे लिहा.
+> - "Alignment" साठी चार प्रश्नांचा छोटा परिच्छेद नक्की द्या; हा भाग अनेकदा राहतो.
+
+*📘 Source: Block 4, Unit 13 "Evaluation" — §13.3–13.4; Block 3, Unit 9 "Corporate Level Strategy" — §9.1, §9.6–9.7*
+
+## Q6. Explain the following: (a) Core Values (b) Core Purpose (c) Strategic Alternatives (संस्थेची तत्त्वे, अस्तित्वाचे कारण आणि तिच्यापुढील मार्ग) [20 marks]
+
+> **In short:** Core values say how the firm behaves. Core purpose says why it exists. Strategic alternatives are the different paths from which it chooses.
 
 ### Introduction
-Michael Porter proposed three **generic competitive strategies (सर्वसाधारण स्पर्धात्मक धोरणे)** for building a defendable long-run position. They are defined by the source of advantage (low cost or uniqueness) and the competitive scope (broad or narrow) (Fig. 7.1). Diversification, by contrast, is a corporate-level choice about which businesses to be in.
 
-### A. Porter's generic strategies
-
-| | Lower cost | Differentiation |
-|---|---|---|
-| Broad target | Cost leadership (खर्च नेतृत्व) | Differentiation (वेगळेपण) |
-| Narrow target | Cost focus | Differentiation focus |
-
-*Table: Porter's generic strategies grid (draw as a 2×2 box in the exam)*
-
-**1. Overall cost leadership**
-- Produce and deliver quality products at the lowest cost in the industry, for price-sensitive buyers.
-- **Prerequisites (Porter)** – efficient-scale facilities, cost reduction from experience (अनुभवाने खर्चात घट), tight cost and overhead control, avoiding marginal customers, minimum cost in R&D, service, sales and advertising.
-- A cost leader can defend itself against all five forces.
-- **Risks** – imitation, foreign rivals, technology change needing heavy investment, rivals finding lower-cost segments, competition shifting to non-price bases.
-- **Examples** – Reliance Jio (low data prices through scale); D-Mart (everyday low prices, owned stores); Indian generic pharma; Nirma detergent.
-
-**2. Differentiation**
-- Offer products seen as unique industry-wide, for which buyers pay a premium (जादा किंमत) greater than the cost of differentiating.
-- **Types** – tangible (design, quality, features, packaging, delivery speed) and intangible (image, brand, reputation).
-- **Advantages** – premium price, more units sold, brand loyalty, sustained advantage.
-- **Risks** – buyers may not value the uniqueness; too much differentiation; high cost.
-- **Examples** – Apple; Titan's Tanishq (trust and design); Royal Enfield; Amul (quality and brand).
-
-**3. Focus (niche – विशिष्ट बाजारपेठ)**
-- Serve a narrow segment better than broad rivals.
-- Cost focus – low-cost regional airlines, budget hotel chains. Differentiation focus – Mercedes-Benz luxury cars, Rolex, Sabyasachi couture.
-- **Risks** – the segment may be too small, its needs may merge with the main market, or rivals may enter it.
-
-A firm that achieves none of these is "stuck in the middle" (मधल्या मध्ये अडकलेली). Combining low cost with differentiation is possible when value-chain activities are well co-ordinated.
-
-### B. Diversification: process and types
-**Diversification (विविधीकरण) means moving into new lines of business**, usually when the core industry matures and vertical or horizontal growth reaches its limits. Like an investor holding many stocks, it also spreads risk.
-
-**Rationale** – economies of scale and scope (synergy), a wider market base and market power, stable profits (offsetting seasonal or cyclical sales), use of surplus cash, faster growth, countering threats, access to technology, regulatory incentives.
-
-**Process of diversification:**
+Collins and Porras say that a good vision has a part that never changes. This is the **core ideology** (काळ बदलला तरी न बदलणारी ओळख). It is made of core values and core purpose. Around this fixed centre, the firm keeps changing its path. These possible paths are the strategic alternatives.
 
 ```mermaid
 flowchart TD
-    A["1. Review objectives and present portfolio"] --> B["2. Identify opportunities"]
-    B --> C["3. Evaluate: attractiveness, cost of entry, better-off tests"]
-    C --> D["4. Choose route: internal, M and A, JV or alliance"]
-    D --> E["5. Implement and integrate"]
-    E --> F["6. Evaluate and control: grow, hold or divest"]
+    V["Organisation"] --> A["Core values: how"]
+    V --> B["Core purpose: why"]
+    V --> C["Alternatives: which path"]
 ```
-*Figure: Steps in the diversification process (draw as a vertical flow in the exam)*
 
-1. **Review objectives and portfolio** – find growth gaps using the BCG matrix and SWOT.
-2. **Identify opportunities** – attractive related or unrelated industries.
-3. **Evaluate with three tests** – the attractiveness test, the cost-of-entry test (प्रवेश खर्च चाचणी) and the better-off (synergy) test; check fit with resources and core competencies.
-4. **Choose the route (Unit 9.7)** – internal development; mergers and acquisitions (विलीनीकरण व अधिग्रहण); strategic partnering through joint ventures, long-term contracts and alliances.
-5. **Implement and integrate** – structure (divisions and profit centres), resource allocation, culture.
-6. **Evaluate and control** – portfolio review; retain, grow or divest.
+*Figure: Three questions answered by the three ideas (draw this in the exam)*
 
-**Types of diversification:**
+### (a) Core Values (फायदा कमी झाला तरी न सोडणारी तत्त्वे) [about 7 marks]
 
-| Basis | Related (concentric – संबंधित) | Unrelated (conglomerate – असंबंधित) |
+**Core values** are the essential and lasting beliefs of an organisation. They may be about employees, customers or shareholders.
+
+Features:
+
+1. They do not change with fashion or short-term profit.
+2. They differ from firm to firm. Some firms stress economic results, others social service.
+3. The structure and philosophy of the firm are built around them.
+4. Vision and mission are based on them.
+
+Use: they guide people when rules are silent. They build trust among customers and employees. They also give stability, because leaders and products may change but values remain.
+
+*Example:* the Tata Group's published values are integrity, responsibility, excellence, pioneering and unity. *(addition)*
+
+*Hypothetical:* a chemist's value is "patient safety first". He refuses to sell expired medicine, even at a loss.
+
+### (b) Core Purpose (पैसा कमावण्यापलीकडे संस्था का अस्तित्वात आहे) [about 7 marks]
+
+**Core purpose** is the reason why the organisation exists. It is the "why" of the organisation.
+
+Features:
+
+1. It is broad, long-term and philosophical.
+2. It mainly tells what the organisation wants to achieve internally.
+3. It connects the organisation with its own people and motivates them.
+4. It is not a target. A target can be completed; a purpose continues. "Open ten branches" is a target. "Help every family save" is a purpose.
+
+*Hypothetical examples:*
+
+- A village credit society exists to free people from moneylenders.
+- A dairy co-operative exists to give small farmers a steady income.
+
+| Basis | Core values | Core purpose |
 |---|---|---|
-| Meaning | New industry shares technology, customers, channels or production | New business unrelated in technology and markets |
-| When suitable | Strong position but unattractive industry | Unattractive industry and no distinctive related skills |
-| Main gain | Synergy — "the whole is greater than the sum of its parts" | Risk spread across industries via profit centres |
-| Examples | Bajaj Auto adding three-wheelers and motorcycles; ITC using its cigarette distribution for FMCG foods; HDFC into insurance and asset management | Tata Group (steel, IT, hotels, salt, automobiles); ITC (hotels, paperboards); Reliance (energy, retail, telecom) |
+| Question | How do we behave? | Why do we exist? |
+| Nature | Principles | Reason for existence |
+| Number | A few | Usually one |
+| Example | Honesty in weighing milk | Steady income for farmers |
 
-*Table: Related vs unrelated diversification*
+*Table: Core values and core purpose compared*
 
-Vertical integration (backward or forward) and horizontal integration are related growth moves often discussed with diversification.
+Profit is necessary for both, but it is not the complete purpose. It is like food for a person: needed to live, but not the reason to live.
 
-> **Example:** D-Mart (Avenue Supermarts) follows cost leadership by owning most of its stores, keeping a limited range and buying in bulk, so it can offer everyday low prices. ITC is a classic diversifier: from cigarettes it moved into FMCG foods (Aashirvaad, Sunfeast) using its existing distribution reach — a related move — and into paperboards and hotels.
+### (c) Strategic Alternatives (ध्येयाकडे नेणारे वेगवेगळे मार्ग) [about 6 marks]
+
+**Strategic alternatives** are the different courses of action by which a firm can reach its objectives. They are prepared after studying the environment.
+
+| Level | Alternatives |
+|---|---|
+| Corporate | Stability (आहे तोच व्यवसाय सांभाळणे), expansion, retrenchment (तोटा थांबवण्यासाठी व्यवसाय कमी करणे), combination |
+| Business | Cost leadership, differentiation, focus |
+| Global | Multi-domestic, global, transnational |
+
+*Table: Strategic alternatives at different levels*
+
+At the global level, a **multi-domestic** firm changes its product for each country. A **global** firm sells one standard product everywhere. A **transnational** firm keeps one base product and makes small local changes.
+
+**Choosing the best alternative** has four steps:
+
+1. Keep only the workable alternatives.
+2. Evaluate each one.
+3. Consider objective factors (आकड्यांत मोजता येणाऱ्या गोष्टी), such as cost and profit, and subjective factors, such as experience.
+4. Make the choice.
+
+*Example (hypothetical):* a sweet maker wants higher sales. It can sell more in the same city, open shops in another city, start sugar-free sweets or open a hotel. It has a trusted brand but little money. So it chooses sugar-free sweets in its present shops.
+
+### How the three are connected (तिन्ही एकत्र कसे काम करतात)
+
+The third idea depends on the first two. Suppose cheap, impure ghee would increase the sweet maker's profit. This path is available, but it breaks the value of honesty. So the firm must reject it. Values and purpose act like a filter for alternatives.
 
 ### Conclusion
-Porter's generic strategies answer "how to compete" within a business, while diversification answers "which businesses to be in". Both must be built on the firm's core competencies and judged by whether they truly create value, not just size.
 
-> **मराठीत समजून घ्या:** पोर्टरची तीन धोरणे: (1) खर्च नेतृत्व – सर्वात कमी खर्चात उत्पादन करून स्वस्त विकणे (D-Mart, Jio); (2) वेगळेपण – वेगळी, खास वस्तू देऊन जास्त किंमत घेणे (Tanishq, Royal Enfield); (3) विशिष्ट बाजारपेठ – एका छोट्या गटाची उत्तम सेवा (Rolex). यांपैकी काहीच साधले नाही तर कंपनी "मधल्या मध्ये अडकते".
-> विविधीकरण म्हणजे नव्या व्यवसायात शिरणे. प्रक्रिया: सध्याच्या व्यवसायांचा आढावा → संधी शोधणे → तीन चाचण्या (आकर्षकता, प्रवेश खर्च, फायदा होईल का) → मार्ग निवडणे (स्वतः, अधिग्रहण, भागीदारी) → अंमलबजावणी → मूल्यमापन.
-> प्रकार: संबंधित (जुन्या व्यवसायाशी जोडलेला – ITC चे सिगारेट वितरण वापरून बिस्किटे, आटा) आणि असंबंधित (पूर्ण वेगळा – Tata चे स्टील, हॉटेल, मीठ).
-> उदाहरण: दूधवाला दुधापासून दही, तूप विकू लागला तर संबंधित विविधीकरण; त्याने मोबाईल दुकान काढले तर असंबंधित.
-> **परीक्षेत लिहिताना:** (1) पोर्टरचा 2×2 तक्ता काढा आणि तीन धोरणे पूर्वअटी, धोके व भारतीय उदाहरणांसह लिहा. (2) विविधीकरणाचे कारण आणि सहा पायऱ्यांची आकृती द्या. (3) संबंधित-असंबंधित तुलनेचा तक्ता उदाहरणांसह देऊन निष्कर्ष लिहा.
+Core values and core purpose give a firm its permanent identity. Strategic alternatives give it freedom to change. A strong organisation keeps the first two steady and changes the third according to the environment.
 
-Source: Block 3, Unit 7 – Business Level Strategies (7.1, 7.3–7.8); Unit 9 – Corporate Level Strategy (9.3, 9.6 Diversification, 9.7 Alternative Routes to Diversification)
+> **मराठीत समजून घ्या:** एका डॉक्टरांनी गावातच दवाखाना काढला. गरिबांना उपचार मिळावेत, हे त्यांचे अस्तित्वाचे कारण. कोणालाही गरज नसलेली तपासणी सांगायची नाही, हे त्यांचे मूल्य. आता दवाखाना वाढवायचा आहे: दुसऱ्या गावात शाखा, औषध दुकान किंवा रक्त तपासणी केंद्र. हे झाले पर्याय. ज्या पर्यायासाठी रुग्णांना फसवावे लागेल तो ते नाकारतात. पर्याय दर काही वर्षांनी बदलतात, पण कारण आणि मूल्य तेच राहते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रत्येक भागाला साधारण ११ मिनिटे द्या; तिन्ही लिहिल्याशिवाय उत्तर पूर्ण होत नाही.
+> - Core values म्हणजे "how" आणि core purpose म्हणजे "why" हा तक्ता काढा.
+> - Strategic alternatives मध्ये फक्त corporate स्तर लिहू नका; business आणि global स्तरही लिहा.
+
+*📘 Source: Block 1, Unit 2 "Strategic Framework" — §2.3, §2.5–2.6; Unit 3 "Strategy in Global Context" — §3.7; Block 3, Unit 9 "Corporate Level Strategy" — §9.3*
+
+## Q7. Critically evaluate the strategic control processes and their impact on organizational performance. How do these processes ensure effective strategy execution and what factors might undermine their success in rapidly changing business environments? (दिशा बरोबर आहे का ते तपासण्याची पद्धत, तिचा फायदा आणि ती कधी फसते) [20 marks]
+
+> **In short:** Strategic control checks whether the strategy and its assumptions are still right. It improves performance through early correction, but poor data, unfair standards and fast change can weaken it.
+
+### Introduction
+
+Markets may not move as expected. Rivals may surprise us. Our own departments may not support the plan. So checking must start early, not after the year ends. **Strategic control** (दिशा व गृहीते अजून बरोबर आहेत का हे पाहणे) helps the firm correct its course in time.
+
+### The strategic control process (निकष ठरवा, कामगिरी मोजा, दुरुस्ती करा)
+
+```mermaid
+flowchart LR
+    A["1. Set criteria"] --> B["2. Evaluate performance"]
+    B --> C["3. Corrective action"]
+    C --> D["Improve, or revise plan"]
+```
+
+*Figure: Phases of the strategic control process (draw this in the exam)*
+
+1. **Set evaluation criteria.** Choose the key success factors. Decide measures and standards. Use numbers such as return on investment and market share. Also ask quality questions: does the plan suit our resources?
+2. **Evaluate performance.** Compare actual results with the **standard** (तुलनेसाठी ठरवलेली पातळी). It may be past results, industry results or the firm's own targets.
+3. **Take corrective action.** Ask the manager to improve. If that is not possible, revise the target. If failure continues, check the implementation first, and only then change the strategy.
+
+### Types of strategic control (व्यूहरचनेच्या दिशेवर लक्ष ठेवण्याचे चार मार्ग)
+
+| Type | What it checks | Example |
+|---|---|---|
+| Premise control (योजना ज्या समजांवर उभी आहे ते अजून खरे आहेत का) | Are the assumptions still true? | A car-finance firm assumed stable interest rates; rates rise |
+| Special alert control (अचानक मोठी घटना घडताच फेरविचार) | What must change after a sudden shock? | COVID-19 lockdown, March 2020 |
+| Implementation control (योजनेचे टप्पे वेळेवर होतात का) | Are projects and milestones on track? | A new plant is six months late |
+| Strategic surveillance (आत-बाहेर सगळीकडे सर्वसाधारण नजर) | Is anything unexpected happening? | Trade journals, conferences, talks |
+
+*Table: Four types of strategic control*
+
+### How control ensures effective execution (योजना नीट राबवण्यात होणारी मदत)
+
+1. **Clear responsibility.** Each manager knows what will be measured.
+2. **Checks at each stage.** Milestone reviews catch delay early.
+3. **Mid-course correction** (काम सुरू असतानाच केलेली दुरुस्ती). The firm does not wait for the final result.
+4. **Direction and daily work together.** Strategic control watches the direction. **Operational control** (रोजचे काम कमी खर्चात नीट होते का हे पाहणे) uses budgets, ratios and audits for daily work.
+
+### Impact on organisational performance (कामगिरीवर होणारा परिणाम)
+
+| Positive impact | Negative impact, if badly designed |
+|---|---|
+| Resources go to the right work | Too much paperwork and cost |
+| Wrong assumptions are found early | Fear; people hide bad news |
+| Employees see a link between work and goals | Only easy figures are watched |
+| The firm learns for its next plan | New ideas and risk-taking reduce |
+
+*Table: Impact of strategic control*
+
+So control helps only when it is balanced: neither too much nor too little.
+
+### Factors that undermine success (नियंत्रण व्यवस्था कशामुळे फसते)
+
+**Problems inside the system**
+
+1. People do not agree on what "success" means.
+2. Reported data are wrong or late.
+3. Standards include things that the manager cannot control.
+4. Standards oppose each other. For example, higher market share is expected with a big cut in the marketing budget.
+5. Employees feel that the system is unfair.
+6. Too much stress on short-term results.
+7. Research or service output is difficult to measure.
+
+**Problems created by rapid change**
+
+1. Assumptions become old very quickly.
+2. A yearly budget cannot follow a monthly change.
+3. There is too much information, and important signals are missed.
+4. Managers react in a hurry to a small fall and damage the long-term plan.
+
+### Making control work in a changing environment (वेगवान बदलात काय करावे)
+
+- Review assumptions every quarter.
+- Use a few key measures, not hundreds.
+- Prepare scenarios and a **crisis team** (अचानक संकटात पहिले निर्णय घेणारा गट).
+- Judge a manager only on controllable items, and judge the business on all items.
+- Give the strategy reasonable time before dropping it.
+
+### Example
+
+*(hypothetical)* A Kolhapur two-wheeler dealer had assumed that petrol scooters would lead the market for five years. A quarterly check showed that enquiries for electric scooters were rising fast. This was **premise control**. It trained its mechanics and set two milestones for new service centres. This was **implementation control**. When a flood came, a crisis team started free pick-up of damaged vehicles. This was **special alert control**. A year-end check alone would have been too late in all three cases.
+
+### Critical evaluation: my view
+
+Strategic control is essential, because no plan can foresee everything. But the process does not guarantee success. A strict system in a fast-changing market can even keep the firm on a wrong path. The best control is simple, fair, timely and forward-looking.
+
+### Conclusion
+
+Strategic control joins planning with results. It improves performance through clear standards, early warning and learning. In rapidly changing times, the firm must control its assumptions, not only its budgets.
+
+> **मराठीत समजून घ्या:** लांबच्या प्रवासात चालक फक्त गाडीचा वेग आणि इंधन पाहत नाही. रस्ता बरोबर आहे का, पुढे पूल बंद आहे का, हेही विचारतो. वेग आणि इंधन पाहणे म्हणजे रोजचे नियंत्रण; रस्ता तपासणे म्हणजे strategic control. जुना नकाशा वापरला किंवा चुकीची माहिती मिळाली तर तपासूनही गाडी भरकटते. म्हणून नकाशा नवा हवा आणि वेळेवर थांबून विचारायला हवे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - चार भाग लिहा: प्रक्रिया, कामगिरीवर परिणाम, अंमलबजावणीत मदत आणि अपयशाची कारणे.
+> - चार प्रकारांचा तक्ता नक्की द्या; premise control ला उदाहरण जोडा.
+> - "Critically evaluate" साठी चांगले आणि वाईट दोन्ही परिणाम आणि शेवटी "my view" लिहा.
+
+*📘 Source: Block 4, Unit 12 "Control" — §12.1, §12.3, §12.5–12.9*
+
+## Q8. What are the Generic Strategies as discussed by Porter? Discuss them with examples. Explain the process of diversification and the types with examples. (स्पर्धा जिंकण्याचे तीन मार्ग आणि नव्या व्यवसायात शिरण्याची पद्धत) [20 marks]
+
+> **In short:** Porter's generic strategies are cost leadership, differentiation and focus. Diversification takes a firm into new businesses, related or unrelated, through careful steps.
+
+### Introduction
+
+The question has two parts at two levels. **Generic strategies** (कोणत्याही उद्योगात वापरता येणारे जिंकण्याचे मूळ मार्ग) tell how one business can win in its market. **Diversification** (सध्याच्या व्यवसायापलीकडे नव्या व्यवसायात शिरणे) tells which new businesses the company should enter.
+
+### Part 1: Porter's generic strategies (स्वस्त, वेगळे किंवा खास गट)
+
+Michael Porter explained them in *Competitive Strategy* (1980). They depend on two questions. Do we win by low cost or by uniqueness? Do we serve the whole market or one segment?
+
+| Scope ↓ / Source of advantage → | Lower cost | Uniqueness |
+|---|---|---|
+| **Whole market** | 1. Cost leadership | 2. Differentiation |
+| **One small segment** | 3A. Cost focus | 3B. Differentiation focus |
+
+*Table: Porter's generic strategies (draw this 2 × 2 grid in the exam)*
+
+#### 1. Overall cost leadership (दर्जा राखून सर्वांपेक्षा कमी खर्चात उत्पादन)
+
+The firm produces at the lowest cost in the industry with acceptable quality.
+
+- *Needs:* large efficient plants, experience, tight cost control.
+- *Suits:* **price-sensitive** buyers (किमतीकडे पाहूनच खरेदी करणारे).
+- *Risk:* rivals copy the method, or technology changes.
+- *Examples:* D-Mart stores, Nirma detergent.
+
+#### 2. Differentiation (ग्राहकाला मोलाचे वाटेल असे काही वेगळे देणे)
+
+The firm offers something unique, and buyers pay a **premium price** (खास वस्तूसाठी आनंदाने दिलेली जास्त किंमत). The difference may be **tangible**, such as design and quality. Or it may be **intangible**, such as brand and trust.
+
+- *Needs:* research, design, marketing, good service.
+- *Risk:* buyers may not value the difference, or it may cost too much.
+- *Examples:* Titan watches, Tanishq jewellery.
+
+#### 3. Focus (संपूर्ण बाजार सोडून एकाच गटाकडे लक्ष देणे)
+
+The firm serves one narrow segment better than big rivals. It has two forms:
+
+- **Cost focus:** cheapest in that segment. *Example:* Ginger budget hotels.
+- **Differentiation focus:** most special in that segment. *Example:* luxury cars.
+- *Risk:* the segment may be too small, or a big rival may enter it.
+
+A firm that is neither cheap nor unique is **"stuck in the middle"** (ना स्वस्त ना वेगळी, म्हणून मागे पडलेली कंपनी). It usually earns low profit.
+
+| Basis | Cost leadership | Differentiation | Focus |
+|---|---|---|---|
+| Target | Whole market | Whole market | One segment |
+| Source of advantage | Low cost | Uniqueness | Special service to the segment |
+| Buyer | Wants low price | Wants quality or brand | Has special needs |
+
+*Table: Three generic strategies compared*
+
+### Part 2: Diversification
+
+#### Why firms diversify
+
+A firm diversifies when its present industry becomes mature. It wants growth, stable profit, better use of cash and less risk.
+
+#### Process of diversification (नव्या व्यवसायात जाण्याच्या पायऱ्या)
+
+```mermaid
+flowchart LR
+    A["Review present businesses"] --> B["Find new opportunities"]
+    B --> C["Test each one"]
+    C --> D["Choose the route"]
+    D --> E["Enter and join"]
+    E --> F["Review results"]
+```
+
+*Figure: Steps in diversification (draw this in the exam)*
+
+The book does not give these steps as a list. They are arranged here from its discussion:
+
+1. **Review the present businesses.** Which give cash, and which have stopped growing?
+2. **Find opportunities.** Look for industries that are growing and suit our skills.
+3. **Test each option.** Is the industry attractive? Is the cost of entry reasonable? Will the new and old businesses help each other?
+4. **Choose the route:** merger or acquisition, joint venture, alliance, contract, or our own new unit.
+5. **Enter and join.** Give money, people and a suitable structure.
+6. **Review.** Continue, expand or leave.
+
+#### Types of diversification (जुळणारा व्यवसाय आणि पूर्ण वेगळा व्यवसाय)
+
+| Basis | Related, or concentric (जुना धंदा व नवा धंदा यांत दुवा असतो) | Unrelated, or conglomerate (जुन्या धंद्याशी काहीही संबंध नसलेला नवा धंदा) |
+|---|---|---|
+| Meaning | New business shares technology, production, channels or customers | New business has no link with the present one |
+| When suitable | Firm is strong, but its industry is unattractive | Industry is unattractive and the firm has no related skills |
+| Main gain | Synergy | Risk spread over many businesses |
+| Value created | Generally more | Generally less |
+| Example | Titan: watches to jewellery and eyewear | ITC: cigarettes to hotels and packaged foods |
+
+*Table: Two types of diversification*
+
+**Synergy** (एकत्र आल्याने होणारा जादा फायदा) is the main reason why related diversification is generally safer. Titan could use its design skill, brand and shops for jewellery also.
+
+*Hypothetical example of the process:* a Nashik wine-grape grower finds that income comes only once a year. He studies three options: raisins, a farm-stay for tourists and a mobile shop. Raisins use the same grapes and buyers, so they are related. The mobile shop is unrelated. He starts raisins in a small shed and expands after one good season.
+
+### Link between the two parts
+
+Generic strategy must be chosen again for each new business. A company may be a cost leader in one business and a differentiator in another.
+
+### Conclusion
+
+Porter's strategies answer "how to compete". Diversification answers "where to compete". A firm should first become strong through one clear generic strategy, and then use this strength to enter new, preferably related, businesses.
+
+> **मराठीत समजून घ्या:** मिठाईवाल्यापुढे तीन मार्ग आहेत: सगळ्यांत स्वस्त पेढे, सगळ्यांत खास चव, किंवा फक्त मधुमेही लोकांसाठी मिठाई. हे एका दुकानात जिंकण्याचे मार्ग. दुकान जमले की तो नवा धंदा पाहतो. फरसाण सुरू केले तर तेच ग्राहक आणि तेच दुकान कामाला येते; हे जुळणारे. कपड्यांचे दुकान काढले तर सगळे नव्याने शिकावे लागते; हे न जुळणारे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही भागांना सारखा वेळ द्या; फक्त generic strategies लिहून थांबणे ही मोठी चूक आहे.
+> - २ × २ चौकोन, diversification च्या पायऱ्या आणि related-unrelated तक्ता, अशा तीन आकृत्या पुरेशा आहेत.
+> - Titan आणि Tanishq, ITC आणि hotels ही उदाहरणे नीट जोडा: पहिले related, दुसरे unrelated.
+
+*📘 Source: Block 3, Unit 7 "Business Level Strategies" — §7.3–7.8; Unit 9 "Corporate Level Strategy" — §9.6–9.7*

@@ -1,451 +1,839 @@
-# MMPC-012: Strategic Management – Solved Question Paper (Term-End, June 2025)
+# MMPC-012: Strategic Management — Solved Paper, June 2025
 
-**Programme:** MBA / MBA (HCHM) / MBA (LSCM) / MBA (CM) | **Time:** 3 Hours | **Maximum Marks:** 100
-**Note:** Attempt any five questions. All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> Model answers based on the IGNOU MMPC-012 blocks (Block 1 Introduction to Strategic Management, Block 2 Environmental Analysis, Block 3 Formulation of Strategy, Block 4 Strategy Implementation and Control).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
-
-## Q1. What do you mean by 'strategy'? Discuss the features of strategy with examples.
-
-**Meaning.**
-- The word comes from the Greek *strategos*: *stratos* (army) and *agos* (to lead). It began in the military and was later adapted to business.
-- **Strategy** is the grand design or overall plan an organisation chooses to move towards its objectives, using its resources in response to its environment. Without it, an organisation is "like a ship without a rudder".
-
-**Definitions:**
-- **Glueck:** *"Strategy is the unified, comprehensive and integrated plan that relates the strategic advantage of the organisation to the challenges of the environment and is designed to ensure that basic objectives of the enterprise are achieved through proper implementation."*
-- **Chandler** (strategy including objective setting): *"the determination of basic long-term goals and objectives of an enterprise and the adoption of courses of action and the allocation of resources necessary for carrying out these goals."*
-- **Michael Porter** (strategy excluding objective setting): *"creation of a unique and valued position involving a different set of activities"*. A strategically positioned firm performs different activities from rivals, or similar activities in different ways.
-- In simple terms, strategy is **management's plan for achieving its objectives**: evaluating alternative paths and choosing the best one.
-
-**Features of strategy: Mintzberg's 5 Ps**
-1. **Plan.** A consciously intended course of action for the future (the *intended* strategy). If it is realised it is a *deliberate* strategy; if not, an *unrealised* one. *Example:* a company's five-year plan to double its capacity.
-2. **Pattern.** Consistency in behaviour over time: the *realised* strategy, seen in past actions. *Example:* Apple's repeated premium, design-led product launches.
-3. **Position.** Locating the organisation in its environment, in a market or niche. *Example:* a fast-food chain placing particular products in specific markets; Maruti's positioning in the mass small-car segment.
-4. **Perspective.** The organisation's ingrained way of seeing the world, its vision and culture (internal). *Example:* Tata Group's values-driven perspective on business.
-5. **Ploy.** A specific manoeuvre to outwit competitors. *Example:* announcing a capacity expansion to deter entrants; price cuts before a rival's launch.
-
-**Other features and nature of strategy:**
-- **It links organisation and environment.** The two are inseparable; strategy responds to opportunities and threats in the light of strengths and weaknesses.
-- **It is like a mosaic.** It cannot be fully structured, programmed or routine; it deals with non-routine, novel problems.
-- **It is futuristic and long-term.** It is concerned with the future direction and long-run position of the firm.
-- **It combines content and process:** *what* the strategy is and *how* it is formed.
-- **It is formulated at different levels:** corporate, business and functional.
-- **It integrates concepts with analysis** for decision-making.
-- **It sets direction, focuses effort, defines the organisation and provides consistency** (Fig. 1.1).
-- **It is concerned with allocating resources** to achieve sustainable competitive advantage.
-- **It is flexible and dynamic,** and may be emergent, developing step by step. *Example:* a firm diversifying gradually rather than in one go.
-
-**Strategy vs. policy and tactics.**
-- Strategy is a plan of action for achieving objectives under uncertainty. Policies are guides to thinking and decision-making.
-- Strategy is long-term and is set by top management. Tactics are short-term and operational ways of executing the strategy.
-
-**Example (overall).**
-- Reliance Jio's entry in 2016 shows all five Ps:
-  - a *plan* to build a 4G-only network;
-  - a *position* as the low-price data leader;
-  - a *ploy* of free introductory services;
-  - a *pattern* of aggressive pricing;
-  - a *perspective* of "digital India for all".
-
-*Source: Block 1, Unit 1 – Concept of Strategy (1.2 Meaning; 1.3 Features of Strategy; 1.5–1.6)*
-
----
-
-## Q2. Write short notes on the following: (a) Core values (b) Strategic intent
-
-### (a) Core values
-
-- A well-conceived vision has two parts: **core ideology** and an **envisioned future** (Collins and Porras). Core ideology does not change; it consists of **core values** and **core purpose**.
-- **Core values** are *the essential and enduring beliefs* or tenets of an organisation. They are the fundamental beliefs, philosophy and principles held by top management, for example about employees' welfare, customers' interests and shareholders' wealth. They may be economically or socially oriented.
-- **Characteristics:**
-  - few and enduring;
-  - held for their own sake, not for short-term financial gain;
-  - unique to each organisation;
-  - the organisation's structure and philosophy revolve around them;
-  - the mission should be based on them, and a vision statement must reflect them.
-- **Role:**
-  - guide decisions and behaviour;
-  - build culture and identity;
-  - attract like-minded employees and customers;
-  - provide stability amid change.
-- **Examples:**
-  - Tata Group: integrity, responsibility, excellence, pioneering, unity;
-  - Infosys: C-LIFE (Client value, Leadership by example, Integrity, Fairness, Excellence);
-  - Amul: farmers first, quality.
-
-*(Block 1, Unit 2 – 2.3 Strategic Intent: Core Values and Core Purposes)*
-
-### (b) Strategic intent
-
-- **Strategic intent** is *the direction an organisation adopts to drive its operations in a particular manner to achieve the expected outcomes*.
-- The term was coined by **Hamel and Prahalad (1989)**. It concerns allocating resources, organising the efforts of employees, teamwork, and motivating people towards organisational goals.
-- **Components (hierarchy, Fig. 2.2):** vision → mission → goals → objectives.
-  - **Vision:** what the organisation wants to become; a long-term, future position (for example, 15 years). It should be directional, feasible, flexible, unique, inspiring, clear and reflect core values.
-  - **Mission:** what the organisation does and why it exists: its business, customers, products and technology.
-  - **Goals:** broad, long-term outcomes.
-  - **Objectives:** specific, measurable, short-term targets.
-- **Significance:**
-  - the basic strategic input to the strategic management process;
-  - explains the organisation's purpose;
-  - creates "stretch", an ambition beyond present resources, which motivates people;
-  - gives consistency to decisions.
-- **Examples:**
-  - Komatsu's "Encircle Caterpillar" and Canon's "Beat Xerox" are classic statements of strategic intent;
-  - in India, Infosys's ambition to be a globally respected corporation;
-  - ISRO's intent for low-cost space missions.
-
-*(Block 1, Unit 2 – 2.3 Strategic Intent)*
-
----
-
-## Q3. Explain various modes of entry in global markets with examples.
-
-**Introduction.**
-- **Need for internationalisation:** growth beyond saturated home markets, economies of scale, access to resources and technology, risk spreading, and following customers.
-- Once a firm decides to go global, the first step is to **choose the mode of entry**.
-- Modes differ in **investment, risk, control and return**. The choice depends on:
-  - the firm's risk-taking capacity;
-  - the information available about the market;
-  - the sales potential;
-  - trade and investment barriers;
-  - the cultural distance.
-- Firms commonly progress from **exporting → licensing → franchising → joint venture → direct investment** as they gain experience (the stages approach). They may withdraw if conditions turn adverse.
-
-**Modes of entry (Unit 3.8)**
-
-1. **Exporting.**
-   - Marketing domestically produced goods abroad, directly or through agents. No production facilities are needed abroad; costs are mainly marketing.
-   - *Favoured when:* sales potential is limited, little adaptation is needed, speed matters, and import policies are liberal.
-   - *Advantages:* low risk and investment; uses existing facilities and scale.
-   - *Disadvantages:* tariffs and transport costs; limited market knowledge; seen as an outsider.
-   - *Example:* Bajaj Auto exports motorcycles to Africa and Latin America.
-2. **Licensing.**
-   - Permits a foreign firm to use the licensor's intangible property (patents, trademarks, know-how) in return for **royalties or fees**.
-   - *Advantages:* minimal risk and investment; quick entry; gets around trade barriers; high ROI.
-   - *Disadvantages:* little control; the licensee may become a competitor; knowledge leakage; limited period.
-   - *Example:* Indian pharma firms licensing molecules to global companies.
-3. **Franchising.**
-   - A deeper form of licensing: the franchisor gives its brand, business system and support, and the franchisee invests and operates.
-   - *Advantages:* rapid expansion with low capital.
-   - *Disadvantages:* quality-control risk.
-   - *Examples:* McDonald's and Domino's in India; Indian chains such as NIIT and Aptech abroad.
-4. **Strategic alliance.**
-   - Co-operation in R&D, marketing or distribution without forming a new entity.
-   - *Example:* Tata Motors' alliance with Fiat for distribution and engines.
-5. **Joint venture.**
-   - Two or more firms form a jointly owned entity in the host country.
-   - *Objectives:* market entry, sharing risk and reward, sharing technology, joint product development, compliance with ownership rules.
-   - *Advantages:* overcomes ownership restrictions and cultural distance; combines resources; gives access to the local partner's distribution, brand and political connections; offers learning.
-   - *Disadvantages:* conflicts over control, profit-sharing and knowledge; the partner may become a competitor; termination is difficult.
-   - *Examples:* Maruti–Suzuki; Hero–Honda (ended 2011); Bharti–Walmart.
-6. **Direct investment: wholly owned subsidiary, through a greenfield project or acquisition.**
-   - Ownership of facilities abroad.
-   - *Advantages:* full control; insider status; better market knowledge; minimal knowledge spill-over.
-   - *Disadvantages:* the highest risk and commitment; needs local management skills.
-   - *Examples:* Hyundai's greenfield plant in Chennai; Tata Steel's acquisition of Corus; Tata Motors' acquisition of JLR.
-
-**Comparison (Table 3.1, simplified)**
-
-| Mode | Risk and investment | Control | Speed | Key risk |
+| Q | Topic | Unit | Type | Asked in how many papers |
 |---|---|---|---|---|
-| Exporting | Low | Medium (marketing) | Fast | Tariffs, outsider status |
-| Licensing and franchising | Very low | Low | Fast | Licensee becomes a competitor |
-| Joint venture and alliance | Medium | Shared | Medium | Partner conflict |
-| Direct investment | High | Full | Slow (greenfield), fast (acquisition) | Political and economic risk |
+| Q1 | Strategy: meaning and features | 1 | Theory | 4 of 9 |
+| Q2 (a) | Core values | 2 | Short notes | 2 of 9 (strategic intent topics: 6 of 9) |
+| Q2 (b) | Strategic intent | 2 | Short notes | 6 of 9 |
+| Q3 | Modes of entry in global markets | 3 | Theory | 1 of 9 |
+| Q4 | General environment and its relevance | 4 | Theory | 7 of 9 |
+| Q5 | Resource Based View | 6 | Theory | 4 of 9 |
+| Q6 | Role of cost; cost leadership | 7 | Theory | 4 of 9 |
+| Q7 | Competitive strategy: formulation and dimensions | 8 | Theory | 3 of 9 |
+| Q8 | Diversification and its routes | 9 | Theory | 2 of 9 (corporate strategies: 6 of 9) |
 
-**Choice of mode.** It involves a trade-off between **risk and control**. A firm with good market information and high sales potential may choose direct investment; under high political risk or cultural distance, it may prefer licensing or a joint venture. The **EPRG orientation** of management (ethnocentric, polycentric, regiocentric, geocentric) also influences the choice.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. Strategic intent counts every question on vision, mission, objectives or core values.*
 
-*Source: Block 1, Unit 3 – Strategy in Global Context (3.2 Need for Internationalisation; 3.7 Global Strategic Alternatives; 3.8 Entering Global Markets; 3.9 EPRG Framework)*
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटची ५ मिनिटे तपासणीसाठी ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. या पेपरमधील बहुतेक प्रश्न सरळ व्याख्या आणि यादीचे आहेत. Q1, Q2, Q4 आणि Q6 आधी पाहा. Q3 आणि Q7 साठी प्रत्येक मुद्द्याला उदाहरण लागते, म्हणून ती तयार असतील तरच निवडा.
 
----
+## Q1. What do you mean by 'strategy'? Discuss the features of strategy with examples. (व्यूहरचना म्हणजे काय आणि ती कशी ओळखायची) [20 marks]
 
-## Q4. Briefly summarise what you understand by the general environment and its relevance for business.
+> **In short:** Strategy is a unified plan that uses the strengths of a firm to reach its goals in a changing environment. Mintzberg's 5 Ps explain its features.
 
-**Meaning.**
-- The **general (macro) environment** consists of the broad external forces that affect all organisations in an economy, though not equally:
-  - economic;
-  - political and legal;
-  - socio-cultural;
-  - technological;
-  - ecological (environmental).
-- It differs from the **industry or competitive environment** (rivals, suppliers, buyers, entrants, substitutes) and from the **internal environment** (resources and capabilities).
-- These forces often overlap. For example, opening up the economy in 1991 integrated markets, increased competition, and led the government to remove MRTP restrictions, which made Indian industry more efficient. Technology has been the key driver making the environment increasingly complex.
+### Introduction
 
-**Components (PESTLE)**
-- **Political:** government stability, ideology, trade and tax policy, social priorities. *Example:* the closed economy before 1991; foreign firms leaving India in the late 1970s.
-- **Economic:** GNP growth, interest and savings rates, inflation, unemployment, disposable income, business cycles, exchange rates, FDI flows.
-- **Social:** demographics (a young population, ageing), literacy, mobility, lifestyles, values, festivals, work-from-home culture.
-- **Technological:** IT, the digital revolution, AI, robotics, blockchain, the speed of technology transfer, obsolescence.
-- **Legal:** competition law, employment law, health and safety, product safety, patents, WTO rules.
-- **Environmental:** pollution, carbon emissions, sustainability, biodegradable materials.
+The word strategy comes from the Greek word *Strategos*. *Stratos* means army and *agos* means to lead. So it first meant the art of leading an army in war. Business borrowed the word, because a firm also has goals, rivals and limited resources.
 
-**Relevance for business**
-1. **Source of opportunities and threats.** Environmental changes create opportunities to exploit and threats to guard against; strategy must fit them.
-2. **Differential impact.** The same trend affects industries differently (Exhibit 1):
-   - an **ageing population** benefits medical services but hurts schools;
-   - **multiple-income families** help fast food;
-   - **environmental legislation** helps waste management but hurts leather.
-   Managers must analyse the specific impact on their own industry.
-3. **Changes the rules of the game.** Major changes can alter the competitive rules. Examples:
-   - telecom, banking and insurance after liberalisation and the easing of FDI;
-   - digitisation after the pandemic.
-4. **Structural drivers of change.** PESTLE helps identify the **key driving forces** (globalisation, e-commerce) that reshape an industry's structure.
-5. **Basis for strategy formulation.** It informs the mission and objectives, SWOT, choice of markets and products, positioning and segmentation. It is summarised in the **EFE matrix**.
-6. **Long-term planning.** Environmental scanning and scenarios help managers anticipate developments 5–20 years ahead.
-7. **Global business.** For international firms the impact varies across countries, both in degree and nature.
+### Meaning of strategy (ध्येय गाठण्यासाठी निवडलेला मोठा मार्ग)
 
-**Conclusion.** The general environment sets the context in which all strategy is made. Firms that scan and interpret it continuously, and act on it, can seize opportunities and avoid threats ahead of competitors.
+**Strategy** is the overall plan of an organisation to reach its long-term goals. It is a set of connected actions. Its aim is a **sustainable competitive advantage** (स्पर्धक लवकर हिरावू शकणार नाही अशी आघाडी).
 
-*Source: Block 2, Unit 4 – External Environment (4.2 General Environment and Strategy; 4.4 External Environment; 4.6 PESTLE; 4.7 EFE Matrix)*
+Three well-known definitions are:
 
----
+1. **William Glueck:** strategy is a "unified, comprehensive and integrated plan". It relates the strengths of the firm to the challenges of the environment, and it helps achieve the basic objectives.
+2. **Alfred Chandler:** strategy means deciding long-term goals, choosing courses of action and allocating resources. Here goal setting is a part of strategy.
+3. **Michael Porter:** strategy is the creation of a unique and valuable position with a different set of activities.
 
-## Q5. Explain the concept of 'Resource Based View' of strategic management. Further, discuss the relationship among resources, capabilities and competitive advantage.
+### Features of strategy: Mintzberg's 5 Ps (व्यूहरचनेकडे पाहण्याच्या पाच नजरा)
 
-**Concept of RBV.**
-- The **Resource Based View** emerged towards the end of the 20th century (Wernerfelt, Barney, Prahalad and Hamel).
-- It takes an **internal (inside-out)** perspective. An organisation's **unique internal resources and capabilities** are the basis for above-average returns and **sustainable competitive advantage**, more than industry position.
-- This contrasts with the **Industrial Organisation (IO) model**, which assumes:
-  - the external environment determines strategy;
-  - firms in an industry have similar resources;
-  - resources are mobile.
-- **RBV assumes resources are:**
-  - **heterogeneous**: different across firms;
-  - **immobile**: not easily transferred.
-- Later developments stress **tacit knowledge**: unconscious, hidden know-how that is hard to imitate.
-- Managers build **core competencies** from resources and capabilities and use them to respond to the environment, and even to stretch and create opportunities.
+```mermaid
+flowchart TD
+    S["Strategy: 5 Ps"] --> A["Plan"]
+    S --> B["Pattern"]
+    S --> C["Position"]
+    S --> D["Perspective"]
+    S --> E["Ploy"]
+```
 
-**Types of resources:**
-1. **Assets.**
-   - *Tangible:* property, equipment, IT network, distribution network.
-   - *Intangible:* brand, patents, culture, knowledgeable workforce, structure.
-   - The unit also groups resources as physical, human, financial and intellectual capital.
-2. **Capabilities.** Skills in deploying assets. Two firms with similar assets can create very different value. *Example:* business schools with similar infrastructure but very different quality of graduates.
-3. **Competencies.** The ability to perform. **Distinctive or core competencies** are the bundles of skills that distinguish the firm from rivals.
+*Figure: Mintzberg's 5 Ps of strategy (draw this in the exam)*
 
-**Relationship among resources, capabilities and competitive advantage (Exhibit 2)**
+1. **Plan** (पुढे काय करायचे ते आधी ठरवणे). It looks at the future. This is the **intended strategy** (कागदावर ठरवलेली, अजून न घडलेली). If the plan is carried out fully, it is called deliberate. If it is not carried out, it is unrealised. *Example (hypothetical):* a bank plans to open 50 rural branches in three years.
+2. **Pattern** (वर्षानुवर्षे तशीच चालत आलेली पद्धत). It looks at past behaviour. This is the **realised strategy** (प्रत्यक्षात जे घडले ते). *Example:* a firm that always sells premium products shows a pattern.
+3. **Position** (बाजारात आपण कोणती जागा पकडायची). It is the place chosen in the market, often a small special segment. *Example:* a fast-food chain offers particular products in particular markets.
+4. **Perspective** (संस्था स्वतःकडे व जगाकडे कशी पाहते). It shows the vision, culture and beliefs of the firm. *Example:* the Tata Group is known for its stress on trust and responsibility.
+5. **Ploy** (स्पर्धकाला चकवणारी हुशार चाल). It is a clever move against a rival. *Example:* a firm announces a very large plant only to stop a rival from entering.
 
-| | Same as competitors / easy to imitate | Better than competitors / hard to imitate |
+Sometimes a strategy takes shape slowly, step by step. This is called an **emergent strategy** (एक-एक पाऊल टाकत आपोआप घडत गेलेली). *Example:* Reliance moved from textiles to polyester, petrochemicals, refining, retail and telecom over many years.
+
+### Other features: the nature of strategy (व्यूहरचना कशी असते)
+
+1. **It joins the firm and its environment.** The two cannot be separated. *Example:* when emission rules became strict in 2020, vehicle makers had to change their products.
+2. **It is like a mosaic** (अनेक तुकडे जुळवून तयार होणारे चित्र). It cannot be made into a fixed routine.
+3. **It is futuristic.** It deals with the coming years, not only with today.
+4. **It has content and process.** Content means what the strategy is. Process means how it is made and carried out.
+5. **It works at different levels.** The corporate level decides which businesses to be in. The business level decides how to compete. The functional level decides how each department helps.
+6. **It joins ideas with analysis.** Managers use both facts and judgement.
+
+### What strategy does for a firm
+
+Seen through the 5 Ps, strategy does four jobs. It sets direction, focuses effort, defines the organisation and gives consistency.
+
+| Basis | Strategy | Tactics (योजना अमलात आणणाऱ्या छोट्या चाली) |
 |---|---|---|
-| **Resources** | **Threshold resources** (needed just to compete) | **Unique resources** (underpin advantage) |
-| **Competencies** | **Threshold competencies** | **Core competencies** |
+| Time | Long-term | Short-term |
+| Made by | Top management | All levels |
+| Example | Become the low-price leader | A festival discount this month |
 
-1. **Resources are the base.** Threshold resources are needed to survive. As new entrants raise the standard, they must keep improving (Indian automobile, durables and telecom firms after foreign entry).
-2. **Capabilities convert resources into value.** Performance differences rarely come from resources alone, because these can be traded or imitated. What matters is **how resources are deployed** to create competencies.
-3. **Core competencies create competitive advantage.** They are activities or processes that critically underpin advantage, meet customers' critical success factors better than rivals, and are hard to imitate.
-4. **Tests for sustainability:**
-   - **scarcity**;
-   - **inimitability** (protected by physical uniqueness, causal ambiguity or scale deterrence);
-   - **durability**;
-   - **superiority** (better than rivals, not just good).
-5. **VRIO framework.** A resource gives a sustained advantage only if it is:
-   - **Valuable:** gives a cost or differentiation advantage;
-   - **Rare:** exclusive, not a threshold resource;
-   - **Inimitable:** costly or slow to copy, needs specific knowledge;
-   - **Organised:** the firm has the structure and systems to exploit it.
+*Table: Strategy is different from tactics*
 
-**The causal chain:** resources (VRIO) → capabilities → core competencies → strategy (cost or differentiation) → competitive advantage → above-average returns (Fig. 6.1).
+### One example with all five Ps
 
-**Examples:**
-- **Asian Paints:** its IT-enabled demand forecasting and dealer network are a capability rivals found hard to copy.
-- **Amul:** a co-operative procurement network and brand.
-- **Infosys and TCS:** global delivery model and talent-management processes.
-- **Toyota:** its production system (lean know-how is tacit and causally ambiguous).
+*(hypothetical)* A sweet shop in Pune shows all the features:
 
-**Conclusion.** RBV shifts attention to building and protecting distinctive resources and capabilities. Combined with external analysis (SWOT), it helps firms build sustainable competitive advantage.
+- *Plan:* it will open three branches in two years.
+- *Pattern:* it has used only pure ghee for 30 years.
+- *Position:* it serves families who want quality at festivals.
+- *Perspective:* it sees itself as a keeper of tradition.
+- *Ploy:* it announces a discount when a rival opens nearby.
 
-*Source: Block 2, Unit 6 – Internal Analysis (6.1, 6.2 Resource Based View); Unit 4 (4.5 Industrial Organisation Model)*
+### Conclusion
 
----
+Strategy is not only a written plan. It is also a habit, a place in the market, a way of thinking and a clever move. A firm without strategy is like a ship without a rudder. A good strategy joins past experience, present strength and future opportunity.
 
-## Q6. What is the role of cost in business growth? Explain Porter's 'cost leadership' with respect to generic strategies.
+> **मराठीत समजून घ्या:** नाशिकचा द्राक्ष बागायतदार ठरवतो की यंदा द्राक्षे परदेशात पाठवायची. हा मोठा निर्णय झाला की फवारणी, काढणी, पॅकिंग आणि कर्ज हे सगळे त्याप्रमाणे बदलते. हीच व्यूहरचना. सकाळी किती मजूर बोलवायचे हा छोटा निर्णय म्हणजे डावपेच. मोठा मार्ग आधी ठरला की छोटे निर्णय घेणे सोपे जाते आणि सगळे काम एकाच दिशेने होते.
 
-**Role of cost in business growth (Unit 7.2)**
-- Costs play a central role in a firm's survival and growth. A firm must earn a profit to sustain operations and meet its obligations.
-- Before operating, it incurs **initial (fixed) costs** for land, buildings and plant. Then **variable costs** for materials are incurred each operating cycle. Sales revenue must repay loans and give shareholders dividends, and still leave funds for the next cycle.
-- **Volume and unit cost:**
-  - fixed costs spread over a larger volume reduce **cost per unit**;
-  - variable costs also fall through the **experience-curve effect**.
-- **Relative cost advantage** lets a firm set competitive prices, offer after-sales service, maintain quality and win market share. Cost analysis is therefore central to business strategy.
-- **Examples from the unit:**
-  - A tyre maker entered the largest segment (truck tyres) with the latest technology, priced below the leaders as "good value for money", and later matched their price after capturing share.
-  - An FMCG firm kept costs low through semi-manual production, concentration on north and west urban markets, cost-effective distributor incentives, and national radio advertising (the Nirma story).
-  - A bicycle maker dropped irrelevant product attributes and subcontracted parts to small units.
+<!-- -->
 
-**Porter's generic strategies.** Porter suggested three generic competitive strategies for a defendable long-term position:
-- **overall cost leadership**;
-- **differentiation**;
-- **focus** (cost focus or differentiation focus).
+> **परीक्षेत लिहिताना:**
+>
+> - Glueck, Chandler आणि Porter यांपैकी किमान दोन व्याख्या नावासह लिहा.
+> - पाच P ची आकृती काढा आणि प्रत्येक P ला एक उदाहरण द्या; प्रश्न उदाहरणे मागतो.
+> - Plan म्हणजे भविष्य आणि pattern म्हणजे भूतकाळ, हा फरक उलटा लिहू नका.
 
-They are classified by the *source of advantage* (lower cost vs. uniqueness) and the *competitive scope* (broad vs. narrow) (Fig. 7.1).
+*📘 Source: Block 1, Unit 1 "Concept of Strategy" — §1.2–1.3, §1.6–1.7*
 
-**Overall cost leadership**
-- **Meaning:** producing and delivering a product or service at **lower cost than competitors** while maintaining acceptable quality, so that customers get the best value. It targets **price-sensitive** buyers industry-wide.
-- **Prerequisites (Porter):**
-  1. aggressive construction of efficient-scale facilities;
-  2. vigorous pursuit of cost reduction from experience;
-  3. tight cost and overhead control;
-  4. avoidance of marginal customer accounts;
-  5. cost minimisation in areas such as R&D, service, sales force and advertising.
-- **Sources of cost advantage:**
-  - economies of scale;
-  - learning and experience;
-  - process technology;
-  - capacity utilisation;
-  - access to cheap inputs;
-  - vertical integration;
-  - simplified product design;
-  - an efficient value chain.
-- **Why it works:** it defends against all **five forces**.
-  - Rivals: the leader earns profits even after rivals' profits are competed away.
-  - Buyers: buyers can push prices only down to the next most efficient rival's level.
-  - Suppliers: the leader has more margin to absorb input-cost rises.
-  - Entrants: scale and cost act as barriers.
-  - Substitutes: low prices keep substitutes at bay.
-- **Indian context:** cost leadership has worked well in textiles, generic pharmaceuticals and telecom. But a cost leader cannot ignore the bases of differentiation: quality must stay at parity.
-- **Risks and drawbacks:**
-  - imitation by competitors;
-  - low-cost competition from other countries (for example, China);
-  - technological change that wipes out past investment;
-  - rivals capturing still lower-cost segments;
-  - competition shifting to non-price factors, leaving the leader vulnerable.
-- **Examples:** Reliance Jio; D-Mart (owned stores, quick inventory turns, everyday low prices); IndiGo (single aircraft type, high utilisation); Patanjali (low-cost Ayurvedic FMCG); Maruti (localisation and scale).
+## Q2. Write short notes on the following: (a) Core values (b) Strategic intent (संस्थेची न सोडायची तत्त्वे आणि तिला कुठे पोहोचायचे तो हेतू) [20 marks]
 
-**Conclusion.** Cost is a key driver of survival and growth. Cost leadership is the clearest of Porter's generic strategies, but it must be pursued continuously and balanced with acceptable quality and differentiation.
+> **In short:** Core values are lasting beliefs that guide behaviour. Strategic intent is the chosen direction of the organisation, from vision down to measurable objectives.
 
-*Source: Block 3, Unit 7 – Business Level Strategies (7.1, 7.2 Role of Cost in Business Growth, 7.3 Overall Cost Leadership)*
+### (a) Core values (फायदा कमी झाला तरी न सोडणारी तत्त्वे) [10 marks]
 
----
+#### Meaning
 
-## Q7. What is competitive strategy? Discuss the dimensions for formulation of competitive strategy with illustrations.
+**Core values** are the essential and lasting beliefs of an organisation. They tell people **how to behave**. They may be about the welfare of employees, the interest of customers or the wealth of shareholders.
 
-**Meaning.**
-- **Competitive (business-level) strategy** is concerned with *how a firm competes* in a particular industry or market, to gain a competitive advantage over rivals.
-- It is built on Porter's generic strategies (cost leadership, differentiation, focus), which are used to cope with the five competitive forces.
-- Every firm has a competitive strategy. It may be **explicit** (developed through planning) or **implicit** (emerging from the activities of functional departments); a combination is best.
-- Developing it is "developing a **formula for success**". It answers:
-  - **What are the goals (ends)?**
-  - **What policies (means) will achieve them?**
+#### Place in the vision
 
-**Formulation (Unit 8.2)**
-- **Wheel of competitive strategy (Porter):** the **hub** holds the firm's goals (economic and non-economic). The **spokes** are the key operating policies in each functional area:
-  - product line;
-  - target markets;
-  - marketing;
-  - sales;
-  - distribution;
-  - manufacturing;
-  - labour;
-  - purchasing;
-  - R&D;
-  - finance and control.
-- **Four factors that set the limits of what can be achieved (Fig. 8.2):**
-  - internal: **company strengths and weaknesses**, and the **personal values of key implementers**;
-  - external: **industry opportunities and threats**, and **broader societal expectations**.
-- **Consistency tests:**
-  - **internal consistency:** realistic goals, with policies aligned to the goals and to each other;
-  - **environmental fit:** exploits opportunities, handles threats, has the right timing, meets societal expectations;
-  - **resource fit:** matches resources and can adapt;
-  - **implementation:** implementable, consistent with core values, enough managerial capability.
-- **Competitor analysis:** competitors' future goals, assumptions, current strategy and capabilities. This predicts their offensive or defensive moves.
+Collins and Porras say that a good vision has two parts:
 
-**Dimensions of competitive strategy (Unit 8.5).** These dimensions describe how firms differ in the way they compete.
+```mermaid
+flowchart TD
+    V["Vision"] --> A["Core values"]
+    V --> B["Core purpose"]
+    V --> C["Long-term objectives"]
+    V --> D["Vivid picture of future"]
+```
 
-| Dimension | Meaning | Illustration |
+*Figure: Contents of a vision. The first two form the core ideology; the last two form the envisioned future (draw this in the exam)*
+
+The **core ideology** (काळ बदलला तरी न बदलणारी ओळख) does not change with time. Core values are its first part. **Core purpose** (पैसा कमावण्यापलीकडे संस्था का अस्तित्वात आहे) is its second part.
+
+#### Features
+
+1. **Lasting.** They do not change with fashion or short-term profit.
+2. **Different for each firm.** One firm gives importance to economic results, another to social service.
+3. **Central.** The structure and philosophy of the organisation are built around them.
+4. **Base of the mission.** Vision and mission statements should reflect them.
+
+#### Importance
+
+- They guide decisions when rules are silent.
+- They build trust among customers and employees.
+- They create a strong culture, because everyone knows what is right.
+- They give stability. Products and leaders may change, but the identity of the firm remains.
+
+Core values work only when top managers follow them first. If they are only printed on a wall, employees do not take them seriously.
+
+#### Example
+
+The published values of the Tata Group are integrity, responsibility, excellence, pioneering and unity. *(not in the IGNOU book — addition)*
+
+*Hypothetical:* a dairy has the value "purity first". One day 500 litres of milk fail the test. Selling it would save money, but the dairy throws it away. A value is real only when the firm keeps it even at a loss.
+
+### (b) Strategic intent (संस्थेला काय बनायचे व का, हा मूळ हेतू) [10 marks]
+
+#### Meaning
+
+**Strategic intent** is the direction that an organisation chooses to drive its work towards the expected results. **Gary Hamel and C. K. Prahalad** gave this term in 1989. It explains why the organisation exists and what it wants to achieve as a whole.
+
+#### Hierarchy of strategic intent (वरून खाली एकातून एक निघणाऱ्या पायऱ्या)
+
+```mermaid
+flowchart TD
+    A["Vision"] --> B["Core values and purpose"]
+    B --> C["Mission"]
+    C --> D["Objectives and goals"]
+    D --> E["Strategy"]
+```
+
+*Figure: Hierarchy of strategic intent (draw this in the exam)*
+
+| Level | Question it answers | Example (hypothetical dairy) |
 |---|---|---|
-| **Specialisation** | Focus on the product line, market segments or niches | Royal Enfield focuses on leisure motorcycles |
-| **Branding** | Reliance on brand identification rather than price | Cadbury, Tanishq |
-| **Push vs. pull** | Selling through channels (push) or attracting consumers directly (pull) | FMCG trade schemes (push) vs. heavy consumer advertising (pull) |
-| **Channel selection** | Company-owned, retail, online or specialty outlets | Titan's World of Titan stores; D2C brands online (boAt) |
-| **Product quality** | Raw materials, specifications, features | Premium vs. economy variants in cars |
-| **Technological leadership** | Seeking to lead in technology rather than imitate | Apple, Tesla; ISRO-linked firms |
-| **Vertical integration** | Degree of forward or backward integration | Reliance (oil to retail); Amul (milk collection to retail) |
-| **Cost position** | Pursuit of the lowest cost through efficient facilities | D-Mart, IndiGo |
-| **Service** | Ancillary services: networks, credit, after-sales | Maruti's service network; LG's home service |
-| **Pricing policy** | Relative price position in the market | Xiaomi (value pricing) vs. Samsung premium |
-| **Leverage** | Financial and operating leverage | Highly leveraged telecom players |
-| **Relationship with the parent** | An SBU's links with its parent group affect objectives and resources | Tata group companies drawing on the Tata brand |
+| Vision (भविष्यात संस्थेला काय बनायचे ते चित्र) | What do we want to become? | Most trusted dairy in Maharashtra by 2035 |
+| Core values and purpose | What do we believe? Why do we exist? | Honesty; a fair income for farmers |
+| Mission (आज काय करतो, कोणासाठी व का) | What do we do, and for whom? | Supply pure milk products to families |
+| Objectives and goals | What must we achieve, and by when? | Raise milk collection by 15 per cent this year |
+| Strategy | How will we do it? | Grow through a new paneer unit |
 
-**Strategic groups.** Firms following similar strategies on these dimensions form a strategic group. The dimensions are **inter-related and internally consistent**: a low-price firm usually has a low-cost position, often via vertical integration, and may not have the highest quality.
+*Table: Levels of strategic intent*
 
-**Competitive strategy by industry setting.** Strategy must also suit the industry context:
-- **fragmented industries:** consolidation, standardisation, focus;
-- **emerging industries:** shaping industry structure, first-mover advantage;
-- **declining industries:** leadership, niche, harvest, quick divestment.
+Each lower level makes the upper level more practical. For example, "most trusted dairy" is only a dream until it becomes a yearly target for quality and collection. If a target does not support the vision, it should be changed.
 
-**Conclusion.** Competitive strategy is formulated by setting goals, designing consistent functional policies, testing them for fit, and choosing a combination of dimensions that gives the firm a unique, defendable position against its competitors.
+#### Importance
 
-*Source: Block 3, Unit 8 – Competitive Strategy (8.1, 8.2 Formulation, 8.3 Competitor Analysis, 8.5 Dimensions of Competitive Strategy)*
+1. It is the **first input** to the whole strategic management process.
+2. It guides the use of money, people and time.
+3. It builds teamwork, because everyone knows the common aim.
+4. It motivates people to aim higher than today's position.
+5. It helps judge a new proposal: does it take us towards our intent?
 
----
+#### Caution
 
-## Q8. What is diversification strategy? Explain the alternative routes to diversification.
+Intent should be high but possible. If it is far beyond the firm's resources, employees do not believe in it.
 
-**Meaning.**
-- **Diversification** is a corporate-level growth strategy of **entering new lines of business**: new products, markets or industries different from the current ones.
-- It is usually chosen when the core industry matures and growth through vertical or horizontal integration reaches its limits.
-- It also **spreads risk**, like an investor holding several stocks, and is useful when the core product-market faces uncertainty.
+### Conclusion
 
-**Types:**
-1. **Related (concentric) diversification.**
-   - Entry into a business that has **synergy** with existing ones: shared technology, customers, distribution, manufacturing or location.
-   - Appropriate when the firm has a strong competitive position but its industry is unattractive.
-   - Related diversification generally creates more value ("the whole is greater than the sum of its parts").
-   - *Examples:* ITC entering packaged foods using its distribution network; Bajaj into three-wheelers; HDFC Bank into insurance and asset management.
-2. **Unrelated (conglomerate) diversification.**
-   - Entry into **unrelated** businesses, with different technology and markets.
-   - Appropriate when the current industry is unattractive and the firm lacks related skills. Risk is spread across profit centres.
-   - *Examples:* the Tata Group (steel, software, hotels, salt); ITC (hotels, paperboards); the Adani Group (ports, power, airports, FMCG).
+Core values say how the firm will behave on its journey. Strategic intent says where the journey will go. Values stay the same; the objectives and strategy below them change with time.
 
-**Rationale for diversification:**
-- economies of scale and scope (synergy);
-- a wider market base and greater market power;
-- **profit stability** against seasonal and cyclical swings;
-- use of surplus cash (an internal capital market);
-- faster **growth** than intensification allows;
-- countering competitive threats;
-- access to new technology;
-- regulatory incentives in other regions or countries.
+> **मराठीत समजून घ्या:** एका कुटुंबाचे स्वप्न आहे की मुलगी डॉक्टर व्हावी. त्यासाठी ते दरवर्षी अभ्यास आणि बचत यांचे छोटे टप्पे ठरवतात. हा झाला हेतू: स्वप्नापासून टप्प्यांपर्यंत. पण पैसे कमी पडले तरी ते कोणाला फसवत नाहीत, कारण प्रामाणिकपणा हे त्यांचे मूल्य आहे. मुलीचे वर्ष वाया गेले तरी मूल्य बदलत नाही, फक्त योजना बदलते. कुठे जायचे ते हेतू सांगतो; जाताना कसे वागायचे ते मूल्ये सांगतात.
 
-**Alternative routes to diversification (Unit 9.7).** Once a firm opts to diversify, it must decide **how**.
+<!-- -->
 
-**1. Internal development (organic growth).**
-- Building the new business from within: new products, plants and markets.
-- *Pros:* full control; uses internal competence.
-- *Cons:* slow, and needs new skills.
-- *Example:* Reliance setting up Jio from scratch.
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये Collins and Porras आणि (b) मध्ये Hamel and Prahalad, 1989 ही नावे लिहा.
+> - Strategic intent साठी पाच पायऱ्यांची आकृती काढा; क्रम चुकवू नका.
+> - Core values म्हणजे "कसे वागायचे" आणि core purpose म्हणजे "का आहोत". या दोन्हींची गल्लत करू नका.
 
-**2. Mergers and acquisitions.**
-- A **merger** combines two or more organisations (often through an exchange of stock), leaving one entity. An **acquisition** is the purchase of one organisation by another.
-- When the target resists, it is a **hostile takeover**.
-- *Pros:* speed; immediate access to resources, skills, brands and markets.
-- *Cons:* overpaying; integration and cultural problems.
-- *Examples:* Tata Steel–Corus; Hindalco–Novelis; Zomato–Blinkit.
+*📘 Source: Block 1, Unit 2 "Strategic Framework" — §2.3*
 
-**3. Strategic partnering.** Combining resources, capabilities and core competencies of two or more firms for a business objective.
-- **(a) Joint ventures.**
-  - Two or more firms form a **separate, independent organisation** for a specific purpose, often cross-border, lasting from a few months to years.
-  - *Example:* Maruti Suzuki; Tata–Starbucks; Tata–Singapore Airlines (Vistara).
-- **(b) Long-term contracts.**
-  - Legal contracts for a specific purpose, common between buyers and suppliers.
-  - More flexible and less inhibiting than vertical integration, and easier to end than a joint venture.
-  - *Example:* long-term supply contracts in the auto-component industry.
-- **(c) Strategic alliances.**
-  - Firms share resources, capabilities or competencies without forming a new firm. Often broader and longer than joint ventures, possibly aimed at world dominance in a category.
-  - Partners co-operate inside the alliance while competing elsewhere.
-  - *Example:* the Star Alliance of airlines; Tata Motors–Fiat.
+## Q3. Explain various modes of entry in global markets with examples. (परदेशी बाजारात शिरण्याचे वेगवेगळे मार्ग) [20 marks]
 
-**Choosing the route** depends on:
-- the speed required;
-- the firm's capabilities;
-- the availability of targets;
-- risk;
-- the cost of entry;
-- regulation;
-- the degree of control desired.
+> **In short:** A firm can enter foreign markets by exporting, licensing, franchising, joint venture, alliance or direct investment. Higher control usually brings higher cost and risk.
 
-**Conclusion.** Diversification can deliver growth, stability and synergy. It succeeds only when the new business passes the attractiveness, cost-of-entry and better-off tests, and when the chosen route (internal development, M&A or partnership) fits the firm's resources and objectives.
+### Introduction
 
-*Source: Block 3, Unit 9 – Corporate Level Strategy (9.3, 9.6 Diversification, 9.7 Alternative Routes to Diversification)*
+Firms go abroad for bigger markets, lower cost, new technology and less dependence on one country. After choosing the country, the firm must choose the **mode of entry** (परदेशात व्यवसाय सुरू करण्याची पद्धत). This choice decides how much money it will risk and how much control it will keep.
+
+### Modes of entry at a glance (कमी गुंतवणुकीपासून जास्त गुंतवणुकीपर्यंत)
+
+```mermaid
+flowchart LR
+    A["Exporting"] --> B["Licensing"]
+    B --> C["Franchising"]
+    C --> D["Joint venture or alliance"]
+    D --> E["Direct investment"]
+```
+
+*Figure: Usual order in which firms go abroad (draw this in the exam)*
+
+This is the usual order of steps. By risk alone, the book places licensing lowest. The main **trade-off** (एक मिळवताना दुसरे थोडे सोडावे लागणे) is between risk and control.
+
+### 1. Exporting (इथे बनवून परदेशात विकणे)
+
+The firm makes goods at home and sells them abroad, often through agents.
+
+- *Advantages:* low investment, quick start, use of existing plants.
+- *Disadvantages:* import duty, transport cost, little knowledge of the local market.
+- *Example:* Indian motorcycle makers such as Bajaj Auto export to many countries in Africa and Latin America.
+
+### 2. Licensing (शुल्क घेऊन आपले तंत्र किंवा नाव वापरू देणे)
+
+A foreign firm gets the right to use a patent, trademark or production method. It pays a fee or **royalty** (विक्रीनुसार मिळणारे वापरशुल्क).
+
+- *Advantages:* lowest risk and investment, quick entry, no import duty.
+- *Disadvantages:* little control; the licensee may later become a competitor.
+- *Example (hypothetical):* an Indian medicine company allows a firm in Brazil to make its medicine for a fee.
+
+### 3. Franchising (नाव आणि संपूर्ण कार्यपद्धत वापरू देणे)
+
+The franchisor gives its name, technology and working method. The local partner puts in money and runs the outlet. It needs closer involvement than licensing.
+
+- *Advantages:* fast growth with little money of its own.
+- *Disadvantages:* one bad outlet can spoil the brand.
+- *Example:* global fast-food brands such as Domino's work in India through an Indian partner.
+
+### 4. Joint venture (स्थानिक भागीदारासोबत मिळून कंपनी काढणे)
+
+Two firms own a new company together. One of them is usually local.
+
+- *Objectives:* market entry, shared risk, shared technology, joint product development and meeting government rules.
+- *Advantages:* local knowledge, sales network and contacts of the partner.
+- *Disadvantages:* quarrels over control and profit; knowledge may leak.
+- *Example:* Suzuki entered India through Maruti Udyog, a joint venture with the Government of India. Honda entered with Hero in 1984; the partnership ended in 2011.
+
+### 5. Strategic alliance (नवी कंपनी न काढता एकमेकांना सहकार्य)
+
+Firms help each other in research, production or selling, without forming a new company. It is flexible and can end easily. But partners may still compete in other markets. *Example (hypothetical):* an Indian and a Japanese firm share dealers in each other's country.
+
+### 6. Direct investment (परदेशात स्वतःचा कारखाना किंवा कंपनी)
+
+The firm owns facilities in the foreign country. It may build a new plant or buy an existing company.
+
+- *Advantages:* full control, close knowledge of customers, better protection of technology.
+- *Disadvantages:* highest cost and risk; difficult to leave.
+- *Example of a new plant:* Hyundai of South Korea built its own car plant near Chennai.
+- *Example of buying:* Tata Steel bought Corus in Europe in 2007. Tata Motors bought Jaguar Land Rover in 2008.
+
+### Comparison of modes
+
+| Mode | Risk and investment | Control | Suitable when |
+|---|---|---|---|
+| Exporting | Low | Low | Sales are small; quick entry needed |
+| Licensing | Very low | Low | Import barriers; legal protection is good |
+| Franchising | Low | Low to medium | Brand and system can be copied easily |
+| Joint venture or alliance | Medium to high | Shared | Foreign ownership is limited; culture is different |
+| Direct investment | Highest | High | Large sales, low political risk |
+
+*Table: Modes of entry compared (draw this in the exam)*
+
+### How to choose the mode (निवड करताना काय पाहायचे)
+
+1. Risk-taking capacity and money of the firm.
+2. Information available about the market.
+3. Possible sales in the country.
+4. Government rules, import duty and political risk.
+5. **Cultural distance** (दोन देशांच्या भाषा, सवयी व पद्धतींतील अंतर).
+
+Firms often move step by step. Success at one stage gives confidence for the next stage. If results are bad, the firm may also withdraw.
+
+### Conclusion
+
+No mode is best for every firm. Exporting and licensing are safe ways to learn. Joint ventures bring local help. Direct investment gives full control but needs strong resources. The right mode matches the market, the risk and the capacity of the firm.
+
+> **मराठीत समजून घ्या:** कोल्हापूरच्या चप्पल व्यापाऱ्याला पुण्यात धंदा वाढवायचा आहे. आधी तो पुण्यातील दुकानाला माल पाठवतो. मग तो आपले नाव वापरायला देऊन शुल्क घेतो. पुढे पुण्यातील माणसासोबत भागीदारीत दुकान काढतो. शेवटी स्वतःचे मोठे दुकान घेतो. प्रत्येक पायरीवर पैसा आणि धोका वाढतो, पण दुकानावरचा ताबाही वाढतो. परदेशात जाणारी कंपनीही बहुतेक वेळा याच पायऱ्या एकेक करून चढते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रत्येक मार्गासाठी अर्थ, एक फायदा, एक तोटा आणि एक उदाहरण अशी सारखी मांडणी ठेवा.
+> - Risk आणि control यांचा तुलनात्मक तक्ता नक्की काढा.
+> - Licensing मध्ये आपण माल बनवत नाही, फक्त हक्क देतो; exporting मध्ये माल आपणच बनवतो.
+
+*📘 Source: Block 1, Unit 3 "Strategy in Global Context" — §3.2, §3.8*
+
+## Q4. Briefly summarize, what you understand by the general environment and its relevance for business. (कंपनीच्या हाताबाहेरची मोठी परिस्थिती आणि ती व्यवसायाला का महत्त्वाची) [20 marks]
+
+> **In short:** The general environment is the set of broad outside forces affecting every business. It brings opportunities and threats, so strategy must be based on it.
+
+### Introduction
+
+A business can control its price, product and staff. It cannot control inflation, laws, new technology or social habits. These broad forces form its **general environment** (सर्व कंपन्यांना लागू असलेली मोठी परिस्थिती). It is also called the macro environment.
+
+### Meaning (कोणत्या थराचा अभ्यास करायचा)
+
+A firm works inside three layers:
+
+| Layer | What it contains | Control of the firm |
+|---|---|---|
+| General environment | Economy, politics, society, technology, law, nature | None |
+| Competitive environment (थेट स्पर्धेची परिस्थिती) | Rivals, buyers, suppliers, substitutes, new entrants | A little |
+| Internal environment | People, money, skills, systems | High |
+
+*Table: Three layers of the business environment*
+
+The general environment affects **all industries**, but not in the same way.
+
+### Factors in the general environment (बाहेरचे सहा घटक)
+
+```mermaid
+flowchart TD
+    P["PESTEL"] --> A["Political"]
+    P --> B["Economic"]
+    P --> C["Social"]
+    P --> D["Technological"]
+    P --> E["Environmental"]
+    P --> F["Legal"]
+```
+
+*Figure: Six PESTEL factors (draw this in the exam)*
+
+1. **Political:** stability of government, trade policy, tax policy. *Example:* until 1991, high tariffs and entry controls kept the Indian economy closed.
+2. **Economic:** growth, inflation, interest rates, employment and **disposable income** (कर भरून खर्चासाठी हातात उरणारे पैसे). *Example:* when interest on savings is low, people move towards shares and mutual funds.
+3. **Social:** age, education, customs and lifestyle. *Example:* festivals create a big demand for clothes, sweets and jewellery in India.
+4. **Technological:** new products, processes and digital systems. They may make old products **obsolete** (नवी गोष्ट आल्याने जुनी निरुपयोगी होणे).
+5. **Environmental:** pollution, climate and waste. *Example:* some single-use plastic items were banned in India from 1 July 2022. *(addition)*
+6. **Legal:** competition, labour, safety and patent laws.
+
+These factors are connected. After the 1991 reforms, private and foreign competition increased. This changed economic policy, technology and customer habits together.
+
+### Relevance for business (व्यवसायाला याचा उपयोग काय)
+
+**1. It gives opportunities and threats.** A firm that notices a trend early gains. A firm that notices late suffers.
+
+**2. The same change affects industries differently.** The book gives these examples:
+
+| Trend | Helps | Hurts |
+|---|---|---|
+| Ageing population | Medical services | Schools and colleges |
+| Families with more than one income | Fast food | Suppliers to grocers |
+| More environmental laws | Waste management | Leather |
+
+*Table: One trend, different effects*
+
+So a manager must always ask, "What does this trend mean for *my* industry?"
+
+**3. It can change the rules of the game** (उद्योगात जिंकण्याच्या रूढ पद्धती). After liberalisation, private and foreign firms entered telecom, banking and insurance. Pricing, technology and advertising all changed. After the pandemic, digital working became common.
+
+**4. It shows the structural drivers of change** (उद्योगाची रचना व स्पर्धा पालटणारी मोजकी कारणे). Not every factor is important. Globalisation and the internet are two drivers that can reshape a whole industry.
+
+**5. It is the base of strategy.** It helps the firm write its mission, fix objectives, choose products and select markets.
+
+A clear picture of the environment also stops the firm from choosing a goal that the market cannot support.
+
+**6. It helps in long-term planning.** **Environmental scanning** (बाहेरच्या बदलांची माहिती सतत गोळा करणे) looks 5 to 20 years ahead. It keeps managers alert.
+
+**7. It is necessary in foreign markets.** The same change may be small in one country and large in another. Each market needs a separate study.
+
+### How a firm can use this knowledge
+
+1. Collect information regularly.
+2. Separate opportunities from threats.
+3. Choose a few key factors.
+4. Change the strategy in time.
+5. Check again, because the environment does not stop changing.
+
+### Example
+
+*(hypothetical)* A Nagpur school-uniform maker studies its general environment. Birth rate is falling, so the number of small children may fall (threat). Hospitals are increasing, so demand for medical uniforms will rise (opportunity). It starts a hospital-wear unit before its rivals. The outside change did not help or hurt by itself. The decision made the difference.
+
+### Conclusion
+
+The general environment is outside the control of a firm, but not outside its study. It decides the conditions in which every strategy will work. A firm that studies it regularly gets time to prepare; others only react after the damage.
+
+> **मराठीत समजून घ्या:** गावात नवीन महामार्ग आला. ढाबा, पेट्रोल पंप आणि गाडी दुरुस्तीवाल्याला फायदा झाला. जुन्या रस्त्यावरच्या चहावाल्याचे ग्राहक मात्र कमी झाले. रस्ता कोणाच्याच हातात नव्हता, पण त्याचा परिणाम प्रत्येकावर वेगळा झाला. ज्याने बातमी ऐकताच नव्या रस्त्यालगत जागा घेतली, तो टिकला. ज्याने दुर्लक्ष केले, त्याचे दुकान रिकामे पडले. General environment चा अभ्यास म्हणजे अशी बातमी वेळेत ऐकून पाऊल उचलणे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: अर्थ आणि relevance. दुसऱ्या भागाला जास्त जागा द्या.
+> - PESTEL ची आकृती काढा; प्रत्येक घटकाला एकच ओळ आणि एक उदाहरण पुरेसे आहे.
+> - पुस्तकातील तक्ता (ageing population, environmental laws) लिहा. Five forces येथे लिहू नका; ते competitive environment मध्ये येतात.
+
+*📘 Source: Block 2, Unit 4 "External Environment" — §4.2–4.4, §4.6*
+
+## Q5. Explain the concept of 'Resource Based View' of strategic management. Further, discuss the relationship among resources, capabilities and competitive advantage. (कंपनीच्या स्वतःच्या खास ताकदीतून आघाडी कशी मिळते) [20 marks]
+
+> **In short:** The Resource Based View says that competitive advantage comes from inside the firm. Special resources and capabilities build core competencies, which rivals cannot easily copy.
+
+### Introduction
+
+Why do two firms in the same industry earn different profits? The industry is the same, so the reason must be inside the firms. The **Resource Based View (RBV)** (कंपनीच्या खास साधनांतून आघाडी मिळते हा विचार) explains this difference.
+
+### Concept of RBV (आधी आपली ताकद पाहा, मग बाजार)
+
+RBV became popular near the end of the twentieth century. It says that a firm's **unique internal resources and capabilities** are the main source of **above-average returns** (नेहमीच्या नफ्यापेक्षा जास्त नफा). It is an *inside-out* view.
+
+It makes two assumptions about resources:
+
+1. They are **heterogeneous** (इतर कंपन्यांकडे असते त्यापेक्षा वेगळे). Firms do not have the same resources.
+2. They are **immobile** (दुसऱ्या कंपनीकडे सहज न जाणारे). They cannot move easily from one firm to another.
+
+RBV also gives importance to **tacit knowledge** (अनुभवातून आलेले, कुठेही न लिहिलेले ज्ञान). Rivals find it very hard to copy.
+
+| Basis | Industrial Organisation model | Resource Based View |
+|---|---|---|
+| View | Outside-in | Inside-out |
+| Source of profit | Attractive industry | Unique resources and capabilities |
+| Resources | Similar and mobile | Different and immobile |
+| First step | Study the environment | Study the firm's resources |
+
+*Table: RBV compared with the industry-based model*
+
+### Resources, capabilities and competencies (साधने, ती वापरण्याचे कौशल्य आणि खास ताकद)
+
+1. **Resources or assets.** Things that the firm owns or can use. **Tangible** assets (दिसणारी मालमत्ता) are land, machines and networks. **Intangible** assets (न दिसणारी पण मोलाची) are brand, patents and culture.
+2. **Capabilities** (मालमत्ता उत्तम वापरून घेण्याचे कौशल्य). Two institutes may have similar buildings and teachers. Still their students differ in quality, because one uses its resources better.
+3. **Core competencies** (संस्थेला इतरांपेक्षा जे खास चांगले जमते ते). These are the special skills that support competitive advantage.
+
+### Relationship among resources, capabilities and competitive advantage (साधनांपासून आघाडीपर्यंतची साखळी)
+
+```mermaid
+flowchart LR
+    A["Resources"] --> B["Capabilities"]
+    B --> C["Core competencies"]
+    C --> D["Competitive advantage"]
+    D --> E["Above-average returns"]
+```
+
+*Figure: From resources to competitive advantage (draw this in the exam)*
+
+1. **Resources are the base.** But a resource alone gives little advantage. Money or machines can be bought by rivals also.
+2. **Capabilities join and use the resources.** They convert a common asset into better value for the customer.
+3. **Core competencies grow from capabilities.** They come from long practice and are difficult to copy.
+4. **Competitive advantage follows.** The firm gives lower cost or a better product than rivals.
+5. **Advantage brings profit,** and profit can be used to build new resources. So the relation is a cycle.
+
+The book shows the difference between ordinary and special resources:
+
+| | Same as rivals, easy to copy | Better than rivals, hard to copy |
+|---|---|---|
+| **Resources** | Threshold resources (बाजारात टिकण्यापुरती लागणारी साधने) | Unique resources |
+| **Competencies** | Threshold competencies | Core competencies |
+
+*Table: Threshold resources only help a firm survive; the right-hand side helps it win*
+
+### When does the advantage last? VRIO test (साधनाला विचारायचे चार प्रश्न)
+
+| Question | If the answer is "No" |
+|---|---|
+| **V**aluable: does it cut cost or add uniqueness? | Disadvantage |
+| **R**are: do few firms have it? | Only equal to rivals |
+| **I**nimitable: is it hard to copy? | Short-term advantage |
+| **O**rganised: is the firm ready to use it? | Advantage remains unused |
+
+*Table: VRIO framework. Four "Yes" answers give a lasting advantage*
+
+### Example
+
+*(hypothetical)* A Kolhapur footwear maker has machines and a shop (resources). Its workers know a special hand-stitching method learnt over three generations (tacit knowledge). It trains young workers and checks every pair (capability). Slowly it becomes the best in comfortable handmade footwear (core competency). A rival can buy the same machines, but not the skill. So customers pay more to this firm.
+
+The method passes all four VRIO tests. It is valuable, rare, hard to copy and supported by training.
+
+### Limits of RBV
+
+- It may ignore changes outside the firm.
+- An advantage may fade when technology changes.
+- Tacit skills are difficult to measure.
+
+So RBV should be used along with external analysis.
+
+### Conclusion
+
+RBV turns the attention of managers inward. Resources give the base, capabilities give the skill, and core competencies give the advantage. A firm should find its special strength, protect it and build its strategy on it.
+
+> **मराठीत समजून घ्या:** दोन खानावळींकडे सारखीच भांडी, सारखाच गॅस आणि सारखीच जागा आहे. तरी एकीकडे रोज रांग लागते. कारण तिथल्या आजींचा हाताचा अंदाज आणि मसाला कुठेही लिहिलेला नाही. भांडी म्हणजे साधने, ती वापरून चव आणणे म्हणजे कौशल्य आणि रांग म्हणजे आघाडी. दुसरा माणूस भांडी विकत घेऊ शकतो; आजींचा अनुभव विकत घेऊ शकत नाही.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत. दुसऱ्या भागासाठी resources ते competitive advantage ही साखळी आकृतीसह लिहा.
+> - Heterogeneous आणि immobile हे दोन शब्द आणि VRIO ची चार अक्षरे विसरू नका.
+> - पुस्तकात patents हे tangible यादीत छापले आहेत; उत्तरात ते intangible म्हणून लिहा.
+
+*📘 Source: Block 2, Unit 6 "Internal Analysis" — §6.2; Unit 4 "External Environment" — §4.5*
+
+## Q6. What is the role of cost in business growth? Explain Porter's 'cost leadership' with respect to generic strategies. (कमी खर्चामुळे व्यवसाय कसा वाढतो आणि सर्वांत कमी खर्च हे शस्त्र कसे बनते) [20 marks]
+
+> **In short:** Low cost per unit helps a firm survive, price competitively and grow. In Porter's cost leadership, a firm becomes the lowest-cost producer with acceptable quality.
+
+### Introduction
+
+Every business earns profit from the gap between price and cost. In a competitive market, a firm cannot raise its price as it likes. But it can control its cost. So cost becomes a tool for survival and growth.
+
+### Role of cost in business growth (खर्च कमी असेल तरच टिकणे व वाढणे)
+
+1. **Survival.** Revenue must cover materials, wages, loan instalments and dividends. Some money must also remain for the next cycle.
+2. **Pricing.** A firm with low cost can reduce its price and still earn.
+3. **Better service and quality.** Money saved in waste can be used for after-sales service or quality.
+4. **Market share.** Lower price brings more buyers, and more volume brings the cost down again.
+5. **Protection in a buyers' market** (माल भरपूर, म्हणून निवड ग्राहकाच्या हातात). Here the seller cannot pass higher cost to the buyer. So cost control is most important.
+
+#### Volume and cost (जास्त नग बनवले की एका नगाचा खर्च का घटतो)
+
+**Fixed cost** (उत्पादन कमी-जास्त झाले तरी तेवढाच राहणारा खर्च) is shared by all units. See this *hypothetical* example:
+
+| Item | Formula | Small firm | Large firm |
+|---|---|---|---|
+| Fixed cost | — | ₹10,00,000 | ₹10,00,000 |
+| Units | — | 10,000 | 50,000 |
+| Fixed cost per unit | Fixed cost ÷ units | ₹100 | ₹20 |
+| Variable cost per unit | — | ₹60 | ₹60 |
+| **Total cost per unit** | Fixed + variable | **₹160** | **₹80** |
+
+*Table: Cost per unit falls when volume rises*
+
+The large firm can sell at ₹120 and earn ₹40 per unit. The small firm loses ₹40 at the same price. Cost also falls through the **experience curve** (जितके जास्त बनवू तितके शिकत जाऊन खर्च घटतो).
+
+### Porter's generic strategies (जिंकण्याचे तीन मूळ मार्ग)
+
+Michael Porter gave three generic strategies. They depend on two questions. Is the advantage low cost or uniqueness? Is the target the whole market or one segment?
+
+| Scope ↓ / Source of advantage → | Lower cost | Uniqueness |
+|---|---|---|
+| **Whole market** | 1. Cost leadership | 2. Differentiation |
+| **One small segment** | 3A. Cost focus | 3B. Differentiation focus |
+
+*Table: Porter's generic strategies (draw this 2 × 2 grid in the exam)*
+
+- **Cost leadership:** lowest cost for the whole market.
+- **Differentiation** (ग्राहकाला मोलाचे वाटेल असे काही वेगळे देणे): something unique, sold at a higher price.
+- **Focus:** serving one small segment, by low cost or by uniqueness.
+
+A firm that achieves none of them is **"stuck in the middle"** (ना स्वस्त ना वेगळी, म्हणून मागे पडलेली कंपनी).
+
+### Cost leadership (दर्जा राखून सर्वांपेक्षा कमी खर्चात उत्पादन)
+
+It means producing at a **lower cost than all rivals**, with acceptable quality. The firm can charge less, or it can charge the same price and earn more. It suits **price-sensitive** buyers (किमतीकडे पाहूनच खरेदी करणारे).
+
+#### What is needed (Porter's five conditions)
+
+1. Large, efficient plants.
+2. Continuous reduction of cost through experience.
+3. Tight control on cost and overheads.
+4. Avoiding small customers who cost too much to serve.
+5. Low cost in research, service, sales force and advertising.
+
+#### How it protects against the five forces
+
+| Force | Protection |
+|---|---|
+| Rivals | They cannot cut price below ours for long |
+| Buyers | They can press price only to the level of the next efficient rival |
+| Suppliers | We have more margin to bear a price rise |
+| New entrants | They cannot match our cost at the start |
+| Substitutes | Our low price keeps customers |
+
+*Table: Cost leadership and the five forces*
+
+#### Risks (हा मार्ग कधी धोक्यात येतो)
+
+- Rivals copy the low-cost method.
+- Foreign firms offer a still lower price.
+- New technology makes old plants useless.
+- Customers start wanting design or service, not only low price.
+
+### Examples
+
+1. **D-Mart** keeps costs low and offers low prices every day in simple stores.
+2. **Nirma** became popular as a low-priced detergent for ordinary families.
+3. **From the book:** a bicycle maker removed features that buyers did not value. It bought parts from small units. In this way it reduced cost without losing customers.
+
+*(D-Mart and Nirma are additions, not from the IGNOU book.)*
+
+### Conclusion
+
+Cost decides whether a firm can survive, compete and grow. Cost leadership turns this into a full strategy. But low cost must never mean poor quality, and the firm must keep improving because rivals also learn.
+
+> **मराठीत समजून घ्या:** पिठाच्या गिरणीचे भाडे आणि यंत्राचा हप्ता दर महिन्याला ठरलेला असतो. दिवसाला दहा डबे दळले तर प्रत्येक डब्यावर हा खर्च जास्त पडतो. शंभर डबे दळले तर तोच खर्च वाटला जातो. मग गिरणीवाला दर कमी ठेवतो आणि आणखी ग्राहक येतात. मात्र पीठ जाडेभरडे निघाले तर स्वस्त असूनही लोक येत नाहीत. म्हणून खर्च कमी, पण दर्जा कायम.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी खर्चाची भूमिका लिहा, मग २ × २ चौकोन, मग cost leadership. एकच भाग लिहिणे ही नेहमीची चूक आहे.
+> - प्रति नग खर्चाचे छोटे गणित (₹१६० आणि ₹८०) लिहा.
+> - Cost leadership म्हणजे कमी किंमत नव्हे, कमी खर्च. हा फरक स्पष्ट करा.
+
+*📘 Source: Block 3, Unit 7 "Business Level Strategies" — §7.2–7.3, §7.8*
+
+## Q7. What is competitive strategy? Discuss dimension for formulation of competitive strategy with illustrations. (स्पर्धा कशी जिंकायची आणि ती पद्धत कोणत्या बाजूंनी ठरते) [20 marks]
+
+> **In short:** Competitive strategy decides how a business will compete in its market. It joins goals with department policies, and twelve dimensions such as price, quality and service describe it.
+
+### Introduction
+
+Corporate strategy decides which business to be in. After that, each business must decide how to win customers from rivals. This is **competitive strategy** (एका बाजारात स्पर्धकावर मात करण्याचा मार्ग).
+
+### Meaning of competitive strategy (यशाचे सूत्र: ध्येय आणि ते गाठण्याची साधने)
+
+Every firm has a competitive strategy, even if it is not written. It is of two kinds:
+
+- **Explicit** (विचारपूर्वक ठरवून लिहिलेली): made through formal planning.
+- **Implicit** (न लिहिलेली, विभागांच्या कामातून आपोआप घडलेली): formed by the daily actions of departments.
+
+It answers two questions. What are our **goals** (ends)? Which **policies** (means) will take us there?
+
+### Formulation: Porter's wheel (मधोमध ध्येय, भोवती विभागांची धोरणे)
+
+```mermaid
+flowchart TD
+    H["Hub: goals"] --> S1["Products, target market"]
+    H --> S2["Marketing, sales"]
+    H --> S3["Manufacturing, purchase"]
+    H --> S4["Research"]
+    H --> S5["Finance, control"]
+    H --> S6["Workforce"]
+```
+
+*Figure: Wheel of competitive strategy; draw the goals in the centre and the policies as spokes (draw this in the exam)*
+
+If one spoke is weak, the wheel does not turn well. So all policies must support the same goal.
+
+Four factors set the limits of the strategy:
+
+| Internal factors | External factors |
+|---|---|
+| Strengths and weaknesses of the firm | Opportunities and threats in the industry |
+| Personal values of top managers | Expectations of society |
+
+*Table: Four factors in formulating competitive strategy*
+
+### Dimensions of competitive strategy (कंपनीची स्पर्धेची पद्धत ओळखण्याच्या बारा बाजू)
+
+A **dimension** (कंपनीची पद्धत ओळखायची एक बाजू) is one point on which a firm makes a choice.
+
+| No. | Dimension | Choice to be made | Illustration |
+|---|---|---|---|
+| 1 | Specialisation | Few products or many? | A shop sells only Paithani sarees |
+| 2 | Brand identification | Strong name or only low price? | Titan spends on building its brand |
+| 3 | Push or pull | Sell through dealers or through advertising? | Dealer discount (push); TV advertisement (pull) |
+| 4 | Channel selection | Own shop, retailer or online? | Tanishq uses its own branded stores |
+| 5 | Product quality | Basic or superior? | Economy and premium soaps |
+| 6 | Technological leadership | Lead or follow? | One firm launches first; another copies |
+| 7 | Vertical integration | Make or buy? | A dairy runs its own milk collection and shops |
+| 8 | Cost position | Lowest cost or not? | D-Mart keeps costs low |
+| 9 | Service | How much help after sale? | Maruti has a wide service network |
+| 10 | Pricing policy | Higher or lower than rivals? | Low-price and high-price phones |
+| 11 | Leverage | How much debt and fixed cost? | A firm grows with loans; another with own funds |
+| 12 | Relation with parent | How much support and control from the group? | A Tata company uses the Tata name |
+
+*Table: Twelve dimensions with illustrations (company examples are additions, not from the IGNOU book)*
+
+Three of these need a little explanation:
+
+1. **Push and pull.** In **push**, the firm persuades dealers to sell. In **pull**, advertising makes customers ask for the brand.
+2. **Vertical integration** (कच्चा माल ते विक्री, स्वतः किती कामे करायची). More integration gives control, but it needs more money.
+3. **Leverage** (कर्ज व स्थिर खर्च यांचे प्रमाण). High debt helps growth in good times, but it is risky in bad times.
+
+### Dimensions must fit together (एक बाजू बदलली की बाकीच्याही बदलतात)
+
+The dimensions are linked. The book says that a firm with a low price usually has a low-cost position. Its quality may not be the best. It may need more vertical integration to keep its cost low.
+
+*Illustration (hypothetical), two biscuit makers:*
+
+| Dimension | Firm A | Firm B |
+|---|---|---|
+| Price | Low | High |
+| Quality | Basic | Superior |
+| Channel | Village shops | Malls and online |
+| Brand spending | Small | Large |
+| Resulting strategy | Cost leadership | Differentiation |
+
+*Table: The same industry, two consistent strategies*
+
+If Firm A suddenly uses costly packing and mall stores, its low price will not cover the cost.
+
+### Testing the strategy
+
+Before using the strategy, the firm should check four points:
+
+1. **Internal consistency:** policies agree with goals and with each other.
+2. **Environmental fit:** opportunities are used and threats are handled.
+3. **Resource fit:** the firm has the money and skill.
+4. **Implementation:** managers can carry it out.
+
+### Conclusion
+
+Competitive strategy is a formula for winning in one market. The wheel shows how to build it, and the twelve dimensions show how to describe it. The best strategy is one in which all the choices support each other.
+
+> **मराठीत समजून घ्या:** गावात दोन चहावाले आहेत. एक स्टँडवर दहा रुपयांत झटपट चहा देतो; जागा साधी, गर्दी जास्त. दुसरा बसायला छान जागा, खास मसाला चहा आणि तीस रुपये दर ठेवतो. दोघेही चालतात, कारण प्रत्येकाचा भाव, दर्जा, जागा आणि ग्राहक एकमेकांशी जुळतात. दहा रुपयांत छान जागा देणारा मात्र तोट्यात जाईल. Dimensions म्हणजे अशा सगळ्या निवडी एकमेकांशी जुळवणे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी अर्थ आणि Porter चे चाक, मग बारा dimensions चा तक्ता असा क्रम ठेवा.
+> - सर्व बारा आठवत नसतील तर किमान आठ लिहा, पण प्रत्येकाला उदाहरण द्या; प्रश्न illustrations मागतो.
+> - Four factors आणि dimensions या दोन वेगळ्या गोष्टी आहेत; त्यांची गल्लत करू नका.
+
+*📘 Source: Block 3, Unit 8 "Competitive Strategy" — §8.2, §8.5*
+
+## Q8. What is diversification strategy? Explain the alternative routes to diversification. (नव्या प्रकारच्या व्यवसायात का आणि कोणत्या मार्गाने शिरायचे) [20 marks]
+
+> **In short:** Diversification means entering new lines of business, related or unrelated. A firm can do it by merger or acquisition, by strategic partnering, or by building it itself.
+
+### Introduction
+
+Every industry becomes mature one day. Then the firm cannot grow much by selling the same product. It may enter a different business. This is **diversification** (सध्याच्या व्यवसायापलीकडे नव्या व्यवसायात शिरणे). It is a growth strategy at the corporate level. It is also the most complex and risky one.
+
+### Types of diversification (जुळणारा व्यवसाय आणि पूर्ण वेगळा व्यवसाय)
+
+| Basis | Related, or concentric (जुना धंदा व नवा धंदा यांत दुवा असतो) | Unrelated, or conglomerate (जुन्या धंद्याशी काहीही संबंध नसलेला नवा धंदा) |
+|---|---|---|
+| Meaning | New business shares technology, production, channels or customers | New business has no link with the present one |
+| When suitable | Firm is strong, but its industry is unattractive | Industry is unattractive and the firm has no related skills |
+| Main gain | Synergy | Risk spread over many businesses |
+| Value created | Generally more | Generally less |
+| Example | Titan: watches to jewellery and eyewear | ITC: cigarettes to hotels and packaged foods |
+
+*Table: Two types of diversification*
+
+**Synergy** (एकत्र आल्याने होणारा जादा फायदा) means that two businesses together earn more than they would separately.
+
+### Why firms diversify (एकाच धंद्यावर अवलंबून न राहण्याची कारणे)
+
+1. To spread risk, like an investor who buys many shares.
+2. To share costs, brands and dealers.
+3. To make profit steady when one business is seasonal.
+4. To use surplus cash.
+5. To grow faster than the present industry allows.
+6. To get new technology or government incentives.
+
+### Alternative routes to diversification (नव्या व्यवसायात जाण्याचे मार्ग)
+
+```mermaid
+flowchart TD
+    D["Routes to diversification"] --> A["Merger or acquisition"]
+    D --> B["Joint venture"]
+    D --> C["Long-term contract"]
+    D --> E["Strategic alliance"]
+    D --> F["Internal development"]
+```
+
+*Figure: Routes to diversification; joint venture, contract and alliance are the three forms of strategic partnering (draw this in the exam)*
+
+#### 1. Mergers and acquisitions (कंपन्या एकत्र करणे किंवा विकत घेणे)
+
+- In a **merger** (दोन कंपन्या एक होतात, एकच उरते), firms combine through an exchange of shares, and only one remains.
+- In an **acquisition** (एका कंपनीने दुसरी कंपनी विकत घेणे), one firm buys another. If the management of the target resists, it is a **hostile takeover** (व्यवस्थापनाचा विरोध असताना कंपनी ताब्यात घेणे).
+- *Advantages:* fast entry, ready customers, trained staff.
+- *Disadvantages:* high price, and difficulty in joining two cultures.
+- *Example:* Tata Steel bought Corus and Hindalco bought Novelis, both in 2007. These show the acquisition route, although both deals were in related metal businesses.
+
+#### 2. Strategic partnering (दोन कंपन्यांनी ताकद एकत्र करून काम करणे)
+
+**(a) Joint venture** (भागीदारांनी मिळून काढलेली वेगळी कंपनी). The partners form a new, separate firm for a definite purpose. They share money, risk and profit. *Example:* Hero Honda was a joint venture from 1984 to 2011. A bicycle maker (Hero) entered motorcycles with Honda's technology.
+
+**(b) Long-term contract** (ठरावीक कामासाठी अनेक वर्षांचा कायदेशीर करार). It is common between a buyer and a supplier. It is easier to end than a joint venture.
+
+**(c) Strategic alliance** (नवी कंपनी न काढता एकमेकांना सहकार्य). Firms share skills or resources without a new company. They may still compete elsewhere. *Example (hypothetical):* a bank and an insurance company agree to sell insurance in the bank's branches.
+
+#### 3. Internal development (स्वतःच्या बळावर नवा व्यवसाय उभारणे)
+
+The book says there are three broad ways but describes only the two above. This is the usual third way. The firm builds the new business itself with its own people and money. It keeps full control and grows slowly. *Example:* Titan entered jewellery under the Tanishq name.
+
+### Comparison of routes
+
+| Route | Control | Speed | Risk |
+|---|---|---|---|
+| Merger or acquisition | Full | Fast | High cost, problems in joining |
+| Joint venture | Shared | Medium | Shared risk; partners may quarrel |
+| Long-term contract | Limited | Fast | Low; easy to end |
+| Strategic alliance | Shared, loose | Medium | Low to medium; partner may be a rival |
+| Internal development | Full | Slow | The whole risk is our own |
+
+*Table: Routes compared (summary for the exam; the book does not give this table)*
+
+### How to choose the route
+
+1. If speed is important and money is available, buy a company.
+2. If the skill or local knowledge is missing, take a partner.
+3. If the need is small or short, sign a contract.
+4. If the new business is close to our own skill, build it ourselves.
+
+In every case, the new business should support the objectives of the firm.
+
+### Conclusion
+
+Diversification opens new growth and spreads risk. Related diversification generally creates more value, because old strengths help the new business. The route should match the firm's money, skill, need for speed and wish for control.
+
+> **मराठीत समजून घ्या:** ऊस शेतकऱ्याला दुग्धव्यवसाय सुरू करायचा आहे. तो चालू गोठा विकत घेऊ शकतो; पटकन होते, पण महाग पडते. मित्रासोबत भागीदारीत गोठा काढू शकतो; धोका वाटला जातो, पण मतभेद होऊ शकतात. डेअरीशी दूध पुरवण्याचा करार करू शकतो. किंवा दोन गाईंपासून स्वतः सुरुवात करू शकतो. ध्येय एकच, मार्ग अनेक; खिसा आणि घाई पाहून मार्ग निवडायचा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचा मुख्य भाग "routes" आहे. Types ला अर्धे पान आणि routes ला दीड ते दोन पाने द्या.
+> - Joint venture मध्ये नवी कंपनी तयार होते, alliance मध्ये नाही. हा फरक लिहा.
+> - ITC चे hotels हे unrelated चे उदाहरण आहे; paperboards लिहू नका, कारण ते packaging शी जोडलेले आहेत.
+
+*📘 Source: Block 3, Unit 9 "Corporate Level Strategy" — §9.6–9.7*

@@ -1,520 +1,844 @@
-# MMPC-012: Strategic Management – Solved Question Paper (Term-End, June 2023)
+# MMPC-012: Strategic Management — Solved Paper, June 2023
 
-| | |
-|---|---|
-| **Programme** | MBA / MBA (Banking and Finance) |
-| **Course** | MMPC-012: Strategic Management |
-| **Term** | Term-End Examination, June 2023 |
-| **Time** | 3 Hours |
-| **Maximum Marks** | 100 |
-| **Instructions** | Attempt any five questions. All questions carry equal marks (20 each). |
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> Model answers based on the IGNOU MMPC-012 course material: Block 1 Introduction to Strategic Management, Block 2 Environmental Analysis, Block 3 Formulation of Strategy, Block 4 Strategy Implementation and Control. Where a figure in the course material is an image, it is redrawn here as a text diagram.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Features of strategy (concept of strategy) | 1 | Theory | 4 of 9 |
+| Q2 | Traits of an effective objective (strategic intent) | 2 | Theory | 6 of 9 |
+| Q3 | Analysing the external environment | 4 | Theory | 7 of 9 |
+| Q4 | Scenario planning | 5 | Theory | 3 of 9 |
+| Q5 (a) | Critical success factors | 6 | Short notes | 2 of 9 |
+| Q5 (b) | Cost leadership | 7 | Short notes | 4 of 9 |
+| Q6 | Differentiation strategy and its types | 7 | Theory | 2 of 9 |
+| Q7 | Harvest strategy in declining industries | 8 | Theory | 1 of 9 |
+| Q8 | Katz model and corporate culture | 10 | Theory | 1 of 9 |
 
-## Q1. Describe the different features of strategy giving examples.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper, as a long question or a short note. Q2 counts every question on vision, mission, objectives or core values. Q3 counts every question on the general environment and PESTLE.*
 
-**Meaning.**
-- The word comes from the Greek *strategos*: *stratos* (army) and *agos* (to lead). It began in the military and was later adapted to business.
-- **Strategy** is the grand design or overall plan an organisation chooses to move towards its objectives, using its resources in response to its environment. Without it, an organisation is "like a ship without a rudder".
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटी ५ मिनिटे तपासणीसाठी ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. Q1, Q2 आणि Q3 यांचे विषय इतर पेपरमध्येही अनेकदा आले आहेत, म्हणून ते आधी पाहा. Q5 मधील दोन्ही टिपा येत असतील तरच तो निवडा; प्रत्येक टिपेला साधारण १६ मिनिटे मिळतात.
 
-**Definitions:**
-- **Glueck:** *"Strategy is the unified, comprehensive and integrated plan that relates the strategic advantage of the organisation to the challenges of the environment and is designed to ensure that basic objectives of the enterprise are achieved through proper implementation."*
-- **Chandler** (strategy including objective setting): *"the determination of basic long-term goals and objectives of an enterprise and the adoption of courses of action and the allocation of resources necessary for carrying out these goals."*
-- **Michael Porter** (strategy excluding objective setting): *"creation of a unique and valued position involving a different set of activities"*. A strategically positioned firm performs different activities from rivals, or similar activities in different ways.
-- In simple terms, strategy is **management's plan for achieving its objectives**: evaluating alternative paths and choosing the best one.
+## Q1. Describe the different features of strategy giving examples. (व्यूहरचनेकडे पाहण्याच्या पाच नजरा आणि तिचे गुण) [20 marks]
 
-**Features of strategy: Mintzberg's 5 Ps**
-1. **Plan.** A consciously intended course of action for the future (the *intended* strategy). If it is realised it is a *deliberate* strategy; if not, an *unrealised* one. *Example:* a company's five-year plan to double its capacity.
-2. **Pattern.** Consistency in behaviour over time: the *realised* strategy, seen in past actions. *Example:* Apple's repeated premium, design-led product launches.
-3. **Position.** Locating the organisation in its environment, in a market or niche. *Example:* a fast-food chain placing particular products in specific markets; Maruti's positioning in the mass small-car segment.
-4. **Perspective.** The organisation's ingrained way of seeing the world, its vision and culture (internal). *Example:* Tata Group's values-driven perspective on business.
-5. **Ploy.** A specific manoeuvre to outwit competitors. *Example:* announcing a capacity expansion to deter entrants; price cuts before a rival's launch.
+> **In short:** Strategy is a plan, a pattern, a position, a perspective and a ploy. It looks to the future and joins the firm with its environment.
 
-**Other features and nature of strategy:**
-- **It links organisation and environment.** The two are inseparable; strategy responds to opportunities and threats in the light of strengths and weaknesses.
-- **It is like a mosaic.** It cannot be fully structured, programmed or routine; it deals with non-routine, novel problems.
-- **It is futuristic and long-term.** It is concerned with the future direction and long-run position of the firm.
-- **It combines content and process:** *what* the strategy is and *how* it is formed.
-- **It is formulated at different levels:** corporate, business and functional.
-- **It integrates concepts with analysis** for decision-making.
-- **It sets direction, focuses effort, defines the organisation and provides consistency** (Fig. 1.1).
-- **It is concerned with allocating resources** to achieve sustainable competitive advantage.
-- **It is flexible and dynamic,** and may be emergent, developing step by step. *Example:* a firm diversifying gradually rather than in one go.
+### Introduction
 
-**Strategy vs. policy and tactics.**
-- Strategy is a plan of action for achieving objectives under uncertainty. Policies are guides to thinking and decision-making.
-- Strategy is long-term and is set by top management. Tactics are short-term and operational ways of executing the strategy.
+The word strategy comes from the Greek word *strategos*. *Stratos* means army and *agos* means to lead. So strategy first meant the art of leading an army. Later, business borrowed the word, because firms also fight for markets and customers.
 
-**Example (overall).**
-- Reliance Jio's entry in 2016 shows all five Ps:
-  - a *plan* to build a 4G-only network;
-  - a *position* as the low-price data leader;
-  - a *ploy* of free introductory services;
-  - a *pattern* of aggressive pricing;
-  - a *perspective* of "digital India for all".
+### Meaning of strategy (ध्येयाकडे नेणारा मोठा मार्ग)
 
-*Source: Block 1, Unit 1 – Concept of Strategy (1.2 Meaning; 1.3 Features of Strategy; 1.5–1.6)*
+**Strategy** (आपली ताकद वापरून ध्येयापर्यंत जाण्याचा मोठा मार्ग) is management's plan for achieving its objectives. Two definitions are important:
 
----
+- **William Glueck:** strategy is a "unified, comprehensive and integrated plan". It joins the strengths of the firm with the challenges of its environment.
+- **Michael Porter:** strategy is the creation of a unique and valuable position, involving a different set of activities.
 
-## Q2. What are the different traits of an effective objective? Explain each of them giving examples.
+### Features of strategy: Mintzberg's 5 Ps (व्यूहरचना पाच प्रकारे पाहणे)
 
-**Meaning of objectives.**
-- **Objectives** are the specific, measurable results an organisation seeks to achieve in pursuit of its vision and mission.
-- They are the third element of strategic intent (vision → mission → objectives and goals), and they convert the mission into performance targets.
-- Objectives act as a **yardstick** for measuring performance, a source of **motivation**, a means of **pursuing the vision**, a way of **defining relationships** with stakeholders, and a **basis for decision-making**.
+Henry Mintzberg described strategy in five ways. Together they join the past, the present and the future.
 
-**Traits (characteristics) of an effective objective**
+```mermaid
+flowchart TD
+    S["Strategy: 5 Ps"] --> A["Plan"]
+    S --> B["Pattern"]
+    S --> C["Position"]
+    S --> D["Perspective"]
+    S --> E["Ploy"]
+```
 
-| Trait | Explanation | Example |
+*Figure: Mintzberg's 5 Ps of strategy (draw this in the exam)*
+
+**1. Plan** (पुढे काय करायचे ते आधी ठरवणे). The firm looks ahead and decides its future action. This is the **intended strategy** (कागदावर ठरवलेली, अजून न घडलेली). If it fully happens, it is a deliberate strategy.
+*Example (hypothetical):* a dairy plans to open twenty shops in three years.
+
+**2. Pattern** (वर्षानुवर्षे तशीच चालत आलेली पद्धत). The firm has acted in the same way again and again. This is the **realised strategy** (प्रत्यक्षात जे घडले ते), because it describes the past.
+*Example:* a firm that always sells premium products shows a pattern.
+
+**3. Position** (बाजारात आपण कोणती जागा पकडायची). The firm chooses its place in the market. Position looks outside, at customers and rivals.
+*Example:* a fast-food chain places particular products in particular markets.
+
+**4. Perspective** (संस्था स्वतःकडे व जगाकडे कशी पाहते). This is the culture, belief and "personality" of the firm. Perspective looks inside.
+*Example:* Amul sees itself as an organisation of farmers, so farmers come first in its decisions.
+
+**5. Ploy** (स्पर्धकाला चकवणारी हुशार चाल). This is a clever move to defeat a rival.
+*Example:* a firm announces a big new plant only to stop a rival from entering the market.
+
+| P | Looks at | Key word |
 |---|---|---|
-| 1. Specific and understandable | Stated clearly, so that everyone responsible knows exactly what is to be achieved. Vague words such as "maximise" or "improve" are avoided. | "Reduce customer complaints about late delivery", not "improve service". |
-| 2. Concrete and measurable (quantifiable) | Expressed in numbers wherever possible, so that achievement can be checked objectively. | "Increase market share from 14% to 20%." |
-| 3. Time-bound (time horizon) | Has a deadline. Objectives may be long-term (3–5 years) or short-term (annual), and short-term objectives support long-term ones. | "...within five years"; "reduce absenteeism below 10% within six months". |
-| 4. Attainable but challenging | Realistic given resources and environment, yet stretching enough to motivate. Unrealistic objectives demoralise; easy ones encourage complacency. | A 12% sales growth target where the market grows 8% and the firm has spare capacity. |
-| 5. Hierarchical | Arranged in a hierarchy: corporate objectives → business-unit objectives → functional and departmental objectives → individual targets. Each level supports the one above. | Corporate ROCE of 18% → plant cost-reduction target of 5% → supervisor's scrap target. |
-| 6. Multiple and balanced | A firm pursues several objectives at once: profitability, growth, market share, innovation, employee welfare, social responsibility. They must be balanced and prioritised. Drucker listed key areas: market standing, innovation, productivity, physical and financial resources, profitability, manager performance and development, worker performance and attitude, public responsibility. | Profit growth together with a CSR spending commitment. |
-| 7. Set within constraints | Framed with internal constraints (resources, capabilities) and external constraints (law, competition, government policy, stakeholder expectations) in mind. Glueck lists these among the factors in setting objectives, along with the values of top management and the firm's past objectives. | Pollution-reduction targets set within the norms of the pollution control board. |
-| 8. Consistent and flexible | Consistent with the mission and with each other, but open to revision if the environment changes significantly. | Revising an export target after a sharp change in exchange rates. |
-| 9. Accepted and owned | Understood and accepted by those responsible, often through participation (as in MBO), which increases commitment. | Sales targets agreed with regional managers. |
+| Plan | Future | Intended |
+| Pattern | Past | Realised |
+| Position | Market outside | Place |
+| Perspective | Firm inside | Vision and culture |
+| Ploy | Rival | Trick |
 
-These traits are often summarised by the acronym **SMART**: Specific, Measurable, Achievable, Relevant (consistent with the mission), Time-bound.
+*Table: The 5 Ps at a glance*
 
-**Examples of effective objectives by area** (from the course material):
-- *Marketing:* increase market share to 20% within five years.
-- *Human resources:* reduce absenteeism to below 10% within six months.
-- *Finance:* bring the average collection period down to 30 days.
-- *Production:* raise capacity utilisation to 85% by the end of the year.
+Sometimes a strategy is not fully planned. It takes shape in small steps. This is an **emergent strategy** (एक-एक पाऊल टाकत आपोआप घडत गेलेली).
 
-**Objectives vs. goals.** The course material contrasts the two:
-- objectives are usually specific, short-term, internally focused and quantitative;
-- goals are broad, long-term, externally focused and often qualitative.
+### Other features of strategy (व्यूहरचनेचे आणखी सहा गुण)
 
-Both must meet the traits above if they are to guide action.
+1. **It joins the firm and its environment.** The two cannot be separated. *Example:* when petrol prices rise, a vehicle maker thinks about electric models.
+2. **It is like a mosaic** (अनेक तुकडे जुळवून तयार होणारे चित्र). It cannot become a fixed daily routine, because every situation is new.
+3. **It is futuristic.** It deals with what will happen in the coming years.
+4. **It has content and process.** Content is *what* the strategy is. Process is *how* it is made and carried out.
+5. **It is made at three levels:** corporate, business and functional. *Example:* the Tata group's decision to buy Jaguar Land Rover was corporate. A Tata Motors advertising plan is functional.
+6. **It joins ideas with analysis.** Managers need both imagination and facts.
 
-**Conclusion.** An effective objective is specific, measurable, time-bound, attainable yet challenging, part of a consistent hierarchy, balanced across multiple areas, realistic about constraints and accepted by those who must achieve it. Such objectives turn vision and mission into action and give a clear basis for control.
+### What strategy does for a firm
 
-Source: Block 1, Unit 2 – Strategic Framework (2.3 Strategic Intent: Objectives and Goals – need, characteristics, areas, factors in objective setting)
+- It **sets direction**, so everyone knows where to go.
+- It **focuses effort**, so money and people are not wasted.
+- It **defines the organisation**, so people know what it stands for.
+- It **gives consistency** (निर्णयांत एकसारखेपणा), so decisions do not change every day.
 
----
+### Example that joins these features
 
-## Q3. How can one analyze the external environment? Describe the process of analyzing the external environment.
+**Reliance Industries** started with textiles. It then moved step by step into polyester, petrochemicals, oil refining, retail and, in 2016, Jio telecom. Its long line of growth steps shows a **pattern** and an **emergent** strategy. Jio's low-price 4G service shows a clear **position**. Its free introductory calls worked like a strong move against rivals.
 
-**Why analyse the external environment?**
-- The external environment is the set of forces outside the organisation that it cannot control but must respond to:
-  - the **general (macro) environment**: political, economic, socio-cultural, technological, legal and environmental (PESTLE) factors;
-  - the **industry and competitive environment**: competitors, buyers, suppliers, entrants, substitutes.
-- The forces overlap and are complex and uncertain. *Example:* the 1991 liberalisation, including the removal of MRTP restrictions on size, opened Indian markets to global competition and reshaped strategy in almost every industry.
-- Analysing the external environment reveals **opportunities** to exploit and **threats** to avoid. It is the "OT" half of SWOT.
+### Conclusion
 
-**How one can analyse it: tools**
+Strategy is much more than a written plan. It is also a pattern, a position, a perspective and a ploy. It looks to the future, connects the firm with its environment and gives one direction to all levels.
+
+> **मराठीत समजून घ्या:** गावातला मिठाईवाला दिवाळीची तयारी दोन महिने आधी ठरवतो; ही plan. तो दरवर्षी शुद्ध तुपाचीच मिठाई करतो; ही pattern. "घरगुती चवीची मिठाई" अशी त्याची बाजारात ओळख आहे; ही position. "भेसळ कधीच नाही" हा त्याचा विचार; ही perspective. शेजारी नवे दुकान उघडणार असे कळताच तो सवलत जाहीर करतो; ही ploy. एकाच धंद्यात व्यूहरचनेची ही पाचही रूपे दिसतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Mintzberg चे नाव आणि 5 Ps ची आकृती सुरुवातीलाच द्या.
+> - प्रत्येक P ला एक छोटे उदाहरण लिहा; प्रश्नात "giving examples" आहे.
+> - Pattern म्हणजे भूतकाळ आणि plan म्हणजे भविष्यकाळ; या दोघांची अदलाबदल करू नका.
+
+*📘 Source: Block 1, Unit 1 "Concept of Strategy" — §1.2–1.3*
+
+## Q2. What are the different traits of an effective objective? Explain each of them giving examples. (चांगले उद्दिष्ट कसे असावे, उदाहरणांसह) [20 marks]
+
+> **In short:** An effective objective is clear, measurable, time-bound and challenging but possible. It also fits the firm's hierarchy, its other objectives and its limits.
+
+### Introduction
+
+A mission says something broad, such as "We will give good service." But how good, and by when? Nobody can measure it. So the firm changes the mission into objectives. If the objectives are weak, even a great mission stays on paper.
+
+### Meaning of objectives (ठरावीक मुदतीत गाठायचे मोजता येणारे काम)
+
+**Objectives** are specific, usually measurable results that a firm wants in a fixed time. **Goals** (दूरवर गाठायची व्यापक इच्छा) are broader and long-term. Objectives are the small steps that lead to the goals.
+
+Objectives are needed because they:
+
+- act as a **yardstick** (काम किती झाले ते मोजण्याचे माप) of performance;
+- motivate people;
+- turn the long-term vision into short-term targets;
+- give a base for decisions at every level.
+
+### Traits of an effective objective (चांगल्या उद्दिष्टाचे सात गुण)
+
+```mermaid
+flowchart TD
+    O["Effective objective"] --> A["Hierarchy"]
+    O --> B["Multiplicity"]
+    O --> C["Time horizon"]
+    O --> D["Attainable yet challenging"]
+    O --> E["Understandable"]
+    O --> F["Concrete and measurable"]
+    O --> G["Within constraints"]
+```
+
+*Figure: Seven traits of an effective objective (draw this in the exam)*
+
+**1. Hierarchy** (वरच्या पातळीपासून खालपर्यंत जोडलेली उद्दिष्टे). Objectives run from the broad vision down to small targets for each level. Every lower objective must support the higher one.
+*Example:* Company: raise profit by 10 per cent. Factory: cut waste by 5 per cent. Machine worker: not more than two rejected parts a day.
+
+**2. Multiplicity** (एकापेक्षा जास्त उद्दिष्टांचा समतोल). No single objective covers all needs. A firm needs objectives for profit, customers, employees and society. The manager must balance them.
+*Example:* a sugar factory wants more profit, but also timely payment to farmers and less water pollution.
+
+**3. Time horizon** (काम कधीपर्यंत पूर्ण करायचे याची मुदत). Every objective needs a deadline. Without it, people keep postponing the work.
+*Example:* "Increase market share to 20 per cent **within five years**."
+
+**4. Attainable yet challenging** (गाठता येईल, पण मेहनत लागेल असे). A very easy target makes people lazy. An impossible target breaks their spirit. A good target stretches them.
+*Example:* sales grew 6 per cent last year. A target of 10 per cent is challenging. A target of 60 per cent is not realistic.
+
+**5. Understandable.** The words must be simple and clear. Vague words such as "improve" or "maximise" lead to wrong action.
+*Example:* "Answer every customer complaint in 24 hours" is clear. "Improve service" is not clear.
+
+**6. Concrete and measurable** (आकड्यांत मोजता येण्यासारखे). The objective should have a number. Then the firm can check the progress.
+*Example:* "Reduce **absenteeism** (कामगारांचे न सांगता गैरहजर राहणे) to below 10 per cent in six months."
+
+**7. Within constraints** (उपलब्ध साधने व नियम यांच्या मर्यादेत). A firm has limited money, people and machines. Laws and rivals also limit it. The objective must respect these limits.
+*Example:* a small firm with ₹5 lakh cannot plan to open fifty shops this year. Two shops are possible.
+
+The book's Figure 2.5 says the same in short words. An objective should be precise, clear, measurable, logical, practical, consistent with the mission, and should produce outcomes. Many managers remember these traits as **SMART**: specific, measurable, achievable, relevant and time-bound (not in the IGNOU book — addition).
+
+### Weak and effective objectives compared
+
+| Area | Weak objective | Effective objective |
+|---|---|---|
+| Marketing | Sell more | Increase total sales by 10 per cent a year |
+| Finance | Collect money faster | Reduce the collection period to 30 days by the end of the year |
+| Human resources | Improve attendance | Reduce absenteeism to below 10 per cent in six months |
+| Service | Give better service | Answer every complaint within 24 hours |
+
+*Table: How the traits change an objective*
+
+The right column has a clear action, a number and a deadline.
+
+### How to set such objectives
+
+William Glueck gives four things to consider:
+
+1. forces in the environment;
+2. real resources and power relations inside the firm;
+3. values of top executives;
+4. past objectives, because a firm cannot jump too far from its past.
+
+Peter Drucker adds that objectives are needed in eight key areas. These include market standing, innovation, productivity, profitability and public responsibility.
+
+### Example that joins all traits *(hypothetical)*
+
+Krushi Fresh Foods, a Pune dairy, sets this objective: "Raise daily milk collection by 15 per cent by 31 March, by adding 20 villages."
+
+It is clear, measurable and has a deadline. It is possible, because the dairy already works in nearby villages. It supports the goal of becoming a top dairy brand in the region. The dairy also has a quality objective, so more milk does not mean poor milk.
+
+### Conclusion
+
+An effective objective tells what to do, how much and by when. It is challenging but possible, and it fits with the other objectives of the firm. Such objectives turn the vision into daily work and make control easy.
+
+> **मराठीत समजून घ्या:** किराणा दुकानदार म्हणतो, "धंदा वाढवायचा आहे." हे उद्दिष्ट नाही, फक्त इच्छा आहे. तो म्हणतो, "सहा महिन्यांत रोजची विक्री दहा हजारांवरून बारा हजारांवर न्यायची." आता किती आणि कधीपर्यंत हे दोन्ही स्पष्ट झाले. लक्ष्य थोडे अवघड आहे, पण अशक्य नाही. दर आठवड्याला विक्री मोजून आपण पुढे जातो का मागे, हेही कळते. चांगले उद्दिष्ट असेच असते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सात traits ची आकृती काढा आणि प्रत्येकासमोर आकडा असलेले उदाहरण लिहा.
+> - Weak आणि effective objective चा तक्ता काढला की फरक लगेच दिसतो.
+> - फक्त SMART लिहून थांबू नका; hierarchy, multiplicity आणि constraints हे पुस्तकातील मुद्दे त्यात स्पष्ट येत नाहीत.
+
+*📘 Source: Block 1, Unit 2 "Strategic Framework" — §2.3*
+
+## Q3. How can one analyze the external environment? Describe the process of analyzing the external environment. (बाहेरची परिस्थिती कोणत्या साधनांनी आणि कोणत्या पायऱ्यांनी तपासायची) [20 marks]
+
+> **In short:** A firm studies outside forces with tools such as PESTLE. The process has three steps: scanning, assimilation and evaluation.
+
+### Introduction
+
+No firm can control the government, the economy or the weather. But it can watch them and prepare. This regular study of outside forces is called external analysis. It finds **opportunities** (बाहेरच्या बदलातून मिळणारा फायदा) and **threats** (बाहेरच्या बदलातून येणारा धोका) early.
+
+### Meaning of external environment (कंपनीच्या हाताबाहेरच्या गोष्टी)
+
+The **external environment** includes all outside forces that affect a firm. It has two layers:
+
+- **General or macro environment** (सर्व कंपन्यांना लागू असलेली मोठी परिस्थिती): political, economic, social, technological, legal and environmental forces.
+- **Industry environment:** customers, competitors, suppliers, new entrants and substitutes.
+
+One change does not affect all industries in the same way. For example, an ageing population helps medical services but may hurt schools and colleges. So each manager must ask, "What does this trend mean for **my** industry?"
+
+### How can one analyse it? The tools (तपासण्याची साधने)
 
 | Tool | What it does |
 |---|---|
-| PESTLE framework | Classifies macro forces into six categories and identifies trends in each |
-| Environmental scanning, monitoring, Delphi | Detects early signals of change 5–20 years ahead |
-| Scenario planning | Builds plausible alternative futures where uncertainty is high |
-| Porter's five forces, strategic groups | Analyse industry structure and competitors |
-| EFE matrix | Summarises and scores key external factors |
+| PESTLE | Sorts macro forces into six groups |
+| Porter's five forces | Studies pressure inside the industry |
+| Scenario planning | Prepares for several possible futures |
+| Delphi method | Collects the views of experts |
+| EFE matrix | Gives marks to the key outside factors |
 
-**Process of analysing the external environment (Unit 4.3)**
+*Table: Tools of external analysis*
 
+**PESTLE** is the most common tool. Its six groups are:
+
+- **Political:** stability, tax policy, trade rules.
+- **Economic:** income, inflation, interest rates.
+- **Social:** population, habits, education.
+- **Technological:** new machines, new methods, the internet.
+- **Legal:** labour, consumer and competition laws.
+- **Environmental:** climate, pollution, waste.
+
+### Process of analysing the external environment (तपासणीच्या तीन पायऱ्या)
+
+```mermaid
+flowchart LR
+    A["Environmental scanning"] --> B["Assimilation"]
+    B --> C["Evaluation"]
+    C --> D["Input to strategy"]
 ```
- STEP 1                    STEP 2                     STEP 3
- ENVIRONMENTAL   ------->  ASSIMILATION    -------->  EVALUATION
- SCANNING                  (interpret into            (list key, measurable
- (gather PESTLE data:      opportunities and          external factors;
-  internet, magazines,     threats)                   EFE matrix)
-  newspapers, reports)
-        ^                                                    |
-        +---------------- continuous feedback ---------------+
-```
 
-**Step 1: Environmental scanning.**
-- The organisation gathers information on political, economic, socio-cultural, technological, legal and environmental trends from the internet, magazines, newspapers, industry reports and government publications.
-- A **periodic scanning report** is prepared for the external audit.
-- Scanning tries to detect radical or path-breaking developments and their implications **5 to 20 years** ahead. Its purpose is to raise managers' awareness of developments that could create new opportunities or threats.
-- It is done by:
-  - systematically **monitoring** current events;
-  - **constructing scenarios**: plausible views of how the environment may develop, built around key drivers of change with high uncertainty, as in energy, transport and defence, where views of 10–15 years are needed;
-  - the **Delphi method**: building consensus among a panel of experts.
+*Figure: Three-step process of external analysis (draw this in the exam)*
 
-**Step 2: Assimilation.**
-- The information gathered is interpreted and **assessed in terms of the opportunities and threats** it creates for the organisation.
-- The same trend can be an opportunity for one industry and a threat for another. *Example from the course material:* an ageing population is an opportunity for medical services but a threat for schools.
-- Structural drivers of change (globalisation, technology, deregulation) are identified.
+**Step 1: Environmental scanning** (बाहेरच्या बदलांची माहिती गोळा करणे). The firm collects information on all PESTLE trends. Its sources are the internet, newspapers, magazines and reports. It can prepare a scanning report at fixed intervals.
 
-**Step 3: Evaluation.**
-- The **key external factors** are identified and listed, usually 10–20. They must be **important to the firm's long-term objectives** and **measurable**, using percentages, ratios and comparative figures wherever possible.
-- They are then evaluated, typically with the **External Factor Evaluation (EFE) matrix**:
-  1. List the key opportunities and threats.
-  2. Assign each a weight from 0.0 (not important) to 1.0 (very important), with the weights summing to 1.0. Weights are industry-based.
-  3. Rate the effectiveness of the firm's current response from 1 (poor) to 4 (superior). Ratings are firm-based.
-  4. Multiply weight by rating to get a weighted score.
-  5. Add the weighted scores to get the total.
+Scanning tries to see big changes early, sometimes 5 to 20 years ahead. The book gives three ways:
 
-**Illustrative EFE matrix** (hypothetical figures)
+1. **Monitor** current events regularly.
+2. **Build scenarios**, that is, believable pictures of the future.
+3. Use the **Delphi method** (तज्ज्ञांना फेऱ्यांत विचारून एकमत काढणे). A panel of experts answers in rounds until their views come close.
 
-| Key external factor | Weight | Rating | Weighted score |
+**Step 2: Assimilation** (माहिती जुळवून संधी-धोके ओळखणे). Raw information has no use by itself. The managers put it together and find its meaning. They separate the opportunities from the threats. They also look for **structural drivers of change** (उद्योगाची रचना व स्पर्धा पालटणारी मोजकी कारणे), such as globalisation and the internet.
+
+**Step 3: Evaluation** (सर्वांत महत्त्वाचे घटक निवडणे). The list may be very long, so the firm selects only the key factors. A key factor should:
+
+- matter for the long-term objectives;
+- be measurable, as far as possible.
+
+These factors then go into the **External Factor Evaluation (EFE) matrix** (संधी-धोक्यांना कंपनीने दिलेल्या प्रतिसादाचे गुणपत्रक).
+
+### How the EFE matrix is made
+
+1. List the key opportunities and threats.
+2. Give each a **weight** from 0.0 to 1.0. The total of all weights is 1.0.
+3. Give a **rating** from 1 (poor response) to 4 (excellent response).
+4. Multiply weight by rating.
+5. Add the scores. The average is 2.5.
+
+**Example (hypothetical): an electric scooter maker**
+
+| Key factor | Weight | Rating | Score |
 |---|---|---|---|
-| O1 Rising rural incomes | 0.20 | 3 | 0.60 |
-| O2 Growth of e-commerce | 0.15 | 2 | 0.30 |
-| O3 Government production-linked incentives | 0.15 | 4 | 0.60 |
-| O4 Export demand | 0.10 | 2 | 0.20 |
-| T1 Entry of foreign competitors | 0.15 | 3 | 0.45 |
-| T2 Raw material price volatility | 0.15 | 1 | 0.15 |
-| T3 Stricter pollution norms | 0.10 | 2 | 0.20 |
-| **Total** | **1.00** | | **2.50** |
+| Opportunity: high petrol price | 0.30 | 4 | 1.20 |
+| Opportunity: government support | 0.25 | 3 | 0.75 |
+| Threat: costly batteries | 0.25 | 2 | 0.50 |
+| Threat: many new rivals | 0.20 | 2 | 0.40 |
+| **Total** | **1.00** | | **2.85** |
 
-- The total weighted score ranges from 1.0 to 4.0, with an average of 2.5.
-- A score of 2.50 means the firm's response to its external environment is only average. It is weak on e-commerce and raw-material volatility, which need strategic attention.
+*Table: EFE matrix of an electric scooter maker*
 
-> Note on the course material: the EFE example in Exhibit 4 shows 0.15 × 4 = 0.65. The correct product is 0.60.
+The total is 2.85, which is above 2.5. So the firm responds to its environment better than average. But it must work on battery cost and rivals.
 
-**Conclusion.** External analysis is a continuous process of scanning, assimilating and evaluating environmental information. The resulting list of key, measurable opportunities and threats feeds directly into SWOT analysis and strategy formulation.
+### Points to remember while analysing
 
-Source: Block 2, Unit 4 – External Environment (4.2, 4.3 Process for Analysing the External Environment, 4.4, 4.6 PESTLE, 4.7 EFE Matrix); Unit 5 (5.5 Scenario Planning)
+- The process is **continuous**, because the environment never stops changing.
+- Forces overlap. After the 1991 reforms, economic policy, competition and technology changed together.
+- A global firm must study each country separately.
 
----
+### Conclusion
 
-## Q4. Explain the concept of scenario planning giving examples.
+External analysis turns a flood of news into a few useful facts. The firm scans, finds the meaning and selects the key factors. This helps it to use opportunities and prepare for threats before its rivals.
 
-**Meaning.**
-- **Scenarios** are *tools for ordering one's perceptions about alternative future environments in which today's decisions might be framed*.
-- They resemble a set of **stories** built around carefully constructed plots. Each story is a plausible picture of how the environment might develop, based on key drivers about which there is **high uncertainty**.
-- Unlike traditional forecasting, which extrapolates present trends, scenarios present **alternative images** of the future. They include qualitative views and the possibility of **sharp discontinuities**.
-- Royal Dutch Shell pioneered the technique and was better prepared for the 1973 oil shock.
+> **मराठीत समजून घ्या:** शेतकरी पेरणीआधी हवामानाचा अंदाज, बाजारभाव आणि सरकारी योजनांची माहिती गोळा करतो; ही पहिली पायरी. मग तो विचार करतो की यातून फायदा कुठे आणि धोका कुठे; ही दुसरी पायरी. शेवटी पाऊस आणि भाव या दोनच गोष्टी सर्वात महत्त्वाच्या म्हणून निवडतो; ही तिसरी पायरी. त्यानंतरच कोणते पीक घ्यायचे ते ठरते. कंपनीही बाहेरची परिस्थिती याच क्रमाने तपासते.
 
-**Role in competitive analysis:**
-1. **Challenges assumptions.** Decision-makers must question their broadest assumptions about how the world and their industry work, which reveals blind spots in competitor analysis.
-2. **Anticipates competitive moves and industry shifts.** Scenarios on competitors' moves, new entrants, substitutes, regulation and technology help a firm foresee changes in the five forces.
-3. **Common vocabulary.** It gives managers a shared basis for discussing complex and paradoxical conditions.
-4. **Early warning.** Recognising signals as one scenario begins to unfold lets the firm avoid surprises and act first.
-5. **Supports competitive intelligence:** describing the environment, forecasting developments, and deciding when a strategy is no longer viable.
+<!-- -->
 
-**Process (unit):**
-1. **Identify the issues:** the external factors that could affect the business.
-   - technology (new products, IT integration);
-   - political (deregulation, instability);
-   - economic (downturns, booms);
-   - competitive positioning (competitors' moves).
-2. **Classify the issues:** support each with evidence, and judge its **uncertainty** and **impact**.
-3. **Analyse and solve problems** using the **uncertainty-impact matrix (Fig. 5.2):**
-   - **D (high impact, low uncertainty):** the highest priority; act immediately.
-   - **B (high impact, high uncertainty):** high-risk issues; monitor closely.
-   - **C (low impact, low uncertainty):** use for long-term planning.
-   - **A (low impact, high uncertainty):** may be discarded.
-- Implementation works best through **company-wide involvement**, with a cross-functional team and incentives for participation.
+> **परीक्षेत लिहिताना:**
+>
+> - तीन पायऱ्यांची आकृती काढा: scanning, assimilation, evaluation.
+> - "How can one analyze" यासाठी साधनांचा तक्ता द्या आणि "process" यासाठी पायऱ्या लिहा; दोन्ही भाग वेगळे आहेत.
+> - EFE matrix मध्ये weights ची बेरीज 1.00 आली पाहिजे. पुस्तकात 0.15 × 4 = 0.65 छापले आहे; बरोबर उत्तर 0.60 आहे.
 
-**Contribution to long-term decisions in unpredictable markets:**
-1. **Robust and resilient strategies.** Decisions "pre-tested" against several futures are more likely to stand the test of time and create a distinct advantage.
-2. **"Rehearsing the future."** Contingency plans are ready, so the firm can adapt quickly when signals appear.
-3. **Long-horizon industries.** Energy, transport and defence need views 10–15 years ahead, covering raw materials, substitutes, consumption and geopolitics.
-4. **Innovation.** Scenarios spark new forms of value creation ("What new products might replace the traditional one?") and align the business with its vision.
-5. **Better thinking.** As the unit notes, the result is not a more accurate picture of tomorrow but **better thinking and an ongoing strategic conversation** about the future.
+*📘 Source: Block 2, Unit 4 "External Environment" — §4.2–4.3, §4.6–4.7*
 
-**Examples:**
-- An energy company builds scenarios for oil prices, carbon regulation and renewable costs, and decides on its portfolio mix.
-- Indian automakers (Tata Motors, Mahindra) used EV-adoption scenarios to invest early in electric platforms.
-- Banks used pandemic scenarios to plan digital capacity and loan moratoria.
+## Q4. Explain the concept of scenario planning giving examples. (असे झाले तर काय करू, याची आधीच तयारी) [20 marks]
 
-**Limitations:**
-- It is time-consuming and depends on the quality of judgement.
-- Scenarios may be too many or too vague.
-- Managers may pick the "comfortable" scenario.
-- It does not give a single forecast or decision rule.
+> **In short:** Scenario planning imagines several possible futures and prepares for each one. The firm is then not surprised when conditions change.
 
-**Conclusion.** In unpredictable markets, scenario planning turns uncertainty into structured strategic options. It complements PESTEL and five-forces analysis, and makes long-term decisions more adaptive.
+### Introduction
 
-*Source: Block 2, Unit 5 – Competitive Analysis (5.5 Scenario Planning; Competitive Intelligence); Unit 4 (4.3 Environmental Scanning)*
+Nobody can predict the next ten years exactly. A normal forecast takes today's trend and stretches it forward. It fails when something sudden happens, such as a war or a pandemic. Scenario planning is a better tool for such uncertain times.
 
----
+### Meaning of scenario planning (वेगवेगळ्या भविष्यांची आधीच तयारी)
 
-## Q5. Write short notes on the following: (a) Critical success factors (b) Cost leadership
+**Scenarios** (पुढे घडू शकेल अशा वेगवेगळ्या भविष्याच्या कथा) are tools for organising our thinking about different possible futures. They are like a set of stories with careful plots. **Scenario planning** means making such stories and checking today's decisions against each one.
 
-### (a) Critical Success Factors (CSFs)
+It is like "rehearsing the future". The aim is not a perfect forecast. The aim is better thinking and stronger decisions.
 
-**Meaning.**
-- Critical success factors are the few areas in which an organisation must perform well to succeed in its competitive environment. Poor results in these areas lead to declining performance, so the organisation must keep improving them.
-- CSFs, together with the value chain, are the two main frameworks for analysing an organisation's strengths and weaknesses.
+### Forecasting and scenario planning compared
 
-**Sources of CSFs (Unit 6.3):**
-1. **Industry characteristics.** Factors critical for all firms in an industry.
-   - Hospitality: excellent, customised service; wide presence; a good booking and reservation system.
-   - Airlines: fuel efficiency, load factor and an efficient reservation system.
-2. **Competitive position.** When a few large players dominate, their moves set the CSFs for everyone else.
-   - *Example:* pathology laboratories once competed on authentic, hygienic and scientific testing. When big chains introduced home sample collection and home delivery of reports, approachability and ease became new CSFs.
-3. **General environment.** Changes in the macro environment create CSFs.
-   - In a drought, an assured water supply becomes critical for tanneries.
-   - Stricter environmental norms make compliance with anti-pollution standards a CSF.
-4. **Internal developments.** Events inside the firm can create *temporary* CSFs.
-
-**Uses:**
-- CSFs focus management attention and resources on what matters most.
-- They form the rows of the **Competitive Profile Matrix**, in which firms are weighted and rated against rivals.
-- They are the basis of measures in the **Balanced Scorecard**.
-- *Example of CSFs for retailing* (from the unit's activity): low sales and administrative expenses, efficient distribution systems, a reputation for value, organisational culture, supplier relationships.
-
-*(Block 2, Unit 6 – 6.3 The Critical Success Factor; Unit 5 – 5.7 Competitive Profile Matrix)*
-
-### (b) Cost Leadership
-
-**Meaning.**
-- **Overall cost leadership** is one of Porter's three generic strategies; the others are differentiation and focus.
-- The firm aims to become the **lowest-cost producer in its industry** while keeping quality acceptable (close to parity with rivals). It serves a **broad market** of price-sensitive buyers.
-- Lower costs let it either charge lower prices and gain share, or charge industry-average prices and earn above-average margins.
-
-**Requirements (Porter):**
-- aggressive construction of efficient-scale facilities;
-- vigorous pursuit of cost reductions from experience;
-- tight cost and overhead control;
-- avoidance of marginal customer accounts;
-- cost minimisation in R&D, service, sales force and advertising.
-
-**Sources of cost advantage:**
-- economies of scale and the experience curve;
-- process technology and high capacity utilisation;
-- access to cheap inputs;
-- simplified product design;
-- an efficient value chain.
-
-**Why it works:** it gives protection against all five competitive forces.
-- Rivals: the leader still earns profits after rivals' profits have been competed away.
-- Buyers: they can push prices down only to the level of the next most efficient competitor.
-- Suppliers: the leader has more margin to absorb rising input costs.
-- Entrants: scale and cost act as barriers.
-- Substitutes: low prices keep substitutes unattractive.
-
-**Examples from the unit:** a detergent maker (the Nirma story) kept costs low through semi-manual production, a focus on selected urban markets, low-cost distribution and radio advertising. Other examples are D-Mart (everyday low prices) and IndiGo (a single aircraft type and high aircraft utilisation).
-
-**Risks:**
-- technological change that makes past investments obsolete;
-- imitation by rivals, and lower-cost foreign producers;
-- too much focus on cost, so that changing customer needs for quality or features are missed.
-
-*(Block 3, Unit 7 – 7.2 Role of Cost in Business Growth; 7.3 Overall Cost Leadership)*
-
-Source: Block 2, Unit 6 (6.3); Block 3, Unit 7 (7.2, 7.3)
-
----
-
-## Q6. Explain the concept of differentiation strategy and its different types. Support your answer with suitable examples.
-
-**Concept of differentiation strategy.**
-- **Differentiation** is one of Porter's three generic strategies.
-- The firm seeks to be **unique in its industry along dimensions that buyers value**, so that it can command a **premium price** greater than the extra cost of being unique. This is called *differentiation advantage*.
-- Customers differ in tastes, preferences and attitudes, so firms offer differentiated products. Most FMCG products – biscuits, soaps, toothpaste, edible oils – are differentiated.
-- Virtually any product can be differentiated. The greatest potential lies in complex products that are not bound by strict regulatory standards.
-- Success depends on understanding customer needs and on **creativity and innovation**, because differentiation exists only if the *customer perceives* something unique.
-- Differentiated products are harder to imitate than cost advantages, so differentiation can give a more lasting competitive advantage.
-
-**Why firms differentiate:**
-- to compete against rivals;
-- to create **entry barriers** for newcomers through a unique product and brand loyalty;
-- to reduce the threat from **substitutes**;
-- to develop a differentiation advantage (a premium price).
-
-**Types of differentiation (Unit 7.5)**
-
-**1. Tangible differentiation.**
-- Based on observable product and service characteristics: design, size, shape, colour, materials, performance, packaging, quality, reliability, delivery and complementary services.
-- Table 7.1 lists opportunities for uniqueness across activities:
-
-| Activity | Differentiation opportunity | Example |
+| Basis | Normal forecasting | Scenario planning |
 |---|---|---|
-| Purchasing | Quality of components and materials | Premium cotton in branded shirts |
-| Design | Aesthetic appeal, robust performance, ease of maintenance | Apple iPhone design |
-| Manufacturing | Minimisation of defects | Toyota's quality reputation |
-| Delivery | Speed and reliability in meeting promised delivery | Amazon Prime one-day delivery |
-| Human resource management | Training and motivation that improve customer service | Taj Hotels' service culture |
-| Technology | Responsiveness to the needs of specific customers | Customised software solutions |
-| Financial management | Stability of the organisation | Banks seen as safe |
-| Marketing | Product and company reputation built through advertising | Cadbury's brand campaigns |
-| Customer service | Pre-sales information to customers | Car showroom test drives and advice |
+| Number of futures | One | Several |
+| Method | Stretches present trends | Builds stories around uncertain factors |
+| Sudden changes | Mostly left out | Included |
+| Type of information | Mainly numbers | Numbers and opinions |
+| Result | One figure | Readiness for each case |
 
-**2. Intangible differentiation.**
-- Based on the customer's **psychology and perception**: image, brand, company reputation, customer preferences, status, exclusivity, trust.
-- It is most effective for **experience goods**, whose quality is judged after use – chocolates, coffee and soft drinks, where each brand has a unique taste and image.
-- It is less effective where quality cannot easily be judged even after use, such as medical services.
+*Table: Forecasting vs scenario planning*
 
-**Exhibit 1: components of differentiation**
+### Steps in scenario planning (प्रत्यक्ष कसे करायचे)
 
-| Tangible | Intangible |
+```mermaid
+flowchart LR
+    A["Identify issues"] --> B["Classify issues"]
+    B --> C["Analyse and solve"]
+    C --> D["Refine and implement"]
+```
+
+*Figure: Steps in scenario planning (draw this in the exam)*
+
+1. **Identify issues.** List the outside factors that can affect the firm. They may be technological, political, economic or competitive.
+2. **Classify issues.** Collect evidence for each issue. Then judge its **impact** (परिणाम किती मोठा) and **uncertainty** (घडेल की नाही याची अनिश्चितता).
+3. **Analyse and solve.** Put the issues on a display board. Employees study them, alone or in teams, and send ideas.
+4. **Refine and implement.** A **cross-functional team** (वेगवेगळ्या विभागांतील लोकांचा गट) improves the ideas and puts them into action.
+
+The whole company should take part. Incentives encourage employees to give ideas.
+
+### Impact and uncertainty matrix (कोणत्या मुद्द्याकडे आधी लक्ष द्यायचे)
+
+| | Low uncertainty | High uncertainty |
+|---|---|---|
+| **High impact** | **D:** top priority, act at once | **B:** high risk, watch closely |
+| **Low impact** | **C:** use in long-term planning | **A:** may be dropped |
+
+*Table: Classification of issues (draw this 2 × 2 grid in the exam)*
+
+### Benefits of scenario planning
+
+1. **It questions old beliefs.** Managers stop thinking that tomorrow will be like today.
+2. **It gives early warning.** People notice the first signs of a change.
+3. **It gives a common language.** Managers can discuss complex matters easily.
+4. **It makes strategy robust** (कोणत्याही परिस्थितीत टिकणारी). A decision tested against many futures is safer.
+5. **It brings new ideas.** People ask, "What new product may replace our old one?"
+
+**Limits:** it takes time, and it depends on the judgement of people. Too many scenarios can also confuse managers.
+
+### Examples
+
+**1. Energy company (from the book).** Energy projects run for many years. Scenario planning helps the company to:
+
+- link the energy situation with its vision;
+- think of new products that may replace the old ones;
+- understand early a new environment that it cannot avoid.
+
+**2. Royal Dutch Shell** (not in the IGNOU book — addition). Shell used scenarios in the early 1970s. So it was better prepared than most rivals when the oil shock came in 1973.
+
+**3. An electric scooter maker (hypothetical).** The firm prepares three stories for the next five years:
+
+| Scenario | What may happen | Plan of the firm |
+|---|---|---|
+| Fast growth | Batteries become cheap | Build a second plant |
+| Slow growth | Government support ends | Cut cost, sell a basic model |
+| New technology | A new type of battery comes | Do not depend on one supplier |
+
+*Table: Three scenarios for an electric scooter maker*
+
+The firm also decides which signs to watch, such as battery prices and government notices. When one story starts to come true, it already has a plan.
+
+### Where it is most useful
+
+It is most useful where money is invested for a long time and the future is unclear. Energy, transport and defence equipment are good examples. They need a view of 10 to 15 years.
+
+### Conclusion
+
+Scenario planning accepts that the future is uncertain. It prepares the firm for several futures instead of betting on one. So the firm reacts faster and its long-term decisions become safer.
+
+> **मराठीत समजून घ्या:** शेतकरी आधीच तीन शक्यता धरतो: पाऊस वेळेवर आला तर, उशिरा आला तर आणि फारच कमी झाला तर. प्रत्येकासाठी बियाणे, पाणी आणि पीक यांची वेगळी तयारी ठेवतो. यापैकी नक्की काय घडेल हे त्याला माहीत नाही. पण काहीही घडले तरी तो गोंधळत नाही. घरखर्च ठरवतानाही आपण "नोकरी गेली तर काय" याचा विचार करतो. कंपनीची scenario planning हीच सवय मोठ्या प्रमाणावर वापरते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Forecasting आणि scenario planning यांतील फरकाचा तक्ता आधी द्या.
+> - Impact-uncertainty ची चार कप्प्यांची आकृती काढा; D हा सर्वात आधी हाताळायचा कप्पा आहे.
+> - Scenario म्हणजे अचूक अंदाज असे लिहू नका; ती अनेक शक्यतांची तयारी आहे.
+
+*📘 Source: Block 2, Unit 5 "Competitive Analysis" — §5.5; Unit 4 "External Environment" — §4.3*
+
+## Q5. Write short notes on the following: (a) Critical success factors (b) Cost leadership (यशाच्या मोजक्या गोष्टी आणि सर्वात कमी खर्चाची पद्धत) [20 marks]
+
+> **In short:** Critical success factors are the few things a firm must do well. Cost leadership means having the lowest cost in the industry with acceptable quality.
+
+### (a) Critical success factors (जमल्या तर यश, चुकल्या तर घसरण अशा मोजक्या गोष्टी) — 10 marks
+
+#### Meaning
+
+**Critical success factors (CSFs)** are the few things a firm must do well to succeed in its competitive environment. Poor results on them lead to falling performance. A firm does hundreds of tasks, but only a few decide its success. CSFs and the value chain are the two common frameworks for judging strengths and weaknesses.
+
+#### Sources of CSFs (या गोष्टी कुठून सापडतात)
+
+```mermaid
+flowchart TD
+    C["Sources of CSFs"] --> A["Industry characteristics"]
+    C --> B["Competitive position"]
+    C --> D["General environment"]
+    C --> E["Internal developments"]
+```
+
+*Figure: Four sources of critical success factors (draw this in the exam)*
+
+1. **Industry characteristics** (त्या उद्योगाची खास गरज). Some factors matter for every firm in the industry.
+    - *Hotels:* personal service, wide presence, a good booking system.
+    - *Airlines:* fuel efficiency, **load factor** (विमानातील किती टक्के आसने भरली), a good reservation system.
+2. **Competitive position** (स्पर्धकांच्या तुलनेत आपली जागा). Moves of big firms create new CSFs for small firms. Earlier, pathology labs needed only accurate and clean testing. Then big labs started home sample collection. Now convenience is also a CSF.
+3. **General environment.** In a drought, assured water becomes a CSF for tanneries. Strict pollution rules make compliance a CSF.
+4. **Internal developments.** A new plant or a crisis inside the firm may create temporary CSFs.
+
+#### How to find them
+
+Managers ask one question: "If we fail in this, will the whole business fail?" If the answer is yes, it is a CSF. The list must be short, and each factor should have a simple measure.
+
+#### Uses
+
+- They tell managers where to give money and attention first.
+- They help to compare the firm with its rivals.
+- They become the base for measures in the Balanced Scorecard.
+
+#### Example *(hypothetical)*
+
+A mess near a college finds three CSFs: taste, cleanliness and food on time. It checks them every week. A new wall painting is nice, but it is not a CSF.
+
+**Conclusion:** CSFs save a firm from working hard on the wrong things. They must be reviewed, because they change with the industry and the environment.
+
+### (b) Cost leadership (दर्जा राखून सर्वांपेक्षा कमी खर्चात उत्पादन) — 10 marks
+
+#### Meaning
+
+**Overall cost leadership** is one of Porter's three generic strategies. The other two are differentiation and focus. The firm produces and delivers at a lower cost than all its rivals, but keeps acceptable quality. It can then sell at a lower price, or earn a higher margin at the same price. The strategy suits **price-sensitive** buyers (किमतीकडे पाहूनच खरेदी करणारे).
+
+#### Requirements according to Porter
+
+1. **Efficient large plants** that give **economies of scale** (जास्त उत्पादनामुळे प्रति नग खर्च कमी होणे).
+2. **Cost reduction from experience.** Workers learn, and waste falls.
+3. **Tight control** of cost and **overheads** (भाडे, वीज, कार्यालय असा वरचा खर्च).
+4. **Avoiding small customers** who cost more than they pay.
+5. **Low cost everywhere:** research, service, sales force and advertising.
+
+#### How it protects the firm
+
+| Force | Protection given by low cost |
 |---|---|
-| Design | Image |
-| Packaging | Brand |
-| Style | Company reputation |
-| Quality | Customer preferences |
+| Rivals | They cannot easily sell cheaper |
+| Buyers | They cannot push the price below the next best rival |
+| Suppliers | A higher margin absorbs their price rise |
+| New entrants | They face a cost barrier |
+| Substitutes | Low price keeps customers loyal |
 
-Tangible and intangible differentiation go hand in hand. An image is projected through packaging and style, and a brand must be backed by real quality.
+*Table: Cost leadership and the five forces*
 
-**Other bases of differentiation (examples):**
-- **Product features and performance:** Dyson vacuum cleaners.
-- **Service:** Maruti's extensive service network.
-- **Brand and image:** Titan's Tanishq (trust in purity), Royal Enfield's heritage.
-- **Innovation and technology:** Tesla, Asian Paints' colour solutions.
+It works best when products are almost alike and buyers compare prices, as in detergent, textiles or telecom.
 
-**Cost of differentiation.**
-- Differentiation usually adds cost: training, heavy advertising, skilled sales staff and more expensive materials.
-- Costs can be contained by coordinating value activities and by choosing *desired* features rather than simply *more* features.
-- Automobile makers offer many variants of one platform, balancing cost and differentiation.
+#### Drawbacks
 
-**Advantages:**
-- a premium price;
-- more units sold at the same price;
-- brand loyalty;
-- a sustained competitive advantage.
+- Rivals may copy the low-cost methods.
+- New technology can make old cost savings useless.
+- Firms from low-cost countries may sell even cheaper.
+- Buyers may start to value design or service more than price.
 
-**Disadvantages and risks:**
-- uniqueness that buyers do not value;
-- excessive differentiation that raises price above what buyers will pay;
-- imitation;
-- possible losses if the premium does not cover the cost.
+#### Example
 
-**Conclusion.**
-- Differentiation creates competitive advantage through uniqueness valued by customers. That uniqueness can be tangible (product, delivery, service) or intangible (brand, image, reputation), and the two work best together.
-- The firm must keep the cost of differentiation below the price premium it earns.
-- When the target is a narrow segment rather than the whole market, this becomes a **differentiation focus** strategy.
+**Nirma** sold detergent powder at a much lower price than the big brands of its time. Low-cost production and simple distribution made this possible. It won a very large number of price-sensitive buyers.
 
-Source: Block 3, Unit 7 – Business Level Strategies (7.4 Differentiation; 7.5 Types of Differentiation; 7.6 Cost of Differentiation; 7.7 Advantages and Disadvantages; 7.8 Focus)
+**Conclusion:** cost leadership is a strong and clear strategy. But the firm must keep cutting cost and must not ignore quality.
 
----
+> **मराठीत समजून घ्या:** खानावळ चालवणाऱ्या बाईंना चव, स्वच्छता आणि वेळेवर डबा या तीन गोष्टी जमल्याच पाहिजेत; त्या म्हणजे CSF. आता त्याच परिसरात दुसरी खानावळ सर्वात स्वस्त डबा देते. ती भाजी थेट मंडईतून मोठ्या प्रमाणात घेते, काही वाया घालवत नाही आणि एकाच वेळी शंभर डबे करते. म्हणून तिचा प्रत्येक डब्याचा खर्च कमी पडतो; हे cost leadership. पण चव बिघडली तर स्वस्त डबाही कोणी घेणार नाही.
 
-## Q7. How can 'Harvest Strategy' become a competitive strategy for declining industries? Explain.
+<!-- -->
 
-**Declining industries.**
-- A **declining industry** is one in which unit sales have fallen absolutely over a sustained period. It is not a temporary cyclical dip.
-- Causes include low economic growth, rapid cost inflation and rapid technological change that brings substitutes. Examples: film cameras, landline telephones, typewriters, CRT televisions, and to some extent printed newspapers.
-- Typical features: shrinking markets, trimmed product lines, little R&D, little promotion, and a falling number of competitors.
-- A deliberate **"end-game" strategy** is needed.
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही टिपांना सारखा वेळ द्या; प्रत्येकी साधारण १६ मिनिटे.
+> - CSF मध्ये चार स्रोत आणि प्रत्येकाचे उदाहरण लिहा: हॉटेल, विमान कंपनी, प्रयोगशाळा, चामडे उद्योग.
+> - Cost leadership म्हणजे फक्त कमी किंमत नव्हे, तर कमी खर्च. हा फरक स्पष्ट लिहा.
 
-**Harvest strategy: the accepted response to decline (Fig. 8.5)**
+*📘 Source: Block 2, Unit 6 "Internal Analysis" — §6.3; Block 3, Unit 7 "Business Level Strategies" — §7.2–7.3*
 
+## Q6. Explain the concept of differentiation strategy and its different types. Support your answer with suitable examples. (ग्राहक जादा पैसे देईल असे वेगळेपण कसे निर्माण करायचे) [20 marks]
+
+> **In short:** Differentiation means offering something unique that buyers value. It may be tangible, like design and quality, or intangible, like brand and trust.
+
+### Introduction
+
+Two shops sell tea on the same road. One sells at ₹10. The other sells at ₹20 and still has a queue. The second shop has a special taste and name. This is the power of differentiation. It is one of Michael Porter's three generic strategies, along with cost leadership and focus.
+
+### Concept of differentiation strategy (ग्राहकाला मोलाचे वाटेल असे काही वेगळे देणे)
+
+**Differentiation** means offering something that buyers see as unique and valuable. So they willingly pay a **premium price** (खास वस्तूसाठी आनंदाने दिलेली जास्त किंमत). The strategy succeeds only when the extra price is more than the extra cost.
+
+- It suits buyers who are **price-insensitive** (किमतीपेक्षा दर्जा व नाव पाहणारे).
+- It needs a deep understanding of customers, and creativity.
+- The buyer's opinion matters, not the firm's opinion. If the buyer does not see the difference, there is no differentiation.
+- It is often harder to copy than low cost, because the style and feel of a brand cannot be copied easily.
+
+### Why do firms differentiate?
+
+1. **To compete with rivals** without fighting only on price.
+2. **To create entry barriers** (नव्या कंपनीला बाजारात शिरू न देणाऱ्या गोष्टी). A strong brand keeps newcomers out.
+3. **To reduce the threat of substitutes.** Loyal buyers do not switch quickly.
+4. **To build a lasting advantage** through loyalty and a better price.
+
+### Types of differentiation (दिसणारे वेगळेपण व जाणवणारे वेगळेपण)
+
+```mermaid
+flowchart TD
+    D["Differentiation"] --> T["Tangible"]
+    D --> I["Intangible"]
+    T --> T1["Design, packaging"]
+    T --> T2["Style, quality"]
+    I --> I1["Image, brand"]
+    I --> I2["Reputation, preference"]
 ```
-  ABOLISH (STOP) NEW      GENERATE MAXIMUM       DIVEST / EXIT
-  INVESTMENT       ---->  CASH FLOW        ---->  (sell or close)   = HARVEST STRATEGY
-```
 
-**Harvest strategy** means managing a **controlled disinvestment** of the business to **maximise cash flow** in its final years, by taking advantage of its past strengths. The firm:
-1. **Stops or sharply cuts new investment** in capacity, R&D and advertising.
-2. **Generates maximum cash** by:
-   - reducing the number of models;
-   - cutting the number of distribution channels and dropping small customers;
-   - reducing service (delivery time, repair speed, sales assistance);
-   - raising prices where buyers have few alternatives;
-   - relying on brand goodwill built up in the past.
-3. **Divests** or closes the business once cash generation falls, ideally selling it while it still has value.
+*Figure: Types of differentiation (draw this in the exam)*
 
-**How harvesting becomes a competitive strategy in decline.** Harvesting is not passive withdrawal. It is a deliberate choice that uses the structure of the declining industry.
+**1. Tangible differentiation** (डोळ्यांना दिसणारा, हाताळता येणारा फरक). It is based on real and visible features of the product. The buyer can see, touch or measure them.
 
-1. **It cashes past strengths.** The firm has a residual brand, a customer base and depreciated assets, which allow good margins without fresh investment. The cash can be redeployed to growth businesses. This is the "cash cow" logic of portfolio analysis.
-2. **It fits the determinants of competition in decline.** Harvesting is attractive when:
-   - **uncertainty** about future demand is low, because everyone expects decline;
-   - the **pattern of decline** is slow and predictable, so cash can be milked over time;
-   - there are some **demand pockets** of loyal, price-insensitive buyers;
-   - the **reason for decline** is permanent (a substitute technology);
-   - **rivalry is not too volatile**, so no ruinous price war erodes the cash.
-3. **It matches the firm's position.** In Porter's matrix (Fig. 8.6) harvest is recommended for firms that cannot win the end game:
+- **Design:** good looks, strong performance, easy maintenance.
+- **Packaging:** a small sachet, or a box that is easy to store.
+- **Style:** colour, shape and size.
+- **Quality:** better materials and fewer defects.
 
-| Industry environment | Strong relative position | Weak relative position |
+*Example:* a mobile phone with a better camera and a longer battery life.
+
+**2. Intangible differentiation** (मनाला जाणवणारा फरक: नाव, विश्वास). It is based on what the customer feels.
+
+- **Image** (लोकांच्या मनातील चित्र): what people think when they hear the name.
+- **Brand:** a name that people remember and ask for.
+- **Company reputation:** years of honest dealing.
+- **Customer preference:** personal liking for a taste or style.
+
+*Example:* people buy a favourite brand of chocolate because they like its taste and feeling. It works best where buyers can judge quality after one use. It works less well for medical services, where quality is hard to judge even after use.
+
+| Basis | Tangible | Intangible |
 |---|---|---|
-| Hospitable decline (low uncertainty, low exit barriers) | Leadership or Niche | **Harvest** or Quick divestment |
-| Inhospitable decline (high exit barriers, volatile rivalry) | Niche or **Harvest** | Quick divestment |
+| Based on | Product features | Feelings and trust |
+| Can be seen | Yes | No |
+| Copying | Easier | Harder |
+| Example | Design, packaging | Brand, reputation |
 
-4. **It compares well with the alternatives (Table 8.1):**
+*Table: Tangible and intangible differentiation*
 
-| Basis | Leadership | Niche | **Harvest** | Quick divestment |
-|---|---|---|---|---|
-| Nature | Become the leader in market share | Defend a strong position in a segment | Use strengths; controlled disinvestment | Liquidate the investment early |
-| Investment | Aggressive | Moderate | **Abolished** | Liquidated quickly |
-| Market position | Strong | Strong | **Weak** | Weak |
-| Demand position | High | Stable | **Past strengths cashed** | Buyer in bargaining position |
-| Impact of exit barriers | Low | Low | **High** | High |
+The two types go hand in hand. An image lasts only when real quality stands behind it.
 
-   - Where **exit barriers are high** (specialised assets, labour commitments, emotional attachment), a quick exit is costly. Harvesting lets the firm recover value gradually.
-   - Harvesting gives better returns than fighting for leadership from a weak position.
+### Where can a firm create a difference?
 
-**Conditions and risks:**
-- Harvesting needs some genuine strengths (brand, loyal customers). Without them, cuts in quality and service cause sales to collapse faster.
-- It is hard to manage: employee morale falls; customers and suppliers may defect once they sense withdrawal; competitors may attack.
-- Price wars and rival volatility can destroy the cash being harvested.
-- Managers must be honest about the end goal and set a timetable for eventual divestment.
+- **Purchasing:** better raw materials.
+- **Manufacturing:** fewer defects.
+- **Delivery:** fast and reliable.
+- **Training:** polite and skilled staff.
+- **Customer service:** correct information before sale.
 
-**Examples:**
-- Kodak continued to harvest film products while shifting focus elsewhere.
-- Firms making landline telephones, typewriter ribbons or carbon paper have harvested residual demand.
-- Many legacy FMCG brands are kept on minimal support while cash is redirected to growth brands.
+### Examples from India
 
-**Conclusion.** In a declining industry, a firm without a strong position cannot profitably fight for leadership. Harvesting – stopping investment, maximising cash flow, then divesting – turns its past strengths into cash before exit. It is most effective when decline is predictable, some demand pockets remain, exit barriers make quick divestment costly, and rivalry is manageable.
+1. **Tanishq**, a Titan brand, built its name on trust in the purity of gold and on design. It uses both types: design is tangible, trust is intangible.
+2. **Fabindia** sells hand-made, craft-based clothing. Its style is different from factory-made clothes. It serves a smaller group, so this is differentiation with focus.
+3. **Cars:** makers build many variants on one platform. Only the features differ. So the buyer gets a choice at a small extra cost.
 
-Source: Block 3, Unit 8 – Competitive Strategy (8.8 Declining Industries and Competitive Strategy: Model for Harvest Strategy, Determinants of Competition in Decline, Table 8.1, Fig. 8.6)
+### Advantages and disadvantages
 
----
+| Advantages | Disadvantages |
+|---|---|
+| Premium price | Buyers may not value the difference |
+| More units sold | Too many features raise cost |
+| Brand loyalty (ग्राहक पुन्हा पुन्हा तेच नाव घेणे) | Loss, if extra cost is more than extra price |
+| Lasting advantage | Rivals may copy visible features |
 
-## Q8. Describe the Katz Model – Skills of an effective manager with respect to corporate culture.
+*Table: Both sides of differentiation*
 
-**Corporate culture and leadership.**
-- **Corporate culture** is the set of values and beliefs accepted and practised by all employees of an organisation.
-- When employees are strongly committed to the organisation, its culture is **strong**. A strong culture is hard to build, and depends largely on how leaders handle their people.
-- A strategy succeeds only if it **matches the culture**. Leaders therefore shape culture through how they manage people.
-- "Managerial effectiveness" is the management term for leadership, and it applies at all levels: junior, middle and senior.
+### Conclusion
 
-**The Katz Model: skills of an effective manager (Fig. 10.3)**
-- Robert L. Katz ("Skills of an Effective Administrator", *Harvard Business Review*, 1955) identified three basic skills that every manager needs:
-  1. **Technical skill.** Knowledge and proficiency in specific methods, processes and tools: accounting, engineering, operating a system. It is about working with *things*.
-  2. **Human (human relations) skill.** The ability to work with, understand, motivate and communicate with people, individually and in groups. It is about working with *people*.
-  3. **Conceptual skill.** The ability to see the organisation as a whole, understand how its parts depend on each other and relate to the environment, and think strategically. It is about working with *ideas*.
-- The model shows the **relative importance of these skills at different levels of management**:
+Differentiation takes a firm out of a price war. Tangible features attract the buyer, and intangible trust keeps the buyer. The firm must choose a difference that customers really want, and keep its cost under control.
 
+> **मराठीत समजून घ्या:** साडी घेताना आपण कापड, रंग आणि नक्षी पाहतो; हे डोळ्यांना दिसणारे वेगळेपण. पण "हे दुकान जुने आणि विश्वासाचे आहे" ही भावना म्हणजे मनाला जाणवणारे वेगळेपण. दोन्ही असतील तर ग्राहक थोडे जास्त पैसे द्यायला तयार होतो. मात्र ग्राहकाला नको असलेली सजावट करून किंमत वाढवली तर तो दुसरीकडे जातो. म्हणून आधी ग्राहकाला काय मोलाचे वाटते ते शोधावे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Tangible आणि intangible या दोन प्रकारांची आकृती काढा.
+> - प्रत्येक प्रकाराचे चार घटक लिहा: design, packaging, style, quality आणि image, brand, reputation, preference.
+> - Premium price हा जादा खर्चापेक्षा जास्त हवा, हे वाक्य नक्की लिहा.
+
+*📘 Source: Block 3, Unit 7 "Business Level Strategies" — §7.4–7.7*
+
+## Q7. How can 'Harvest Strategy' become a competitive strategy for declining industries? Explain. (घटत्या उद्योगात नवा पैसा न घालता उरलेली कमाई कशी काढायची) [20 marks]
+
+> **In short:** In a declining industry, a firm can stop new investment, take out maximum cash and finally sell the business. This planned exit is the harvest strategy.
+
+### Introduction
+
+Every industry does not grow for ever. Film cameras and landline phones were once common. Mobile phones and digital cameras took their place. A firm in such an industry should not simply wait and lose money. It needs an **end-game strategy** (उद्योग संपत असताना काय करायचे याची योजना).
+
+### Meaning of a declining industry (विक्री कायम घटत जाणारे उद्योग)
+
+A **declining industry** is one whose unit sales have fallen in absolute terms for a long period. It is not a short fall for one bad year.
+
+- **Causes:** low economic growth, fast rise in costs, and new technology.
+- **Signs:** a smaller market, fewer products, little research, little promotion and fewer competitors.
+
+### Meaning of harvest strategy (पीक काढून घेण्यासारखी शेवटची कमाई)
+
+**Harvest strategy** (गुंतवणूक थांबवा, रोख काढा, मग विकून टाका) means managing a **controlled disinvestment** (पैसा हळूहळू व ठरवून बाहेर काढणे). The firm uses its past strengths to get the most cash. It has three steps:
+
+```mermaid
+flowchart LR
+    A["Stop new investment"] --> B["Generate maximum cash flow"]
+    B --> C["Divest the business"]
 ```
- Top (senior)   | Conceptual ########## | Human ############ | Tech ###
- Middle         | Conceptual ######     | Human ############ | Tech ######
- Junior (first) | Conceptual ###        | Human ############ | Tech ##########
-                  (rises with level)      (large at ALL levels) (falls with level)
+
+*Figure: Model of the harvest strategy (draw this in the exam)*
+
+1. **Stop new investment.** No new machines, very little research and very little advertising.
+2. **Generate maximum cash flow** (व्यवसायातून जास्तीत जास्त रोख काढणे). Drop weak products and small, costly customers. Cut overheads. Raise prices slowly where customers are loyal.
+3. **Divest.** Sell or close the business before its value becomes zero.
+
+### How does harvest become a competitive strategy? (माघार घेणे हीसुद्धा चाल कशी ठरते)
+
+Harvest looks like giving up. But when it is planned well, it gives an advantage:
+
+1. **It uses past strengths.** Old customers still trust the brand. They keep buying even without advertising.
+2. **It turns old assets into cash.** Machines are already paid for, so running costs are low.
+3. **It frees money for growth.** The cash goes to a new and growing business. Rivals who keep investing in the old industry waste their money.
+4. **It avoids price wars.** A harvesting firm does not fight for market share.
+5. **It uses the remaining demand.** **Pockets of demand** (अजूनही मागणी टिकून असलेले छोटे गट) still give profit.
+6. **It allows a timely exit.** The firm chooses the time to sell. It is not forced to sell when nobody wants to buy.
+
+### When should a firm harvest?
+
+The decision depends on the firm's strength and on the industry.
+
+| Industry | Strong firm | Weak firm |
+|---|---|---|
+| **Hospitable decline** (शांतपणे घटणारा, बाहेर पडणे सोपे) | Leadership or niche | Harvest or quick divestment |
+| **Inhospitable decline** (भांडत घटणारा, बाहेर पडणे अवघड) | Niche or harvest | Quick divestment |
+
+*Table: Strategic choice in decline (draw this 2 × 2 grid in the exam)*
+
+So harvest suits a weak firm in a calm decline. It also suits a strong firm in a hostile decline.
+
+### Harvest and the other three alternatives
+
+| Alternative | Main idea | Investment |
+|---|---|---|
+| Leadership | Become the largest remaining firm | High |
+| Niche | Serve one strong segment | Moderate |
+| Harvest | Take out cash, step by step | Stopped |
+| Quick divestment | Sell early | None |
+
+*Table: Four strategies for a declining industry*
+
+### Problems to watch
+
+- **Exit barriers** (धंदा बंद करू न देणाऱ्या अडचणी): special machines that nobody buys, dues of workers, emotional ties and government pressure.
+- **Morale.** Good employees may leave when investment stops.
+- **Loss of customers.** They leave quickly if quality falls too much.
+- **Wrong timing.** If demand returns, the firm has already lost its place.
+
+### Example *(hypothetical)*
+
+Kirti Films in Pune makes chemicals for photo printing. People now print fewer photos.
+
+1. It stops buying new machines and stops advertising.
+2. It drops ten slow products and keeps the three best ones.
+3. It serves only old studios that still need the chemicals, at a slightly higher price.
+4. It uses the cash to start a new business in packaging inks.
+5. After three years, it sells the old unit to a small local maker.
+
+The old business did not die with a loss. It paid for the new one.
+
+### Conclusion
+
+Harvest is not a defeat. It is a planned way to take full value from a dying business. It becomes a competitive strategy when the firm chooses the right time, keeps its loyal customers and moves the cash to a better business.
+
+> **मराठीत समजून घ्या:** गावात जुनी टंकलेखन संस्था आहे. संगणक आल्यावर विद्यार्थी कमी झाले. मालक नवी यंत्रे घेत नाही, जाहिरात बंद करतो आणि आहे त्या यंत्रांवर सरकारी परीक्षेचे वर्ग चालवतो. त्यातून मिळालेल्या पैशातून तो संगणक वर्ग सुरू करतो. शेवटी जुनी यंत्रे विकून टाकतो. तोटा होईपर्यंत थांबण्यापेक्षा वेळेवर उरलेली कमाई काढणे शहाणपणाचे; हीच harvest strategy.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - तीन पायऱ्यांची आकृती काढा: stop investment, maximum cash flow, divest.
+> - "How can … become a competitive strategy" हा प्रश्नाचा मुख्य भाग आहे; त्याची किमान चार कारणे लिहा.
+> - Harvest आणि quick divestment एक नाहीत. पहिल्यात हळूहळू रोख काढतात, दुसऱ्यात लगेच विकतात.
+
+*📘 Source: Block 3, Unit 8 "Competitive Strategy" — §8.8*
+
+## Q8. Describe the Katz Model-Skills of an effective manager with respect to corporate culture. (चांगल्या व्यवस्थापकाची तीन कौशल्ये आणि त्यांचा संस्थेच्या संस्कृतीशी संबंध) [20 marks]
+
+> **In short:** Katz says a manager needs technical, human and conceptual skills. Human skill matters at every level, because it builds a strong corporate culture.
+
+### Introduction
+
+A strategy is carried out by people. If people do not support it, even a good strategy fails. So a manager needs more than knowledge of machines and accounts. Robert Katz explained which skills make a manager effective.
+
+### Meaning of corporate culture (सर्वांनी स्वीकारलेली व रोज पाळलेली मूल्ये)
+
+**Corporate culture** is the set of values and beliefs that all employees accept and practise.
+
+- **Strong culture:** employees are deeply committed to the organisation.
+- **Weak culture:** employees are not committed. They work only for the salary.
+
+A strong culture is not easy to build. It depends mostly on how managers treat people. Culture must also match the strategy. Otherwise it quietly blocks the strategy.
+
+### Katz model: three skills of an effective manager (व्यवस्थापकाला लागणारी तीन कौशल्ये)
+
+```mermaid
+flowchart TD
+    K["Katz model"] --> T["Technical skill"]
+    K --> H["Human relations skill"]
+    K --> C["Conceptual skill"]
 ```
 
-| Level | Technical | Human relations | Conceptual |
+*Figure: Three skills in the Katz model (draw this in the exam)*
+
+1. **Technical skill** (कामाचे व साधनांचे प्रत्यक्ष ज्ञान). It means knowing the work, its methods and its tools. *Example:* a factory supervisor knows how to set a machine. It matters most at the junior level.
+2. **Human relations skill** (माणसे समजून घेऊन त्यांच्याकडून काम करून घेणे). It means working with people and through people. *Example:* a branch manager settles a quarrel between two clerks. It is needed at every level.
+3. **Conceptual skill** (संस्थेचे पूर्ण चित्र पाहून पुढचा विचार करणे). It means seeing the organisation as a whole and thinking ahead. *Example:* a director sees how online sales will change the shops. It matters most at the top level.
+
+| Level | Technical | Human | Conceptual |
 |---|---|---|---|
-| Junior / supervisory | High | **High** | Low |
-| Middle | Moderate | **High** | Moderate |
-| Senior / top | Low | **High** | High |
+| Junior | High | High | Low |
+| Middle | Medium | High | Medium |
+| Senior | Low | High | High |
 
-- **Key message of the course material:** although the original design has been slightly modified, **human relations skill is consistently the biggest component at all levels**.
-- Technical skill matters most at the bottom, and conceptual skill grows in importance towards the top. But handling people is central everywhere. This is why culture-building is a leadership task at every level.
+*Table: Mix of skills at each level*
 
-**Applying the human relations skill to build corporate culture**
+The book adds one important point. Human relations skill is the **biggest part at all levels**: junior, middle and senior.
 
-**1. Three directions of handling people.**
-- **Downwards:** building one's own team into an effective, cohesive, motivated group.
-- **Laterally:** winning the support and co-operation of colleagues over whom the leader has no authority, but who have an important functional relationship with the leader's group.
-- **Upwards:** a purposeful, constructive and harmonious relationship with the boss.
+### Link between the three skills and corporate culture (ही कौशल्ये संस्कृती कशी घडवतात)
 
-**2. Understanding human nature.** People who are convinced the leader knows them and genuinely cares about them will do anything for that leader. Knowing people takes time, attention and real interest.
+- **Technical skill** builds respect. People follow a manager who knows the work. This supports a culture of quality.
+- **Human skill** builds trust. People feel valued, so they accept the values of the firm.
+- **Conceptual skill** builds direction. The manager explains the vision and shows why the culture must change.
 
-**3. Communication.**
-- *Expression:* a vehicle for building trust. Only about 30% of it is verbal; about 70% is body language – the eyes, the tone, sincerity. Spontaneity and sincerity matter more than command of language.
-- *Listening:* hearing, comprehending and remembering, with warmth. It makes people feel valued as individuals and builds trust.
-- Effective communication is described as roughly 50% listening, 25% speaking, 15% reading and 10% writing.
+### Human skill in practice (माणसे सांभाळण्याच्या पद्धती)
 
-**4. Handling people who work for the leader.** Practices that create a positive culture:
-- **Self-control:** a leader must discipline himself or herself before controlling or inspiring others.
-- **Success and failure:** give credit to the team for success; take responsibility for failure.
-- **Setting targets:** let people set their own targets; they often exceed them.
-- **Correcting mistakes:** preserve self-respect ("this is not expected of a person of your calibre").
-- **"We", not "you":** the leader presents himself or herself as part of the team.
-- **Accessibility:** set aside time and place to meet people; stand by them during illness and tragedy.
-- **Anger:** do not lose your temper; uphold people's dignity in front of others.
-- **Recognition:** "praise in public, reprimand in private". This creates a culture in which people work beyond the call of duty.
-- **Firmness:** shirkers must be dealt with strictly. Tolerating them in the name of being humane damages the culture.
+**1. Handle people in three directions:**
 
-**5. Ethics and values.** A strong culture rests on strong ethics and values. Leaders who model integrity, and avoid short-cuts, create long-term trust (Unit 10.8).
+- *downwards:* build your own team into a united group;
+- *sideways:* win the support of colleagues who are not under you;
+- *upwards:* keep a constructive relation with your boss.
 
-**Illustration.** The Tata group's culture of trust and its employee-centric leadership (for example, Taj Hotels staff protecting guests during the 2008 Mumbai attacks) is often cited as the result of leaders with strong human-relations and value-based leadership skills.
+**2. Communicate well.** Many relations break because communication breaks. It needs two skills:
 
-**Conclusion.** The Katz model shows that managers need technical, human and conceptual skills in different proportions at different levels. Human relations skill dominates at every level. Since corporate culture is built through the way leaders handle people – downwards, laterally and upwards – this skill is the key to creating a strong culture that supports strategy implementation.
+- **Expression** (मनापासून व स्पष्ट सांगणे): honest words, correct tone and body language.
+- **Listening** (पूर्ण लक्ष देऊन ऐकणे): hearing, understanding and remembering. The book says that listening is about half of effective communication.
 
-Source: Block 4, Unit 10 – Implementation: Behavioural Dimensions (10.4–10.6 Leadership; 10.7 Corporate Culture – Katz Model, Fig. 10.3; 10.8 Ethics and Values). Fig. 10.3 is an image in the course material; the three skills are from Katz (1955).
+**3. Behave in a way that others can follow:**
 
----
+- control yourself before you control others;
+- give the team credit for success, and take the blame for failure;
+- let people help in setting their own targets;
+- say "we", not "you";
+- praise in public, but correct in private;
+- be available when someone is in trouble.
+
+These habits spread from the manager to the team. After some time they become the culture.
+
+But caring does not mean being weak. A manager must be strict with people who avoid work again and again. Otherwise the honest workers lose heart.
+
+### Example *(hypothetical)*
+
+Sahyadri Agro Foods in Pune starts selling online. The old salesmen fear for their jobs. The managing director uses all three skills:
+
+1. **Conceptual:** he sees that online sales will grow, and he explains this future clearly.
+2. **Human:** he meets the salesmen, listens to their worries and promises training.
+3. **Technical:** he understands the order software well enough to answer their questions.
+
+The salesmen learn the new system and stay with the firm. "We learn together" slowly becomes part of the culture.
+
+### Limits of the model
+
+- Real managers do not fit neatly into three levels. In a small firm, one owner needs all three skills every day.
+- The model names the skills, but skills must still be learned through training and practice.
+
+### Conclusion
+
+Katz shows that a manager needs technical, human and conceptual skills, in a different mix at each level. Human skill stays important everywhere. It creates trust, and trust creates a strong culture that helps the strategy to succeed.
+
+> **मराठीत समजून घ्या:** घरातील मोठ्या लग्नाचा विचार करा. स्वयंपाक येणारी आत्या म्हणजे तांत्रिक कौशल्य. सगळ्या नातेवाइकांना सांभाळून घेणारा काका म्हणजे माणसे जोडण्याचे कौशल्य. पूर्ण कार्यक्रमाचे चित्र डोळ्यांपुढे ठेवणारे आजोबा म्हणजे दूरदृष्टी. पण तिघांनाही माणसांशी नीट बोलावेच लागते; नाहीतर कार्य बिघडते. कंपनीतही प्रत्येक पातळीवर हेच कौशल्य लागते, आणि त्यातूनच "आपली माणसे" ही संस्कृती तयार होते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - तीन कौशल्ये आणि तीन पातळ्या यांचा तक्ता काढा.
+> - प्रश्नात "with respect to corporate culture" आहे; फक्त तीन कौशल्ये लिहून थांबू नका, संस्कृतीशी संबंध सांगा.
+> - Human relations skill सर्व पातळ्यांवर सर्वात मोठे आहे, हे पुस्तकातील वाक्य नक्की लिहा.
+
+*📘 Source: Block 4, Unit 10 "Implementation – Behavioural Dimensions" — §10.7*

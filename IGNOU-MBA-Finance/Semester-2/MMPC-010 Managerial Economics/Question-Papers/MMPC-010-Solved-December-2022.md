@@ -1,438 +1,828 @@
-# MMPC-010: Managerial Economics – Solved Paper, Term-End Examination December 2022
+# MMPC-010: Managerial Economics — Solved Paper, December 2022
 
-| Item | Details |
-|---|---|
-| Course | MMPC-010 Managerial Economics |
-| Exam | Term-End Examination, December 2022 |
-| Time / Marks | 3 hours / 100 marks |
-| Instructions | Attempt **any five** questions. All questions carry equal marks (20 each). |
+*3 hours · 100 marks · attempt any five of eight questions · all questions carry equal marks (20 each) · weightage 70%*
 
-> Model answers prepared from the IGNOU MMPC-010 study material. All numericals were verified with Python.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Derivatives and partial derivatives (optimisation) | 3 | Theory with small sums | 2 of 9 |
+| Q2 | Regression analysis and its use in decisions | 3, 6 | Theory | 3 of 9 |
+| Q3 | Variables in the demand function | 4 | Theory | 5 of 9 |
+| Q4 | Production function with one variable input | 7 | Theory with table | 6 of 9 (any production function question) |
+| Q5 | Break-even output and chart | 8 | Theory with small sum | 2 of 9 |
+| Q6 | Long-run cost functions | 9 | Theory | 5 of 9 (with economies of scale) |
+| Q7 | Estimation and functional forms of the cost function | 9 | Theory | 1 of 9 |
+| Q8 | Monopoly: characteristics and equilibrium | 11 | Theory with small sum | 2 of 9 |
 
-## Q1. Describe derivatives and partial derivatives as optimising techniques used in Managerial Economics.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper.*
 
-### Why calculus?
-Managers try to **maximise** profit, revenue or output, or **minimise** cost. When these objectives can be expressed as functions (TR = f(Q), TC = g(Q), π = h(Q)), **differential calculus** finds the optimum quickly. The **derivative** is the mathematical counterpart of the economic idea of **marginal** (MR, MC, MP).
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे पेपर वाचून पाच प्रश्न निवडा. मग पाच उत्तरे × ३२ मिनिटे = १६० मिनिटे, आणि शेवटी १० मिनिटे आकृत्या व नावे तपासा; एकूण १८० मिनिटे. Q3, Q4 आणि Q6 हे विषय इतर पेपरमध्ये जास्त वेळा आले आहेत, म्हणून ते आधी पाहा. Q5 आणि Q8 मध्ये आकृती व छोटे गणित असल्याने उत्तर नेमके लिहिता येते. Q1 फक्त गणिताची सवय असेल तरच निवडा.
 
-### Derivative
-- For y = f(x), the **derivative dy/dx** is the **rate of change of y with respect to a very small change in x**. It is the limit of Δy/Δx as Δx → 0, and equals the **slope** of the function at a point.
-- **Marginal concepts:** MR = dTR/dQ, MC = dTC/dQ, MP_L = dQ/dL.
-- **Basic rules:**
-  - constant rule: d(c)/dx = 0;
-  - power rule: d(axⁿ)/dx = n·a·xⁿ⁻¹;
-  - sum and difference rules;
-  - product rule;
-  - quotient rule;
-  - chain rule.
+## Q1. Describe derivatives and partial derivatives as optimising techniques used in Managerial Economics. (एका नगाच्या बदलाचा परिणाम मोजून सर्वोत्तम उत्पादन कसे शोधायचे) [20 marks]
 
-### Optimisation with one variable
+> **In short:** A derivative measures the marginal effect of a small change. Setting derivatives equal to zero finds the output that gives maximum profit or minimum cost.
+
+### Introduction
+
+A manager wants the highest profit or the lowest cost. **Optimisation** (उपलब्ध पर्यायांतून सर्वोत्तम निवडणे) means choosing the best among the available options. Every such problem has three parts:
+
+1. **Decision variable:** what the manager can choose, such as output.
+2. **Objective function** (जास्तीत जास्त किंवा कमीत कमी करायची गोष्ट): what he wants to maximise or minimise, such as profit.
+3. **Feasible set:** the choices that are really possible.
+
+Derivatives are the main tool for solving this problem, because they measure *marginal* change.
+
+### Derivative: meaning and use (आणखी एका नगाने किती फरक पडतो)
+
+The **derivative** (एका नगाच्या बदलाने होणारा बदल) dY/dX is the slope of a function. It shows how much Y changes when X changes by a very small amount. In economics, slope means **marginal** (आणखी एका नगामुळे होणारा बदल).
+
+| Function | Derivative | Meaning |
+|---|---|---|
+| Revenue R = R(Q) | dR/dQ | Marginal revenue, MR (आणखी एक नग विकल्याने वाढणारे उत्पन्न) |
+| Cost C = C(Q) | dC/dQ | Marginal cost, MC (आणखी एक नग बनवण्याचा खर्च) |
+| Demand Q = Q(P) | dQ/dP | Change in demand when price changes |
+
+*Table: Derivatives used by a manager*
+
+The most used rules are:
+
+- **Constant rule:** if y = k, then dy/dx = 0.
+- **Power rule:** if y = axⁿ, then dy/dx = n·a·xⁿ⁻¹. For example, 3x² becomes 6x.
+- **Sum rule:** differentiate each term separately and add.
+
+### Conditions for the best value (सर्वोच्च बिंदू ओळखण्याच्या दोन कसोट्या)
+
 | Condition | Maximum | Minimum |
 |---|---|---|
-| First order (necessary; **equilibrium**) | dy/dx = 0 | dy/dx = 0 |
-| Second order (sufficient; **stability**) | d²y/dx² < 0 | d²y/dx² > 0 |
+| First order (equilibrium condition) | dy/dx = 0 | dy/dx = 0 |
+| Second order (stability condition) | d²y/dx² is negative | d²y/dx² is positive |
 
-**Example (IGNOU):** Demand P = 45 − 0.5Q and AC = Q² − 8Q + 57 + 2/Q.
-- **Revenue maximisation:** TR = 45Q − 0.5Q². dTR/dQ = 45 − Q = 0 gives **Q = 45**. d²TR/dQ² = −1 < 0, so this is a maximum.
-- **Profit maximisation:** TC = Q³ − 8Q² + 57Q + 2, so π = −Q³ + 7.5Q² − 12Q − 2.
-  - dπ/dQ = −3Q² + 15Q − 12 = 0, so Q² − 5Q + 4 = 0, giving **Q = 1 or Q = 4**.
-  - d²π/dQ² = −6Q + 15. At Q = 1 it is +9 (a minimum, π = −7.5). At Q = 4 it is −9 (a **maximum**).
-  - At Q = 4, P = Rs 43 and **π = Rs 6**.
-- The first-order condition alone gave two answers. The second-order condition identified the true maximum. This also shows the economic rule **MR = MC with MC rising**.
+*Table: Two tests of optimisation*
 
-### Partial derivatives
-- Most business functions depend on **several variables**: Q = f(L, K); π = f(X, Y) for two products; Qd = f(P, Y, A).
-- A **partial derivative** measures the **rate of change of the function with respect to one variable, holding all other variables constant**. It is written ∂y/∂x₁.
-- To compute it, treat the other variables as constants and differentiate in the usual way. Partial derivatives are themselves functions of all the variables.
-- **Second-order partial derivatives:** ∂²y/∂x₁², ∂²y/∂x₂², and the **cross-partial** ∂²y/∂x₁∂x₂.
-- **Economic meaning:**
-  - ∂Q/∂L = MP_L and ∂Q/∂K = MP_K.
-  - ∂Qd/∂P, ∂Qd/∂Y and ∂Qd/∂A show the separate effects of price, income and advertising. With P/Q and similar terms, these give elasticities.
+When profit is rising, its derivative is positive, so the firm should increase output. When profit is falling, the derivative is negative, so the firm should reduce output. At the top, the derivative is zero. But the first condition alone is not enough. The slope is zero at the top of a hill and also at the bottom of a valley. The **second-order condition** (टेकडीचे टोक की खड्ड्याचा तळ हे सांगणारी कसोटी) tells which one it is.
 
-**Example (production):** Q = 10L^0.5K^0.5.
-- ∂Q/∂L = 5(K/L)^0.5 and ∂Q/∂K = 5(L/K)^0.5.
-- At L = 4 and K = 16: Q = 80, **MP_L = 10, MP_K = 2.5**, and MRTS = MP_L/MP_K = 4.
+### Example 1: profit maximisation with a derivative (book)
 
-### Optimisation with two or more variables
-- **First-order conditions:** all first partial derivatives equal zero (∂π/∂X = 0, ∂π/∂Y = 0).
-- **Second-order conditions for a maximum:** π_XX < 0, π_YY < 0, and π_XX·π_YY − (π_XY)² > 0. For a minimum, π_XX > 0 and the same determinant condition.
+Demand is P = 45 − 0.5Q and average cost is AC = Q² − 8Q + 57 + 2/Q.
 
-**Example (two products):** π = 160X − 3X² − 2XY − 2Y² + 120Y − 18.
-- ∂π/∂X = 160 − 6X − 2Y = 0
-- ∂π/∂Y = 120 − 2X − 4Y = 0
-- Solving: **X = 20, Y = 20**, and **π = Rs 2,782**.
-- Second order: π_XX = −6 < 0, π_YY = −4, π_XY = −2. Then (−6)(−4) − (−2)² = 20 > 0, so this is a **maximum**.
+| Step | Working | Result |
+|---|---|---|
+| 1. TR = P × Q | (45 − 0.5Q) × Q | 45Q − 0.5Q² |
+| 2. TC = AC × Q | (Q² − 8Q + 57 + 2/Q) × Q | Q³ − 8Q² + 57Q + 2 |
+| 3. Profit = TR − TC | Subtract | −Q³ + 7.5Q² − 12Q − 2 |
+| 4. First derivative = 0 | −3Q² + 15Q − 12 = 0 | Q = 1 or Q = 4 |
+| 5. Second derivative | −6Q + 15 | +9 at Q = 1; −9 at Q = 4 |
+| 6. Decision | Negative means maximum | **Q = 4, price ₹43, profit ₹6** |
 
-### Constrained optimisation
-When there is a constraint, the **Lagrange multiplier** method forms ℒ = f(x, y) + λ[g(x, y) − c] and sets its **partial derivatives** with respect to x, y and λ to zero. Partial derivatives are therefore also the tool for constrained problems. λ gives the shadow price of the constraint.
+```mermaid
+%%{init: {"xyChart": {"width": 700, "height": 330}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b"}}}}%%
+xychart-beta
+    x-axis "Output Q" [0, 1, 2, 3, 4, 5, 6]
+    y-axis "Profit (₹)" -20 --> 10
+    line [-2, -7.5, -4, 2.5, 6, 0.5, -20]
+```
 
-### Uses in managerial economics
-Profit-maximising output and price; revenue and sales maximisation; cost minimisation (minimum AC where MC = AC); optimal input use (MRP = factor price); multi-product and multi-plant decisions; elasticities; least-cost combinations; advertising budgets.
+*Figure: The slope of the profit curve is zero at Q = 1 (lowest point) and at Q = 4 (highest point) (draw this in the exam)*
 
-### Limitations
-Calculus requires continuous, differentiable functions. Real data may be discrete, and estimated functions are approximations. Corner solutions and inequality constraints need linear programming.
+### Partial derivative: meaning and use (अनेक कारणांपैकी एकाचाच परिणाम मोजणे)
 
-**Source:** Block 1, Unit 3 – Basic Concepts and Techniques (Sections 3.3–3.6: Derivatives, Partial Derivatives, Optimisation)
+Most business results depend on many variables. Demand depends on price, income and advertising together. A **partial derivative** (बाकी सगळे स्थिर ठेवून एकाचाच परिणाम) shows the effect of one variable while all others stay constant. It is written ∂Z/∂x. While finding it, treat the other variables as constants.
 
----
+*Example (book):* Z = 4x² + 3xy + 5y².
 
-## Q2. Briefly explain regression analysis. Describe how the regression analysis is used for managerial decisions.
+- ∂Z/∂x = 8x + 3y (y is treated as constant).
+- ∂Z/∂y = 3x + 10y (x is treated as constant).
 
-### Regression analysis
-- A statistical technique to estimate the **mathematical relationship between a dependent variable and one or more explanatory variables**, using actual data.
-  - **Dependent variable:** the variable to be explained (sales, cost).
-  - **Explanatory (independent) variables:** variables believed to cause its variation (price, income, advertising, output).
-- **Simple linear regression:** Y = a + bX.
-  - **a** is the **intercept**: the value of Y when X = 0. In a cost function, this is fixed cost.
-  - **b** is the **slope** = ΔY/ΔX: the change in Y per unit change in X. In a cost function, this is marginal cost.
-- **Multiple regression:** Y = a + b₁X₁ + b₂X₂ + … + bₖXₖ.
-- **Non-linear (power) forms:** Q = aP^bY^c. Taking logs gives a linear form, and the coefficients are elasticities.
-- **Estimation by ordinary least squares (OLS):** choose a and b to minimise Σ(Y − Ŷ)², the sum of squared residuals.
-  - b = Σ(X − X̄)(Y − Ȳ)/Σ(X − X̄)²
-  - a = Ȳ − bX̄
-- **Testing:**
-  - **R²** (share of variation explained);
-  - **standard errors and t-tests** of coefficients;
-  - the **F-test**;
-  - signs consistent with theory;
-  - checks for multicollinearity, autocorrelation, heteroscedasticity and the identification problem.
+**To optimise,** set *all* first partial derivatives equal to zero and solve the equations together.
 
-### Steps
-1. Identify the variables.
-2. Collect data (time-series or cross-section).
-3. Specify the functional form (linear or power).
-4. Estimate by OLS.
-5. Test.
-6. Use for prediction.
+### Example 2: two products (book)
 
-### Illustrative estimate
-Price and sales data (P = 10, 12, 14, 16, 18, 20; Q = 100, 92, 85, 76, 70, 61 thousand units) give **Q = 138.52 − 3.857P** with R² = 0.998.
-- Each Rs 1 price rise cuts sales by about 3,857 units.
-- At P = 15, Q = 80.67 and point elasticity = −3.857 × 15/80.67 = −0.72 (inelastic).
+Profit from products x and y is π = 64x − 2x² + 4xy − 4y² + 32y − 14.
 
-### How regression is used for managerial decisions
-| Decision area | Use of regression |
-|---|---|
-| **Demand forecasting** | Predict sales from price, income, advertising, competitors' prices and season. Basis for production, inventory, capacity, manpower and finance planning |
-| **Pricing** | Measure price elasticity. Find whether a price change raises or lowers revenue. Set the profit-maximising price |
-| **Advertising and promotion** | Measure the sales response to advertising and optimise the budget |
-| **Competitive analysis** | Cross elasticities with rivals' prices show how strongly rivals' moves affect sales |
-| **Cost estimation** | Estimate linear, quadratic or cubic cost functions. Find fixed cost, MC, minimum AC, break-even point and economies of scale |
-| **Production analysis** | Estimate Cobb–Douglas functions for marginal productivities and returns to scale |
-| **Investment and capacity planning** | Long-term causal forecasts (with GDP, population) |
-| **Risk and sensitivity** | What-if analysis of changes in key drivers |
-| **Performance evaluation** | Compare actual vs predicted results; find the factors behind deviations |
+| Step | Working | Result |
+|---|---|---|
+| 1. ∂π/∂x = 0 | 64 − 4x + 4y = 0 | x = 16 + y |
+| 2. ∂π/∂y = 0 | 4x − 8y + 32 = 0 | Put x = 16 + y in it |
+| 3. Solve | 96 − 4y = 0 | **y = 24, x = 40** |
+| 4. Profit | Put x = 40 and y = 24 in π | **₹1,650** |
 
-### Limitations
-Results depend on data quality and correct specification. They show **association, not necessarily causation**. Relationships may change over time. There are statistical problems (multicollinearity, autocorrelation, identification).
+### Where managers use these techniques
+
+1. **Best output:** produce where MR = MC.
+2. **Lowest average cost:** set the derivative of AC equal to zero.
+3. **Product mix:** find the best output of two or more products together.
+4. **Limited budget:** the **Lagrange multiplier** method (अट सूत्रातच मिसळून उत्तर काढणे) also uses partial derivatives. It is needed when there is a constraint.
 
 ### Conclusion
-Regression analysis quantifies relationships between business variables. It turns theory and data into numerical estimates that managers use for forecasting, pricing, promotion, cost control and planning.
 
-**Source:** Block 1, Unit 3 (Sections 3.7–3.9 Regression Analysis); Block 2, Unit 6 – Demand Estimation and Forecasting
+A derivative gives the marginal effect of one variable, and a partial derivative does the same when there are many variables. Together with the second-order test, they turn the rule "MR = MC" into an exact answer. The answer is only as good as the demand and cost equations used.
 
----
+> **मराठीत समजून घ्या:** टेकडी चढताना चढ संपून सपाट जागा आली की आपण टोकावर पोचलो असे समजते. नफ्याचेही तसेच असते. उत्पादन वाढवताना नफ्यात होणारा बदल शून्य झाला की थांबायचे. पण खड्ड्याच्या तळालाही जमीन सपाट असते, म्हणून दुसरी कसोटी लावून खात्री करतात. दोन वस्तू बनवणारा कारखाना एका वस्तूचे उत्पादन स्थिर धरून दुसरीचा परिणाम पाहतो; हेच आंशिक अवकलज.
 
-## Q3. Identify the variables included in demand function and explain its impact on demand.
+<!-- -->
 
-### Demand function (IGNOU)
-> **Qd = f (Po, Pc, Ps, Yd, T, A, CR, R, E, N, O)**
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही अटींचा तक्ता काढा: पहिली शून्य, दुसरी ऋण असेल तर कमाल.
+> - फक्त Q = 1 किंवा 4 लिहून थांबू नका; दुसऱ्या कसोटीने Q = 4 निवडा.
+> - आंशिक अवकलजाचे वेगळे उदाहरण द्या; प्रश्नात दोन्ही तंत्रे विचारली आहेत.
 
-### Variables and impact
-| Variable | Impact on demand | Example |
+*📘 Source: Block 1, Unit 3 "Basic Concepts and Techniques" — §3.4–3.6*
+
+## Q2. Briefly explain regression analysis. Describe how the regression analysis is used for managerial decisions. (जुन्या आकड्यांतून सूत्र काढून निर्णय कसा घ्यायचा) [20 marks]
+
+> **In short:** Regression analysis uses past data to find an equation linking a result with its causes. Managers use it for forecasting, pricing, advertising and cost decisions.
+
+### Introduction
+
+A manager may know that sales fall when price rises. But he needs to know *how much* they fall. Regression analysis gives this answer in numbers.
+
+### Meaning of regression analysis (आकड्यांतून दोन गोष्टींचे नाते सूत्रात मांडणे)
+
+**Regression analysis** is a statistical method that finds the relation between two kinds of variables:
+
+- **Dependent variable** (ज्याचे कारण शोधायचे तो परिणाम): the result to be explained, such as sales or total cost.
+- **Explanatory variable** (परिणाम घडवणारे संभाव्य कारण): the likely cause, such as price, income, advertising or output.
+
+The simple linear equation is **Y = a + bX**.
+
+- **a (intercept)** is the value of Y when X is zero. In a cost equation it is the fixed cost.
+- **b (slope)** is the change in Y when X rises by one unit. In a cost equation it is the marginal cost.
+
+With many causes we use multiple regression, for example Q = a + bP + cA, where P is price and A is advertising.
+
+### Steps in regression analysis (सूत्र काढण्याचा क्रम)
+
+```mermaid
+flowchart TD
+    A["1. Choose variables"] --> B["2. Collect data"]
+    B --> C["3. Choose equation form"]
+    C --> D["4. Estimate by OLS"]
+    D --> E["5. Test the equation"]
+    E --> F["6. Use in decisions"]
+```
+
+*Figure: Steps in regression analysis (draw this in the exam)*
+
+1. **Choose variables.** Decide which causes may affect the result.
+2. **Collect data.** Own price and own sales are easy to get. Rivals' plans are secret.
+3. **Choose the form.** A linear form is simple. In the power form, the coefficients directly give elasticities.
+4. **Estimate.** **Ordinary least squares** (चुकांच्या वर्गांची बेरीज सर्वात कमी असलेली रेषा काढणे), or OLS, fits the line that is closest to all the points.
+5. **Test.** **R²** (सूत्र एकूण बदलापैकी किती भाग समजावते) shows how well the line fits. The **t-test** (परिणाम खरा की योगायोग हे तपासणे) shows whether a coefficient is reliable.
+6. **Use.** Put new values in the equation to predict the result.
+
+The formulas are b = Σ(X − X̄)(Y − Ȳ) ÷ Σ(X − X̄)² and a = Ȳ − bX̄.
+
+### Example: a dosa chain in Pune *(hypothetical)*
+
+Six outlets charge different prices. The average price is ₹85 and average sales are 160 plates a day.
+
+| Price P (₹) | 60 | 70 | 80 | 90 | 100 | 110 |
+|---|---|---|---|---|---|---|
+| Plates sold Q | 195 | 185 | 175 | 150 | 140 | 115 |
+
+| Step | Working | Answer |
 |---|---|---|
-| **Po – own price** | Inverse (law of demand); movement along the curve | A higher onion price reduces purchases |
-| **Pc – price of complements** | Inverse: a dearer complement reduces demand for both | Higher petrol prices reduce car demand |
-| **Ps – price of substitutes** | Direct: a dearer substitute raises demand for this good | Costlier coffee raises tea demand |
-| **Yd – disposable income** | Direct for normal goods; inverse for inferior goods. Changes in income tax alter Yd | Rising incomes increase demand for cars and travel; demand for coarse grains falls |
-| **T – tastes and preferences** | Shift demand as fashion, social pressure and technology change | Demand for bajra fell as people switched to rice and wheat; less smoking in the West; smart TVs displaced normal TVs |
-| **A – advertising** (own, of complements, of substitutes) | Own advertising raises demand; complements' advertising raises it; substitutes' advertising reduces it | Heavy cola advertising |
-| **CR – availability of credit** | Direct, mainly for consumer durables | Easy car or home loans and EMI schemes |
-| **R – rate of interest** | Inverse for credit-financed purchases | Rising home-loan rates reduce housing demand |
-| **E – expectations** (of prices and income) | An expected price rise increases current demand (purchases brought forward) | Stocking cigarettes or alcohol before Budget excise hikes |
-| **N – population / number of buyers** | Direct; composition also matters | A larger young population raises smartphone demand |
-| **O – other factors** | Season, weather, festivals, government policy, distribution | Umbrellas in the monsoon; sweets at Diwali |
+| Slope b | −2,800 ÷ 1,750 | −1.6 |
+| Intercept a | 160 − (−1.6 × 85) | 296 |
+| Equation | Q = a + bP | **Q = 296 − 1.6P** |
+| Forecast at ₹95 | 296 − 1.6 × 95 | **144 plates a day** |
+| Elasticity at average | −1.6 × 85 ÷ 160 | −0.85 (inelastic) |
 
-### Movement vs shift
-- A change in **own price** gives a **change in quantity demanded** (movement along the curve).
-- A change in **any other variable** gives a **change in demand** (shift of the curve: right for an increase, left for a decrease).
+*Table: Regression result and its reading*
 
-### Controllable and uncontrollable variables
-- **Controllable:** own price, advertising, product features, credit offers. Car makers now offer finance packages to influence CR and R.
-- **Uncontrollable (external):** income, rivals' prices and advertising, tastes, population, interest rates, government policy. These must be **forecast**.
+Each ₹1 rise in price cuts sales by about 1.6 plates a day. The negative sign of b agrees with the law of demand, so the result makes economic sense.
 
-### Use
-Estimating the demand function by regression measures the size of each effect (elasticities). This is the basis for forecasting, pricing, advertising and capacity decisions.
+### Use of regression in managerial decisions (व्यवस्थापकाला याचा उपयोग कुठे होतो)
 
-**Source:** Block 2, Unit 4 – Demand Concepts and Analysis (Section 4.2)
+1. **Demand forecasting.** Future values of price, income and advertising are put in the equation. The sales figure helps to plan output, stock, staff and finance.
+2. **Pricing.** The equation gives price elasticity. If demand is **inelastic** (भाव वाढला तरी खप फारसा न घटणारी), a price rise increases revenue. In the example, a small rise from ₹85 would raise revenue.
+3. **Advertising budget.** In the book's equation S = 100 + 5A (₹ crore), each extra ₹1 crore of advertising adds ₹5 crore of sales. The manager can compare this gain with the cost.
+4. **Study of rivals.** The coefficient of a rival's price shows how strongly his price change affects our sales.
+5. **Cost control.** Past cost and output data give fixed cost and marginal cost. In the book's example, cost = 87.08 + 12.21X. So one more unit costs about ₹12.21.
+6. **Output and plant size.** An estimated cost equation shows the output at which average cost is lowest. This helps before building a new plant.
 
----
+### Cautions
 
-## Q4. Briefly explain production function with one variable input.
+Regression results must be read with care, for these reasons:
 
-### Meaning
-A production function with **one variable input** is the **short-run production function**: Q = f(L, K̄). Capital (plant, machinery) is **fixed**, and output is changed by varying only **labour** (the variable input). Its behaviour is governed by the **law of variable proportions**, also called the law of diminishing marginal returns.
+- Old data may not fit the future if tastes or technology change.
+- A relation in the data does not always prove a cause.
+- The data must be correct and enough in number.
+- If an important variable is left out, the result can mislead.
 
-### Product concepts
-- **Total product (TP):** total output from a given quantity of labour.
-- **Average product (AP_L) = TP/L.**
-- **Marginal product (MP_L) = ΔTP/ΔL** (or ∂Q/∂L): the addition to TP from one more unit of labour.
+### Conclusion
 
-### Illustration (capital fixed)
-| Labour (L) | TP | AP = TP/L | MP = ΔTP | Stage |
+Regression analysis turns past records into a clear equation. It helps managers replace guesswork with measured estimates. But the equation must be tested, and it must be used together with business judgement.
+
+> **मराठीत समजून घ्या:** आइस्क्रीम विकणारा दुकानदार रोजचे तापमान आणि विक्री वहीत लिहितो. काही महिन्यांनी त्याला दिसते की तापमान एक अंशाने वाढले की साधारण दहा कप जास्त खपतात. आता उद्याचे तापमान कळले की किती माल मागवायचा हे तो ठरवू शकतो. प्रतिगमन म्हणजे असेच जुन्या नोंदींमधून नाते शोधणे. फरक एवढाच की तेथे अंदाजाऐवजी गणिताने सूत्र काढतात आणि ते किती विश्वासू आहे हेही तपासतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Y = a + bX लिहून a आणि b चा अर्थ नक्की सांगा.
+> - सहा पायऱ्यांची आकृती आणि एक छोटे उदाहरण द्या.
+> - "Used for managerial decisions" हा प्रश्नाचा दुसरा भाग आहे. किमान पाच उपयोग लिहा; नुसते सूत्र पुरेसे नाही.
+
+*📘 Source: Block 1, Unit 3 "Basic Concepts and Techniques" — §3.7–3.9; Block 2, Unit 6 "Demand Estimation and Forecasting" — §6.2–6.3*
+
+## Q3. Identify the variables included in demand function and explain its impact on demand. (मागणी कोणत्या गोष्टींवर ठरते आणि प्रत्येकीचा परिणाम काय) [20 marks]
+
+> **In short:** Demand depends on own price, related prices, income, tastes, advertising, credit, interest, expectations and number of buyers. Each one raises or lowers demand in a known direction.
+
+### Introduction
+
+**Demand** (इच्छा, पैसा आणि तयारी यांसह घेतलेले प्रमाण) means the quantity that buyers are willing and able to buy in a given period. Price is not the only cause. A firm must know all the causes before it can plan sales.
+
+### The demand function (मागणी व तिच्या सर्व कारणांचे सूत्र)
+
+A **demand function** lists the variables that affect demand and shows the direction of each effect. The book writes it as:
+
+**Qd = f (Po, Pc, Ps, Yd, T, A, CR, R, E, N, O)**
+
+```mermaid
+flowchart TD
+    D["Demand for our product"] --> P["Prices: own, related"]
+    D --> Y["Disposable income"]
+    D --> T["Tastes, advertising"]
+    D --> C["Credit, interest rate"]
+    D --> E["Expectations"]
+    D --> N["Number of buyers"]
+    D --> O["Other: season, weather"]
+```
+
+*Figure: Variables in the demand function (draw this in the exam)*
+
+### Variables and their impact (प्रत्येक गोष्ट वाढली तर मागणीचे काय होते)
+
+| Variable | If it rises, our demand | Example |
+|---|---|---|
+| Po: own price (आपल्या वस्तूचा भाव) | Falls | Onions become costly, people buy less |
+| Pc: price of complements (सोबत वापरायच्या वस्तूचा भाव) | Falls | Petrol price rises, demand for big cars falls |
+| Ps: price of substitutes (जागी चालणाऱ्या वस्तूचा भाव) | Rises | Tea becomes costly, some people buy coffee |
+| Yd: disposable income (कर भरून हातात उरणारे उत्पन्न) | Rises for normal goods, falls for inferior goods | Pay rises, more people buy branded clothes |
+| T: tastes in favour of the product | Rises | People choose smart TVs over ordinary TVs |
+| A: advertising | Rises with own ads, falls with rivals' ads | A cola firm advertises before summer |
+| CR: availability of credit (कर्ज किती सहज मिळते) | Rises | Easy EMI sells more refrigerators |
+| R: rate of interest (कर्ज किती महाग) | Falls | Costly home loans reduce demand for flats |
+| E: expected future price | Rises now | People buy early if a price rise is expected |
+| N: number of buyers | Rises | More children, more demand for toys |
+| O: other factors | Depends | Umbrellas in the monsoon, ice cream in summer |
+
+*Table: Eleven variables of the demand function*
+
+### Explanation of the main variables
+
+1. **Own price.** Price and quantity move in opposite directions. This is the **law of demand** (भाव वाढला की मागणी घटते, कमी झाला की वाढते). It works through two effects. A lower price makes our money buy more, and buyers also shift from costlier goods.
+2. **Prices of related goods.** **Substitutes** are used in place of each other, like tea and coffee. **Complements** are used together, like cars and petrol.
+3. **Income.** The book uses disposable income, because tax is paid before people can spend. For **inferior goods** (उत्पन्न वाढले की कमी घेतल्या जाणाऱ्या वस्तू), such as low-quality rice, demand falls when income rises.
+4. **Tastes and advertising.** Tastes change slowly. In India, demand for bajra fell as people moved to rice and wheat. Advertising is the firm's main tool to change tastes.
+5. **Credit and interest.** These matter most for **consumer durables** (अनेक वर्षे चालणाऱ्या घरगुती वस्तू) such as cars. Car makers now offer their own finance schemes to influence these variables.
+6. **Expectations.** If buyers expect a higher price, they buy earlier. The book's example is the rush to buy cigarettes before the Union Budget. Fear of job loss reduces demand.
+7. **Number of buyers.** It depends on population, age and place. More old people means more demand for medicines.
+
+### Movement and shift: how the impact looks on the curve (वक्रावर सरकणे की पूर्ण वक्र सरकणे)
+
+| Basis | Change in quantity demanded | Change in demand |
+|---|---|---|
+| Cause | Own price only | Any other variable |
+| On the graph | Movement along the same curve | The whole curve shifts |
+| Direction | Down the curve if price falls | Right for increase, left for decrease |
+
+*Table: Two kinds of change in demand*
+
+### Example
+
+A scooter dealer in Satara *(hypothetical)* sells 60 scooters a month at ₹90,000. The price rises to ₹95,000 and sales fall to 54. This is a movement along the curve. Later farm incomes rise, loans become cheaper and Diwali comes. Now he sells 75 scooters at ₹95,000. The whole curve has shifted to the right.
+
+### Use for the manager
+
+Own price, advertising and credit offers are partly in the firm's control. Income, tastes, rivals' prices and population are not. So the manager should *decide* the first group and *forecast* the second group.
+
+### Conclusion
+
+The demand function brings all the causes of demand together in one equation. Own price moves buyers along the curve, while every other variable shifts the curve. A manager who knows the direction and size of each effect can plan price, output and advertising better.
+
+> **मराठीत समजून घ्या:** दुचाकीच्या दुकानाचे उदाहरण घ्या. गाडीचा भाव, पेट्रोलचा दर, बसचे भाडे, लोकांचे पगार, बँकेचा व्याजदर, दसरा-दिवाळीचा मुहूर्त आणि गावातील तरुणांची संख्या, हे सगळे विक्रीवर परिणाम करतात. भाव बदलला तर आपण त्याच मागणी रेषेवर वर-खाली सरकतो. पण पगार किंवा सण अशी दुसरी गोष्ट बदलली तर पूर्ण रेषाच उजवीकडे किंवा डावीकडे सरकते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सुरुवातीला फलन चिन्हांत लिहा: Qd = f (Po, Pc, Ps, Yd, T, A, CR, R, E, N, O).
+> - प्रत्येक घटकापुढे परिणामाची दिशा आणि एक भारतीय उदाहरण लिहा.
+> - नेहमीची चूक: भावामुळे होणाऱ्या बदलाला "shift" म्हणणे. भावामुळे फक्त वक्रावर हालचाल होते.
+
+*📘 Source: Block 2, Unit 4 "Demand Concepts and Analysis" — §4.2–4.10*
+
+## Q4. Briefly explain production function with one variable input. (यंत्रे तीच ठेवून मजूर वाढवले तर उत्पादन कसे बदलते) [20 marks]
+
+> **In short:** When only labour changes and capital is fixed, output first rises fast, then slowly, and finally falls. The firm should work in Stage II.
+
+### Introduction
+
+A **production function** (दिलेल्या साधनांतून मिळणारे जास्तीत जास्त उत्पादन) shows the maximum output that can be made from given inputs. With one variable input it is a **short-run** function (निदान एक साधन बदलता न येणाऱ्या काळाचे). Machines and building are fixed, and only labour changes. It is written Q = f(L), with K constant.
+
+### Three product concepts (एकूण, प्रति मजूर आणि नव्या मजुराची भर)
+
+1. **Total product (TP)** is the total output of all workers.
+2. **Average product (AP)** is output per worker: AP = TP ÷ L.
+3. **Marginal product (MP)** (आणखी एका मजुरामुळे वाढलेले उत्पादन) is the output added by one more worker: MP = ΔTP ÷ ΔL.
+
+### Illustration with a table
+
+A chappal workshop in Kolhapur *(hypothetical)* has two stitching machines. The owner adds workers one by one.
+
+| Workers | TP (pairs a day) | MP | AP | Stage |
 |---|---|---|---|---|
-| 1 | 10 | 10.00 | 10 | I |
-| 2 | 24 | 12.00 | 14 | I |
-| 3 | 39 | 13.00 | 15 (max MP) | I |
-| 4 | 52 | 13.00 (max AP) | 13 (= AP) | I/II boundary |
-| 5 | 60 | 12.00 | 8 | II |
-| 6 | 64 | 10.67 | 4 | II |
-| 7 | 64 | 9.14 | 0 (TP max) | II/III boundary |
-| 8 | 60 | 7.50 | −4 | III |
+| 1 | 8 | 8 | 8.00 | I |
+| 2 | 22 | 14 | 11.00 | I |
+| 3 | 39 | 17 (highest) | 13.00 | I |
+| 4 | 52 | 13 | 13.00 (highest) | End of I |
+| 5 | 60 | 8 | 12.00 | II |
+| 6 | 64 | 4 | 10.67 | II |
+| 7 | 64 (highest) | 0 | 9.14 | End of II |
+| 8 | 60 | −4 | 7.50 | III |
 
-### The law of variable proportions
-"As equal increments of a variable input are added to a fixed input, beyond a point the marginal product of the variable input declines." Technology and the other inputs are held constant.
+*Table: TP, MP and AP when only labour changes*
 
-**Relationships:**
-- When **MP > AP, AP rises**. When **MP = AP, AP is at its maximum**. When **MP < AP, AP falls**.
-- When **MP > 0, TP rises**. When **MP = 0, TP is at its maximum**. When **MP < 0, TP falls**.
-- MP reaches its maximum first, then AP, then TP.
+```mermaid
+%%{init: {"xyChart": {"width": 700, "height": 330}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b"}}}}%%
+xychart-beta
+    x-axis "Workers (L)" [1, 2, 3, 4, 5, 6, 7, 8]
+    y-axis "Pairs per worker" -5 --> 20
+    line [8, 14, 17, 13, 8, 4, 0, -4]
+    line [8, 11, 13, 13, 12, 10.67, 9.14, 7.5]
+```
 
-**Three stages of production:**
-| Stage | Range | Features | Reason |
+*Figure: Blue line = MP, orange line = AP. MP cuts AP at the top of AP, at 4 workers. Draw the TP curve above it, with its peak at 7 workers (draw this in the exam)*
+
+### How TP, MP and AP are related
+
+- MP first rises, because workers can divide the work and use the machines fully. It is highest at the third worker.
+- When MP is positive, TP rises. When MP is zero, TP is at its highest. When MP is negative, TP falls.
+- When MP is above AP, AP rises. When MP is below AP, AP falls.
+- So MP cuts AP at the highest point of AP.
+
+### Law of diminishing marginal returns (प्रत्येक नव्या मजुराची भर कमी कमी होत जाणे)
+
+If we keep adding a variable input to a fixed input, its marginal product must fall after some point. In the table, MP falls after the third worker. The reason is simple. The machines do not increase, so each new worker gets less machine time.
+
+The law has two conditions:
+
+1. Technology does not change.
+2. At least one input is fixed. If all inputs change together, we study returns to scale instead.
+
+Farming gives another example. The first dose of fertiliser raises the crop a lot. The next doses add less and less. Too many doses can even harm the crop.
+
+### Three stages of production (मजूर कमी, योग्य आणि जास्त)
+
+| Stage | Range | What happens | Should the firm stop here? |
 |---|---|---|---|
-| **I – increasing returns** | From zero to the point where AP is maximum (MP = AP) | TP rises at an increasing then decreasing rate; AP rising; MP > AP | The fixed factor is under-utilised; specialisation and better coordination |
-| **II – diminishing returns** | From max AP to the point where MP = 0 (TP max) | TP rises at a diminishing rate; AP and MP both falling; MP positive | The fixed factor becomes relatively scarce |
-| **III – negative returns** | Beyond TP max | TP falls; MP negative | Too many workers for the fixed plant (overcrowding) |
+| I | Up to the highest AP | MP is above AP, AP rises | No, more workers raise AP |
+| II | From the highest AP to MP = 0 | MP is positive but below AP, TP still rises | **Yes** |
+| III | After MP = 0 | MP is negative, TP falls | No, there are too many workers |
 
-**Rational stage:** A firm will operate only in **Stage II** (L = 4 to 7 in the table).
-- In Stage I, adding labour raises AP, so it pays to expand.
-- In Stage III, MP is negative, so reducing labour would increase output.
+*Table: Three stages of production*
 
-The exact point within Stage II depends on prices. The firm hires labour until **MRP_L (= MP_L × MR) = wage** (VMP_L = w under competition).
+### How many workers to hire? (मजूर ठेवणे कुठे थांबवायचे)
 
-**Diagram (described):**
-- **Upper panel:** TP rises steeply, then more slowly, peaks at L = 7, then falls.
-- **Lower panel:** an inverted-U MP curve that peaks first (L = 3), cuts AP at AP's peak (L = 4), and crosses the axis at L = 7. AP is an inverted U.
-- Vertical lines at L = 4 and L = 7 separate Stages I, II and III.
+Inside Stage II, the exact number depends on the wage. The firm compares the wage with the **value of marginal product** (शेवटच्या मजुराने वाढवलेल्या मालाची किंमत): VMP = Price × MP. It stops where **VMP = wage**.
 
-### Managerial significance
-- Determining the **optimal number of workers** (or variable input) for an existing plant.
-- Explains why **short-run MC rises** (MC = w/MP_L) and AVC is U-shaped (AVC = w/AP_L).
-- Warns against overcrowding fixed facilities, for example adding workers to a fixed number of machines or adding fertiliser to fixed land.
-- Shows when expanding the fixed factor (long-run decision) becomes necessary.
+*Example:* The price is ₹50 a pair and the wage is ₹400 a day.
 
-**Source:** Block 3, Unit 7 – Production Function (Production function with one variable input)
-
----
-
-## Q5. How is Break-even output determined? Explain with the help of break-even chart.
-
-### Break-even output
-The **break-even point (BEP)** is the output at which **total revenue equals total cost** (TR = TC). Profit is zero: the firm covers all fixed and variable costs. Below the BEP the firm makes a loss, and above it a profit.
-
-### Algebraic determination (linear model)
-Assume constant price P, constant AVC, and fixed TFC:
-- TR = P·Q and TC = TFC + AVC·Q.
-- At the BEP: P·Q = TFC + AVC·Q.
-- **Q_BE = TFC / (P − AVC)**, where (P − AVC) is the **contribution margin per unit**.
-- **BEP in sales value** = TFC / P/V ratio, where the P/V ratio = (P − AVC)/P.
-- **Output for target profit π\*:** Q = (TFC + π\*)/(P − AVC).
-- **Margin of safety** = actual sales − BEP sales.
-
-**IGNOU example:** TFC = Rs 500, P = Rs 5, AVC = Rs 4.
-- **Q_BE = 500/(5 − 4) = 500 units.**
-- For a profit of Rs 10,000: Q = (500 + 10,000)/1 = **10,500 units**.
-
-**Larger example:** TFC = Rs 2,00,000, P = Rs 50, AVC = Rs 30.
-- Q_BE = 2,00,000/20 = **10,000 units** (sales Rs 5,00,000; P/V ratio 40%).
-- At 15,000 units: profit = **Rs 1,00,000** and margin of safety = 5,000 units (33.3%).
-
-### Break-even chart
-**Construction:**
-1. Output on the **x-axis** and costs and revenue (Rs) on the **y-axis**.
-2. Draw the **TFC** line horizontally (Rs 2,00,000).
-3. Draw the **TC** line starting at Rs 2,00,000 on the y-axis with slope AVC (Rs 30 per unit). At 20,000 units, TC = Rs 8,00,000.
-4. Draw the **TR** line from the origin with slope P (Rs 50). At 20,000 units, TR = Rs 10,00,000.
-5. **TR cuts TC at the BEP** (10,000 units, Rs 5,00,000).
-6. The area between TR and TC **left of the BEP is the loss area**, and **right of the BEP is the profit area**. The angle between TR and TC is the **angle of incidence**: a wider angle means profits rise faster.
-
-**Points read from the chart:**
-| Output | TR | TC | Profit/(Loss) |
+| Worker | MP | VMP = 50 × MP | Decision at a wage of ₹400 |
 |---|---|---|---|
-| 0 | 0 | 2,00,000 | (2,00,000) |
-| 5,000 | 2,50,000 | 3,50,000 | (1,00,000) |
-| **10,000** | **5,00,000** | **5,00,000** | **0 – BEP** |
-| 15,000 | 7,50,000 | 6,50,000 | 1,00,000 |
-| 20,000 | 10,00,000 | 8,00,000 | 2,00,000 |
+| 4th | 13 | ₹650 | Hire |
+| 5th | 8 | ₹400 | Hire; VMP = wage |
+| 6th | 4 | ₹200 | Do not hire |
 
-### Non-linear break-even
-If price falls with output (downward-sloping demand) and TC is cubic, TR is a curve and there are **two break-even points**. Profit is maximised between them, where MR = MC.
+So the best number is **5 workers**, which is inside Stage II.
 
-### Uses of the break-even chart
-- profit planning;
-- the effect of price changes (a price cut raises the BEP) and cost changes;
-- the effect of projected declines in sales;
-- make-or-buy and choice of plant (comparing cost structures and operating leverage);
-- the margin of safety;
-- communicating cost–volume–profit relationships.
+### Importance for managers
+
+- It helps to decide how many workers to use with the present plant.
+- It warns against overcrowding of machines or land.
+- It explains cost. When MP falls, marginal cost rises, because MC = wage ÷ MP.
+- It shows when a bigger plant is needed.
+
+### Conclusion
+
+With one variable input, output cannot grow for ever, because the fixed input becomes a limit. A sensible firm works in Stage II. It hires workers until the value added by the last worker equals the wage.
+
+> **मराठीत समजून घ्या:** एका एकर शेतात भांगलणीसाठी दोन मजूर लावले तर काम पटकन होते. चार लावले तर कामाची वाटणी होऊन आणखी चांगले होते. पण वीस मजूर लावले तर ते एकमेकांना अडथळा करतात. जमीन तेवढीच असते, म्हणून ठरावीक संख्येनंतर प्रत्येक नव्या मजुराची भर कमी होते. त्याची भर त्याच्या मजुरीएवढी झाली की नवीन मजूर ठेवणे थांबवायचे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - TP, AP, MP चा तक्ता आणि त्याखाली वक्र काढा; तीन टप्प्यांच्या उभ्या रेषा दाखवा.
+> - MP हा AP ला त्याच्या सर्वोच्च बिंदूवर छेदतो, हे आकृतीत नीट दिसले पाहिजे.
+> - Stage II का योग्य, याचे कारण लिहा. Isoquant येथे लिहू नका; ते दोन बदलत्या साधनांसाठी असते.
+
+*📘 Source: Block 3, Unit 7 "Production Function" — §7.2–7.3*
+
+## Q5. How is Break-even output determined? Explain with the help of break-even chart. (किती नग विकले की ना नफा ना तोटा होतो) [20 marks]
+
+> **In short:** Break-even output is the output where total revenue equals total cost. It is found by dividing fixed cost by price minus average variable cost.
+
+### Introduction
+
+Before starting a business, an owner asks, "How much must I sell so that I do not lose money?" The **break-even point** (ना नफा ना तोटा होणारी विक्रीची पातळी), or BEP, gives the answer. Below it the firm makes a loss. Above it the firm makes a profit. Break-even analysis is a short-run tool, because some cost is fixed. It can be done in two ways: by a formula and by a chart.
+
+### Determining break-even output by formula
+
+We assume that price (P) and average variable cost (AVC) do not change with output.
+
+- **Fixed cost (TFC)** (उत्पादन कमी-जास्त झाले तरी तेवढाच राहणारा खर्च): rent, permanent staff.
+- **Variable cost (TVC)** (उत्पादनाबरोबर वाढणारा खर्च): raw material, daily wages.
+
+At break-even: TR = TC, so P × Q = TFC + AVC × Q. Therefore:
+
+**Break-even output = TFC ÷ (P − AVC)**
+
+Here (P − AVC) is the **profit contribution** (एका नगाच्या किमतीतून बदलता खर्च वजा जाता उरणारी रक्कम) per unit. It first pays the fixed cost. After that it becomes profit.
+
+*Book's example:* TFC = ₹500, P = ₹5 and AVC = ₹4. Break-even output = 500 ÷ (5 − 4) = **500 units**. If the firm sells only 200 units, contribution is ₹200 and the loss is ₹300.
+
+The formula shows three things:
+
+- Higher fixed cost raises the break-even output.
+- A higher price lowers it.
+- Higher variable cost per unit raises it.
+
+### Example: a masala unit in Nashik *(hypothetical)*
+
+Fixed cost is ₹1,20,000 a month. The price is ₹200 a kg and AVC is ₹140 a kg.
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Contribution per kg | P − AVC | 200 − 140 | ₹60 |
+| 2. Break-even output | TFC ÷ (P − AVC) | 1,20,000 ÷ 60 | **2,000 kg** |
+| 3. Break-even sales | P × break-even output | 200 × 2,000 | **₹4,00,000** |
+| 4. Output for a profit of ₹60,000 | (TFC + target profit) ÷ (P − AVC) | 1,80,000 ÷ 60 | 3,000 kg |
+
+### Break-even chart (विक्री व खर्चाच्या रेषा कुठे मिळतात ते चित्र)
+
+A **break-even chart** shows total revenue and total cost at different levels of output on one graph. The table below gives the figures for the masala unit.
+
+| Output (kg) | TR (₹) | TFC (₹) | TC (₹) | Profit or loss (₹) |
+|---|---|---|---|---|
+| 0 | 0 | 1,20,000 | 1,20,000 | (1,20,000) |
+| 1,000 | 2,00,000 | 1,20,000 | 2,60,000 | (60,000) |
+| **2,000** | **4,00,000** | 1,20,000 | **4,00,000** | **0 (BEP)** |
+| 3,000 | 6,00,000 | 1,20,000 | 5,40,000 | 60,000 |
+| 4,000 | 8,00,000 | 1,20,000 | 6,80,000 | 1,20,000 |
+
+*Table: Figures for the chart*
+
+```mermaid
+%%{init: {"xyChart": {"width": 700, "height": 330}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b"}}}}%%
+xychart-beta
+    x-axis "Output (kg)" ["0", "1,000", "2,000 (BEP)", "3,000", "4,000"]
+    y-axis "₹ thousand" 0 --> 800
+    line [0, 200, 400, 600, 800]
+    line [120, 260, 400, 540, 680]
+    line [120, 120, 120, 120, 120]
+```
+
+*Figure: Break-even chart. Blue = TR, orange = TC, green = TFC. TR and TC cross at 2,000 kg (draw this in the exam)*
+
+**How to draw it:**
+
+1. Show output on the X-axis and rupees on the Y-axis.
+2. Draw TFC as a flat line at ₹1,20,000.
+3. Draw TC from the same point on the Y-axis. It slopes upward by ₹140 for each kg.
+4. Draw TR from the origin. It slopes upward by ₹200 for each kg.
+5. Mark the crossing point as BEP. Drop a line to the X-axis to read 2,000 kg.
+6. The gap to the left of BEP is the **loss area**. The gap to the right is the **profit area**.
+
+The chart shows the profit or loss at any output. At 3,000 kg, TR is ₹6,00,000 and TC is ₹5,40,000, so the gap of ₹60,000 is profit. As output grows beyond BEP, this gap becomes wider.
+
+### Uses of break-even analysis
+
+- It shows the minimum sales needed to survive.
+- It shows the sales needed for a target profit.
+- It shows the effect of a change. If the masala price falls to ₹180, contribution becomes ₹40 and BEP rises to 3,000 kg.
+- It shows the **margin of safety** (तोटा सुरू होण्याआधी विक्री किती घटू शकते). At 3,000 kg it is 1,000 kg. *(not in the IGNOU book — addition)*
 
 ### Limitations
-- It assumes linear revenue and cost and constant price and AVC, valid only in a relevant range.
-- It assumes a single product (or constant mix) and that all output is sold.
-- It is static and short-run.
-- Fixed costs may be stepped.
-- It must therefore be used with caution.
 
-**Source:** Block 3, Unit 8 – Short Run Cost Analysis (Break-even analysis, break-even chart)
+1. It assumes a constant price. In fact, a firm may have to cut its price to sell more.
+2. It assumes a constant AVC, but wages and material prices can change.
+3. If these figures are hard to predict, the chart can mislead the manager.
 
----
+### Conclusion
 
-## Q6. Explain long-run cost functions.
+Break-even output is found where TR meets TC, or by the formula TFC ÷ (P − AVC). The chart shows the loss and profit areas at one look. It is a simple planning tool, but its assumptions must be checked before use.
 
-### Meaning
-In the long run, **all inputs are variable**, so the firm can choose any plant size, and **there are no fixed costs**. The long run is a **planning horizon**, and the long-run cost curve is called the **planning curve**. It shows the **minimum cost of producing each level of output when the plant size can be optimally adjusted**.
+> **मराठीत समजून घ्या:** वडापावच्या गाडीचे महिन्याचे भाडे ठरलेले असते. प्रत्येक वडापावच्या किमतीतून पाव, बटाटा आणि तेल यांचा खर्च वजा केला की काही रुपये उरतात. हे उरलेले रुपये आधी भाडे भरून काढतात. ज्या दिवशी भाडे पूर्ण निघते तोपर्यंतची विक्री म्हणजे ना नफा ना तोटा. त्यानंतरच्या प्रत्येक वडापावाचे उरलेले पैसे हा खरा नफा असतो.
 
-### Derivation of the LRAC (envelope curve)
-- Suppose the firm can choose among plant sizes 1 (small) to 4 (very large), with short-run curves SRAC₁ to SRAC₄.
-- For each output, it picks the plant with the lowest average cost. *Example:* Q₁ can be produced by plant 1 at C₁ or by plant 2 at C₂ > C₁, so plant 1 is chosen.
-- With a few discrete plants, the LRAC is **scalloped**: the lowest segments of the SRACs (plant 1 for 0 to Q₂, plant 2 for Q₂ to Q₃, and so on).
-- With many possible plant sizes, the LRAC is a **smooth U-shaped curve tangent to every SRAC**: the **envelope curve**. Firms plan to be on this curve.
-- **LRMC** cuts LRAC at its minimum. At that point only, **SRAC = SRMC = LRAC = LRMC** (the optimum plant, SRAC₄).
-- **Planning use:** If the firm produces Q\* on SRAC₃ at C₂ while SRAC₄ gives C₁ at Q\*, moving to plant 4 increases profit by **(C₂ − C₁) × Q\***.
+<!-- -->
 
-### Shape and returns to scale
-- **Falling LRAC:** **economies of scale** (increasing returns to scale).
-  - Real economies: labour specialisation, technical indivisibility, inventory economies, marketing and managerial economies.
-  - Pecuniary economies: bulk discounts, cheaper finance.
-- **Minimum LRAC:** the **optimum plant size**, where all economies are exploited.
-- **Rising LRAC:** **diseconomies of scale** (decreasing returns): managerial inefficiency, poor control and information feedback, communication and motivation problems.
-- Empirical studies often find an **L-shaped LRAC**: costs fall up to the minimum efficient scale, then stay roughly constant.
+> **परीक्षेत लिहिताना:**
+>
+> - आकृतीत TR शून्यापासून आणि TC ही TFC च्या उंचीपासून सुरू करा; ही सर्वांत नेहमीची चूक आहे.
+> - TR, TC, TFC, BEP, loss area आणि profit area अशी सहा नावे लिहा.
+> - सूत्र कसे आले ते दोन ओळींत दाखवा आणि एक छोटे गणित सोडवा.
 
-### Long-run total and marginal cost
-- **LRTC = LRAC × Q.** It starts from the origin.
-- **LRMC = dLRTC/dQ.** It lies below LRAC while LRAC falls and above it when LRAC rises.
-- **Cost elasticity Ec = %ΔTC/%ΔQ = LRMC/LRAC.** Ec < 1 means economies of scale, Ec = 1 constant returns, Ec > 1 diseconomies.
+*📘 Source: Block 3, Unit 8 "Short Run Cost Analysis" — §8.7, §8.10*
 
-### Economies of scope
-Cost savings from producing several products together (shared facilities, distribution, brand): C(X, Y) < C(X) + C(Y). This is another long-run cost advantage.
+## Q6. Explain long-run cost functions. (कारखान्याचा आकारही बदलता येतो तेव्हा खर्च कसा ठरतो) [20 marks]
 
-### Uses
-- choice of **plant size** and capacity expansion;
-- **minimum efficient scale** and industry structure (few firms if MES is large);
-- **long-run pricing** (price must cover LRAC);
-- mergers and diversification (economies of scale and scope);
-- location and technology decisions.
+> **In short:** In the long run every cost is variable. The LAC curve shows the lowest cost per unit at each output when the firm can choose any plant size.
 
-**Source:** Block 3, Unit 9 – Long Run Cost Analysis (Sections 9.2–9.4)
+### Introduction
 
----
+In the **long run** (सगळी साधने बदलता येतील इतका काळ) a firm can change everything, even its plant. So there is **no fixed cost**. The question is not "How much should this plant produce?" but "What size of plant should we build?"
 
-## Q7. Explain different approaches of estimation of cost function. Discuss the functional forms of cost function.
+### Three long-run cost concepts
 
-### Approaches to estimating cost functions
-The three main approaches are **accounting, engineering and econometric (statistical)**.
+| Cost | Formula | Meaning |
+|---|---|---|
+| Long-run total cost (LTC) | LAC × Q | Lowest total cost of each output |
+| Long-run average cost (LAC) (कारखाना बदलता आला तर नगाचा सर्वात कमी खर्च) | LTC ÷ Q | Lowest cost per unit |
+| Long-run marginal cost (LMC) (सगळे बदलता येताना पुढच्या नगाचा जादा खर्च) | ΔLTC ÷ ΔQ | Cost of one more unit |
 
-**1. Accounting method**
-- Used by cost accountants. **Total cost is classified into fixed, variable and semi-variable costs**, which are estimated separately from inspection and experience.
-  - Semi-variable costs are fixed over a range of output.
-- TC, AC and MC for each output are then found by simple arithmetic.
-- **Merits:** simple; uses existing records.
-- **Limitations:** cumbersome, since it needs a detailed cost breakdown over a long period; it needs experience over a wide range of outputs; it records accounting (not opportunity) costs.
+*Table: Long-run costs*
 
-**2. Engineering method**
-- Based on the **physical (technical) relationship between inputs and output** (the production function) and **input prices**.
-- Engineers determine the **least-cost input combination** for each output. Each input quantity is multiplied by its price to build the cost function.
-- **Assumes constant technology and factor prices**, so it is more relevant for the **short run**.
-- **Merits:** useful when good historical data are lacking (e.g., new plants or processes); not limited to past observations.
-- **Limitations:** needs sound engineering knowledge and detailed sampling under controlled conditions; ignores non-production costs (marketing, administration); technology and prices change over time.
+The long run is a **planning horizon** (पुढची योजना आखण्याचा काळ). The firm *plans* in the long run but *works* in the short run with the plant it has built. So LAC is also called the **planning curve**.
 
-**3. Econometric (statistical) method**
-- The most widely used. **Historical cost and output data** are analysed by **regression**.
-- **Data:**
-  - **time-series** data of a firm whose capacity has not changed much gives a **short-run** cost function;
-  - **cross-section** data of firms of different sizes, or time-series data of the whole industry, gives a **long-run** cost function.
-- **Procedure:**
-  1. identify the determinants of cost (output, input prices, technology, plant size);
-  2. specify the functional form;
-  3. estimate the chosen form by regression and choose the best fit using economic theory and statistical inference.
+### How the LAC curve is derived (प्रत्येक उत्पादनाला सर्वात स्वस्त कारखाना निवडणे)
 
-### Functional forms of the cost function
-| Form | TC | AC | MC | Shape / interpretation |
-|---|---|---|---|---|
-| **Linear** | TC = a₁ + b₁Q | a₁/Q + b₁ | **b₁ (constant)** | TC is a straight line. AC declines and flattens towards MC. MC is constant. It fits operations within normal capacity and is used in break-even analysis |
-| **Quadratic** | TC = a₂ + b₂Q + c₂Q² | a₂/Q + b₂ + c₂Q | **b₂ + 2c₂Q (rising)** | TC rises at an increasing rate. AC is U-shaped. MC is a rising straight line. Reflects diminishing returns from the start |
-| **Cubic** | TC = a₃ + b₃Q + c₃Q² + d₃Q³ (c₃ < 0, d₃ > 0) | a₃/Q + b₃ + c₃Q + d₃Q² | **b₃ + 2c₃Q + 3d₃Q² (U-shaped)** | Inverse-S TC. U-shaped AC and MC: increasing, then diminishing returns. Consistent with traditional theory |
+Each plant size has its own short-run average cost curve, SAC. For each output, the firm picks the plant with the lowest SAC. The lowest points joined together make the LAC.
 
-In each form, the constant term (a) is fixed cost (short run). **Example (cubic):** C = 1262 + Q − 0.03Q² + 0.005Q³. At Q = 30, C = 1262 + 30 − 27 + 135 = **Rs 1,400**.
+*Example (hypothetical):* A cement company can build a small, medium or large unit.
+
+| Output (lakh tonnes) | SAC small | SAC medium | SAC large | LAC (₹ hundred per tonne) | Best plant |
+|---|---|---|---|---|---|
+| 2 | 42 | 72 | 138 | 42 | Small |
+| 4 | 30 | 36 | 78 | 30 | Small |
+| 5 | 33 | 27 | 57 | 27 | Medium |
+| 6 | 42 | 24 | 42 | **24 (lowest)** | **Medium** |
+| 7 | 57 | 27 | 33 | 27 | Medium |
+| 8 | 78 | 36 | 30 | 30 | Large |
+| 9 | 105 | 51 | 33 | 33 | Large |
+
+*Table: LAC is the lowest SAC at each output*
+
+```mermaid
+%%{init: {"xyChart": {"width": 700, "height": 330}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b"}}}}%%
+xychart-beta
+    x-axis "Output (lakh tonnes)" [2, 3, 4, 5, 6, 7, 8, 9]
+    y-axis "Average cost (₹ hundred)" 0 --> 110
+    line [42, 33, 30, 33, 42, 57, 78, 105]
+    line [72, 51, 36, 27, 24, 27, 36, 51]
+    line [138, 105, 78, 57, 42, 33, 30, 33]
+```
+
+*Figure: Blue, orange and green lines = SAC of small, medium and large plants. The lowest edge of the three curves is the LAC (draw this in the exam)*
+
+LAC wraps around the SAC curves from below. So it is called the **envelope curve** (सगळ्या कारखान्यांच्या रेषांना खालून कवेत घेणारी रेषा). With only three plants it is wavy. With many plant sizes it becomes a smooth U-shaped curve that touches each SAC at one point.
+
+### Optimum plant size (नग सर्वात स्वस्त पडणारा कारखान्याचा आकार)
+
+LMC cuts LAC at its lowest point. At this one point, **SAC = SMC = LAC = LMC**. This plant is the optimum plant. In the example it is the medium plant at 6 lakh tonnes.
+
+*Planning use:* Suppose the firm now makes Q* at a cost of C₂ per unit, and a better plant would cost only C₁. If demand will last, it should build that plant. Its profit rises by (C₂ − C₁) × Q*.
+
+### Why is LAC U-shaped? (मोठे झाल्याने खर्च आधी घटतो, मग वाढतो)
+
+1. **LAC falls: economies of scale** (जास्त उत्पादनामुळे प्रति नग खर्च कमी होणे). Workers specialise, big machines are fully used, material is bought in bulk, and advertising is spread over more units.
+2. **LAC is lowest: optimum size.** All economies have been used.
+3. **LAC rises: diseconomies of scale** (फार मोठे झाल्याने प्रति नग खर्च वाढणे). Control becomes difficult, messages travel slowly and workers lose motivation.
+
+The law of diminishing returns does *not* explain this U-shape, because no input is fixed.
+
+**Cost-output elasticity** measures the effect: Ec = LMC ÷ LAC. If Ec is less than 1, there are economies of scale. If Ec is more than 1, there are diseconomies.
+
+In many real studies the LAC is **L-shaped** (आधी घटून मग सपाट होणारी रेषा). V. K. Gupta (1968) studied 29 Indian industries and found an L-shape in 18 of them.
+
+### Uses for managers
+
+A long-run cost study answers investment questions. It helps the firm in these ways:
+
+- To choose the plant size before investing.
+- To decide whether to expand or build a second plant.
+- To compare the present cost with the best possible cost.
+
+### Conclusion
+
+Long-run cost functions show the cheapest way to make each output when plant size can change. The LAC is the envelope of all SAC curves, and its lowest point gives the optimum plant. So it guides investment decisions, not daily production.
+
+> **मराठीत समजून घ्या:** खानावळ सुरू करताना आपण कागदावर तीन आकार आखतो: दहा, तीस किंवा शंभर माणसांची. रोज किती ग्राहक येणार यावरून कोणती जागा प्रति थाळी सर्वात स्वस्त पडेल ते ठरवतो. एकदा जागा घेतली की मग रोजचे काम त्याच जागेत करावे लागते. जागा थोडी मोठी घेतली तर फायदा होतो, पण फार मोठी झाली की देखरेख अवघड होऊन प्रत्येक थाळीचा खर्च पुन्हा वाढतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - तीन-चार SAC आणि त्यांना खालून स्पर्श करणारी LAC काढा; LMC तिला सर्वात खालच्या बिंदूवर छेदते.
+> - दीर्घकाळात स्थिर खर्च नसतो हे पहिल्या ओळीतच लिहा.
+> - U आकाराचे कारण economies आणि diseconomies of scale आहे. येथे diminishing returns लिहिणे ही नेहमीची चूक आहे.
+
+*📘 Source: Block 3, Unit 9 "Long Run Cost Analysis" — §9.2–9.3, §9.8*
+
+## Q7. Explain different approaches of estimation of cost function. Discuss the functional forms of cost function. (कंपनीच्या खर्चाचे सूत्र काढण्याच्या तीन पद्धती व तीन रूपे) [20 marks]
+
+> **In short:** A cost function can be estimated by the accounting, engineering or econometric method. Its form may be linear, quadratic or cubic, and each form gives different AC and MC curves.
+
+### Introduction
+
+A **cost function** (खर्च आणि त्याची कारणे जोडणारे सूत्र) shows how cost depends on its causes. The book writes it as C = f (S, O, P, T, E). These are plant size, output, input prices, technology and managerial efficiency. To use it, the firm must *estimate* it from real information.
+
+### Approaches to estimation (सूत्र काढण्याच्या तीन पद्धती)
+
+```mermaid
+flowchart TD
+    A["Estimation of cost function"] --> B["Accounting: cost records"]
+    A --> C["Engineering: input measurement"]
+    A --> D["Econometric: regression on data"]
+```
+
+*Figure: Three approaches to cost estimation (draw this in the exam)*
+
+**1. Accounting method** (हिशोबाच्या नोंदींवरून खर्च वेगळे काढणे)
+
+- Cost accountants divide total cost into fixed, variable and **semi-variable** cost (थोडा ठरलेला, थोडा वापरानुसार बदलणारा).
+- Each part is estimated from records and experience. TC, AC and MC are then found by simple arithmetic.
+- *Merit:* it uses records that the firm already has.
+- *Limitation:* it needs detailed records over a long period and at many output levels.
+
+**2. Engineering method** (अभियंत्यांच्या मोजमापावरून सर्वात कमी खर्च काढणे)
+
+- Engineers find the least quantity of each input needed for each output.
+- Each quantity is multiplied by its price. The total gives the cost.
+- It assumes that technology and input prices do not change, so it suits the short run.
+- *Merit:* it is useful when past data is poor.
+- *Limitation:* it needs expert engineers and careful study of every process.
+
+**3. Econometric method** (जुन्या आकडेवारीवर संख्याशास्त्र वापरून सूत्र काढणे)
+
+- This is the most widely used method. Past cost and output data are fitted by regression.
+- **Time-series data** (एकाच कंपनीचे अनेक महिन्यांचे आकडे) of one firm gives a short-run cost function, if its capacity did not change.
+- **Cross-section data** (एकाच वेळचे अनेक कंपन्यांचे आकडे) of firms of different sizes gives a long-run cost function.
+- *Steps:* identify the causes of cost, choose the functional form and estimate it by regression.
+
+| Basis | Accounting | Engineering | Econometric |
+|---|---|---|---|
+| Based on | Cost records | Physical input study | Statistical data |
+| Best for | One firm | One firm, short run | Industry or national level |
+| Main need | Long, detailed records | Engineering knowledge | Good data and correct form |
+
+*Table: Three methods compared*
+
+The three methods are not rivals. They support one another. The choice depends on purpose, time and expense.
+
+### Functional forms of the cost function (सूत्राचे रूप बदलले की वक्राचा आकार बदलतो)
+
+| Form | TC | AC | MC |
+|---|---|---|---|
+| Linear | a + bQ | a/Q + b | b |
+| Quadratic | a + bQ + cQ² | a/Q + b + cQ | b + 2cQ |
+| Cubic | a + bQ + cQ² + dQ³ | a/Q + b + cQ + dQ² | b + 2cQ + 3dQ² |
+
+*Table: Three forms of the total cost function; "a" is the fixed cost*
+
+1. **Linear form.** MC is constant. AC keeps falling and comes close to MC. Many real short-run studies found this form.
+2. **Quadratic form.** MC rises in a straight line. AC is U-shaped.
+3. **Cubic form.** Both AC and MC are U-shaped. TC first rises slowly and then fast. Only this form matches the textbook cost curves fully.
+
+*Example of a cubic form:* C = 1,262 + Q − 0.03Q² + 0.005Q³. At Q = 30, C = 1,262 + 30 − 27 + 135 = **₹1,400**.
+
+### Example: using an estimated function (book)
+
+A chemical firm estimates TC = 1016 − 3.36Q + 0.021Q². The market price is ₹5.50 a unit. Should it build a new plant?
+
+| Step | Working | Answer |
+|---|---|---|
+| 1. AC | TC ÷ Q | 1016/Q − 3.36 + 0.021Q |
+| 2. Lowest AC | −1016/Q² + 0.021 = 0 | Q ≈ 220 |
+| 3. AC at 220 | 4.618 − 3.36 + 4.620 | ₹5.88 |
+| 4. Decision | ₹5.88 is more than ₹5.50 | **Do not build** |
 
 ### Problems in estimation
-1. Cost and output data must be **properly paired** (same period).
-2. Output should be produced at an **even rate** in each period, with the firm fully adjusted and no disruptions (power failures, supply delays). Observations must cover a **wide range of outputs**.
-3. **Accounting data** are recorded for other purposes. Implicit costs must be included and costs allocated to the right periods. Depreciation must reflect economic use.
-4. **Multi-product firms:** allocating common costs among products is difficult.
-5. **Price changes:** cost data must be **deflated** by price indices (wages, equipment) to isolate the cost–output relationship.
-6. **Choice of functional form** (linear, quadratic or cubic) must match the economic properties of the data.
 
-**Suitability:** The accounting and engineering methods suit short-run estimates for a firm. Econometric cross-section analysis is used for long-run cost functions. The **survivor technique** (which plant sizes gain market share over time) is another long-run approach.
-
-**Source:** Block 3, Unit 9 – Long Run Cost Analysis (Section 9.7 Estimation of Cost Function)
-
----
-
-## Q8. Explain the characteristics of monopoly. How is equilibrium output and price determined under monopoly?
-
-### Characteristics of monopoly
-1. **Single seller:** the firm is the industry and faces the whole market demand.
-2. **No close substitutes:** very low cross elasticity of demand with other products.
-3. **Barriers to entry:**
-   - legal (patents, licences, government franchises such as Indian Railways);
-   - control of key raw materials;
-   - natural monopoly from economies of scale (power and water distribution);
-   - high capital requirements;
-   - brand loyalty and network effects.
-4. **Price maker:** controls either price or output (not both), constrained by demand.
-5. **Downward-sloping AR (demand) curve, with MR < AR.** MR = P(1 − 1/|e|). The monopolist operates only where demand is **elastic** (MR > 0).
-6. **Possibility of price discrimination** when markets can be separated.
-7. **Supernormal profits can persist** in the long run.
-8. **No supply curve** in the usual sense.
-
-### Equilibrium (profit maximisation)
-**Conditions:**
-1. **MR = MC** (first order).
-2. **MC cuts MR from below** (slope of MC > slope of MR) (second order).
-
-Price is read from the demand (AR) curve at the equilibrium output. So **P > MR = MC**.
-
-### Short-run equilibrium
-- Output where MR = SMC. Price from AR.
-- **Profit = (P − SAC) × Q.** It may be supernormal, normal or a loss.
-- With a loss, the monopolist continues if **P ≥ AVC**, otherwise it shuts down.
-
-**Numerical example:**
-- Demand P = 100 − 2Q, so TR = 100Q − 2Q² and **MR = 100 − 4Q**.
-- TC = 200 + 20Q, so MC = 20.
-- MR = MC: 100 − 4Q = 20, so **Q = 20** and **P = 100 − 40 = Rs 60**.
-- TR = 1,200 and TC = 200 + 400 = 600, so **profit = Rs 600**.
-- Under perfect competition (P = MC = 20), output would be 40. The monopolist **restricts output** (20 vs 40) and **raises price** (60 vs 20).
-- Elasticity at equilibrium: |e| = (1/2)(60/20) = 1.5 > 1, so the monopolist is on the elastic part of demand, as theory predicts.
-
-### Long-run equilibrium
-- The monopolist adjusts plant size. Equilibrium is where **MR = LMC = SMC**, and the chosen plant's SAC is tangent to LAC at that output.
-- **P ≥ LAC.** Barriers prevent entry, so **supernormal profit persists**.
-- The plant need not be optimal (it is not necessarily at minimum LAC). Depending on the size of demand, the monopolist may operate a sub-optimal plant with excess capacity, the optimum plant, or a larger plant beyond the minimum.
-
-**Diagram (described):**
-- A downward-sloping AR and a steeper MR below it. U-shaped AC and MC.
-- MR = MC at point E, which gives Qₘ. Going up to AR gives Pₘ. AC at Qₘ is C.
-- The rectangle (Pₘ − C) × Qₘ is monopoly profit.
-- Compared with competitive output (where AR = MC), monopoly output is smaller and price higher. There is a deadweight welfare loss triangle.
-
-### Effects and control
-Monopoly causes higher prices, lower output, allocative inefficiency (P > MC), possible X-inefficiency and income redistribution to the monopolist. It may, however, finance R&D and exploit scale economies (natural monopoly). It is controlled by **regulation** (price caps, rate-of-return), **competition law** (Competition Commission of India) and public ownership.
+1. Cost and output figures must belong to the same period.
+2. The data must cover a wide range of outputs.
+3. Accounting data leaves out **implicit costs** (स्वतःची साधने वापरल्याने गमावलेले उत्पन्न).
+4. In a firm with many products, common cost is hard to divide.
+5. Old costs must be **deflated** (भाववाढीचा परिणाम काढून टाकणे) before comparison.
+6. A wrong functional form gives wrong results.
 
 ### Conclusion
-A monopoly is a single seller with no close substitutes, protected by entry barriers. It maximises profit where MR = MC and charges the price given by demand. It earns supernormal profits that can persist in the long run, with lower output and a higher price than under competition.
 
-**Source:** Block 4, Unit 11 – Market Structure; Pricing under Pure Competition and Pure Monopoly (Characteristics and equilibrium of monopoly)
+Accounting and engineering methods suit a single firm, while the econometric method suits wider studies. The form of the equation decides the shape of the AC and MC curves. A well-estimated function helps in decisions on output, plant size and price.
+
+> **मराठीत समजून घ्या:** लग्नाच्या जेवणाचा खर्च तीन प्रकारे काढता येतो. एक, मागच्या लग्नांच्या वहीवरून. दोन, आचाऱ्याला विचारून: एका ताटाला किती तांदूळ, किती तेल, आणि त्यांचे आजचे दर. तीन, गावातील अनेक लग्नांचे आकडे गोळा करून त्यातून सूत्र बनवून. कंपनीही हिशोबनीस, अभियंता आणि संख्याशास्त्र यांच्या मदतीने याच तीन मार्गांनी खर्चाचे सूत्र काढते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: तीन पद्धती आणि तीन रूपे. दोघांना साधारण समान जागा द्या.
+> - रूपांच्या तक्त्यात TC, AC आणि MC तिन्ही लिहा.
+> - Quadratic मध्ये MC सरळ रेषेत वाढतो आणि cubic मध्ये U आकाराचा असतो; येथे गोंधळ करू नका.
+
+*📘 Source: Block 3, Unit 9 "Long Run Cost Analysis" — §9.6–9.8*
+
+## Q8. Explain the characteristics of monopoly. How is equilibrium output and price determined under monopoly? (एकटाच विक्रेता किती माल बनवतो आणि काय भाव लावतो) [20 marks]
+
+> **In short:** Monopoly means one seller, no close substitute and blocked entry. The monopolist produces where MR equals MC and charges the price shown by the demand curve.
+
+### Introduction
+
+**Monopoly** (एकच विक्रेता, जवळचा पर्याय नाही असा बाजार) is a market in which one firm controls the whole supply of a product. The product has no close substitute. It is the opposite of perfect competition. Railway service in India is a familiar example.
+
+### Characteristics of monopoly (एकट्या विक्रेत्याचा बाजार कसा ओळखायचा)
+
+1. **Single seller.** One firm supplies the whole market. So the firm and the industry are the same. The firm's demand curve is the demand curve of the whole market.
+2. **No close substitutes.** The buyer has no similar product to turn to. Both conditions are needed for real power over price.
+3. **Barriers to entry** (नवीन कंपनीला येण्यापासून रोखणारे अडथळे). New firms cannot enter easily. The reasons may be a patent, a government licence, control of raw material or very large capital.
+4. **Price maker** (स्वतःचा भाव स्वतः ठरवणारा). The firm can raise price by reducing output. But it cannot fix both price and quantity.
+5. **Downward-sloping demand curve.** To sell more, the firm must lower its price. So **marginal revenue** (आणखी एक नग विकल्याने वाढणारे उत्पन्न) is always less than price.
+6. **Long-run supernormal profit** (सामान्य नफ्यापेक्षा जास्तीचा नफा). Entry is blocked, so rivals cannot take this profit away.
+
+### Equilibrium output and price (नफा सर्वात जास्त कुठे होतो)
+
+A monopolist cannot charge *any* price. A very high price would drive buyers away. It chooses the price that gives the highest profit, in two steps:
+
+```mermaid
+flowchart TD
+    A["Find Q where MR = MC"] --> B["Go up to demand curve"]
+    B --> C["Read price P"]
+    C --> D["Compare P with AC"]
+    D --> E["Profit = (P − AC) × Q"]
+```
+
+*Figure: Steps to find monopoly price and profit*
+
+- **Condition 1:** MR = MC.
+- **Condition 2:** MC must cut MR **from below**.
+
+Why does this rule work? If MR is more than MC, one more unit adds to profit, so the firm should produce more. If MR is less than MC, the last unit reduces profit, so the firm should produce less. Profit is highest where the two are equal.
+
+At this output, price is higher than both MR and MC. The price is read from the demand curve, because it shows what buyers will pay for that quantity.
+
+### Example *(hypothetical)*
+
+Demand is P = 100 − 2Q and total cost is TC = 200 + 10Q + Q². Q is in thousand units.
+
+| Step | Working | Answer |
+|---|---|---|
+| 1. MR | TR = 100Q − 2Q² | MR = 100 − 4Q |
+| 2. MC | From TC | MC = 10 + 2Q |
+| 3. MR = MC | 100 − 4Q = 10 + 2Q | **Q = 15 thousand** |
+| 4. Price | 100 − 2 × 15 | **P = ₹70** |
+| 5. TR | 70 × 15 | ₹1,050 thousand |
+| 6. TC | 200 + 150 + 225 | ₹575 thousand |
+| 7. Profit | 1,050 − 575 | **₹475 thousand (₹4,75,000)** |
+
+```mermaid
+%%{init: {"xyChart": {"width": 700, "height": 330}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b"}}}}%%
+xychart-beta
+    x-axis "Output (thousand units)" [5, 10, 15, 20, 25]
+    y-axis "Price and cost (₹)" 0 --> 100
+    line [90, 80, 70, 60, 50]
+    line [80, 60, 40, 20, 0]
+    line [20, 30, 40, 50, 60]
+    line [55, 40, 38.33, 40, 43]
+```
+
+*Figure: Blue = demand (AR), orange = MR, green = MC, red = AC. MR = MC at 15; the price ₹70 is read from the demand curve (draw this in the exam)*
+
+The profit is the rectangle between price (₹70) and AC (₹38.33), over 15 thousand units. *Check:* at 14 or 16 thousand units, profit is ₹472 thousand, which is less than ₹475 thousand.
+
+### Short run and long run
+
+- **Short run:** plant size is fixed. The firm may earn a supernormal profit. It can also make a loss if demand is weak. It continues only if price covers AVC.
+- **Long run:** the firm can change its plant size. It produces where MR = LMC. Entry barriers protect it, so supernormal profit can continue.
+
+### Monopoly compared with competition
+
+| Basis | Monopoly | Perfect competition (same figures) |
+|---|---|---|
+| Rule | MR = MC | P = MC |
+| Output | 15 thousand | 22.5 thousand |
+| Price | ₹70 | ₹55 |
+
+*Table: Monopoly gives less output at a higher price*
+
+**Monopoly power** is measured by the Lerner index (भावातला किती भाग सीमांत खर्चाच्या वर आहे): (P − MC) ÷ P = (70 − 40) ÷ 70 = 0.43. The less elastic the demand, the greater this power. So governments often control the prices of services such as railways and electricity.
+
+### Conclusion
+
+A monopolist is a single seller protected by entry barriers. It finds output where MR = MC and reads the price from the demand curve. Compared with competition, buyers pay more and get less, so such markets often need regulation.
+
+> **मराठीत समजून घ्या:** गावात एकच पिठाची गिरणी आहे. गिरणीवाला दळणाचा दर स्वतः ठरवतो. पण दर खूप वाढवला तर लोक कमी दळण आणतात किंवा शेजारच्या गावी जातात. म्हणून तो असा दर शोधतो ज्यात एकूण नफा सर्वात जास्त होईल. मक्तेदार हवा तो भाव लावू शकतो हा गैरसमज आहे; मागणी त्यालाही मर्यादा घालते. फक्त दुसरा गिरणीवाला येऊ शकत नसल्याने त्याचा जादा नफा टिकतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आकृतीत MR ही रेषा AR च्या खाली काढा. MR = MC वरून उभी रेषा वर नेऊन भाव AR वर वाचा.
+> - भाव MR = MC च्या बिंदूवर वाचणे ही नेहमीची चूक आहे.
+> - वैशिष्ट्ये आणि समतोल असे दोन्ही भाग लिहा; नफ्याचा चौकोन रेघांनी भरा.
+
+*📘 Source: Block 4, Unit 11 "Pricing Under Perfect Competition and Pure Monopoly" — §11.5–11.7*

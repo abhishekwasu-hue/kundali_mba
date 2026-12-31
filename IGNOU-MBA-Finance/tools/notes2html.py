@@ -18,6 +18,7 @@ def grab(m):
 md = re.sub(r"```markmap\n([\s\S]*?)```", grab, md)
 
 
+if PAPER: md = re.sub(r"^(#{3,4} .*?) (\([^()\n]*[\u0900-\u097f][^\n]*\)) ?(\[\d+ marks\])[ ]*$", r"\1 \3 \2", md, flags=re.M)
 # 1a. solved papers: a simple chain of steps -> a row of boxes that wraps (saves half a page)
 def _chain(m):
     lab, edges = {}, []

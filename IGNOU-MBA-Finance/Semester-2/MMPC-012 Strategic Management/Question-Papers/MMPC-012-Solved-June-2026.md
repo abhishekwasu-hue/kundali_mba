@@ -1,568 +1,861 @@
-# MMPC-012: Strategic Management – Solved Question Paper (Term-End, June 2026)
+# MMPC-012: Strategic Management — Solved Paper, June 2026
 
-**Programme:** MBA / MBF / MBAHCHM / MBALS / MBACN | **Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
-**Note:** Attempt any five questions. All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> Model answers based on the IGNOU MMPC-012 blocks (Block 1 Introduction to Strategic Management, Block 2 Environmental Analysis, Block 3 Formulation of Strategy, Block 4 Strategy Implementation and Control). All eight questions are answered so that you can choose any five. Each answer is written in simple words, with a diagram or table you can redraw in the exam, a real-life example and a conclusion.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-<!-- -->
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 (a) | Mission and mission statements | 2 | Theory | 2 of 9 (strategic intent topics: 6 of 9) |
+| Q1 (b) | Objectives of a firm | 2 | Theory | 3 of 9 |
+| Q2 | Environmental analysis process; PESTEL | 3, 4 | Theory | 7 of 9 |
+| Q3 | Balanced Scorecard: benefits, limits, improvement | 13 | Theory | 4 of 9 |
+| Q4 | Qualitative and quantitative evaluation | 12, 13 | Theory | 1 of 9 |
+| Q5 | Effectiveness and efficiency in control | 12, 13 | Theory | 1 of 9 (strategic control: 3 of 9) |
+| Q6 | Porter's five forces | 5 | Theory | 3 of 9 |
+| Q7 | Scenario planning | 5 | Theory | 3 of 9 |
+| Q8 | Leadership and structure in implementation | 10 | Theory | 4 of 9 |
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. Q8 counts every question on implementing a strategy.*
 
----
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटची ५ मिनिटे तपासणीसाठी ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. Q2, Q3, Q6 आणि Q7 यांत आकृती काढता येते आणि मुद्दे ठरलेले असतात, म्हणून ते आधी पाहा. Q4 आणि Q5 मध्ये स्वतःचे मत व छोटे गणित लागते; ते जमत असेल तरच निवडा.
 
-## Q1. (a) What are Missions of Business? Give examples of Mission Statements. (b) What are the objectives of a firm? Discuss their characteristics and the objectives that need to be set.
+## Q1. (a) What are Missions of Business? Give example of Mission Statements. (b) What are the objectives of a firm? Discuss their characteristics and objectives that need to be set. (संस्था काय करते आणि ठरावीक मुदतीत काय गाठायचे) [20 marks]
 
-### Introduction
-Every firm must answer three questions: **Why do we exist? What do we want to become? What exactly must we achieve?** The answers form the firm's **strategic intent (धोरणात्मक हेतू)** – a term made popular by **Hamel and Prahalad**. The mission (ध्येयवाक्य – संस्था का अस्तित्वात आहे) answers the first question, and objectives (उद्दिष्टे) answer the last.
+> **In short:** A mission tells what a business does today, for whom and why. Objectives change that mission into clear targets with a time limit.
+
+### (a) Mission of a business (आज आपण काय करतो, कोणासाठी व का) [10 marks]
+
+#### Meaning
+
+John Thompson says that the **mission** is the essential purpose of an organisation. It tells three things: why the organisation exists, what business it is in, and which customers it wants to serve. Vision speaks of tomorrow; mission speaks of today.
+
+#### Nature
+
+1. It tells the role of the firm in society.
+2. It shows the values and thinking of top management.
+3. It **legitimises** (समाजात मान्यता मिळवून देते) the existence of the firm.
+4. It makes the firm different from others in the same industry.
+5. It is the starting point for objectives and strategy.
+
+The mission stands on the core values of the firm. So it does not change for a short-term gain.
+
+#### Elements of a mission statement (ध्येय-विधानात काय काय असावे)
 
 ```mermaid
-flowchart LR
-    V["Vision: what we want to become"] --> M["Mission: why we exist"]
-    M --> G["Goals: broad, long-term"]
-    G --> O["Objectives: specific, measurable"]
-    O --> S["Strategies and action plans"]
+flowchart TD
+    M["Mission statement"] --> A["Target market"]
+    M --> B["Products or services"]
+    M --> C["Process or technology"]
+    M --> D["Distribution network"]
+    M --> E["Core competencies"]
+    M --> F["Competitive strength"]
+    M --> G["Core values"]
 ```
-*Figure: The hierarchy of strategic intent (draw as a chain of boxes in the exam)*
 
-### (a) Mission of a Business
-**Thompson** defines mission as **the essential purpose (मूलभूत उद्देश) of the organisation – why it exists, what business it is in and which customers it serves.** In short, the mission answers **"What do we do?"**, while the vision (दूरदृष्टी – भविष्यात काय व्हायचे आहे) answers "What do we want to become?".
+*Figure: Seven elements of a mission statement (draw this in the exam)*
 
-**Nature of a mission statement**
-1. **Social reasoning (समाजातील भूमिकेचे स्पष्टीकरण)** – states the role the firm plays in society.
-2. **Philosophical and visionary** – reflects top management's **values**; long-term in outlook.
-3. **Legitimacy (समाजमान्यता)** – justifies the firm's existence to society.
-4. **Identity (ओळख)** – shows the firm's character and image.
-5. **Content** – covers the business and products, **target customers (लक्ष्य ग्राहक)**, technology, way of doing business and **competitive strengths (स्पर्धेतील बलस्थाने)**.
-6. **Starting point** – strategy, goals and objectives flow from it.
+A good statement is achievable, easy to understand, specific, inspiring and individual.
 
-**Features of a good mission statement:** **achievable**, **easy to understand** (brief and positive), **clear and specific**, **inspiring** and **individual** (shows what is unique about the firm).
+#### Examples of mission statements
 
-**Examples of mission statements** (paraphrased from public statements, except Google's, which is quoted):
+1. **Google:** "to organize the world's information and make it universally accessible and useful." *(not in the IGNOU book — addition)*
+2. **A dairy (hypothetical):** "We give pure and affordable milk products to the families of Pune. We collect milk directly from small farmers, test every can and pay fairly."
 
-| Organisation | Mission (in brief) | What it tells us |
+Look at the second statement. The target market is the families of Pune. The product is milk products. The process is direct collection and testing. The value is fairness. In one short statement, an employee can understand what to do and what not to do.
+
+A sentence like "We want to be the best company" is weak. It does not name the customer, the product or the difference.
+
+### (b) Objectives of a firm (ठरावीक मुदतीत गाठायचे मोजता येणारे काम) [10 marks]
+
+#### Meaning
+
+A mission is written in words, so it cannot be measured directly. **Objectives** are specific results to be achieved in a fixed time. They come from the mission.
+
+| Basis | Objectives | Goals (दूरवर गाठायची व्यापक इच्छा) |
 |---|---|---|
-| **Google** | "To organise the world's information and make it universally accessible and useful" | Business and customers – everyone |
-| **Tata Steel** | Create value for stakeholders through excellence in safety, quality, cost and sustainability | Values and stakeholders |
-| **Infosys** | Achieve objectives with fairness, honesty and courtesy towards clients, employees, vendors and society | Way of doing business |
-| **IGNOU** | Give access to quality education to all who seek it, through open and distance learning | Social role and technology |
+| Nature | Specific | Broad |
+| Time | Short term | Long term |
+| Measurement | Mostly in numbers | Mostly in words |
+| Example | Open 2 branches by March | Become a leading bank |
 
-### (b) Objectives of a Firm
-A mission is qualitative. So it is turned into **objectives** – **measurable targets (मोजता येणारी लक्ष्ये)** that show progress. **Goals (ध्येये)** are broad and long-term; **objectives** are specific, short-term and quantified.
+*Table: Objectives and goals. The difference is only of degree*
 
-**Why objectives are needed:** they are a **yardstick (मोजपट्टी)** of performance, they **motivate** people, they turn mission into short-term targets, they define the firm's link with its environment and they are a basis for **decisions**.
+Objectives motivate people and guide decisions. They are also a **yardstick** (काम किती झाले ते मोजण्याचे माप) of performance.
 
-**Characteristics of objectives**
-1. **Hierarchy (वरपासून खालपर्यंत साखळी)** – from mission down to unit targets.
-2. **Multiple** – many interests must be balanced.
-3. **Time-bound (ठराविक मुदतीत)** – each has a clear time horizon.
-4. **Attainable yet challenging (साध्य पण आव्हानात्मक)** – so they motivate.
-5. **Understandable** – clear, not vague.
-6. **Concrete and measurable** – quantified wherever possible.
-7. **Set within constraints (मर्यादा)** – internal and external, since resources are scarce.
+#### Characteristics of good objectives (चांगले उद्दिष्ट कसे ओळखावे)
 
-**Objectives that need to be set**
+1. **Hierarchy:** they go from the whole company down to each person.
+2. **Multiplicity** (एक नव्हे, अनेक उद्दिष्टे असणे): one objective cannot cover all needs.
+3. **Time limit:** each has a deadline.
+4. **Attainable but challenging:** possible, yet not too easy.
+5. **Understandable:** written in simple words.
+6. **Concrete and measurable:** given in numbers.
+7. **Within constraints:** they respect limits of money, people and law.
+
+*Weak:* "We will increase sales." *Strong:* "We will increase sales by 10 per cent by 31 March 2027."
+
+#### Objectives that need to be set (कोणत्या क्षेत्रांत उद्दिष्टे हवीत)
+
+Peter Drucker said that profit alone is not enough. He gave eight key areas, such as market standing, innovation, productivity and public responsibility. The usual areas are:
 
 | Area | Example of an objective |
 |---|---|
-| **Profit** (most important) | Raise net profit margin to a target level |
-| **Marketing** | "Increase market share (बाजारातील हिस्सा) to 20% within five years" |
-| **Productivity** | Cut cost per unit; improve output per worker |
-| **Product** | Launch new variants; build the brand |
-| **Financial** | "Reduce the collection period to 30 days this year" |
-| **Human resource** | "Reduce absenteeism (गैरहजेरी) below 10% in six months" |
-| **Social** | Tree plantation, drinking water, community centres |
+| Profit | Earn a 12% net margin this year |
+| Marketing | Raise market share to 20% in five years |
+| Productivity | Reduce cost per unit by 5% in one year |
+| Product | Launch two new products by December |
+| Financial | Reduce the collection period to 30 days |
+| Human resource | Bring absenteeism below 10% in six months |
+| Social | Plant 1,000 trees before the monsoon ends |
 
-*Table: Key objective areas (Drucker's key result areas are similar: market standing, innovation, productivity, resources, profitability, manager and worker performance, public responsibility)*
+*Table: Areas in which a firm sets objectives*
 
-**Glueck** says four factors shape objectives: **environmental forces (बाह्य परिस्थितीचे दबाव)**, the firm's **resources and internal power relations (अंतर्गत सत्तासंबंध)**, the **values of top executives** and **past objectives**.
+#### Factors considered while setting them
 
-> **Example:** Google's mission (stated since its early years) is short, clear and inspiring, and it explains products from Search to Maps and Translate. A *hypothetical* SMART objective drawn from such a mission would read: "Add support for five more Indian languages in our app by March next year." It is specific, measurable and time-bound.
+William Glueck gave four: forces in the environment, resources and internal power, values of top executives, and past objectives.
 
 ### Conclusion
-The mission gives the firm its **purpose and identity**; objectives turn that purpose into **measurable targets**. A good mission is brief and inspiring, and good objectives are clear, balanced, time-bound and challenging. Together they are the starting point of the whole strategic management process.
 
-> **मराठीत समजून घ्या:** ध्येयवाक्य (mission) सांगते की कंपनी का आहे, कोणता व्यवसाय करते आणि कोणत्या ग्राहकांसाठी. दूरदृष्टी (vision) सांगते की भविष्यात काय बनायचे आहे. उद्दिष्टे (objectives) म्हणजे ध्येयवाक्याचे आकड्यांतील, ठराविक मुदतीचे लक्ष्य.
-> चांगले ध्येयवाक्य छोटे, स्पष्ट, प्रेरणा देणारे आणि त्या कंपनीचे वेगळेपण दाखवणारे असते. उद्दिष्टे मोजता येणारी, वेळबद्ध, साध्य पण आव्हानात्मक हवीत – नफा, बाजारहिस्सा, उत्पादकता, उत्पादन, आर्थिक, मनुष्यबळ आणि सामाजिक क्षेत्रांत.
-> साधे उदाहरण: एका सहकारी दूध संघाचे ध्येयवाक्य 'गावातील शेतकऱ्यांना दुधाचा योग्य भाव आणि शहरातील ग्राहकांना शुद्ध दूध' असे असेल; तर उद्दिष्ट 'पुढील दोन वर्षांत दररोज 10,000 लिटर संकलन' असे आकड्यांत असेल.
-> **परीक्षेत लिहिताना:** (1) vision → mission → goals → objectives ही साखळी आकृती काढा. (2) ध्येयवाक्याची उदाहरणे तक्त्यात द्या (Google चे वाक्य जसेच्या तसे). (3) उद्दिष्टांची वैशिष्ट्ये आणि सात क्षेत्रांचा तक्ता लिहा.
+The mission gives meaning to work, and objectives give measurement. A mission without objectives remains a slogan. Objectives without a mission may take people in different directions.
 
-*Source: Block 1, Unit 2 – Strategic Framework (2.3 Strategic Intent: Mission; Objectives and Goals)*
+> **मराठीत समजून घ्या:** गावातील दवाखान्याचे ध्येय-विधान: "परिसरातील कुटुंबांना प्रामाणिक आणि परवडणारे उपचार देणे." पण हे काम किती झाले हे कसे कळणार? म्हणून उद्दिष्ट ठरते: "या वर्षात ५०० मुलांचे लसीकरण आणि रुग्णांची वाट पाहण्याची वेळ ३० मिनिटांच्या आत." पहिले वाक्य दिशा देते, दुसरे मोजमाप देते. दोन्ही असतील तरच कर्मचाऱ्यांना रोज काय करायचे ते समजते.
 
----
+<!-- -->
 
-## Q2. Explain the Environmental Analysis Process. Discuss the PESTEL framework and its relevance to business while doing environmental analysis.
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये स्वतः तयार केलेले एक ध्येय-विधान लिहा आणि त्यातील घटक ओळखून दाखवा.
+> - (b) मध्ये तीन गोष्टी हव्यात: अर्थ, सात वैशिष्ट्ये आणि क्षेत्रांचा तक्ता.
+> - प्रत्येक उद्दिष्टात आकडा आणि मुदत लिहा; "विक्री वाढवू" एवढेच लिहू नका.
+
+*📘 Source: Block 1, Unit 2 "Strategic Framework" — §2.3*
+
+## Q2. Explain Environmental Analysis Process. Discuss PESTEL framework and its relevance to business while doing environmental analysis. (बाहेरची परिस्थिती तपासण्याच्या पायऱ्या आणि सहा घटक) [20 marks]
+
+> **In short:** Environmental analysis finds outside factors, selects the important ones and studies their effect. PESTEL makes sure that no major factor is missed.
 
 ### Introduction
-**No business works in a vacuum.** Changes in the outside (macro – व्यापक बाह्य) environment create **opportunities and threats (संधी व धोके)** and can change the "rules of the game". Think of telecom, banking and insurance after liberalisation (उदारीकरण), or the rush to digital after the pandemic. **Environmental analysis (बाह्य परिस्थितीचे विश्लेषण)** helps managers see these changes early and build them into strategy.
 
-### 1. The Environmental Analysis Process
+A business is like a boat on a river. It cannot control the current, but it can study it. **Environmental analysis** (बाहेरील बदल पाहून संधी व धोके ओळखणे) is this study. It is done before a strategy is made.
+
+### Environmental analysis process (चार पायऱ्या)
 
 ```mermaid
 flowchart LR
-    A["Environmental scanning"] --> B["Assimilation"]
-    B --> C["Evaluation"]
-    C --> D["EFE matrix"]
-    D --> E["Opportunities and threats fed into strategy"]
+    A["1. Identify factors"] --> B["2. Select factors"]
+    B --> C["3. Analyse variables"]
+    C --> D["4. Position strategy"]
 ```
-*Figure: Three-step process of external analysis (draw as boxes and arrows in the exam)*
 
-1. **Environmental scanning (बाह्य परिस्थितीची टेहळणी)** – Gather data on PESTEL trends from the internet, newspapers, magazines and scanning reports. It tries to spot big changes early and see their effect **5–20 years** ahead. Tools: monitoring events, **scenario building (संभाव्य भविष्यचित्रे तयार करणे)** and the **Delphi method** (तज्ज्ञांच्या मतांतून एकमत काढण्याची पद्धत; agreement among experts).
-2. **Assimilation (माहितीचे आकलन)** – Study the data and turn it into **opportunities and threats** for the firm.
-3. **Evaluation (मूल्यमापन)** – List the **key external factors (महत्त्वाचे बाह्य घटक)** that matter for long-term objectives. Summarise them in an **External Factor Evaluation (EFE) matrix**: list 10–20 factors, give each a **weight** (भार, महत्त्व; 0–1, total 1), a **rating** (गुणांकन; 1–4) for how well the firm responds, multiply and add.
+*Figure: Environmental analysis process; draw an arrow from box 4 back to box 1, because the work is continuous (draw this in the exam)*
 
-**In a global context** the process runs: **factor identification → factor selection → variable analysis → strategic positioning** (बाजारात योग्य स्थान निवडणे; matching opportunities and threats with strengths and weaknesses).
+1. **Factor identification** (परिणाम करणाऱ्या सर्व गोष्टींची यादी). List all factors that may affect the firm. They differ from country to country. For example, labour laws are not the same everywhere.
+2. **Factor selection** (त्यातून आपल्यासाठी महत्त्वाच्या निवडणे). Keep only the factors that matter to this business. Study them and forecast their effect.
+3. **Variable analysis** (प्रत्येकातून फायदा की धोका ते पाहणे). Mark each factor as an opportunity or a threat.
+4. **Strategic positioning** (बाजारात कुठे उभे राहायचे ते ठरवणे). Compare opportunities and threats with our strengths and weaknesses. Then decide our place in the market.
 
-### 2. The PESTEL Framework
+Information comes from customers, dealers, trade journals, government reports and rivals. It must be collected regularly, because the environment keeps changing.
 
-```mermaid
-mindmap
-  root((PESTEL))
-    Political
-      Stability, tax, trade policy
-    Economic
-      GDP, inflation, interest rates
-    Socio-cultural
-      Demographics, lifestyle
-    Technological
-      Digital, R&D, obsolescence
-    Environmental
-      Pollution, climate, ESG
-    Legal
-      Competition, labour, IPR laws
-```
-*Figure: The six PESTEL forces (draw as a spider diagram in the exam)*
+### PESTEL framework (बाहेरच्या परिस्थितीचे सहा भाग)
 
-| Factor | What to look at | Business impact (example) |
-|---|---|---|
-| **Political (राजकीय)** | Stability, ideology, taxation, trade rules | 1991 reforms opened many sectors to private and foreign firms |
-| **Economic (आर्थिक)** | GDP, inflation, interest, exchange rates, income | Low deposit rates push savings into equity and mutual funds |
-| **Socio-cultural (सामाजिक-सांस्कृतिक)** | Demographics (लोकसंख्येची रचना), lifestyle, education, values | Fast-food chains in India do not serve beef; work-from-home culture |
-| **Technological (तांत्रिक)** | Digital change, R&D, speed of tech transfer | AI, cloud and UPI make "speed" a source of advantage |
-| **Environmental (पर्यावरणीय)** | Emissions, pollution, sustainability | Push for EVs, clean processes and ESG reporting |
-| **Legal (कायदेशीर)** | Competition, labour, safety, IPR laws | Patent law shapes pharma; the Competition Act checks cartels |
-
-### 3. Relevance of PESTEL to Business
-1. **Early warning (आधीच मिळणारा इशारा)** – spots opportunities and threats in time. An **ageing population (वृद्ध होत चाललेली लोकसंख्या)** is good for hospitals but bad for schools.
-2. **Drivers of change (बदल घडवणारे घटक)** – shows the few forces that may reshape the whole industry (globalisation, e-commerce).
-3. **Different impact** – the same trend hits industries differently, so strategy can be tailored.
-4. **Feeds strategy tools** – supplies inputs for **SWOT**, the **EFE matrix** and scenario planning.
-5. **Global decisions** – the main tool to judge a foreign market before entry.
-6. **Forward-looking (भविष्याचा वेध घेणारा)** – should be used mainly to judge **future** impact.
-
-**Limitations:** factors overlap and change fast; data can be subjective; it gives a list, not priorities. So combine it with **Porter's five forces** and internal analysis.
-
-> **Data point:** Two Indian PESTEL shifts show its value. **Technological:** UPI crossed **10 billion transactions in a single month in August 2023** (NPCI, 2023), changing how retailers, banks and fintechs compete. **Socio-cultural:** India became the **world's most populous country in 2023** (UN DESA estimates, 2023), with a young workforce – a huge opportunity for consumer, education and skilling businesses.
-
-### Conclusion
-The **scanning → assimilation → evaluation** process, organised through PESTEL and summed up in an EFE matrix, gives managers a clear picture of the outside world. PESTEL is simple but powerful when used with a future focus. It is the **first step** of strategic management, because a firm can only plan well if it reads its environment well.
-
-> **मराठीत समजून घ्या:** कोणताही व्यवसाय एकटा चालत नाही; बाहेरच्या जगातील बदल संधी किंवा धोके निर्माण करतात. बाह्य परिस्थितीचे विश्लेषण तीन टप्प्यांत होते: टेहळणी (माहिती गोळा करणे) → आकलन (त्यातून संधी व धोके ओळखणे) → मूल्यमापन (महत्त्वाचे घटक निवडून EFE तक्त्यात भार व गुण देणे).
-> PESTEL म्हणजे सहा बाह्य घटक: राजकीय, आर्थिक, सामाजिक-सांस्कृतिक, तांत्रिक, पर्यावरणीय आणि कायदेशीर. याचा उपयोग: धोक्याची आधीच सूचना, उद्योगाला बदलणारे घटक ओळखणे, SWOT साठी माहिती आणि परदेशी बाजारात जाण्यापूर्वी अभ्यास.
-> साधे उदाहरण: शेतकरी पेरणीपूर्वी पाऊस (पर्यावरण), हमीभाव (राजकीय), बाजारभाव (आर्थिक), नवे बियाणे (तांत्रिक) यांचा विचार करतो – हेच PESTEL कंपनी मोठ्या प्रमाणावर करते.
-> **परीक्षेत लिहिताना:** (1) scanning → assimilation → evaluation ही साखळी व EFE matrix ची पद्धत लिहा. (2) PESTEL ची स्पायडर आकृती आणि भारतीय उदाहरणांचा तक्ता द्या. (3) उपयोग आणि मर्यादा दोन्ही लिहा.
-
-*Source: Block 2, Unit 4 – External Environment (4.2, 4.3, 4.6 PESTLE Framework, 4.7 EFE Matrix); Block 1, Unit 3 – Strategy in Global Context (3.5, 3.6)*
-
----
-
-## Q3. Discuss the limitations and benefits of the Balanced Scorecard approach as a performance measurement tool in strategic management. How can it be improved?
-
-### Introduction
-**The Balanced Scorecard (BSC – संतुलित गुणपत्रक) is a management system that helps a firm turn its vision and strategy into action, using financial and non-financial measures (आर्थिक नसलेली मोजमापे) together.** It was developed by **Robert Kaplan** and **David Norton** in the early 1990s. Their point was simple: **financial figures tell the story of the past**. Modern firms create value through customers, people, processes and innovation, so these must be measured too.
-
-### 1. The Four Perspectives
+**PESTEL** is a checklist of six outside factors. It is mainly used in steps 1 and 2.
 
 ```mermaid
 flowchart TD
-    L["Learning and growth: skills, culture, IT"] --> P["Internal processes: quality, speed, cost"]
-    P --> C["Customer: satisfaction, retention, share"]
-    C --> F["Financial: ROI, profit, EVA"]
+    P["PESTEL"] --> A["Political"]
+    P --> B["Economic"]
+    P --> C["Social"]
+    P --> D["Technological"]
+    P --> E["Environmental"]
+    P --> F["Legal"]
 ```
-*Figure: The BSC cause-and-effect chain – learning drives processes, processes drive customers, customers drive profit*
 
-| Perspective | Key question | Sample measures |
-|---|---|---|
-| **Financial (आर्थिक)** | How do we look to shareholders (भागधारक)? | ROI, cost ratios, EVA |
-| **Customer (ग्राहक)** | How do customers see us? | Satisfaction, retention, market share |
-| **Internal process (अंतर्गत कार्यप्रक्रिया)** | What must we excel at? | Cycle time, quality, error rate |
-| **Learning and growth (शिक्षण व वाढ)** | How can we keep improving? | Training hours, culture, information systems |
+*Figure: Six PESTEL factors (draw this in the exam)*
 
-For each perspective the firm sets **critical success factors (CSFs – यशासाठी निर्णायक घटक)**, measures, targets and initiatives (उपक्रम). In the unit's **local newspaper** example, the CSFs were: low cost ratios (financial), one-to-one links with advertisers (customer), fast production with low wastage (process), and a flat structure with good information systems (learning).
+| Factor | What to study | Indian example | Effect on business |
+|---|---|---|---|
+| **Political** | Stability, trade and tax policy | 1991 reforms opened the economy | More foreign competition |
+| **Economic** | Growth, inflation, interest, income | Loan interest rises | Fewer home and car sales |
+| **Social** | Age, education, lifestyle, customs | Festival buying | Seasonal demand |
+| **Technological** | New methods, digital systems | UPI payments | Easy small payments |
+| **Environmental** | Pollution, climate, waste | Ban on some single-use plastics, July 2022 | New packaging needed |
+| **Legal** | Labour, safety, competition, patent law | BS-VI emission rules, April 2020 | New engines, higher cost |
 
-### 2. Benefits
-1. **Strategy into action** – turns vision into clear measures; a strong **communication tool**.
-2. **Balanced view** – financial and non-financial, short and long term, **leading and lagging (आधी दिशा दाखवणारे व नंतर निकाल दाखवणारे)** indicators.
-3. **Cause-and-effect logic (कारण-परिणाम संबंध)** – links people and processes to profit.
-4. **Alignment (सर्वांचा एकाच दिशेने मेळ)** – unit goals, budgets and incentives line up with strategy.
-5. **Strategic feedback** – allows mid-course correction (मधल्या टप्प्यावर दुरुस्ती) and continuous improvement.
-6. **Wide use** – works in private, public and non-profit bodies such as hospitals.
+*Table: PESTEL factors with examples (some examples are additions, not from the IGNOU book)*
 
-### 3. Limitations
-1. **Hard to implement** – needs time, top-management commitment and good data; may turn into paperwork.
-2. **Choice of measures** – too many measures confuse; non-financial ones are hard to quantify.
-3. **Assumed causality (गृहीत धरलेला कारण-परिणाम संबंध)** – the cause-effect chain is assumed, not always proven.
-4. **Inward-looking (फक्त आतल्या बाबींकडे पाहणारे)** – may ignore competitors, suppliers, community and environment.
-5. **Weighting problem (कोणाला किती महत्त्व द्यायचे याची अडचण)** – no rule for trading one perspective against another.
-6. **Gaming (आकड्यांची हेराफेरी)** – when linked to pay, people may manipulate numbers.
-7. **Cost and resistance** from employees.
+### Relevance of PESTEL in environmental analysis (याचा व्यवसायाला काय उपयोग)
 
-### 4. How It Can Be Improved
+1. **Complete view.** Managers usually see only customers and rivals. PESTEL makes them look at all six sides.
+2. **Early warning.** A new law or technology is noticed before it hurts.
+3. **Finds opportunities.** Demand for healthy food or electric vehicles can be seen early.
+4. **Finds the key drivers.** All factors are not equal. The firm can choose the two or three that matter most.
+5. **Helps in entering a new country.** Politics, law and culture of that country are studied before investment.
+6. **Gives input to other tools.** It fills the "opportunities" and "threats" part of SWOT. It also helps in scenario planning.
+7. **Supports long-term planning.** Money is not put into a dying technology.
 
-| Weakness | Improvement |
+One change can help one industry and hurt another. More environmental laws help waste-management firms but hurt the leather industry. So the factor must always be read for *our* business.
+
+### Limits of PESTEL
+
+- The list can become too long.
+- Information becomes old quickly.
+- It tells *what* is happening, not *what to do*.
+- It does not study rivals; for that we need Porter's five forces.
+
+### Example
+
+*(hypothetical)* A Sangli firm makes plastic bags. It follows the four steps:
+
+| Step | What it did |
 |---|---|
-| Unproven cause-effect | Draw **strategy maps (धोरणाचा नकाशा)** and test the links over time |
-| Too many measures | Keep about **15–25 KPIs**, with leading and lagging ones |
-| Narrow scope | Add **stakeholder, ESG/sustainability and risk** perspectives; add competitor benchmarks |
-| Stays at the top | **Cascade (खालच्या स्तरांपर्यंत पोहोचवणे)** to SBUs, teams and individuals; link to budgets and MBO |
-| Slow, manual data | Use **dashboards (सर्व आकडे एकत्र दाखवणारे फलक)**, ERP and analytics for real-time data |
-| Becomes static | Review measures as strategy changes; combine with **scenario planning** |
-| Gaming and resistance | **Participation and training** to build ownership |
+| 1. Identify | Listed 20 factors under six PESTEL heads |
+| 2. Select | Chose three: plastic rules, customer habits, paper price |
+| 3. Analyse | Plastic rules = threat; demand for cloth and paper bags = opportunity |
+| 4. Position | Decided to become a supplier of cloth bags to local shops |
 
-*Table: Turning BSC weaknesses into improvements*
+*Table: The process applied to one firm*
 
-> **Example:** Kaplan and Norton first presented the idea in the *Harvard Business Review* in **1992** ("The Balanced Scorecard – Measures That Drive Performance"). *Illustrative (hypothetical) scorecard for an Indian private bank:* Financial – return on assets; Customer – share of customers using mobile banking; Process – loan approval time in days; Learning – digital-skill training hours per employee. Faster approvals (process) improve customer satisfaction, which lifts deposits and profit (financial).
+It had sewing workers and good contacts with shops. So the outside opportunity matched its inside strength. A rival who ignored the rules had to close one machine line.
 
 ### Conclusion
-The BSC is more than a measuring tool; it is a **strategic management system** that links everyday work to long-term goals. Its weak points – too many measures, assumed links and an inward focus – can be fixed with **strategy maps, fewer sharper KPIs, wider perspectives and regular review**. Used well, it helps firms "do the right things at the right time".
 
-> **मराठीत समजून घ्या:** संतुलित गुणपत्रक (BSC) म्हणजे कंपनीची कामगिरी फक्त नफ्यावरून नाही, तर चार बाजूंनी मोजणे: आर्थिक, ग्राहक, अंतर्गत कार्यप्रक्रिया आणि शिक्षण व वाढ. कारण नफ्याचे आकडे फक्त भूतकाळ सांगतात.
-> साखळी अशी: कर्मचाऱ्यांचे प्रशिक्षण → कामाची पद्धत सुधारते → ग्राहक समाधानी → नफा वाढतो. फायदे: धोरण कृतीत उतरते, सर्वांचा एकाच दिशेने मेळ बसतो. मर्यादा: राबवणे अवघड, जास्त मोजमापे, कारण-परिणाम संबंध फक्त गृहीत, बाहेरच्या घटकांकडे दुर्लक्ष. सुधारणा: धोरण नकाशा, 15–25 मोजमापे, ESG व जोखीम यांचा समावेश, खालच्या स्तरापर्यंत पोहोचवणे.
-> साधे उदाहरण: शाळेचे मूल्यमापन फक्त निकालावरून न करता पालकांचे समाधान, शिकवण्याची पद्धत आणि शिक्षकांचे प्रशिक्षण यांवरूनही केले तर ते संतुलित गुणपत्रक होईल.
-> **परीक्षेत लिहिताना:** (1) Kaplan–Norton ची व्याख्या आणि चार बाजूंचा तक्ता द्या. (2) फायदे व मर्यादा क्रमांक देऊन लिहा. (3) सुधारणांसाठी 'weakness → improvement' तक्ता काढा.
+The process gives the steps, and PESTEL gives the content. Together they change scattered news into useful knowledge. The analysis is valuable only when it is repeated regularly and leads to a decision.
 
-*Source: Block 4, Unit 13 – Evaluation (13.5 Balanced Score Card); Block 2, Unit 6 (6.3 Critical Success Factor)*
+> **मराठीत समजून घ्या:** लग्नाचे कार्यालय चालवणारा माणूस आधी सगळ्या गोष्टींची यादी करतो: मुहूर्त, पाऊस, आवाजाचे नियम, लोकांचे उत्पन्न, ऑनलाइन बुकिंग. त्यातून मुहूर्त आणि नियम हे दोन महत्त्वाचे निवडतो. रात्री दहानंतर ध्वनिक्षेपक बंद, हा धोका; दिवसाची लग्ने वाढणे, ही संधी. मग तो दिवसाच्या लग्नांसाठी खास दर ठेवतो. चार पायऱ्या म्हणजे यादी, निवड, तपासणी आणि निर्णय.
 
----
+<!-- -->
 
-## Q4. Compare and contrast qualitative and quantitative methods used in strategy evaluation. Which method do you believe is more reliable for decision-making in dynamic business environments?
+> **परीक्षेत लिहिताना:**
+>
+> - आधी प्रक्रियेच्या चार पायऱ्या, मग PESTEL, मग relevance असा क्रम ठेवा.
+> - PESTEL च्या सहाही घटकांना एक भारतीय उदाहरण द्या.
+> - Environmental (निसर्ग) हा सहांपैकी एक घटक आहे आणि environmental analysis हा संपूर्ण अभ्यास आहे; गल्लत करू नका.
+
+*📘 Source: Block 1, Unit 3 "Strategy in Global Context" — §3.5; Block 2, Unit 4 "External Environment" — §4.2–4.4*
+
+## Q3. Discuss the limitations and benefits of the Balanced Scorecard approach as a performance measurement tool in strategic management. How can it be improved? (चार बाजूंनी मोजण्याचे फायदे, मर्यादा आणि सुधारणा) [20 marks]
+
+> **In short:** The Balanced Scorecard links strategy with financial and non-financial measures. It gives a full picture, but choosing measures is difficult. Fewer measures, tested links and regular review improve it.
 
 ### Introduction
-**Strategy evaluation (धोरणाचे मूल्यमापन) is the last stage of strategic management, where managers check whether the chosen strategy is working.** It has two phases: first, choose key success factors, set standards and collect data; second, **compare actual with standard (प्रत्यक्ष कामगिरीची ठरलेल्या मानकाशी तुलना)** and take corrective action (सुधारात्मक कृती). Evaluation can use **numbers (quantitative – संख्यात्मक)** or **judgement (qualitative – गुणात्मक)**.
+
+A profit figure is like yesterday's newspaper. It tells what has already happened. It does not tell why, or what will come next. The **Balanced Scorecard (BSC)** (पैशाच्या व इतर मोजमापांचा समतोल साधणारी पद्धत) tries to fill this gap. Robert Kaplan and David Norton developed it in the early 1990s.
+
+### The approach in brief (व्यूहरचनेभोवती चार बाजू)
 
 ```mermaid
-flowchart LR
-    A["Select key success factors"] --> B["Set standards"]
-    B --> C["Measure actual performance"]
-    C --> D["Compare with standards"]
-    D --> E["Corrective action"]
-    E --> A
+flowchart TD
+    V["Vision and strategy"] --> F["Financial"]
+    V --> C["Customer"]
+    V --> I["Internal process"]
+    V --> L["Learning and growth"]
 ```
-*Figure: The strategy evaluation cycle*
 
-### 1. Quantitative Methods
-- Based on **data**, mostly **after the event (post-facto – घडून गेल्यानंतर)**: "Did the strategy work?"
-- **Financial ratios (आर्थिक गुणोत्तरे)** – ROI, ROE, profit margin, EPS; market share, sales growth; debt-equity, liquidity and turnover ratios.
-- **Other tools** – **DuPont chart**, budgets and variance analysis (अंदाज व प्रत्यक्ष यांतील फरकाचे विश्लेषण), audits (लेखापरीक्षण; internal, government, management), **PERT/CPM**, **MBO**, BCG portfolio analysis, EFE and IFE matrices.
-- Compare against **historical, industry or present standards**.
+*Figure: Balanced Scorecard with four perspectives (draw this in the exam)*
 
-**DuPont illustration (hypothetical figures):**
+- **Financial:** how do shareholders see us?
+- **Customer:** how do customers see us?
+- **Internal business process:** what must we do very well?
+- **Learning and growth:** can we keep improving?
 
-> **ROE = Net profit margin × Asset turnover × Equity multiplier**
+Each side has a few **critical success factors** (जमल्या तर यश, चुकल्या तर घसरण अशा मोजक्या गोष्टी) and measures. The book shows this for a local community newspaper:
 
-| Component | Firm A | Working |
+| Perspective | Critical success factor | Measure |
 |---|---|---|
-| Net profit margin | 10% | Profit ÷ Sales |
-| Asset turnover | 1.5 times | Sales ÷ Assets |
-| Equity multiplier | 2.0 | Assets ÷ Equity |
-| **ROE** | **30%** | 0.10 × 1.5 × 2.0 = 0.30 |
+| Financial | Low overheads | Cost ratios |
+| Customer | Good relations with main advertisers | Share of advertising space sold |
+| Internal process | Fast production | Deadlines met |
+| Learning and growth | Efficient information system | Processing errors, response time |
 
-### 2. Qualitative Methods
-- Ask **"Will it work?"** – can be used **before** and **during** implementation.
-- **Seymour Tilles' six questions:**
-  1. Is the strategy **internally consistent (अंतर्गत सुसंगत)**?
-  2. Is it **consistent with the environment**?
-  3. Does it fit the available **resources**?
-  4. Is the **risk** acceptable?
-  5. Is the **time frame (कालमर्यादा)** right?
-  6. Is it **workable (प्रत्यक्षात राबवता येणारे)**?
-- Further checks: balance of high- and low-risk investments, of short- and long-term investments, and **social responsibility (सामाजिक जबाबदारी)**.
-- Mostly about **human factors** – management quality, morale, culture and leadership.
+*Table: Scorecard of a local newspaper (from the IGNOU book)*
 
-### 3. Comparison
+### Benefits (या पद्धतीचे फायदे)
+
+1. **Complete picture.** It joins financial and non-financial results.
+2. **Strategy becomes action.** A big vision is changed into small measurable targets.
+3. **Better communication.** Every employee can see how his or her work helps the firm.
+4. **Early warning.** Rising complaints today show a fall in profit tomorrow.
+5. **Shows cause and effect.** Training improves the process, the process pleases customers, and customers bring profit.
+6. **Joins departments.** All of them work for one strategy.
+7. **Balances short and long term.** A manager cannot simply cut training to show more profit.
+8. **Gives feedback.** Results help the firm correct its strategy.
+
+### Limitations (या पद्धतीच्या मर्यादा)
+
+1. **Choice of measures is difficult.** Too many confuse, and too few mislead.
+2. **Some data are subjective** (व्यक्तीच्या मतावर अवलंबून असलेली माहिती). Employee morale is hard to measure.
+3. **Links may not be true.** Happy customers do not always bring higher profit.
+4. **Cost and time.** Collecting data needs staff and software.
+5. **Needs support from the top.** Without it, the scorecard becomes only a form.
+6. **Resistance.** Employees may see it as a tool to find their faults.
+7. **Limited outside view.** Rivals, technology, suppliers and society have no separate place.
+8. **Playing with numbers.** If rewards depend on a measure, people may improve only the number.
+
+### Overall assessment
+
+| Question | Answer |
+|---|---|
+| Is it better than profit alone? | Yes, much better |
+| Does it choose the strategy for us? | No, it only carries out and checks the strategy |
+| Is it suitable for every size? | Yes, if it is kept simple |
+
+*Table: Short evaluation of the BSC*
+
+So most limits come from poor use, not from the idea itself.
+
+### How it can be improved (मर्यादेनुसार उपाय)
+
+| Limitation | Improvement |
+|---|---|
+| Too many measures | Keep two or three important measures on each side |
+| Weak links | Draw a **strategy map** (कोणत्या कारणाने कोणता परिणाम होतो याचे चित्र) and test it with data every year |
+| Subjective data | Define each measure clearly; use the same survey every time |
+| Old information | Review monthly; use a digital **dashboard** (आकडे लगेच दाखवणारा फलक) |
+| Resistance | Let employees take part in choosing measures; explain the purpose |
+| Limited outside view | Add society, environment, supplier and risk measures |
+| Playing with numbers | Do not join every measure with a bonus |
+
+*Table: Improving the BSC (mostly an addition, not from the IGNOU book)*
+
+The firm should also begin with one department, learn from it, and then use the scorecard everywhere.
+
+### Example
+
+*(hypothetical)* A co-operative bank in Satara made a scorecard with 40 measures. Staff spent two days every month filling it. Nothing improved. In the second year it kept only eight:
+
+- *Financial:* bad loans, cost-to-income ratio.
+- *Customer:* complaints solved in 7 days, new accounts.
+- *Process:* loan approval days, errors.
+- *Learning:* training hours, staff leaving the bank.
+
+It showed that trained staff approved loans faster. Approval time fell from 12 days to 7 days, and new accounts increased. The tool was the same; only its use was improved.
+
+### Conclusion
+
+The BSC is a strong tool because it connects money, customers, processes and people. Its limits are real but can be managed. A small, tested and regularly reviewed scorecard gives the best result.
+
+> **मराठीत समजून घ्या:** मुलाची प्रगती फक्त गणिताच्या गुणांवर ठरवत नाहीत; अभ्यास, खेळ, आरोग्य आणि वागणूकही पाहतात. ही झाली चार बाजूंची चांगली गोष्ट. पण शिक्षकांनी चाळीस रकाने भरायला लावले तर शिकवायलाच वेळ उरत नाही; ही मर्यादा. मग मोजके आठ रकाने ठेवले आणि दर महिन्याला पालकांशी बोलले, तर तेच प्रगतिपुस्तक उपयोगी पडते; ही सुधारणा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Benefits, limitations आणि improvement यांना वेगळी शीर्षके द्या. Improvement हा भाग अनेक जण विसरतात.
+> - मर्यादा आणि तिचा उपाय असा दोन रकान्यांचा तक्ता काढा.
+> - चार बाजूंचे वर्णन एका पानापेक्षा जास्त लिहू नका; प्रश्न मूल्यमापन विचारतो.
+
+*📘 Source: Block 4, Unit 13 "Evaluation" — §13.5*
+
+## Q4. Compare and contrast qualitative and quantitative methods used in strategy evaluation. Which method do you believe is more reliable for decision-making in dynamic business environments? (आकड्यांनी मोजणे आणि समजुतीने तपासणे यांतील फरक) [20 marks]
+
+> **In short:** Quantitative methods use numbers, and qualitative methods use judgement. In a dynamic environment, use both together; judgement should guide the final decision.
+
+### Introduction
+
+**Strategy evaluation** (निवडलेला मार्ग अजून योग्य आहे का ते तपासणे) asks whether a strategy is giving results and is still suitable. A manager can check this in two ways: by numbers and by judgement.
+
+### Quantitative methods (आकड्यांत मोजता येणाऱ्या पद्धती)
+
+They measure results in figures and compare them with a **standard** (तुलनेसाठी ठरवलेली पातळी). The standard may be last year's result, the industry average or our own target. Common measures are:
+
+- return on investment (ROI) and earnings per share;
+- market share and sales growth;
+- cost per unit and budget variance;
+- **DuPont analysis** (परतावा कोणत्या कारणांनी वाढला ते तोडून पाहणे).
+
+*Hypothetical example:* a firm has sales of ₹200 lakh, net profit of ₹20 lakh and total assets of ₹100 lakh.
+
+| Step | Formula | Substitution | Answer |
+|---|---|---|---|
+| 1. Net profit margin | Net profit ÷ Sales × 100 | 20 ÷ 200 × 100 | 10% |
+| 2. Asset turnover | Sales ÷ Total assets | 200 ÷ 100 | 2 times |
+| 3. Return on assets | Margin × Turnover | 10% × 2 | 20% |
+
+**Final answer:** Return on assets = 20%.
+
+If the industry average is 15%, this firm is doing better today. But the number does not tell whether it will continue.
+
+### Qualitative methods (अनुभव व प्रश्नांतून तपासणाऱ्या पद्धती)
+
+They use experience, opinion and discussion. **Seymour Tilles** gave six questions:
+
+1. Is the strategy **internally consistent** (धोरणे एकमेकांना विरोध करत नाहीत असे)?
+2. Does it suit the environment?
+3. Does it suit our resources?
+4. Is the risk acceptable?
+5. Is the time frame right?
+6. Is it workable?
+
+Managers may also ask how well the firm balances risky and safe investments, and how responsible it is towards society. Expert opinion, customer interviews and scenario discussion are other methods.
+
+### Comparison (दोन्ही पद्धतींतील साम्य आणि फरक)
 
 | Basis | Quantitative | Qualitative |
 |---|---|---|
-| Nature | Numerical, **objective** | Judgement-based, **subjective** |
-| Timing | Mostly after the event (feedback) | Before and during (**feed-forward (घडण्यापूर्वीच धोका ओळखणारे नियंत्रण)**) |
-| Focus | Results, efficiency, profit | Fit, consistency, feasibility, risk |
-| Tools | Ratios, budgets, audits, DuPont, PERT/CPM | Tilles' questions, expert views, scenario review |
-| Strength | Precise, comparable, easy to share | Captures intangibles and the future |
-| Weakness | Backward-looking, short-term bias | Bias, hard to verify |
-| Horizon | Short-term objectives | Long-term direction |
+| Uses | Numbers and ratios | Judgement and questions |
+| Main question | How much? | Why, and what next? |
+| Looks at | Mostly the past | Present and future |
+| Strength | Objective, easy to compare | Sees fit, risk and new change |
+| Weakness | Late; can be manipulated | May be **biased** (एका बाजूला झुकलेले मत); hard to compare |
+| Skill needed | Data and accounts | Experience and insight |
+| Best use | Stable market, routine checks | Uncertain market, big decisions |
 
-### 4. Which Is More Reliable in a Dynamic Environment?
-- In a fast-changing world, **past numbers lose meaning quickly**. Premises change, rivals move suddenly and technology disrupts.
-- Pure number-based review comes **too late** and can push **short-termism (फक्त अल्पकालीन फायद्याकडे पाहणे)**. The unit warns that good results may come from **windfall gains (अनपेक्षित, नशिबाने मिळालेला नफा)**, not good strategy.
-- So **qualitative, forward-looking** checks – **premise control (गृहितकांवरील नियंत्रण), strategic surveillance (धोरणात्मक पाळत), special-alert control (अचानक संकटासाठी विशेष नियंत्रण)** and Tilles' tests – are more useful for steering.
-- But judgement alone, without data, is unreliable.
+*Table: Quantitative and qualitative methods compared (draw this in the exam)*
 
-**My view:** the most reliable approach is a **blend**. Use qualitative evaluation to **steer direction** and quantitative measures to **verify execution**. The **Balanced Scorecard** and scenario-based reviews do exactly this.
+**Similarities:**
 
-> **Example:** During the **COVID-19 lockdowns (2020)**, Indian retailers and banks that quickly questioned their premises (qualitative: "Will customers still visit stores?") and also tracked cash and sales numbers daily (quantitative) moved fastest to **omni-channel (दुकान व ऑनलाइन दोन्ही मार्गांनी विक्री)** and digital models.
+- Both check whether the strategy meets its objectives.
+- Both need a standard or a clear question.
+- Both should lead to corrective action.
 
-### Conclusion
-Quantitative methods are precise but look backwards; qualitative methods look ahead but can be biased. In a dynamic environment, **neither is enough alone**. A balanced mix – judgement for direction, numbers for proof – gives the most reliable basis for strategic decisions.
+### Which method is more reliable in a dynamic environment? (बदलत्या बाजारात कशावर जास्त विसंबावे)
 
-> **मराठीत समजून घ्या:** धोरणाचे मूल्यमापन म्हणजे निवडलेले धोरण काम करत आहे का हे तपासणे: मानक ठरवा → प्रत्यक्ष कामगिरी मोजा → तुलना करा → सुधारणा करा.
-> संख्यात्मक पद्धती (ROI, ROE, DuPont, अंदाजपत्रक, लेखापरीक्षण) अचूक असतात पण घडून गेल्यानंतर सांगतात. DuPont मध्ये ROE = नफ्याचे प्रमाण × मालमत्तेची उलाढाल × मालमत्ता ÷ स्वभांडवल; उदाहरणात 0.10 × 1.5 × 2.0 = 30%. गुणात्मक पद्धती (Tilles चे सहा प्रश्न: सुसंगत आहे का, साधने पुरेशी आहेत का, जोखीम योग्य आहे का इ.) आधीच आणि मधल्या काळात दिशा दाखवतात, पण त्यात वैयक्तिक मत येते.
-> साधे उदाहरण: दुकानदार रोजचा गल्ला मोजतो (संख्यात्मक), पण 'शेजारी मोठा मॉल आला तर ग्राहक टिकतील का?' हा विचारही करतो (गुणात्मक) – दोन्ही लागतात.
-> **परीक्षेत लिहिताना:** (1) दोन्ही पद्धती वेगळ्या शीर्षकांखाली, DuPont हिशोबासह लिहा. (2) सात मुद्द्यांचा तुलनात्मक तक्ता द्या. (3) 'My view' मध्ये दोन्हींचे मिश्रण (blend) सर्वात विश्वासार्ह असे कारणांसह लिहा.
+A **dynamic environment** (सतत व वेगाने बदलणारी परिस्थिती) has new technology, new rivals and sudden shocks. Here:
 
-*Source: Block 4, Unit 12 – Control (12.3 Strategic Control Process; 12.4 Operational Controls; 12.5 Performance Standards; 12.8 Types of Strategic Controls); Unit 13 – Evaluation (13.2, 13.4)*
+1. **Numbers come late.** Profit may look good until the day customers leave.
+2. **Old standards lose meaning.** Last year's figure may not fit this year's market.
+3. **New things have no past data.** A new technology cannot be judged from old ratios.
 
----
+So qualitative judgement becomes *more useful* in a dynamic environment. But judgement *alone* is not reliable. A manager may be over-confident or may listen only to one group.
 
-## Q5. In the context of strategic control, analyse the relationship between organisational effectiveness and efficiency. How can managers ensure that both are achieved simultaneously?
-
-### Introduction
-The unit states that an organisation's success is judged by two yardsticks: **effectiveness (परिणामकारकता)** and **efficiency (कार्यक्षमता)**.
-- **Effectiveness = actual output ÷ planned output (objectives).** It means **"doing the right things" (योग्य गोष्टी करणे)**.
-- **Efficiency = output ÷ input.** It means **"doing things right" (गोष्टी योग्य पद्धतीने करणे)**.
-Strategic control (धोरणात्मक नियंत्रण) must watch both.
-
-### 1. Relationship between Effectiveness and Efficiency
-
-| | **Low efficiency** | **High efficiency** |
-|---|---|---|
-| **High effectiveness** | Goals met, but at high cost – **not sustainable** | **Ideal: right things, done right** |
-| **Low effectiveness** | Wrong goals, wasteful – **failing** | Cheap output of the wrong thing – **"waste done well"** |
-
-*Table: The effectiveness–efficiency grid (draw as a 2×2 box in the exam)*
-
-1. **Different but complementary (एकमेकांना पूरक)** – a firm can be efficient but ineffective (making cheaply what the market no longer wants) or effective but inefficient (meeting targets at huge cost). Strategy must be judged on **both**.
-2. **Ease of measurement** – **efficiency is easier** to measure because inputs are quantifiable. **Effectiveness is harder**, especially with many objectives.
-3. **Profit as a surrogate (पर्यायी मापदंड)** – in profit-seeking firms, profit captures both. In non-profits, **key success factors (यशाचे मुख्य घटक)** must be used.
-4. **Operational vs strategic control** – **operational control (दैनंदिन कामकाजावरील नियंत्रण)** aims at **efficiency** (internal, short-term, feedback). **Strategic control** aims at **effectiveness** (external, long-term, **feed-forward**). The two go hand in hand.
-5. **Trade-offs (एक मिळवताना दुसरे गमावणे)** – heavy cost-cutting (e.g., slashing R&D) may hurt long-term effectiveness; chasing goals at any cost erodes margins.
-
-**Hypothetical illustration:** a plant plans 1,000 units and makes 900 (effectiveness = 900 ÷ 1,000 = **90%**). If it used ₹45 lakh of inputs instead of the budgeted ₹50 lakh, output per ₹ lakh is 20 against a planned 20 – efficiency is on target, but effectiveness fell short. Managers must investigate both.
-
-### 2. How Managers Can Achieve Both Together
-
-```mermaid
-flowchart TD
-    A["Clear objectives from mission"] --> B["Control around key success factors"]
-    B --> C["Operational controls: budgets, DuPont, audits"]
-    B --> D["Strategic controls: premise, surveillance, alerts"]
-    C --> E["Balanced Scorecard review"]
-    D --> E
-    E --> F["Effective and efficient firm"]
-```
-*Figure: Linking operational and strategic control*
-
-1. **Clear strategic intent** – turn the mission into measurable objectives (effectiveness) and budgets (efficiency).
-2. **Control around key success factors** – measure the few factors critical to strategy; use **present standards (सध्याची मानके)**.
-3. **Balanced Scorecard** – financial (efficiency) plus customer, process and learning (effectiveness) measures.
-4. **Combine controls** – budgets, **DuPont analysis**, audits and PERT/CPM for efficiency; **premise control, implementation control, strategic surveillance and special-alert control** for effectiveness.
-5. **Responsibility centres (जबाबदारी केंद्रे)** – **profit centres (नफा केंद्रे)** make managers answerable for both cost and results. Separate **motivational reports** (व्यवस्थापकाच्या हातातील बाबींचा अहवाल; controllable items) from **economic reports** (सर्व बाबींचा आर्थिक अहवाल; all items).
-6. **Balanced reporting** – timely but not knee-jerk; neither too much nor too little information; control neither too tight nor too loose.
-7. **Avoid common traps** – contradictory standards (higher share with lower marketing spend), short-term bias, invalid data, perceived unfairness.
-8. **People and culture** – MBO, incentives tied to **both cost and outcome** targets, training, and leaders who explain the "why".
-9. **Continuous improvement** – lean methods (अपव्यय टाळणाऱ्या पद्धती), technology and benchmarking (उत्तम कंपन्यांशी तुलना) raise efficiency without hurting effectiveness.
-
-> **Example:** **Maruti Suzuki** is known for tight cost and productivity control (efficiency) while also tracking market share, customer satisfaction and new-model launches (effectiveness) through dealer and service metrics. **Toyota's lean production system** is the global model of raising efficiency while keeping quality and customer focus.
-
-### Conclusion
-**Efficiency without effectiveness is waste done well; effectiveness without efficiency cannot last.** The two are partners, not rivals. By linking operational controls to strategic goals through key success factors, the Balanced Scorecard and balanced incentives, managers can achieve both at the same time.
-
-> **मराठीत समजून घ्या:** परिणामकारकता म्हणजे ठरवलेले ध्येय गाठले का (योग्य गोष्ट करणे); कार्यक्षमता म्हणजे कमी साधनांत जास्त काम केले का (गोष्ट योग्य पद्धतीने करणे). परिणामकारकता = प्रत्यक्ष उत्पादन ÷ नियोजित उत्पादन; कार्यक्षमता = उत्पादन ÷ वापरलेली साधने.
-> दोन्ही वेगळ्या पण पूरक आहेत: कमी खर्चात चुकीची वस्तू बनवणे निरुपयोगी, आणि ध्येय गाठले पण खर्च प्रचंड झाला तर ते टिकत नाही. दैनंदिन नियंत्रण कार्यक्षमता पाहते, धोरणात्मक नियंत्रण परिणामकारकता पाहते. दोन्ही साधण्यासाठी: स्पष्ट उद्दिष्टे, यशाचे मुख्य घटक, संतुलित गुणपत्रक, नफा केंद्रे आणि खर्च व निकाल दोन्हींशी जोडलेले बक्षीस.
-> साधे उदाहरण: शेतकऱ्याने कमी खर्चात भरपूर टोमॅटो पिकवले (कार्यक्षम), पण बाजारात भाव नसल्याने नुकसान झाले (परिणामकारक नाही) – योग्य पीक आणि कमी खर्च दोन्ही हवे.
-> **परीक्षेत लिहिताना:** (1) दोन्ही संज्ञांची सूत्रे व 'right things / things right' वाक्ये लिहा. (2) 2×2 तक्ता आणि दिलेले उदाहरण (900 ÷ 1,000 = 90%) लिहा. (3) दोन्ही एकत्र साधण्याचे उपाय क्रमांक देऊन लिहा.
-
-*Source: Block 4, Unit 13 – Evaluation (13.2 Process of Evaluation: Effectiveness and Efficiency); Unit 12 – Control (12.3–12.9)*
-
----
-
-## Q6. Explain Porter's Five Forces Framework. What is the relevance of Porter's model of competition to a business in any country of operation?
-
-### Introduction
-**Michael Porter's five forces framework is the most widely used tool to analyse competition in an industry.** It shows that competition comes not only from direct rivals but from **five interacting forces (एकमेकांवर परिणाम करणाऱ्या पाच शक्ती)**. Together they decide the **profit potential (नफा मिळवण्याची क्षमता)** of the industry. The stronger the forces, the lower the average profit.
-
-```mermaid
-flowchart TD
-    E["Threat of new entrants"] --> R["Rivalry among existing firms"]
-    S["Bargaining power of suppliers"] --> R
-    B["Bargaining power of buyers"] --> R
-    X["Threat of substitutes"] --> R
-```
-*Figure: Porter's five forces – four outer forces press on industry rivalry (draw as a cross with rivalry in the centre)*
-
-### 1. The Five Forces
-**(1) Threat of new entrants (नवीन स्पर्धक येण्याचा धोका)** – entrants add capacity and grab share. Incumbents raise **entry barriers (प्रवेशातील अडथळे)**:
-- **economies of scale (मोठ्या प्रमाणावरील उत्पादनाचे फायदे)** and **experience-curve (अनुभवाने खर्च कमी होणे)** effects;
-- cost advantages like **patents**, raw-material access, location;
-- **brand loyalty (नाममुद्रेवरील निष्ठा)**, **capital requirements (लागणारे भांडवल)**, **switching costs (दुसऱ्याकडे वळण्याचा खर्च)**;
-- access to **distribution channels** (वितरणाचे मार्ग; very strong in FMCG);
-- **government policy**, tariffs and licences.
-
-**(2) Bargaining power of suppliers (पुरवठादारांची सौदाशक्ती)** – high when the supplier industry is **more concentrated**, its product is vital to the buyer, switching costs are high, or the supplier can **integrate forward** (पुढच्या टप्प्यात स्वतः उतरणे; an oil refiner opening its own petrol pumps).
-
-**(3) Bargaining power of buyers (खरेदीदारांची सौदाशक्ती)** – high when products are **standard**, buyers are price-sensitive and well-informed, buyers are **concentrated** and buy in bulk (government defence purchases), or buyers can **integrate backward** (मागच्या टप्प्यात स्वतः उतरणे; a TV channel making its own programmes).
-
-**(4) Threat of substitutes (पर्यायी उत्पादनांचा धोका)** – products from another industry that meet the same need (e-books for print; online news for newspapers). It depends on the substitute's **price, quality** and **ease of switching**. Substitutes put a **ceiling on price (किमतीवर वरची मर्यादा)**.
-
-**(5) Rivalry among existing firms (सध्याच्या कंपन्यांमधील स्पर्धा)** – fiercest in oligopoly (अल्पविक्रेता बाजार) and monopolistic competition. It rises with **unstable environments**, a **short life of advantage** (consumer electronics), aggressive market-share goals, low barriers, many substitutes and low switching costs.
-
-| Force | Weak when… | Strong when… |
-|---|---|---|
-| New entrants | High scale, brand, capital needs | Low barriers, easy distribution |
-| Suppliers | Many suppliers, easy switching | Few suppliers, unique input |
-| Buyers | Many small buyers, differentiated product | Few big buyers, standard product |
-| Substitutes | No close alternative | Cheap, good alternatives |
-| Rivalry | Few firms, fast growth | Many equal firms, slow growth, high fixed cost |
-
-### 2. Relevance in Any Country of Operation
-1. **Universal logic** – the five forces exist in every market economy, so the model judges **industry attractiveness (उद्योगाचे आकर्षकपण)** anywhere.
-2. **Foreign entry decisions** – checks local barriers (licences, **FDI caps**, local brands), local supplier and buyer power, and substitutes. It works alongside a **PESTEL** of the country.
-3. **Positioning** – shows where to defend, through **cost leadership (सर्वात कमी खर्च), differentiation (वेगळेपण) or focus (विशिष्ट ग्राहकगटावर लक्ष)**.
-4. **Anticipating change** – deregulation, digitisation and globalisation shift the forces.
-5. **Competitor analysis** – with **strategic groups (समान धोरण असलेल्या कंपन्यांचे गट)**, it identifies direct rivals and helps build a **USP**.
-6. **Shaping the industry** – firms can change the forces by vertical integration, branding, raising switching costs or alliances.
-
-**Limitations:** static; ignores **complementors** (पूरक उत्पादने देणाऱ्या कंपन्या; "sixth force") and government as a separate force; assumes win–lose competition; less suited to fast-moving digital industries.
-
-> **Example:** **Reliance Jio** entered Indian telecom with commercial services in **September 2016**, backed by huge capital – a textbook **new entrant** with deep pockets. Free calls and very cheap data started a price war. Within a few years the market consolidated: Vodafone and Idea merged (2018), several smaller operators exited, and the private market was left with **three main players – Jio, Airtel and Vodafone Idea** (TRAI subscriber reports). All five forces shifted at once.
-
-### Conclusion
-Porter's model shows that profit depends on the **structure of the industry**, not just on one's direct rivals. Despite its limits, it is a **portable framework** that a firm can carry to any industry and any country to judge attractiveness, choose a position and anticipate change.
-
-> **मराठीत समजून घ्या:** पोर्टर सांगतो की स्पर्धा फक्त थेट प्रतिस्पर्ध्यांकडून नाही, तर पाच शक्तींकडून येते: नवीन स्पर्धक येण्याचा धोका, पुरवठादारांची सौदाशक्ती, खरेदीदारांची सौदाशक्ती, पर्यायी उत्पादनांचा धोका आणि सध्याच्या कंपन्यांमधील स्पर्धा. या शक्ती जितक्या जास्त, तितका उद्योगातील नफा कमी.
-> हे प्रारूप कोणत्याही देशात लागू होते: नव्या देशात जाण्यापूर्वी उद्योग आकर्षक आहे का ते तपासणे, कमी खर्च, वेगळेपण की विशिष्ट गट हे स्थान निवडणे, आणि बदल आधीच ओळखणे. मर्यादा: स्थिर चित्र, सरकार व पूरक कंपन्यांना वेगळे स्थान नाही.
-> साधे उदाहरण: गावात एकच पिठाची गिरणी असेल तर तिला चांगला नफा; पण नवी गिरणी आली (नवा स्पर्धक), लोक पॅकबंद पीठ घेऊ लागले (पर्याय) आणि मोठे हॉटेलवाले भाव पाडू लागले (खरेदीदारांची शक्ती), तर नफा घटतो.
-> **परीक्षेत लिहिताना:** (1) मध्यभागी 'rivalry' असलेली पाच शक्तींची आकृती काढा. (2) प्रत्येक शक्ती उपमुद्द्यांसह आणि 'weak when / strong when' तक्ता लिहा. (3) Jio चे उदाहरण आणि मर्यादा लिहून निष्कर्ष द्या.
-
-*Source: Block 2, Unit 5 – Competitive Analysis (5.2 Competitive Forces; 5.3 Porter's Five Forces Framework; 5.4 Strategic Groups)*
-
----
-
-## Q7. Evaluate the role of scenario planning in competitive analysis. How does it contribute to long-term strategic decision-making in unpredictable market conditions?
-
-### Introduction
-**Scenarios (भविष्याची संभाव्य चित्रे) are tools for ordering our perceptions about different possible futures in which today's decisions will play out.** They are like a set of **stories**, each a believable picture of how the environment might develop, built around key drivers that are **highly uncertain (अत्यंत अनिश्चित)**. Unlike a forecast (अंदाज), which simply extends today's trend, scenarios offer **several alternative futures** and allow for **sudden breaks (अचानक बदल)**.
-
-### 1. Role in Competitive Analysis
-1. **Challenges assumptions (गृहितकांना आव्हान)** – managers must question their basic beliefs about the industry, which reveals **blind spots (लक्षात न येणाऱ्या कमकुवत जागा)**.
-2. **Anticipates competitive moves** – stories about rivals, new entrants, substitutes, regulation and technology show how the **five forces** may shift.
-3. **Common language (सर्वांची समान भाषा)** – gives managers a shared way to discuss complex, uncertain conditions.
-4. **Early warning** – once signals show that one scenario is unfolding, the firm can act first.
-5. **Supports competitive intelligence (स्पर्धकांबद्दल माहिती गोळा करणे)** – describing the environment, forecasting changes and judging when a strategy is no longer viable.
-
-### 2. The Scenario Planning Process
+**My view:** the combined method is the most reliable. Numbers raise the alarm. Judgement explains the reason and looks ahead. If I must choose the leading one for a fast-changing market, I will choose qualitative evaluation, supported by quick and simple data.
 
 ```mermaid
 flowchart LR
-    A["Identify the issues"] --> B["Classify: uncertainty and impact"]
-    B --> C["Place on the matrix"]
-    C --> D["Analyse and solve"]
-    D --> E["Cross-functional review and action"]
+    A["Numbers: notice the change"] --> B["Judgement: find the reason"]
+    B --> C["Decision"]
+    C --> D["Numbers: check the result"]
 ```
-*Figure: Steps in scenario planning*
 
-1. **Identify the issues** – technology (new products, IT), political (deregulation, instability), economic (booms, slumps), competitive (rivals' moves).
-2. **Classify the issues** – back each with evidence; judge its **uncertainty (अनिश्चितता)** and **impact (परिणाम)**.
-3. **Analyse and solve** using the **uncertainty–impact matrix**:
+*Figure: Using both methods together (draw this in the exam)*
 
-| | **Low uncertainty** | **High uncertainty** |
-|---|---|---|
-| **High impact** | **D – Top priority**; act now | **B – High risk**; monitor closely |
-| **Low impact** | **C – Long-term planning** | **A – Can be discarded** |
+The Balanced Scorecard is one practical way to join them. Its financial side is mainly numerical. Its customer and learning sides bring in quality.
 
-*Table: Uncertainty–impact matrix (Fig. 5.2 of the unit; draw as a 2×2 grid)*
+### Example
 
-It works best with **company-wide involvement**, a **cross-functional team (विविध विभागांचा संघ)** and rewards for taking part.
-
-### 3. Contribution to Long-Term Decisions in Unpredictable Markets
-1. **Robust strategies (कोणत्याही परिस्थितीत टिकणारी धोरणे)** – decisions "pre-tested" against several futures are more likely to survive.
-2. **Rehearsing the future (भविष्याची आधीच रंगीत तालीम)** – **contingency plans (आकस्मिक परिस्थितीसाठी पर्यायी योजना)** are ready, so the firm reacts fast when signals appear.
-3. **Long-horizon industries** – energy, transport and defence need views **10–15 years** ahead.
-4. **Innovation** – asks "What could replace our product?" and sparks new value.
-5. **Better thinking** – the goal is not a perfect forecast but **better strategic conversation (धोरणावरील चर्चा)** about the future.
-
-**Limitations:** time-consuming; depends on judgement; too many or too vague scenarios; managers may pick the "comfortable" one; gives no single answer.
-
-> **Example:** **Royal Dutch Shell** is the classic case. Its planners used scenarios in the early 1970s that included a sudden oil-supply shock, so the company was better prepared than most rivals when the **1973 oil crisis** hit (widely documented in strategy literature; this example is from outside the IGNOU unit). In India, carmakers such as **Tata Motors** and **Mahindra** planned for different speeds of EV adoption and invested early in electric platforms.
+*(hypothetical)* A coaching class in Latur earned a 20% profit for three years. By numbers, its strategy was excellent. But teachers said that students were asking for recorded lessons. The owner asked the Tilles questions and found that the strategy did not suit the environment any more. He started online lessons for one subject. After three months he checked two figures: number of online students and fees collected. Both were good, so he expanded. Judgement noticed the change early; numbers confirmed the result.
 
 ### Conclusion
-Scenario planning turns uncertainty into **structured options**. It sharpens competitive analysis by exposing blind spots and early signals, and it makes long-term decisions **robust and adaptive**. Used with PESTEL and the five forces, it helps firms prepare for many futures rather than bet on one.
 
-> **मराठीत समजून घ्या:** परिस्थिती नियोजन (scenario planning) म्हणजे भविष्यात काय घडू शकेल याच्या दोन-तीन वेगवेगळ्या 'कथा' तयार करणे आणि प्रत्येक कथेत आपण काय करू हे आधीच ठरवणे. साधा अंदाज आजचाच कल पुढे ओढतो; परिस्थिती नियोजन अचानक बदलांचाही विचार करते.
-> स्पर्धा विश्लेषणात उपयोग: गृहितकांना आव्हान, स्पर्धकांच्या चाली आधी ओळखणे, धोक्याची आगाऊ सूचना. पद्धत: प्रश्न ओळखा → अनिश्चितता व परिणाम ठरवा → तक्त्यात मांडा (जास्त परिणाम + कमी अनिश्चितता = लगेच कृती) → उपाय ठरवा. दीर्घकालीन फायदा: टिकाऊ धोरणे आणि आधीच तयार पर्यायी योजना.
-> साधे उदाहरण: शेतकरी विचार करतो – 'पाऊस चांगला झाला तर सोयाबीन, कमी झाला तर तूर, उशिरा आला तर कोणते पीक?' – तीनही परिस्थितींसाठी आधीच तयारी ठेवणे हेच परिस्थिती नियोजन.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि 'forecast' व 'scenario' यांतील फरक लिहा. (2) प्रक्रियेची आकृती आणि uncertainty–impact 2×2 तक्ता काढा. (3) Shell चे 1973 चे उदाहरण आणि मर्यादा लिहा.
+Quantitative methods give proof, and qualitative methods give understanding. In stable conditions numbers may be enough for routine work. In dynamic conditions a wise manager lets judgement lead and uses numbers to test it.
 
-*Source: Block 2, Unit 5 – Competitive Analysis (5.5 Scenario Planning; Competitive Intelligence); Unit 4 (4.3 Environmental Scanning)*
+> **मराठीत समजून घ्या:** डॉक्टर ताप थर्मामीटरने मोजतात; हा आकडा. पण ते रुग्णाला "काय खाल्ले, कुठे दुखते" असेही विचारतात; ही समज. फक्त ताप पाहून कारण कळत नाही आणि फक्त बोलून किती ताप आहे ते कळत नाही. आजार नवा असेल तर अनुभव जास्त कामाला येतो, पण औषधाचा परिणाम झाला का हे पुन्हा आकड्यानेच तपासतात. व्यवसायातही तसेच.
 
----
+<!-- -->
 
-## Q8. Discuss the role of Leadership and Organisation Structure in Strategy Implementation.
+> **परीक्षेत लिहिताना:**
+>
+> - "Compare and contrast" म्हणजे फरक आणि साम्य दोन्ही; साम्याचे दोन-तीन मुद्दे नक्की लिहा.
+> - Tilles यांचे सहा प्रश्न आणि एक छोटे गणित द्या.
+> - "Which do you believe" याला स्पष्ट उत्तर द्या: दोन्ही एकत्र, पण बदलत्या बाजारात समज पुढे. कारणे न देता मत लिहू नका.
+
+*📘 Source: Block 4, Unit 12 "Control" — §12.3–12.5; Unit 13 "Evaluation" — §13.4–13.5*
+
+## Q5. In the context of strategic control, analyze the relationship between organizational effectiveness and efficiency. How can managers ensure that both are achieved simultaneously? (योग्य ध्येय गाठणे आणि कमी साधनांत गाठणे, दोन्ही एकत्र कसे साधायचे) [20 marks]
+
+> **In short:** Effectiveness is reaching the right goal; efficiency is using fewer resources. Strategic control protects the first, operational control the second. Managers need both.
 
 ### Introduction
-**A brilliant strategy fails if it is not implemented (अंमलात आणले) well.** Implementation has a **structural side** (रचनात्मक बाजू; how the organisation is designed) and a **behavioural side** (वर्तनात्मक बाजू; leadership, culture and values). **Structure (संघटनेची रचना)** gives the skeleton; **leadership (नेतृत्व)** gives the energy. Both must fit the strategy.
+
+A firm may do its work very cheaply and still fail, because it is doing the wrong work. Another firm may reach its goal but waste a lot of money. Good control must prevent both mistakes.
+
+### Meaning of the two terms (योग्य काम करणे आणि नीट काम करणे)
+
+- **Effectiveness** (ठरवलेले ध्येय प्रत्यक्ष गाठणे) means *doing the right things*.
+- **Efficiency** (कमी साधनांत जास्त काम करणे) means *doing things right*.
+
+| Basis | Effectiveness | Efficiency |
+|---|---|---|
+| Question | Did we reach the goal? | How much did we use? |
+| Formula | Actual output ÷ Intended output | Output ÷ Input |
+| Looks at | Results and direction | Resources and cost |
+| Type of control | **Strategic control** (दिशा व गृहीते अजून बरोबर आहेत का हे पाहणे) | **Operational control** (रोजचे काम कमी खर्चात नीट होते का हे पाहणे) |
+| Time | Long term, looks ahead | Short term, looks at results |
+| Measurement | More difficult | Easier |
+
+*Table: Effectiveness and efficiency compared*
+
+### Worked example (दोन बँक शाखांची तुलना)
+
+*(hypothetical)* Two branches must each open 1,000 new accounts in a year. Branch A has 6 staff and opens 900. Branch B has 9 staff and also opens 900.
+
+| Step | Formula | Branch A | Branch B |
+|---|---|---|---|
+| Effectiveness | Actual ÷ Target | 900 ÷ 1,000 = 0.90 | 900 ÷ 1,000 = 0.90 |
+| Efficiency | Accounts ÷ Staff | 900 ÷ 6 = 150 | 900 ÷ 9 = 100 |
+
+**Final answer:** both branches are 90% effective, but Branch A is more efficient (150 accounts per person against 100).
+
+### Relationship between the two (एकमेकांशी नाते)
+
+| | Low efficiency | High efficiency |
+|---|---|---|
+| **High effectiveness** | Goal reached at high cost; profit is weak | **Best: goal reached at low cost** |
+| **Low effectiveness** | Worst: no result and high cost | Wrong work done cheaply; slow failure |
+
+*Table: Four possible situations (draw this 2 × 2 grid in the exam)*
+
+1. **They are different.** One does not automatically bring the other.
+2. **They support each other.** Money saved by efficiency can be used for new goals.
+3. **They can conflict.** Cutting service staff raises efficiency today but may lose customers tomorrow.
+4. **Effectiveness comes first.** There is no use in climbing a ladder fast if it stands against the wrong wall.
+5. **Profit shows both, but only partly.** Profit is revenue minus expense, so it shows efficiency. It is also a goal, so it shows effectiveness. But profit alone hides customers, quality and future growth.
+
+### Role of strategic control
+
+Strategic control asks, "Are we still going in the right direction?" It checks assumptions, watches sudden events and reviews milestones. Operational control asks, "Are we working without waste?" It uses budgets, ratios and audits. If a firm uses only operational control, it may become very efficient at a dying product.
+
+### How managers can achieve both together (एकाच वेळी दोन्ही साधण्याचे उपाय)
+
+```mermaid
+flowchart LR
+    A["Set right goals"] --> B["Plan resources"]
+    B --> C["Measure both"]
+    C --> D["Find the cause"]
+    D --> E["Correct the work or the goal"]
+```
+
+*Figure: Steps to achieve effectiveness and efficiency together (draw this in the exam)*
+
+1. **Start with the right goals.** Take them from the mission and the customer's need.
+2. **Use both kinds of control.** Review the direction every quarter and the cost every month.
+3. **Measure both together.** Do not reward only cost cutting. Pair "cost per order" with "customer satisfaction".
+4. **Use the Balanced Scorecard.** The customer side shows effectiveness. The process side shows efficiency.
+5. **Remove waste, not value.** Cut delay and duplication, not quality.
+6. **Give resources to critical work.** Spend more where it creates value for customers.
+7. **Set targets with employees.** In **MBO** (वरिष्ठ व कर्मचारी मिळून उद्दिष्टे ठरवणे), both agree on goals and on resources.
+8. **Correct in time.** If work is efficient but the goal is missed, check the strategy. If the goal is reached at high cost, check the process.
+
+### Example
+
+*(hypothetical)* A tiffin service in Pune wanted 500 regular customers. To save fuel, it delivered all tiffins in one long round. Cost per tiffin fell, so efficiency was high. But food arrived cold, and only 350 customers stayed. Effectiveness was 350 ÷ 500 = 70%.
+
+The owner then made two short routes and packed food in insulated boxes. He stopped one unnecessary trip to the market. Customers rose to 480, which is 96% of the target. Cost per tiffin stayed almost the same. So both aims were met together.
+
+### Conclusion
+
+Effectiveness gives direction, and efficiency gives speed with economy. Strategic and operational control must work as partners. A manager should first ask "Is this the right work?" and then "Can we do it with less?"
+
+> **मराठीत समजून घ्या:** मुंबईला जायचे आहे. चालक कमी पेट्रोलमध्ये झकास गाडी चालवतो, पण चुकून नाशिकला पोहोचतो. गाडी नीट चालवली, पण ध्येय चुकले. दुसरा मुंबईला पोहोचतो, पण चुकीच्या वळणांमुळे दुप्पट पेट्रोल जाळतो. ध्येय गाठले, पण साधने वाया गेली. चांगला चालक आधी रस्ता तपासतो आणि मग इंधन वाचवतो. व्यवस्थापकानेही आधी दिशा, मग बचत पाहावी.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही सूत्रे लिहा आणि बँक शाखेचे छोटे गणित करा.
+> - Effectiveness म्हणजे strategic control आणि efficiency म्हणजे operational control ही जोडी लिहा; प्रश्न strategic control च्या संदर्भात आहे.
+> - २ × २ चौकोनानंतर "दोन्ही एकत्र कसे" यासाठी किमान सहा उपाय द्या.
+
+*📘 Source: Block 4, Unit 12 "Control" — §12.4, §12.9; Unit 13 "Evaluation" — §13.2, §13.5*
+
+## Q6. Explain Porter's Five Forces Framework. What is the relevance of the Porter's model of competition to a business in any country of operation? (उद्योगाच्या नफ्यावर पाच बाजूंनी येणारा दबाव) [20 marks]
+
+> **In short:** Five forces decide how much profit an industry can earn. They work in every country, but their strength changes from country to country.
+
+### Introduction
+
+Many managers think that competition means only direct rivals. Michael Porter showed that this is not enough. Customers, suppliers, new firms and substitutes also take away profit. His **five forces framework** (नफ्यावर दबाव आणणाऱ्या पाच बाजू तपासणे) studies all of them together.
+
+### The model (मध्ये स्पर्धक, चार बाजूंनी चार दबाव)
 
 ```mermaid
 flowchart TD
-    S["Strategy"] --> ST["Organisation structure"]
-    S --> L["Leadership"]
-    ST --> ST1["Critical activities grouped"]
-    ST --> ST2["Right degree of authority"]
-    ST --> ST3["Coordination and control"]
-    L --> L1["Commitment and culture"]
-    L --> L2["Style fits environment"]
-    L --> L3["Leads change"]
-    ST1 --> R["Successful implementation"]
-    L3 --> R
+    R["Rivalry among competitors"] --- A["New entrants"]
+    R --- B["Suppliers"]
+    R --- C["Buyers"]
+    R --- D["Substitutes"]
 ```
-*Figure: Structure and leadership as twin pillars of implementation*
 
-### A. Role of Organisation Structure
-There are no fixed rules; structure reflects history, size and values. The unit suggests building it **around strategy-critical tasks (धोरणासाठी निर्णायक कामे)**.
-1. **Identify strategy-critical activities** – ask: *What must be done exceedingly well? Where would poor performance endanger the strategy?* For a **cost leader (सर्वात कमी खर्चात उत्पादन करणारा)**, tight cost control; for a **differentiator (वेगळेपणावर भर देणारा)**, design and quality. Group these into the main **building blocks (मुख्य घटक)** – by product, customer, channel, process or geography.
-2. **Degree of authority** – either **centralise (केंद्रीकरण)** strategic decisions and delegate only operations, or **decentralise (विकेंद्रीकरण)** strategy to unit heads with corporate support. Weigh the costs and benefits.
-3. **Coordination and control** – through the hierarchy, general managers, **task forces (विशिष्ट कामासाठी नेमलेले गट)** and committees, planning and budget reviews, and involving managers in planning.
-4. **Structure for evaluation** – **responsibility centres** (profit, revenue, cost) make people accountable. A **divisional structure (विभागवार रचना)** with profit centres suits diversification; a **functional structure (कार्यानुसार रचना)** suits a single business.
+*Figure: Porter's five forces; draw rivalry in the centre and the other four around it with arrows towards the centre (draw this in the exam)*
 
-**Alfred Chandler** (*Strategy and Structure*, 1962) summed this up as **"structure follows strategy" (आधी धोरण, मग त्याला साजेशी रचना)**.
+If the forces are strong, profit is low and the industry is unattractive. If they are weak, profit is high.
 
-### B. Role of Leadership
-**Lord Moran:** *leadership is the capacity to frame plans that will succeed and to persuade others to carry them out in the face of all difficulties.* "Management is doing things right; **leadership is doing the right things**."
+### The five forces
 
-**Adair's three circles** – the leader balances three sets of needs:
+#### 1. Threat of new entrants (नवा खेळाडू येऊन ग्राहक वाटून घेण्याची भीती)
 
-| Need | What the leader does |
-|---|---|
-| **Task** | Define the task, plan, allocate resources, check performance |
-| **Group** | Set standards, keep discipline, build team spirit, communicate |
-| **Individual** | Know each person, praise, train and use their abilities |
+New firms add capacity and take customers. **Entry barriers** (नव्या कंपनीला शिरू न देणाऱ्या गोष्टी) keep them out. Examples are large-scale production, strong brands, high capital, control over dealers and government rules. *Example:* starting a cement plant needs huge capital, but starting a tea stall does not.
 
-**Leadership's role in implementation**
-1. **Mobilising commitment** – weak leadership leads to poor goal congruence (व्यक्ती व संस्था यांच्या ध्येयांचा मेळ), communication breakdown, role ambiguity and conflict.
-2. **Shaping culture** – the leader builds the right culture by **personal example (स्वतःच्या वागण्यातून उदाहरण)** and persuasion.
-3. **Matching style to environment (Khandwalla)** – five orientations (**risk-taking, optimisation, flexibility, participation, coercion**) mix into **seven styles** of top management (e.g., entrepreneurial, neo-scientific, conservative, middle of the road, muddling through, quasi-scientific, democratic). Each fits a different environment:
+#### 2. Bargaining power of suppliers (माल देणारा भाव वाढवू शकतो का)
 
-| Environment | Best-fit style |
-|---|---|
-| **High turbulence (मोठी अस्थिरता)** | Entrepreneurial, neo-scientific |
-| **Low turbulence (stable)** | Conservative |
-| **High hostility (कडवी, प्रतिकूल स्पर्धा)** | Entrepreneurial |
-| **High diversity of markets** | Entrepreneurial, neo-scientific |
-| **High technological complexity** | Entrepreneurial, neo-scientific |
-| **Low technological complexity** | Democratic |
+Suppliers are strong when they are few, when their input is essential, or when changing them is costly. They may also start our business themselves. *Example from the book:* an oil company that refines oil also opens its own petrol pumps.
 
-*Table: Khandwalla's environment–style fit (Table 10.3 of the unit, simplified)*
+#### 3. Bargaining power of buyers (ग्राहक भाव पाडून घेऊ शकतो का)
 
-4. **Transformational leadership (परिवर्तन घडवणारे नेतृत्व)** for strategic change: recognise the need for revitalisation → create a new vision → **institutionalise change (बदल कायमस्वरूपी रुजवणे)**.
-5. **Developing leaders** – leadership is the scarcest resource; plan **succession (वारसदार तयार करणे)** and grooming.
+Buyers are strong when they buy in bulk, when products are alike, or when they know our cost. *Example:* a big builder gets a lower cement price than a person buying five bags.
 
-> **Example:** Under **Ratan Tata**, the Tata group's global strategy was carried out through bold acquisitions – **Tetley (2000), Corus (2007) and Jaguar Land Rover (2008)**. Visionary leadership supplied the direction, while a **federated structure (स्वायत्त कंपन्यांचा संघ)** gave each operating company autonomy to run its own business – leadership and structure working together.
+#### 4. Threat of substitutes (तीच गरज दुसऱ्या वस्तूने भागण्याची भीती)
+
+A **substitute** (तीच गरज वेगळ्या प्रकारे भागवणारी वस्तू) comes from another industry. It puts an upper limit on our price. *Example:* online news in place of a printed newspaper.
+
+#### 5. Rivalry among existing competitors (सध्याच्या स्पर्धकांमधील चुरस)
+
+Rivalry is high when the market is unstable or when new ideas are copied quickly. It is also high when all firms fight for market share. It is lower when firms serve different segments. *Example:* mobile phone makers copy each other's features within months.
+
+| Force | Strong when | What a firm can do |
+|---|---|---|
+| New entrants | Entry is easy | Build brand and scale |
+| Suppliers | They are few | Find more than one supplier |
+| Buyers | They buy in bulk | Offer something different |
+| Substitutes | They are cheap and good | Improve value and service |
+| Rivalry | Market share war | Choose a clear segment |
+
+*Table: The five forces and possible action*
+
+The forces also affect each other. For example, easy entry increases rivalry.
+
+### Relevance to a business in any country (कोणत्याही देशात हा नमुना कसा उपयोगी)
+
+1. **The same five questions work everywhere.** A shop in Nagpur and a car plant in Germany both have buyers, suppliers and rivals.
+2. **The strength of each force differs.** So the study must be done separately for each country. For the same product, entry may be easy in one country and difficult in another.
+3. **It helps decide whether to enter.** A large market is not always a profitable market.
+4. **It helps decide how to enter.** If local dealers are very strong, a joint venture may be better than opening alone.
+5. **It shapes strategy.** The firm can find its **USP** (ग्राहक आपल्याकडेच येण्याचे खास कारण) and choose low cost, uniqueness or focus.
+6. **It gives a common language.** Head office can compare countries in the same way.
+7. **It shows change.** When a government reduces import duty, the threat of new entrants rises at once.
+
+*Hypothetical comparison for an Indian spice company:*
+
+| Force | Country X | Country Y |
+|---|---|---|
+| New entrants | High: no licence needed | Low: strict food licence |
+| Suppliers | Weak: many farmers | Strong: few importers |
+| Buyers | Weak: many small shops | Strong: three big supermarkets |
+| Substitutes | Medium | High: ready-made sauces |
+| Rivalry | High | Medium |
+| **Decision** | Enter with a low-cost pack | Enter only with a premium organic pack |
+
+*Table: The same model, different answers*
+
+### Limits of the model
+
+- It gives a picture of one moment, while markets change quickly.
+- It gives little place to government and technology; PESTEL is needed for that.
+- It treats suppliers and other firms mostly as opponents. In reality they may be partners.
+- It does not study our own strength.
+
+So use it with PESTEL and internal analysis.
+
+### Indian example
+
+Reliance Jio started commercial services in September 2016 as a new entrant in telecom. It had large capital, so the entry barrier did not stop it. Free calls and cheap data increased the rivalry sharply. Several smaller operators merged or left the market. *(not in the IGNOU book — addition)*
 
 ### Conclusion
-**Structure decides who does what, with what authority; leadership makes people want to do it.** A structure built around strategy-critical tasks, combined with a leader whose style fits the environment, turns a plan on paper into results. Neither works without the other.
 
-> **मराठीत समजून घ्या:** कितीही चांगले धोरण असले तरी ते नीट अंमलात आले नाही तर अपयशी ठरते. अंमलबजावणीला दोन आधार: संघटनेची रचना (सांगाडा – कोण काय करणार, कोणाला किती अधिकार) आणि नेतृत्व (ऊर्जा – लोकांना काम करावेसे वाटणे).
-> रचना: धोरणासाठी निर्णायक कामे ओळखून त्याभोवती विभाग बनवा, केंद्रीकरण की विकेंद्रीकरण ठरवा, समन्वय व जबाबदारी केंद्रे ठेवा – चँडलर म्हणतो 'आधी धोरण, मग रचना'. नेतृत्व: बांधिलकी निर्माण करणे, संस्कृती घडवणे, परिस्थितीनुसार शैली (खांडवाला) आणि बदल घडवणे; अडेअरप्रमाणे काम, गट व व्यक्ती या तिन्हींची काळजी.
-> साधे उदाहरण: लग्नाच्या तयारीत कोण केटरिंग, कोण मांडव, कोण पाहुणे सांभाळणार हे ठरवणे म्हणजे रचना; आणि घरातील मोठी व्यक्ती सगळ्यांना उत्साहाने कामाला लावते ते नेतृत्व.
-> **परीक्षेत लिहिताना:** (1) रचना व नेतृत्व हे दोन खांब दाखवणारी आकृती काढा. (2) रचनेचे चार मुद्दे आणि 'structure follows strategy' लिहा. (3) Adair आणि Khandwalla चे तक्ते देऊन Tata चे उदाहरण लिहा.
+The five forces model helps a manager look beyond direct rivals. Its questions are the same in every country, but the answers are different. A firm should repeat the study for each market and choose a position where the forces are weakest.
 
-*Source: Block 4, Unit 10 – Implementation: Behavioural Dimensions (10.3 Matching Organisation Structure to Strategy; 10.4–10.6 Leadership, Functions and Styles); Unit 13 (13.6 Structure for Evaluation)*
+> **मराठीत समजून घ्या:** उसाच्या रसाच्या गाडीवर पाच बाजूंनी दबाव असतो. शेजारी दुसरी गाडी आहे (स्पर्धक). उद्या कोणीही नवी गाडी लावू शकतो (नवा खेळाडू). ऊस महाग झाला की नफा घटतो (पुरवठादार). गिऱ्हाईक भाव कमी करायला सांगते (ग्राहक). समोर नारळपाणी मिळते (पर्याय). हीच गाडी दुसऱ्या शहरात नेली तर पाच प्रश्न तेच राहतात, पण उत्तरे बदलतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - मध्ये rivalry आणि चार बाजूंना चार शक्ती अशी आकृती काढा; बाण मध्याकडे दाखवा.
+> - Relevance या दुसऱ्या भागाला एक पूर्ण पान द्या; "any country" वर दोन देशांची तुलना करा.
+> - Substitute म्हणजे दुसऱ्या उद्योगातील वस्तू. Pepsi हा Coke चा rival आहे, substitute नाही.
+
+*📘 Source: Block 2, Unit 5 "Competitive Analysis" — §5.3*
+
+## Q7. Evaluate the role of scenario planning in competitive analysis. How does it contribute to long-term strategic decision-making in unpredictable market conditions? (अनेक शक्य भविष्यांची आधीच तयारी आणि तिचा दूरच्या निर्णयांना उपयोग) [20 marks]
+
+> **In short:** Scenario planning studies several possible futures. It helps a firm foresee moves of rivals and choose long-term strategies that work even when the market surprises.
+
+### Introduction
+
+A normal **forecast** (आजच्या कलावरून पुढचा एकच अंदाज) gives one picture of the future. But markets often change suddenly. **Scenario planning** (असे झाले तर काय करू, याची आधीच तयारी) prepares the firm for more than one future.
+
+### Meaning and nature (पुढे घडू शकणाऱ्या वेगवेगळ्या कथा)
+
+Scenarios are believable stories about possible futures. Today's decision is tested inside each story. The book compares it with "rehearsing the future".
+
+| Basis | Forecasting | Scenario planning |
+|---|---|---|
+| Number of futures | One | Several |
+| Base | Past data and trends | Data, judgement and imagination |
+| Sudden change | Usually missed | Included |
+| Result | A number | Prepared strategies |
+
+*Table: Forecasting and scenario planning compared*
+
+### Steps in scenario planning (कसे करायचे)
+
+```mermaid
+flowchart LR
+    A["Identify issues"] --> B["Classify by impact, uncertainty"]
+    B --> C["Analyse and solve"]
+    C --> D["Team refines, implements"]
+```
+
+*Figure: Steps in scenario planning (draw this in the exam)*
+
+1. **Identify issues** in technology, politics, economy and competition.
+2. **Classify them** by impact and uncertainty.
+3. **Analyse and solve.** Employees discuss the issues and give ideas. A **cross-functional team** (वेगवेगळ्या विभागांतील लोकांचा गट) refines and implements them.
+
+| | Low uncertainty | High uncertainty |
+|---|---|---|
+| **High impact** | D: top priority; act at once | B: high risk; watch closely |
+| **Low impact** | C: use for long-term planning | A: may be dropped |
+
+*Table: Impact–uncertainty matrix (draw this in the exam)*
+
+### Role in competitive analysis (स्पर्धकांचा अभ्यास करताना उपयोग)
+
+1. **Foresees moves of rivals.** We ask, "What if the biggest rival cuts its price by 20 per cent?" Our reply is ready in advance.
+2. **Finds future rivals.** A competitor may come from another industry. A normal study of present rivals may miss it.
+3. **Makes the five forces dynamic** (बदलत्या काळानुसार हलते चित्र). Five forces show today's industry. Scenarios show how entry, buyers or substitutes may change in five years.
+4. **Finds early warning signals.** Each scenario has signs, such as a new law or a price fall. The firm watches these signs.
+5. **Questions old beliefs.** "Customers will always come to our shop" is an assumption. Scenario planning tests it.
+6. **Shows new opportunities.** One future may need a product that nobody sells today.
+
+### Contribution to long-term decisions (अनिश्चित बाजारात दूरचे निर्णय कसे सुधारतात)
+
+1. **Robust strategy** (परिस्थिती कशीही बदलली तरी टिकणारी योजना). The firm chooses a plan that gives acceptable results in all scenarios, not the best result in only one.
+2. **Flexible investment.** Money is invested in stages. The next stage starts only when signals are good.
+3. **Ready alternative plan.** A **contingency plan** (मूळ योजना फसली तर वापरायची दुसरी योजना) saves time in a crisis.
+4. **Better use of resources.** Attention goes to high-impact issues first.
+5. **Link with vision.** Managers ask what their business should become in each future.
+6. **Learning and teamwork.** People from many departments share one language about the future.
+
+The book's example is an energy company. Scenario planning helped it to connect the energy situation with its vision and to look for new products. It also helped it to understand a new environment early.
+
+### Example: one decision, three futures
+
+*(hypothetical)* A bus company in Nagpur must decide whether to buy 40 electric buses.
+
+| Scenario | Result if it buys 40 now | Result if it buys 10 now and 30 later |
+|---|---|---|
+| Diesel price rises sharply | Very good | Good |
+| No change | Poor: heavy loan | Fair |
+| Battery price falls by half in 3 years | Poor: bought too early | Very good |
+
+*Table: Testing a decision in three futures*
+
+Buying 40 is best in only one future. Buying in stages is acceptable in all three. So the staged plan is the robust choice. The company will watch two signals: diesel price and battery price.
+
+**Real example:** Royal Dutch Shell used scenarios in the early 1970s. It was better prepared than most rivals for the oil shock of 1973. *(not in the IGNOU book — addition)*
+
+### Critical evaluation (फायदे मान्य, पण मर्यादाही)
+
+| Strengths | Limitations |
+|---|---|
+| Prepares for surprise | Takes time and skilled people |
+| Encourages open thinking | Stories may follow the bias of managers |
+| Improves long-term choices | Too many scenarios confuse |
+| Works where past data fail | Useless if no decision follows |
+
+*Table: Evaluation of scenario planning*
+
+It does not predict the future. Its real value lies in better thinking. It should be used with the five forces, PESTEL and financial analysis. The scenarios must also be updated every year.
+
+### Conclusion
+
+Scenario planning makes competitive analysis look forward. In unpredictable markets it protects the firm from depending on one guess. The best firms do not know the future better than others; they are only better prepared for it.
+
+> **मराठीत समजून घ्या:** मुलाच्या शिक्षणासाठी घर तीन शक्यता धरते: सरकारी महाविद्यालयात प्रवेश मिळेल, खासगीत मिळेल, किंवा एक वर्ष थांबावे लागेल. प्रत्येकासाठी थोडी तयारी ठेवतात: बचत, कर्जाची माहिती आणि दुसरा अभ्यासक्रम. निकाल काय लागेल हे कोणालाच माहीत नसते, पण कोणताही निकाल आला तरी गडबड होत नाही. कंपनीही दूरचे निर्णय असेच सगळ्या शक्यतांत तपासून घेते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - "Evaluate" आहे, म्हणून शेवटी फायदे-मर्यादा यांचा तक्ता द्या.
+> - Competitive analysis मधील भूमिका आणि long-term decisions यांची वेगळी शीर्षके ठेवा.
+> - Impact आणि uncertainty चा २ × २ चौकोन काढा. Scenario planning ला "अचूक अंदाज" म्हणू नका.
+
+*📘 Source: Block 2, Unit 5 "Competitive Analysis" — §5.3, §5.5*
+
+## Q8. Discuss the role of Leadership and Organisation Structure in Strategy Implementation. (योजना राबवताना नेता आणि विभागांची मांडणी काय करतात) [20 marks]
+
+> **In short:** Structure arranges the work, authority and coordination needed by a strategy. Leadership gives direction, wins people and manages change. Implementation needs both.
+
+### Introduction
+
+Making a strategy is mostly the work of a few people. Carrying it out needs everybody. **Strategy implementation** (ठरवलेली योजना प्रत्यक्ष कामात उतरवणे) therefore depends on two things: how work is arranged, and who leads the people.
+
+### Role of organisation structure (कामाची व अधिकाराची योग्य मांडणी)
+
+**Organisation structure** shows who does what, who reports to whom and who takes decisions. The book links it to strategy in three main steps.
+
+```mermaid
+flowchart LR
+    A["Strategy chosen"] --> B["Find critical activities"]
+    B --> C["Group work into units"]
+    C --> D["Decide authority"]
+    D --> E["Provide coordination"]
+```
+
+*Figure: Matching structure to strategy (draw this in the exam)*
+
+1. **It supports strategy-critical activities** (जी चुकली तर व्यूहरचना फसते अशी कामे). A low-cost strategy needs strong production and cost control. A strategy based on uniqueness needs strong design and quality. These activities should become the main units.
+2. **It fixes authority.** The firm decides which decisions stay at the top and which go down. **Decentralisation** (निर्णयाचा अधिकार खालच्या पातळीपर्यंत देणे) gives faster decisions near the customer.
+3. **It provides coordination** (सर्व विभागांच्या कामाचा एकमेकांशी मेळ). Hierarchy, committees, task forces and regular reviews join the work of all units.
+4. **It gives accountability.** Each manager knows his or her result.
+5. **It guides resources.** Money and staff go to important units.
+
+| Strategy | Suitable structure |
+|---|---|
+| One product, low cost | Functional: production, sales, finance |
+| Many different products | Divisional: one division for each product |
+| Many regions | Regional divisions |
+
+*Table: Matching structure with strategy (summary for the exam)*
+
+Chandler's well-known line is "structure follows strategy". *(addition)* If the strategy changes and the old structure remains, work becomes slow and people get confused.
+
+### Role of leadership (लोकांना सोबत घेऊन योजना पूर्ण करणे)
+
+Lord Moran defines **leadership** as the capacity to frame plans that will succeed, and the power to persuade others to carry them out in the face of all difficulties. So a leader both plans and persuades.
+
+1. **Gives direction.** Drucker and Bennis said that management is doing things right, while leadership is doing the right things.
+2. **Communicates the strategy.** People support a plan when they understand it.
+3. **Balances three needs.** John Adair (1973) said that a leader must look after the *task*, the *group* and the *individual*. If one is ignored, the other two suffer.
+4. **Sets a personal example.** This is stronger than orders. If the leader is punctual and honest, others follow.
+5. **Reduces resistance.** The leader listens, explains and trains. Force is used only as the last step.
+6. **Builds culture** (संस्थेतील रोजच्या सवयी, मूल्ये व वागण्याची पद्धत). A supportive culture keeps the strategy alive.
+7. **Transforms the firm when needed.** A **transformational leader** (संस्थेला पूर्ण नवे रूप देणारा नेता) sees the need for change early and creates a new vision. Then he or she makes the change permanent.
+
+#### Style must suit the environment
+
+Pradip Khandwalla described styles of top management. A risk-taking, **entrepreneurial** style suits a fast-changing market. A **conservative** style suits a stable market.
+
+### How structure and leadership work together (दोन्ही एकमेकांना कसे पूरक)
+
+| Basis | Structure | Leadership |
+|---|---|---|
+| Gives | Order and clarity | Energy and direction |
+| Works through | Posts, rules, reporting | Example, persuasion, trust |
+| Nature | Changes slowly | Can act quickly |
+| If it is weak | Confusion and delay | Fear, conflict, low commitment |
+
+*Table: Structure and leadership compared*
+
+The leader designs the structure, and the structure carries the leader's decision to every level. A good leader in a bad structure becomes tired. A good structure under a weak leader becomes a lifeless chart.
+
+Still, the two are necessary but not sufficient. Implementation also needs money, skills, information systems and rewards. The **McKinsey 7S** model shows this. It joins strategy, structure, systems, style, staff, skills and shared values. *(not in the IGNOU book — addition)*
+
+### Example
+
+*(hypothetical)* A Kolhapur textile firm decided to sell ready-made shirts under its own brand. Earlier it sold only cloth.
+
+- *Structure:* it made a separate garment division with its own design, sales and accounts. The division head could fix prices.
+- *Leadership:* the managing director met workers in every shift and explained why the change was needed. She worked in the first shop herself for a week. Older tailors were afraid of new machines, so she arranged training and made two of them trainers.
+- *Result:* the first shop opened on time, and very few workers left.
+
+If she had only made a new chart, people would have resisted. If she had only given speeches, nobody would have known who decides what.
+
+### Conclusion
+
+Structure is the skeleton of implementation, and leadership is its life. The structure must fit the strategy, and leaders must win the people. When both support each other, a plan on paper becomes a result.
+
+> **मराठीत समजून घ्या:** गणेशोत्सव मंडळात सजावट, वर्गणी, प्रसाद आणि मिरवणूक यांच्या वेगळ्या समित्या असतात. कोण काय करणार हे स्पष्ट असते; ही रचना. पण पाऊस आला, वर्गणी कमी पडली, दोन गटांत वाद झाला, तेव्हा अध्यक्ष सगळ्यांना समजावतो आणि स्वतः आधी कामाला लागतो; हे नेतृत्व. फक्त समित्या असून उत्सव होत नाही आणि एकटा अध्यक्षही सगळे करू शकत नाही.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Structure आणि leadership यांना सारखी जागा द्या आणि शेवटी दोघांचा संबंध लिहा.
+> - Moran यांची व्याख्या आणि Adair यांची तीन वर्तुळे (task, group, individual) लिहा; वेळ असेल तर वर्तुळे काढा.
+> - फक्त नेत्याचे गुण लिहू नका; प्रत्येक मुद्दा implementation शी जोडा.
+
+*📘 Source: Block 4, Unit 10 "Implementation: Behavioural Dimensions" — §10.1–10.7*

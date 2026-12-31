@@ -1,617 +1,786 @@
-# MMPC-012: Strategic Management – Solved Question Paper (Term-End, December 2022)
+# MMPC-012: Strategic Management — Solved Paper, December 2022
 
-| | |
-|---|---|
-| **Programme** | MBA / MBA (Banking and Finance) |
-| **Course** | MMPC-012: Strategic Management |
-| **Term** | Term-End Examination, December 2022 |
-| **Time** | 3 Hours |
-| **Maximum Marks** | 100 |
-| **Instructions** | Attempt any five questions. All questions carry equal marks (20 each). |
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> Model answers based on the IGNOU MMPC-012 course material: Block 1 Introduction to Strategic Management, Block 2 Environmental Analysis, Block 3 Formulation of Strategy, Block 4 Strategy Implementation and Control. Where a figure in the course material is an image, it is redrawn here as a text diagram.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Vision: features and purpose (strategic intent) | 2 | Theory | 6 of 9 |
+| Q2 | Global business environment; need for internationalisation | 3 | Theory | 2 of 9 |
+| Q3 | Porter's five forces | 5 | Theory | 3 of 9 |
+| Q4 | Value chain; strengths and weaknesses | 6 | Theory | 3 of 9 |
+| Q5 | Formulation of competitive strategy; four factors | 8 | Theory | 3 of 9 |
+| Q6 | Corporate strategies: nature, scope, types | 9 | Theory | 6 of 9 |
+| Q7 | Models of corporate governance | 11 | Theory | 2 of 9 |
+| Q8 | Balanced Scorecard | 13 | Theory | 4 of 9 |
+| Q8 | Critical success factors | 6 | Theory | 2 of 9 |
 
-## Q1. Explain the features of any company's vision. Discuss briefly the purpose of vision statement with the help of a diagram.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper, as a long question or a short note. Q1 counts every question on vision, mission, objectives or core values. Q6 counts every question on corporate-level strategies.*
 
-**Meaning of vision.**
-- A **vision** is the desired future state of an organisation: a picture of what it wants to *become*, usually 10–15 or more years ahead.
-- It is the starting point of **strategic intent** (vision → mission → objectives and goals).
-- Hamel and Prahalad (1989) used the term "strategic intent" for this ambitious, long-term aspiration that stretches the organisation beyond its present resources.
-- A vision answers the question **"What do we want to become?"** A mission answers "What is our business and why do we exist?"
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३३ मिनिटे द्या आणि शेवटी ५ मिनिटे तपासणीसाठी ठेवा: १० + ५ × ३३ + ५ = १८० मिनिटे. या पेपरमध्ये Q1, Q6 आणि Q8 यांचे विषय इतर पेपरमध्येही जास्त वेळा आले आहेत, म्हणून ते आधी पाहा. Q3 आणि Q4 मध्ये आकृती काढली की अर्धे उत्तर लक्षात येते.
 
-**Features of a company's vision**
+## Q1. Explain the features of any company's vision. Discuss briefly the purpose of vision statement with the help of a diagram. (कंपनीचे भविष्यातील चित्र कसे असावे आणि ते का लिहायचे) [20 marks]
 
-| Feature | Explanation |
-|---|---|
-| Future-oriented | Describes a desirable future position, not the present. It is a "futuristic picture" of the firm. |
-| Long-term | Covers a long horizon (for example, 15 years). It is not changed with every change in the market. |
-| Directional | Shows the strategic path from the current position to the future position, so it reduces deviations. |
-| Feasible | Ambitious but not over-ambitious; achievable with effort, and its progress can be measured. |
-| Flexible | Broad enough to allow strategies to change as the environment changes. |
-| Unique | Distinguishes the firm from rivals; it reflects the firm's originality. |
-| Inspiring | Motivates employees and appeals to stakeholders; it encourages experimentation, long-term thinking and risk-taking. |
-| Rooted in core values | Reflects what the firm stands for, and so represents its integrity. |
-| Clear and concise | Easy to understand and remember. |
+> **In short:** A vision tells what the company wants to become. It should be long-term, possible, clear and inspiring, and it guides every decision.
 
-**Components (Collins and Porras).** A well-conceived vision has two parts:
-1. **Core ideology**, which does not change:
-   - **core values:** the essential, enduring principles of the firm;
-   - **core purpose:** the firm's fundamental reason for existence beyond making money.
-2. **Envisioned future**, which is ambitious and changes over time. It contains bold long-term goals and a vivid description of what achieving them will look like.
+### Introduction
 
-**Illustrative vision statements** (wording varies over time; check the company's website for the current version):
-- Tata Steel: to be the global steel industry benchmark for value creation and corporate citizenship.
-- Microsoft (early vision): a computer on every desk and in every home.
+Every journey needs a destination. For a company, this destination is its vision. It is the first step in **strategic intent** (संस्थेला पुढे कुठे पोहोचायचे आहे याचा ठाम हेतू). The mission, objectives and strategies are all built on it.
 
-**Purpose of a vision statement**
+### Meaning of vision (संस्थेला पुढे काय बनायचे आहे)
 
-```
-                        +--------------------------+
-                        |     VISION STATEMENT     |
-                        |  ("What we want to be")  |
-                        +------------+-------------+
-                                     |
-     +-----------------+-------------+-------------+-----------------+
-     |                 |                           |                 |
-     v                 v                           v                 v
-+-----------+   +--------------+          +---------------+   +--------------+
-| Direction |   | Basis for    |          | Inspiration & |   | Unity and    |
-| (strategic|   | mission,     |          | motivation of |   | common sense |
-| path, less|   | objectives & |          | employees     |   | of purpose   |
-| deviation)|   | strategies   |          |               |   |              |
-+-----------+   +--------------+          +---------------+   +--------------+
-     |                 |                           |                 |
-     +-----------------+------------+--------------+-----------------+
-                                    v
-              +---------------------------------------------+
-              | Guide to decisions & resource allocation;   |
-              | communication with stakeholders; long-term  |
-              | competitive and unique position             |
-              +---------------------------------------------+
+A **vision** (संस्थेचे भविष्यातील मोठे स्वप्नचित्र) is the future that an organisation hopes to achieve. It answers one question: *What do we want to become?* The mission answers a different question: *What is our business today?*
+
+According to Collins and Porras, a well-made vision has two parts:
+
+1. **Core ideology** (काळ बदलला तरी न बदलणारी ओळख). It has core values and a core purpose. It does not change.
+2. **Envisioned future** (उद्या कसे दिसायचे याचे स्पष्ट चित्र). It has long-term objectives and a vivid description of that future.
+
+### Features of a company's vision (चांगल्या स्वप्नचित्राची लक्षणे)
+
+1. **Future-oriented.** It shows the state the company wants to reach. It is not a report about the present.
+2. **Long-term.** It stays the same for many years, for example fifteen years. It does not change with every market change.
+3. **Directional.** It shows managers and employees where the company is going. So there is less chance of drifting away.
+4. **Feasible** (प्रयत्न केले तर गाठता येण्यासारखे). It is ambitious, but not over-ambitious. The resources of the company must allow it.
+5. **Flexible.** It is broad. The company can still change its methods when technology or customer taste changes.
+6. **Unique.** It rests on the company's own values. So it differs from the vision of other companies.
+7. **Inspiring.** It gives employees a reason to do their best.
+8. **Reflects core values** (संस्था कधीही न सोडणारी तत्त्वे). It shows what the company stands for.
+9. **Clear.** People can understand it, remember it and use it when they decide.
+
+A good vision also includes the thoughts of all **stakeholders** (कंपनीच्या कामाचा ज्यांच्यावर परिणाम होतो ते सर्व).
+
+### Purpose of a vision statement (हे चित्र लिहून ठेवण्याचे पाच उपयोग)
+
+```mermaid
+flowchart TD
+    V["Purpose of vision statement"] --> A["Guiding force"]
+    V --> B["Structures strategies"]
+    V --> C["Well-defined workforce"]
+    V --> D["Motivational factor"]
+    V --> E["Image of organisation"]
 ```
 
-1. **Provides direction.** It tells everyone where the organisation is heading, and keeps strategies and actions on the chosen path.
-2. **Basis for the mission, objectives and strategies.** The mission, objectives and goals are derived from the vision. It is the top of the hierarchy of strategic intent.
-3. **Inspires and motivates.** A challenging but achievable vision gives meaning to work and builds commitment.
-4. **Creates unity.** It gives all departments and levels a shared purpose, reducing conflict between functions.
-5. **Guides decision-making.** Managers can test proposals against the vision: does this move us towards what we want to become? This helps in allocating resources.
-6. **Communicates with stakeholders.** It tells investors, customers, employees and society what the firm stands for.
-7. **Encourages long-term thinking.** It promotes experimentation and calculated risk-taking, and helps make the firm competitive, original and unique.
+*Figure: Five purposes of a vision statement (draw this in the exam)*
 
-**Conclusion.** A good vision is future-oriented, feasible, inspiring and rooted in core values. Its purpose is to give direction, unity and motivation, and to provide the base from which the mission, objectives and strategies are developed.
+1. **Guiding force.** The vision guides decisions and the use of resources. A manager can test each proposal: does it take us closer to our vision?
+2. **Structures strategies.** Strategies are framed to fit the vision. The mission, objectives and goals also come from it.
+3. **Well-defined workforce** (प्रत्येकाला आपल्याकडून काय अपेक्षित आहे ते माहीत असणे). People know what is expected of them. Departments then pull in the same direction.
+4. **Motivational factor.** A big but possible dream gives meaning to daily work. Employees feel proud to be part of it.
+5. **Image of the organisation.** It tells customers, investors and society what the company stands for.
 
-Source: Block 1, Unit 2 – Strategic Framework (2.3 Strategic Intent: Vision, Envisioning, Mission, Objectives)
+### Position of vision in the hierarchy
 
----
+| Level | Question it answers |
+|---|---|
+| Vision | What do we want to become? |
+| Mission (आज आपण काय करतो आणि कोणासाठी) | What do we do, and for whom? |
+| Objectives and goals | What results must we reach, and by when? |
+| Strategy | How will we reach them? |
 
-## Q2. Explain the meaning of global business environment. Why is there a need for internationalization?
+*Table: Every lower level comes from the vision*
 
-**Meaning of global business environment.**
-- The **business environment** is the set of internal and external factors within which a firm operates.
-- The **global business environment** is that environment when the firm operates in, or is affected by, **two or more nations**. Firms operating in this way are called **multinational (MNCs) or transnational corporations (TNCs)**.
-- It is shaped by the interaction of **local, national and international forces**. A decision in one country (a tariff, an interest-rate change, a new technology) affects firms in many others.
+### Advantages of a clear vision
 
-**Components**
+- It promotes long-term thinking.
+- It encourages new experiments and sensible risk-taking.
+- It makes the company original and competitive.
+- It represents the integrity of the company.
 
-| Component | Elements | Strategic meaning |
+### Example *(hypothetical)*
+
+Krushi Fresh Foods is a dairy company in Pune. Its vision is: "To be Maharashtra's most trusted name in fresh dairy by 2035."
+
+- It is **future-oriented and long-term**, because it speaks of 2035.
+- It is **feasible**, because it names one state and one product group.
+- It is **unique**, because it is built on trust and honesty with farmers.
+
+This vision also guides decisions. If a dealer suggests cheap milk of doubtful quality, the manager can refuse at once. Such milk would break the word "trusted".
+
+### Limits of a vision statement
+
+A vision is only a beginning. It fails if it is vague, copied from others, or only hung on the office wall. Top managers must explain it often and follow it themselves.
+
+### Conclusion
+
+A good vision is long-term, possible, clear and inspiring. It gives direction, unity and motivation to the whole company. It becomes useful only when the mission, objectives and strategies are built on it.
+
+> **मराठीत समजून घ्या:** तरुण शेतकरी ठरवतो, "दहा वर्षांत माझी शेती गावातील सेंद्रिय शेतीचा आदर्श बनवायची." हे त्याचे स्वप्नचित्र आहे. ते मोठे आहे, पण अशक्य नाही. कोणते बियाणे घ्यायचे, कर्ज घ्यायचे का, हे ठरवताना तो याच चित्राकडे पाहतो. घरातील माणसांनाही आपण कशासाठी कष्ट करतो ते समजते. कंपनीचे vision असेच काम करते: दिशा दाखवते, निर्णय सोपे करते आणि सर्वांना उत्साह देते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: features आणि purpose. दोन्हींना वेगळे शीर्षक द्या.
+> - आकृती purpose साठी मागितली आहे. मधोमध "Vision" आणि भोवती पाच उपयोग काढा.
+> - Vision म्हणजे "काय बनायचे" आणि mission म्हणजे "आज काय करतो"; या दोघांची गल्लत करू नका.
+
+*📘 Source: Block 1, Unit 2 "Strategic Framework" — §2.3*
+
+## Q2. Explain the meaning of global business environment. Why is there a need for internationalization? (अनेक देशांची परिस्थिती म्हणजे काय आणि कंपनी परदेशात का जाते) [20 marks]
+
+> **In short:** The global business environment is the mix of local, national and international forces around a firm. Firms go abroad for sales, scale, resources and lower risk.
+
+### Introduction
+
+Today even a small Indian company feels the effect of other countries. The oil price, the dollar rate and foreign rivals all touch it. So a manager must understand the global business environment before making a strategy.
+
+### Meaning of global business environment (अनेक देशांची मिळून बनलेली परिस्थिती)
+
+The environment of a business means all the internal and external factors that affect it. When a business works in two or more nations, it is called a **multinational or transnational organisation** (दोन किंवा जास्त देशांत काम करणारी कंपनी). It must deal with the environment of every country it works in.
+
+So the **global business environment** (स्थानिक, देशातील व परदेशातील सर्व परिस्थिती) covers local, national and international forces, and the effect of these forces on each other.
+
+```mermaid
+flowchart TD
+    G["Global business environment"] --> I["Internal environment"]
+    G --> X["External environment"]
+    I --> I1["Strengths and weaknesses"]
+    X --> X1["Industry environment"]
+    X --> X2["Macro environment, many countries"]
+```
+
+*Figure: Parts of the global business environment (draw this in the exam)*
+
+### Parts of the global business environment
+
+1. **Internal environment** (कंपनीच्या हातातील गोष्टी). It means the firm's own resources, assets and liabilities. Know-how, patents and skilled people are strengths. Heavy debts and old technology are weaknesses. The firm can control these factors.
+2. **Industry environment** (रोज संबंध येणारे लोक व संस्था). It includes buyers, suppliers, shareholders and intermediaries.
+3. **Macro environment** (संपूर्ण देशाची मोठी परिस्थिती). It includes political, economic, social, cultural and technological factors. In global business, the macro factors of other nations also matter.
+
+| Basis | Internal environment | External environment |
 |---|---|---|
-| Internal environment | Resources, capabilities, culture, structure, systems of the firm | Strengths and weaknesses |
-| External: industry or task environment | Customers, competitors, suppliers, distributors, substitutes in each country market | Competitive opportunities and threats |
-| External: macro or general environment | Political, economic, social, technological, legal and environmental (PESTLE) factors of each country, plus international factors such as WTO rules, trade blocs, exchange rates and capital flows | Broad opportunities and threats |
+| Control | The firm can control it | No single firm can control it |
+| Shows | Strengths and weaknesses | Opportunities and threats |
+| Affects | Only that firm | The whole industry |
+| Examples | Know-how, people, debts | Politics, economy, technology |
 
-**Features**
-1. **Multiple and diverse national environments.** Each country differs in laws, culture, income and infrastructure.
-2. **More complex and uncertain.** There are more variables to track: currency, political and cultural risk.
-3. **Interdependent.** Economies are linked through trade, investment and supply chains, so shocks spread quickly (for example, the 2008 financial crisis and the COVID-19 supply disruptions).
-4. **Dynamic.** Technology, trade agreements and regulation change continually.
-5. **Opportunities and threats at the same time.** Example from the course material: rising living standards in India attracted foreign mobile-phone makers. For Indian firms this brought both new competition and a larger market.
+*Table: Internal and external environment*
 
-**Why is there a need for internationalization?**
+**Example from the book:** living standards in India rose, so the demand for mobile phones grew. Many international phone makers then entered India. For Indian phone makers, this was a larger market and also stronger competition.
 
-Internationalization means extending a firm's operations (sales, sourcing, production, R&D) beyond its home country.
+### Meaning of internationalisation (देशाची सीमा ओलांडून व्यवसाय वाढवणे)
 
-1. **Additional sales.** When the domestic market is small or saturated, foreign markets give additional demand.
-2. **Less dependence on one market.** Selling in several countries spreads the risk of a downturn in any one economy.
-3. **Return on large investments.** Heavy investment in plant, R&D and brands can be recovered faster by selling to a larger, global market. This is typical of pharmaceuticals and aircraft.
-4. **Economies of scale and market share.** Larger volumes lower unit costs and strengthen competitive position.
-5. **Location advantages.** A firm can perform each activity where it is done best or cheapest: low-cost labour, skilled talent, raw materials, proximity to customers.
-6. **Extending the product life cycle.** A product mature at home may be in the growth stage abroad.
-7. **Securing resources.** Access to raw materials, energy, technology and knowledge not available at home.
-8. **Following customers and meeting competition.** Firms follow global clients abroad, and must match rivals who already have a global presence.
-9. **Learning and global mindset.** Exposure to demanding markets improves products and builds managerial capability.
+A firm "goes international" when it crosses its home borders and builds significant market interests and operations in other nations. A few export orders alone are only the first small step.
 
-**Indian examples:**
-- Tata Motors acquired Jaguar Land Rover for technology, brands and premium markets.
-- Indian IT firms serve global clients to tap larger markets and use India's location (cost and talent) advantage.
-- Sun Pharma and Dr. Reddy's sell generics in the US to recover R&D and plant investment.
+### Why is there a need for internationalisation? (देशाबाहेर व्यवसाय नेण्याची कारणे)
 
-**Risks to be managed:**
-- political risk;
-- economic and currency risk;
-- higher coordination costs;
-- trade barriers;
-- logistics problems;
-- cultural differences.
+1. **Extra sales.** The home market may be small or already full. Foreign markets give new customers.
+2. **Less dependence on one market.** If demand falls in one country, sales in other countries support the firm.
+3. **Return on large investment.** Plant, equipment and research cost a lot. Sales in many countries recover this money faster.
+4. **Economies of scale** (जास्त उत्पादनामुळे प्रति नग खर्च कमी होणे). A bigger volume lowers the cost per unit. Market share also rises.
+5. **Location advantages** (एखाद्या देशात मिळणारी खास सोय). Some places offer low-cost labour, skilled people or a good position near customers.
+6. **Longer product life cycle** (वस्तू बाजारात येण्यापासून मावळेपर्यंतचा प्रवास). A product that is old at home may still be new in another country.
+7. **Key resources.** The firm can secure raw materials that are not available at home.
 
-Internationalization therefore requires careful environmental analysis and a suitable entry mode.
+To gain these benefits, managers need a **global mind-set** (संपूर्ण जग हीच बाजारपेठ मानण्याची सवय). Old ways of working, made for one country, are not enough.
 
-**Conclusion.** The global business environment is the complex, interdependent set of internal, industry and macro forces across countries. Firms internationalize to grow, spread risk, gain scale and location advantages, and stay competitive, while managing the added risks.
+### Risks of going abroad
 
-Source: Block 1, Unit 3 – Strategy in Global Context (3.2 Need for Internationalization; 3.3 Global Business Environment; 3.4 Environmental Analysis in Global Context)
+- **Political risk.** The host country may be unstable, or its rules may change suddenly.
+- **Economic risk.** The value of the currency may change and reduce profit.
+- **Higher costs.** Coordination, transport and distribution cost more.
+- **Barriers and culture.** Tariffs, language and customs can create problems.
 
----
+So the firm must first study the country and then choose a suitable mode of entry.
 
-## Q3. Briefly analyse Porter's five forces framework. Diagrammatically explain Porter's five forces model of competition.
+### Examples
 
-**Introduction.**
-- Michael Porter's **five forces framework** is the most widely used tool for analysing the **competitive (industry) environment**.
-- Competition in an industry is not limited to direct rivals. It is shaped by five interacting forces, and their combined strength determines the **profit potential** of the industry.
-- The forces are interrelated: pressure from one can change another.
+1. **Tata Motors** bought Jaguar Land Rover in 2008. This gave it a place in premium car markets abroad.
+2. **Infosys** serves clients in many countries from delivery centres chosen for cost and talent. This is a location advantage.
+3. **Starbucks** entered India in 2012 through a 50:50 joint venture with the Tata group. India gave it a new market, and the partner gave it local knowledge.
 
-**Diagram: Porter's five forces model of competition (Fig. 5.1 redrawn)**
+### Conclusion
 
-```
-                     +---------------------------+
-                     |  THREAT OF NEW ENTRANTS   |
-                     |    (potential entrants)   |
-                     +-------------+-------------+
-                                   |
-                                   v
-+------------------+   +-----------------------+   +------------------+
-| BARGAINING POWER |   |  RIVALRY AMONG        |   | BARGAINING POWER |
-| OF SUPPLIERS     |-->|  EXISTING COMPETITORS |<--| OF BUYERS        |
-+------------------+   |  (industry)           |   +------------------+
-                       +-----------------------+
-                                   ^
-                                   |
-                     +-------------+-------------+
-                     |  THREAT OF SUBSTITUTE     |
-                     |  PRODUCTS OR SERVICES     |
-                     +---------------------------+
-```
+The global business environment joins the conditions of many countries, so it is more complex than the home environment. Firms go abroad to sell more, spread risk, lower cost and obtain resources. They succeed when they study the risks before they enter.
 
-The four outer forces act on the central box, the intensity of rivalry among existing firms. The stronger the forces, the lower the industry's average profitability.
+> **मराठीत समजून घ्या:** एकाच गिऱ्हाईकासाठी काम करणारा सुतार नेहमी धोक्यात असतो. ते गिऱ्हाईक गेले की काम बंद. म्हणून तो शेजारच्या गावांतही काम शोधतो. तेथे जास्त गिऱ्हाइके मिळतात आणि स्वस्त लाकूडही मिळू शकते. पण तेथील रस्ते, नियम आणि लोकांच्या सवयी वेगळ्या असतात. कंपनीचे परदेशात जाणे असेच आहे: फायदे मोठे, पण अनोळखी परिस्थिती आधी तपासावी लागते.
 
-**Analysis of each force**
+<!-- -->
 
-**1. Threat of new entrants.** New entrants add capacity, take market share and force incumbents to spend more. Incumbents therefore raise **entry barriers**:
-- **economies of scale** in production, advertising, distribution and R&D;
-- **experience-curve effects**;
-- **cost advantages independent of scale:** patents, access to raw materials, location, older and cheaper plants;
-- **brand loyalty**;
-- **capital requirements**;
-- **switching costs**;
-- **access to distribution channels** (strong in FMCG);
-- **anticipated growth** (incumbents tolerate entry when the market grows fast);
-- **government policy, tariffs and trade restrictions**.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी अर्थ आणि भाग लिहा, मग internationalisation ची सात कारणे क्रमांक देऊन लिहा.
+> - Internal आणि external यांचा छोटा तक्ता काढा.
+> - फक्त फायदे लिहून थांबू नका; दोन-तीन धोके आणि भारतीय कंपनीचे उदाहरण द्या.
 
-**2. Bargaining power of suppliers.** Suppliers are powerful when:
-- the buyer is not important to them;
-- their product is important to the buyer;
-- the supplier industry is more concentrated than the buyer industry;
-- buyers face high switching costs;
-- they can credibly threaten **forward integration**. Example: an oil refiner opening its own petrol pumps.
+*📘 Source: Block 1, Unit 3 "Strategy in Global Context" — §3.2–3.3*
 
-**3. Bargaining power of buyers.** Buyers are powerful when:
-- products are standard or undifferentiated;
-- buyers are price-sensitive;
-- buyers have accurate information about suppliers' costs;
-- buyers are concentrated and buy in large volumes. Example: government defence purchases;
-- buyers can credibly threaten **backward integration**. Example: a TV channel producing its own programmes.
+## Q3. Briefly analyse Porter's five forces framework. Diagrammatically explain Porter's five forces model of competition. (उद्योगाच्या नफ्यावर पाच बाजूंनी येणारा दबाव) [20 marks]
 
-**4. Threat of substitutes.** Products from outside the industry that meet the same need (e-books for print books; online news for newspapers). The threat depends on:
-- the attractiveness of the substitute's price;
-- its quality and performance;
-- the ease of switching.
+> **In short:** Five forces decide how much profit an industry can earn: new entrants, suppliers, buyers, substitutes and existing rivals. Strong forces mean low profit.
 
-Substitutes set an **upper limit on price**.
+### Introduction
 
-**5. Rivalry among existing competitors.** Rivalry is fiercest in oligopoly and monopolistic competition. It is intensified by:
-- an **unstable environment** (new technology, regulatory change);
-- a **short life of competitive advantage** (consumer electronics);
-- competitors' strategies and goals (a drive for market share);
-- low entry barriers, many substitutes, and low switching costs.
+Many managers think that competition means only direct rivals. Michael Porter showed that this view is too narrow. Rivals are only one of five forces that shape competition and profit. His **five forces framework** (नफ्यावर दबाव आणणाऱ्या पाच बाजू तपासणे) is the best-known tool to study an industry.
 
-**Using the framework:**
-- The analysis shows how attractive an industry is.
-- It shows where the firm's position is vulnerable, and how the firm can defend itself through cost leadership, differentiation or focus, or reshape the forces. Ways to reshape them include vertical integration, building brands and raising switching costs.
-- Example: in Indian telecom, a new entrant with deep pockets (Reliance Jio, 2016) intensified rivalry, which led to a price war, consolidation and the exit of several operators.
+### Porter's model of competition
 
-**Limitations:**
-- The model is static.
-- It ignores complementors and treats government only as an influence on the forces.
-- It assumes zero-sum competition.
-
-**Conclusion.** Porter's five forces – entry, suppliers, buyers, substitutes and rivalry – together explain the structure of competition and the profit potential of an industry. They are the starting point for competitive analysis and strategy formulation.
-
-Source: Block 2, Unit 5 – Competitive Analysis (5.2 Competitive Forces; 5.3 Porter's Five Forces Framework)
-
----
-
-## Q4. Describe value chain framework. How does it analyze organization's strengths and weaknesses?
-
-**Concept.**
-- The **value chain framework**, developed by **Michael Porter**, is one of the two frameworks most commonly used for internal analysis of an organisation's strengths and weaknesses. The other is critical success factors.
-- It views a business as **a set of linked activities, each producing value for the customer**.
-- By creating additional value, the firm can either **charge more**, or **deliver the same value at lower cost**. Either way it earns a **higher margin** and better financial performance.
-- The framework lets managers analyse how much each individual activity contributes, and how the activities add up to the overall value the customer receives.
-
-**Diagram: Porter's value chain (Fig. 6.2 redrawn)**
-
-```
- SUPPORT    +-------------------------------------------------------------+\
- ACTIVITIES | Firm infrastructure (planning, finance, information systems) | \
-            |-------------------------------------------------------------|  \
-            | Human resource management (recruit, train, reward)           |   \
-            |-------------------------------------------------------------|    > MARGIN
-            | Technology development (product, process, R&D)               |   /
-            |-------------------------------------------------------------|  /
-            | Procurement (acquiring inputs)                               | /
-            +-----------+-----------+-----------+-----------+-----------+/
- PRIMARY    | Inbound   |Operations | Outbound  | Marketing | Service   |
- ACTIVITIES | logistics |           | logistics | & sales   |           |
-            +-----------+-----------+-----------+-----------+-----------+
+```mermaid
+flowchart TD
+    E["Threat of new entrants"] --> R["Rivalry among existing competitors"]
+    S["Bargaining power of suppliers"] --> R
+    B["Bargaining power of buyers"] --> R
+    T["Threat of substitutes"] --> R
 ```
 
-**Primary activities.** These are directly involved in creating and delivering the product:
-1. **Inbound logistics:** receiving, storing and distributing inputs (materials handling, stock control, transport).
-2. **Operations:** transforming inputs into the final product or service (manufacturing, assembly, packaging, testing).
-3. **Outbound logistics:** collecting, storing and distributing the product to customers (warehousing, transport). For services, this means arrangements to bring customers to the service.
-4. **Marketing and sales:** making customers aware of the product and enabling purchase (advertising, sales administration, selling, channels).
-5. **Service:** activities that maintain or enhance the product's value (installation, repair, spare parts, complaint handling).
+*Figure: Porter's five forces model of competition (draw this in the exam, with rivalry in the centre and one force on each side)*
 
-**Support activities.** These support the primary activities and each other:
-1. **Procurement:** acquiring resource inputs; it occurs in many parts of the firm.
-2. **Technology development:** key technologies linked to products, processes or inputs.
-3. **Human resource management:** recruiting, managing, training, developing and rewarding people.
-4. **Firm (organisation) infrastructure:** planning, finance, quality, information systems, coordination.
+The four outer forces press on the centre, which is rivalry. The forces are also linked. Pressure from one side can change another side. When all five are strong, the industry is unattractive and profits are low. When they are weak, the industry is attractive.
 
-**How the value chain analyses strengths and weaknesses.** Each activity is evaluated against guiding questions (Exhibits 3 and 4 of the unit), and compared with competitors, industry norms, past performance and benchmarks.
+### Analysis of the five forces
 
-| Activity | Questions that reveal strength or weakness |
+**1. Threat of new entrants** (नवा खेळाडू येऊन ग्राहक वाटून घेण्याची भीती). A new firm adds capacity and takes market share. Existing firms are protected by **entry barriers** (नव्या कंपनीला बाजारात शिरू न देणाऱ्या गोष्टी):
+
+- economies of scale and long experience;
+- well-known brands and loyal buyers;
+- a very large capital requirement;
+- **switching costs** (विक्रेता बदलताना ग्राहकाला पडणारा पैसा व त्रास);
+- strong distribution networks, as in FMCG;
+- patents, good locations, and government rules.
+
+**2. Bargaining power of suppliers** (माल देणारा भाव वाढवू शकतो का). Suppliers can raise prices or lower quality. They are powerful when:
+
+- there are only a few suppliers;
+- their product is critical for the buyer;
+- changing the supplier is costly;
+- they may start the buyer's business themselves. This is **forward integration** (पुढचा, विक्रीकडचा टप्पा स्वतःकडे घेणे). *Book example:* an oil refiner opens its own petrol pumps.
+
+**3. Bargaining power of buyers** (ग्राहक भाव पाडून घेऊ शकतो का). Buyers push prices down or ask for better quality. They are powerful when:
+
+- they buy in bulk. A big builder can bargain for cement, but a person buying a few bags cannot;
+- products of all sellers are alike;
+- they are price-sensitive and know the seller's costs;
+- they may start making the item themselves. This is **backward integration** (कच्च्या मालाचा टप्पा स्वतःकडे घेणे). *Book example:* a TV channel makes its own programmes.
+
+**4. Threat of substitutes** (तीच गरज दुसऱ्या वस्तूने भागण्याची भीती). A substitute comes from another industry but meets the same need. E-books can replace printed books. The threat is high when the substitute is cheap, good and easy to switch to. Substitutes put an **upper limit on price**.
+
+**5. Rivalry among existing competitors** (सध्याच्या स्पर्धकांमधील चुरस). Rivalry is fiercest in **oligopoly** (मोजक्याच मोठ्या विक्रेत्यांची बाजारपेठ) and in monopolistic competition. It rises when:
+
+- the environment is unstable, because of new technology or new rules;
+- an advantage is copied quickly, as in consumer electronics;
+- all firms chase market share instead of serving separate segments.
+
+### When is a force strong or weak?
+
+| Force | Strong when | Weak when |
+|---|---|---|
+| New entrants | Barriers are low | Scale, brands and capital needs are high |
+| Suppliers | Few, with a critical input | Many, with a standard input |
+| Buyers | Few and large | Many and small |
+| Substitutes | Cheap and good | Costly or poor |
+| Rivalry | Equal rivals fight for share | Market is stable |
+
+*Table: Strength of the five forces*
+
+### Uses and limits
+
+- It shows whether an industry is worth entering.
+- It shows where the firm is weak and how to defend itself.
+- It helps the firm find its **USP** (ग्राहक आपल्याकडेच येण्याचे खास कारण).
+- **Limit:** it gives a picture of one moment, but industries change quickly. So the study must be repeated.
+
+### Example: Indian mobile telecom after 2016
+
+1. **New entrant:** Reliance Jio started in September 2016 with free voice calls and very cheap data. Its large resources crossed the high capital barrier.
+2. **Rivalry:** prices fell sharply. Vodafone India and Idea merged in 2018.
+3. **Buyers:** number portability made it easy to change the operator.
+4. **Suppliers:** spectrum comes only from the government, so supplier power is high.
+5. **Substitutes:** WhatsApp replaced many paid messages and calls.
+
+One strong entrant changed all the other forces. This shows that the forces are linked.
+
+### Conclusion
+
+Porter's framework looks beyond direct rivals and explains the profit of a whole industry. A firm should study all five forces, choose a position where they are weak, and review the study regularly.
+
+> **मराठीत समजून घ्या:** चहाच्या टपरीचा विचार करा. शेजारी नवी टपरी सुरू होऊ शकते. दूधवाला दुधाचा भाव वाढवू शकतो. रोजचे गिऱ्हाईक उधारी किंवा कमी भाव मागते. कोणी चहाऐवजी सरबत घेतो. आणि समोरच्या टपरीशी चुरस तर रोजचीच. या पाचही बाजूंचा दबाव जास्त असेल तर नफा कमी राहतो. धंदा सुरू करण्याआधी या पाच बाजू तपासणे म्हणजेच Porter चे five forces.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सुरुवातीलाच मधोमध rivalry आणि चार बाजूंना चार शक्ती अशी आकृती काढा; प्रश्नात ती मागितली आहे.
+> - प्रत्येक शक्ती कधी मजबूत होते याची तीन कारणे लिहा; फक्त नावे पुरेशी नाहीत.
+> - Substitute म्हणजे दुसऱ्या उद्योगातील वस्तू; त्याच उद्योगातील स्पर्धक नव्हे. ही नेहमीची चूक टाळा.
+
+*📘 Source: Block 2, Unit 5 "Competitive Analysis" — §5.2–5.3*
+
+## Q4. Describe value chain framework. How does it analyze organization's strengths and weaknesses? (कोणते काम किंमत वाढवते आणि कुठे कमजोरी आहे ते शोधणे) [20 marks]
+
+> **In short:** The value chain divides a firm into linked activities. Comparing each activity with rivals shows where the firm is strong and where it is weak.
+
+### Introduction
+
+A company is not one single block of work. It buys, makes, delivers, sells and serves. Some of these activities are done well and some badly. Managers mostly use two frameworks to find this out: critical success factors and the **value chain** (कच्च्या मालापासून सेवेपर्यंत किंमत वाढवणारी जोडलेली कामे).
+
+### Meaning of the value chain
+
+Michael Porter gave this framework. It sees a business as a series of linked activities. Each activity adds some value for the customer. The firm can then charge more, or give the same value at a lower cost. In both cases the **margin** (विक्री किंमत व खर्च यांतील फरक) rises.
+
+### The framework
+
+```mermaid
+flowchart LR
+    A["Inbound logistics"] --> B["Operations"]
+    B --> C["Outbound logistics"]
+    C --> D["Marketing and sales"]
+    D --> E["Service"]
+    E --> F["Margin"]
+```
+
+*Figure: Primary activities of Porter's value chain (draw this in the exam; above it draw one box for the four support activities)*
+
+### Primary activities (वस्तू बनवून ग्राहकापर्यंत नेणारी कामे)
+
+1. **Inbound logistics** (कच्चा माल आत आणणे व साठवणे). Receiving, storing and distributing inputs.
+2. **Operations.** Turning inputs into the final product: making, packing, assembly and testing.
+3. **Outbound logistics** (तयार माल ग्राहकापर्यंत पोहोचवणे). Storing and transporting the finished product.
+4. **Marketing and sales.** Making customers aware of the product and helping them buy it.
+5. **Service.** Keeping the value of the product after sale: installation, repair, spare parts and complaints.
+
+### Support activities (मुख्य कामांना मदत करणारी कामे)
+
+1. **Procurement** (लागणाऱ्या सर्व वस्तूंची खरेदी). Buying the inputs for all primary activities.
+2. **Technology development.** Improving products, processes and inputs.
+3. **Human resource management.** Recruiting, training, developing and rewarding people.
+4. **Firm infrastructure** (व्यवस्थापन, नियोजन व माहितीची सोय). Planning, information systems and coordination.
+
+### How it analyses strengths and weaknesses (प्रत्येक काम तपासून ताकद व कमजोरी शोधणे)
+
+The analysis is done in five steps:
+
+1. **List** the firm's own activities. Porter's list is only a guide.
+2. **Measure** the cost of each activity and the value it adds.
+3. **Ask questions** about how well each activity is done.
+4. **Compare** the answers with competitors, industry norms and the firm's own past.
+5. **Decide.** An activity done better or cheaper than rivals is a **strength**. An activity done worse is a **weakness**.
+
+The book gives guiding questions for each activity:
+
+| Activity | Questions that show strength or weakness |
 |---|---|
-| Inbound logistics | Soundness of material and inventory control; efficiency of raw-material warehousing |
-| Operations | Equipment productivity compared with key competitors; appropriate automation; quality and cost control; plant layout and workflow |
-| Outbound logistics | Timeliness and efficiency of delivery; efficiency of finished-goods warehousing |
-| Marketing and sales | Effectiveness of market research; innovative promotion; alternative channels; sales-force motivation; quality image; market dominance |
-| Service | Customer input for product improvement; promptness in handling complaints; warranty policy; spare parts and repair |
-| Infrastructure | Coordination; information systems; quality of planning; timely environmental information |
-| HRM | Recruitment and training; reward systems; union relations; motivation and job satisfaction |
-| Technology development | R&D success; laboratories; technical staff qualifications |
-| Procurement | Time, cost and quality of raw-material sources; procedures; supplier relationships |
+| Inbound logistics | Is stock control sound? Is the warehouse efficient? |
+| Operations | Is the equipment as productive as that of rivals? Are quality and cost controlled? |
+| Outbound logistics | Is delivery on time? |
+| Marketing and sales | Is market research useful? Is the sales force motivated? |
+| Service | Are complaints solved quickly? Are spare parts available? |
+| Procurement | Are raw materials bought at the right time, cost and quality? |
+| Technology | Does research give results? Is the technical staff qualified? |
+| HRM | Are training and rewards good? Are people satisfied? |
+| Infrastructure | Do departments coordinate well? Is planning good? |
 
-**Steps in the analysis:**
-1. Identify the firm's own activities. The categorisation is a guide, so managers should use judgement for their firm.
-2. Assess the cost and value contribution of each activity.
-3. Compare each activity with competitors and benchmarks. Activities performed better or more cheaply are **strengths**, which are sources of cost or differentiation advantage. Activities performed poorly are **weaknesses**.
-4. Examine the **linkages** between activities. Better design, for example, may reduce service costs. Strong linkages are themselves a source of advantage.
-5. Decide where to specialise, invest, outsource or integrate. Miller notes that the framework helps decide in what and where to specialise, from product design to delivery.
+*Table: Guiding questions for value chain analysis*
 
-**Examples:**
-- IKEA: flat-pack design reduces outbound logistics and store costs, a cost strength.
-- Zara: an integrated design–production–distribution chain gives speed to market, a differentiation strength.
-- Maruti Suzuki: a wide service network is a service-activity strength.
+**Linkages** (एका कामाचा दुसऱ्या कामावर होणारा परिणाम) must also be checked. For example, better quality control in operations reduces repair work in service. Good linkages are also a strength.
 
-**Conclusion.** The value chain breaks the firm into strategically relevant activities. Each is examined for its contribution to customer value and cost. This identifies the firm's strengths and weaknesses and the sources of competitive advantage.
+### Use of the results
 
-Source: Block 2, Unit 6 – Internal Analysis (6.4 The Value Chain Framework; 6.5 Comparison Standards)
+- The firm **invests** more in its strong activities.
+- It **improves** a weak activity, or gives it to an outside firm that does it better.
+- It decides where to **specialise**, from product design to final delivery (Alex Miller).
 
----
+### Example: Amul's value chain
 
-## Q5. Describe the formulation of competitive strategy. What are the factors to develop realistic competitive strategy?
+Amul is the brand of the Gujarat Cooperative Milk Marketing Federation.
 
-**Meaning.**
-- Every firm in every industry has a **competitive strategy**: a broad formula for how it will compete, what its goals should be, and what policies are needed to reach them.
-- The strategy may be **explicit**, developed through a formal planning process that considers the environment.
-- It may also be **implicit**, emerging from the separate activities of functional departments.
-- The course material suggests a combination of the two works best, because it gives the organisation a clear direction towards its objectives.
+1. **Inbound logistics:** village societies collect and test milk every day. This is a great strength, because rivals cannot easily copy such deep village links.
+2. **Operations:** district unions make milk, butter and cheese.
+3. **Marketing:** one brand name and a large dealer network serve all products.
+4. **Support:** milk is bought directly from farmers.
 
-**Formulation: the Wheel of Competitive Strategy (Porter).** Formulating a competitive strategy means answering two questions:
-- What are the **goals (ends)** of the organisation?
-- What are the **policies (means)** by which it will achieve them?
+*A weakness (hypothetical):* suppose a dairy delivers late in small towns. The value chain then points to outbound logistics. The manager knows exactly what to repair.
 
-```
-                 Product line    Target markets
-                         \          /
-           Finance &      \        /     Marketing
-           control  -------  GOALS  -------
-                         /  (hub)   \
-           Research &   /            \   Sales
-           development /              \
-             Manufacturing  Labour  Purchasing  Distribution
-          (spokes = key operating policies of each functional area)
-```
+### Conclusion
 
-- The **hub** contains the goals: how the business will compete, and its economic and non-economic objectives.
-- The **spokes** are the key operating policies of the functional areas (product line, target markets, marketing, sales, distribution, manufacturing, labour, purchasing, R&D, finance and control).
-- The spokes must radiate from, and be consistent with, the hub. Otherwise the wheel will not roll.
+The value chain breaks a firm into small activities that can be judged one by one. It shows not only that a firm is strong or weak, but also **where** and **why**. So it is a very practical tool of internal analysis.
 
-**Process of formulation (Porter's classical approach):**
-1. **What is the business doing now?** Identify the current strategy, whether explicit or implicit, and the assumptions behind it.
-2. **What is happening in the environment?**
-   - industry analysis (five forces, key success factors);
-   - competitor analysis (future goals, assumptions, current strategy, capabilities);
-   - societal analysis (government, social and political factors);
-   - the firm's own strengths and weaknesses relative to competitors.
-3. **What should the business do?**
-   - test the current strategy and assumptions against the analysis;
-   - generate strategic alternatives;
-   - choose the alternative that best relates the firm's situation to its external opportunities and threats.
+> **मराठीत समजून घ्या:** घरगुती लोणच्याचा धंदा घ्या. कैऱ्या आणणे, लोणचे घालणे, बरण्या दुकानात पोहोचवणे, विक्री करणे आणि तक्रार आली तर बरणी बदलून देणे, ही साखळी आहे. चव उत्तम आहे, म्हणजे बनवण्यात ताकद. पण बरण्या उशिरा पोहोचतात, म्हणजे वाहतुकीत कमजोरी. एकूण "धंदा बरा चालत नाही" असे म्हणण्यापेक्षा नेमके कोणते काम सुधारायचे ते या साखळीमुळे कळते.
 
-**Factors to develop a realistic competitive strategy (Fig. 8.2).** Four key factors set the limits of what a company can successfully achieve. Two are internal and two are external.
+<!-- -->
 
-```
-        INTERNAL TO THE COMPANY                 EXTERNAL TO THE COMPANY
- +--------------------------------+      +----------------------------------+
- | 1. Company strengths and       |      | 3. Industry opportunities and    |
- |    weaknesses                  |      |    threats (economic and         |
- | 2. Personal values of the key  | ---> |    technical)                    |
- |    implementers                |      | 4. Broader societal expectations |
- +--------------------------------+      +----------------------------------+
-                  \                                   /
-                   +------> COMPETITIVE STRATEGY <---+
+> **परीक्षेत लिहिताना:**
+>
+> - पाच primary आणि चार support अशा नऊही कामांची नावे आकृतीत लिहा.
+> - प्रश्नाचा दुसरा भाग महत्त्वाचा आहे: तुलना करून strength आणि weakness कसे ठरते ते पायऱ्यांनी सांगा.
+> - Procurement हे support काम आहे; inbound logistics मध्ये त्याची गल्लत करू नका.
+
+*📘 Source: Block 2, Unit 6 "Internal Analysis" — §6.4–6.5*
+
+## Q5. Describe the formulation of competitive strategy. What are the factors to develop realistic competitive strategy? (स्पर्धेची योजना कशी बनवायची आणि ती शक्य कोटीतली कशी ठेवायची) [20 marks]
+
+> **In short:** A competitive strategy joins the firm's goals with the policies of every department. Four factors, two internal and two external, decide what is realistic.
+
+### Introduction
+
+Every firm has a **competitive strategy** (स्पर्धकांपेक्षा पुढे राहण्यासाठी ठरवलेली पद्धत), even if nobody has written it down. It tells how the firm will compete, what its goals are and which policies will reach them.
+
+The strategy may be of two kinds:
+
+- **Explicit** (विचारपूर्वक ठरवून लिहिलेली): made through a formal planning process.
+- **Implicit** (न लिहिलेली, विभागांच्या कामातून आपोआप घडलेली): it grows from the separate actions of departments.
+
+The book says that a mix of both is best today.
+
+### Formulation: Porter's wheel of competitive strategy (मधोमध ध्येय, भोवती विभागांची धोरणे)
+
+Formulation answers two questions: *What are our goals (ends)?* and *Which policies (means) will reach them?* Porter shows the answer as a wheel.
+
+```mermaid
+flowchart TD
+    H["Hub: goals of the firm"] --> S1["Product line, target market"]
+    H --> S2["Marketing, sales, distribution"]
+    H --> S3["Manufacturing, purchasing"]
+    H --> S4["Research and development"]
+    H --> S5["Finance and control"]
+    H --> S6["Labour"]
 ```
 
-1. **Company strengths and weaknesses.** This is the firm's profile of assets and skills relative to competitors: financial resources, technology, brand identification, cost position, distribution, people. A strategy that ignores weaknesses, or fails to use strengths, is unrealistic.
-   - *Example:* Asian Paints built its strategy on its distribution reach and demand-forecasting systems.
-2. **Personal values of key implementers.** These are the motivations and needs of the senior managers and other people who must carry out the strategy. A strategy at odds with their values, such as an aggressive cost-cutting plan in a firm whose leaders value craftsmanship, will be resisted or poorly executed.
-3. **Industry opportunities and threats.** These come from industry structure (five forces), technology, the economy and competitors' moves. They define the competitive setting, with its potential rewards and risks.
-   - *Example:* the shift to electric vehicles is an opportunity for Tata Motors and a threat to makers of engine components.
-4. **Broader societal expectations.** These reflect government policy, social concerns, changing mores, environmental and ethical standards.
-   - *Example:* anti-pollution norms or plastic bans can reshape the strategy of FMCG and packaging firms.
+*Figure: Wheel of competitive strategy (draw it as a wheel in the exam: goals in the hub, policies as spokes)*
 
-The internal factors determine what the company *can* do. The external factors determine what the environment *allows and expects*. A realistic competitive strategy lies where these overlap.
+- The **hub** (चाकाचा मध्य, म्हणजे इथे ध्येय) holds the goals. It tells how the firm wants to compete, and its economic and non-economic objectives.
+- The **spokes** (चाकाच्या काड्या, म्हणजे इथे विभागांची धोरणे) are the key policies of each department.
 
-**Consistency tests for a realistic strategy (Unit 8.2):**
+A wheel cannot turn if one spoke is broken. In the same way, every policy must support the goals and the other policies.
 
-| Test | Questions to check |
+### Steps in formulation
+
+1. **Know the present strategy.** What is the firm doing now, and what does it believe about the market?
+2. **Study the environment.** Look at the industry, competitors, government and society. Then list the firm's own strengths and weaknesses.
+3. **List the alternatives and choose.** Pick the strategy that best joins the firm's strengths with outside opportunities.
+
+### Factors to develop a realistic competitive strategy (कंपनीला काय शक्य आहे ते ठरवणाऱ्या चार गोष्टी)
+
+Four factors set the limits of what a firm can achieve. Two are inside the firm and two are outside.
+
+| Factor | Place | Main question |
+|---|---|---|
+| Company strengths and weaknesses | Internal | What can we do well? |
+| Personal values of key implementers | Internal | What do our leaders believe in? |
+| Industry opportunities and threats | External | What does the market offer? |
+| Broader societal expectations | External | What will society accept? |
+
+*Table: Four factors behind a realistic strategy*
+
+1. **Company strengths and weaknesses.** These are the firm's resources, skills, finance, brand and technology compared with rivals. A small firm with little cash should not start a national price war.
+2. **Personal values of key implementers** (योजना राबवणाऱ्या वरिष्ठांच्या इच्छा व विश्वास). These are the beliefs and the risk-taking attitude of top managers. If they do not believe in the strategy, they will not carry it out well.
+3. **Industry opportunities and threats** (बाजारातील संधी व धोके). These are the economic and technical conditions of the industry. The five forces help to find them. A new technology may open a market or destroy it.
+4. **Broader societal expectations** (समाज व सरकार कंपनीकडून काय अपेक्षा करतात). These include government policy, laws, social concerns and public opinion. A strategy that harms health or nature will face trouble.
+
+The two internal factors tell what the firm **can** do. The two external factors tell what the environment **allows**. A realistic strategy lies where both meet.
+
+### Consistency testing (योजनेचे सर्व भाग एकमेकांशी जुळतात का)
+
+Before using the strategy, the firm should test it:
+
+1. **Internal consistency:** the goals are possible, and the policies support each other.
+2. **Environmental fit:** the goals use opportunities, handle threats and come at the right time.
+3. **Resource fit:** money, people and time are enough.
+4. **Implementation:** people understand the goals, and managers are able to carry them out.
+
+### Example *(hypothetical)*
+
+A Nashik snack maker wants to grow. **Goal:** become the most trusted millet snack brand in Maharashtra.
+
+- *Strength:* good recipes and links with farmers. *Weakness:* little money for television advertising.
+- *Owner's value:* no artificial colours.
+- *Opportunity:* more people want healthy food. *Threat:* big snack companies may copy the idea.
+- *Society:* clear labels and less plastic are expected.
+
+So the firm chooses health-food shops and online sales, a slightly higher price and simple packing. The goals and policies match all four factors. This strategy is realistic.
+
+### Conclusion
+
+Formulating a competitive strategy means fixing the goals and joining every department to them. The strategy is realistic only when it fits the firm's abilities, its leaders' values, the industry and society. The consistency tests help to find mistakes before money is spent.
+
+> **मराठीत समजून घ्या:** सायकलचे चाक डोळ्यांसमोर आणा. मधला भाग म्हणजे ध्येय आणि काड्या म्हणजे विक्री, उत्पादन, खरेदी, वित्त. एक काडी वाकडी असली तरी चाक डुगडुगते. तसेच घर बांधताना आपण चार गोष्टी पाहतो: खिशात पैसे किती, घरच्यांची इच्छा काय, जागा कशी आहे आणि गावाचे नियम काय. या चारही गोष्टी जुळल्या तरच घराची योजना प्रत्यक्षात येते. कंपनीची योजनाही अशीच तपासावी लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - चाकाची आकृती काढा: मध्यभागी Goals आणि काड्यांवर विभागांची नावे.
+> - चार factors पैकी दोन internal आणि दोन external आहेत हे स्पष्ट लिहा.
+> - शेवटी consistency test चे चार मुद्दे द्या; "realistic" या शब्दाचे उत्तर तेथेच मिळते.
+
+*📘 Source: Block 3, Unit 8 "Competitive Strategy" — §8.1–8.2*
+
+## Q6. Examine the nature and scope of corporate strategies. Discuss the types of generic corporate strategies. (कोणत्या व्यवसायांत राहायचे आणि तेथे वाढायचे, थांबायचे की कमी करायचे) [20 marks]
+
+> **In short:** Corporate strategy decides which businesses a company should be in. The four generic types are stability, expansion, retrenchment and combination.
+
+### Introduction
+
+A small firm has one business. A large company may have many, such as steel, cars and software. Someone must decide which business to start, grow, keep or close. This decision is called **corporate strategy** (कंपनीने कोणकोणत्या व्यवसायांत राहायचे हे ठरवणे). The board and top management make it.
+
+| Level of strategy | Question it answers |
 |---|---|
-| Internal consistency | Are the goals realistic and mutually achievable? Are the key operating policies aligned with the goals and with each other? |
-| Environmental fit | Do the goals and policies use industry opportunities and deal with threats? Is the timing right for environmental change? Do they respond to societal expectations? |
-| Resource fit | Do the goals and policies match the resources available? Can they adapt to change? |
-| Implementation | Are the goals well understood and capable of being implemented? Are they aligned with core values? Is there enough managerial capability? |
+| Corporate | Which businesses should we be in? |
+| Business | How should we compete in this business? |
+| Functional | How will each department support it? |
 
-**Conclusion.** Competitive strategy is formulated by setting goals (the hub) and functional policies (the spokes) after analysing the firm's present position, its environment and its alternatives. It is realistic only when it matches the company's strengths and weaknesses, the values of its key implementers, industry opportunities and threats, and societal expectations, and when it passes the consistency tests.
+*Table: Place of corporate strategy among the three levels*
 
-Source: Block 3, Unit 8 – Competitive Strategy (8.1, 8.2 Formulation of Competitive Strategy – Wheel of Competitive Strategy, factors, consistency testing; 8.3 Framework for Competitor Analysis). Fig. 8.2 is an image in the course material; the four factors are as in Porter, *Competitive Strategy*.
+### Nature of corporate strategies (या निर्णयांचे स्वरूप कसे असते)
 
----
+1. **For the whole company.** It covers all businesses together, not one department.
+2. **Long-term.** It needs large resources, and it is hard to reverse.
+3. **Linked to the stage of life.** Every organisation passes through growth, maturity, revival and decline. At each stage, management must choose again.
+4. **Based on economic logic** (नफा नेमका कुठून येणार याचे स्पष्ट उत्तर). It must show clearly how profit will be created.
+5. **Affected by people.** The wishes and values of top managers also influence the choice.
 
-## Q6. Examine the nature and scope of corporate strategies. Discuss the types of generic corporate strategies.
+### Scope of corporate strategies (या निर्णयात कोणकोणत्या गोष्टी येतात)
 
-**Meaning.**
-- **Corporate-level strategy** is the strategy of the organisation as a whole. It answers the question **"In which businesses should we be, and how should resources be allocated among them?"**
-- It is formulated by top management and sits above business-level strategy (how to compete in a given business) and functional strategy.
+Corporate strategy has three components:
 
-**Nature of corporate strategies:**
-1. **Concerned with growth and direction.**
-   - Organisations pass through growth, maturity, revival and decline.
-   - At each stage management must choose whether to grow, stay stable, or retrench, especially to overcome deteriorating performance.
-2. **Grand strategies.** The broad alternatives are called *grand strategies*: stability (consolidation), expansion (growth), retrenchment (divestment), and combination.
-3. **Long-term and holistic.** It shapes the portfolio of businesses, products and markets. It commits large resources, and its effects are hard to reverse.
-4. **Central economic logic.** A successful corporate strategy has a clear logic for how corporate objectives will be achieved and how profit will be created.
-5. **Influenced by non-economic factors.** Managerial preferences and social responsibilities also affect the choice.
+1. **Growth or directional strategy** (वाढायचे, थांबायचे की कमी करायचे): sets the direction of the whole company.
+2. **Portfolio strategy** (कोणकोणते व्यवसाय एकत्र ठेवायचे): decides the mix of businesses and shares money among them.
+3. **Corporate parenting** (मूळ कंपनीने आपल्या व्यवसायांना ताकद देणे): decides how the head office adds value to each business.
 
-**Scope: reasons behind the choice of corporate strategy**
+Firms choose a corporate strategy for two groups of reasons:
 
 | Economic reasons | Non-economic reasons |
 |---|---|
-| Exploiting operational and financial **economies of scope** | **Dominant view** of top management |
-| **Avoiding uncertainty** and increasing efficiency | **Employee and managerial incentives** to diversify (maximising management compensation) |
-| **Management skills** that create corporate advantage | Desire for more **power and control** |
-| **Long-term profit potential** of a business | **Ethical** considerations |
-| | **Corporate social responsibility** |
+| Economies of scope (एकच साधन अनेक व्यवसायांत वापरून होणारी बचत) | Dominant view of top management |
+| Less uncertainty, more efficiency | Managers' wish for higher pay |
+| Management skills | Desire for power and control |
+| Long-term profit potential | Ethics and social responsibility |
 
-In scope, corporate strategy covers:
-- the choice of businesses and industries;
-- the mode of growth (internal development, mergers, acquisitions, joint ventures, strategic alliances);
-- the degree of integration and diversification;
-- domestic versus international reach;
-- the allocation of resources across businesses (portfolio management);
-- decisions to exit (divest or liquidate).
+*Table: Reasons behind corporate strategies*
 
-**Types of generic corporate strategies (Unit 9.3)**
+### Types of generic corporate strategies (कंपनीपुढील चार मोठे मार्ग)
 
-```
-                     GENERIC (GRAND) CORPORATE STRATEGIES
-        +-------------------+----------------+-------------------+
-        |                   |                |                   |
-    STABILITY            GROWTH         RETRENCHMENT        COMBINATION
-  (no change in       (expand the      (reduce the level   (mix of the other
-   current activities) activities)      of activities)       three)
-  - holding/pause    - concentration   - turnaround         - simultaneous
-  - sustainable        (vertical,      - divestment           (across units)
-    growth             horizontal)     - liquidation        - sequential
-  - profit           - diversification
-                     - international
+```mermaid
+flowchart TD
+    A["Generic corporate strategies"] --> B["Stability: no major change"]
+    A --> C["Expansion: grow"]
+    A --> D["Retrenchment: reduce"]
+    A --> E["Combination: a mix"]
 ```
 
-1. **Stability strategy.**
-   - The firm keeps its present products and markets, maintains its existing level of effort, and is satisfied with incremental growth. It does not seek new factories, market share or territories.
-   - **When used:** the industry or economy is in turmoil; growth prospects are slow; the firm needs to **consolidate** after a period of rapid expansion; or management is content with the status quo.
-   - Small firms and niche players find it useful for reducing risk.
-   - *Example:* a regional family business serving the same markets and improving efficiency.
-2. **Growth (expansion) strategy.**
-   - Chosen when perceived resource availability and past financial performance are both high.
-   - The most common forms are **diversification** at the corporate level (entering new lines of activity, internally or through acquisitions and joint ventures) and **concentration** at the business level. Concentration is achieved through **vertical growth** (taking over a supplier's or distributor's function) or **horizontal growth** (new geographic areas or a wider range of products in current markets).
-   - Diversification also acts as a risk-management tool.
-   - *Example:* the Reliance group's moves into retail and telecom.
-3. **Retrenchment strategy.**
-   - Used when performance deteriorates because of market erosion or wrong decisions.
-   - Forms:
-     - **turnaround:** operational improvement when the decline is not severe;
-     - **divestment:** selling off a business or unit;
-     - **liquidation:** winding up when turnaround is not possible.
-   - *Example:* firms selling non-core units to reduce debt.
-4. **Combination strategy.**
-   - Mixes growth, stability and retrenchment across the corporation's business units.
-   - It can be applied **simultaneously** (for example, growing one SBU while harvesting another) or **sequentially** (for example, growth followed by stability).
-   - Most large diversified groups follow combination strategies.
+*Figure: Four generic (grand) corporate strategies (draw this in the exam)*
 
-**Conclusion.** Corporate strategy sets the overall direction and scope of the enterprise, guided by economic and non-economic considerations. Firms choose among the four generic strategies – stability, growth, retrenchment and combination – according to their life-cycle stage, resources, performance and environment.
+**1. Stability strategy** (आहे तोच व्यवसाय सांभाळून हळू वाढणे). The firm keeps the same products and markets. It accepts small, steady growth.
 
-Source: Block 3, Unit 9 – Corporate Level Strategy (9.1, 9.2 Nature and Scope of Corporate Strategies, 9.3 Types of Corporate Strategies, 9.4–9.8)
+- *When used:* the economy is in trouble, the industry is mature, or the firm must rest after fast growth.
+- *Forms:* holding, stable growth, harvesting, and profit (end-game) strategy.
 
----
+**2. Expansion or growth strategy** (व्यवसाय, उत्पादने किंवा बाजार वाढवणे). The firm increases its products, markets or businesses.
 
-## Q7. Explain the basic models of corporate governance. Discuss the important provisions of different models.
+- *When used:* resources and past performance are both strong, or new opportunities appear.
+- *Forms:* **intensification** (growing in the present business), **integration** (joining suppliers, distributors or rivals), **diversification** (entering a new business) and international expansion.
 
-**Introduction.**
-- **Corporate governance** is the system of rules, practices and processes by which a company is directed and controlled. It balances the interests of shareholders, management, employees, lenders, government and society.
-- Its pillars are **accountability, fairness, transparency and independence**.
-- Countries have developed different governance models. The differences reflect their history, ownership patterns, financial systems and legal traditions.
+**3. Retrenchment strategy** (तोटा थांबवण्यासाठी व्यवसाय कमी करणे). The firm cuts costs and activities to stop its decline.
 
-**Basic models (Unit 11.5).** The course material lists **seven models**:
-1. Canadian;
-2. UK and American (Anglo-American);
-3. German;
-4. Italian;
-5. French;
-6. Japanese;
-7. Indian.
+- *When used:* performance falls because the market shrinks or because of wrong decisions.
+- *Forms:* **turnaround** (घसरलेली कंपनी पुन्हा नफ्यात आणणे), selling a business (divestment), and closing it (liquidation).
 
-Broadly, these fall into two families:
-- the **outsider, market-based** model (Anglo-American, and increasingly Canadian);
-- the **insider, relationship-based** models (German, Japanese, and the family- or state-influenced Italian and French systems).
+**4. Combination strategy** (वेगवेगळ्या व्यवसायांसाठी वेगवेगळे मार्ग एकत्र). The firm uses two or three of the above.
 
-**1. Anglo-American (UK and US) model**
-- Shareholding is **widely dispersed**. Institutional investors and stock markets are dominant.
-- There is a **single-tier board** with independent non-executive directors and board committees (audit, remuneration, nomination).
-- Management is disciplined by disclosure, shareholder voting and the takeover market.
-- **Important provisions (Sarbanes-Oxley Act, 2002, US):**
-  - re-establish investor confidence through good governance;
-  - improve the accuracy and transparency of financial reporting;
-  - regulate accounting services for listed companies;
-  - increase corporate responsibility (CEO and CFO certification of accounts);
-  - require independent auditing.
-- In the UK the corresponding framework is the Cadbury Report (1992) and the UK Corporate Governance Code.
+- *Simultaneous:* one business grows while another is reduced at the same time.
+- *Sequential:* first growth, then stability.
+- Large companies with many businesses often need it.
 
-**2. German model**
-- Ownership is **concentrated** among families, banks, small shareholders and foreign investors. Banks are both lenders and shareholders, and family control is common.
-- Company laws of **1870 and 1884** stressed transparency of information.
-- **Important provisions** (general features of German law, not detailed in the unit):
-  - a **two-tier board**: a supervisory board, which appoints and monitors management, and a management board, which runs the company;
-  - **co-determination**, under which employee representatives sit on the supervisory board of large companies.
+### Examples
 
-**3. Japanese model**
-- Historically, business families and later a mix of private and state capital dominated. After 1945 American influence reshaped the economy.
-- The governance concept evolved mainly in recent decades.
-- **Important provisions (Fig. 11.3):**
-  - shareholders and the **main bank** stand behind the company;
-  - the board of directors, largely executive management, is headed by a powerful **president**;
-  - a supervisory board (including the president) monitors the company, and the main bank **acts during an emergency**;
-  - cross-shareholdings (*keiretsu*) bind firms, banks and suppliers.
+1. **Expansion:** Reliance Industries began with textiles. It moved back into polyester and petrochemicals (integration). Later it entered retail and telecom (diversification).
+2. **Combination** *(hypothetical)*: Godavari Agro in Nashik expands its grape exports. It keeps its cold storage stable. It sells its loss-making poultry unit. All three happen in the same year.
 
-**4. Indian model**
-- **Development:**
-  - the CII *Desirable Corporate Governance Code* (1998);
-  - the SEBI committee chaired by **Kumar Mangalam Birla** (report 2000), which led to **Clause 49** of the listing agreement;
-  - the **Naresh Chandra** committee on the roles, duties and independence of auditors;
-  - the **N.R. Narayana Murthy** committee, whose report led to the revision of Clause 49 (2003–04).
-- **Important provisions:**
-  - mandatory compliance on the composition of the board of directors (independent directors);
-  - audit committees and subsidiary compliance;
-  - a whistle-blower policy;
-  - shareholder rights;
-  - audit qualifications;
-  - performance evaluation of board members.
-- Today these are in the **Companies Act 2013** and **SEBI (LODR) Regulations 2015**.
+### Conclusion
 
-**5. Canadian, Italian and French models**
+Corporate strategy gives direction to the whole company. Its choice depends on economic reasons and also on the values of top managers. The right type changes with the company's resources, performance and environment.
 
-| Model | Key features and provisions |
+> **मराठीत समजून घ्या:** शेतकऱ्यापुढे चार मार्ग असतात. आहे तेच पीक घेत राहणे म्हणजे stability. जमीन वाढवणे किंवा नवे पीक घेणे म्हणजे expansion. सतत तोटा देणारा तुकडा विकणे म्हणजे retrenchment. एका शेतात वाढ आणि दुसऱ्यात कपात म्हणजे combination. कोणता मार्ग घ्यायचा हे त्याच्याकडील पैसा, पाणी आणि बाजारभाव पाहून ठरते. कंपनीही आपल्या सर्व व्यवसायांसाठी असाच निर्णय घेते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Nature, scope आणि types अशी तीन शीर्षके द्या.
+> - Economic आणि non-economic कारणांचा तक्ता नक्की काढा.
+> - येथे generic corporate strategies विचारल्या आहेत. Porter च्या cost leadership, differentiation आणि focus लिहू नका; त्या business पातळीच्या आहेत.
+
+*📘 Source: Block 3, Unit 9 "Corporate Level Strategy" — §9.1–9.3*
+
+## Q7. Explain the basic models of corporate governance. Discuss the important provisions of different models. (वेगवेगळ्या देशांत कंपनीच्या कारभारावर कोण आणि कसे लक्ष ठेवते) [20 marks]
+
+> **In short:** The book gives seven governance models. They differ in who owns companies, how the board is built, and who watches the managers.
+
+### Introduction
+
+**Corporate governance** (कंपनी प्रामाणिकपणे व हिशेब देऊन चालवण्याची व्यवस्था) is the system by which companies are directed and controlled. It protects shareholders, lenders, employees and society. Each country made its own model from its history, ownership pattern and banking system.
+
+### Basic models (सात देशांच्या पद्धती)
+
+```mermaid
+flowchart TD
+    G["Models of corporate governance"] --> A["Canadian"]
+    G --> B["Anglo-American"]
+    G --> C["German"]
+    G --> D["Italian"]
+    G --> E["French"]
+    G --> F["Japanese"]
+    G --> H["Indian"]
+```
+
+*Figure: Seven models of corporate governance (draw this in the exam)*
+
+### Important provisions of the models
+
+**1. Canadian model.** Canada carries French and British influence. Its industries were mostly family businesses till the nineteenth century. In the past five decades its structure has come to resemble the US. It was one of the early countries to start governance codes.
+
+**2. Anglo-American model (UK and US).** Shares are held by many small owners and institutions. This is called **dispersed ownership** (शेअर हजारो लोकांत विखुरलेले असणे). Shareholders elect one board, and **independent directors** (कंपनीशी आर्थिक संबंध नसलेले संचालक) sit on it. The US **Sarbanes-Oxley Act, 2002** has these provisions:
+
+- restore investor confidence through good governance;
+- improve the accuracy of financial reports;
+- regulate accounting services to listed companies;
+- increase corporate responsibility;
+- ensure independent audit.
+
+**3. German model.** Industry gets money from banks, rich families, small shareholders and foreign investors. Company laws of 1870 and 1884 stressed open information. Its main feature is the **two-tier board** (एकावर एक अशी दोन मंडळे):
+
+- a management board runs the company;
+- a supervisory board watches it. Employee representatives also sit there. This is **co-determination** (कामगार प्रतिनिधींचा मंडळात सहभाग).
+
+**4. Italian model.** Family holdings dominated business. After Italian investment banks collapsed in 1931, the government took over industrial shares. It also separated investment banking from commercial banking. Governance has become better organised in the last two decades, and investors know their rights better.
+
+**5. French model.** The state was the main borrower, and industry had a conservative outlook. Governance came step by step, along with economic development.
+
+**6. Japanese model.** After 1945, American influence changed the economy, and private and state capital mixed. Its main provisions are:
+
+- the president and executive managers run the company under a supervisory board;
+- a **main bank** (कंपनीला कर्ज देणारी व लक्ष ठेवणारी मुख्य बँक) and shareholders watch the company and step in during an emergency;
+- firms of one group hold each other's shares. Such a group is called *keiretsu*.
+
+**7. Indian model.** Owners who started the company, called **promoters** (कंपनी सुरू करणारे व बहुतेक शेअर असलेले मालक), usually hold many shares. The rules grew in these steps:
+
+| Year | Step |
 |---|---|
-| Canadian | Influenced by French and British heritage. Family businesses until the 19th century; for the last five decades the structure has resembled the US. An early initiator of corporate governance. |
-| Italian | Dominated by family holdings. After the 1931 bank collapse the state took over industrial shares, and investment banking was separated from commercial banking. Governance long lay with bureaucrats and rich families. In the last two decades it has become organised, with investors now aware of their rights. |
-| French | Historically the state was the main borrower and finance was conservative. Governance was introduced in stages alongside economic development. |
+| 1998 | CII gave a voluntary code of governance |
+| 2000 | SEBI accepted the Kumar Mangalam Birla Committee report; Clause 49 was added to the listing agreement |
+| 2002 | Naresh Chandra Committee studied auditors and their independence |
+| 2003 | N. R. Narayana Murthy Committee; Clause 49 was revised |
 
-**Comparison of the main models**
+*Table: Growth of the Indian model*
 
-| Basis | Anglo-American | German | Japanese | Indian |
-|---|---|---|---|---|
-| Ownership | Dispersed, institutional | Concentrated: banks and families | Cross-holdings, main bank | Promoter- or family-dominated, plus institutions |
-| Board | Single-tier, independent directors | Two-tier, employees on supervisory board | Large, insider board led by the president | Single-tier with mandatory independent directors |
-| Main control | Market and disclosure | Banks and co-determination | Main bank | SEBI regulations and the Companies Act |
-| Key law or code | SOX 2002; UK Code | Company law | Commercial code | Clause 49 → LODR 2015; Companies Act 2013 |
+Its provisions cover the board, the audit committee, subsidiaries, **whistle-blower policy** (गैरप्रकाराची तक्रार निर्भयपणे करण्याची सोय), shareholders' rights and evaluation of directors. Today these rules are in the Companies Act, 2013 and the SEBI (LODR) Regulations, 2015 (not in the IGNOU book — addition).
 
-> Note on the course material: the unit says the Naresh Chandra committee was set up by the Ministry of Finance in 2000. It was in fact set up in 2002 by the Department of Company Affairs. The unit also spells the committee chair as "Narayanswami"; the 2003 SEBI committee was chaired by N.R. Narayana Murthy.
+### Comparison of the main models
 
-**Conclusion.**
-- Governance models differ in ownership, board structure, and the role of banks, employees and markets.
-- The common provisions across all of them are independent oversight of management, reliable disclosure, audit independence and the protection of shareholders and other stakeholders.
-- Countries are increasingly converging on these practices.
+| Model | Ownership | Board | Who watches |
+|---|---|---|---|
+| Anglo-American | Dispersed | One board, independent directors | Stock market |
+| German | Banks, families | Two boards | Banks, employees |
+| Japanese | Cross-holdings | Mostly insiders | Main bank |
+| Indian | Promoters | One board, independent directors | SEBI, stock exchanges |
 
-Source: Block 4, Unit 11 – Corporate Governance (11.1, 11.2 Evolution, 11.4 Pillars, 11.5 Models of Corporate Governance)
+*Table: Four main models compared*
 
----
+### Example
 
-## Q8. Describe balanced score card. How are critical success factors determined?
+**Satyam Computer Services (January 2009).** The chairman admitted that the accounts had been false for years. The independent directors and auditors had not found it. The government replaced the board, and Tech Mahindra later bought the company. The case shows why independent audit and strong directors are needed in the Indian model.
 
-**(a) Balanced Scorecard (BSC)**
-- The BSC was developed in the 1990s by **Robert Kaplan** (Harvard Business School) and **David Norton**.
-- It is *a management system that enables organisations to clarify their vision and strategy and translate them into action*. It gives feedback on both internal business processes and external outcomes, so that strategic performance improves continuously.
-- Kaplan and Norton argued that financial measures tell the story of **past events**. They were adequate for industrial-age firms, but not for information-age firms that create future value through customers, suppliers, employees, processes, technology and innovation.
-- The BSC therefore **retains financial measures and balances them** with three non-financial perspectives.
+### Conclusion
 
+No single model is perfect for every country. The models differ in ownership and board structure. But their common aim is the same: honest accounts, independent checking and protection of investors.
+
+> **मराठीत समजून घ्या:** गावातील दूध संस्थेचा कारभार कोणी तपासायचा? एका गावात सर्व सभासद मिळून पंच निवडतात; ही अमेरिकन पद्धत. दुसऱ्या गावात काम करणारे एक मंडळ आणि त्यावर लक्ष ठेवणारे दुसरे मंडळ असते; ही जर्मन पद्धत. तिसऱ्या गावात कर्ज देणारी बँक लक्ष ठेवते; ही जपानी पद्धत. भारतात संस्थापक कुटुंबांचे वर्चस्व जास्त, म्हणून SEBI चे नियम आणि बाहेरचे स्वतंत्र संचालक आवश्यक ठरतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी सातही मॉडेलांची नावे लिहा; मग Anglo-American, German, Japanese आणि Indian सविस्तर लिहा.
+> - Sarbanes-Oxley Act 2002 आणि Clause 49 ही नावे विसरू नका.
+> - पुस्तकात Naresh Chandra समितीचे वर्ष 2000 छापले आहे; बरोबर वर्ष 2002 आहे.
+
+*📘 Source: Block 4, Unit 11 "Corporate Governance" — §11.1–11.2, §11.5*
+
+## Q8. Describe balanced score card. How are critical success factors determined? (कामगिरी चार बाजूंनी मोजणे आणि यशाच्या मोजक्या गोष्टी शोधणे) [20 marks]
+
+> **In short:** The Balanced Scorecard measures a firm from four sides. Critical success factors are the few things that must go right on each side.
+
+### Introduction
+
+Profit tells what happened in the past. It does not tell whether customers are happy or whether employees are learning. The Balanced Scorecard fills this gap. It needs the right critical success factors, so the two topics are closely linked.
+
+### Meaning of the Balanced Scorecard (पैशाबरोबर इतर तीन बाजूही मोजणे)
+
+Robert Kaplan and David Norton developed the **Balanced Scorecard (BSC)** (पैशाच्या व इतर मोजमापांचा समतोल साधणारी पद्धत) in the early 1990s. It is a management system. It helps a firm make its vision and strategy clear and turn them into action. It keeps financial measures, but balances them with non-financial ones.
+
+```mermaid
+flowchart TD
+    V["Vision and strategy"] --> F["Financial"]
+    V --> C["Customer"]
+    V --> I["Internal business process"]
+    V --> L["Learning and growth"]
 ```
-                       +-------------------------+
-                       |  FINANCIAL PERSPECTIVE  |
-                       | "How do we look to      |
-                       |  shareholders?"         |
-                       +-----------+-------------+
-                                   |
- +------------------------+  +-----+------------+  +---------------------------+
- | CUSTOMER PERSPECTIVE   |--| VISION & STRATEGY|--| INTERNAL BUSINESS PROCESS |
- | "How do customers      |  +-----+------------+  | "What must we excel at?"  |
- |  see us?"              |        |               +---------------------------+
- +------------------------+  +-----+------------------+
-                             | LEARNING & GROWTH      |
-                             | "Can we continue to    |
-                             |  improve and create    |
-                             |  value?"               |
-                             +------------------------+
-```
 
-| Perspective | Focus | Typical measures |
+*Figure: Four perspectives of the Balanced Scorecard (draw this in the exam)*
+
+### The four perspectives (कंपनीकडे पाहण्याच्या चार बाजू)
+
+| Perspective | Question | Example measures |
 |---|---|---|
-| Financial | Handling and processing of financial results | ROI, cost ratios, profitability, growth, EVA |
-| Customer | Satisfying customer needs and wants | Satisfaction, retention, market share, quick response |
-| Internal business process | Key internal processes, including strategic management | Cycle time, quality, wastage, deadlines met |
-| Learning and growth | Employee training and cultural attitudes for individual and corporate self-improvement | Training hours, staff skills, information systems, ability to change |
+| Financial | How do shareholders see us? | Return on investment, cost ratios |
+| Customer | How do customers see us? | Satisfaction, repeat customers |
+| Internal business process (कंपनीच्या आतली रोजची कामे) | What must we do very well? | Time taken, error rate |
+| Learning and growth (कर्मचाऱ्यांचे शिक्षण व नवी कौशल्ये) | Can we keep improving? | Training hours, new ideas |
 
-For each perspective the organisation defines **critical success factors (CSFs)**, measures, targets and initiatives.
+*Table: Questions and measures of the BSC*
 
-- **Unit illustration (local newspaper):**
-  - financial: low cost ratios, shared computer facilities;
-  - customer: one-to-one relationships with core advertisers, measured by the percentage of available space sold;
-  - business process: rapid production and desktop publishing, measured by deadlines met;
-  - learning and growth: a flat structure and efficient information systems, measured by processing errors and raw-material wastage.
-- The BSC is both a **measurement** tool and a **communication** tool: it makes strategy clear to everyone and balances financial and non-financial aspects.
+The four sides are linked by cause and effect. Trained employees improve the processes. Better processes please customers. Happy customers bring profit.
 
-**(b) How are critical success factors determined?**
+The BSC is also a **communication tool**. It explains the strategy to every employee in simple measures.
 
-**CSFs** are the few factors that contribute to an organisation's success in a competitive environment. The firm must perform them well, because poor results in these areas lead to declining performance. Each organisation identifies its own CSFs from its environment and internal conditions. The course material gives these general **sources of CSFs**:
+**Benefits:** it balances short-term and long-term results, and it brings all departments together. **Limits:** choosing a few right measures is difficult, and it needs time and support from the top.
 
-1. **Industry characteristics.** Some factors are critical for every firm in an industry.
-   - *Hospitality:* excellent, customised service; wide presence; an excellent booking and reservation system.
-   - *Airlines:* fuel efficiency, load factor, reservation system.
-2. **Competitive position.** A firm's CSFs depend on its position relative to rivals. Where a few large players dominate, their actions set the CSFs that smaller players must meet.
-   - *Example:* in pathology laboratories the CSF was authentic, hygienic and scientific testing. When big players added home sample collection and report delivery, **approachability and ease** became additional CSFs.
-3. **General environment.** Changes in any PESTLE dimension can create CSFs.
-   - *Example:* in years of drought, an assured water supply becomes a CSF for tanneries; stricter environmental norms make compliance with anti-pollution standards a CSF.
-4. **Internal developments.** Events within the organisation, such as a new plant or a crisis, can make some internal considerations **temporary CSFs**.
+### Meaning of critical success factors (जमल्या तर यश, चुकल्या तर घसरण अशा मोजक्या गोष्टी)
 
-**Practical steps for determining CSFs** (as used in a BSC or a competitive profile matrix):
-1. Start from the vision, mission and strategy, and ask what must go right for the strategy to succeed.
-2. Analyse the industry (five forces, key customer buying criteria) and the general environment.
-3. Benchmark against leading competitors and note where they set the standard.
-4. Keep a short list (typically 5–10), assign each to a BSC perspective, and attach measurable indicators and targets.
-5. Review periodically, because CSFs change with the industry, competition and environment.
+**Critical success factors (CSFs)** are the few things a firm must do well to succeed in its competitive environment. Poor results on them lead to falling performance. For a mess, they are taste, cleanliness and food on time.
 
-**Conclusion.** The BSC translates strategy into balanced measures across four perspectives. Its usefulness depends on correctly identified CSFs, which are drawn from industry characteristics, competitive position, the general environment and internal developments.
+### Sources of critical success factors (या गोष्टी कुठून सापडतात)
 
-Source: Block 4, Unit 13 – Evaluation (13.5 Balanced Score Card); Block 2, Unit 6 – Internal Analysis (6.3 The Critical Success Factor; Balanced Scorecard perspectives adapted from Miller); Unit 5 (5.7 Competitive Profile Matrix)
+1. **Industry characteristics** (त्या उद्योगाची खास गरज). Some factors matter for every firm in the industry. *Hotels:* personal service, wide presence and a good booking system. *Airlines:* fuel efficiency, **load factor** (विमानातील किती टक्के आसने भरली) and a good reservation system.
+2. **Competitive position** (स्पर्धकांच्या तुलनेत आपली जागा). When a few big firms dominate, their moves decide the CSFs of small firms. *Pathology labs:* accurate and clean testing was once enough. Then big labs started home sample collection. Now convenience is also a CSF for everyone.
+3. **General environment** (बाहेरची मोठी परिस्थिती). In a drought year, assured water becomes a CSF for tanneries. Strict pollution rules make compliance a CSF.
+4. **Internal developments** (कंपनीच्या आतील नवे बदल). A new plant or a crisis may create temporary CSFs.
 
----
+### How critical success factors are determined (यशाच्या गोष्टी ठरवण्याच्या पायऱ्या)
+
+1. **Start from the vision and strategy.** Ask for each perspective: "To reach our vision, what must we do extremely well here?"
+2. **Study the industry.** Find what customers value most and what rivals do well.
+3. **Look inside.** Check the firm's own strengths, and ask the views of top managers.
+4. **Keep a short list.** Too many factors confuse people.
+5. **Attach measures.** Give each CSF one or two measures, a target and an action plan.
+6. **Review.** CSFs change when the market or the firm changes.
+
+### Example from the book: a local community newspaper
+
+| Perspective | Critical success factor | Measure |
+|---|---|---|
+| Financial | Low overheads | Cost ratios |
+| Customer | Close relations with main advertisers | Share of advertising space sold |
+| Internal process | Fast production | Deadlines met |
+| Learning and growth | Good, low-cost information systems | Processing errors, paper waste |
+
+*Table: CSFs and measures for a newspaper*
+
+The newspaper wants low cost and loyal advertisers. So its CSFs come from this strategy. Each CSF has a measure, and the manager can check it every month.
+
+### Conclusion
+
+The Balanced Scorecard looks at a firm from four sides and turns strategy into measures. It works well only when the CSFs are chosen correctly. These come from the industry, the firm's position, the environment and changes inside the firm.
+
+> **मराठीत समजून घ्या:** मुलाची प्रगती फक्त परीक्षेच्या गुणांवरून ठरत नाही. त्याची तब्येत, सवयी आणि नवे शिकण्याची आवड हेही पाहावे लागते. कंपनीचेही तसेच आहे. नफा म्हणजे गुण; ग्राहक, आतली कामे आणि कर्मचाऱ्यांचे शिक्षण या इतर तीन बाजू. आता प्रत्येक बाजूत "काय चुकले तर सगळे बिघडेल?" असा प्रश्न विचारा. त्याचे उत्तर म्हणजे critical success factor. मग ती गोष्ट दर महिन्याला मोजा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - मध्यभागी Vision and strategy आणि भोवती चार चौकटी अशी आकृती काढा.
+> - Kaplan आणि Norton यांची नावे लिहा आणि प्रत्येक बाजूला एक तरी measure द्या.
+> - CSF चा भाग विसरू नका; चार स्रोत आणि ते ठरवण्याच्या पायऱ्या लिहा.
+
+*📘 Source: Block 4, Unit 13 "Evaluation" — §13.5; Block 2, Unit 6 "Internal Analysis" — §6.3–6.4*

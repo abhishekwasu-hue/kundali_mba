@@ -1,545 +1,917 @@
-# MMPC-010: Managerial Economics — Solved Question Paper, June 2026 (Term-End Examination)
+# MMPC-010: Managerial Economics — Solved Paper, June 2026
 
-**Time:** 3 Hours | **Maximum Marks:** 100 (Weightage 70%)
-**Note:** Attempt any five questions. All questions carry equal marks (20 each).
+*3 hours · 100 marks · weightage 70% · attempt any five of eight questions · all questions carry equal marks (20 each)*
 
-> Model answers based on the IGNOU MMPC-010 blocks. Draw all economic diagrams in the exam with labelled axes. Each answer is written in simple words, with a diagram or table you can redraw, a real-life example and a conclusion.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Scope of managerial economics; use of microeconomics | 1 | Theory | 3 of 9 |
+| Q2 | Value maximisation and value of the firm | 2 | Theory with small sum | 2 of 9 |
+| Q3 | Demand function and law of demand | 4 | Theory with diagram | 5 of 9 (law of demand 1 of 9) |
+| Q4 | Demand forecasting techniques | 6 | Theory with small sums | 4 of 9 |
+| Q5 | Isoquants and isoquant map | 7 | Theory with diagram | 3 of 9 |
+| Q6 (a) | Cost concepts for decisions | 8 | Theory | 4 of 9 |
+| Q6 (b) | TC, AC and MC | 8 | Theory with diagram | 5 of 9 (short-run costs) |
+| Q7 | Monopolistic competition: price in short and long run | 12 | Theory with diagram | 3 of 9 |
+| Q8 | Transfer pricing | 13 | Theory with small sums | 1 of 9 |
+
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper.*
+
+> **परीक्षेत लिहिताना:** पहिली १० मिनिटे सगळे प्रश्न वाचून पाच निवडा. प्रत्येक उत्तराला ३२ मिनिटे द्या आणि शेवटची १० मिनिटे आकृत्या व आकडे तपासा: १० + ५ × ३२ + १० = १८० मिनिटे. Q3, Q4 आणि Q6 हे विषय इतर पेपरमध्येही वारंवार आले आहेत, म्हणून ते आधी पाहा. Q3, Q5 आणि Q7 मध्ये आकृती मागितली आहे; ती पेन्सिलने मोठी काढा. Q8 हा विषय फक्त याच पेपरमध्ये आला आहे.
+
+## Q1. Discuss the scope of Managerial Economics. Why is it important for managers to understand Microeconomics? (हा विषय कोणते निर्णय शिकवतो आणि एका कंपनीचा अभ्यास का लागतो) [20 marks]
+
+> **In short:** Managerial economics helps managers use scarce resources well. Microeconomics matters because it explains demand, cost and price, which managers decide every day.
+
+### Introduction
+
+Every manager has limited money, people and machines. So the manager must choose. **Managerial economics** (अर्थशास्त्राचे विचार वापरून व्यवसायाचे निर्णय घेणे) applies economic ideas to these choices inside the firm.
+
+Spencer and Siegelman define it as "the integration of economic theory with business practice for the purpose of facilitating decision making and forward planning by management". The two key words are **decision making** and **forward planning** (पुढच्या काळाची आधीच आखणी).
+
+### Scope: four groups of problems (व्यवस्थापकाला रोज पडणारे चार प्रकारचे प्रश्न)
+
+```mermaid
+flowchart TD
+    A["Scope of managerial economics"] --> B["Resource allocation"]
+    A --> C["Inventory and queuing"]
+    A --> D["Pricing"]
+    A --> E["Investment"]
+```
+
+*Figure: Four problem areas of managerial economics (draw this in the exam)*
+
+1. **Resource allocation** (कमी साधने कोणत्या कामाला किती द्यायची). Scarce resources must be used with full efficiency. Examples are production planning and transport problems. Outside the firm, the market allocates resources. Inside the firm, the manager does it.
+2. **Inventory and queuing problems** (किती साठा ठेवायचा, रांग कशी कमी करायची). The manager fixes the best level of raw material and finished goods. He also compares the cost of one more machine or worker with the business lost when customers wait.
+3. **Pricing problem.** The manager must choose the right price and the right method of pricing.
+4. **Investment problem.** Resources are also allocated over time. Should we build a new plant? How much should we invest? Where will the funds come from?
+
+### Subject areas covered (विषयात शिकायचे मुख्य भाग)
+
+| Area | What it helps the manager decide |
+|---|---|
+| Firm and its objectives | What the firm is trying to maximise |
+| Demand analysis and forecasting (ग्राहक काय आणि किती घेतील याचा अभ्यास) | Which product to make, how much and at what price |
+| Production and cost analysis | How to produce at the lowest cost |
+| Pricing theory and policies | What price suits each type of market |
+| Profit and break-even analysis (ना नफा ना तोटा होणारी पातळी शोधणे) | How much to sell to cover all costs |
+| Capital budgeting (मोठ्या दीर्घकालीन प्रकल्पात पैसा लावावा का हे तपासणे) | Which long-term project to accept |
+
+*Table: Subject areas of managerial economics*
+
+### Meaning of microeconomics (एक ग्राहक, एक कंपनी, एक बाजार यांचा अभ्यास)
+
+**Microeconomics** studies individual units: one consumer, one firm, the price of one good. **Macroeconomics** (पूर्ण देशाच्या अर्थव्यवस्थेचा अभ्यास) studies the whole economy: national income, inflation, unemployment.
+
+The IGNOU book calls managerial economics **applied microeconomics**, because it uses micro theory to solve the problems of a firm.
+
+### Why managers must understand microeconomics
+
+1. **It is the root of the subject.** Most tools of managerial economics come from the theory of the firm.
+2. **It explains the customer.** Demand and **price elasticity** (भाव बदलला की मागणी किती टक्के बदलते) show how buyers will react to a new price.
+3. **It helps in production.** It shows the cheapest mix of workers and machines.
+4. **It explains cost.** The manager learns which costs matter for a decision and which do not.
+5. **It helps in pricing.** It gives the rule for maximum profit: produce where **MR = MC** (शेवटच्या नगाचे उत्पन्न = त्याचा खर्च).
+6. **It explains rivals.** A firm among many small sellers must act differently from one among three large sellers.
+7. **It explains government action.** When markets fail, for example through pollution or monopoly, the government makes rules. A manager who knows the reason can plan for them.
+
+| Micro idea | Decision it guides |
+|---|---|
+| Demand and elasticity | Price rise or price cut |
+| Production function | Hire a worker or buy a machine |
+| Opportunity cost (सोडलेल्या पुढच्या चांगल्या पर्यायाचा फायदा) | Make or buy; use own shop or rent it out |
+| Economies of scale | Size of the new plant |
+| Market structure | Compete by price or by brand |
+
+*Table: Microeconomics as the manager's tool box*
+
+Macro news is also useful, because it changes the firm's surroundings. But the manager cannot control inflation. He *can* control his own price, output and cost. These are micro questions.
+
+### Example
+
+*(Hypothetical)* A bakery in Satara sells 1,000 loaves a day at ₹40. The owner thinks of raising the price to ₹44. He expects that sales will fall to 850.
+
+- Present revenue = 40 × 1,000 = ₹40,000.
+- New revenue = 44 × 850 = ₹37,400.
+
+Revenue falls by ₹2,600. The extra (marginal) cost of a loaf is ₹24, so 150 fewer loaves save 150 × 24 = ₹3,600. Profit therefore rises by ₹1,000 a day. Without micro ideas such as demand and marginal cost, the owner would look only at revenue and take the wrong decision.
+
+### Conclusion
+
+The scope of managerial economics covers all main economic decisions of a firm: resources, stocks, prices and investment. Microeconomics gives the ideas behind these decisions. So a manager who understands it can decide with reasons and not only by guess.
+
+> **मराठीत समजून घ्या:** घर चालवताना आपण ठरवतो: किराण्याला किती, शाळेच्या फीला किती आणि बचतीला किती. पैसा कमी आणि गरजा जास्त, म्हणून निवड करावीच लागते. कंपनीचेही तसेच असते. देशातील महागाई दुकानदाराच्या हातात नसते; पण त्याचा भाव, त्याचा माल आणि त्याचा खर्च त्याच्या हातात असतो. या स्वतःच्या गोष्टींचा अभ्यास म्हणजे microeconomics. म्हणून व्यवस्थापकाला तो रोज उपयोगी पडतो.
 
 <!-- -->
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: scope आणि microeconomics चे महत्त्व. दोन्हींना सारखी जागा द्या.
+> - महत्त्व लिहिताना प्रत्येक micro कल्पनेसमोर एक निर्णय लिहा; तक्ता सोपा पडतो.
+> - Spencer and Siegelman यांची व्याख्या सुरुवातीला द्या.
 
----
+*📘 Source: Block 1, Unit 1 "Scope of Managerial Economics" — §1.1–1.7*
 
-## Q1. Discuss the scope of Managerial Economics. Why is it important for managers to understand Microeconomics?
+## Q2. (a) "Value maximization has become the major objective of a modern firm." Comment. (b) What is the formula to calculate the value of the firm. Give a suitable example. (फक्त या वर्षाचा नफा नव्हे, पुढच्या सर्व वर्षांचा नफा महत्त्वाचा) [20 marks]
 
-### Introduction
-**Managerial economics (व्यवस्थापकीय अर्थशास्त्र) is the integration of economic theory (आर्थिक सिद्धांत) with business practice (व्यवसायातील प्रत्यक्ष व्यवहार) to help management take decisions and plan ahead (Spencer and Siegelman).**
-Every firm has **scarce resources** (मर्यादित साधनसामग्री) and many choices. Managerial economics uses economic tools to make these choices well, usually under **uncertainty** (अनिश्चितता).
-
-### Scope of managerial economics
-
-```mermaid
-mindmap
-  root["Scope of managerial economics"]
-    a["Resource allocation"]
-    b["Inventory and queuing"]
-    c["Pricing problems"]
-    d["Investment problems"]
-    e["Demand analysis and forecasting"]
-    f["Production and cost"]
-    g["Profit and break-even"]
-    h["Market structure"]
-```
-*Figure: What managerial economics covers (draw as a spider diagram in the exam)*
-
-**Four groups of problems (IGNOU):**
-1. **Resource allocation (साधनसामग्रीचे वाटप)** – use scarce inputs efficiently (production programming, transport). Inside the firm, the **manager, not the market**, allocates resources.
-2. **Inventory and queuing (मालसाठा व रांगेचे प्रश्न)** – how much raw material and finished stock to hold; whether to add machines or staff to cut waiting.
-3. **Pricing (किंमत ठरवणे)** – which price and which pricing method.
-4. **Investment (गुंतवणूक)** – allocating resources over time: new plants, how much to invest, sources of funds (निधीचे स्रोत).
-
-**Subject matter:** objectives of the firm; **demand analysis and forecasting** (मागणी विश्लेषण व अंदाज); **production and cost** (उत्पादन व खर्च); pricing under different market structures (बाजार रचना); profit and break-even (ना नफा ना तोटा बिंदू); capital budgeting (भांडवल अंदाजपत्रक).
-
-**Links with other subjects:** micro-economics (सूक्ष्म अर्थशास्त्र – core), macro-economics (स्थूल अर्थशास्त्र – business conditions), operations research (linear programming – रेषीय आयोजन), decision theory (निर्णय सिद्धांत), statistics (regression, forecasting), accounting and management theory.
-
-### Why managers must understand micro-economics
-Managerial economics **grows out of micro-economics** — the study of individual consumers, firms and markets.
-
-| Micro concept | Managerial decision it guides |
-|---|---|
-| **Demand and elasticity** (मागणी व मागणीची लवचिकता) | Pricing, advertising, sales forecasts |
-| **Production function, isoquants** (उत्पादन फलन, सम-उत्पादन वक्र) | Least-cost mix of labour and capital |
-| **Cost concepts, economies of scale** (खर्चाच्या संकल्पना, मोठ्या प्रमाणावरील उत्पादनाच्या बचती) | Plant size, make-or-buy (स्वतः बनवायचे की विकत घ्यायचे) |
-| **Market structure, MR = MC** (सीमांत प्राप्ती = सीमांत खर्च) | Price and output, reacting to rivals |
-| **Opportunity cost, incremental, discounting, equi-marginal** (पर्यायी संधीचा खर्च, वाढीव खर्च, वटावणी, सम-सीमांत तत्त्व) | Everyday choice rules |
-| **Market failure** (बाजार अपयश) | Understanding regulation |
-
-*Table: Micro-economics as the manager's toolkit (draw as a two-column table in the exam)*
-
-- **Scarcity and choice (टंचाई व निवड)** – the three central questions (what, how, for whom to produce) apply to every firm too.
-- *Example of use:* if demand is **elastic**, a price cut raises total revenue (एकूण प्राप्ती); if **inelastic**, a price rise does.
-
-> **Example:** Hindustan Unilever and CavinKare used micro-economic thinking when they sold shampoo in **small low-priced sachets**. Poor households were price-sensitive (किमतीबाबत संवेदनशील) and could not buy a full bottle. A smaller pack at a tiny price brought crores of new rural buyers into the market (widely documented business case).
-
-### Conclusion
-Micro-economics gives the **analytical framework** (विश्लेषणाची चौकट); managerial economics applies it to real business problems. A manager who understands demand, cost and markets takes **informed decisions instead of gut-feel decisions** (अंदाजपंचे नव्हे, माहितीवर आधारित निर्णय). With more data available today, these tools are becoming even more useful.
-
-> **मराठीत समजून घ्या:** व्यवस्थापकीय अर्थशास्त्र म्हणजे अर्थशास्त्राचे सिद्धांत व्यवसायातील प्रत्यक्ष निर्णयांसाठी वापरणे. प्रत्येक कंपनीकडे पैसा, माणसे, माल मर्यादित असतात आणि पर्याय अनेक – त्यांतून योग्य निवड करायला हे शास्त्र मदत करते.
-> व्याप्ती: साधनांचे वाटप, मालसाठा व रांगा, किंमत ठरवणे, गुंतवणूक, मागणीचा अंदाज, उत्पादन व खर्च, नफा व ना-नफा-ना-तोटा बिंदू, आणि बाजाराची रचना.
-> सूक्ष्म अर्थशास्त्र (एक ग्राहक, एक कंपनी, एक बाजार यांचा अभ्यास) हा याचा पाया आहे: मागणीची लवचिकता किंमत ठरवायला, खर्चाच्या संकल्पना कारखान्याचा आकार ठरवायला, आणि MR = MC उत्पादन किती करायचे ते ठरवायला मदत करतात.
-> उदाहरण: शॅम्पूची मोठी बाटली गरीब कुटुंबाला परवडत नव्हती; कंपन्यांनी स्वस्त छोटी पाकिटे आणली आणि गावोगावी कोट्यवधी नवे ग्राहक मिळाले – हा मागणीच्या अभ्यासाचा उपयोग.
-> **परीक्षेत लिहिताना:** (1) Spencer and Siegelman ची व्याख्या आणि व्याप्तीची spider आकृती द्या. (2) IGNOU चे चार प्रश्न-गट आणि इतर विषयांशी संबंध लिहा. (3) Micro concept – decision तक्ता आणि sachet उदाहरण देऊन निष्कर्ष लिहा.
-
-Source: Block 1, Unit 1 – Scope of Managerial Economics (1.2 Fundamental Nature; 1.3 Scope; 1.5 Managerial Economics and other Disciplines)
-
----
-
-## Q2. (a) “Value maximization has become the major objective of a modern firm.” Comment. (b) What is the formula to calculate the value of the firm? Give a suitable example.
+> **In short:** The value of a firm is today's worth of all its future profits. Modern firms try to raise this value, not only this year's profit.
 
 ### Introduction
-The classic goal of a firm is **profit maximisation** (नफा कमाल करणे). But profit of one year ignores **timing, risk and long-term growth** (वेळ, जोखीम व दीर्घकालीन वाढ).
-**Value maximisation (फर्मचे मूल्य कमाल करणे) means maximising the present value (आजचे मूल्य) of all expected future profits of the firm.** It is the goal most modern, listed companies (शेअर बाजारात नोंदलेल्या कंपन्या) state.
 
-### (a) Value maximisation as the objective
+Traditional theory says that a firm tries to earn maximum profit. But many good companies spend huge amounts on research, new machines and brands. This reduces today's profit. They do it because they expect more profit later. Value maximisation explains this behaviour.
 
-**Why value, not just profit?**
-- Modern firms often **give up short-term profit for bigger future profits** — R&D, new machines, brand building, new markets.
-- So the better goal is **wealth or value of the firm** (संपत्ती किंवा फर्मचे मूल्य).
+### (a) Value maximisation as the major objective
 
-**Advantages**
-1. **Whole stream of profits (भविष्यातील सर्व वर्षांचा नफा)** – not just one year.
-2. **Time value of money (पैशाचे कालमूल्य)** – later rupees are discounted (उशिरा मिळणाऱ्या रकमेचे आजचे मूल्य कमी धरणे).
-3. **Risk** – a riskier firm has a higher discount rate (वटावणी दर), so a lower value.
-4. **Shareholders' interest** – shown in share price and **market capitalisation** (बाजार भांडवल – सर्व शेअर्सची एकूण बाजारकिंमत).
-5. **Shows each function's role** – see the figure.
+#### Meaning (भविष्यातील सर्व नफ्याची आजची किंमत वाढवणे)
+
+**Value maximisation** means making the **present value** (पुढे मिळणाऱ्या पैशाची आजची किंमत) of all expected future profits as large as possible. It is also called maximising the wealth of the firm.
+
+#### Why profit maximisation is not enough
+
+| Basis | Profit maximisation | Value maximisation |
+|---|---|---|
+| Period | Usually one year | All future years |
+| Time value of money (आजचा रुपया उद्याच्या रुपयापेक्षा मौल्यवान) | Ignored | Counted by discounting |
+| Risk | Ignored | Higher risk means a higher discount rate |
+| Research and training | Look like a loss | Seen as an investment |
+
+*Table: Profit and value maximisation*
+
+#### Points in support of the statement
+
+1. **It looks at the long run.** A firm accepts lower profit now if later profits are larger.
+2. **It counts time.** ₹1 lakh after five years is worth less than ₹1 lakh today.
+3. **It counts risk.** Uncertain profits get a lower value.
+4. **It suits the owners.** In a listed company, better future profits generally raise the share price, and so the wealth of **shareholders** (कंपनीचे भागधारक मालक).
+5. **It joins all departments.** Each department can add to value, as the figure shows.
 
 ```mermaid
 flowchart TD
-    V["Value of the firm"] --> TR["Raise total revenue - marketing"]
-    V --> TC["Cut total cost - production"]
-    V --> R["Lower discount rate - finance"]
-    V --> RD["R&D raises TR and cuts TC"]
+    V["Value of the firm"] --> A["Marketing: raises revenue"]
+    V --> B["Production: cuts cost"]
+    V --> C["Finance: lowers discount rate"]
+    V --> D["Research: new products"]
 ```
-*Figure: How each department adds to firm value (draw this as a simple box diagram in the exam)*
 
-**Criticism and limits**
-- **Separation of ownership and control (मालकी व नियंत्रण वेगळे असणे)** – managers may follow other goals: **sales maximisation (Baumol)** (विक्री कमाल करणे), growth (Marris), managerial utility (व्यवस्थापकांचे स्वतःचे समाधान) (Williamson), **satisficing (Simon)** (पुरेसे समाधानकारक ध्येय गाठणे), survival, entry prevention (नव्या स्पर्धकांना रोखणे).
-- **Constraints** – limited inputs, legal and environmental rules, contracts.
-- **Other stakeholders (इतर हितसंबंधी घटक)** – employees and society (CSR) also matter.
+*Figure: How each department adds to value (draw this in the exam)*
 
-**Comment:** in a capital-market economy, value maximisation is the **most complete objective** (सर्वात परिपूर्ण उद्दिष्ट). It includes profit maximisation over time and adds timing and risk.
+#### Limits: what can be said against it
 
-### (b) Formula
+1. **Managers may have other goals.** In big companies the owners do not run the business. This is called **separation of ownership and control** (मालक वेगळे, चालवणारे वेगळे). Managers may prefer higher sales (Baumol), faster growth, or their own salary and status (Williamson).
+2. **Satisficing** (सर्वात जास्त नव्हे, पुरेसा चांगला निकाल गाठणे). Herbert Simon said that firms often accept a good-enough result, because full information is not available.
+3. **Limits from outside.** Law, contracts and shortage of inputs do not allow full maximisation.
+4. **Other stakeholders** (कंपनीशी हित जोडलेले सर्व लोक). Workers, customers and society also expect fair treatment.
 
-> **Value of the firm = π₁/(1 + r) + π₂/(1 + r)² + … + πₙ/(1 + r)ⁿ = Σ πₜ/(1 + r)ᵗ = Σ (TRₜ − TCₜ)/(1 + r)ᵗ**
-> where πₜ = expected profit in year t, r = discount rate.
+**Comment:** The statement is largely correct. Firms do have other aims and limits. But value maximisation is wider than profit maximisation, and a firm that ignores its workers or customers will lose future profits too. So it is the best single guide for a modern firm.
 
-**Example (hypothetical):** profits of Rs 10 lakh, Rs 12 lakh and Rs 15 lakh in the next three years; discount rate 10%.
+### (b) Formula for the value of the firm
 
-| Year | Profit (Rs lakh) | Discount factor (वटावणी घटक) 1/(1.1)ᵗ | Present value (Rs lakh) |
+**Value of the firm = π₁ ÷ (1 + r)¹ + π₂ ÷ (1 + r)² + … + πₙ ÷ (1 + r)ⁿ**
+
+In short form: **Value = Σ πₜ ÷ (1 + r)ᵗ = Σ (TRₜ − TCₜ) ÷ (1 + r)ᵗ**, for t = 1 to n.
+
+| Symbol | Meaning |
+|---|---|
+| πₜ | Expected profit in year t |
+| TRₜ, TCₜ | Total revenue and total cost in year t |
+| r | Discount rate (भविष्यातील पैसा आजच्या किमतीत आणण्याचा दर) |
+| n | Number of years |
+
+*Table: Symbols in the formula*
+
+The formula shows three ways to raise value: raise TR, reduce TC, or reduce r.
+
+#### Example with figures
+
+*(Hypothetical)* A company expects profits of ₹10 lakh, ₹12 lakh and ₹15 lakh in the next three years. The discount rate is 10%.
+
+| Year | Profit (₹ lakh) | Discount factor | Present value (₹ lakh) |
 |---|---|---|---|
-| 1 | 10 | 0.9091 | 9.091 |
-| 2 | 12 | 0.8264 | 9.917 |
-| 3 | 15 | 0.7513 | 11.270 |
-| **Total** | 37 | | **30.278** |
+| 1 | 10 | 1 ÷ 1.10 = 0.9091 | 9.09 |
+| 2 | 12 | 1 ÷ 1.21 = 0.8264 | 9.92 |
+| 3 | 15 | 1 ÷ 1.331 = 0.7513 | 11.27 |
+| **Total** | **37** | | **30.28** |
 
-**Answer:** value of the firm ≈ **Rs 30.28 lakh**. A project that lowers year-1 profit but raises later profits by more (e.g., R&D) would **increase** this value — the heart of value maximisation.
+**Final answer:** The value of the firm is about **₹30.28 lakh**, not ₹37 lakh.
 
-> **Example:** Amazon made losses for years after its 1997 listing while it built warehouses and technology; it reported its first full-year profit only in 2003 (Amazon annual reports). Investors still valued it highly because they priced **future** profits. In India, Reliance Industries became the first Indian company to cross **Rs 10 lakh crore** in market capitalisation in **November 2019** (BSE data, widely reported) — the market's measure of firm value.
+#### Using it for a decision
+
+The company can spend ₹3 lakh on research in year 1. Then the profits will be ₹7 lakh, ₹13 lakh and ₹19 lakh.
+
+Value = 7 ÷ 1.10 + 13 ÷ 1.21 + 19 ÷ 1.331 = 6.36 + 10.74 + 14.27 = **₹31.38 lakh** (exact total, rounded at the end).
+
+This year's profit falls by ₹3 lakh, but the value rises by about ₹1.10 lakh. A manager who looks only at this year's profit would reject the research. A manager who maximises value would accept it.
 
 ### Conclusion
-Value maximisation is wider than profit maximisation because it counts **time and risk**. It is not perfect — managers' own goals and stakeholder needs also shape decisions. Still, it is the best single yardstick (मोजमापाचे सर्वोत्तम साधन) for a modern firm.
 
-> **मराठीत समजून घ्या:** फक्त या वर्षीचा नफा पाहणे अपुरे आहे, कारण पुढच्या वर्षांचा नफा, पैसा कधी मिळतो आणि त्यात किती जोखीम आहे हे त्यात दिसत नाही. म्हणून आधुनिक कंपनी "फर्मचे मूल्य" – भविष्यातील सर्व नफ्यांचे आजचे मूल्य – कमाल करण्याचे ध्येय ठेवते.
-> मर्यादा: मालक व व्यवस्थापक वेगळे असल्याने व्यवस्थापक विक्री, वाढ किंवा स्वतःचे समाधान यांसारखी इतर ध्येये ठेवू शकतात; कायदे, कर्मचारी व समाज यांचाही विचार करावा लागतो.
-> गणिताचा अर्थ: पुढच्या वर्षी मिळणारे ₹10 लाख आजच्या ₹10 लाखांइतके मौल्यवान नाहीत, कारण आजचा पैसा बँकेत ठेवला तर 10% व्याज मिळते. म्हणून प्रत्येक वर्षाचा नफा 1/(1.1)ᵗ ने गुणून आजच्या किमतीत आणला: 9.091 + 9.917 + 11.270 = ₹30.28 लाख – हेच फर्मचे मूल्य.
-> उदाहरण: शेतकरी फळबाग लावतो तेव्हा पहिली 3-4 वर्षे उत्पन्न नसते, पण पुढच्या अनेक वर्षांच्या उत्पन्नामुळे बागेची किंमत आजही जास्त असते – Amazon चे उदाहरण असेच आहे.
-> **परीक्षेत लिहिताना:** (1) "Why value, not just profit?" आणि पाच फायदे लिहा, विभागांची आकृती द्या. (2) टीका (Baumol, Marris, Williamson, Simon) लिहून Comment द्या. (3) सूत्र, तक्त्यासह गणित आणि उत्तर Rs 30.28 lakh स्पष्ट लिहा.
+A modern firm lives for many years, so its aim must also cover many years. Value maximisation counts the size, time and risk of profits. It has limits, but it remains the most useful objective for long-term decisions.
 
-Source: Block 1, Unit 2 – The Firm: Stakeholders, Objectives and Decision Issues (2.2 Objective of the Firm; 2.3 Value Maximization; 2.4 Alternative Objectives; 2.9 Discounting Principle)
+> **मराठीत समजून घ्या:** शेतकऱ्याने यंदा ठिबक सिंचनावर खर्च केला तर या वर्षी हातात कमी पैसा उरतो. पण पुढची अनेक वर्षे पीक चांगले येते. फक्त यंदाचा नफा पाहणारा म्हणेल "नको"; पुढची सर्व वर्षे पाहणारा म्हणेल "हो". कंपनीचेही तसेच असते. पुढच्या प्रत्येक वर्षाचा नफा आजच्या किमतीत आणून त्यांची बेरीज केली की कंपनीचे मूल्य मिळते; तेच वाढवणे हे ध्येय.
 
----
+<!-- -->
 
-## Q3. Name any five variables which can be included in the demand function and explain their impact on demand. What is the law of demand and what does it state to a manager? Discuss by drawing the demand curve and giving an example.
+> **परीक्षेत लिहिताना:**
+>
+> - "Comment" म्हणजे बाजूने आणि विरुद्ध दोन्ही मुद्दे लिहून शेवटी स्वतःचे मत द्या.
+> - सूत्र लिहिल्यावर प्रत्येक चिन्हाचा अर्थ लिहा; तीन वर्षांचे छोटे उदाहरण पुरे.
+> - नफ्यांची साधी बेरीज करू नका; आधी प्रत्येक वर्षाची आजची किंमत काढा.
+
+*📘 Source: Block 1, Unit 2 "The Firm: Stakeholders, Objectives and Decision Issues" — §2.2–2.5, §2.9*
+
+## Q3. Name any five variables which can be included in the demand function and explain its impact on demand. What is law of demand and what it states to a manager of a firm? Discuss by drawing the demand curve and giving an example. (मागणी कशाकशावर अवलंबून असते आणि भाव कमी केला की काय होते) [20 marks]
+
+> **In short:** Demand depends on price, income, tastes, prices of related goods and other factors. The law of demand says that a lower price brings higher sales.
 
 ### Introduction
-**Demand (मागणी) is the quantity of a good that buyers are willing and able to buy (खरेदीची इच्छा व ऐपत असलेले) at different prices in a given period.**
-A **demand function** (मागणी फलन) lists all the factors that affect demand:
-> **Qd = f(Po, Pc, Ps, Yd, T, A, CR, R, E, N, O)** (IGNOU)
 
-### Five (and more) variables and their impact
+**Demand** (घेण्याची इच्छा आणि ऐपत दोन्ही) is the quantity that buyers are willing and able to buy at a given price in a given period. A manager wants to know what makes this quantity rise or fall. The demand function gives the list.
 
-| Variable | Impact on demand |
-|---|---|
-| **1. Own price (Po)** (वस्तूची स्वतःची किंमत) | **Inverse** (व्यस्त संबंध) – higher price, lower quantity (law of demand) |
-| **2. Price of complements (Pc)** (पूरक वस्तूंची किंमत) | **Inverse** – petrol price rises → demand for cars falls |
-| **3. Price of substitutes (Ps)** (पर्यायी वस्तूंची किंमत) | **Direct** (सरळ संबंध) – tea price rises → coffee demand rises |
-| **4. Disposable income (Yd)** (खर्चासाठी उपलब्ध उत्पन्न) | **Direct** for normal goods (सामान्य वस्तू); inverse for inferior goods (कनिष्ठ वस्तू) |
-| **5. Tastes and preferences (T)** (आवडी-निवडी) | Change shifts demand – people moving from bajra to rice and wheat; smart TVs replacing ordinary TVs |
-| Advertising (A) | Own ads raise demand; rivals' ads reduce it |
-| Credit and interest rate (CR, R) | Easy, cheap loans raise demand for cars and houses |
-| Expectations (E) (भविष्याबद्दलच्या अपेक्षा) | Expected price rise → buy now |
-| Number of buyers (N) | Bigger population → more demand |
-| Others (O) | Season and weather – umbrellas, ice-cream |
+### Demand function (मागणी व तिच्या कारणांचे सूत्र)
 
-### Law of demand
-**Other things being equal (इतर परिस्थिती कायम असताना), buyers purchase more units at lower prices than at higher prices.**
-Why? **Income effect** (उत्पन्न परिणाम) – a lower price raises real income (वास्तव उत्पन्न). **Substitution effect** (पर्याय परिणाम) – the good becomes cheaper than its rivals.
+A **demand function** shows the variables that influence demand for a product:
 
-### Demand schedule (मागणी पत्रक) and curve (मागणी वक्र) (IGNOU Table 4.1: P = 100 − 0.25Q)
-
-| Price (Rs) | 90 | 70 | 50 | 30 | 10 |
-|---|---|---|---|---|---|
-| Quantity | 40 | 120 | 200 | 280 | 360 |
-
-*Diagram (draw in the exam):* Price on the Y-axis, quantity on the X-axis. Plot (40, 90), (120, 70), (200, 50), (280, 30), (360, 10) and join them — a **downward-sloping straight line** (डावीकडून उजवीकडे खाली येणारी सरळ रेषा). Mark points A (120, 70) and B (200, 50).
+**Qd = f(Po, Pc, Ps, Yd, T, A, CR, R, E, N, O)**
 
 ```mermaid
 flowchart TD
-    A["Change in a demand factor"] --> B{"Is it the good's own price?"}
-    B -->|"Yes"| C["Movement along the curve"]
-    C --> D["Price 70 to 50: quantity 120 to 200"]
-    B -->|"No"| E["Shift of the whole curve"]
-    E --> F["Income, tastes, related prices, ads"]
+    D["Demand for a product"] --> A["Own price"]
+    D --> B["Price of complements"]
+    D --> C["Price of substitutes"]
+    D --> E["Disposable income"]
+    D --> F["Tastes"]
 ```
-*Figure: Movement along vs shift of the demand curve (draw this as a simple box diagram in the exam)*
+
+*Figure: Five main variables in the demand function (draw this in the exam)*
+
+### Five variables and their impact
+
+1. **Own price (Po).** If the price of the product rises, the quantity demanded falls. This is the law of demand.
+2. **Price of complements (Pc)** (सोबत वापरायच्या वस्तूचा भाव). Car and petrol are used together. If petrol becomes costly, demand for cars falls.
+3. **Price of substitutes (Ps)** (जागी चालणाऱ्या वस्तूचा भाव). Tea and coffee can replace each other. If tea becomes costly, demand for coffee rises.
+4. **Disposable income (Yd)** (कर भरून हातात उरणारे उत्पन्न). If it rises, demand rises for **normal goods**, like good clothes. It falls for **inferior goods** (उत्पन्न वाढले की कमी घेतल्या जाणाऱ्या वस्तू), like coarse rice.
+5. **Tastes (T).** When people like a product more, demand rises. The book says that many Indians moved from bajra to rice and wheat, so demand for bajra fell.
+
+| Variable | Change | Demand for our product |
+|---|---|---|
+| Own price | Rises | Quantity demanded falls |
+| Price of a complement | Rises | Falls |
+| Price of a substitute | Rises | Rises |
+| Income | Rises | Rises for normal goods, falls for inferior goods |
+| Tastes | Move in favour | Rises |
+
+*Table: Impact of the five variables*
+
+*Other variables in the function:* advertising (A), availability of credit (CR), interest rate (R), expectations (E), number of buyers (N) and other factors (O), such as season.
+
+### Law of demand (भाव वाढला की मागणी घटते, कमी झाला की वाढते)
+
+The **law of demand** states that consumers buy more units at a lower price and fewer units at a higher price, **other things being equal** (बाकी सगळे तसेच राहिले तर).
+
+There are two reasons:
+
+1. **Income effect** (भाव उतरल्याने तेवढ्याच पैशात जास्त घेता येणे). At a lower price, the same money buys more.
+2. **Substitution effect** (महाग झालेली सोडून स्वस्त वस्तू घेणे). The product becomes cheaper than other products, so buyers move to it.
+
+### Demand schedule and demand curve
+
+The IGNOU book uses the equation P = 100 − 0.25Q, that is Q = 400 − 4P.
+
+| Price (₹) | 90 | 70 | 50 | 30 | 10 |
+|---|---|---|---|---|---|
+| Quantity (units) | 40 | 120 | 200 | 280 | 360 |
+
+*Table: Demand schedule (भाव आणि मागणीचा तक्ता)*
+
+*Working for ₹70:* Q = 400 − 4 × 70 = 400 − 280 = 120 units.
+
+```mermaid
+%%{init: {"xyChart": {"height": 340}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b,#c792ea"}}}}%%
+xychart-beta
+    x-axis "Quantity (units)" [0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400]
+    y-axis "Price (₹)" 0 --> 100
+    line "Demand curve" [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0]
+```
+
+*Figure: Demand curve P = 100 − 0.25Q; it slopes down from left to right (draw this in the exam)*
+
+Mark point A (120 units, ₹70) and point B (200 units, ₹50). When the price falls from ₹70 to ₹50, buyers move from A to B on the same curve.
+
+### Movement and shift (रेषेवर सरकणे आणि पूर्ण रेषा सरकणे)
+
+- A change in **own price** causes a **movement along** the curve.
+- A change in **any other variable** causes a **shift** of the whole curve.
 
 ### What the law tells a manager
-1. **Price cannot be raised without losing some sales** – how many depends on **elasticity** (मागणीची लवचिकता).
-2. **Price decisions move the firm along the curve; marketing shifts the curve.**
-3. **Revenue effect** (प्राप्तीवरील परिणाम) – on the elastic part (लवचिक भाग), a price cut raises total revenue; on the inelastic part (अलवचिक भाग), a price rise does.
-4. Useful for **pricing, promotions, forecasting and production planning** (किंमत ठरवणे, विक्री-प्रोत्साहन, अंदाज व उत्पादन नियोजन) – festival discounts move along the curve; advertising shifts it.
 
-> **Data point:** After Reliance Jio's entry in 2016, mobile data prices in India fell from about **Rs 269 per GB in 2014 to under Rs 10 per GB** in recent years (TRAI data, as reported). Data use per subscriber jumped to **over 20 GB a month** (Nokia MBiT Index, 2024). This is the law of demand at national scale — a big price fall led to a huge rise in quantity demanded (मागणी केलेले प्रमाण).
+1. **A price rise has a cost.** Some buyers will leave. So the manager must estimate how many.
+2. **A price cut can clear stock.** This is why shops give discounts at the end of a season.
+3. **More sales does not always mean more revenue.** Between ₹70 and ₹50, revenue rises from 70 × 120 = ₹8,400 to 50 × 200 = ₹10,000. But from ₹50 to ₹30 it falls to 30 × 280 = ₹8,400. So he must also know the **price elasticity** (भाव बदलला की मागणी किती टक्के बदलते).
+4. **Price is not the only tool.** Advertising, easy credit and new features can shift the curve to the right. Then the firm sells more at the same price.
+5. **It helps in planning.** Once the price is fixed, the curve gives the expected sales. Production and stock can be planned from it.
+
+### Example
+
+*(Hypothetical)* A dealer in Satara sells 60 scooters a month at ₹90,000. The price rises to ₹95,000 and sales fall to 54. This is the law of demand: a movement along the curve. Two months later incomes rise after a good harvest, and he sells 75 scooters at ₹95,000. The price did not change. So this is a shift of the curve, caused by income.
 
 ### Conclusion
-The demand function shows that price is only one of many forces on demand. The law of demand gives the manager a basic rule — **lower price, higher sales** — while the other variables explain why the whole curve shifts. Good managers use both to set prices and plan output.
 
-> **मराठीत समजून घ्या:** मागणी म्हणजे ठरावीक किमतीला ग्राहक जेवढी वस्तू विकत घ्यायला तयार आहेत आणि ज्यासाठी त्यांच्याकडे पैसे आहेत ते प्रमाण. मागणीवर अनेक घटकांचा परिणाम होतो: स्वतःची किंमत, पूरक वस्तूची किंमत (पेट्रोल महाग → गाड्यांची मागणी कमी), पर्यायी वस्तूची किंमत (चहा महाग → कॉफीची मागणी जास्त), उत्पन्न आणि आवडी-निवडी.
-> मागणीचा नियम: इतर सर्व कायम असताना किंमत कमी झाली की मागणी वाढते आणि किंमत वाढली की मागणी घटते. म्हणून मागणी वक्र खाली उतरतो (किंमत 70 → 50 झाल्यावर मागणी 120 → 200).
-> किंमत बदलली तर आपण त्याच वक्रावरून सरकतो; उत्पन्न, आवड, जाहिरात बदलली तर संपूर्ण वक्रच सरकतो.
-> उदाहरण: भाजी मंडईत संध्याकाळी टोमॅटो स्वस्त केले की गिऱ्हाईक जास्त घेते; आणि मोबाईल डेटा स्वस्त झाल्यावर लोक दरमहा 20 GB पेक्षा जास्त वापरू लागले.
-> **परीक्षेत लिहिताना:** (1) मागणी फलनाचे सूत्र आणि पाच घटकांचा तक्ता परिणामासह लिहा. (2) नियमाची व्याख्या, मागणी पत्रक आणि अक्षांना नावे देऊन वक्र काढा. (3) व्यवस्थापकासाठी चार धडे आणि Jio चे उदाहरण द्या.
+The demand function shows all the forces behind sales. The law of demand explains the most important one, price. A good manager uses price to move along the curve, and uses product, credit and advertising to shift it.
 
-Source: Block 2, Unit 4 – Demand Concepts and Analysis (4.2 The Demand Function; 4.3 The Law of Demand; 4.5–4.10 Determinants of Demand)
+> **मराठीत समजून घ्या:** हंगामात आंबा ₹८०० डझन असतो तेव्हा घरात एक डझन येतो; ₹४०० झाला की दोन डझन येतात. हाच मागणीचा नियम. पण पगार वाढला, पाहुणे आले किंवा आंब्याची आवड वाढली तर ₹८०० लाही जास्त घेतला जातो. पहिल्या वेळी आपण त्याच रेषेवर सरकतो; दुसऱ्या वेळी पूर्ण रेषाच उजवीकडे सरकते. दुकानदाराला हा फरक माहीत असला पाहिजे.
 
----
+<!-- -->
 
-## Q4. Write a note on demand forecasting techniques. Explain them briefly.
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नात पाच variables मागितले आहेत; पाच नीट समजावा, बाकीची फक्त नावे द्या.
+> - भाव उभ्या अक्षावर आणि नग आडव्या अक्षावर; A आणि B बिंदू दाखवा.
+> - "व्यवस्थापकाला काय सांगतो" हा भाग बरेच जण विसरतात; किमान तीन मुद्दे लिहा.
+
+*📘 Source: Block 2, Unit 4 "Demand Concepts and Analysis" — §4.2–4.6*
+
+## Q4. Write a note on Demand Forecasting Techniques. Explain them briefly. (पुढे किती माल खपेल याचा अंदाज बांधण्याच्या पद्धती) [20 marks]
+
+> **In short:** Forecasting techniques use people's opinions, past sales, economic signals or equations. The right choice depends on data, time and cost.
 
 ### Introduction
-**Demand forecasting (मागणीचे पूर्वानुमान) is predicting future demand for a firm's product, using judgement and data.**
-It reduces uncertainty in decisions on **production, capacity, product mix and investment** (उत्पादन, उत्पादनक्षमता, उत्पादन-मिश्रण व गुंतवणूक). For example, a car maker must decide how many units of each model to make long before the buyers arrive.
 
-### Classification of techniques
+**Demand forecasting** (पुढे किती माल खपेल याचा अंदाज) means predicting future demand for a product. A car maker must decide its output months before the buyers come. If the forecast is too high, stock lies unsold. If it is too low, sales are lost.
 
 ```mermaid
 flowchart TD
-    F["Demand forecasting techniques"] --> Q["Qualitative - marketing approach"]
-    F --> T["Time-series"]
-    F --> B["Barometric"]
-    F --> E["Econometric - regression"]
-    Q --> Q1["Delphi, surveys, test markets"]
-    T --> T1["Trend, seasonal, smoothing"]
-    B --> B1["Leading and lagging indicators"]
-    E --> E1["Demand equation"]
+    A["Demand forecasting techniques"] --> B["Marketing approach: opinions"]
+    A --> C["Time series: past sales"]
+    A --> D["Barometric: economic signals"]
+    A --> E["Regression: equation"]
 ```
-*Figure: Family tree of forecasting methods (draw this as a tree diagram in the exam)*
 
-### A. Qualitative / marketing approach (गुणात्मक / विपणन दृष्टिकोन)
-1. **Expert opinion (तज्ज्ञांचे मत)** – judgement of managers, sales staff or consultants.
-   **Delphi method (तज्ज्ञांच्या निनावी मतांच्या फेऱ्या):** experts forecast separately, see others' **anonymous** (नाव न सांगता) answers, and revise in rounds until they agree. *Limits:* costly; some experts will not revise.
-2. **Surveys (सर्वेक्षण)** – of managers' plans (investment intentions) and of **consumer intentions** (ग्राहकांचे खरेदीचे बेत). Need good questions and samples; people may not do what they say.
-3. **Market experiments / test marketing (प्रायोगिक विक्री)** – try a new product, price or ad in a few test cities. Shows real behaviour, but is risky and affected by outside factors.
+*Figure: Four groups of forecasting techniques (draw this in the exam)*
 
-### B. Time-series techniques (कालश्रेणी पद्धती)
-4. **Trend projection (प्रवृत्ती रेषेचा विस्तार)** – fit a trend line by least squares (न्यूनतम वर्ग पद्धत) (IGNOU):
+### 1. Marketing approach (लोकांच्या मतांवर आणि योजनांवर आधारित अंदाज)
 
-| Trend form | Equation | Meaning |
+These methods are useful when past data is missing, for example for a new product.
+
+1. **Expert opinion.** Managers, sales staff or consultants give their judgement. In the **Delphi technique** (नावे न सांगता तज्ज्ञांची मते फेरीफेरीने जुळवणे), experts forecast separately, see the answers without names, and revise them in rounds.
+2. **Surveys.** The firm asks buyers or companies about their plans. The questions must be clear, and the **sample** (सगळ्या ग्राहकांचे प्रतिबिंब असलेला छोटा गट) must be like all the customers. *Limit:* people may not do what they say.
+3. **Market experiments** (थोड्या ठिकाणी प्रत्यक्ष विकून पाहणे). The firm sells the product in a few cities at different prices or with different advertisements. It shows real behaviour, but it is costly.
+
+### 2. Time-series techniques (जुन्या विक्रीच्या आकड्यांवरून अंदाज)
+
+A **time series** is a list of past figures in order of time. It has four parts: **trend** (अनेक वर्षांची वाढ किंवा घट), seasonal changes, cyclical changes and random changes.
+
+#### (a) Trend projection
+
+It assumes that the past trend will continue. The line is **S = S₀ + bt**. Here b is the average change in each period.
+
+*Book example:* 12 quarters of sales give S = 281.394 + 12.811t (₹ lakh). So the forecast for period 15 is 281.394 + 12.811 × 15 = **₹473.56 lakh**.
+
+#### (b) Seasonal adjustment
+
+If a quarter is always better than the trend, we multiply the trend by a **seasonal factor** (सणासुदीमुळे होणाऱ्या फरकाचा गुणक). In the book, the trend for the last quarter of 2020 is ₹435.13 lakh and the factor is 1.020. So the forecast is 435.13 × 1.020 = **₹443.8 lakh**. Actual sales were ₹445 lakh.
+
+#### (c) Exponential smoothing (ताज्या आकड्यांना जास्त वजन देणारी सरासरी)
+
+It gives more weight to recent sales:
+
+**Next forecast = α × actual sales + (1 − α) × old forecast**
+
+*Example (hypothetical):* a milk booth sold 560 litres today. The forecast for today was 521 litres and α = 0.3. Then the forecast for tomorrow = 0.3 × 560 + 0.7 × 521 = 168 + 364.7 = **532.7 litres**.
+
+#### (d) Moving average (शेवटच्या काही आकड्यांची पुढे सरकणारी सरासरी)
+
+The forecast is the simple average of the last few periods. If a dealer sold 560, 580 and 630 units in the last three years, the forecast is 1,770 ÷ 3 = **590 units**. It falls behind when sales are rising. (not in the IGNOU book — addition)
+
+### 3. Barometric forecasting (इतर आकड्यांवरून मागणीची दिशा ओळखणे)
+
+A barometer gives a sign of coming weather. In the same way, some economic figures give a sign of coming demand.
+
+| Indicator | When it changes | Example |
 |---|---|---|
-| Linear | S = 281.394 + 12.811t | Sales rise by Rs 12.81 lakh per quarter |
-| Constant growth | S = 287.81(1.0359)ᵗ | Sales grow 3.59% per quarter |
+| Leading (मागणीच्या आधी बदलणारे आकडे) | Before demand | Building permits rise, so cement demand will rise |
+| Coincident | With demand | Retail sales |
+| Lagging | After demand | New industrial investment |
 
-5. **Seasonal adjustment (हंगामी समायोजन)** – ratio-to-trend: trend forecast **435.13** × seasonal factor (हंगामी घटक) **1.02** ≈ **443.8** lakh, close to actual **445** lakh.
-6. **Moving averages (चल सरासरी)** – average of the last few periods.
-7. **Exponential smoothing (घातांकी सपाटीकरण)** – **Fₙ₊₁ = αXₙ + (1 − α)Fₙ**; more weight to recent data; choose α with the lowest error.
+*Table: Three types of indicators*
 
-### C. Barometric forecasting (निर्देशकांवर आधारित अंदाज)
-Uses **indicators** (आर्थिक निर्देशक): **leading** (आधी बदलणारे – building permits → cement demand), **coincident** (बरोबरीने बदलणारे – retail sales), **lagging** (नंतर बदलणारे – industrial investment); plus composite and diffusion indices (संमिश्र व प्रसार निर्देशांक). It predicts **direction**, not size, of change.
+One indicator may mislead. So firms also use a **composite index** (a weighted average of several leading indicators) and a **diffusion index** (the share of indicators that are rising). This method tells the **direction** of demand, not the exact size.
 
-### D. Econometric / regression models (अर्थमितीय / प्रतिगमन प्रारूपे)
-Demand is estimated as a function of price, income and rivals' price, e.g. IGNOU: **Q = 15.939 − 9.057P + 0.009INC + 5.092PC**. Forecasts of P, INC and PC are plugged in to forecast Q.
+### 4. Regression or econometric method (कारणे आणि मागणी यांचे समीकरण)
 
-### Choosing a technique
-| Situation | Suitable method |
-|---|---|
-| Short term, stable data | Trend, moving average, smoothing |
-| New product, no history | Expert opinion, surveys, test market |
-| Turning points in economy (अर्थव्यवस्थेतील वळणबिंदू) | Barometric indicators |
-| Cause-and-effect planning (कार्यकारणभावावर आधारित नियोजन) | Regression models |
+**Regression** finds an equation that links demand with its causes, such as price and income. We then put the expected values into the equation.
 
-> **Example:** The **RBI** runs regular **Consumer Confidence** and **Industrial Outlook** surveys, and firms watch them as survey-based signals of demand. Tractor, fertiliser and FMCG companies track the **IMD monsoon forecast** as a leading indicator of rural demand. The **Central Electricity Authority** publishes long-term power demand forecasts (Electric Power Survey) to plan generation capacity.
+*Example (hypothetical):* past data of a food stall gives Plates per day = 296 − 1.6 × Price. If the price will be ₹85, demand = 296 − 136 = **160 plates**.
+
+It explains *why* demand changes. But it needs good data and knowledge of statistics.
+
+### Comparison
+
+| Technique | Best used when | Main limit |
+|---|---|---|
+| Marketing approach | New product, no past data | Bias; words differ from action |
+| Time series | Short period, steady sales | Cannot see a sudden change |
+| Barometric | We want to know the turning point | Gives direction, not size |
+| Regression | Causes are known, data is good | Needs data and skill |
+
+*Table: Choosing a forecasting technique*
 
 ### Conclusion
-No single forecasting method is perfect. Smart firms **combine judgement with statistics** (अनुभवावर आधारित निर्णय व आकडेवारी यांची सांगड), check forecasts against actual sales and revise them often. Good forecasting saves money on stock, capacity and lost sales.
 
-> **मराठीत समजून घ्या:** मागणीचे पूर्वानुमान म्हणजे पुढच्या काळात आपल्या वस्तूला किती मागणी असेल याचा अनुभव व आकडेवारीच्या आधारे अंदाज बांधणे. त्यावरून किती उत्पादन करायचे, किती क्षमता हवी आणि किती गुंतवणूक करायची हे ठरते.
-> चार गट: (A) गुणात्मक – तज्ज्ञांचे मत, डेल्फी पद्धत, ग्राहक सर्वेक्षण, काही शहरांत प्रायोगिक विक्री; (B) कालश्रेणी – मागील विक्रीवरून प्रवृत्ती रेषा, हंगामी बदल, चल सरासरी; (C) निर्देशक – जसे बांधकाम परवाने वाढले की पुढे सिमेंटची मागणी वाढणार; (D) प्रतिगमन – किंमत, उत्पन्न, स्पर्धकाची किंमत यांचे समीकरण.
-> आकड्यांचा अर्थ: रेषीय प्रवृत्तीत दर तिमाहीला विक्री ₹12.81 लाखांनी वाढते; प्रवृत्तीचा अंदाज 435.13 ला हंगामी घटक 1.02 ने गुणले की 443.8 येतो, जो प्रत्यक्ष 445 च्या खूप जवळ आहे.
-> उदाहरण: दिवाळीपूर्वी मिठाईवाला मागील वर्षांची विक्री, यंदाचा पाऊस व गावातील पैसा पाहून किती माल बनवायचा ते ठरवतो – हेच पूर्वानुमान.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि चार गटांची झाड-आकृती द्या. (2) प्रत्येक पद्धत 2-3 ओळींत, सूत्र व IGNOU आकड्यांसह लिहा. (3) "Choosing a technique" तक्ता आणि RBI/IMD उदाहरण देऊन निष्कर्ष लिहा.
+No single technique is perfect. A careful firm uses two or more, compares the results with actual sales, and corrects the forecast regularly. A better forecast means less waste of stock, money and time.
 
-Source: Block 2, Unit 6 – Demand Estimation and Forecasting (6.4 Marketing Approach; 6.5 Demand Forecasting Techniques; 6.6 Barometric Forecasting; 6.7 Regression Models)
+> **मराठीत समजून घ्या:** दिवाळीत किती फराळाचे डबे विकले जातील हे ठरवायचे आहे. चार जुन्या दुकानदारांना विचारणे हा एक मार्ग. गेल्या पाच वर्षांची विक्री पाहून पुढचा आकडा काढणे हा दुसरा. यंदा बोनस चांगला मिळाला अशी बातमी पाहणे हा तिसरा. भाव आणि विक्री यांचे समीकरण मांडणे हा चौथा. एकावरच विसंबण्यापेक्षा दोन-तीन मार्गांची उत्तरे जुळवून पाहणे चांगले.
 
----
+<!-- -->
 
-## Q5. What are production isoquants? How are isoquants determined? Draw an isoquant map showing various combinations of labour and capital inputs that can produce 10, 15 and 20 units of output.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी चार गटांची आकृती काढा; मग प्रत्येक गटावर थोडे-थोडे लिहा. एकाच पद्धतीवर सगळा वेळ घालवू नका.
+> - Trend आणि exponential smoothing यांचे एक-एक ओळीचे गणित द्या.
+> - Barometric पद्धत दिशा सांगते, आकडा नाही; ही मर्यादा नक्की लिहा.
+
+*📘 Source: Block 2, Unit 6 "Demand Estimation and Forecasting" — §6.4–6.7*
+
+## Q5. What are production isoquants? How are isoquants determined? Draw isoquant map showing various combinations of labour and capital inputs that can produce 10, 15 and 20 units of output. (तेवढेच उत्पादन देणाऱ्या मजूर-यंत्र जोड्यांची रेषा आणि अशा तीन रेषांची आकृती) [20 marks]
+
+> **In short:** An isoquant joins all labour and capital mixes that give the same output. Three such curves, for 10, 15 and 20 units, make an isoquant map.
 
 ### Introduction
-**An isoquant ("equal quantity") (सम-उत्पादन वक्र) is a curve showing all combinations of two inputs (उत्पादनाचे घटक) — labour (L) and capital (K) — that produce the same output.**
-*Example (IGNOU):* 5 units can be made with (K 15, L 2), (K 10, L 3), (K 5, L 5) or (K 3, L 7). Isoquants help a manager choose the **cheapest way** (सर्वात कमी खर्चाचा मार्ग) to produce.
+
+A firm can often make the same output in different ways. It can use more machines and few workers, or more workers and few machines. The isoquant shows all these ways on one curve. It is used in the long run, when both inputs can change.
+
+### Meaning of isoquant (तेवढेच उत्पादन देणाऱ्या जोड्यांची रेषा)
+
+"Iso" means equal and "quant" means quantity. An **isoquant** is a curve joining all combinations of two inputs that give the **same output**. It assumes that the technology does not change and that no input is wasted.
+
+*Book example:* 5 units of output can be made with (K 15, L 2), (K 10, L 3), (K 5, L 5) or (K 3, L 7).
 
 ### How isoquants are determined
 
+Isoquants come from the **production function** (साधने आणि उत्पादन यांचे नाते), Q = f(L, K).
+
 ```mermaid
 flowchart LR
-    A["Production function Q = f of K and L"] --> B["Fix an output level Q0"]
-    B --> C["Find all K, L pairs giving Q0"]
-    C --> D["Join them: one isoquant"]
-    D --> E["Repeat for other outputs: isoquant map"]
+    A["Take Q = f(L, K)"] --> B["Fix one output"]
+    B --> C["Find all L, K pairs"]
+    C --> D["Join the points"]
+    D --> E["Repeat for other outputs"]
 ```
-*Figure: Steps to build an isoquant map (draw this as a simple box diagram in the exam)*
 
-### Properties
-1. **Slopes downward (खाली उतरणारा)** – more L means less K for the same output.
-2. **Convex to the origin (आरंभबिंदूकडे बहिर्वक्र)** – because of **diminishing MRTS** (तांत्रिक पर्यायतेचा घटता सीमांत दर).
-   > **MRTS(L for K) = −ΔK/ΔL = MP(L)/MP(K)**
-   IGNOU shoe example: from (K 8, L 2) to (K 4, L 4), MRTS = 4/2 = **2**; from (K 4, L 4) to (K 2, L 8), MRTS = 2/4 = **½**.
-3. **Higher isoquant = higher output.**
-4. **Isoquants never cross** (एकमेकांना कधीही छेदत नाहीत).
-5. **Shapes:** L-shaped (fixed proportions – स्थिर प्रमाण – a car needs tyres and a battery in fixed numbers); straight line (perfect substitutes – पूर्ण पर्याय – gas and fuel oil); convex (imperfect substitutes – अपूर्ण पर्याय, the normal case). **Ridge lines** (कडा-रेषा) mark the economic region (आर्थिकदृष्ट्या योग्य क्षेत्र).
+*Figure: Steps in finding an isoquant (draw this in the exam)*
 
-### Isoquant map (सम-उत्पादन वक्रांचा नकाशा) (illustrative figures)
+1. Take the production function of the firm.
+2. Fix one level of output, for example Q = 10.
+3. Give different values to L and find the K needed each time.
+4. Plot these points and join them by a smooth curve. This is one isoquant.
+5. Repeat for Q = 15 and Q = 20. The set of curves is an **isoquant map** (वेगवेगळ्या उत्पादनाच्या अशा रेषा एकाच आकृतीत).
 
-| Isoquant I (Q = 10) | Isoquant II (Q = 15) | Isoquant III (Q = 20) |
-|---|---|---|
-| L 1, K 10 | L 2, K 12 | L 3, K 14 |
-| L 2, K 6 | L 3, K 8 | L 4, K 10 |
-| L 3, K 4 | L 4, K 6 | L 5, K 8 |
-| L 5, K 2.5 | L 6, K 4.5 | L 7, K 6 |
-| L 8, K 1.5 | L 9, K 3.5 | L 10, K 5 |
+### Working for 10, 15 and 20 units
 
-*Table: Labour–capital combinations for 10, 15 and 20 units (hypothetical; any convex set is acceptable)*
+*(Hypothetical)* Let the production function be **Q = 2.5 × √(L × K)**.
 
-Along Isoquant I the slope falls from 4 (first step) to 2, then 0.75, then about 0.33 — **diminishing MRTS**, so the curve is convex.
+| Step | Q = 10 | Q = 15 | Q = 20 |
+|---|---|---|---|
+| √(L × K) = Q ÷ 2.5 | 4 | 6 | 8 |
+| L × K = square of it | 16 | 36 | 64 |
+| So K = | 16 ÷ L | 36 ÷ L | 64 ÷ L |
 
-*Diagram (draw in the exam):* Capital (K) on the Y-axis, Labour (L) on the X-axis. Plot the three sets of points and join each into a smooth curve bowed towards the origin. Label them **Q = 10** (nearest the origin), **Q = 15** and **Q = 20** (farthest). Show that they do not cross.
+Now put different values of L:
 
-### Use: least-cost combination (किमान खर्चाचे संयोजन)
-Add the **isocost line** (सम-खर्च रेषा) C = P(L)·L + P(K)·K. The best mix is where the isocost line **touches** the lowest isoquant for the target output: **MRTS = P(L)/P(K)**.
+| Labour (L) | K for 10 units | K for 15 units | K for 20 units |
+|---|---|---|---|
+| 2 | 8 | 18 | 32 |
+| 3 | 5.3 | 12 | 21.3 |
+| 4 | 4 | 9 | 16 |
+| 6 | 2.7 | 6 | 10.7 |
+| 8 | 2 | 4.5 | 8 |
 
-> **Example:** India grows rice both ways. A small farmer uses many labourers with sickles (labour-intensive – श्रमप्रधान point on the isoquant). A large Punjab farm uses a **combine harvester** with few workers (capital-intensive – भांडवलप्रधान point). Both reach the same output; the choice depends on the relative cost (सापेक्ष खर्च) of labour and machines — exactly the isoquant–isocost logic.
+*Table: Combinations of labour and capital for three outputs*
 
-### Conclusion
-Isoquants show the **many technical ways** to make the same output. Their convex shape reflects diminishing MRTS. Combined with input prices, they tell the manager the **least-cost input mix** and how it should change when wages or interest rates change.
-
-> **मराठीत समजून घ्या:** सम-उत्पादन वक्र म्हणजे श्रम (L) आणि भांडवल (K) यांच्या अशा सर्व जोड्या दाखवणारा वक्र, ज्यातून उत्पादन तेवढेच (उदा. 10 नग) होते. जास्त मजूर घेतले तर यंत्रे कमी लागतात आणि उलट.
-> तो कसा काढतात: उत्पादन फलनातून एक उत्पादन-पातळी ठरवायची, ती देणाऱ्या सर्व L-K जोड्या शोधायच्या आणि जोडायच्या; वेगवेगळ्या पातळ्यांसाठी हे केले की वक्रांचा नकाशा तयार होतो.
-> गुणधर्म: वक्र खाली उतरतो, आरंभबिंदूकडे वाकलेला असतो (एक घटक वाढवत गेलो की त्याच्या बदल्यात सोडता येणारा दुसरा घटक कमी कमी होत जातो – MRTS 2 वरून ½ वर येतो), उंचावरचा वक्र म्हणजे जास्त उत्पादन, आणि वक्र एकमेकांना छेदत नाहीत.
-> उदाहरण: लहान शेतकरी अनेक मजुरांकडून विळ्याने भात कापतो, तर पंजाबमधील मोठा शेतकरी हार्वेस्टर वापरतो – उत्पादन तेच, फक्त L-K चे मिश्रण वेगळे; मजुरी व यंत्राचा खर्च पाहून निवड होते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, IGNOU चे 5 नगांचे उदाहरण आणि पायऱ्यांची आकृती द्या. (2) पाच गुणधर्म MRTS सूत्रासह लिहा. (3) 10, 15, 20 चा तक्ता आणि अक्षांना नावे देऊन तीन वक्रांचा नकाशा काढा; शेवटी isocost रेषा दाखवा.
-
-Source: Block 3, Unit 7 – Production Function (7.4 Production Function with two Variable Inputs; 7.5 The Optimal Combination of Inputs)
-
----
-
-## Q6. (a) Classify different cost concepts which are useful for decision making and not useful for decision making. (b) What are total cost, average cost and marginal cost? Explain the relationship among them.
-
-### Introduction
-**Cost (परिव्यय) is the value of resources given up (सोडून द्यावी लागलेली साधने) to produce something.** Not every cost matters for every decision.
-The basic rule: **a cost is relevant (निर्णयासाठी संबंधित) only if it changes because of the decision.**
-
-### (a) Classification of cost concepts
+### Isoquant map
 
 ```mermaid
-flowchart TD
-    C["Cost concepts"] --> U["Useful for decisions"]
-    C --> N["Not useful for decisions"]
-    U --> U1["Opportunity, incremental, marginal"]
-    U --> U2["Future, replacement, economic cost"]
-    N --> N1["Sunk, historical, past cost"]
-    N --> N2["Unavoidable fixed, allocated common cost"]
+%%{init: {"xyChart": {"height": 340}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b,#c792ea"}}}}%%
+xychart-beta
+    x-axis "Labour L (units)" [2, 3, 4, 5, 6, 7, 8]
+    y-axis "Capital K (units)" 0 --> 32
+    line "Q = 10" [8, 5.33, 4, 3.2, 2.67, 2.29, 2]
+    line "Q = 15" [18, 12, 9, 7.2, 6, 5.14, 4.5]
+    line "Q = 20" [32, 21.33, 16, 12.8, 10.67, 9.14, 8]
 ```
-*Figure: Relevant vs irrelevant costs (draw this as a tree diagram in the exam)*
 
-| Useful (relevant) | Not useful (irrelevant) |
-|---|---|
-| **Opportunity cost** (पर्यायी संधीचा खर्च – सोडलेल्या पर्यायाचा लाभ) | **Sunk cost** (बुडीत खर्च) – already spent, cannot be recovered |
-| **Incremental / differential** (avoidable – टाळता येणारा) cost (वाढीव / विभेदक खर्च) | **Historical cost** (मूळ ऐतिहासिक खर्च) for current decisions |
-| **Marginal cost** (सीमांत खर्च) | Past costs (except as a base for estimates) |
-| **Future costs** (भावी खर्च) | Book costs that do not change with the decision (e.g., depreciation (घसारा) already allocated) |
-| **Replacement cost** (बदली खर्च – आज पुन्हा घेण्याची किंमत) | **Unavoidable fixed costs** (टाळता न येणारे स्थिर खर्च) |
-| **Economic cost** (आर्थिक खर्च) = explicit (प्रत्यक्ष दिलेला) + implicit (स्वतःच्या साधनांचा अप्रत्यक्ष) | Accounting cost (लेखा खर्च) alone (ignores implicit cost) |
-| Variable cost (बदलता खर्च – short-run output decisions) | Common costs (सामाईक खर्च) allocated arbitrarily (मनमानी पद्धतीने वाटलेले) |
-| Controllable cost (नियंत्रणीय खर्च); social cost (सामाजिक खर्च) (public decisions) | Non-controllable costs (when judging a manager) |
+*Figure: Isoquant map for 10, 15 and 20 units; the lowest curve is Q = 10 and the highest is Q = 20 (draw this in the exam)*
 
-**IGNOU example – Mr Raj's store:**
+**Final answer:** Each curve shows one output. For example, 4 units of labour need 4 units of capital for 10 units of output, 9 for 15 units and 16 for 20 units.
 
-| Item | Accountant (Rs) | Economist (Rs) |
+### Properties of isoquants (या रेषेची पाच लक्षणे)
+
+1. **It slopes downward.** If labour rises, capital must fall. Otherwise output would not stay the same.
+2. **It is convex to the origin** (मूळ बिंदूकडे फुगलेली रेषा), because MRTS falls as we move down.
+3. **A higher isoquant means more output.** The curve for 20 units is above the curve for 15 units.
+4. **Two isoquants never cut each other.** One combination cannot give two different maximum outputs.
+5. **It is useful only between the ridge lines** (फायदेशीर भागाच्या दोन सीमा). Outside them the marginal product of one input is negative.
+
+### MRTS: the slope of the isoquant (एक मजूर वाढवला तर किती यंत्र कमी करता येते)
+
+The **marginal rate of technical substitution, MRTS** is the amount of capital that one more unit of labour can replace, when output stays the same.
+
+**MRTS = − ΔK ÷ ΔL = MPL ÷ MPK**
+
+Take the curve for 10 units:
+
+| Move | Fall in K | Rise in L | MRTS |
+|---|---|---|---|
+| (L 2, K 8) to (L 4, K 4) | 4 | 2 | **2** |
+| (L 4, K 4) to (L 8, K 2) | 2 | 4 | **0.5** |
+
+MRTS falls from 2 to 0.5. This is **diminishing MRTS**. Labour and capital are not perfect substitutes, so each new worker saves less capital. These points for 10 units are the same as in the book's shoe example.
+
+### Shapes of isoquants
+
+| Shape | Relation of L and K | Example |
 |---|---|---|
-| Sales | 8,00,000 | 8,00,000 |
-| Explicit costs | 6,50,000 | 6,50,000 |
-| Implicit: owner's salary + interest on equity (स्वतःच्या भांडवलावरील व्याज) | — | 50,000 + 25,000 = 75,000 |
-| **Profit** | **1,50,000** | **75,000** |
+| Convex curve | Imperfect substitutes (normal case) | Workers and machines on a site |
+| Straight line | Perfect substitutes (पूर्णपणे एकमेकांच्या जागी चालणारी साधने) | Natural gas and fuel oil in power generation |
+| L-shape | Fixed proportion | Battery and tyres in a car |
 
-### (b) TC, AC and MC
-- **Total cost (TC) = TFC + TVC** (एकूण खर्च = एकूण स्थिर खर्च + एकूण बदलता खर्च) – all explicit and implicit cost of a given output.
-- **Average cost (ATC) (सरासरी खर्च) = TC/Q = AFC + AVC.**
-- **Marginal cost (MC) = ΔTC/ΔQ** – extra cost of one more unit; depends only on variable cost. E.g., TC(100) = Rs 10,000 and TC(101) = Rs 10,050 → **MC = Rs 50**.
+*Table: Three shapes of isoquants*
 
-**Illustration (hypothetical, TFC = Rs 100):**
+### Use for managers
 
-| Q | TFC | TVC | TC | AFC | AVC | ATC | MC |
-|---|---|---|---|---|---|---|---|
-| 0 | 100 | 0 | 100 | — | — | — | — |
-| 1 | 100 | 50 | 150 | 100.0 | 50.0 | 150.0 | 50 |
-| 2 | 100 | 90 | 190 | 50.0 | 45.0 | 95.0 | 40 |
-| 3 | 100 | 120 | 220 | 33.3 | 40.0 | 73.3 | 30 |
-| 4 | 100 | 160 | 260 | 25.0 | 40.0 | 65.0 | 40 |
-| 5 | 100 | 220 | 320 | 20.0 | 44.0 | 64.0 | 60 |
-| 6 | 100 | 300 | 400 | 16.7 | 50.0 | 66.7 | 80 |
+The isoquant shows all possible ways, but not the cheapest one. For that we add the **isocost line** (तेवढ्याच पैशात घेता येणाऱ्या जोड्यांची रेषा). The cheapest mix is where the isocost line just touches the isoquant: **MRTS = PL ÷ PK**.
 
-### Relationships
-1. **TC rises with output; its slope is MC.** TFC is flat; TVC starts at zero; TC = TVC shifted up by TFC.
-2. **AFC keeps falling** (a rectangular hyperbola – काटकोनी अपास्त).
-3. **AVC, ATC and MC are U-shaped** – due to the **law of variable proportions** (बदलत्या प्रमाणाचा नियम).
-4. **MC < AC → AC falls; MC > AC → AC rises; MC = AC at the minimum of AC.** In the table, MC (40) = AVC (40) at its minimum (Q 3–4). At Q = 5, MC (60) < ATC (64), so ATC still falls; at Q = 6, MC (80) > ATC, so ATC rises.
-5. **MC reaches its minimum first**; minimum ATC lies to the **right** of minimum AVC because AFC keeps falling.
-
-*Diagram (draw in the exam):* output on X-axis, cost on Y-axis; U-shaped AVC, ATC and MC, with MC cutting AVC and then ATC at their lowest points; AFC sloping down.
-
-> **Example:** In 2008 Tata Motors moved its Nano plant from **Singur (West Bengal) to Sanand (Gujarat)** after protests (widely reported). Money already spent at Singur was a **sunk cost** — it could not be recovered, so the right decision looked only at **future, incremental** costs and benefits of each site.
+Suppose labour and capital both cost ₹100 a unit. For 10 units of output, (L 4, K 4) costs ₹800, while (L 2, K 8) and (L 8, K 2) both cost ₹1,000. So L 4, K 4 is the best of the three.
 
 ### Conclusion
-Good decisions look **forward**: opportunity, incremental and marginal costs matter; sunk and historical costs do not. The TC–AC–MC link explains why unit cost first falls and then rises, which helps managers find the **most efficient output** (सर्वात कार्यक्षम उत्पादन पातळी).
 
-> **मराठीत समजून घ्या:** निर्णय घेताना फक्त तेच खर्च पाहायचे जे त्या निर्णयामुळे बदलतात. पर्यायी संधीचा खर्च, वाढीव खर्च, सीमांत खर्च, भावी खर्च आणि बदली खर्च उपयोगी; आधीच खर्च झालेला बुडीत खर्च व जुना ऐतिहासिक खर्च निरुपयोगी – "गेले ते पैसे गेले".
-> राज यांच्या दुकानाचे गणित: लेखापाल फक्त प्रत्यक्ष दिलेला खर्च (₹6,50,000) वजा करतो → नफा ₹1,50,000. अर्थशास्त्रज्ञ मालकाचा स्वतःचा पगार (₹50,000) आणि स्वतःच्या भांडवलावरचे व्याज (₹25,000) हे अप्रत्यक्ष खर्चही वजा करतो → खरा आर्थिक नफा ₹75,000.
-> एकूण खर्च = स्थिर + बदलता; सरासरी खर्च = एकूण खर्च ÷ नग; सीमांत खर्च = एक नग जास्त केल्याने वाढलेला खर्च. तक्त्यात Q = 5 ला MC (60) हा ATC (64) पेक्षा कमी, म्हणून सरासरी अजून घटते; Q = 6 ला MC (80) जास्त, म्हणून सरासरी वाढू लागते.
-> सोपा नियम: वर्गाची सरासरी 60 गुण असताना नवा विद्यार्थी 50 गुणांचा आला तर सरासरी घटते, 80 चा आला तर वाढते – MC आणि AC चा संबंध नेमका असाच आहे.
-> **परीक्षेत लिहिताना:** (1) "relevant cost" चा नियम आणि उपयोगी / निरुपयोगी खर्चांचा तक्ता द्या; Raj चे उदाहरण लिहा. (2) TC, AC, MC ची सूत्रे आणि तक्ता द्या. (3) पाच संबंध आणि U-आकाराच्या वक्रांची आकृती काढा; Nano चे उदाहरण द्या.
+Isoquants show the different technical ways to make the same output. The isoquant map shows how more inputs lead to higher output. When input prices are added, the manager can choose the cheapest way for each output.
 
-Source: Block 3, Unit 8 – Short Run Cost Analysis (8.2 Actual and Opportunity Costs; 8.3 Explicit and Implicit Costs; 8.4 Accounting and Economic Costs; 8.6 Total, Average and Marginal Cost; 8.9 Short Run Cost Function)
+> **मराठीत समजून घ्या:** रस्त्याचे एक किलोमीटर काम करायचे आहे. जास्त मजूर आणि एक यंत्र लावा, किंवा कमी मजूर आणि तीन यंत्रे लावा; काम तेवढेच होते. अशा सर्व जोड्या जोडल्या की एक रेषा मिळते, तीच isoquant. दोन किलोमीटरसाठी दुसरी, वरची रेषा मिळते, कारण साधने जास्त लागतात. नकाशात जशा उंचीच्या रेषा असतात, तशा या उत्पादनाच्या रेषा असतात आणि त्या एकमेकींना छेदत नाहीत.
 
----
+<!-- -->
 
-## Q7. What is a monopolistic competition market structure? How is price determined in monopolistic competition in the short run and the long run? Discuss with the help of a diagram.
+> **परीक्षेत लिहिताना:**
+>
+> - Labour आडव्या अक्षावर, Capital उभ्या अक्षावर; तिन्ही रेषांवर Q = 10, 15, 20 असे लिहा.
+> - आकडे स्वतः निवडता येतात; फक्त रेषा खाली उतरणाऱ्या, आत वळलेल्या आणि न छेदणाऱ्या असाव्यात.
+> - "How determined" या भागासाठी production function पासून पाच पायऱ्या लिहा.
+
+*📘 Source: Block 3, Unit 7 "Production Function" — §7.4–7.5*
+
+## Q6. (a) Classify different cost concepts which are useful for decision making and not useful for decision making. (b) What are total cost, average cost, and marginal cost and explain the relationship among them. (निर्णयाला कोणता खर्च पाहायचा, कोणता सोडायचा; एकूण, सरासरी आणि पुढच्या नगाचा खर्च) [20 marks]
+
+> **In short:** Only future costs that change with a decision are useful for it. Average cost falls when marginal cost is below it, and rises when marginal cost is above it.
+
+### (a) Cost concepts and decision making
+
+The rule is simple: a cost matters for a decision only if the **decision changes it**. Such a cost is a **relevant cost** (या निर्णयाने बदलणारा खर्च). All others are **irrelevant** (निर्णय कोणताही घेतला तरी तोच राहणारा खर्च).
+
+#### Useful for decision making
+
+1. **Opportunity cost** (सोडलेल्या पुढच्या चांगल्या पर्यायाचा फायदा). If a man leaves a job of ₹5 lakh a year to run his own business, ₹5 lakh is a cost of the business.
+2. **Incremental cost** (निर्णयामुळे होणारा जादा खर्च). It is the total extra cost of a decision, such as adding a new product.
+3. **Marginal cost.** It is the extra cost of one more unit. It helps to fix the best output.
+4. **Future cost.** Decisions are about tomorrow, so expected costs matter.
+5. **Replacement cost** (तीच वस्तू आज घ्यायला लागणारी किंमत). It is better than the old price when prices have changed.
+6. **Economic cost** (रोख खर्च अधिक गमावलेले उत्पन्न). It is explicit cost plus **implicit cost** (स्वतःच्या साधनांचा, रोख न दिलेला खर्च).
+
+#### Not useful for decision making
+
+1. **Sunk cost** (आधीच गेलेला, परत न मिळणारा पैसा). It has already been spent. No decision can bring it back.
+2. **Historical or past cost.** It is good for accounts, but it does not show today's value.
+3. **Fixed cost that cannot be avoided.** Rent under a long contract must be paid in any case.
+4. **Allocated common cost** (सगळ्या विभागांचा मिळून असलेला, वाटून दाखवलेला खर्च). A share of head-office cost given to a product does not change if the product is stopped.
+
+| Useful | Not useful | Why |
+|---|---|---|
+| Incremental cost | Sunk cost | One can be avoided, the other is gone |
+| Future cost | Past cost | A decision looks ahead |
+| Replacement cost | Historical cost | Shows today's price |
+| Economic cost | Accounting cost alone | Includes the owner's own resources |
+
+*Table: Cost concepts for decision making*
+
+*Note:* past costs are not fully useless. They help to estimate future costs, and accountants need them for tax.
+
+**Example (from the IGNOU book).** A drug firm has already spent ₹5 crore on developing a medicine. Launching it will cost ₹3 crore more and will bring revenue of ₹6 crore.
+
+- *Wrong thinking:* cost is 5 + 3 = ₹8 crore and revenue is ₹6 crore, so do not launch.
+- *Right thinking:* ₹5 crore is sunk. Extra revenue ₹6 crore is more than extra cost ₹3 crore.
+
+**Final answer:** The firm should launch. It gains **₹3 crore** compared with not launching.
+
+### (b) Total, average and marginal cost
+
+#### Meaning
+
+1. **Total cost, TC** (सगळा मिळून झालेला खर्च) is the whole cost of a given output. In the short run, TC = TFC + TVC, that is fixed cost plus variable cost.
+2. **Average cost, AC** (एका नगामागचा खर्च) is cost per unit: **AC = TC ÷ Q**.
+3. **Marginal cost, MC** (आणखी एक नग बनवण्याचा जादा खर्च) is the change in total cost for one more unit: **MC = ΔTC ÷ ΔQ**.
+
+#### Data
+
+*(Hypothetical)* A jaggery unit near Kolhapur has a fixed cost of ₹60,000 a day. All costs are in ₹ hundred.
+
+| Batches (Q) | TC | AC = TC ÷ Q | MC of this batch |
+|---|---|---|---|
+| 5 | 1,300 | 260 | 120 |
+| 6 | 1,440 | 240 | 140 |
+| 7 | 1,620 | 231.4 | 180 |
+| 8 | 1,840 | **230** | 220 |
+| 9 | 2,120 | 235.6 | 280 |
+| 10 | 2,500 | 250 | 380 |
+
+*Working at Q = 9:* AC = 2,120 ÷ 9 = 235.6. MC = 2,120 − 1,840 = 280.
+
+```mermaid
+%%{init: {"xyChart": {"height": 340}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b,#c792ea"}}}}%%
+xychart-beta
+    x-axis "Output Q (batches)" [2, 3, 4, 5, 6, 7, 8, 9, 10]
+    y-axis "Cost per batch (₹ hundred)" 0 --> 500
+    line "ATC" [480, 360, 295, 260, 240, 231.43, 230, 235.56, 250]
+    line "AVC" [180, 160, 145, 140, 140, 145.71, 155, 168.89, 190]
+    line "AFC" [300, 200, 150, 120, 100, 85.71, 75, 66.67, 60]
+    line "MC" [160, 120, 100, 120, 140, 180, 220, 280, 380]
+```
+
+*Figure: MC cuts AVC and ATC at their lowest points; ATC is the average cost AC (draw this in the exam)*
+
+#### Relationship among TC, AC and MC
+
+```mermaid
+flowchart LR
+    A["MC below AC: AC falls"] --> B["MC = AC: AC is lowest"]
+    B --> C["MC above AC: AC rises"]
+```
+
+*Figure: How MC pulls AC (draw this in the exam)*
+
+1. **MC and AC both come from TC.** AC divides TC by output. MC is the slope of the TC curve.
+2. **When MC is less than AC, AC falls.** At 7 batches, MC (180) is below AC (231.4).
+3. **When MC equals AC, AC is at its lowest.** In our table this is between batch 8 and batch 9.
+4. **When MC is more than AC, AC rises.** At 9 batches, MC (280) is above AC (235.6).
+5. **MC depends only on variable cost.** Fixed cost does not change with one more unit.
+6. **AC and MC are both U-shaped.** At first workers and machines are better used, so costs fall. Later **diminishing returns** (त्याच यंत्रांवर मजूर वाढवत गेले की प्रत्येकाची भर कमी होणे) raise them.
+
+### Conclusion
+
+A manager should look forward, not backward. Opportunity, incremental and marginal costs guide decisions, and sunk costs should be ignored. The relation of TC, AC and MC shows the output at which the cost per unit is lowest.
+
+> **मराठीत समजून घ्या:** सिनेमाचे तिकीट ₹३०० ला काढले आणि अर्ध्या तासात कळले की सिनेमा कंटाळवाणा आहे. ₹३०० गेलेच; बसून राहिले तरी परत येणार नाहीत. म्हणून निर्णय पुढच्या दोन तासांचा करावा. दुसरे उदाहरण: वर्गाचे सरासरी वजन ५० किलो आहे. ४० किलोचा मुलगा आला की सरासरी घटते, ६० किलोचा आला की वाढते. नवा मुलगा म्हणजे MC आणि सरासरी म्हणजे AC.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये दोन स्तंभांचा तक्ता द्या: useful आणि not useful; प्रत्येकासमोर कारण लिहा.
+> - (b) मध्ये MC रेषा AC च्या तळातूनच गेली पाहिजे; वरून किंवा खालून गेली तर आकृती चुकते.
+> - Sunk cost चे उदाहरण देताना आधी गेलेला पैसा हिशेबात धरू नका.
+
+*📘 Source: Block 3, Unit 8 "Short Run Cost Analysis" — §8.2–8.9*
+
+## Q7. What is a monopolistic competition market structure? How is price determined in case of monopolistic competition market structure in the short-run and the long-run? Discuss with the help of a diagram. (अनेक ब्रँडच्या बाजारात भाव कसा ठरतो आणि जादा नफा का टिकत नाही) [20 marks]
+
+> **In short:** Many firms sell similar but branded products. In the short run a firm can earn extra profit; in the long run new brands remove it.
 
 ### Introduction
-The theory was developed by **Edward Chamberlin**.
-**Monopolistic competition (मक्तेदारीयुक्त स्पर्धा) is a market with many sellers selling differentiated (एकमेकांपासून थोडी वेगळी) but close-substitute (जवळचे पर्याय असलेली) products (Joe Bain).**
-Examples: soaps, toothpastes, detergents, restaurants, petrol pumps, retail stores.
+
+A shop has ten brands of soap. They are similar, but each has its own smell, colour and name. No brand is alone, yet each has some loyal buyers. This market is called monopolistic competition. Edward Chamberlin developed the model.
+
+### Meaning (अनेक विक्रेते, पण प्रत्येकाचा ब्रँड वेगळा)
+
+**Monopolistic competition** is a market in which a large number of sellers sell **differentiated** (मिळतीजुळती पण ब्रँडने वेगळी) products that are close substitutes.
+
+- It is like a **monopoly**, because only one firm sells its own brand.
+- It is like **perfect competition**, because there are many sellers and entry is free.
+
+*Examples:* soaps, toothpaste, restaurants, garments.
 
 ### Features
-1. **Many sellers** acting independently, and many buyers.
-2. **Product differentiation (वस्तू-भिन्नता)** – brand, packaging, fragrance, location, service.
-3. **Free entry and exit (उद्योगात मुक्त प्रवेश व बाहेर पडणे).**
-4. **Selling costs (विक्री खर्च)** – advertising and promotion.
-5. **Partly monopoly** (some control over price) and **partly competition** (many firms, free entry).
 
-**Demand curve:** slopes downward and is **highly (not perfectly) elastic** (अत्यंत लवचिक, पण पूर्ण लवचिक नाही), because close substitutes exist. **MR (सीमांत प्राप्ती) lies below AR (सरासरी प्राप्ती).**
+1. **Many sellers.** Each is small and acts independently.
+2. **Many buyers** with good knowledge of the products.
+3. **Product differentiation** by quality, packing, location or service.
+4. **Free entry and exit.** New brands can come and weak ones can leave.
+5. **Selling costs** (जाहिरात आणि विक्री वाढवण्याचा खर्च). Firms spend heavily on advertising.
+6. **Downward and highly elastic demand.** If a firm raises its price a little, it loses many buyers but not all.
 
-### Short-run vs long-run equilibrium (अल्पकालीन व दीर्घकालीन समतोल)
+### Rule for price and output
+
+As in monopoly, the firm produces where **MR = MC** (शेवटच्या नगाचे उत्पन्न = त्याचा खर्च). It then reads the price from its demand curve. The demand curve is also the **average revenue, AR** curve.
+
+### Data for the diagrams
+
+*(Hypothetical)* A bakery brand in Pune. Q is in hundred packs a day. To keep it simple, the same cost curves are used in both periods:
+
+- Average cost = 72 ÷ Q + 12 + 2Q; marginal cost = 12 + 4Q.
+- Short-run demand: P = 62 − 3Q. Long-run demand: P = 48 − 2.5Q.
+
+### Short run (सुरुवातीला जादा नफा मिळू शकतो)
+
+```mermaid
+%%{init: {"xyChart": {"height": 340}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b,#c792ea"}}}}%%
+xychart-beta
+    x-axis "Output (hundred packs a day)" [2, 3, 4, 5, 6, 7, 8]
+    y-axis "₹ per pack" 0 --> 60
+    line "AR = demand" [56, 53, 50, 47, 44, 41, 38]
+    line "MR" [50, 44, 38, 32, 26, 20, 14]
+    line "MC" [20, 24, 28, 32, 36, 40, 44]
+    line "ATC" [52, 42, 38, 36.4, 36, 36.29, 37]
+```
+
+*Figure 1: Short run; MR = MC at 5, price (₹47) is above ATC (₹36.40) (draw this in the exam)*
+
+| Step | Working | Answer |
+|---|---|---|
+| 1. MR = MC | 62 − 6Q = 12 + 4Q | Q = 5 (500 packs) |
+| 2. Price | 62 − 3 × 5 | **₹47** |
+| 3. Average cost | 72 ÷ 5 + 12 + 10 | ₹36.40 |
+| 4. Profit per pack | 47 − 36.40 | ₹10.60 |
+| 5. Total profit | 10.60 × 500 | **₹5,300 a day** |
+
+In the diagram, profit is the rectangle between price and ATC, up to Q = 5. This is **economic profit** (सगळे खर्च आणि नेहमीचा नफा वजा करूनही उरणारा जादा नफा).
+
+There are three possible results in the short run:
+
+| Position | Result |
+|---|---|
+| Price above ATC | Economic profit |
+| Price = ATC | Normal profit only |
+| Price below ATC | Loss; the firm continues only if price covers AVC |
+
+### From short run to long run
 
 ```mermaid
 flowchart LR
-    A["Short run: MR = MC"] --> B{"Price vs ATC?"}
-    B -->|"P above ATC"| C["Supernormal profit"]
-    B -->|"P below ATC"| D["Loss"]
-    C --> E["New firms enter"]
-    D --> F["Some firms exit"]
-    E --> G["Each firm's demand shifts left"]
-    F --> H["Each firm's demand shifts right"]
-    G --> I["Long run: AR tangent to LRAC, normal profit"]
-    H --> I
+    A["Extra profit"] --> B["New brands enter"]
+    B --> C["Each firm loses buyers"]
+    C --> D["Demand curve moves down"]
+    D --> E["Extra profit is zero"]
 ```
-*Figure: How entry and exit move the firm from short-run to long-run equilibrium (draw this as a simple box diagram in the exam)*
 
-**Short run**
-- Output where **MR = MC**; price is read from the demand (AR) curve.
-- **P > ATC → supernormal profit** (जादा / असामान्य नफा) (area PAQR in IGNOU Figure 12.1); **P < ATC → loss** (keep producing if P > AVC); **P = ATC → normal profit** (सामान्य नफा).
-- *Diagram:* downward AR and MR; U-shaped SMC (अल्पकालीन सीमांत खर्च) and SAC (अल्पकालीन सरासरी खर्च); MC cuts MR at E; go up to AR for price P; SAC below P; shade the profit rectangle (नफ्याचा आयत रेखांकित करा).
+*Figure 2: Why extra profit does not last (draw this in the exam)*
 
-**Long run**
-- Supernormal profit **attracts new firms** with close substitutes. Each firm's share falls; its demand curve shifts left and becomes more elastic until it **just touches (is tangent to) LRAC** (दीर्घकालीन सरासरी खर्च वक्राला फक्त स्पर्श करतो).
-- Equilibrium: **MR = LRMC and P = AR = LRAC → normal profit only.**
-- The tangency lies **to the left of the minimum point of LRAC** → output is below the optimum → **excess capacity** (न वापरलेली अतिरिक्त क्षमता), and price is above minimum LRAC.
-- *Diagram:* AR tangent to LRAC at T above output Q; MR cuts LRMC directly below T; the minimum of LRAC lies to the right of Q.
+If firms are making losses, the opposite happens. Some firms leave, and the remaining firms get more buyers.
 
-### Comparison with perfect competition
+### Long run (जादा नफा संपतो, फक्त नेहमीचा नफा उरतो)
 
-| Basis | Perfect competition | Monopolistic competition |
+Entry stops when the demand curve just touches the **long-run average cost, LAC** curve. This is called **tangency** (एका बिंदूला फक्त स्पर्श करणे).
+
+```mermaid
+%%{init: {"xyChart": {"height": 340}, "themeVariables": {"xyChart": {"plotColorPalette": "#5fa8ff,#ffb454,#7bd88f,#ff6b8b,#c792ea"}}}}%%
+xychart-beta
+    x-axis "Output (hundred packs a day)" [2, 3, 4, 5, 6, 7, 8]
+    y-axis "₹ per pack" 0 --> 60
+    line "AR = demand" [43, 40.5, 38, 35.5, 33, 30.5, 28]
+    line "MR" [38, 33, 28, 23, 18, 13, 8]
+    line "LMC" [20, 24, 28, 32, 36, 40, 44]
+    line "LAC" [52, 42, 38, 36.4, 36, 36.29, 37]
+```
+
+*Figure 3: Long run; MR = LMC at 4, and AR just touches LAC at ₹38 (draw this in the exam)*
+
+| Step | Working | Answer |
 |---|---|---|
-| Product | Identical | Differentiated |
-| Demand curve | Horizontal | Downward, highly elastic |
-| Long-run profit | Normal | Normal |
-| Price vs MC | P = MC | **P > MC** |
-| Output | At minimum LRAC | **Below** minimum – excess capacity |
-| Selling costs | None | Important |
+| 1. MR = LMC | 48 − 5Q = 12 + 4Q | Q = 4 (400 packs) |
+| 2. Price | 48 − 2.5 × 4 | **₹38** |
+| 3. Average cost | 72 ÷ 4 + 12 + 8 | ₹38 |
+| 4. Economic profit | (38 − 38) × 400 | **Zero** |
 
-The slightly higher price is often seen as the **cost of variety** (विविधतेची किंमत) that consumers value.
+**Final answer:** In the short run the price is ₹47 with a profit of ₹5,300 a day. In the long run the price is ₹38 with only **normal profit** (धंदा चालू ठेवण्यापुरता किमान नफा).
 
-> **Example:** India's toothpaste shelf shows this market clearly: **Colgate, Pepsodent, Close-Up, Dabur Red, Sensodyne and Patanjali Dant Kanti** all sell close substitutes. Each brand differentiates (herbal, whitening, sensitivity) and spends heavily on advertising. Patanjali's quick entry in the 2010s showed how **free entry** pulls away share from existing brands.
+### Excess capacity (वापरात न येणारी उत्पादनाची ताकद)
+
+LAC is lowest at Q = 6, where it is ₹36. But in the long run the firm stops at Q = 4. So 200 packs of capacity are not used, and the price is a little higher than the lowest cost. Economists call this the **cost of variety**. Buyers pay slightly more, but they get many choices.
+
+### Short run and long run compared
+
+| Basis | Short run | Long run |
+|---|---|---|
+| Condition | MR = MC | MR = LMC and P = LAC |
+| Profit | Profit, normal profit or loss | Normal profit only |
+| Number of firms | Fixed | Changes by entry and exit |
+| Price and MC | P above MC | P above MC |
+
+*Table: Two periods in monopolistic competition*
 
 ### Conclusion
-Monopolistic competition is the **most common real-world market** for consumer goods and services. Firms compete on price, product differences and advertising. In the long run, **free entry wipes out extra profit**, but firms work with some excess capacity — the price society pays for variety.
 
-> **मराठीत समजून घ्या:** मक्तेदारीयुक्त स्पर्धा म्हणजे खूप विक्रेते, पण प्रत्येकाचा माल थोडा वेगळा (ब्रँड, सुगंध, वेष्टन, ठिकाण) – उदा. टूथपेस्ट, साबण, हॉटेल. वेगळेपणामुळे प्रत्येकाला किमतीवर थोडे नियंत्रण मिळते (मक्तेदारीचा भाग), पण प्रवेश मुक्त असल्याने स्पर्धाही असते.
-> अल्पकाळ: फर्म MR = MC जिथे होते तेवढे उत्पादन करते आणि मागणी वक्रावरून किंमत ठरवते. किंमत सरासरी खर्चापेक्षा जास्त असेल तर जादा नफा, कमी असेल तर तोटा.
-> दीर्घकाळ: जादा नफा पाहून नवे विक्रेते येतात, प्रत्येकाचा ग्राहक-वाटा घटतो, आणि शेवटी मागणी वक्र सरासरी खर्च वक्राला फक्त स्पर्श करतो – फक्त सामान्य नफा उरतो. पण उत्पादन किमान खर्चाच्या बिंदूपेक्षा कमी राहते, म्हणजे काही क्षमता न वापरलेली राहते.
-> उदाहरण: एका गल्लीत एक वडापावची गाडी खूप चालली की शेजारी आणखी तीन गाड्या येतात; प्रत्येकाची चव थोडी वेगळी, पण जादा नफा हळूहळू संपतो.
-> **परीक्षेत लिहिताना:** (1) Chamberlin, Joe Bain ची व्याख्या आणि पाच वैशिष्ट्ये लिहा. (2) अल्पकालीन व दीर्घकालीन समतोलाच्या दोन स्वतंत्र आकृत्या, अक्ष व वक्रांना नावे देऊन काढा. (3) Perfect competition शी तुलनेचा तक्ता आणि टूथपेस्टचे उदाहरण द्या.
+A firm in monopolistic competition has a small monopoly over its own brand. This can give extra profit for some time. Free entry removes it in the long run. So firms must keep improving the product and the brand to stay ahead.
 
-Source: Block 4, Unit 12 – Pricing under Monopolistic and Oligopolistic Competition (12.2 Monopolistic Competition)
+> **मराठीत समजून घ्या:** चौकात पहिली मोमोजची गाडी लागली आणि खूप चालली. तिचा जादा नफा पाहून महिन्याभरात अजून तीन गाड्या आल्या, प्रत्येकीची चटणी वेगळी. पहिल्या गाडीचे काही ग्राहक तिकडे गेले आणि तिला भाव कमी करावा लागला. शेवटी सगळ्यांना घर चालेल एवढाच नफा उरला. गाडीवाल्याकडे अजून प्लेट बनवायची ताकद असते, पण तेवढे ग्राहक नसतात; हीच excess capacity.
 
----
+<!-- -->
 
-## Q8. What is transfer pricing? Discuss different methods of transfer pricing with examples.
+> **परीक्षेत लिहिताना:**
+>
+> - दोन आकृत्या काढा: short run मध्ये नफ्याचा चौकोन रंगवा, long run मध्ये AR रेषा LAC ला फक्त स्पर्श करते.
+> - Long run मधला स्पर्शबिंदू LAC च्या तळाच्या डावीकडे असतो; तळावर दाखवू नका.
+> - आकडे लक्षात राहिले नाहीत तरी चालेल; MR = MC आणि P = LAC या अटी नक्की लिहा.
+
+*📘 Source: Block 4, Unit 12 "Pricing Under Monopolistic and Oligopolistic Competition" — §12.2–12.4*
+
+## Q8. What is transfer pricing? Discuss different methods of transfer pricing with examples. (एकाच समूहातील दोन कंपन्यांनी एकमेकांना लावलेला भाव) [20 marks]
+
+> **In short:** Transfer pricing sets the price for sales between units of the same group. Five methods check that it is a fair market price.
 
 ### Introduction
-Large companies work through **divisions, branches or subsidiaries** (विभाग, शाखा किंवा उपकंपन्या) that sell to one another.
-**Transfer pricing (हस्तांतरण किंमत निर्धारण) is setting the price for goods and services sold between such related units (एकाच समूहातील संबंधित घटक).** If Branch A sells to Branch B, the price B pays is the **transfer price**.
 
-**Transactions covered:** finished goods, raw material, software and IT-enabled services, machinery, intangibles (अमूर्त मालमत्ता – brands, technology), support services, technical or management fees, royalty (स्वामित्वधन), guarantees (हमी) and loans.
+A large company often has many units: one makes parts, another assembles, a third sells abroad. These units sell goods and services to each other. The price for such a sale cannot be left to the open market, because buyer and seller belong to one group. So a special rule is needed.
+
+### Meaning (आपल्याच समूहातील विक्रीचा भाव)
+
+**Transfer pricing** means setting the price for goods and services sold between related units, such as branches and **subsidiaries** (मुख्य कंपनीच्या मालकीच्या दुसऱ्या कंपन्या). If Branch A sells to Branch B, the price paid by B is the **transfer price**.
+
+It covers finished goods, raw material, machinery, software and IT services, technical and management fees, **royalty** (नाव किंवा तंत्र वापरण्याचे शुल्क), and loans.
 
 ### Purpose
-1. **Measure each division's profit** – each unit can act as a **profit centre** (नफा केंद्र).
-2. **Guide resource allocation** between units.
-3. **Affects taxes and duties (कर व शुल्क)** in multinational groups – so governments regulate it.
 
-### Regulation — the Arm's Length Principle (ALP) (स्वतंत्र पक्षांप्रमाणे व्यवहाराचे तत्त्व)
-**OECD guidelines** say related parties must price deals **as if they were independent** (fair market price – रास्त बाजारभाव). India applies the ALP under the **Income-tax Act** for international and specified domestic transactions.
+1. **To measure performance.** The profit of each unit can be found separately.
+2. **To guide the use of resources.** The price decides which unit gets more work and money.
+
+### Why rules are needed: the arm's length principle
+
+Suppose a group has one unit in a high-tax country and one in a low-tax country. It may sell to the second unit at a very low price. Then most of the profit appears in the low-tax country. This is called **profit shifting** (कमी कराच्या देशात नफा दाखवणे).
+
+To stop this, the OECD has given guidelines. They use the **arm's length principle, ALP** (एकमेकांना अनोळखी असल्यासारखा बाजारभाव लावणे). Related units must charge the price that two independent firms would charge.
+
+*In India,* the income-tax law has transfer pricing rules for international transactions and some domestic ones. From 1 April 2026 they are in the Income-tax Act, 2025, which replaced the Act of 1961. (not in the IGNOU book — addition)
 
 ### Methods of transfer pricing
 
 ```mermaid
 flowchart TD
-    T["Transfer pricing methods"] --> A["Traditional transaction methods"]
-    T --> B["Transactional profit methods"]
-    A --> A1["Comparable Uncontrolled Price"]
-    A --> A2["Resale Price"]
-    A --> A3["Cost Plus"]
-    B --> B1["TNMM or Comparable Profits"]
-    B --> B2["Profit Split"]
+    A["Transfer pricing methods"] --> B["Comparable uncontrolled price"]
+    A --> C["Resale price"]
+    A --> D["Cost plus"]
+    A --> E["Comparable profits"]
+    A --> F["Profit split"]
 ```
-*Figure: The five arm's-length methods (draw this as a tree diagram in the exam)*
 
-| Method | How it works | Example (hypothetical) |
-|---|---|---|
-| **1. CUP** (तुलनीय स्वतंत्र किंमत पद्धत) | Compare with the price in a similar deal between unrelated parties | Subsidiary buys steel from parent at Rs 50,000/t; outsiders pay Rs 52,000 → adjust |
-| **2. Resale Price** (पुनर्विक्री किंमत पद्धत) | Buyer's resale price minus a normal gross margin (सामान्य ढोबळ नफा) | Phones resold at Rs 20,000; normal margin 20% → transfer price ≈ **Rs 16,000** |
-| **3. Cost Plus** (खर्च अधिक नफा पद्धत) | Supplier's cost plus a normal mark-up (खर्चावर सामान्य नफ्याची भर) | IT captive cost Rs 100 crore + 15% → **Rs 115 crore** |
-| **4. TNMM / Comparable Profits** (व्यवहारनिहाय निव्वळ नफा पद्धत) | Net profit on a base (cost, sales, assets) compared with similar independent firms | Distributor's operating margin vs peers |
-| **5. Profit Split** (नफा-विभाजन पद्धत) | Combined profit split as independent partners would | Jointly developed software or brand |
+*Figure: Five methods; the first three are traditional transaction methods, the last two are profit methods (draw this in the exam)*
 
-*Internal (management) bases also used:* market price, marginal/variable cost, full cost, **negotiated price** (वाटाघाटीने ठरलेली किंमत), dual pricing (दुहेरी किंमत) — chosen to keep divisions working towards **common company goals (goal congruence – ध्येयांची एकरूपता)**.
+**Data for all examples** *(hypothetical)*. A Nashik plant makes a motor part at a cost of ₹400. It sells the part to its own sales unit in Dubai. The Dubai unit resells it to outsiders for ₹650 and spends ₹100 on selling expenses.
 
-### Issues
-- **Tax avoidance (करटाळणी)** by shifting profit to low-tax countries.
-- **Double taxation (दुहेरी कर आकारणी)** and disputes with tax authorities.
-- **Conflict between divisions** over a "fair" price.
-- **Advance Pricing Agreements (APAs)** (आगाऊ किंमत करार) fix the method in advance and reduce disputes.
+#### Group A: Traditional transaction methods (एकेका व्यवहाराचा भाव तपासणे)
 
-> **Data point:** India's **CBDT** signed a record number of over **170 Advance Pricing Agreements in FY 2024-25** (CBDT press release, 2025), showing how important transfer-pricing certainty is for multinationals operating in India. Most Indian IT and back-office "captive" centres are paid on a **cost-plus** basis.
+**1. Comparable uncontrolled price, CUP** (अनोळखी कंपन्यांमधील तशाच विक्रीचा भाव). Compare with the price of the same item sold between unrelated firms.
+
+- *Example:* an outside maker sells the same part to an outside buyer for ₹510. So the transfer price should be **₹510**.
+- It is the most direct method. But it needs very good comparable data.
+
+**2. Resale price method** (पुढच्या विक्रीच्या भावातून नेहमीचा नफा वजा करणे). Start from the price at which the buying unit resells to outsiders. Deduct the normal gross margin.
+
+- *Example:* similar sellers earn a gross margin of 20% on sales. Transfer price = 650 − 20% of 650 = 650 − 130 = **₹520**.
+- It suits a unit that only resells and does not change the product.
+
+**3. Cost plus method** (खर्चावर नेहमीचा नफा मिळवणे). Take the cost of the supplying unit and add a normal **mark-up** (खर्चावर मिळवलेला नफा).
+
+- *Example:* similar makers add 25% to cost. Transfer price = 400 + 25% of 400 = **₹500**.
+- It suits parts, half-finished goods and services.
+
+#### Group B: Transactional profit methods (व्यवहारातून झालेला नफा तपासणे)
+
+**4. Comparable profits method** (तशाच कंपनीच्या निव्वळ नफ्याशी तुलना). Compare the **net profit** of the unit with that of similar independent firms. In Indian and OECD rules it is known as the Transactional Net Margin Method, TNMM.
+
+- *Example:* similar sellers earn a net profit of 5% on sales, that is 5% of 650 = ₹32.50. Transfer price = 650 − 100 − 32.50 = **₹517.50**.
+
+**5. Profit split method** (एकत्रित नफा दोघांत वाटणे). It is used when the work of both units is closely connected. The total profit is divided as independent firms would divide it.
+
+- *Example:* total profit = 650 − 400 − 100 = ₹150. Suppose a fair division is 60% to Nashik and 40% to Dubai, that is ₹90 and ₹60. Transfer price = 400 + 90 = **₹490**.
+- *Check:* Dubai's profit = 650 − 490 − 100 = ₹60.
+
+### Methods compared
+
+| Method | Starts from | Price in our example | Best for |
+|---|---|---|---|
+| CUP | Outside market price | ₹510 | Standard goods |
+| Resale price | Resale price | ₹520 | Distributors |
+| Cost plus | Supplier's cost | ₹500 | Makers of parts, services |
+| Comparable profits | Net profit | ₹517.50 | When price data is not available |
+| Profit split | Combined profit | ₹490 | Closely linked work |
+
+*Table: Five transfer pricing methods*
+
+**Final answer:** All five give a price between ₹490 and ₹520. If the group charged only ₹420, the tax officer could say that it is not an arm's length price. He could then raise the taxable profit in India.
+
+### Problems in practice
+
+1. Exact comparable data is often hard to find, specially for brands and software.
+2. Two countries may not agree on the price. Then the same profit may be taxed twice.
+3. Units inside the company may quarrel, because each one wants to show a higher profit.
 
 ### Conclusion
-Transfer pricing is both a **management tool** (व्यवस्थापनाचे साधन) for judging divisions and a **tax issue** for multinationals. The arm's length principle and its five methods help split profits fairly between related units. Clear policies and APAs reduce conflict and tax risk.
 
-> **मराठीत समजून घ्या:** मोठ्या कंपनीचे विभाग किंवा उपकंपन्या एकमेकांना माल व सेवा विकतात; त्या आपसातील व्यवहाराची किंमत म्हणजे हस्तांतरण किंमत. त्यावरून प्रत्येक विभागाचा नफा मोजता येतो, पण कंपनी अनेक देशांत असेल तर कोणत्या देशात किती कर भरायचा हेही ठरते – म्हणून सरकार नियम करते.
-> मुख्य नियम (arm's length): आपसातील व्यवहाराची किंमत दोन अनोळखी, स्वतंत्र पक्षांमध्ये जशी ठरली असती तशीच हवी.
-> पाच पद्धती व गणित: CUP – बाहेरचे ग्राहक ₹52,000 देतात तर आपसातही तेवढीच किंमत; पुनर्विक्री – ₹20,000 च्या फोनवर 20% सामान्य नफा (₹4,000) वजा करून ₹16,000; खर्च अधिक – ₹100 कोटी खर्च + 15% भर = ₹115 कोटी; TNMM – निव्वळ नफ्याची तुलना; नफा-विभाजन – एकत्र कमावलेला नफा भागीदारांसारखा वाटणे.
-> उदाहरण: एकाच कुटुंबाच्या दोन दुकानांपैकी घाऊक दुकान किरकोळ दुकानाला माल देते; बाजारभावानेच हिशोब ठेवला तर कोणते दुकान खरे फायद्यात आहे ते कळते.
-> **परीक्षेत लिहिताना:** (1) व्याख्या, व्यवहारांचे प्रकार आणि तीन उद्देश लिहा. (2) ALP आणि पाच पद्धतींची झाड-आकृती व उदाहरणांचा तक्ता द्या. (3) समस्या (कर टाळणे, दुहेरी कर) आणि APA चा आकडा देऊन निष्कर्ष लिहा.
+Transfer pricing is useful inside the company, to judge each unit. It is also important for tax. The arm's length principle keeps the price fair. The right method depends on the type of transaction and the data available.
 
-Source: Block 4, Unit 13 – Pricing Strategies (13.8 Transfer Pricing)
+> **मराठीत समजून घ्या:** एका कुटुंबाची दोन दुकाने आहेत: एक फर्निचर बनवते, दुसरे ते विकते. पहिल्याने दुसऱ्याला टेबल किती रुपयांना द्यायचे? फार स्वस्त दिले तर पहिल्याचा नफा कमी आणि दुसऱ्याचा जास्त दिसतो. कर वेगवेगळा असेल तर याचा गैरफायदा घेता येतो. म्हणून नियम सांगतो: बाहेरच्या अनोळखी गिऱ्हाइकाला जो भाव लावला असता, तोच भाव आपल्या दुसऱ्या दुकानालाही लावा.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Arm's length principle समजावल्याशिवाय पद्धतींकडे जाऊ नका; सगळ्या पद्धती त्यावरच आधारित आहेत.
+> - पाचही पद्धतींना एकच उदाहरण वापरा; वेळ वाचतो आणि तुलना सोपी होते.
+> - Resale price मध्ये नफा विक्री भावावर काढायचा, cost plus मध्ये खर्चावर; यांची गल्लत करू नका.
+
+*📘 Source: Block 4, Unit 13 "Pricing Strategies" — §13.8*
