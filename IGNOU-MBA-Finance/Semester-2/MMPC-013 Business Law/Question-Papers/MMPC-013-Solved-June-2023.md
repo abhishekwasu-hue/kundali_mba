@@ -1,528 +1,653 @@
-# MMPC-013: Business Law — Term-End Examination, June 2023 (Solved)
+# MMPC-013: Business Law — Solved Paper, June 2023
 
-| Item | Details |
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
+
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Business law: importance and principles | 1, 2 | Theory | 9 of 9 (principles: 2 of 9) |
+| Q2 | Partnership: essentials and types of partners | 3 | Theory | 3 of 9 (types: 2 of 9) |
+| Q3 | Prospectus: meaning and types | 4 | Theory | 2 of 9 |
+| Q4 | Contract: meaning and essentials | 5 | Theory | 5 of 9 |
+| Q5 | Bank licensing and bank management | 7 | Theory | 3 of 9 (licensing: 1 of 9) |
+| Q6 (a) | IBC: liquidation process | 9 | Theory | 1 of 9 |
+| Q6 (b) | IBC: individuals and partnership firms | 9 | Theory | 1 of 9 |
+| Q7 | Intellectual property: need and two types | 10 | Theory | 5 of 9 |
+| Q8 | Environmental framework and its impact | 12 | Theory | 6 of 9 (framework and impact: 2 of 9) |
+
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. The Insolvency Code as a whole came in 6 of 9 papers.*
+
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३४ मिनिटे द्या: १० + ५ × ३४ = १८० मिनिटे. Q1, Q2, Q4 आणि Q7 यांचे विषय इतर पेपरमध्येही आले आहेत, म्हणून ते आधी पाहा. Q6 निवडला तर दोन्ही भागांना प्रत्येकी १७ मिनिटे द्या. एक भाग येत नसेल तर तो प्रश्न सोडा.
+
+## Q1. Why is Business Law important for modern business organizations? Discuss the basic principles of business law. (आजच्या कंपन्यांना कायदा का हवा; कायद्यामागचे सहा मूळ विचार) [20 marks]
+
+> **In short:** Business law keeps modern business orderly, fair and safe. It rests on morality, ethics, common law, natural law, contract, and equity and fairness.
+
+### Introduction
+
+A modern firm deals with thousands of people whom it never meets. It sells online, borrows from banks and hires workers in many cities. It cannot depend on personal trust alone. Law gives everyone the same rules.
+
+### Meaning of business law (व्यवसायाला लागू होणारे नियम)
+
+**Business law** (व्यापार व उद्योगाला लागू होणारे कायदे) is the branch of law that governs the relations between companies, enterprises and individuals in commercial matters. It is also called commercial or mercantile law. It decides the rights, duties and liabilities of the parties.
+
+### Importance for modern business organisations (व्यवसायाला कायदा का हवा)
+
+1. **Orderly business.** The government, firms and the public know what conduct is expected.
+2. **Peaceful settlement of disputes.** A firm can go to a court, a tribunal or an arbitrator. It need not lose the customer or use pressure.
+3. **Creation of national wealth** (देशाची संपत्ती वाढण्याचा पाया). Investors put in money when their rights are safe.
+4. **Protection of employees.** The law protects wages, safety and social security. A safe worker stays longer and works better.
+5. **Response to change.** Technology and global trade bring new risks, such as data theft. Updated laws deal with them.
+6. **Help to managers.** Marketing, finance, production and HR all have legal duties. Knowing them avoids fines and court cases.
+
+### Basic principles of business law (कायद्यामागचे मूळ विचार)
+
+```mermaid
+flowchart TD
+    P["Principles of business law"] --> A["Law and morality"]
+    P --> B["Business ethics"]
+    P --> C["Common law"]
+    P --> D["Natural law"]
+    P --> E["Contractual principles"]
+    P --> F["Equity and fairness"]
+```
+
+*Figure: Six principles of business law (draw this in the exam)*
+
+1. **Law and morality.** The **Natural Law School** (न्याय्य कायदाच खरा कायदा मानणारा विचार) says that law should rest on what is morally right. Obeying the law is itself a moral duty. Law cannot watch every moment of life, so moral duty fills the gap. A business must follow the law in **letter and spirit** (नियमाचे शब्द आणि त्यामागचा हेतू दोन्ही पाळणे).
+2. **Business ethics** (व्यवसायात योग्य-अयोग्य ठरवणे). A firm owes safe conditions to workers, good products to consumers and fair returns to shareholders. Law and ethics support each other, but they are not the same. A very high medicine price in an epidemic may be legal, yet it is unethical.
+3. **Common law** (न्यायाधीशांच्या निकालांतून तयार झालेला कायदा). Earlier, commercial law was not written in Acts. Judges decided cases with justice and equity, and these decisions became **precedents** (पुढच्या तशाच खटल्यात पाळायचे जुने निकाल). The Indian Contract Act, 1872 has its roots in English common law.
+4. **Natural law** (माणूस म्हणून जन्मतः मिळणारे हक्क). Some ethical principles stand above man-made laws. The idea of human rights comes from here. Many fair trade customs later became written law. Thomas Aquinas said that good is to be done and evil is to be avoided.
+5. **Contractual principles** (करार करताना पाळायची मूळ तत्त्वे). Section 2(h) of the Contract Act defines a contract as "an agreement enforceable by law". One party, the offeror, makes an offer. The other, the offeree, accepts it. Almost every business relation, even a small purchase, rests on a contract.
+6. **Equity and fairness.** Equality gives the same thing to everyone. **Equity** (प्रत्येकाच्या परिस्थितीनुसार योग्य वागणूक) gives each one what is fair for its size and capacity. So only companies above certain limits must spend on **Corporate Social Responsibility** (कंपनीने नफ्यातील काही भाग समाजासाठी खर्च करणे).
+
+### Example
+
+*(hypothetical)* An online shop sells pressure cookers. It must deliver what it promised (contract). It should tell buyers about a known defect even if nobody asks (ethics). If the defect injures someone, judges look at earlier decisions (common law). When the shop grows very big, it also has CSR duties (equity).
+
+### Conclusion
+
+Business law gives modern firms certainty, safety and trust. Its six principles show that it is more than a list of penalties. They ask a firm to be honest, fair and responsible as well as legal. A firm that follows both the words and the spirit of the law earns a good name and lasts longer.
+
+> **मराठीत समजून घ्या:** रस्त्यावर वाहतुकीचे नियम नसतील तर प्रत्येक जण अडकतो. नियम पाळले तर सगळेच लवकर पोहोचतात. व्यवसायाचे कायदेही असेच रस्ता मोकळा ठेवतात. पण या नियमांमागे विचार असतो: दुसऱ्याला इजा करू नये, दिलेला शब्द पाळावा, लहान-मोठ्याचा विचार करून ओझे द्यावे. म्हणूनच मोठ्या ट्रकला वेगळा नियम आणि सायकलला वेगळा नियम असतो. हेच न्याय्य वागणुकीचे तत्त्व कायद्यातही दिसते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - महत्त्वाचे मुद्दे थोडक्यात लिहा; सहा तत्त्वांना निम्म्याहून जास्त जागा द्या.
+> - प्रत्येक तत्त्वापुढे एक उदाहरण किंवा नाव लिहा: Aquinas, कलम 2(h), CSR.
+> - Principles आणि objectives यांची गल्लत करू नका. तत्त्वे म्हणजे कायद्यामागचा विचार; उद्दिष्टे म्हणजे कायद्याने साधायची कामे.
+
+*📘 Source: Block 1, Unit 1 "Introduction to Business Law" — §1.2, §1.4; Unit 2 "Concepts and Principles" — §2.3*
+
+## Q2. Explain the essentials of a partnership and discuss the different types of partners. (भागीदारी होण्यासाठी काय लागते आणि भागीदार किती प्रकारचे) [20 marks]
+
+> **In short:** A partnership needs two or more persons, an agreement, a business, profit sharing and mutual agency. Partners differ in role, but most are liable to outsiders.
+
+### Introduction
+
+Partnership is a simple way to join money and skill. The Indian Partnership Act, 1932 governs it.
+
+**Section 4** defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all". Each person is called a **partner** and all of them together are called a **firm** (सगळ्या भागीदारांना मिळून दिलेले नाव).
+
+If even one essential from this definition is missing, there is no partnership.
+
+### Essentials of a partnership (या गोष्टी असतील तरच भागीदारी)
+
+1. **Two or more persons.** At least two competent persons are needed. The maximum is 50, under the Companies Act, 2013 (Section 464) and its rules. If only one person remains, the partnership ends.
+2. **Agreement** (Section 5). Partnership comes from a contract, not from birth. So a Hindu joint family business is not a partnership. The agreement may be oral or written. A written **partnership deed** (भागीदारीच्या सगळ्या अटींचा लेखी करार) is safer.
+3. **Lawful business.** It covers trade, occupation and profession (Section 2(b)). Even one single venture is enough. Charity is not a business.
+4. **Sharing of profits.** Partners must share profits. They usually share losses too, but that is not essential.
+5. **Mutual agency** (प्रत्येक भागीदार दुसऱ्याच्या वतीने व्यवहार करतो). Every partner is an owner and also an agent of the others. His acts bind them, and their acts bind him.
+6. **Unlimited liability** (धंद्याचे कर्ज फेडायला स्वतःची मालमत्ताही वापरली जाणे). Every partner is liable for the acts of the firm, jointly and severally (Section 25).
+
+**The true test.** Profit sharing alone does not prove partnership (Section 6). In *Cox v. Hickman* (1860), creditors received a share of the profits of a business to recover their debts. They were held not to be partners. The real test is mutual agency.
+
+### Types of partners (कोण सक्रिय, कोण फक्त नावाचा)
+
+A person becomes a partner by agreement or by holding out (Section 28).
+
+1. **Active partner** (रोजच्या कारभारात भाग घेणारा). He runs the business and acts for the others. When he retires, he must give **public notice** (आपण बाहेर पडलो असे सर्वांना जाहीर सांगणे). Otherwise he stays liable for later acts.
+2. **Sleeping or dormant partner** (पैसा लावतो, पण कारभारात नसतो). He brings money and shares profits, but takes no part in management. He is still liable to outsiders.
+3. **Nominal partner** (फक्त नाव वापरू देणारा). He lends only his good name. Outsiders trust that name, so he is liable to them.
+4. **Partner in profits only.** The others agree that he will not share losses. This binds only the partners. Outsiders can still recover from him.
+5. **Sub-partner** (भागीदाराच्या नफ्यातून वाटा घेणारा बाहेरचा माणूस). A partner shares his own profit with an outsider. This person has no rights against the firm and no liability for its debts.
+6. **Partner by estoppel or holding out** (मी भागीदार आहे असे भासवल्याने जबाबदार ठरणारा). He lets others believe that he is a partner. If someone gives credit on that belief, he must pay.
+
+| Type | Brings capital | Manages | Liable to outsiders | Public notice |
+|---|---|---|---|---|
+| Active | Yes | Yes | Yes | Needed |
+| Sleeping | Yes | No | Yes | Not needed |
+| Nominal | No | No | Yes | Needed |
+| Profits only | Usually | Maybe | Yes | As per role |
+| Sub-partner | No | No | No | Not applicable |
+| By holding out | No | No | To those misled | Not applicable |
+
+*Table: Types of partners compared (draw this in the exam)*
+
+**Position of a minor.** A person below 18 cannot be a full partner. With the consent of all, he may be admitted to the **benefits** of the firm (Section 30). His liability is limited to his share. Within six months of becoming a major, he must give public notice of his choice. If he gives no notice, he becomes a partner.
+
+### Example
+
+*(hypothetical)* Asha, Bharat and Charu open a coaching class. Asha teaches daily (active). Bharat gives ₹5 lakh but never comes (sleeping). Charu, a famous professor, only lends her name (nominal). The class does not pay its rent. The landlord can recover it from all three.
+
+### Conclusion
+
+Agreement, profit sharing and mutual agency make a partnership. The type of partner decides his role inside the firm. But to outsiders almost every partner is fully liable, so one must choose partners with care.
+
+> **मराठीत समजून घ्या:** लग्नाचा मंडप उभारणाऱ्या तीन मित्रांचा विचार करा. एक रोज कामावर असतो, दुसरा फक्त पैसे देतो आणि तिसऱ्याचे फक्त नाव पाटीवर असते. मंडपाचे कापड उधार आणले आणि पैसे थकले, तर कापडवाला तिघांकडेही मागू शकतो, कारण त्याने तिघांवरही विश्वास ठेवला होता. एकाने केलेला व्यवहार सगळ्यांना बांधतो, हीच भागीदारीची खरी ओळख आहे. फक्त नफ्यात वाटा मिळतो म्हणून कोणी भागीदार होत नाही.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - कलम ४ ची व्याख्या, *Cox v. Hickman* (1860) आणि mutual agency या तीन गोष्टी नक्की लिहा.
+> - प्रकारांचा तक्ता काढा; "Liable to outsiders" हा रकाना सर्वांत महत्त्वाचा आहे.
+> - Sub-partner फर्मच्या कर्जाला जबाबदार नसतो, sleeping partner मात्र असतो. येथे चूक करू नका.
+
+*📘 Source: Block 2, Unit 3 "The Partnership Act, 1932" — §3.2.1–3.2.4*
+
+## Q3. Explain the meaning of 'prospectus' in the context of a company. Also discuss the different types of prospectus. (जनतेला शेअर घेण्याचे आमंत्रण देणारे कागदपत्र आणि त्याचे प्रकार) [20 marks]
+
+> **In short:** A prospectus is a document that invites the public to buy a company's securities. Its types are red herring, shelf, abridged and deemed prospectus.
+
+### Introduction
+
+A company can take money from banks or from a small known group. When it needs a large amount, it may go to the public. But people will not give money to a company they do not know. So the law makes the company tell the full truth in a prospectus.
+
+### Meaning of prospectus (शेअर घ्या असे जनतेला सांगणारे कागदपत्र)
+
+**Section 2(70)** of the Companies Act, 2013 defines a prospectus as any document described or issued as a prospectus. It includes:
+
+- a red herring prospectus (Section 32);
+- a shelf prospectus (Section 31); and
+- any notice, circular, advertisement or other document that invites offers from the public to subscribe for or buy the **securities** (शेअर, कर्जरोखे अशी गुंतवणुकीची साधने) of a company.
+
+So the name on the paper does not matter. If a document invites the **public**, it is a prospectus. An offer to a small chosen group is a private placement, not a public offer.
+
+### Why a prospectus is needed
+
+1. It gives investors true information, so that they can decide.
+2. It makes the company and its directors legally responsible for what they say.
+3. It is the basis of the contract between the company and the applicants.
+4. It lets **SEBI** (शेअर बाजारावर लक्ष ठेवणारी सरकारी संस्था) and the Registrar check the issue.
+
+### Legal requirements (कायद्याने घातलेल्या अटी)
+
+1. It must be dated and signed.
+2. It must state the matters in Section 26: objects of the issue, capital structure, risk factors, directors, opening and closing dates, and so on.
+3. It must be filed with the Registrar before issue. It is valid only if issued within **90 days** of that filing.
+4. A **misstatement** (खोटी किंवा दिशाभूल करणारी माहिती) brings criminal liability under Section 34 and civil liability under Section 35.
+
+### Types of prospectus (माहितीपत्रकाचे चार प्रकार)
+
+```mermaid
+flowchart TD
+    P["Types of prospectus"] --> A["Red herring: s.32"]
+    P --> B["Shelf: s.31"]
+    P --> C["Abridged: s.33"]
+    P --> D["Deemed: s.25"]
+```
+
+*Figure: Four types of prospectus (draw this in the exam)*
+
+1. **Red herring prospectus** (किंमत किंवा शेअरची संख्या अजून न सांगणारे माहितीपत्रक). It has almost all the information, but not the full details of the price or number of securities. It is filed with the Registrar at least **three days** before the issue opens. After the issue closes, the final prospectus gives the closing price and the total money raised. Any change between the two must be highlighted. Most **book-built** (लोकांच्या बोलीवरून किंमत ठरवणे) public issues in India use it.
+2. **Shelf prospectus** (अनेक वेळा शेअर विकण्यासाठी एकच माहितीपत्रक). One prospectus is used for several issues over a period. SEBI decides which companies may use it, usually banks and financial institutions. It is valid for up to **one year** from the opening of the first offer. Before each later offer, the company files an **information memorandum** in Form PAS-2. It tells about new charges and changes in the financial position.
+3. **Abridged prospectus** (मुख्य मुद्द्यांचा थोडक्यात सारांश). It is a short summary of the main points, as SEBI specifies. Every application form must carry it. An investor can ask for the full prospectus before the issue closes.
+4. **Deemed prospectus** (कंपनीचेच माहितीपत्रक मानले जाणारे कागदपत्र). Sometimes a company allots its shares to a merchant banker, who then offers them to the public. This is called an **offer for sale**. The banker's document is treated as the company's own prospectus. This applies if the public offer is made within **six months** of the allotment, or if the company had not yet received the full price. So a company cannot escape its duty by using a middleman.
+
+| Type | Section | Key feature |
+|---|---|---|
+| Red herring | 32 | No complete price or quantity |
+| Shelf | 31 | Many issues, valid up to one year |
+| Abridged | 33 | Summary with the application form |
+| Deemed | 25 | Offer for sale through a middleman |
+
+*Table: Types of prospectus at a glance*
+
+### Example
+
+*(hypothetical)* "Godavari Solar Ltd" plans a public issue. It files a red herring prospectus with a price band of ₹90 to ₹100 per share. Each application form has the abridged prospectus. Bids come in and the price is fixed at ₹98. The company then files the final prospectus with this price.
+
+### Conclusion
+
+A prospectus is a promise of truth to the public. The company gets capital and the investor gets reliable facts. The different types suit different needs, but the duty of full and honest disclosure is the same in all.
+
+> **मराठीत समजून घ्या:** एखादी संस्था गावात मोठी पतपेढी काढण्यासाठी घरोघरी पैसे मागते. लोक विचारतात: पैसे कशासाठी, चालवणार कोण, धोका काय? या सगळ्याची खरी उत्तरे एका कागदावर लिहून द्यावी लागतात. कंपनीसाठी तो कागद म्हणजे prospectus. कधी त्यात किंमत नंतर भरली जाते, कधी तो एकच कागद वर्षभर चालतो, तर कधी त्याचा छोटा सारांश अर्जासोबत देतात. खोटे लिहिले तर मात्र कंपनी आणि संचालक दोघेही अडकतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - व्याख्येत "invites the public" हे शब्द असलेच पाहिजेत.
+> - चारही प्रकारांची कलमे आणि मुदती लिहा: 3 दिवस, 1 वर्ष, 6 महिने, 90 दिवस.
+> - Red herring मध्ये माहिती खोटी असते असे लिहू नका; फक्त किंमत किंवा संख्या पूर्ण दिलेली नसते.
+
+*📘 Source: Block 2, Unit 4 "The Companies Act, 2013" — §4.3.3*
+
+## Q4. What is a 'Contract'? Discuss briefly the essentials of a valid contract. (करार म्हणजे काय आणि तो टिकण्यासाठी कोणत्या अटी लागतात) [20 marks]
+
+> **In short:** A contract is an agreement enforceable by law. It needs offer and acceptance, consideration, capacity, free consent, a lawful object and certain other conditions.
+
+### Introduction
+
+We make agreements every day. We buy milk, order goods online and rent rooms. The law does not enforce all of them. The Indian Contract Act, 1872 tells which agreements become contracts.
+
+### Meaning of contract (कायद्याने पाळावाच लागणारा समझोता)
+
+Section 2(h) defines a **contract** as "an agreement enforceable by law". It grows in three steps:
+
+```mermaid
+flowchart LR
+    A["Offer: s.2(a)"] --> B["Acceptance: s.2(b)"]
+    B --> C["Agreement: s.2(e)"]
+    C --> D["Enforceable by law"]
+    D --> E["Contract: s.2(h)"]
+```
+
+*Figure: How an offer becomes a contract (draw this in the exam)*
+
+So all contracts are agreements, but all agreements are not contracts. An invitation to dinner is an agreement, but no court will enforce it.
+
+### Essentials of a valid contract (करार टिकण्यासाठी लागणाऱ्या अटी)
+
+**Section 10** gives the main test. All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not expressly declared to be void. From this Act and court decisions we get these essentials:
+
+1. **Offer and acceptance.** One party makes a definite offer and the other accepts it fully. If he changes the terms, it is a **counter-offer** (मूळ प्रस्ताव बदलून मांडलेला नवा प्रस्ताव), not an acceptance.
+2. **Intention to create legal relations** (कायद्याने बांधून घेण्याचा हेतू). In *Balfour v. Balfour* (1919), a husband promised a monthly sum to his wife. The court did not enforce it, because it was a domestic promise. In business deals, this intention is presumed.
+3. **Lawful consideration** (वचनाच्या बदल्यात मिळणारी किंमत), Section 2(d). Each side must give or promise something. It may be past, present or future. It need not be equal in value, but it must be real and lawful. An agreement without consideration is generally void (Section 25). A registered written gift promise between near relatives is one exception.
+4. **Capacity of parties** (करार करायला कायद्याने योग्य असणे), Section 11. A person must be 18 or above, of sound mind and not disqualified by law. In *Mohori Bibee v. Dharmodas Ghose* (1903), the Privy Council held that a minor's agreement is **void ab initio** (सुरुवातीपासूनच कायद्यात अस्तित्व नसलेला).
+5. **Free consent**, Sections 13 to 22. Both parties must agree on the same thing in the same sense. Consent is not free if it is caused by coercion, **undue influence** (वरचढ स्थानाचा फायदा घेऊन मिळवलेला होकार), fraud, **misrepresentation** (खरे समजून अजाणता दिलेली चुकीची माहिती) or mistake. The first four make the contract voidable. A mistake of both parties about an essential fact makes it void.
+6. **Lawful object**, Section 23. The purpose must not be illegal, immoral or against **public policy** (समाजाच्या व देशाच्या हिताविरुद्ध नसणे). An agreement to smuggle gold is void.
+7. **Not expressly declared void.** The Act itself cancels some agreements. Examples are restraint of marriage (Section 26), restraint of trade (Section 27) and **wager** (पैज किंवा सट्टा) (Section 30).
+8. **Certainty of terms**, Section 29. "I will sell you 100 tonnes of oil" is void if nobody can say which oil.
+9. **Possibility of performance**, Section 56. A promise to do an impossible act is void.
+10. **Legal formalities.** Most contracts may be oral. But some laws ask for writing, stamp or registration, for example in the sale of land.
+
+### Valid, void and voidable (टिकणारा, रद्द आणि रद्द करता येणारा करार)
+
+| Point | Valid contract | Void agreement | Voidable contract |
+|---|---|---|---|
+| Meaning | Has all essentials | Has no legal force | One party may cancel it |
+| Example | Normal sale of goods | Agreement with a minor | Consent taken by fraud |
+| Who can enforce | Both parties | Nobody | The party who was wronged decides |
+
+*Table: What happens when an essential is missing*
+
+### Example
+
+*(hypothetical)* A college orders 50 computers from a dealer at ₹40,000 each, so the price is ₹20,00,000. The dealer accepts in writing. Both are competent, nobody is forced, and the object is lawful. The computers and the money are the consideration. So this is a valid contract. If the dealer does not deliver, the college can claim **damages** (वचन मोडल्याने झालेल्या तोट्याची भरपाई).
+
+### Conclusion
+
+A contract is a promise with the power of law behind it. That power comes only when all the essentials are present. So a careful manager checks them before signing, not after a dispute starts.
+
+> **मराठीत समजून घ्या:** मित्राला "रविवारी चहाला ये" असे सांगितले आणि तो आला नाही, तर आपण न्यायालयात जात नाही. पण घर भाड्याने द्यायचे ठरले, रक्कम ठरली आणि दोघांनी मान्य केले, तर शब्द मोडणाऱ्याकडून भरपाई मागता येते. फरक असा की दुसऱ्या व्यवहारात मोबदला आहे, हेतू गंभीर आहे आणि कायदा त्यामागे उभा आहे. मात्र भाडेकरू सोळा वर्षांचा असेल किंवा सही धमकावून घेतली असेल, तर तो कागद टिकत नाही.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - सुरुवातीला कलम 2(h) आणि कलम 10 लिहा. मग आठ ते दहा अटी कलमांसह लिहा.
+> - *Balfour* (1919) आणि *Mohori Bibee* (1903) हे दोन खटले विसरू नका.
+> - Void आणि voidable हे वेगळे शब्द आहेत. अल्पवयीन व्यक्तीचा करार void असतो, voidable नाही.
+
+*📘 Source: Block 3, Unit 5 "General Principles of Contracts" — §5.3, §5.5*
+
+## Q5. Discuss the regulations in relation to the bank licensing and bank management. (बँक सुरू करायला परवाना कसा मिळतो; मालक व संचालक यांच्यावरील नियम) [20 marks]
+
+> **In short:** No bank can start without an RBI licence. The law also limits who controls a bank and lets the RBI approve or remove its managers.
+
+### Introduction
+
+A bank accepts public deposits that must be repaid on demand. It also gives a cheque facility. So the wrong owner or manager can harm lakhs of families. The **Banking Regulation Act, 1949** (BR Act) therefore controls two things: who can enter banking, and who can run a bank.
+
+### Regulation of bank licensing (बँक सुरू करण्याच्या परवान्याच्या अटी)
+
+1. **Licence is compulsory** (Section 22). Only a banking company can use the word "bank" (Section 7) or give a cheque facility. Bodies created by special laws are the exception. The RBI may also attach conditions to the licence.
+2. **The RBI must be satisfied** about these points:
+    - the bank can pay its present and future depositors in full;
+    - it has enough capital and good earning prospects;
+    - its proposed management will not harm the public or depositors;
+    - the new bank serves public interest in that area.
+3. **Types of licence.** Conditions differ with the risk.
+
+    | Type | What it can do |
+    |---|---|
+    | Payments bank | Takes deposits and sends payments; gives no commercial loans |
+    | Small finance bank | Mainly small loans (up to ₹25 lakh, as per the book) |
+    | Universal commercial bank | All banking business; strictest conditions |
+
+4. **Licence "on tap"** (अटी पूर्ण असतील तर कधीही अर्ज करता येणारा परवाना). A fit applicant can apply at any time.
+5. **Branches** (Section 23). Opening a branch needs RBI permission. Banks now have a general permission if they keep a proper balance of rural and urban branches.
+6. **Foreign banks.** They get a licence on **reciprocity** (तुम्ही आमच्या बँकांना परवानगी द्या, आम्ही तुमच्या). The RBI prefers that they work through an Indian company. Then trouble in the parent bank abroad does not hurt Indian depositors.
+7. **Capital.** The RBI fixes the minimum capital. A bank must also keep more capital against riskier loans, as the **Basel norms** (कर्जाच्या धोक्यानुसार बँकेने स्वतःचा किती पैसा ठेवायचा याचे जागतिक नियम) require. A home loan needs less capital than an unsecured business loan. This stops owners from taking big risks with depositors' money.
+
+### Regulation of bank management (बँकेचे मालक आणि संचालक कसे असावेत)
+
+```mermaid
+flowchart TD
+    M["Control over bank management"] --> A["Limits on shareholding"]
+    M --> B["No conflict of interest"]
+    M --> C["Qualified Board"]
+    M --> D["RBI approval and removal"]
+```
+
+*Figure: Four controls on bank management (draw this in the exam)*
+
+**(i) Control through shareholding**
+
+- Preference shareholders have no voting rights in a banking company.
+- One shareholder cannot use more than **10%** of the total votes. The RBI may raise this limit up to **26%** (Section 12).
+- Buying **5%** or more of the shares or votes needs prior RBI approval (Section 12B).
+- While giving a licence, the RBI fixes a timetable for the promoters to reduce their stake. So one dominant owner cannot mix his own interest with the bank's interest.
+
+**(ii) No conflict of interest** (स्वतःचा फायदा आणि बँकेचे हित यांत संघर्ष)
+
+- A bank cannot lend to its directors or to firms in which they are interested (Section 20).
+- It cannot write off such a debt, or give more time for it, without RBI approval (Section 20A).
+
+**(iii) Qualified Board**
+
+- Most directors must have the expert knowledge listed in Section 10A.
+- The Chairman and Managing Director need special knowledge and practical experience in the work.
+- Directors and employees are treated as **public servants** (सरकारी नोकराप्रमाणे भ्रष्टाचारासाठी जबाबदार) under the anti-corruption law (Section 46A).
+
+**(iv) Powers of the RBI**
+
+- Appointment, pay and removal of the Chairman, MD, CEO and directors need RBI approval (Section 35B).
+- The RBI can remove a manager who is not a **fit and proper person** (चारित्र्य व क्षमता यांनी पदाला योग्य व्यक्ती) (Section 36AA) and can add directors (Section 36AB).
+- In consultation with the Central Government, it can supersede the whole Board and appoint an **Administrator** (मंडळाऐवजी बँक चालवायला नेमलेली व्यक्ती) (Section 36ACA).
+
+For public sector banks, the Central Government uses many of these powers.
+
+### Example
+
+In March 2020, the RBI superseded the Board of Yes Bank and appointed an Administrator. State Bank of India then invested under a rescue scheme. The depositors' interest came before the interest of the old managers. (not in the IGNOU book — addition)
+
+### Conclusion
+
+Licensing keeps weak and unfit people out of banking. Rules on management keep a bank honest after it starts. Together they protect depositors, who have no direct say in how the bank is run.
+
+> **मराठीत समजून घ्या:** शाळेची बस चालवायला दोन गोष्टी पाहतात. आधी परवाना देताना गाडी आणि चालक योग्य आहेत का हे तपासतात. नंतरही चालक नीट चालवतो का, यावर लक्ष ठेवतात; तो चुकला तर त्याला बदलतात. बसमधील मुले म्हणजे ठेवीदार. बँकेसाठी ही दोन्ही कामे रिझर्व्ह बँक करते. एकाच माणसाच्या हातात बँकेची सगळी सत्ता जाऊ नये, म्हणून मतांवरही मर्यादा घातलेली आहे.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - उत्तराचे दोन भाग करा: licensing आणि management. दोन्हींना समान जागा द्या.
+> - 5%, 10%, 26% हे आकडे आणि कलमे 22, 12B, 20, 35B, 36ACA लक्षात ठेवा.
+> - Payments bank कर्ज देत नाही, small finance bank देते; ही चूक टाळा.
+
+*📘 Source: Block 4, Unit 7 "Banking and Other Allied Regulations" — §7.3–7.4*
+
+## Q6. Discuss the following in relation to insolvency and bankruptcy code–2016: (a) Liquidation process (b) Insolvency resolution and bankruptcy of individuals and partnership firms (कंपनी बंद करून देणी फेडणे; व्यक्ती व भागीदारी फर्म कर्जात बुडाल्यास काय) [20 marks]
+
+> **In short:** Under the IBC, a company is liquidated only when rescue fails. Individuals and firms get three routes: fresh start, insolvency resolution and bankruptcy.
+
+### Introduction
+
+**Insolvency** (देणी वेळेवर फेडता न येण्याची स्थिती) means that a debtor cannot pay his debts when they fall due. The Insolvency and Bankruptcy Code, 2016 (IBC) gives one law for companies, LLPs, firms and individuals. For companies the authority is the National Company Law Tribunal (NCLT). For individuals and partnership firms it is the Debt Recovery Tribunal (DRT).
+
+### (a) Liquidation process (मालमत्ता विकून देणी फेडणे आणि कंपनी बंद करणे)
+
+The Code first tries to save the company through the **Corporate Insolvency Resolution Process** (अडचणीतील कंपनी ठरावीक मुदतीत वाचवण्याची प्रक्रिया), or CIRP. **Liquidation** comes only when this fails.
+
+#### When the NCLT orders liquidation (Section 33)
+
+1. No resolution plan comes before the CIRP period ends.
+2. The NCLT rejects the plan because it breaks the rules.
+3. The **Committee of Creditors** (पैसे देणाऱ्यांचा निर्णय घेणारा गट) decides to liquidate during the CIRP.
+4. The company breaks an approved plan, and an affected person applies.
+
+#### Steps in liquidation
+
+```mermaid
+flowchart LR
+    A["CIRP fails"] --> B["NCLT order"]
+    B --> C["Public announcement"]
+    C --> D["Liquidator sells assets"]
+    D --> E["Payment: s.53"]
+    E --> F["Dissolution: s.54"]
+```
+
+*Figure: Liquidation process under the IBC (draw this in the exam)*
+
+1. A **public announcement** says that the company is in liquidation. The order also goes to the authority where the company is registered.
+2. The **liquidator** (मालमत्ता विकून पैसे वाटणारी नेमलेली व्यक्ती) takes charge of the assets.
+3. He checks the claims of the creditors and sells the assets.
+4. He pays the money in the order fixed by Section 53, called the **waterfall** (कोणाला आधी आणि कोणाला नंतर पैसे द्यायचे तो क्रम).
+
+| Order | Who is paid |
 |---|---|
-| Course | MMPC-013: Business Law (MBA / MBA (B&F)) |
-| Term | June 2023 |
-| Time / Max. Marks | 3 hours / 100 (weightage 70%) |
-| Instructions | Answer any **five** questions. All questions carry equal marks (20 each). |
+| 1 | Costs of the CIRP and liquidation |
+| 2 | Workmen's dues (24 months) and secured creditors who give up their security |
+| 3 | Dues of other employees (12 months) |
+| 4 | Unsecured financial creditors |
+| 5 | Government dues and unpaid balance of secured creditors |
+| 6 | Other debts |
+| 7 | Preference shareholders, then equity shareholders |
 
-> All eight questions are answered for practice; in the exam, answer any five. Write in your own words.
+*Table: Order of payment under Section 53*
 
----
+(The steps after the order come from the Code. Under the 2026 amendment, liquidation should end within 180 days, extendable by 90 days, and the resolution professional cannot become the liquidator: not in the IGNOU book — addition.)
 
-## Q1. Why is Business Law important for modern business organizations? Discuss the basic principles of business law.
+### (b) Individuals and partnership firms (व्यक्ती आणि भागीदारी फर्म यांच्यासाठी तीन मार्ग)
 
-**Meaning.** Business law is the body of legal rules governing the formation, operation, financing and closure of businesses, and their relations with the State, consumers, employees and other businesses.
+Part III of the Code deals with them. The authority is the **DRT**. The minimum default is ₹1,000.
 
-**Significance**
-1. **Orderly conduct of business.** It promotes the orderly treatment of business affairs and regulates commercial activities according to established law.
-2. **Dispute settlement.** It provides mechanisms (courts, tribunals, arbitration and mediation) for settling disputes fairly and amicably.
-3. **Wealth creation.** It is the part of the legal system most fundamental to national wealth creation. It sets the rules for successful relationships between the government, businesses and the public.
-4. **Responsible dealings.** It creates an environment for responsible, peaceful dealings among enterprises and safeguards **employees' rights.**
-5. **Response to a dynamic environment.** Technology, globalisation and digital markets require constantly updated laws.
-6. **Managerial relevance.** Every functional area (finance, marketing, HR, operations) involves legal compliance and legal risk.
+#### 1. Fresh start (गरीब कर्जदाराला कर्जमाफी देऊन नवी सुरुवात)
 
-**Principles of business law (Unit 2.3)**
+This is for very poor debtors with small debts. The debtor applies to the DRT for **discharge** (कर्जातून कायदेशीर सुटका). The limits are:
 
-1. **Law and morality.** The Natural Law school says law should rest on what is morally "correct". Obeying the law is itself a moral obligation. Law tells us *how* to proceed but cannot regulate every moment of life. Businesses therefore have moral duties, and business law guides them. Morality is achieved by following the law **in letter and in spirit**.
+- yearly income below ₹60,000;
+- assets not more than ₹20,000, and no house of his own;
+- qualifying debt not more than ₹35,000;
+- no earlier fresh start application.
 
-2. **Business ethics.** A business owes responsibilities to consumers, workers, vendors, shareholders and society:
-   - safe working conditions;
-   - good-quality products;
-   - fair returns;
-   - sustainable use of resources.
+Secured debts, fines and debts taken in the last three months are not covered.
 
-   Ethics guides decisions where no single answer is clearly right, and "law and business ethics serve as an interactive system". For example, contract law rests on commercial ethics of keeping promises. Law and ethics can also diverge. The Factories Act, 1948 permits employment of children above 14 so they can earn a living, though some consider this wrong.
+#### 2. Insolvency resolution (हप्त्यांची नवी योजना ठरवणे)
 
-3. **Common law.** Early commercial law grew from judge-made precedent and from the law, equity and merchant courts of England, not from statutes. Many Indian commercial statutes (the Contract, Sale of Goods and Partnership Acts) codified these principles. Precedent still fills gaps and guides interpretation.
+1. The debtor makes a **repayment plan** under an insolvency professional.
+2. Creditors holding 75% of the financial debt by value must approve it.
+3. The DRT then passes an order, and the plan binds both sides.
+4. The time limit is 180 days.
 
-4. **Natural law.** Some ethical principles are above man-made law, and basic human rights rest on this idea. Aquinas put it as "good is to be done and promoted, and evil is to be avoided". Trade customs and usages built on ethics, equity and fairness later became statute.
+#### 3. Bankruptcy (न्यायालयाने दिवाळखोर जाहीर करणे)
 
-5. **Contractual principles.** Every business relationship rests on contracts. Section 2(h) of the Indian Contract Act, 1872 defines a contract as "an agreement enforceable by law" (Salmond: an agreement that creates and defines obligations between the parties). An offeror makes an offer, and its acceptance by the offeree creates the contract. The Act lays down the essentials of validity and enforceability. Even a simple purchase of goods or services is a contract that attracts other statutes.
+If the plan is rejected or fails, the debtor or the creditors may ask for a bankruptcy order. A **bankruptcy trustee** takes over the property and distributes it. He applies for a discharge order after one year, or within 7 days after the creditors approve the completion of his work. Discharge does not cover debts from fraud or breach of trust.
 
-6. **Equity and fairness.** The law aims at equitable, not merely equal, treatment, so obligations are graded by size or activity. For example, CSR under Section 135 of the Companies Act, 2013 applies only above net-worth, turnover or net-profit thresholds, which puts more responsibility on bigger companies. Similar graded treatment appears in MSME benefits and in the small-company relaxations.
+A bankrupt person cannot become a public servant, act as a trustee or be elected to a public office.
 
-**Other guiding ideas.** Unit 1 also stresses:
-- **certainty and uniformity** of rules;
-- **freedom of contract**, subject to public policy;
-- **protection of the weaker party** (consumers, minors, investors);
-- **limited liability** and **separate legal entity**;
-- **access to justice**, including ADR.
+(So far Part III is in force only for persons who gave a personal guarantee for a company's loan, from 1 December 2019: not in the IGNOU book — addition.)
 
-**Conclusion.** These principles make business law more than a set of compliance rules. It works as a framework that balances profit with ethics, fairness and public interest.
+### Example
 
-Source: Block 1, Unit 1 – Introduction to Business Law (1.4 Significance); Unit 2 – Concepts and Principles (2.2 Concepts; 2.3 Principles of Business Law)
+*(hypothetical)* A textile company fails and no buyer offers a good plan. The NCLT orders liquidation and the assets bring ₹50 crore. First the costs are paid, then workmen and secured creditors. The money ends there, so shareholders get nothing. A street vendor with a debt of ₹30,000 and no house would use the fresh start route instead.
 
----
+### Conclusion
 
-## Q2. Explain the essentials of a partnership and discuss the different types of partners.
+Liquidation is the last step for a company, not the first. For individuals, the Code offers relief to the poorest and a repayment plan to others. Bankruptcy comes only when these fail.
 
-**Definition.** **Section 4, Indian Partnership Act, 1932:** "Partnership is the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all."
-- The persons are individually called **partners**, collectively a **firm**, and the name under which they do business is the **firm name.**
-- A firm is **not a separate legal entity.** It is only a collective name for the partners.
-- The firm name must not mislead the public, imply government patronage, or use the word "Limited".
+> **मराठीत समजून घ्या:** एखादे दुकान कर्जात बुडाले तर आधी ते वाचवण्याचा प्रयत्न करतात. जमले नाही तर सामान विकून पैसे वाटतात. पण मनमानी चालत नाही: आधी विक्रीचा खर्च, मग कामगार आणि तारण घेणारी बँक, आणि सगळ्यांत शेवटी मालक. अत्यंत गरीब माणसाचे छोटे कर्ज मात्र माफ करून त्याला नवी सुरुवात करू देतात. ज्याची थोडी कमाई आहे, त्याला हप्त्यांची नवी योजना मिळते.
 
-**Essentials of partnership**
-1. **Association of two or more persons.**
-   - At least 2 persons, who must be competent to contract.
-   - Maximum **50** (Rule 10, Companies (Miscellaneous) Rules, 2014, under **Section 464** of the Companies Act, 2013, which caps the number at 100).
-   - If the number falls to one, the partnership ends.
-2. **Agreement.** The relationship arises from **contract, not status** (Section 5). So a Hindu Undivided Family business is not a partnership. The agreement may be oral or written; a written **partnership deed** is preferable.
-3. **Business.** There must be a lawful business, which includes trade, occupation and profession (Section 2(b)). Even a single venture counts. A charitable activity does not.
-4. **Sharing of profits.** Partners agree to share profits. Sharing losses is usual but not essential. If one person takes all the profit, there is no partnership.
-5. **Mutual agency.** The business is carried on by all, or any of them acting for all. Each partner is both a **principal and an agent** of the others. This is the true test of partnership (*Cox v. Hickman*).
-6. **Unlimited liability.** Partners are **jointly and severally liable** for the firm's acts, and their personal assets can be used to pay the firm's debts.
+<!-- -->
 
-**Types of partners**
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही भागांना १०-१० गुण आहेत, म्हणून जागाही समान द्या.
+> - (a) मध्ये Section 33 ची चार कारणे आणि Section 53 चा क्रम लिहा. (b) मध्ये तीन मार्ग आणि ₹60,000, ₹20,000, ₹35,000 हे आकडे लिहा.
+> - कंपनीसाठी NCLT आणि व्यक्तीसाठी DRT; यांची अदलाबदल करू नका.
 
-There are two broad categories: partners by **agreement**, and partners by **holding out or estoppel** (Section 28). By role and liability:
+*📘 Source: Block 4, Unit 9 "Insolvency and Bankruptcy" — §9.7–9.8*
 
-| Type | Capital | Management | Profit share | Liability to third parties | Public notice on retirement |
-|---|---|---|---|---|---|
-| **Active / actual / ostensible** | Yes | Takes active part; agent of the others | Yes | Unlimited | Required |
-| **Sleeping / dormant** | Yes | No | Yes | Unlimited (for acts while a partner) | Not required |
-| **Nominal** | No | No | No | Liable to third parties as he lends his name | Required |
-| **Partner in profits only** | Yes | Usually no | Profits only, not losses (by agreement) | Liable to third parties | — |
-| **Sub-partner** | Shares a partner's profit | No | From the partner's share | **Not** liable to the firm's creditors; not a partner of the firm | — |
-| **Partner by estoppel / holding out** | No | No | No | Liable to those who gave credit on the faith of the representation | — |
+## Q7. What do you mean by 'Intellectual Property'? What is the need to protect it? Discuss in detail any two types of intellectual property. (बुद्धीची निर्मिती जपायची का आणि कशी; दोन प्रकार सविस्तर) [20 marks]
 
-- **Minor admitted to the benefits** (Section 30):
-  - A minor cannot be a full partner, but may be admitted to the benefits with the consent of all partners.
-  - Liability is limited to their share. They may inspect and copy the accounts.
-  - On attaining majority, they must elect within **6 months** (by public notice) whether to become a partner. If they stay silent, they become a partner and are personally liable from the date of admission to the benefits.
-- **Outgoing and incoming partners** are also recognised for liability purposes.
+> **In short:** Intellectual property means creations of the mind. The law protects it to reward creators. Patents protect inventions; copyright protects books, music, films and software.
 
-**Example.** A, B and C run a CA firm. D lends his reputable name but invests nothing (a nominal partner). E invests ₹10 lakh but does not participate (a sleeping partner). All of them are liable to the firm's creditors.
+### Introduction
 
-**Conclusion.** A partnership rests on agreement, profit-sharing and mutual agency, with unlimited liability. The type of partner determines their role and liability, but every partner except a sub-partner faces third-party liability.
+A new machine, a song or a mobile app can be worth more than a building. But such things are very easy to copy. So the law treats them as property and protects them.
 
-Source: Block 2, Unit 3 – The Partnership Act, 1932 (3.2 Nature of Partnership; 3.2.2 Essentials; 3.2.3 Types of Partner; 3.2.4 Minor)
+### Meaning of intellectual property (बुद्धीच्या निर्मितीवर मालकी म्हणजे काय)
 
----
-
-## Q3. Explain the meaning of 'prospectus' in the context of a company. Also discuss the different types of prospectus.
-
-**Meaning.** **Section 2(70) of the Companies Act, 2013:** a prospectus is "any document described or issued as a prospectus and includes a red herring prospectus referred to in Section 32 or shelf prospectus referred to in Section 31 or any notice, circular, advertisement or other document inviting offers from the public for the subscription or purchase of any securities of a body corporate."
-
-In short, it is the **offer document** through which a public company invites the public to subscribe for its securities.
-
-**Why it is needed**
-1. **Information and disclosure.** Investors decide on the basis of the company's business, management, financials, risks, objects of the issue and capital structure. The prospectus assures them that the company is creditworthy and well managed.
-2. **Investor protection.** **Section 26** and the **SEBI (ICDR) Regulations** prescribe its contents. There is civil liability (**Section 35**) and criminal liability (**Section 34**) for misstatements, and Section 36 punishes fraudulently inducing investment.
-3. **Basis of the contract.** The investor's application is an offer made on the strength of the prospectus. Allotment creates a contract between the company and the investor.
-4. **Regulatory scrutiny.** It must be **dated, signed** by all directors and **filed with the ROC** before issue (and with SEBI for listed issues). It is valid for **90 days** after filing.
-5. **Transparency in capital markets** and orderly fund-raising.
-
-**Types of prospectus**
-
-**1. Red herring prospectus (Section 32)**
-- Contains most of the information about the company **but not the complete details of the quantum or price** of the securities.
-- Used in **book-building** issues.
-- Filed with the ROC at least **3 days before the issue opens.**
-- After the issue closes, the final prospectus is filed with the ROC and SEBI, showing the total capital raised, the closing price and other details.
-- It carries the same obligations as a prospectus; any variations must be highlighted.
-
-**2. Shelf prospectus (Section 31)**
-- One prospectus for **multiple issues** over a period, **not exceeding one year** from the opening of the first issue, without a fresh prospectus each time.
-- Used by classes of companies specified by SEBI, e.g., banks, PFIs and frequent issuers.
-- Before each subsequent issue, an **information memorandum (Form PAS-2)** must be filed. It discloses new charges and changes in financial position since the last offer.
-
-**3. Abridged prospectus (Sections 2(1) and 33)**
-- A **memorandum of the salient features** of a prospectus, as specified by SEBI.
-- Every application form must be accompanied by an abridged prospectus. A full copy must be supplied on request.
-
-**4. Deemed prospectus (Section 25): offer for sale**
-- When a company allots securities to an intermediary (an issuing house or merchant banker) with a view to their being offered to the public, the offer document is **deemed to be a prospectus** issued by the company. All the liabilities attach.
-
-**5. Statement in lieu of prospectus** (historical)
-- Under the 1956 Act, a public company that did not invite the public had to file this statement with the ROC. The 2013 Act has no such requirement. Private placement uses a **private placement offer letter** (Section 42; Form PAS-4), which is *not* a prospectus.
-
-**Example.** For an IPO through book-building, a company files a draft red herring prospectus (DRHP) with SEBI, then an RHP with the ROC. After price discovery, it files the final prospectus. The application forms carry the abridged prospectus.
-
-**Conclusion.** The prospectus is the cornerstone of public fund-raising. It balances a company's need for capital with investors' right to full and true disclosure.
-
-Source: Block 2, Unit 4 – The Companies Act, 2013 (4.3.3 Prospectus)
-
----
-
-## Q4. What is a 'Contract'? Discuss briefly the essentials of a valid contract.
-
-**Meaning.** Under **Section 2(h) of the Indian Contract Act, 1872**, "an agreement enforceable by law is a contract." An **agreement** is "every promise and every set of promises forming the consideration for each other" (Section 2(e)). It arises from an accepted **proposal** (Section 2(a)–(b)).
-
-So: **Contract = Agreement + Legal enforceability.** All contracts are agreements, but not all agreements are contracts. Social and domestic arrangements are not contracts.
-
-**Section 10:** "All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void."
-
-**Essentials of a valid contract**
-
-1. **Proper offer and acceptance.**
-   - An offer must be definite and communicated.
-   - The acceptance must be **absolute and unqualified** (Section 7) and communicated.
-   - A counter-offer is a rejection.
-2. **Intention to create legal relations.** *Balfour v. Balfour* (1919): a domestic promise was not enforceable. Commercial agreements are presumed to be intended as binding.
-3. **Lawful consideration** (Section 2(d)). The promisor must receive something in return.
-   - It may move from the promisee or any other person, and may be past, present or future.
-   - It need not be adequate, but it must be real and lawful.
-   - Without consideration the agreement is **void** (Section 25), except for:
-     - a written, registered promise made out of natural love and affection;
-     - compensation for past voluntary services;
-     - a written promise to pay a time-barred debt.
-4. **Competent parties** (Section 11). The parties must have attained the age of majority (18), be of **sound mind** (Section 12), and not be disqualified by law (e.g., alien enemies, insolvents).
-   - **Minor's agreement: void ab initio** (*Mohori Bibee v. Dharmodas Ghose*, 1903).
-5. **Free consent** (Sections 13–22). Consent is not free if caused by:
-   - **coercion** (Section 15);
-   - **undue influence** (Section 16);
-   - **fraud** (Section 17);
-   - **misrepresentation** (Section 18);
-   - **mistake** (Sections 20–22).
-   
-   The first four make the contract **voidable**. A **bilateral mistake of fact** makes it **void.**
-6. **Lawful object** (Section 23). The object or consideration must not be:
-   - forbidden by law;
-   - one that defeats the law;
-   - fraudulent;
-   - injurious to person or property;
-   - immoral;
-   - opposed to public policy.
-7. **Not expressly declared void** (Sections 24–30). These include agreements:
-   - in restraint of marriage (Section 26);
-   - in restraint of trade (Section 27, subject to the exception for the sale of goodwill);
-   - in restraint of legal proceedings (Section 28);
-   - that are uncertain (Section 29);
-   - by way of wager (Section 30).
-8. **Certainty of meaning** (Section 29). The terms must be certain or capable of being made certain.
-9. **Possibility of performance** (Section 56). An agreement to do an impossible act is void. Supervening impossibility frustrates the contract.
-10. **Legal formalities.** Writing, registration or stamping where required. *Examples:* a gift of immovable property; a lease of over one year; an arbitration agreement.
-
-**Classification of agreements by validity**
-| Type | Meaning |
-|---|---|
-| Valid | All essentials present |
-| Void | Not enforceable at all |
-| Voidable | Enforceable at the option of one party |
-| Illegal | Forbidden by law; collateral agreements are also void |
-| Unenforceable | Valid but cannot be enforced for a technical reason, e.g., insufficient stamp |
-
-**Example.** An e-commerce firm agrees to supply 500 laptops to a college at ₹45,000 each. Both parties are competent, the consent is free, the object is lawful, and payment is consideration. It is a valid contract enforceable in court.
-
-**Conclusion.** These essentials ensure that only fair, deliberate and lawful promises are enforced. That is the foundation of commercial certainty.
-
-Source: Block 3, Unit 5 – General Principles of Contracts (5.3, 5.5 Essentials of Valid Contract)
-
----
-
-## Q5. Discuss the regulations in relation to the bank licensing and bank management.
-
-**Background.** Banking is different from other lending businesses:
-- deposits are **repayable on demand**;
-- banks provide **cheque facilities** and collect cheques for customers;
-- deposits are the public's money.
-
-So the **Banking Regulation Act, 1949 (BRA)**, read with the RBI Act, 1934, gives the **RBI** wide control over who may become a bank and how banks are managed.
-
-### (A) Regulation in relation to chartering / licensing
-
-1. **Licence is compulsory.**
-   - No company can carry on banking business in India without an **RBI licence** (Section 22 BRA).
-   - Existing banks were given time to obtain one when the BRA came into force.
-   - No entity other than a banking company may use the word **"bank"** in its name or offer cheque-writing facilities. Entities created under special statutes are an exception.
-2. **RBI's discretion, guided by statutory conditions.** Before granting a licence, the RBI must be satisfied that:
-   - the company can **pay its present and future depositors in full** as claims accrue;
-   - its affairs are not conducted against the interests of depositors;
-   - it has an **adequate capital structure and earning prospects**;
-   - the **general character of the proposed management** is not prejudicial to the public interest or depositors;
-   - the licence serves the **public interest**, including the availability of banking facilities in the area.
-
-   The RBI may attach conditions and may **cancel** a licence if they are breached.
-3. **Differentiated licences.** Banks posing lower risk face lighter conditions:
-   - **Payments Banks:** accept deposits and offer payment services, but give **no loans**;
-   - **Small Finance Banks:** loans of up to **₹25 lakh** per borrower (as stated in the unit), with a focus on small borrowers;
-   - **Universal (full-fledged) commercial banks:** the most onerous capital and "fit and proper" promoter conditions.
-
-   Licences are now **"on tap"** for eligible applicants. There is a roadmap for payments banks to become small finance banks and then universal banks.
-4. **Branch licensing.**
-   - Opening branches, defined widely to include all payment offices, needs RBI permission.
-   - Today banks have **general permission**, provided they keep a prescribed **rural/urban spread** (e.g., a share of branches in unbanked rural centres).
-5. **Foreign banks.**
-   - They need an RBI licence, granted on **reciprocity**.
-   - New entrants are encouraged to operate through a **wholly-owned subsidiary incorporated in India**, to ring-fence Indian depositors from the parent's problems abroad.
-6. **Capital requirements.**
-   - The BRA's minimum-capital figures are now only historical. The RBI prescribes **minimum paid-up capital by type of licence**.
-   - Ongoing **risk-based capital** follows the **Basel accords (now Basel III)**.
-   - **Why:** shareholders have limited liability, so they have an incentive to push management into riskier lending.
-   - **How:** capital is linked to the size and risk of the loan book. Little capital is needed against government loans, more against housing loans, and most against unsecured business loans. Off-balance-sheet exposures (guarantees) also count.
-   - **Tiers:** **Tier I** is the most permanent capital (equity and irredeemable preference shares, perpetual bonds). **Tier II** includes subordinated debt.
-
-### (B) Regulation in relation to bank management
-
-The regulation has two aspects: who controls the bank, and the quality and conduct of its management.
-
-**Control and shareholding**
-- Preference shareholders have no voting rights.
-- No shareholder can vote beyond **10%** of total voting rights. The RBI can raise this cap up to **26%**.
-- Acquiring **5% or more** of shares or voting rights requires prior RBI approval.
-- Licence conditions require promoters to dilute their holding over time.
-
-**Conflict of interest**
-- A bank cannot lend to its directors or to firms in which they are interested.
-- It cannot remit such debts without RBI approval.
-- A bank's director generally cannot be on the board of another company, except a subsidiary or a not-for-profit company.
-
-**Board composition**
-- A majority of directors must have specified professional or technical knowledge (accountancy, agriculture, banking, economics, law, SSI etc.).
-- There is only one whole-time Chairman or Managing Director.
-
-**RBI powers over management**
-- RBI approval is needed for the appointment, re-appointment, remuneration and removal of the Chairman, MD, CEO and whole-time directors.
-- The RBI can order the Board to be reconstituted.
-- It can remove managerial personnel and appoint its own nominees and additional directors.
-- With the Central Government, it can **supersede the Board and appoint an Administrator**, as was done with Yes Bank in 2020.
-
-**Other points**
-- Bank employees are treated as public servants under the Prevention of Corruption Act.
-- Similar rules apply to cooperative banks. For public-sector banks, many of these powers lie with the Central Government.
-
-**Conclusion.** Licensing controls **entry**: only adequately capitalised entities with fit and proper promoters may take public deposits. Management regulation controls **conduct**: it ensures independent, competent and conflict-free governance under RBI oversight, protecting depositors and financial stability.
-
-Source: Block 4, Unit 7 – Banking and Other Allied Regulations (7.3 Regulation in relation to Chartering/Licensing; 7.4 Regulation in relation to Bank Management)
-
----
-
-## Q6. Discuss the following in relation to Insolvency and Bankruptcy Code, 2016: (a) Liquidation process (b) Insolvency resolution and bankruptcy of individuals and partnership firms
-
-### (a) Liquidation process (corporate debtor)
-
-**When liquidation is ordered (Section 33).** Under the IBC, liquidation is the fall-back when the CIRP fails. The NCLT passes a liquidation order if:
-1. no resolution plan is received before the CIRP period (180 + 90 days, maximum 330 days) expires;
-2. the NCLT **rejects** the resolution plan for non-compliance with Section 30;
-3. the **Committee of Creditors decides to liquidate**, by a 66% vote at any time during the CIRP and before a plan is confirmed, and the RP applies; or
-4. the corporate debtor **contravenes an approved resolution plan**, and an affected person applies.
-
-Liquidation on other grounds, such as winding up by the Tribunal for acts against national security, is still dealt with under the **Companies Act, 2013**.
-
-**Steps in liquidation**
-1. **Order and public announcement.** The NCLT orders liquidation. A **public announcement** is made that the debtor is in liquidation, and the order is sent to the registering authority (the RoC).
-2. **Appointment of the liquidator.** Usually the resolution professional becomes the **liquidator** (Section 34). The powers of the Board, key managerial personnel and partners vest in the liquidator.
-3. **Moratorium on suits.** No suit or legal proceeding may be started by or against the corporate debtor without NCLT leave (Section 33(5)).
-4. **Employees.** The liquidation order is treated as **notice of discharge** to officers, employees and workmen, unless the business is continued (Section 33(7)).
-5. **Liquidation estate (Section 36).** The liquidator forms the estate in a fiduciary capacity. It includes the debtor's assets, but excludes third-party assets held in trust, employees' PF, gratuity and pension funds, and assets of subsidiaries.
-6. **Claims (Sections 38–42).** The liquidator invites, verifies and admits or rejects claims. Appeals against the liquidator's decisions lie to the NCLT.
-7. **Secured creditors (Section 52).** A secured creditor may either **relinquish** its security to the estate and take a place in the waterfall, or **realise** the security itself. In the second case, any shortfall ranks lower.
-8. **Realisation of assets.** Assets are sold by auction or private sale, including sale of the **business as a going concern**, under the IBBI Liquidation Regulations. The liquidator can also avoid preferential, undervalued, fraudulent and extortionate transactions (Sections 43–51).
-9. **Distribution waterfall (Section 53).** The order of priority:
-
-| Rank | Claim |
-|---|---|
-| 1 | CIRP costs and liquidation costs, in full |
-| 2 | Workmen's dues (24 months) and secured creditors who relinquished security, *pari passu* |
-| 3 | Wages and unpaid dues of other employees (12 months) |
-| 4 | Financial debts owed to unsecured creditors |
-| 5 | Government dues (2 years) and the unpaid balance of secured creditors who enforced security |
-| 6 | Remaining debts and dues |
-| 7 | Preference shareholders |
-| 8 | Equity shareholders or partners |
-
-10. **Dissolution (Section 54).** When the assets have been fully realised and distributed, the liquidator applies to the NCLT, which orders the corporate debtor **dissolved**. The process is to be completed within a time-line set by the IBBI regulations (generally one year).
-
-**Voluntary liquidation (Section 59).** A **solvent** company with no default may liquidate voluntarily. It needs:
-- a declaration of solvency by the directors;
-- a special resolution;
-- the approval of creditors holding two-thirds of the debt.
-
-### (b) Insolvency resolution and bankruptcy of individuals and partnership firms (Part III)
-
-Part III of the IBC deals with individuals (including **personal guarantors** to corporate debtors), proprietorships and partnership firms. The **adjudicating authority is the DRT**, with appeal to the DRAT. The minimum default is **₹1,000** (the Government may raise it). In practice, Part III has so far been notified only for **personal guarantors to corporate debtors** (from December 2019), whose cases go to the NCLT.
-
-There are three stages.
-
-**1. Fresh Start Process (Sections 80–93), for very small debtors**
-- **Eligibility:**
-  - gross annual income **below ₹60,000**;
-  - assets **not exceeding ₹20,000**;
-  - qualifying debts **not exceeding ₹35,000**;
-  - **no dwelling unit owned**;
-  - not an undischarged bankrupt;
-  - no previous fresh-start application.
-- **Excluded debts:** secured debts and debts incurred within 3 months before the application.
-- **How it works:** the application goes to the DRT through a resolution professional. A **moratorium** of 180 days applies. At the end, the debtor is **discharged** from qualifying debts and can make a "fresh start".
-
-**2. Insolvency Resolution Process (Sections 94–120)**
-- **Who may apply:** the debtor, or a creditor (after a demand notice), through a resolution professional.
-- **Interim moratorium** on legal actions from the date of application.
-- The RP examines the application and the DRT admits it.
-- The debtor prepares a **repayment plan** with the RP, for restructuring debts and affairs.
-- The plan needs approval by **more than three-fourths (75%) in value** of the creditors at the creditors' meeting.
-- The DRT then approves it, and it binds the debtor and creditors.
-- The process has a **180-day** timeline.
-- If the plan is rejected or fails, the debtor or creditors may apply for **bankruptcy**.
-
-**3. Bankruptcy (Sections 121–148)**
-- The DRT passes a **bankruptcy order**.
-- A **bankruptcy trustee** is appointed, and the estate of the bankrupt vests in the trustee.
-- A committee of creditors is formed. The trustee realises and distributes the estate in the statutory order of priority.
-- **Disqualifications from the bankruptcy commencement date.** The bankrupt cannot:
-  - act as a trustee or representative of any trust or estate;
-  - be appointed a public servant;
-  - be elected to public office or a local authority;
-  - borrow beyond limits without disclosure.
-- **Discharge order.** The trustee applies for discharge on the expiry of one year from the bankruptcy commencement date, or within 7 days of the creditors approving completion of administration. Discharge releases the bankrupt from bankruptcy debts. It does **not** release:
-  - debts incurred by **fraud or breach of trust**;
-  - **excluded debts**;
-  - the trustee's functions.
-
-**Partnership firms.** The firm, and partners for the firm's debts given their **unlimited, joint and several liability**, go through the same processes. The fresh start and bankruptcy provisions apply to the firm and its partners.
-
-**Conclusion.** Corporate liquidation under the IBC is a creditor-driven, time-bound last resort with a clear priority waterfall. Part III gives individuals and firms a humane path: discharge for the very poor, negotiated repayment plans, and orderly bankruptcy as the last step.
-
-Source: Block 4, Unit 9 – Insolvency and Bankruptcy (9.6 CIRP; 9.7 Liquidation Process under IBC 2016; 9.8 Individual Insolvency – Fresh Start, Insolvency Resolution, Discharge, Disqualifications)
-
----
-
-## Q7. What do you mean by 'Intellectual Property'? What is the need to protect it? Discuss in detail any two types of intellectual property.
-
-**Meaning of intellectual property.** Intellectual property (IP) means creations of the mind: inventions, literary and artistic works, designs, and symbols, names and images used in commerce. **IP rights** are legal rights that give creators **exclusive control for a limited time** over the use and exploitation of their creations.
-
-**Characteristics**
-- intangible;
-- territorial;
-- time-bound (except trademarks, which are renewable indefinitely);
-- assignable and licensable;
-- an exception to free competition, justified by public benefit.
-
-**Main types**
-- patents;
-- copyright and related rights;
-- trademarks;
-- industrial designs;
-- geographical indications;
-- trade secrets;
-- semiconductor layout designs;
-- plant varieties.
-
-India's laws comply with **TRIPS**: Patents Act 1970, Copyright Act 1957, Trade Marks Act 1999, Designs Act 2000 and GI Act 1999.
-
-**Need to protect IP (justifications)**
-1. **Incentive / utilitarian theory.** Without protection, others could copy at near-zero cost (free-riding), and nobody would invest in costly R&D or creative work. Exclusive rights let creators recover their costs and earn returns.
-2. **Labour (Lockean) / natural-rights theory.** A person is entitled to the fruits of their intellectual labour.
-3. **Personality theory (Hegel).** Creative works express the creator's personality. This is the basis of **moral rights** such as attribution and integrity.
-4. **Disclosure bargain.** Patents require full public disclosure in return for limited protection. Knowledge thus enters the public domain and builds future innovation.
-5. **Consumer protection and fair competition.** Trademarks and GIs prevent confusion and passing off, so consumers know the source and quality of goods.
-6. **Economic development.** IP attracts FDI and technology transfer, supports start-ups, and creates tradable assets for licensing, valuation and finance.
-7. **Balance.** IP protection is limited in time and scope, with exceptions such as fair dealing and compulsory licensing (*Natco v. Bayer*, 2012). This balances creators' rights with public access, for example to medicines.
-
-Two important types, **patents** and **copyright**, are discussed in detail below.
-
-### (a) Patent
-
-- **Meaning.** A patent is a **limited-term monopoly granted for an invention in exchange for public disclosure** of the invention. It is governed by the **Patents Act, 1970.** **Registration is mandatory.**
-- **Term: 20 years from the date of filing**, subject to annual renewal fees. During the term, others cannot make, use, sell, distribute or import the invention without consent. After expiry it enters the **public domain.**
-- **Subject matter:** products or processes.
-- **Criteria for patentability:**
-  1. **Novelty** (Section 2(1)(l)): not anticipated by publication or use anywhere in the world before the filing date. It is judged against a **single** prior-art reference; mosaicking is not permitted.
-  2. **Inventive step** (Section 2(1)(ja)): a technical advance or economic significance, or both, that is **non-obvious to a person skilled in the art.** This is the hardest test (*Biswanath Prasad Radhey Shyam v. Hindustan Metal Industries*: a mixed question of law and fact).
-  3. **Industrial application** (Section 2(1)(ac)): capable of being made or used in an industry.
-  4. **Not excluded** under **Section 3** or **Section 4.**
-     - Section 3 excludes, among other things, business methods, computer programs per se, traditional knowledge, and mere new forms of known substances without enhanced efficacy (Section 3(d)).
-     - Section 4 excludes atomic-energy inventions.
-- **Application contents:** title; a description that enables a person skilled in the art to work the invention; **claims** that define the legal boundaries.
-- **Procedure:** filing (provisional or complete) → publication → request for examination → examination → pre- or post-grant opposition → grant.
-- **Rights and safeguards:**
-  - exclusive rights, licensing and assignment;
-  - **compulsory licences** (Section 84; e.g., *Natco v. Bayer*, 2012);
-  - government use;
-  - revocation.
-- **Importance:** encourages R&D and investment, disseminates technical knowledge, and allows the commercialisation of innovation, e.g., in pharmaceuticals, electronics and engineering.
-
-### (b) Copyright
-
-- **Meaning.** Copyright protects **original creative and artistic works**:
-  - literary works (including software);
-  - dramatic, musical and artistic works;
-  - cinematograph films;
-  - sound recordings.
-  
-  It is governed by the **Copyright Act, 1957.**
-- **Automatic protection.** Copyright arises **the moment a work is created.** Registration is optional, though it is useful evidence.
-- **Originality.** The work must originate from the author and show minimal creativity. In ***Eastern Book Company v. D.B. Modak* (2008)** the Supreme Court rejected the "sweat of the brow" test and adopted the **"skill and judgment"** test.
-- **Bundle of economic rights.** These vary by work. For literary works:
-  - reproduce;
-  - issue copies;
-  - perform or communicate to the public;
-  - make films or sound recordings;
-  - translate;
-  - adapt.
-  
-  For films: make copies, sell or rent, and communicate to the public.
-- **Moral rights (Section 57):** the **right of attribution** and the **right of integrity.** These continue even after the economic rights are assigned.
-- **Term:**
-  - literary, dramatic, musical and artistic works: **author's lifetime + 60 years** (counted from the year after death);
-  - photographs, films and sound recordings: **60 years from publication.**
-- **Infringement and exceptions.** Unauthorised reproduction is infringement. **Fair dealing** (Section 52) permits private use, research, criticism, review and news reporting, among other uses.
-- **Remedies:** civil (injunction, damages, accounts) and criminal (imprisonment and fine). Border measures are also available.
-- **Business relevance:** software firms, publishers, media and OTT platforms, and the music industry depend on copyright for licensing revenue.
-
-**Patent vs copyright**
+**Intellectual property** (बुद्धीने केलेल्या निर्मितीवरील मालकी) has no single accepted definition. The World Intellectual Property Organization (WIPO) says that it means **creations of the mind**. These include inventions, literary and artistic works, designs, and the symbols, names and images used in commerce. The law gives the creator **exclusive rights** (फक्त मालकालाच वापरता येणारे हक्क) over them.
+
+There are eight main types: patents, copyright, trade marks, geographical indications, industrial designs, plant varieties, layout designs of chips and trade secrets. Here we discuss patents and copyright.
+
+### Need to protect intellectual property (निर्मात्याला हक्क देण्यामागची कारणे)
+
+The main argument is the **incentive theory** (फायदा मिळेल म्हणून लोक नवे शोध लावतात). Books, songs and software behave like public goods. They have two features:
+
+1. **Non-rivalrous use** (एकाने वापरले तरी दुसऱ्यासाठी कमी होत नाही). Thousands of people can read the same digital book together.
+2. **Non-excludability** (पैसे न देणाऱ्याला वापरापासून रोखणे कठीण). It is hard to stop people from copying a song or a file.
+
+So a creator spends years and money, but others copy the work at almost no cost. Then fewer people will create new things. The law solves this problem by giving the creator a right for a limited time.
+
+The protection must be balanced. Too little protection kills the incentive. Too much protection keeps knowledge away from the public. So the law fixes a **limited term** and allows some exceptions.
+
+Trade marks have another reason. They save the buyer's time in finding a trusted product, and they push the maker to keep up quality.
+
+### Patents (नव्या शोधावर २० वर्षांचा हक्क)
+
+A **patent** (शोध उघड करण्याच्या बदल्यात मिळणारा ठरावीक काळाचा हक्क) is a limited-term monopoly over an invention. In return, the inventor must tell the public how the invention works. The law is the **Patents Act, 1970**.
+
+- **Subject:** a new product or a new process.
+- **Registration:** compulsory. There is no patent without a grant.
+- **Application:** it has a title, a full description and the **claims** (शोधाची कायदेशीर सीमा ठरवणारी विधाने).
+- **Term:** 20 years from the date of filing (Section 53). After that, anyone may use the invention.
+- **Rights:** nobody may make, sell, distribute or use the invention without the owner's consent.
+
+An invention must pass three tests:
+
+1. **Novelty.** It was not published or used anywhere in the world before the filing date.
+2. **Inventive step** (त्या क्षेत्रातील तज्ज्ञालाही सहज न सुचणारी गोष्ट). It is not obvious to a person skilled in that field.
+3. **Industrial application.** It can be made or used in an industry.
+
+It must also not fall in the excluded list. Section 3 excludes, for example, business methods, computer programs as such and traditional knowledge. Section 4 excludes atomic energy inventions.
+
+### Copyright (लेखन, संगीत, चित्र, चित्रपट यांवरील निर्मात्याचा हक्क)
+
+**Copyright** protects creative works such as books, music, films, paintings and software. The law is the **Copyright Act, 1957**. It protects the expression of an idea, not the idea itself.
+
+- **Registration:** not needed. Protection starts as soon as the work is created.
+- **Originality.** The work must come from the author and show **skill and judgment**. The Supreme Court laid down this test in *Eastern Book Company v. D.B. Modak* (2008).
+- **Economic rights** (Section 14): to copy, publish, perform, translate and adapt the work, and to make a film of it.
+- **Moral rights** (हक्क विकला तरी निर्मात्याचे नाव व मान राहतो), Section 57: the author has the right to be named and to stop harmful changes.
+- **Term:** life of the author plus 60 years for books, music and art. For films, photographs and sound recordings it is 60 years from publication.
+- **Exceptions:** Section 52 allows **fair dealing** (अभ्यास, टीका अशा योग्य कारणासाठी परवानगीशिवाय वापर) and some educational uses.
+
 | Basis | Patent | Copyright |
 |---|---|---|
-| Protects | Inventions (ideas applied technically) | Expression of ideas, not the ideas themselves |
-| Registration | Mandatory | Not required |
-| Term | 20 years | Life + 60 years (generally) |
-| Test | Novelty, inventive step, industrial application | Originality |
+| Law | Patents Act, 1970 | Copyright Act, 1957 |
+| Protects | Inventions | Original expression |
+| Registration | Compulsory | Not needed |
+| Main test | New, inventive, useful in industry | Original: skill and judgment |
+| Term | 20 years from filing | Usually life + 60 years |
 
-Source: Block 5, Unit 10 – Intellectual Property Rights (10.2 Meaning of IP; 10.3 Justification for Protecting IP; 10.4.1 Patents; 10.4.2 Copyright)
+*Table: Patent and copyright compared (draw this in the exam)*
 
----
+### Example
 
-## Q8. Discuss the environmental framework in India and its impact on businesses and industries.
+*(hypothetical)* A Pune start-up invents a small sensor that tells a farmer when to water the field. It files a patent on the sensor. It also writes a mobile app for it. Copyright protects the app's code from the day it is written. The patent lasts 20 years from filing, so the firm has time to earn back its research cost.
 
-**Constitutional base**
-- **Article 48A** (DPSP) and **Article 51A(g)** (Fundamental Duty) were added by the **42nd Amendment, 1976.**
-- **Article 21** includes the right to a pollution-free environment (*M.C. Mehta*; *Virender Gaur*).
-- **Article 19(1)(g)** does not protect polluting trade (*Burrabazar Fireworks Dealers Association*).
+### Conclusion
 
-**Statutory framework and impact on business**
+Ideas are the real wealth of many firms today. Protection gives creators a reason to work, and a limited term finally gives the creation to everyone. Patents and copyright do this in two different ways.
 
-| Law | Key provisions | Impact on business |
+> **मराठीत समजून घ्या:** एका बाईने मसाला कुटण्याची नवी यंत्रणा शोधली आणि तिचे छोटे पुस्तकही लिहिले. यंत्रणेसाठी तिला सरकारकडे अर्ज करून पेटंट घ्यावे लागते. पुस्तकासाठी अर्जाची गरज नसते; लिहिले त्याच क्षणी हक्क मिळतो. हे हक्क नसते तर दुसऱ्याने फुकट नक्कल करून तिच्यापेक्षा स्वस्तात विकले असते आणि तिची मेहनत वाया गेली असती. म्हणून कायदा तिला काही वर्षांचा खास हक्क देतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे तीन भाग आहेत: अर्थ, गरज आणि दोन प्रकार. दोन प्रकारांना सर्वांत जास्त जागा द्या.
+> - पेटंटची मुदत 20 वर्षे; कॉपीराइटची लेखकाच्या आयुष्यानंतर 60 वर्षे. तुलनेचा तक्ता काढा.
+> - Trade mark चांगला येत असेल तर तो प्रकारही निवडता येतो. दोनपेक्षा जास्त प्रकार लिहून वेळ घालवू नका.
+
+*📘 Source: Block 5, Unit 10 "Intellectual Property Rights" — §10.2–10.4.2*
+
+## Q8. Discuss the environmental framework in India and its impact on businesses and industries. (पर्यावरणाचे कायदे कोणते आणि उद्योगांवर त्यांचा काय परिणाम) [20 marks]
+
+> **In short:** India's framework joins the Constitution, main Acts, rules and forums. It adds cost and risk to business, but it also opens new markets.
+
+### Introduction
+
+Factories need water, air, land and forests. If nobody controls them, the whole society pays for the damage. India built its environmental law step by step, and faster after the Bhopal gas tragedy of 1984. Today the framework has four parts: the Constitution, the Acts, the rules made under them, and the bodies that enforce them.
+
+### Constitutional base (राज्यघटना निसर्गाबद्दल काय सांगते)
+
+- **Article 48A:** the State shall protect the environment, forests and wildlife.
+- **Article 51A(g):** every citizen has the same duty.
+- **Article 21:** the right to life includes a pollution-free environment (*Virender Gaur v. State of Haryana*, 1995).
+- **Article 19(1)(g):** freedom of trade does not include the freedom to pollute (*Burrabazar Fireworks* case, 1998).
+
+### Main laws (मुख्य कायदे आणि त्यांचे काम)
+
+| Law | Main point | What a firm must do |
 |---|---|---|
-| **Water (Prevention and Control of Pollution) Act, 1974** | CPCB and SPCBs; effluent standards; prohibition of discharging polluting matter; SPCB powers of information, sampling and entry; **consent to establish (CTE) and consent to operate (CTO)** before discharging effluent; penalties of 3 months to 6 years' imprisonment plus daily fines; officers in charge are liable for company offences | Must install ETPs or CETPs; obtain and renew consents; risk of closure (Section 33A) and prosecution of directors |
-| **Air (Prevention and Control of Pollution) Act, 1981** | Covers noise as well; emission standards; consent needed in air-pollution control areas; similar powers and penalties | Stack monitoring, emission control equipment; closure risk (Section 31A); mining without consent held illegal (*M.C. Mehta*) |
-| **Environment (Protection) Act, 1986** | An umbrella law after Bhopal; sweeping powers for the Centre to set standards, restrict industry locations, and regulate hazardous substances and accidents; rules made under it | Compliance with many rules: hazardous waste, e-waste, plastics, CRZ, EIA |
-| **EIA Notification, 2006** | Prior **environmental clearance** for new or expanded projects. Category A by MoEFCC; Category B (B1/B2) by SEIAA; district bodies for minor minerals | Time and cost for clearances; public hearings; project design must reduce impact |
-| **CRZ Notification, 2019** | Regulates coastal construction. CRZ-I/IV clearance by MoEFCC, CRZ-II/III by States; relaxed no-development zones | Boost to tourism and real estate, within limits |
-| **Waste management rules (2016)** | **Extended Producer Responsibility (EPR)** for plastic, e-waste, batteries; producers must arrange take-back and recycling | Collection systems and compliance costs; new recycling business opportunities |
-| **Forest (Conservation) Act, 1980** | Central approval before diverting forest land (above 40 ha by MoEFCC) | Delays for mining and infrastructure; compensatory afforestation |
-| **Wildlife (Protection) Act, 1972** | Permits for activities affecting protected areas; National Board for Wild Life | Constraints on projects near sanctuaries |
-| **NGT Act, 2010** | Specialised tribunal; environmental compensation; up to 3 years' imprisonment or a ₹10 crore fine for non-compliance | Swift, heavy liability; the CPCB Environmental Compensation Fund |
+| Water Act, 1974 | Created the Pollution Control Boards | Take consent before releasing waste water (Section 25) |
+| Air Act, 1981 | Limits smoke, gases and noise | Take consent in air pollution control areas (Section 21) |
+| Forest (Conservation) Act, 1980 | Protects forest land | Take Central permission to use it |
+| Wildlife (Protection) Act, 1972 | Protects animals and parks | Take a permit near protected areas |
+| Environment (Protection) Act, 1986 | **Umbrella law** (सर्व पर्यावरण विषयांना एका छत्राखाली आणणारा) | Follow all rules made under it |
+| NGT Act, 2010 | Special tribunal | Obey its orders; pay compensation |
 
-**Colour-coding of industries (2016).** Industries are classed by a Pollution Index (PI):
-- **Red:** PI of 60 and above (e.g., asbestos, oil and gas). Normally not allowed in eco-fragile areas.
-- **Orange:** PI of 41–59.
-- **Green:** PI of 21–40.
-- **White:** PI up to 20. Non-polluting; only intimation is needed, with no consent.
+*Table: Main environmental laws (draw this in the exam)*
 
-**PARIVESH (2018)** is a single-window online portal for environment, forest, wildlife and CRZ clearances.
+### Important rules under the 1986 Act
 
-**Judicial principles affecting business**
-- **Polluter pays** and the **precautionary principle** (*Vellore Citizens*, *Indian Council for Enviro-Legal Action*).
-- **Absolute liability** for hazardous industries (*M.C. Mehta*, Oleum gas).
-- **Exemplary damages** (*Kamal Nath*).
-- In **Sterlite (2013)**, damages equal to 10% of PBDIT (≈ ₹100 crore) were imposed.
+1. **EIA Notification, 2006.** Before a new project or expansion, the firm studies its effect on nature. This is **Environment Impact Assessment** (प्रकल्पाआधी निसर्गावर काय परिणाम होईल याचा अभ्यास). Category A projects go to the Central ministry and Category B projects to the State authority.
+2. **Waste rules.** Under **Extended Producer Responsibility** (विकलेल्या वस्तूचा कचरा उत्पादकानेच परत घेणे), the producer must collect and recycle its plastic, batteries and e-waste.
+3. **CRZ Notification, 2019.** It decides what can be built near the sea.
+4. **Colour categories.** Industries are red, orange, green or white by their pollution score. White units need no consent; they only inform the Board.
 
-**Market-based and disclosure measures**
-- The **PAT scheme** (tradable energy-saving certificates).
-- **Green bonds.**
-- **SEBI BRR/BRSR** disclosures (top 1,000 listed companies).
-- The MSME **ZED** certification.
-- India's climate commitments (NAPCC, NDC, net zero by 2070).
+### Bodies that enforce the law
 
-**Overall impact**
-- **Costs and compliance:** consents, clearances, monitoring, EPR and reporting. There is also a risk of closure, penalties, and the personal liability of officers.
-- **Opportunities:** green products, the renewable energy and recycling industries, access to green finance, ESG investors and reputation.
-- **Strategic shift:** environmental compliance is now part of corporate governance and sustainability strategy.
+The Central and State **Pollution Control Boards** (राज्यात संमती देणारे व तपासणी करणारे मंडळ) give consent, take samples and inspect plants. The National Green Tribunal and the Supreme Court fix liability. The main rule is **polluter pays** (जो प्रदूषण करतो त्यानेच नुकसान भरून द्यायचे).
 
-**Conclusion.** India's environmental framework is stringent and increasingly enforced by courts and the NGT. Businesses that build sustainability into operations reduce legal risk and gain a competitive edge.
+### Impact on businesses and industries (उद्योगांचा खर्च, धोका आणि संधी)
 
-Source: Block 6, Unit 12 – Environment Protection and Sustainability (12.2–12.5, 12.7)
+```mermaid
+flowchart TD
+    I["Impact on business"] --> A["More permissions"]
+    I --> B["Higher cost"]
+    I --> C["Limits on location"]
+    I --> D["Personal liability"]
+    I --> E["Reports to public"]
+    I --> F["New opportunities"]
+```
 
----
+*Figure: Impact of environmental law on business (draw this in the exam)*
+
+1. **More permissions.** A unit needs **consent to establish** (कारखाना उभारण्याआधी मंडळाची परवानगी) and consent to operate. The PARIVESH portal now gives one window for central clearances.
+2. **Compliance cost** (नियम पाळण्यासाठी कंपनीला करावा लागणारा खर्च). Treatment plants, filters and audits need money. Small firms feel this most.
+3. **Limits on location.** Red category units are normally not allowed in eco-fragile areas.
+4. **Liability and closure.** Officers in charge can be punished for the company's offence. The Board can close the unit. In the Sterlite case (2013), the company paid about ₹100 crore.
+5. **Reporting.** SEBI makes the top 1,000 listed companies file a sustainability report, the BRSR.
+6. **New opportunities.** Recycling, clean energy, green bonds and energy-saving certificates have become real businesses.
+
+(In 2024 most prison terms under the Water, Air and Environment Acts were replaced by money penalties. New solid waste rules apply from 1 April 2026: not in the IGNOU book — addition.)
+
+### Example
+
+*(hypothetical)* A dye factory plans to double its output. It must get environmental clearance and fresh consent, and build a bigger treatment plant. This costs ₹2 crore. If it starts work without clearance, the Board can close it. But the new plant reuses its water, and export buyers prefer its cleaner cloth.
+
+### Conclusion
+
+India has a wide environmental framework, but enforcement is still weak in many places. For business it is both a burden and a chance. Firms that plan for clean production early face fewer shocks later.
+
+> **मराठीत समजून घ्या:** नदीकाठी साखर कारखाना उभारायचा असेल तर आधी परवानगी, मग पाणी शुद्ध करण्याची यंत्रणा आणि दर वर्षी तपासणी असे सगळे करावे लागते. मालकाला हा खर्च जास्त वाटतो. पण ते केले नाही तर नदी खराब होते, गावकरी तक्रार करतात आणि कारखाना बंद पडू शकतो. दुसरीकडे मळीपासून इथेनॉल आणि वीज बनवणारा कारखाना जास्त कमावतो. म्हणजे कायदा उद्योगाला अडवतो आणि नवा रस्ताही दाखवतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - कायद्यांचा तक्ता काढा आणि प्रत्येक कायद्यापुढे कंपनीने काय करायचे ते लिहा.
+> - "Impact" वेगळ्या शीर्षकाखाली लिहा; फक्त कायद्यांची यादी दिली तर अर्धाच प्रश्न सुटतो.
+> - वर्षे नीट लिहा: Water 1974, Air 1981, EPA 1986, NGT 2010.
+
+*📘 Source: Block 6, Unit 12 "Environment Protection and Sustainability" — §12.2–12.5, §12.7*

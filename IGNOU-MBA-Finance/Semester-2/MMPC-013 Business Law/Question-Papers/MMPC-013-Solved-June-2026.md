@@ -1,524 +1,744 @@
-# MMPC-013: Business Law — Term-End Examination, June 2026 (Solved)
+# MMPC-013: Business Law — Solved Paper, June 2026
 
-**Time:** 3 Hours | **Maximum Marks:** 100 (Weightage 70%)
-**Note:** Attempt any five questions. All questions carry equal marks (20 each).
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> Model answers prepared from the IGNOU MMPC-013 study material (Blocks 1–6). All eight questions are answered so that you can practise every topic; in the exam, answer any five. Each answer is written in simple words, with a diagram or table you can redraw, a real-life example and a conclusion.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-<!-- -->
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Meaning and sources of business law | 1 | Theory | 3 of 9 |
+| Q2 | Partnership: elements; difference from HUF firm | 3 | Theory | 3 of 9 |
+| Q3 | Stages in the formation of a company | 4 | Theory | 1 of 9 |
+| Q4 (a) | Regulation of bank management | 7 | Short notes | 3 of 9 |
+| Q4 (b) | Liquidity and healthy lending by banks | 7 | Short notes | 1 of 9 |
+| Q5 | IBC 2016: salient features and four pillars | 9 | Theory | 4 of 9 |
+| Q6 | Privacy and the right to privacy | 11 | Theory | 5 of 9 |
+| Q7 | Anti-competitive agreements | 13 | Theory | 2 of 9 |
+| Q8 | E-commerce Rules, 2020: applicability and duties | 14 | Theory | 2 of 9 |
 
-> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. Q1 counts the sources and Q2 counts the essentials of partnership. Q5 counts the four pillars; the salient features came in 2 papers.*
 
----
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच प्रश्न निवडा. मग प्रत्येक उत्तराला ३४ मिनिटे द्या: १० + ५ × ३४ = १८० मिनिटे. Q5 आणि Q6 यांचे विषय इतर पेपरमध्येही आले आहेत, म्हणून ते आधी पाहा. Q2 आणि Q5 मध्ये दोन-तीन भाग आहेत; एकही भाग सोडू नका. Q7 निवडल्यास Section 3(3) आणि 3(4) यांतील फरक आठवतो का ते तपासा.
 
-## Q1. What do you mean by 'Business Law'? Discuss the main sources from which Business Law evolves.
+## Q1. What do you mean by 'Business Law'? Discuss the main sources from which Business Law evolves. (व्यावसायिक कायदा म्हणजे काय आणि तो कुठून तयार होतो) [20 marks]
+
+> **In short:** Business law is the set of rules for commercial dealings. It comes from six sources: the Constitution, statutes, cases, custom, treaties and government policies.
 
 ### Introduction
-**Business law (व्यापारी कायदा; also called commercial or mercantile law) is the set of legal rules that governs business activity.**
-It tells traders, companies and the government what their **rights, duties and liabilities (हक्क, कर्तव्ये व दायित्वे)** are. Business needs trust between strangers. Business law creates that trust by making promises enforceable (कायद्याने पूर्ण करून घेता येणारी) and disputes settleable.
 
-### Meaning of business law
-- A useful definition: business law is the part of the legal system that ensures an **orderly conduct of business (व्यवसायाचे सुव्यवस्थित चालणे)** and the **fair settlement of disputes (वादांचा न्याय्य निपटारा)**.
-- It covers the **whole life of a business**:
+Every contract, every hiring decision and every payment to a supplier has a legal side. No market transaction is outside the law. So a manager must know what business law is and where it comes from.
 
-```mermaid
-flowchart LR
-    A["Start: Companies Act, Partnership Act, LLP Act"] --> B["Run: Contract, Sale of Goods, NI Act, GST, Labour, FEMA"]
-    B --> C["Compete fairly: Competition Act, Consumer Protection Act"]
-    C --> D["Close: IBC 2016, winding up"]
-```
-*Figure: Business law covers a firm from birth to closure (draw as four boxes in the exam)*
+### Meaning of business law (व्यापार व उद्योगाला लागू होणारे कायदे)
 
-- It supports all functional areas of management — finance, marketing, HR, operations — because each one involves contracts and rules.
+**Business law** is also called commercial or **mercantile law** (व्यापारी व्यवहारांचा कायदा). It governs the relations between enterprises, companies and individuals in commercial matters. It decides their rights, duties and liabilities. The book gives two short definitions:
 
-### Main sources of business law
+1. It is that part of the legal system which guarantees an orderly conduct of business affairs. It also guarantees the settlement of legitimate disputes in a just manner.
+2. It sets rules that help us avoid misunderstandings and injury in business relationships.
+
+Its main features are:
+
+- **It covers the whole life of a business:** the start, the daily working and the closure.
+- **It covers all forms:** sole traders, partnership firms, LLPs and companies.
+- **It covers many fields:** contracts, sale of goods, company matters, competition, tax and intellectual property.
+- **It supports all functions:** management, production, marketing, research, finance and human resources.
+- **Ignorance is no excuse.** Everyone has **constructive notice** (माहिती सार्वजनिक आहे म्हणून सगळ्यांना माहीत असे मानणे) of the law.
+
+### Main sources of business law (व्यवसायाचे कायदे कुठून तयार होतात)
 
 ```mermaid
 flowchart TD
-    S["Sources of Business Law"] --> C1["Constitution"]
-    S --> C2["Statutes and delegated legislation"]
-    S --> C3["Case law or precedents"]
-    S --> C4["Custom and usage"]
-    S --> C5["Treaties"]
-    S --> C6["Government policy"]
+    A["Sources of business law"] --> B["1. Constitution"]
+    A --> C["2. Statutes"]
+    A --> D["3. Cases"]
+    A --> E["4. Custom"]
+    A --> F["5. Treaties"]
+    A --> G["6. Government policies"]
 ```
-*Figure: Six sources of business law (draw as a tree diagram)*
 
-1. **Constitution (राज्यघटना)** – the supreme law of India.
-   - **Article 19(1)(g)** gives every citizen the right to carry on any trade or business, subject to reasonable restrictions (वाजवी निर्बंध).
-   - **Articles 301–302** give freedom of trade throughout India; Parliament may restrict it in the public interest.
-   - **Articles 38–39** (Directive Principles (मार्गदर्शक तत्त्वे)) aim to stop concentration of wealth (संपत्ती थोड्या हातांत एकवटणे). This idea led to the MRTP Act and later the **Competition Act 2002**.
-2. **Statutes (संसद व विधिमंडळाने केलेले कायदे)** – Acts of Parliament and State Legislatures, e.g., **Indian Contract Act 1872**, Sale of Goods Act 1930, **Companies Act 2013**, Consumer Protection Act 2019. **Delegated legislation (प्रत्यायोजित विधिनियम – नियामकांनी केलेले नियम)** means rules and regulations made by bodies such as **SEBI, RBI and MCA** under powers given by these Acts.
-3. **Case law (precedents – न्यायालयीन पूर्वनिर्णय)** – the reasoning of a court (*ratio decidendi*) binds lower courts (कनिष्ठ न्यायालयांवर बंधनकारक) and fills gaps. Example: ***Mohori Bibi v. Dharmodas Ghose*** made a minor's agreement void (रद्दबातल, कायद्याने शून्य).
-4. **Custom and usage (रूढी व प्रथा)** – a practice that is old, consistent and widely followed becomes law once courts recognise it. The Contract Act saves trade usages; the NI Act saves local usages such as **hundis**.
-5. **Treaties (आंतरराष्ट्रीय करार)** – international agreements (**WTO/TRIPS**, CISG, investment treaties) shape Indian law. For example, the **Patents (Amendment) Act 2005** was passed to meet TRIPS duties.
-6. **Government policy (सरकारी धोरण)** – laws follow policy. The **1991 liberalisation (उदारीकरण)** replaced FERA with **FEMA**; Ease of Doing Business reforms gave us the Commercial Courts Act and the **IBC**.
+*Figure: Six sources of business law (draw this in the exam)*
+
+#### 1. Constitution (सगळ्या कायद्यांच्या वरचा कायदा)
+
+It is the supreme law of the land. Every other law must agree with it.
+
+- **Article 19(1)(g)** gives every citizen the right to carry on any trade or business. The State can put reasonable restrictions.
+- **Article 301** says trade within India shall be free. **Article 302** lets Parliament restrict it in the public interest.
+- **Article 39** asks the State to stop concentration of wealth. This idea led to the MRTP Act, 1969 and later to competition law.
+
+#### 2. Statutes (संसद किंवा विधानसभेने केलेले कायदे)
+
+A statute is a written law passed by the legislature. It is the most common source. *Example:* the Companies Act, 2013. Parliament cannot make every small rule. So it gives this power to the executive. Such rules are **delegated legislation** (कायद्याखाली सरकार किंवा संस्थेने केलेले नियम).
+
+#### 3. Cases (न्यायालयाचे जुने निकालही कायदा बनतात)
+
+Judges interpret the law. The legal reason behind a judgment is the **ratio decidendi** (निकाल ज्या कायदेशीर कारणावर उभा आहे ते). Past decisions are **precedents** (पुढच्या तशाच खटल्यात पाळायचे जुने निकाल). They make the law stable and predictable. *Example:* *Mohori Bibee v. Dharmodas Ghose* (1903) held that a minor's agreement is void.
+
+#### 4. Custom (वर्षानुवर्षे पाळल्याने नियम बनलेली प्रथा)
+
+A custom needs two things: actual repeated practice, and the belief that it is binding. When courts accept a custom, it becomes law. The Negotiable Instruments Act saves local usages about **hundis** (व्यापाऱ्यांची जुनी लेखी पैसे-चिठ्ठी).
+
+#### 5. Treaties (देशांनी एकमेकांशी केलेले करार)
+
+Treaties are a source of international business law. They bind countries because agreements must be kept in good faith. A **bilateral** treaty is between two countries. A **multilateral** treaty is among many. *Example:* the India–UAE trade agreement of 2022.
+
+#### 6. Government policies (सरकारच्या धोरणातून नवे नियम येणे)
+
+Laws follow the policy of the government. *Example:* the aim of ease of doing business led to the Commercial Courts Act, 2015.
 
 | Source | Who makes it | Example |
 |---|---|---|
-| Constitution | Constituent Assembly / Parliament by amendment | Article 19(1)(g) |
-| Statute | Legislature | Companies Act 2013 |
-| Delegated legislation | Regulators | SEBI (ICDR) Regulations |
-| Case law | Courts | Mohori Bibi case |
-| Custom | Traders over time | Hundi usage |
-| Treaty | Governments | TRIPS |
+| Constitution | Constituent Assembly; changed by Parliament | Article 19(1)(g) |
+| Statute | Parliament, State Legislature | Contract Act, 1872 |
+| Case | Judges | *Mohori Bibee* (1903) |
+| Custom | Traders, over many years | Hundi |
+| Treaty | Countries | India–UAE agreement |
+| Policy | Government | Easy loans for MSMEs |
 
-*Table: Quick map of sources with examples*
+*Table: Sources at a glance*
 
-> **Example:** Policy keeps reshaping business law. The **Jan Vishwas (Amendment of Provisions) Act, 2023** decriminalised (गुन्ह्याच्या कक्षेतून वगळले) about **180 minor offences across 42 central Acts**, replacing jail terms with fines to ease business (Government of India, 2023).
+### Example
+
+*(Hypothetical)* Sunita runs a snack unit in Satara. The Constitution gives her the right to do business. She registers a company under a statute. Old suppliers give her credit on a hundi by custom. She exports to Dubai at a lower duty because of a treaty. She gets an MSME loan under a government policy. One business uses almost all the sources.
 
 ### Conclusion
-Business law is a **living framework (काळानुसार बदलणारी चौकट)**. The Constitution gives it authority and statutes give it detail. Courts, customs, treaties and policy keep it in tune with a changing economy. A manager who knows these sources can foresee legal change rather than be surprised by it.
 
-> **मराठीत समजून घ्या:** व्यापारी कायदा म्हणजे व्यवसाय करताना पाळायचे कायदेशीर नियम – कोणाचे हक्क, कर्तव्ये आणि जबाबदाऱ्या काय हे तो ठरवतो. त्यामुळे अनोळखी लोकांतही व्यवहारावर विश्वास बसतो, कारण दिलेले वचन कायद्याने पूर्ण करून घेता येते.
-> हा कायदा कंपनी सुरू करण्यापासून (कंपनी कायदा) चालवणे (करार, GST), योग्य स्पर्धा (स्पर्धा कायदा) आणि बंद करण्यापर्यंत (IBC) लागू होतो. त्याचे सहा स्रोत: राज्यघटना, संसदेचे कायदे व नियामकांचे नियम, न्यायालयीन निर्णय, रूढी व प्रथा, आंतरराष्ट्रीय करार आणि सरकारी धोरण.
-> साधे उदाहरण: गावातील व्यापारी पिढ्यानपिढ्या हुंडी वापरतात (प्रथा), तिला NI कायद्याने मान्यता दिली (कायदा) आणि वादात न्यायालयाचा निर्णय पुढे इतरांनाही लागू होतो (पूर्वनिर्णय).
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि जन्मापासून बंद होईपर्यंतची आकृती द्या. (2) सहा स्रोत कलम क्रमांक व उदाहरणांसह (Article 19(1)(g), Mohori Bibi) लिहा. (3) सारांश तक्ता काढा.
+Business law keeps commercial dealings orderly and fair. It evolves from six sources, with the Constitution at the top. A manager should know them all, because rules can come from any of them.
 
-Source: Block 1, Unit 1 – Introduction to Business Law (1.4–1.6 Significance, Objectives and Scope; 1.8 Sources of Business Law)
+> **मराठीत समजून घ्या:** नदी एकाच झऱ्यातून वाहत नाही; अनेक ओढे मिळून ती मोठी होते. व्यावसायिक कायदाही असाच सहा ओढ्यांतून बनतो: राज्यघटना, संसदेचे कायदे, न्यायालयाचे निकाल, व्यापाऱ्यांच्या प्रथा, देशांमधील करार आणि सरकारी धोरण. नदी जशी अनेक गावांतून जाते, तसा हा कायदा दुकान सुरू होण्यापासून बंद होईपर्यंत सगळीकडे लागतो. राज्यघटना सगळ्यांत वर असते; तिच्याविरुद्ध कोणताही कायदा टिकत नाही.
 
----
+<!-- -->
 
-## Q2. Define 'Partnership'. Explain the elements which need to co-exist before a partnership comes into existence. Differentiate partnership from Hindu Joint Family Firm.
+> **परीक्षेत लिहिताना:**
+>
+> - Meaning साठी एक पान आणि sources साठी दोन पाने ठेवा.
+> - सहा स्रोतांची आकृती काढा आणि प्रत्येक स्रोताला एक उदाहरण द्या.
+> - Article 19(1)(g), 301 आणि 39 हे क्रमांक लिहा; Constitution हा पहिला स्रोत विसरू नका.
+
+*📘 Source: Block 1, Unit 1 "Introduction to Business Law" — §1.2, §1.6, §1.8*
+
+## Q2. Define 'Partnership'. Explain the elements which need to co-exist before a partnership comes into existence. Differentiate partnership from Hindu Joint Family Firm. (भागीदारी कधी निर्माण होते आणि ती एकत्र कुटुंबाच्या धंद्यापेक्षा वेगळी कशी) [20 marks]
+
+> **In short:** Partnership is an agreement to share the profits of a business run by all, or by any acting for all. A family firm arises by birth, not by agreement.
 
 ### Introduction
-Partnership (भागीदारी) is the most common form of business for small and medium traders in India. It is governed by the **Indian Partnership Act, 1932**.
-**Section 4: "Partnership is the relation between persons who have agreed to share the profits (नफा वाटून घेणे) of a business carried on by all or any of them acting for all."**
-The persons are called **partners (भागीदार)**, together a **firm (भागीदारी संस्था)**, and the business name is the **firm name**. A firm has **no separate legal existence (भागीदारांपासून वेगळे कायदेशीर अस्तित्व)** from its partners.
 
-### Elements that must co-exist
+When a business grows, one owner's money and skill are often not enough. So two or more people join hands and share the profit and the risk. This form is governed by the **Indian Partnership Act, 1932**.
+
+### Definition of partnership (नफा वाटून घेत एकत्र केलेला धंदा)
+
+**Section 4** defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all".
+
+- The persons are individually called **partners** and together a **firm** (सगळ्या भागीदारांना मिळून दिलेले नाव).
+- The name used for business is the firm name. It cannot contain the word "Limited".
+- In law, a firm is not a separate person. It is only a collective name for the partners.
+
+### Elements that must co-exist (या सर्व गोष्टी एकत्र असतील तरच भागीदारी)
+
+All five elements must be present together. If even one is missing, there is no partnership.
 
 ```mermaid
-flowchart LR
-    A["Two or more persons"] --> B["Agreement"]
-    B --> C["Lawful business"]
-    C --> D["Sharing of profits"]
-    D --> E["Mutual agency"]
-    E --> F["Partnership exists"]
+flowchart TD
+    A["Partnership"] --> B["Two or more persons"]
+    A --> C["Agreement"]
+    A --> D["Lawful business"]
+    A --> E["Sharing of profits"]
+    A --> F["Mutual agency"]
 ```
-*Figure: All five links must be present — if one breaks, there is no partnership*
 
-1. **Association of two or more persons** – they must be competent to contract (करार करण्यास पात्र). If only one remains, the partnership ends. The **maximum is 50** (Rule 10, Companies (Misc.) Rules 2014; Section 464 of the Companies Act allows up to 100).
-2. **Agreement** – partnership arises from **contract, not status** (करारातून, जन्म किंवा नात्यामुळे नाही; Section 5). It may be oral or written, but a written **partnership deed (भागीदारी करारपत्र)** avoids disputes.
-3. **Business** – there must be a lawful trade, occupation or profession (Section 2(b)). Even a **single venture (एकाच व्यवहारासाठी केलेला उपक्रम)** can qualify. Charity is not business.
-4. **Sharing of profits** – the partners must agree to share profits. Sharing losses is usual but not essential. If one person takes all the profit, there is no partnership.
-5. **Mutual agency (परस्पर प्रतिनिधित्व)** – the business is run by all, or by any of them **acting for all**. Each partner is both a **principal and an agent (मालक आणि प्रतिनिधी दोन्ही)**. This is the **true test (खरी कसोटी)** of partnership (***Cox v. Hickman***).
+*Figure: Five elements of a partnership (draw this in the exam)*
 
-A related feature is **unlimited liability (अमर्यादित दायित्व)**: partners are **jointly and severally liable (एकत्रितपणे आणि स्वतंत्रपणेही जबाबदार)** for the firm's acts.
+1. **Two or more persons.** At least two competent persons are needed. The maximum is 50, under Section 464 of the Companies Act, 2013 read with Rule 10 of the Companies (Miscellaneous) Rules, 2014.
+2. **Agreement.** Section 5 says partnership arises from contract, not from **status** (जन्माने किंवा नात्याने मिळालेले स्थान). So members of a Hindu undivided family are not partners by birth. The agreement may be oral or written.
+3. **Business.** There must be a lawful business. Section 2(b) includes every trade, occupation and profession. Charity is not a business.
+4. **Sharing of profits.** Partners must agree to share profits. Sharing of losses is usual, but not essential.
+5. **Mutual agency** (प्रत्येक भागीदार दुसऱ्याच्या वतीने व्यवहार करतो). The business is run by all, or by any acting for all. Each partner is a **principal** (ज्याच्या वतीने काम होते तो) and also an **agent** (दुसऱ्याच्या वतीने काम करणारा) of the others.
 
-> **Example (hypothetical):** Asha and Ravi open a bakery. They agree in writing to share profits 60:40, and either may buy flour on credit for the shop. All five elements are present, so this is a partnership. If Asha only lent money and took a fixed interest, with no right to act for the business, she would be a **lender (कर्ज देणारा), not a partner**.
+**Result: unlimited liability.** Every partner is liable jointly and severally for the acts of the firm (Section 25). His private property can be used to pay the firm's debts.
 
-### Partnership vs Hindu Joint Family (HUF) Firm
+**The true test.** Sharing of profits alone does not prove partnership. Section 6 asks us to look at the real relation between the parties. In ***Cox v Hickman* (1860)**, creditors received a share of profits to recover their debts. The court held that they were not partners. The real test is mutual agency.
 
-| Basis | Partnership | HUF Firm |
+### Partnership and Hindu Joint Family Firm (करार की जन्म: दोन प्रकारच्या धंद्यांतील फरक)
+
+A **Hindu Joint Family Firm**, or **HUF** (एकत्र हिंदू कुटुंबाचा वडिलोपार्जित धंदा), is a business owned by a joint Hindu family. The head of the family, called the **Karta** (कुटुंबाचा कारभार पाहणारा प्रमुख), runs it. The members are **coparceners** (जन्मानेच मालमत्तेत वाटा मिळणारे सदस्य).
+
+| Basis | Partnership | Hindu Joint Family Firm |
 |---|---|---|
-| Creation | By **contract** | By **status** (birth in the family) |
-| Governing law | Indian Partnership Act, 1932 | **Hindu Law** |
-| Minor | Cannot be a partner; only admitted to benefits | Member from birth |
-| Death of a member | Dissolves the firm (unless agreed otherwise) | Does **not** dissolve the HUF |
-| Authority | Every partner has implied authority | Only the **Karta (कुटुंबाचा व्यवहार पाहणारा प्रमुख)** manages and binds |
-| Liability | All partners personally and unlimitedly liable | Karta unlimited; coparceners (वडिलोपार्जित मालमत्तेत जन्मसिद्ध हक्क असलेले सदस्य) only up to their share |
-| Right to accounts | Partner can demand accounts | Coparcener can only seek partition (वाटणी) |
-| Registration | Optional, but needed to sue outsiders (Sec. 69) | Not required |
+| Creation | By contract | By status, that is, birth in the family |
+| Governing law | Indian Partnership Act, 1932 | Hindu law |
+| Minor | Only admitted to benefits | A member from birth |
+| Authority | Every partner can bind the firm | Only the Karta can bind the family |
+| Liability | Every partner, unlimited | Karta personally; others up to their share |
+| Death | Death of a partner dissolves it, unless agreed otherwise | Death of a coparcener does not end it |
+| Accounts | A partner can demand accounts | A coparcener can only ask for partition |
+| Registration | Unregistered firm cannot sue outsiders | Not needed |
 | Share | Fixed by agreement | Changes with births and deaths |
 | Number | Maximum 50 | No limit |
 
-*Table: Ten points of difference (draw as a two-column table in the exam)*
+*Table: Partnership and Hindu Joint Family Firm compared (draw this in the exam)*
 
-> **Example:** Many traditional Indian family shops are run as an HUF business, with the **Karta** (traditionally the senior-most male) in charge. Since the **2005 amendment** to the Hindu Succession Act, daughters are also **coparceners** by birth. When members want clear shares and rights, the family often converts the business into a partnership or an **LLP (मर्यादित दायित्व भागीदारी)**.
+The most important difference is the first one. A partnership is made by choice. A family firm comes by birth. So Section 5 clearly says that members of a Hindu undivided family carrying on a family business are not partners.
+
+### Example
+
+*(Hypothetical)* The Patil family of Sangli has run a grain shop for three generations. The eldest member is the Karta and signs all loans. A baby born this year becomes a member without any contract. This is a family firm. Now one son, Amit, opens a cold storage with his friend Imran. They sign a deed and share profits equally. Either can buy goods on credit for the firm. This is a partnership.
 
 ### Conclusion
-A partnership exists only when **all** its elements are present together, and **mutual agency** is the decisive test. An HUF business rests on birth, not agreement, so it is not a partnership. For new ventures, the **LLP** now offers partnership flexibility with limited liability.
 
-> **मराठीत समजून घ्या:** भागीदारी म्हणजे दोन किंवा अधिक लोकांनी करार करून एकत्र व्यवसाय करणे आणि नफा वाटून घेणे (भारतीय भागीदारी कायदा 1932, कलम 4). भागीदारी असण्यासाठी पाच गोष्टी एकाच वेळी हव्यात: दोन किंवा अधिक व्यक्ती, करार, कायदेशीर व्यवसाय, नफ्याची वाटणी आणि परस्पर प्रतिनिधित्व (प्रत्येक भागीदार सगळ्यांच्या वतीने काम करतो) – हीच खरी कसोटी.
-> हिंदू अविभक्त कुटुंबाचा व्यवसाय करारातून नाही तर जन्मामुळे सुरू होतो; तो कर्ता चालवतो, सदस्याच्या मृत्यूने संपत नाही आणि सभासद संख्येला मर्यादा नाही. भागीदारीत मात्र भागीदाराच्या मृत्यूने संस्था विसर्जित होऊ शकते आणि कमाल 50 भागीदार.
-> साधे उदाहरण: दोन मित्रांनी किराणा दुकान काढले, नफा अर्धा-अर्धा आणि दोघांनाही उधारीवर माल आणण्याचा अधिकार – ही भागीदारी. पण एकाने फक्त व्याजाने पैसे दिले, कामात अधिकार नाही, तर तो फक्त कर्ज देणारा.
-> **परीक्षेत लिहिताना:** (1) कलम 4 ची व्याख्या जशीच्या तशी लिहा. (2) पाच घटक साखळी आकृतीसह आणि Cox v. Hickman चा उल्लेख करून लिहा. (3) HUF शी फरकाचा दहा मुद्द्यांचा तक्ता द्या.
+A partnership exists only when all five elements are present together. Mutual agency is the true test. A family firm looks similar from outside, but it rests on birth and Hindu law, not on contract.
 
-Source: Block 2, Unit 3 – The Partnership Act, 1932 (3.2 Nature of Partnership; 3.9 Differences with Other Forms of Organisation)
+> **मराठीत समजून घ्या:** क्रिकेटचा संघ आपण निवडून बनवतो, पण भाऊ-बहीण निवडता येत नाहीत; ते जन्माने मिळतात. भागीदारी ही निवडलेल्या संघासारखी आहे: दोघे ठरवतात, नफा वाटतात आणि एकाने उधारीवर माल घेतला तर दुसराही बांधला जातो. एकत्र कुटुंबाच्या दुकानात मात्र मूल जन्मताच सदस्य होते. तिथे फक्त कर्ता व्यवहार करतो आणि वैयक्तिक जबाबदारीही त्याचीच असते. म्हणून कुटुंबाचा धंदा म्हणजे भागीदारी नव्हे.
 
----
+<!-- -->
 
-## Q3. "Formation of a Company is a lengthy process involving completion of legal formalities and procedures." Discuss this statement bringing out different stages in formation of a company.
+> **परीक्षेत लिहिताना:**
+>
+> - Section 4 ची व्याख्या शब्दशः लिहा आणि पाच घटकांची आकृती काढा.
+> - Mutual agency हीच खरी कसोटी आहे; तिथे *Cox v Hickman* (1860) लिहा.
+> - फरकासाठी तक्ता काढा आणि किमान आठ मुद्दे लिहा; पहिला मुद्दा contract विरुद्ध status हा ठेवा.
+
+*📘 Source: Block 2, Unit 3 "The Partnership Act, 1932" — §3.2.1–3.2.6*
+
+## Q3. "Formation of a Company is a lengthy process involving completion of legal formalities and procedures." Discuss this statement bringing out different stages in formation of a company. (कंपनी सुरू करण्याच्या पायऱ्या आणि ही प्रक्रिया लांब का असते) [20 marks]
+
+> **In short:** A company is born in three stages: promotion, incorporation and commencement of business. Each stage has legal steps, because the law must protect investors and creditors.
 
 ### Introduction
-**Section 2(20) of the Companies Act 2013:** a company is one incorporated under this Act or any previous company law. **Prof. Haney** calls it "an artificial person created by law (कायद्याने निर्माण केलेली कृत्रिम व्यक्ती), having separate entity (स्वतंत्र अस्तित्व), with perpetual succession (अखंड अस्तित्व – सभासद बदलले तरी कंपनी चालू राहते) and a common seal (सामायिक मुद्रा)."
-Because a company gets **separate legal personality** and its members get **limited liability (मर्यादित दायित्व)**, the law asks for many checks before it is born. Under **Section 3(1)**, a public company needs **7** members, a private company **2**, and a **One Person Company (एक-व्यक्ती कंपनी) 1**.
 
-### Stages in formation
+A **company** is an artificial person created by law, with a separate entity and perpetual succession. Under **Section 3(1)** of the Companies Act, 2013, seven persons can form a public company and two can form a private company. One person can form a **One Person Company** (एकाच सभासदाची कंपनी).
+
+### Why formation is a lengthy process (एवढ्या अटी कशासाठी)
+
+A company can take money from many people. Its members have limited liability. So the law checks some facts before it is born:
+
+- who is starting it and for what purpose;
+- whether these persons have a clean record;
+- whether the shareholders have really paid for their shares;
+- where the company can be found.
+
+### Stages in the formation of a company (कल्पनेपासून कामकाज सुरू होईपर्यंतचे टप्पे)
 
 ```mermaid
 flowchart LR
-    A["1. Promotion"] --> B["2. Registration / Incorporation"]
-    B --> C["3. Commencement of business"]
-    C --> D["4. Capital subscription (public companies)"]
+    A["1. Promotion"] --> B["2. Incorporation: Section 7"]
+    B --> C["Certificate and CIN"]
+    C --> D["3. Commencement: Section 10A"]
+    D --> E["Business starts"]
 ```
-*Figure: Four stages of company formation (draw as four boxes with arrows)*
 
-**1. Promotion (प्रवर्तन)**
-- The **promoter (प्रवर्तक)** spots the idea, checks feasibility (व्यवहार्यता), gathers associates, chooses a name, arranges the office, drafts the **MoA and AoA (घटनापत्रक व अंतर्गत नियमावली)**, and appoints bankers, auditors and advisers.
-- **Section 2(69):** a promoter is a person named as such in the prospectus (माहितीपत्रक) or annual return, who controls the company directly or indirectly, or on whose advice the Board usually acts. A professional acting only in that capacity is not a promoter.
-- A promoter is in a **fiduciary position (विश्वासाचे नाते)** – no secret profits (गुप्त नफा), full disclosure. **Pre-incorporation contracts (कंपनी स्थापनेपूर्वी केलेले करार)** bind the company only if it adopts them later.
+*Figure: Stages in the formation of a company (draw this in the exam)*
 
-**2. Registration or incorporation (Section 7; नोंदणी व स्थापना)**
-Documents are filed with the **Registrar of Companies (ROC – कंपनी निबंधक)** through the **SPICe+** web form:
+#### Stage 1: Promotion (कंपनी काढण्याची कल्पना आणि पूर्वतयारी)
 
-| Document | Purpose |
+The person who takes the first steps is the **promoter** (कंपनी स्थापन करायला पुढाकार घेणारा). His work is:
+
+1. to study the business idea;
+2. to bring together people and money;
+3. to choose the name and prepare the main documents;
+4. to make early contracts, and sometimes to buy property for the company.
+
+**Section 2(69)** covers a person named as promoter in the prospectus or annual return. It also covers a person who controls the company, or whose advice the Board usually follows. A lawyer or accountant who only gives professional service is not a promoter.
+
+A promoter has a **fiduciary position** (कंपनीचे हित स्वतःच्या फायद्यापुढे ठेवण्याचे नाते). He must not make a secret profit.
+
+#### Stage 2: Incorporation or registration (कंपनीला कायदेशीर जन्म मिळणे)
+
+Under **Section 7**, these are filed with the **Registrar of Companies** (कंपन्यांची नोंदणी करणारा सरकारी अधिकारी) of the State:
+
+| Document | What it shows |
 |---|---|
-| MoA and AoA signed by subscribers (घटनापत्रकावर सही करणारे पहिले सभासद) | Company's charter and internal rules |
-| Declaration by a professional (CA/CS/CMA/advocate) and a director | Confirms legal compliance |
-| Affidavit (प्रतिज्ञापत्र) of each subscriber and first director | No conviction or fraud in last 5 years; documents true |
-| Address for correspondence | Until registered office (नोंदणीकृत कार्यालय) is set up |
-| Particulars and ID proof of subscribers | Identity check |
-| Particulars of first directors (DIN), interests and consent | Board is known from day one |
+| Memorandum and Articles, signed by all subscribers | Purpose and internal rules |
+| Declaration by a professional and by a director, manager or secretary | All legal requirements are met |
+| Declaration by each subscriber and first director | No conviction in company matters; no fraud in the last five years |
+| Address for correspondence | Where letters can be sent |
+| Particulars and identity proof of subscribers | Who the first members are |
+| Particulars of first directors with **DIN** (संचालकाचा कायमचा ओळख क्रमांक) | Who will manage |
+| Directors' interests in other firms, and their consent | No hidden interest |
 
-*Table: Documents for incorporation*
+*Table: Documents for incorporation (draw this in the exam)*
 
-- The name is first reserved through **RUN** or SPICe+ Part A.
-- The ROC issues a **Certificate of Incorporation (स्थापना प्रमाणपत्र)** with a **Corporate Identity Number (CIN)**. It is **conclusive evidence (निर्णायक पुरावा)** of incorporation. From that date the company can own property, contract, and sue and be sued.
+- **Memorandum of Association** (कंपनीचे नाव, उद्देश आणि भांडवल सांगणारे मूळ कागदपत्र). Under Section 4, it has the name, registered office, object, liability, capital and subscription clauses.
+- **Articles of Association** (रोजचा कारभार चालवण्याचे नियम). Section 5 deals with these internal rules. They cannot go against the Memorandum.
 
-**3. Commencement of business (Section 10A; व्यवसाय सुरू करणे)**
-A company with share capital cannot start business or borrow unless:
-- a director files a declaration within **180 days** that every subscriber has paid for the shares; and
-- the **registered office** is verified under Section 12(2).
-Default: penalty of **₹50,000** on the company and **₹1,000 per day** on officers (maximum ₹1 lakh); the ROC may also strike off (नोंदवहीतून नाव काढून टाकणे) the name.
+If all is in order, the Registrar issues a **certificate of incorporation** with a **Corporate Identity Number (CIN)**. From that date:
 
-**4. Capital subscription (public company raising money from the public)**
-The company files a **prospectus** (Section 26) with the ROC, follows **SEBI (ICDR) Regulations**, receives **minimum subscription (किमान आवश्यक भांडवल अर्ज)** and allots shares.
+1. the company is a separate person with perpetual succession (Section 9);
+2. it can own property, make contracts, sue and be sued;
+3. the Memorandum and Articles bind the company and its members (Section 10).
 
-> **Example:** The **SPICe+** form (MCA, 2020) now bundles name reservation, incorporation, DIN, **PAN, TAN, EPFO, ESIC, GSTIN** and bank account opening into one online filing. A process that once took weeks can now often be done in a few working days.
+#### Stage 3: Commencement of business (धंदा सुरू करण्यापूर्वीची घोषणा)
 
-### Conclusion
-Each stage — promotion, incorporation, commencement and capital raising — needs statutory documents and declarations, so the process is truly "lengthy". But these steps **protect investors and creditors** who deal with an artificial person. Digital filing has cut the time, not the safeguards.
+Under **Section 10A**, a company with share capital cannot start business or borrow until two things are done:
 
-> **मराठीत समजून घ्या:** कंपनी ही कायद्याने निर्माण केलेली कृत्रिम व्यक्ती आहे: तिचे अस्तित्व सभासदांपासून वेगळे, ती कायम चालू राहते आणि सभासदांची जबाबदारी मर्यादित असते. म्हणून कायदा तिच्या जन्मापूर्वी अनेक तपासण्या करतो – त्यामुळे प्रक्रिया लांब वाटते.
-> चार टप्पे: (1) प्रवर्तन – प्रवर्तक कल्पना तपासतो, नाव ठरवतो, घटनापत्रक व नियमावली तयार करतो. (2) नोंदणी – SPICe+ फॉर्मद्वारे ROC कडे कागदपत्रे; स्थापना प्रमाणपत्र व CIN मिळतो. (3) व्यवसाय सुरू करणे – 180 दिवसांत भाग-रक्कम भरल्याचे जाहीर करणे (कलम 10A). (4) सार्वजनिक कंपनीसाठी माहितीपत्रक काढून भांडवल उभारणे.
-> साधे उदाहरण: बाळाच्या जन्माची नोंद केल्यावरच जन्म दाखला मिळतो आणि त्याला कायदेशीर ओळख मिळते; तसेच स्थापना प्रमाणपत्र मिळाल्यावरच कंपनी करार करू शकते, खटला भरू शकते.
-> **परीक्षेत लिहिताना:** (1) कलम 2(20) ची व्याख्या आणि 7/2/1 सभासदांचा नियम लिहा. (2) चार टप्पे आकृती व कलम क्रमांकांसह (7, 10A, 26) लिहा. (3) शेवटी 'process is lengthy but protects investors' असा निष्कर्ष द्या.
+1. A director files a declaration within **180 days** of incorporation. It says that every subscriber has paid for his shares.
+2. The company files verification of its **registered office** (कंपनीचा अधिकृत पत्ता) under Section 12(2).
 
-Source: Block 2, Unit 4 – The Companies Act, 2013 (4.2 Formation of a Company)
+**If this is not done:** the company pays a penalty of ₹50,000. Each officer in default pays ₹1,000 per day, up to ₹1 lakh. The Registrar may also **strike off** (नोंदवहीतून नाव काढून टाकणे) the name.
 
----
+### Is the process still lengthy? (आता प्रक्रिया किती सोपी झाली)
 
-## Q4. Write notes on: (a) Regulation in relation to the Bank Management (b) Regulation with respect to ensuring liquidity and healthy lending practices by Banks.
+The statement is true in law, because every step above is still compulsory. But the time has become shorter. Since February 2020, one online form, **SPICe+**, joins name reservation, incorporation, DIN, PAN and TAN. (not in the IGNOU book — addition) So the filings are fewer, but the checks remain.
 
-### Introduction
-Banks take **short-term deposits (अल्पमुदतीच्या ठेवी)** and give **long-term loans (दीर्घमुदतीची कर्जे)**. This mismatch (मुदतीतील तफावत) makes them fragile (सहज कोसळू शकणारी): a run on one bank (ठेवीदारांनी घाबरून एकदम पैसे काढणे) can spread to others. So the **Banking Regulation Act, 1949 (BRA)**, read with the **RBI Act 1934**, gives the **RBI** wide powers over who runs a bank and how it lends.
+### Example
 
-```mermaid
-flowchart TD
-    R["RBI regulation of banks"] --> M["(a) Management: who controls and runs the bank"]
-    R --> L["(b) Liquidity and lending: how safely it uses money"]
-    M --> M1["Shareholding caps"]
-    M --> M2["Board rules"]
-    M --> M3["RBI approval and removal powers"]
-    L --> L1["Business restrictions"]
-    L --> L2["Lending policy, Sec 21"]
-    L --> L3["CRR, SLR, repo, deposit insurance"]
-```
-*Figure: Two arms of bank regulation (draw as a tree)*
-
-### (a) Regulation of bank management
-**Control and shareholding**
-- **Preference shareholders (अग्रहक्क भागधारक)** have no voting rights (मतदानाचे हक्क).
-- No shareholder can vote beyond **10%** of total voting rights; the RBI can raise this up to **26%**.
-- Buying **5% or more** of shares or voting rights needs **prior RBI approval**.
-- Licence conditions make promoters **dilute (हिस्सा कमी करणे)** their holding over time.
-
-**Conflict of interest (हितसंबंधांचा संघर्ष)**
-- No loans to the bank's **own directors** or their firms, and no write-off (कर्ज बुडीत म्हणून सोडून देणे) of such debts without RBI approval.
-- A bank director generally cannot sit on another company's board (except a subsidiary or a not-for-profit company).
-
-**Board and top management**
-- A **majority of directors** must have special knowledge (accountancy, agriculture, banking, economics, law, small industry, etc.).
-- Only one whole-time **Chairman or MD**.
-- RBI approval is needed to appoint, pay or remove the Chairman, MD, CEO and whole-time directors.
-- The RBI can order the Board to be reconstituted, remove managers, appoint **additional directors**, and — with the Central Government — **supersede the Board (संचालक मंडळ बरखास्त करणे) and appoint an Administrator (प्रशासक)**.
-- Bank employees are **public servants (लोकसेवक)** under the Prevention of Corruption Act.
-
-### (b) Liquidity and healthy lending
-**Restrictions on business**
-- Only business allowed by **Section 6** of the BRA; **no trading in goods** (Section 8).
-- Shareholding in any company is capped at **30%** of that company's paid-up capital or 30% of the bank's own capital and reserves, whichever is less (Section 19(2)).
-- Non-banking immovable property (स्थावर मालमत्ता) cannot be held beyond **7 years** (Section 9).
-- No **floating charge (बदलत्या मालमत्तेवरील तारण)** on assets without RBI approval.
-
-**Lending policy (Section 21)** – the RBI fixes purposes of advances, margins, exposure limits (एका कर्जदाराला द्यायच्या कर्जाची कमाल मर्यादा) and interest terms. From this come **priority-sector norms (प्राधान्य क्षेत्र कर्जाचे नियम)**, **Prompt Corrective Action (तात्काळ सुधारात्मक कारवाई)**, **Basel III** capital rules, **NPA (IRACP) norms (अनुत्पादक कर्जांचे नियम)**, consortium rules and reference of big defaulters to the NCLT. Every bank must have a **Risk Management Committee**.
-
-**Liquidity safeguards**
-
-| Tool | What it does |
-|---|---|
-| **CRR** (Cash Reserve Ratio (रोख राखीव प्रमाण)) | Part of deposits kept as cash with the RBI |
-| **SLR** (Statutory Liquidity Ratio (वैधानिक तरलता प्रमाण), Sec. 24 BRA) | Part of deposits kept in liquid assets, mainly government securities |
-| **Bank Rate / lender of last resort (शेवटचा आधार देणारा कर्जदाता)** | RBI lends to banks in distress |
-| **Repo and LAF** | Short-term borrowing against securities at the repo rate set by the MPC |
-| **Deposit insurance (DICGC – ठेव विमा)** | Deposits insured up to **₹5 lakh** per depositor per bank |
-| **Ban on rumour-spreading** | Acts that cause panic among depositors are punishable |
-
-*Table: Liquidity tools at a glance*
-
-> **Example:** In **March 2020**, the RBI **superseded the Board of Yes Bank**, appointed an Administrator and approved a rescue led by **SBI** — a live use of management powers. In **February 2020**, DICGC cover was raised from **₹1 lakh to ₹5 lakh**, after the PMC Bank crisis of 2019. As of 2025, **SLR was 18%** and the RBI cut **CRR to 3%** in stages (RBI, 2025).
+*(Hypothetical)* Neha, Rahul and Imran of Pune plan a fruit-processing company. As promoters, they choose the name Sahyadri Agro Foods Private Limited. They draft the Memorandum and Articles and file SPICe+ with their declarations. The Registrar issues the certificate with a CIN. Each one pays for his or her shares. Within 180 days a director files the declaration, and the office address is verified. Only then does the company take a bank loan and buy machines.
 
 ### Conclusion
-Management rules keep a bank in **"fit and proper" (योग्य व सक्षम) hands**. Liquidity and lending rules keep it **solvent (देणी फेडण्यास सक्षम) and able to repay**. Together they protect depositors and the payment system, which is why banking is the most closely regulated business in India.
 
-> **मराठीत समजून घ्या:** बँक लोकांकडून अल्पमुदतीच्या ठेवी घेते आणि दीर्घमुदतीची कर्जे देते; त्यामुळे लोक घाबरून एकदम पैसे काढू लागले तर बँक अडचणीत येते. म्हणून बँकिंग नियमन कायदा 1949 आणि RBI कायदा 1934 यांनुसार RBI बँकांवर कडक नियंत्रण ठेवते.
-> (अ) व्यवस्थापन: एका भागधारकाला 10% (कमाल 26%) पेक्षा जास्त मत नाही, 5% किंवा अधिक भाग घेण्यास RBI ची परवानगी, संचालकांना कर्ज नाही, बहुसंख्य संचालक तज्ज्ञ, आणि गरज पडल्यास RBI मंडळ बरखास्त करून प्रशासक नेमते. (आ) तरलता व कर्ज: व्यापार करण्यास बंदी, भागधारणेवर 30% मर्यादा, कलम 21 नुसार कर्जधोरण, CRR, SLR, रेपो आणि ₹5 लाखांपर्यंत ठेव विमा.
-> साधे उदाहरण: सहकारी पतसंस्थेत अध्यक्षानेच स्वतःच्या नातेवाइकांना कर्जे वाटली तर ठेवीदारांचे पैसे बुडतात; हे टाळण्यासाठीच संचालकांना कर्ज बंदी आणि RBI चे नियंत्रण आहे.
-> **परीक्षेत लिहिताना:** (1) बँक नाजूक का असते हे दोन ओळींत लिहा. (2) (a) आणि (b) वेगळ्या शीर्षकांखाली, टक्केवारी व कलम क्रमांकांसह लिहा. (3) CRR, SLR, DICGC चा तक्ता आणि Yes Bank चे उदाहरण द्या.
+Formation passes through promotion, incorporation and commencement. The process has many formalities, but they have a good reason. They make sure that a real, honest and funded company deals with the public.
 
-Source: Block 4, Unit 7 – Banking and Other Allied Regulations (7.4 Regulation in relation to Bank Management; 7.5 Regulations for Liquidity and Healthy Lending)
+> **मराठीत समजून घ्या:** नवीन घर बांधताना आधी जागा आणि नकाशा ठरवतो, मग नगरपालिकेची परवानगी घेतो आणि शेवटी वीज-पाणी जोडून राहायला जातो. कंपनीचेही असेच आहे. प्रवर्तक कल्पना आणि माणसे जमवतो, मग नोंदणी होऊन प्रमाणपत्र मिळते, आणि शेअरचे पैसे भरल्याची घोषणा केल्यावरच धंदा सुरू होतो. कागदपत्रे जास्त वाटतात; पण त्यामुळे खोट्या नावाने कंपनी काढून लोकांना फसवणे कठीण होते.
 
----
+<!-- -->
 
-## Q5. Explain the salient features of the Insolvency and Bankruptcy Code, 2016 (IBC 2016), and describe the four Pillars of Institutional Infrastructure under IBC 2016.
+> **परीक्षेत लिहिताना:**
+>
+> - पुस्तकात तीन टप्पे आहेत: promotion, incorporation, commencement. तिन्हींची आकृती काढा.
+> - कलमे लिहा: 3(1), 2(69), 7, 9 आणि 10A; मुदत 180 दिवस.
+> - Statement वर तुमचे मत द्या: प्रक्रिया लांब का आहे आणि ती कोणाला संरक्षण देते.
 
-### Introduction
-Before 2016, India had many overlapping laws (एकमेकांत गुंतलेले अनेक कायदे) for sick firms (आजारी उद्योग) — **SICA/BIFR, RDDBFI (DRTs), SARFAESI** and the Companies Act winding-up rules. Cases dragged on for years and value was lost. The **IBC 2016** replaced them with **one time-bound (ठराविक मुदतीत पूर्ण होणारी) code** for companies, LLPs, partnership firms and individuals.
+*📘 Source: Block 2, Unit 4 "The Companies Act, 2013" — §4.2–4.3*
 
-### Salient features
-1. **Consolidation (एकत्रीकरण)** – one law for all debtors, giving clarity.
-2. **Default (कर्जाची परतफेड चुकणे) as trigger** – currently **₹1 crore** for corporate debtors.
-3. **Time-bound resolution** – CIRP within **180 days**, extendable by 90; outer limit **330 days** including litigation.
-4. **"Creditor-in-control"** – the Board is suspended; a **Resolution Professional (दिवाळखोरी प्रक्रिया चालवणारा तज्ज्ञ)** runs the firm under the **Committee of Creditors (CoC – कर्जदात्यांची समिती)**. Key decisions need **66%** of the vote.
-5. **Moratorium (स्थगिती काळ; Section 14)** – no suits, recovery or sale of assets, so the firm survives as a **going concern (चालू व्यवसाय)**.
-6. **Who can start** – financial creditor (कर्ज दिलेला वित्तीय धनको; **Sec. 7**), operational creditor (माल किंवा सेवा पुरवलेला धनको; **Sec. 8**, after demand notice), or the debtor itself (**Sec. 10**).
-7. **Resolution plan or liquidation (अवसायन – मालमत्ता विकून कंपनी बंद करणे)** – if no plan is approved, liquidation follows, with proceeds paid by the **Section 53 waterfall (ठरलेल्या प्राधान्यक्रमाने पैशांचे वाटप)**.
-8. **Section 29A** – defaulting promoters cannot bid for their own company.
-9. **Individuals** – **Fresh Start Process (लहान कर्जदारांना नवी सुरुवात देणारी प्रक्रिया)** for small debtors, and insolvency resolution followed by bankruptcy.
-10. **Pre-packaged insolvency (आधी ठरवलेल्या तोडग्यासह दिवाळखोरी प्रक्रिया)** for MSMEs (2021) and enabling clauses for **cross-border insolvency** (परदेशाशी संबंधित दिवाळखोरी; Sections 234–235).
+## Q4. Write notes on the following: (a) Regulation in relation to the Bank Management (b) Regulation with respect to ensuring liquidity and healthy lending practices by Banks. (बँक कोण चालवतो यावरचे नियम, आणि रोख व कर्जाबाबत बँकेने घ्यायची काळजी) [20 marks]
 
-```mermaid
-flowchart LR
-    A["Default of Rs 1 crore or more"] --> B["Application to NCLT"]
-    B --> C["Admission and moratorium"]
-    C --> D["IRP / RP takes control"]
-    D --> E["Committee of Creditors"]
-    E --> F{"Plan approved by 66 percent?"}
-    F -->|Yes| G["Resolution: firm survives"]
-    F -->|No| H["Liquidation: Section 53 waterfall"]
-```
-*Figure: Corporate insolvency resolution process (draw as a flow chart)*
-
-### Four pillars of institutional infrastructure
-
-```mermaid
-flowchart TD
-    I["IBC 2016 institutional infrastructure"] --> P1["1. Insolvency Professionals and IPAs"]
-    I --> P2["2. Information Utilities"]
-    I --> P3["3. Adjudicating Authorities: NCLT and DRT"]
-    I --> P4["4. IBBI: the regulator"]
-```
-*Figure: The four pillars (draw as a roof on four columns)*
-
-1. **Insolvency Professionals (IPs) and IP Agencies (दिवाळखोरी तज्ज्ञ व त्यांच्या संस्था)** – IPs act as resolution professional, liquidator or bankruptcy trustee (दिवाळखोरी विश्वस्त). They must pass the **IBBI examination** and meet experience rules (e.g., 10 years as CA, CS, CMA or advocate). **IPAs** enrol, monitor and discipline them.
-2. **Information Utilities (IUs – कर्जांची माहिती साठवणाऱ्या संस्था)** – store **authenticated records (खात्री केलेल्या नोंदी)** of debts and defaults electronically, so disputes about "is there a debt?" fall away. Example: **NeSL**.
-3. **Adjudicating Authorities (न्यायनिर्णय करणारी प्राधिकरणे)** – **NCLT** for companies and LLPs (appeal to **NCLAT**, then Supreme Court); **DRT** for individuals and firms (appeal to **DRAT** within 30 days, then Supreme Court within 45 days). Civil courts are barred.
-4. **Insolvency and Bankruptcy Board of India (IBBI)** – the regulator (नियामक). It has a Chairperson, three ex-officio members (पदामुळे आपोआप सदस्य; Finance, Corporate Affairs, Law), one **RBI nominee** and five members nominated by the Centre (at least three whole-time). It registers and regulates IPs, IPAs and IUs and writes process rules.
-
-> **Example:** In **Essar Steel**, ArcelorMittal's plan of about **₹42,000 crore** was cleared by the Supreme Court in **2019**. **Tata Steel** acquired **Bhushan Steel** in **2018** for about **₹35,000 crore**. Both were among the RBI's first "dirty dozen" large defaulters referred under the IBC (Supreme Court / company filings).
-
-### Conclusion
-The IBC shifted power from defaulting promoters to creditors and set strict time limits. Its four pillars give it trained people, reliable data, special courts and a regulator. Delays beyond 330 days remain a challenge, but the Code has clearly improved India's **credit culture (कर्ज वेळेवर फेडण्याची संस्कृती)**.
-
-> **मराठीत समजून घ्या:** 2016 पूर्वी आजारी कंपन्यांसाठी अनेक कायदे होते आणि खटले वर्षानुवर्षे चालायचे. IBC 2016 ने एकच, मुदतबद्ध कायदा आणला: ₹1 कोटीची थकबाकी झाली की धनको NCLT कडे जातो, स्थगिती लागू होते, संचालक मंडळ बाजूला होऊन दिवाळखोरी तज्ज्ञ कंपनी चालवतो आणि कर्जदात्यांची समिती (66% मत) तोडगा मंजूर करते; नाहीतर कंपनी विकून ठरलेल्या क्रमाने पैसे वाटले जातात. सर्व प्रक्रिया 330 दिवसांत.
-> चार आधारस्तंभ: (1) दिवाळखोरी तज्ज्ञ व त्यांच्या संस्था, (2) कर्जांची खात्रीशीर माहिती साठवणाऱ्या माहिती संस्था (उदा. NeSL), (3) निर्णय देणारी न्यायाधिकरणे – कंपन्यांसाठी NCLT, व्यक्तींसाठी DRT, (4) नियामक IBBI.
-> साधे उदाहरण: गावातील दुकानदार कर्ज फेडू शकला नाही तर सगळे सावकार आपापले पैसे ओढू लागतात; त्याऐवजी सर्व सावकारांनी एकत्र बसून ठराविक मुदतीत 'दुकान चालू ठेवायचे की विकायचे' ठरवणे – हाच IBC चा विचार.
-> **परीक्षेत लिहिताना:** (1) दहा वैशिष्ट्ये कलम क्रमांकांसह (7, 8, 10, 14, 29A, 53) लिहा. (2) CIRP ची प्रवाह आकृती काढा. (3) चार स्तंभ 'छतावरील चार खांब' आकृतीत दाखवून Essar Steel चे उदाहरण द्या.
-
-Source: Block 4, Unit 9 – Insolvency and Bankruptcy (9.4 Unified Insolvency and Bankruptcy Law; 9.5 Four Pillars of Institutional Infrastructure)
-
----
-
-## Q6. Describe 'Privacy' as an evolving concept in the digital context. Discuss the status of 'Right to Privacy' in India.
+> **In short:** The law controls who owns and manages a bank. It also makes the bank lend carefully and keep enough cash, so that depositors can always get their money.
 
 ### Introduction
-**Privacy (खाजगीपणा) is a person's right to control what others know about them and how that information is used.**
-The idea began as "being left alone". In the age of smartphones, Aadhaar and AI it now means control over **personal data (वैयक्तिक माहिती)**. That is why it has become a key area of business law.
 
-### Privacy as an evolving concept
+A bank takes money from the public and lends it for longer periods. If many depositors ask for money together, even a good bank can fail. So the **Banking Regulation Act, 1949** and the **RBI Act, 1934** give strong powers to the RBI.
 
-```mermaid
-timeline
-    title How the idea of privacy grew
-    1890 : Warren and Brandeis - right to be let alone
-    1954-1962 : Indian courts - not a fundamental right
-    1997-2010 : Phone tapping and narco tests seen as privacy breaches
-    2017 : Puttaswamy - privacy is a fundamental right
-    2023 : Digital Personal Data Protection Act
-```
-*Figure: Timeline of privacy (draw as a horizontal line with dates)*
+### (a) Regulation in relation to bank management (बँकेचे मालक आणि संचालक कसे असावेत)
 
-- **Early meaning** – **Warren and Brandeis (1890)** called privacy the **"right to be let alone" (एकटे राहू देण्याचा हक्क)**, protecting a person's dignity from unwanted publicity (नको असलेली प्रसिद्धी).
-- **Digital shift** – **big data, AI, smartphones, wearables and location tracking** let firms collect, profile and sell personal data. This created **informational privacy (माहितीविषयक खाजगीपणा)**: control over collection, use and sharing of data.
-- **Consumer behaviour** – people give data freely for "free" apps. Terms are often **"take it or leave it"**, so consent (संमती) is weak.
-- **Risks** – data breaches, **profiling (माहितीवरून व्यक्तीचे चित्र तयार करणे), surveillance (पाळत), manipulation** and discrimination. Hence the need for strong laws.
+#### Control through shareholding
 
-### Status of the right to privacy in India
-1. **Not written** expressly in the Constitution.
-2. **Early cases** – ***M.P. Sharma*** (1954, 8 judges) and ***Kharak Singh*** (1962, 6 judges) said privacy was not a guaranteed right.
-3. **Gradual recognition** – ***PUCL v. Union of India*** (1997): phone tapping (फोन गुपचूप ऐकणे) invades privacy. ***Selvi v. State of Karnataka*** (2010): forced narco-analysis (गुंगीचे औषध देऊन चौकशी) and polygraph tests violate privacy.
-4. **Landmark – *Justice K.S. Puttaswamy v. Union of India* (2017, 9 judges)** – arising from the Aadhaar challenge, the Court unanimously held **privacy is a fundamental right (मूलभूत हक्क)** under **Article 21** and Part III. It overruled M.P. Sharma and Kharak Singh on this point.
-   - **Chandrachud J:** privacy is part of **human dignity (मानवी प्रतिष्ठा)**; stressed informational privacy and the need for a data law.
-   - **Chelameswar J:** three elements — **repose, sanctuary, intimate decision (शांतता, स्वतःची खाजगी जागा, वैयक्तिक निर्णयाचे स्वातंत्र्य)**.
-   - **Kaul J:** protection is needed against the State and against **private big-data companies**.
+1. **No vote for preference shareholders** (ठरलेला लाभांश आधी मिळणारे भागधारक). They have no voting right in a bank.
+2. **Voting cap.** No shareholder can use more than **10%** of the total voting rights. The RBI can raise this up to **26%** (Section 12).
+3. **Prior approval.** Nobody can acquire **5%** or more of the shares or voting rights without RBI approval (Section 12B).
+4. **Dilution.** While giving a licence, the RBI fixes a timetable for promoters to reduce their stake.
 
-| Test for any restriction on privacy | Meaning |
-|---|---|
-| **Legality (कायद्याचा आधार)** | There must be a law |
-| **Legitimate aim (योग्य उद्देश)** | The State must have a valid purpose |
-| **Rational connection (उद्देश व उपाय यांचा तर्कशुद्ध संबंध)** | The law must actually serve that purpose |
-| **Proportionality (प्रमाणबद्धता)** | The intrusion must not go beyond what is needed |
+*Purpose:* one powerful owner should not use the bank for himself.
 
-*Table: Puttaswamy four-part test*
+#### Quality and conduct of managers
 
-5. **Statutory protection**
-   - **IT Act 2000** – **Section 43A** (compensation for failing to protect sensitive data), **Section 72A** (disclosure in breach of contract) and the **SPDI Rules 2011**.
-   - **Justice B.N. Srikrishna Committee** (2018) draft → **Personal Data Protection Bill 2019** (withdrawn 2022).
-   - **Digital Personal Data Protection (DPDP) Act, 2023** – consent-based processing, duties of **data fiduciaries (माहिती हाताळणाऱ्या संस्था)**, rights of **data principals (ज्यांची माहिती आहे त्या व्यक्ती)**, and a **Data Protection Board (माहिती संरक्षण मंडळ)**.
+1. **No conflict of interest** (स्वतःचा फायदा आणि बँकेचे हित यांची टक्कर). A bank cannot lend to its directors or their firms (Section 20). It cannot forgive such debts without RBI approval (Section 20A).
+2. **Expert board.** A majority of directors must have special knowledge or experience (Section 10A).
+3. **Approval of appointments.** Appointment, removal and pay of the Chairman, MD or CEO need RBI approval (Section 35B).
+4. **Fit and proper person** (चारित्र्य आणि क्षमता यांनी पदाला योग्य). If the head is not fit, the RBI can ask for a change.
+5. **Public servants.** Directors and employees can be prosecuted for corruption (Section 46A).
+6. **Removal.** The RBI can remove managers (Section 36AA) and add directors (Section 36AB). In consultation with the Central Government, it can **supersede the Board** (संचालक मंडळ बाजूला करणे) and appoint an Administrator (Section 36ACA).
 
-> **Data point:** The DPDP Act 2023 allows penalties of up to **₹250 crore** for a failure to take reasonable security safeguards (DPDP Act, 2023, Schedule). Its rules were notified in **November 2025** with phased start dates (MeitY, 2025). For firms, this turns privacy from good practice into a **legal cost of business**.
+*Real example (not in the IGNOU book — addition):* in March 2020 the RBI superseded the Board of Yes Bank. It appointed an Administrator, and State Bank of India became an investor.
 
-### Conclusion
-Privacy has grown from the "right to be let alone" into a **fundamental right of informational self-control**. For business, **consent, purpose limitation (ठरलेल्या कारणासाठीच माहिती वापरणे) and data security** are now legal duties. Firms that treat data with respect will also win customer trust.
+### (b) Liquidity and healthy lending practices (पुरेशी रोख ठेवणे आणि जपून कर्ज देणे)
 
-> **मराठीत समजून घ्या:** खाजगीपणा म्हणजे आपल्याबद्दल इतरांना काय कळावे आणि ती माहिती कशी वापरली जावी हे ठरवण्याचा आपला हक्क. आधी याचा अर्थ 'मला एकटे राहू द्या' इतकाच होता; आज मोबाईल, आधार, AI यांच्या काळात त्याचा अर्थ आपल्या वैयक्तिक माहितीवर आपले नियंत्रण असा झाला आहे.
-> भारतात: घटनेत स्पष्ट लिहिलेले नाही; सुरुवातीच्या खटल्यांत (M.P. Sharma, Kharak Singh) हक्क नाकारला, नंतर फोन टॅपिंग व नार्को चाचणी प्रकरणांत मान्यता मिळू लागली, आणि 2017 च्या पुट्टस्वामी निकालात 9 न्यायाधीशांनी खाजगीपणा हा कलम 21 खालील मूलभूत हक्क ठरवला. आता DPDP कायदा 2023 नुसार संमतीशिवाय माहिती वापरता येत नाही, आणि सुरक्षेत कसूर केल्यास ₹250 कोटींपर्यंत दंड.
-> साधे उदाहरण: बँकेला कर्जासाठी दिलेली तुमची माहिती तुमच्या परवानगीशिवाय विमा कंपनीला विकली तर तो तुमच्या खाजगीपणाचा भंग आहे.
-> **परीक्षेत लिहिताना:** (1) व्याख्या आणि 1890 ते 2023 चा कालपट काढा. (2) भारतातील प्रवास खटल्यांच्या नावांसह क्रमाने लिहा; पुट्टस्वामीचा चार-कसोटी तक्ता द्या. (3) IT Act व DPDP Act 2023 च्या तरतुदी लिहा.
+#### Limits on the business of a bank
 
-Source: Block 5, Unit 11 – Data Protection and Privacy (11.2 Privacy as an Evolving Concept in the Digital Context; 11.3 Right to Privacy in India; 11.4–11.7)
+1. **Permitted business only.** A bank can do only banking and the business listed in Section 6(1). It cannot trade in goods (Section 8).
+2. **Shareholding limit.** It cannot hold more than **30%** of the shares of a company that does other business (Section 19(2)).
+3. **Property.** It cannot keep property that it does not need for its own use for more than **seven years** (Section 9).
+4. **Floating charge** (बदलत राहणाऱ्या मालमत्तेवरचे तारण). It needs RBI approval, so that depositors do not lose priority (Section 14A).
 
----
+#### Rules for healthy lending
 
-## Q7. What is an 'Anti-competition Agreement'? Describe the situations in which an agreement or decision is considered as Anti-competitive.
+1. **Lending policy (Section 21).** The RBI can fix the purpose of loans, the margin, the maximum loan to one borrower or group, and the interest.
+2. **Priority sector.** Banks must give loans to socially important sectors.
+3. **NPA rules.** A loan overdue for more than 90 days becomes a **non-performing asset** (थकलेले, उत्पन्न न देणारे कर्ज).
+4. **Prompt corrective action.** The RBI puts early limits on a weak bank.
+5. **Risk committee.** Every bank must have a risk management committee.
 
-### Introduction
-Competition keeps prices low and quality high. When firms secretly agree not to compete, consumers lose.
-**Under Section 3 of the Competition Act 2002, an anti-competitive agreement (स्पर्धाविरोधी करार) is one relating to production, supply, distribution, storage, acquisition or control of goods or services that causes, or is likely to cause, an Appreciable Adverse Effect on Competition (AAEC – स्पर्धेवर लक्षणीय विपरीत परिणाम) in India.** Such agreements are **void (रद्दबातल)**.
-"Agreement" is wide: any **arrangement, understanding or concerted action (संगनमताने केलेली कृती)**, formal or informal, written or not.
+#### Protection of liquidity
 
-### How the CCI judges AAEC (Section 19(3))
-- **Harmful signs:** creating **entry barriers (नव्या स्पर्धकांच्या प्रवेशात अडथळे)**, driving competitors out, **foreclosing (बाजार इतरांसाठी बंद करणे)** the market.
-- **Helpful signs:** **benefits to consumers**, better production or distribution, technical or economic progress.
+The first step is to prevent panic. An act to destroy depositors' confidence is an offence. Deposits are insured up to **₹5 lakh** per depositor. The second step is to keep **liquid assets** (लगेच रोख करता येणारी मालमत्ता):
 
-```mermaid
-flowchart TD
-    A["Anti-competitive agreements, Sec 3"] --> H["Horizontal, Sec 3(3): between competitors"]
-    A --> V["Vertical, Sec 3(4): between firms at different levels"]
-    H --> H1["Presumed harmful"]
-    V --> V1["Rule of reason: AAEC must be shown"]
-    H1 --> H2["Price fixing, output limits, market sharing, bid rigging"]
-    V1 --> V2["Tie-in, exclusive supply, exclusive distribution, refusal to deal, resale price maintenance"]
-```
-*Figure: Two families of anti-competitive agreements (draw as a tree)*
-
-### Situations presumed (आपोआप गृहीत धरले जाते) anti-competitive — horizontal agreements (एकाच पातळीवरील स्पर्धकांमधील करार) and cartels (Section 3(3))
-An agreement between competitors (including a **cartel (उत्पादकांची गुप्त युती)**) is **presumed** to cause AAEC if it:
-1. **Fixes purchase or sale prices**, directly or indirectly – e.g., the **beer cartel** (UBL, AB InBev, Carlsberg).
-2. **Limits or controls** production, supply, markets, technical development or investment – e.g., the **cement cartel**.
-3. **Shares markets (बाजाराची आपसात वाटणी)** by area, type of goods or number of customers.
-4. Results in **bid rigging (निविदांमध्ये संगनमत) or collusive bidding** – e.g., public-sector insurers' tender for the Kerala Government.
-
-The burden (पुरावा देण्याची जबाबदारी) then shifts to the parties to disprove harm. Efficiency-enhancing **joint ventures (संयुक्त उपक्रम)** are excluded from the presumption.
-
-### Situations judged by the rule of reason (प्रत्यक्ष परिणाम तपासून निर्णय) — vertical agreements (Section 3(4))
-These are between firms at different stages of the supply chain. They are illegal only if AAEC is proved:
-
-| Type | Meaning | Case example |
+| Tool | Meaning | Law |
 |---|---|---|
-| **Tie-in arrangement (एक वस्तू घेतली तरच दुसरी देणे)** | Buy A only if you also buy B | *Tetra Pak* |
-| **Exclusive supply (फक्त एकाच विक्रेत्याकडून खरेदीचे बंधन)** | Buyer may not deal with other sellers | *Jindal v. SAIL* (no AAEC found) |
-| **Exclusive distribution (ठराविक विक्रेता किंवा क्षेत्रापुरता पुरवठा)** | Supply restricted to a dealer or area | — |
-| **Refusal to deal (व्यवहार करण्यास नकार)** | Restricting who one may sell to or buy from | — |
-| **Resale price maintenance (पुढची विक्री किंमत उत्पादकाने ठरवणे)** | Maker fixes the dealer's resale price | *Hyundai Motor India* (discount control) |
+| **CRR** | Part of deposits kept with the RBI | RBI Act, Section 42 |
+| **SLR** | Part of deposits kept in safe assets, mainly government bonds | Banking Regulation Act, Section 24 |
+| **Lender of last resort** | RBI lends to banks in need | RBI Act, Sections 17–18 |
+| **Repo** | Bank gets short-term cash against securities | RBI operations |
 
-*Table: Five vertical restraints*
-
-**Exceptions (Section 3(5)):** reasonable conditions to protect **IPRs**, and **export-only** agreements.
-
-**Consequences:** the agreement is void; the CCI may order **cease and desist (कृती थांबवण्याचा आदेश)** and impose a penalty up to **10% of average turnover**. For cartels, up to **3 times profit or 10% of turnover** for each year, whichever is higher. A **leniency (कबुली देणाऱ्याला दंडात सूट)** scheme rewards cartel members who confess first.
-
-> **Data point:** In **2012**, the CCI fined **11 cement companies about ₹6,300 crore** for cartelisation, an order later upheld by the NCLAT (2018). In **2021**, it fined the **beer cartel about ₹870 crore** (CCI orders). These show how seriously cartels are treated in India.
-
-### Conclusion
-Horizontal cartels are treated as **inherently harmful (मुळातच हानिकारक)**, while vertical arrangements are judged by their **actual effect**. This balance stops price-fixing without punishing genuine business efficiency. For managers, the lesson is simple: **never discuss prices or bids with rivals**.
-
-> **मराठीत समजून घ्या:** स्पर्धाविरोधी करार म्हणजे असा करार ज्यामुळे भारतात स्पर्धेवर लक्षणीय विपरीत परिणाम (AAEC) होतो – स्पर्धा कायदा 2002, कलम 3. असा करार रद्दबातल असतो; तो लेखी, तोंडी किंवा फक्त समजुतीने केलेलाही असू शकतो.
-> दोन प्रकार: (1) आडवे करार – एकाच पातळीवरील स्पर्धकांमध्ये: किंमत ठरवणे, उत्पादन मर्यादित करणे, बाजार वाटून घेणे, निविदांत संगनमत. हे आपोआप हानिकारक मानले जातात. (2) उभे करार – उत्पादक, वितरक, विक्रेता अशा वेगवेगळ्या टप्प्यांमध्ये: जोडून विक्री, एकाधिकार पुरवठा/वितरण, व्यवहारास नकार, पुनर्विक्री किंमत ठरवणे. यात प्रत्यक्ष हानी सिद्ध करावी लागते. दंड उलाढालीच्या 10% पर्यंत, गुप्त युतीसाठी नफ्याच्या 3 पट पर्यंत.
-> साधे उदाहरण: गावातील सर्व सिमेंट विक्रेत्यांनी मिळून 'कोणीच ₹400 पेक्षा कमी भावात विकायचे नाही' असे ठरवले तर ग्राहक लुटला जातो – हीच कार्टेल.
-> **परीक्षेत लिहिताना:** (1) कलम 3 ची व्याख्या आणि AAEC चे घटक (कलम 19(3)) लिहा. (2) आडवे (3(3)) व उभे (3(4)) करार आकृती व तक्त्यासह, खटल्यांची नावे देऊन लिहा. (3) अपवाद, दंड आणि सिमेंट कार्टेलचे उदाहरण लिहा.
-
-Source: Block 6, Unit 13 – Competition Law (13.6 Competition Act 2002; 13.7 Anti-competitive Agreements; 13.8 Vertical Agreements)
-
----
-
-## Q8. Discuss the applicability of the Consumer Protection (E-commerce) Rules, 2020. Explain the duties of E-commerce Entities under these Rules.
-
-### Introduction
-The **Consumer Protection Act 2019** covers every mode of sale — shops, online, teleshopping (दूरचित्रवाणीवरून खरेदी), direct selling (घरोघरी थेट विक्री) and multi-level marketing (साखळी पद्धतीची विक्री). Online shopping brought new problems: fake reviews (खोटे अभिप्राय), hidden sellers, and refusal of refunds. So the Centre notified the **Consumer Protection (E-Commerce) Rules, 2020**, effective **23 July 2020**.
-
-### Applicability (Rule 2)
+*Table: Tools that protect liquidity (draw this in the exam)*
 
 ```mermaid
-mindmap
-  root((E-Commerce Rules 2020 apply to))
-    All goods and services sold online
-      Including digital products
-    All models
-      Marketplace
-      Inventory
-    All e-commerce retail
-      Multi-channel single brand
-      Single brand retailers
-    All unfair trade practices
-    Foreign platforms selling to Indians
+flowchart TD
+    A["Bank regulation by RBI"] --> B["Owners: voting cap"]
+    A --> C["Managers: fit and proper"]
+    A --> D["Lending: Section 21"]
+    A --> E["Liquidity: CRR, SLR"]
 ```
-*Figure: Scope of the Rules (draw as a spider diagram)*
 
-- (a) All goods and services bought or sold over a digital network, **including digital products (ऑनलाइन वापरायची उत्पादने)**.
-- (b) **All models** – **marketplace** (बाजारपेठ मंच; platform for third-party sellers) and **inventory** (स्वतःचा माल; entity owns the stock).
-- (c) All e-commerce retail, including **multi-channel single-brand** and single-brand retailers.
-- (d) **All forms of unfair trade practices (अनुचित व्यापार पद्धती)** across all models.
-- They also cover entities **outside India** that systematically sell to Indian consumers.
-- They do **not** apply to an individual selling in a personal capacity, not as a regular business.
+*Figure: Four areas of bank regulation (draw this in the exam)*
 
-| Marketplace model | Inventory model |
-|---|---|
-| Platform connects buyers and third-party sellers | Entity owns the goods and sells them directly |
-| Must display seller details and ranking parameters (उत्पादनांचा क्रम ठरवण्याचे निकष) | Must stand behind product quality and refunds |
-| e.g., a platform hosting many small sellers | e.g., a brand's own online store |
+### Example
 
-*Table: The two models covered*
-
-### Duties of all e-commerce entities (Rule 4)
-1. Be a company (or foreign company / its office) and appoint a **nodal officer (संपर्क अधिकारी) resident in India**.
-2. **Display prominently** legal name, headquarters and branch addresses, website details, customer-care and **grievance-officer (तक्रार निवारण अधिकारी)** contacts.
-3. Adopt **no unfair trade practice**.
-4. **Grievance redressal**: acknowledge a complaint within **48 hours** and resolve it within **one month**.
-5. For **imported goods**, show importer details.
-6. Try to join the **National Consumer Helpline** convergence process.
-7. **No cancellation charges (रद्द करण्याचे शुल्क)** unless the entity bears similar charges when it cancels.
-8. Consent only by **explicit, affirmative action (स्पष्ट, स्वतःहून केलेली कृती)** — **no pre-ticked boxes (आधीच खूण केलेले पर्याय)**.
-9. Give **refunds** within the time set by the RBI or other law.
-10. **No price manipulation (किमतीत फेरफार)** for unreasonable profit and **no discrimination (भेदभाव)** between consumers of the same class.
-
-### Extra duties
-- **Marketplace entities (Rule 5):** follow **Section 79 of the IT Act** and intermediary rules; get sellers' undertaking that descriptions are true; show seller name, address and ratings; give a **ticket number** for each complaint; disclose return, refund, warranty and delivery terms; explain **ranking parameters** and any **differential treatment (वेगवेगळी वागणूक)** of sellers; track repeat offenders.
-- **Inventory entities (Rule 6):** similar disclosures; **no fake reviews**; cannot refuse returns or refunds for **defective, spurious (बनावट) or late** goods; liable if they vouch for authenticity.
-- **Sellers on marketplaces:** written contract with the platform, own grievance officer, no fake reviews, show **total price with break-up, country of origin (उत्पादनाचा मूळ देश)**, expiry date and importer details.
-
-**Enforcement:** through the **Central Consumer Protection Authority (CCPA – केंद्रीय ग्राहक संरक्षण प्राधिकरण)** and the Consumer Commissions under the CP Act 2019.
-
-> **Example:** Building on these Rules, the CCPA issued the **Guidelines for Prevention and Regulation of Dark Patterns, 2023**, banning **13 dark patterns (ग्राहकाला फसवणाऱ्या संकेतस्थळ रचना)** such as false urgency (खोटी घाई निर्माण करणे), basket sneaking and drip pricing (Department of Consumer Affairs, Nov 2023). Shoppers can complain on the **National Consumer Helpline (1915)**.
+*(Hypothetical)* Godavari Bank has deposits of ₹10,000 crore. With CRR at 3%, it keeps ₹300 crore with the RBI. With SLR at 18%, it holds ₹1,800 crore in safe bonds. These are the rates from 29 November 2025. (not in the IGNOU book — addition) A director asks for a loan for his own sugar mill. The bank must refuse under Section 20.
 
 ### Conclusion
-The E-Commerce Rules bring **transparency, accountability (उत्तरदायित्व) and quick grievance redressal** to online shopping. They place duties on platforms, inventory sellers and marketplace sellers alike. As India's digital market grows, these Rules build the **consumer trust** that online business depends on.
 
-> **मराठीत समजून घ्या:** ऑनलाइन खरेदीत खोटे अभिप्राय, विक्रेता कोण हे न कळणे, पैसे परत न मिळणे अशा अडचणी आल्या; म्हणून ग्राहक संरक्षण कायदा 2019 खाली ई-कॉमर्स नियम 2020 (23 जुलै 2020 पासून) आले.
-> लागू कोणाला: ऑनलाइन विकल्या जाणाऱ्या सर्व वस्तू व सेवा, बाजारपेठ मंच (इतर विक्रेत्यांना जागा देणारे) आणि स्वतःचा माल विकणारे दोन्ही प्रकार, भारतीय ग्राहकांना विकणाऱ्या परदेशी कंपन्या; मात्र स्वतःची वस्तू कधीतरी विकणारी व्यक्ती नाही. कर्तव्ये: भारतात राहणारा संपर्क अधिकारी, पत्ता व तक्रार अधिकारी दाखवणे, 48 तासांत तक्रारीची पोच व एका महिन्यात निवारण, आधीच खूण केलेले पर्याय नाहीत, वेळेत पैसे परत, किमतीत फेरफार व भेदभाव नाही.
-> साधे उदाहरण: तुम्ही ऑनलाइन बूट मागवले आणि खराब निघाले, तर कंपनी परत घेण्यास नकार देऊ शकत नाही; तक्रार केल्यावर 48 तासांत उत्तर देणे बंधनकारक आहे.
-> **परीक्षेत लिहिताना:** (1) नियम 2 नुसार लागू होण्याचे (a) ते (d) मुद्दे आणि marketplace/inventory तक्ता लिहा. (2) नियम 4 मधील दहा कर्तव्ये क्रमांकाने लिहा. (3) नियम 5 व 6 मधील जादा कर्तव्ये आणि CCPA ची अंमलबजावणी लिहा.
+The first set of rules keeps the bank in honest hands. The second set keeps it careful and ready to pay. Both together protect the depositor and the whole economy.
 
-Source: Block 6, Unit 14 – Consumer Protection Law (14.6 Powers of the CCPA; 14.8 E-Commerce)
+> **मराठीत समजून घ्या:** गावातील भिशीत सगळे आपले पैसे एका माणसाकडे देतात. तो स्वतःच्याच दुकानासाठी ते वापरू लागला, तर बाकीचे अडचणीत येतात. म्हणून पहिला नियम: माणूस विश्वासू हवा आणि त्याने स्वतःला कर्ज घ्यायचे नाही. दुसरा नियम: सगळे पैसे वाटून टाकायचे नाहीत; अचानक कोणाला गरज लागली तर थोडी रोख हाताशी हवी. बँकेसाठी हेच दोन नियम कायद्याने आणि रिझर्व्ह बँकेने घातले आहेत.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) आणि (b) ला समान जागा द्या; दोन्हींना प्रत्येकी १७ मिनिटे.
+> - टक्केवारी गोंधळू नका: मतदान १०% ते २६%, शेअर खरेदीची परवानगी ५%, दुसऱ्या कंपनीतील शेअर ३०%.
+> - CRR आणि SLR चे दर बदलतात; लिहिताना तारीख द्या किंवा फक्त अर्थ लिहा.
+
+*📘 Source: Block 4, Unit 7 "Banking and Other Allied Regulations" — §7.4–7.5*
+
+## Q5. Explain the salient features of the Insolvency and Bankruptcy Code, 2016 (IBC 2016), and describe the four Pillars of Institutional Infrastructure under IBC 2016. (दिवाळखोरी कायद्याची ठळक वैशिष्ट्ये आणि तो चालवणाऱ्या चार यंत्रणा) [20 marks]
+
+> **In short:** The IBC is one time-bound law for companies, firms and individuals who cannot pay. It works through four pillars: professionals, information utilities, tribunals and the regulator, IBBI.
+
+### Introduction
+
+When a firm cannot pay its debts, two questions arise. Can the business be saved? If not, how should its assets be shared? Before 2016, India had many separate laws and forums, so cases took years. The **Insolvency and Bankruptcy Code, 2016 (IBC)** put them into one time-bound law.
+
+### Salient features of the IBC (या कायद्यात नवे काय आहे)
+
+1. **One law for all.** It covers companies, LLPs, partnership firms and individuals. This removes confusion.
+2. **Early action.** The process can start on a **default** (देय तारखेला पैसे न देणे). There is no need to wait until the company loses all its wealth.
+3. **Who can start it.** A financial creditor (Section 7), an operational creditor after a demand notice (Section 9), or the company itself (Section 10).
+4. **Creditors in control** (कंपनीचा ताबा मालकांकडून कर्ज देणाऱ्यांकडे). The powers of the Board are suspended. The **committee of creditors** (कर्ज देणाऱ्यांचा गट, जो कंपनीचे भवितव्य ठरवतो) takes the main decisions.
+5. **Moratorium** (प्रक्रिया चालू असताना खटले, वसुली, जप्ती यांवर बंदी). Section 14 stops suits and recovery, so the business can continue.
+6. **Time limit.** Section 12 gives **180 days**, with one extension of up to **90 days**. *Update (not in the IGNOU book — addition):* since 2019 the normal outer limit is 330 days, including time in court.
+7. **Order of payment.** If the company cannot be saved, it goes into **liquidation** (कंपनी बंद करून मालमत्ता विकून देणी फेडणे). Section 53 fixes who is paid first.
+8. **Two processes for individuals.** These are "Fresh Start" and "Insolvency Resolution".
+9. **Cross-border cases.** There are enabling provisions for debtors with assets in other countries.
+
+*Update (not in the IGNOU book — addition):* the minimum default for companies is ₹1 crore since March 2020. The IBC (Amendment) Act, 2026 aims at faster admission. Most of it is in force from 26 May 2026.
+
+### Four pillars of institutional infrastructure (हा कायदा प्रत्यक्ष चालवणाऱ्या चार यंत्रणा)
+
+```mermaid
+flowchart TD
+    A["IBC, 2016: four pillars"] --> B["1. Insolvency professionals"]
+    A --> C["2. Information utilities"]
+    A --> D["3. Adjudicating authorities"]
+    A --> E["4. IBBI: regulator"]
+```
+
+*Figure: Four pillars of institutional infrastructure (draw this in the exam)*
+
+#### Pillar 1: Insolvency professionals and their agencies
+
+An **insolvency professional** (प्रक्रिया काळात कंपनी चालवणारा परवानाधारक तज्ज्ञ) is a licensed person. He protects the value of the debtor's assets and the interests of creditors and employees. He can act as:
+
+- a **resolution professional**, who runs the company and looks for a rescue plan;
+- a **liquidator** (बंद कंपनीची मालमत्ता विकून देणी फेडणारा); or
+- a **bankruptcy trustee**, in the case of an individual.
+
+He must pass the required examination and have the required experience. He must enrol with an **Insolvency Professional Agency**. The agency sets standards and is the first-level regulator.
+
+#### Pillar 2: Information utilities
+
+An **information utility** (कर्ज आणि थकबाकीच्या नोंदी ठेवणारी नोंदणीकृत संस्था) keeps electronic records of loans and defaults (Sections 209–216). All parties must confirm the information before it is stored. So nobody can later deny the loan or the default. This saves time in the tribunal. *Example:* National E-Governance Services Ltd (NeSL) was the first. (not in the IGNOU book — addition)
+
+#### Pillar 3: Adjudicating authorities
+
+These bodies hear and decide the cases. The body depends on the type of debtor:
+
+| Debtor | Authority | First appeal | Final appeal |
+|---|---|---|---|
+| Companies and LLPs | **NCLT** (National Company Law Tribunal) | NCLAT | Supreme Court |
+| Individuals and partnership firms | **DRT** (Debts Recovery Tribunal) | DRAT | Supreme Court |
+
+*Table: Adjudicating authorities and appeals (draw this in the exam)*
+
+The NCLT admits the case, orders a moratorium and approves the resolution plan. No civil court can deal with these matters (Section 63).
+
+#### Pillar 4: Insolvency and Bankruptcy Board of India (IBBI)
+
+The **IBBI** is the regulator (Section 188). Its members come from the Ministries of Finance, Corporate Affairs and Law, from the RBI and from other fields. Its work is:
+
+- to register and control insolvency professionals, their agencies and information utilities;
+- to make regulations for resolution and liquidation;
+- to work for high recovery and low delay.
+
+### Example
+
+Essar Steel is a real case. (not in the IGNOU book — addition) It owed banks about ₹50,000 crore. In 2017 the NCLT admitted the case and a resolution professional ran the plant. The committee of creditors approved ArcelorMittal's plan of about ₹42,000 crore. The Supreme Court upheld it in 2019. The company was saved, and lenders got back a large part of their money.
+
+### Conclusion
+
+The IBC brought one law, a time limit and creditor control. Its four pillars supply the expert, the facts, the judge and the regulator. If one pillar is weak, the whole process becomes slow.
+
+> **मराठीत समजून घ्या:** आजारी माणसाला वाचवायला चार गोष्टी लागतात: उपचार करणारा डॉक्टर, जुन्या तपासण्यांची नोंद, निर्णय घेणारे वरिष्ठ आणि रुग्णालयावर देखरेख करणारी संस्था. कर्जात बुडालेली कंपनीही आजारीच असते. पूर्वी तिला अनेक दवाखान्यांत फिरावे लागे आणि वर्षे जात. आता एकच कायदा आहे आणि मुदत ठरलेली आहे. दिवाळखोरी व्यावसायिक, माहिती संस्था, न्यायाधिकरण आणि मंडळ यांनी वेळेत काम केले तर कंपनी वाचते; नाहीतर मालमत्ता विकून देणी फेडली जातात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन भाग आहेत: features ला अर्धा वेळ आणि four pillars ला अर्धा वेळ द्या.
+> - कलमे लिहा: 7, 9, 10 (अर्ज कोण करू शकतो), 12 (मुदत), 14 (moratorium), 53 (पैसे वाटण्याचा क्रम).
+> - कंपनीसाठी NCLT आणि व्यक्तीसाठी DRT; ही अदलाबदल करू नका.
+
+*📘 Source: Block 4, Unit 9 "Insolvency and Bankruptcy" — §9.4–9.6*
+
+## Q6. Describe 'Privacy' as an evolving concept in the digital context. Discuss the status of 'Right to Privacy' in India. (डिजिटल युगात खासगीपणाचा अर्थ कसा बदलला आणि भारतात हा हक्क आहे का) [20 marks]
+
+> **In short:** Privacy has grown from the right to be let alone to control over one's own information. In India it is a fundamental right since the Puttaswamy judgment of 2017.
+
+### Introduction
+
+Every phone call, digital payment and online search creates data about us. Each small piece may look harmless. Together the pieces can show our habits, health and money. So privacy, an old idea, has become very important in the digital age.
+
+### Privacy as an evolving concept (काळानुसार खासगीपणाचा अर्थ कसा बदलला)
+
+```mermaid
+flowchart LR
+    A["Dignity of the person"] --> B["Right to be let alone"]
+    B --> C["Freedom to shape identity"]
+    C --> D["Digital data and AI"]
+    D --> E["Informational privacy"]
+```
+
+*Figure: How the idea of privacy evolved (draw this in the exam)*
+
+1. **The early idea.** Privacy first protected the **dignity** (माणूस म्हणून असलेला मान) of a person. Warren and Brandeis wrote about it in 1890. They spoke of the "inviolate personality" of a person.
+2. **What was not covered.** It did not cover matters published with consent or already known to the public.
+3. **Self-definition.** Later, privacy came to mean the freedom to shape one's own identity, in public or in private.
+4. **The digital shift.** Firms can now store and study huge volumes of data. **Aggregation** (तुकड्या-तुकड्यांची माहिती जोडून पूर्ण चित्र बनवणे) helps them build a full profile of a person.
+5. **Artificial intelligence.** AI adds a new threat to **personal autonomy** (स्वतःचे निर्णय स्वतः घेण्याचे स्वातंत्र्य).
+6. **Informational privacy** (माझी माहिती कोणाकडे जावी यावर माझे नियंत्रण). This is the modern meaning of privacy. A person must be able to control information about himself.
+7. **The consent problem.** Many apps say, "accept our policy or do not use the service". Such **take-it-or-leave-it consent** (पर्याय न ठेवता घेतलेली नावापुरती संमती) is not real consent. So strong laws are needed.
+
+### Status of the right to privacy in India (न्यायालयांनी हा हक्क कसा मान्य केला)
+
+The Constitution does not mention a right to privacy in clear words. So the courts had to decide.
+
+| Year | Case | What the court said |
+|---|---|---|
+| 1954 | *M.P. Sharma v. Satish Chandra* | Privacy is not a guaranteed fundamental right (8 judges) |
+| 1962 | *Kharak Singh v. State of U.P.* | Repeated the same view |
+| 1997 | *PUCL v. Union of India* | Telephone tapping infringes privacy |
+| 2010 | *Selvi v. State of Karnataka* | Narco-analysis and similar tests without consent violate privacy |
+| 2017 | *K.S. Puttaswamy v. Union of India* | Privacy is a fundamental right (9 judges, unanimous) |
+
+*Table: Journey of the right to privacy in Indian courts (draw this in the exam)*
+
+#### The Puttaswamy judgment, 2017
+
+The case came from **Aadhaar**. The petitioners said that storing fingerprints and iris scans could lead to misuse and data leaks. The Court held that privacy is part of human dignity. It is protected under **Article 21** and Part III of the Constitution. The two early cases were overruled on this point.
+
+The right is not absolute. The State may limit it only if four tests are passed:
+
+1. **Legality** (सरकारला तसा अधिकार देणारा कायदा हवा): there must be a law.
+2. **Legitimate aim** (कारण योग्य व गरजेचे हवे): the purpose must be proper.
+3. **Rational connection** (उपाय आणि कारण यांचा थेट संबंध हवा): the action must serve that purpose.
+4. **Proportionality** (गरजेपेक्षा जास्त बंधन घालायचे नाही): the limit must not be heavier than needed.
+
+The Court also asked the government to create a data protection regime.
+
+#### Protection by statute
+
+1. **Information Technology Act, 2000.** Section 43A gives compensation if a company is careless with sensitive data. Section 72A punishes disclosure in breach of a contract, with up to 3 years in prison or a fine up to ₹5 lakh, or both.
+2. **SPDI Rules, 2011.** A company must publish a privacy policy and take written consent before collecting sensitive data.
+3. **Srikrishna Committee, 2018.** It prepared a draft Bill. The Personal Data Protection Bill, 2019 followed.
+4. **Present position** (not in the IGNOU book — addition). The 2019 Bill was withdrawn in August 2022. The **Digital Personal Data Protection Act, 2023** was passed, and its Rules were notified in November 2025. It is being applied in stages. Until about May 2027, Section 43A and the SPDI Rules continue.
+
+### Example
+
+*(Hypothetical)* Ramesh takes a ₹20,000 loan from an app. The app forces him to share his contacts. He misses one instalment, and agents send messages to his relatives. His consent was not free. The data was taken for the loan, but it was used to shame him. This breaks his informational privacy.
+
+### Conclusion
+
+Privacy has moved from a wall around the home to control over data. The courts first refused this right, but in 2017 they made it fundamental. Now good laws and careful companies must make it real in daily life.
+
+> **मराठीत समजून घ्या:** पूर्वी घराला कुंपण आणि दाराला कडी असली की खासगीपणा जपला जाई. आज आपली माहिती कुंपणाबाहेर असते: मोबाईलमध्ये, बँकेत आणि दुकानाच्या संगणकात. आपली रोजनिशी कोणी विचारल्याशिवाय वाचू नये, तसेच आपली माहिती कोण वापरतो हे आपणच ठरवावे. आधी न्यायालयाने हा मूलभूत हक्क मानला नव्हता. २०१७ मध्ये पुट्टस्वामी खटल्यात तो मान्य झाला. तरी योग्य कायदा आणि गरज असेल तर सरकार मर्यादा घालू शकते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग सारखे महत्त्वाचे आहेत: privacy चा बदलता अर्थ आणि भारतातील स्थिती.
+> - खटल्यांचा तक्ता वर्षांसह लिहा: 1954, 1962, 1997, 2010, 2017.
+> - Puttaswamy मधील चार कसोट्या आणि Article 21 विसरू नका. 2019 चे Bill हा कायदा झाला असे लिहू नका.
+
+*📘 Source: Block 5, Unit 11 "Data Protection and Privacy" — §11.1–11.4, §11.6–11.7*
+
+## Q7. What is an 'Anti-competition Agreement'? Describe the situations in which an agreement or decision is considered as Anti-competitive. (स्पर्धा मारणारे करार कोणते आणि ते कधी बेकायदेशीर ठरतात) [20 marks]
+
+> **In short:** An anti-competitive agreement harms competition in India. Deals between competitors on price, output, market or bids are presumed harmful. Deals between maker and dealer are tested case by case.
+
+### Introduction
+
+Competition gives buyers low prices, good quality and choice. Some firms try to avoid it by making a secret understanding. **Section 3 of the Competition Act, 2002** stops such agreements. The **Competition Commission of India (CCI)** enforces the Act.
+
+### Meaning of an anti-competitive agreement (बाजारातील स्पर्धा कमी करणारा करार)
+
+Under **Section 3(1)**, no enterprise or person may make an agreement about production, supply, distribution, storage, acquisition or control of goods or services if it causes, or is likely to cause, an **appreciable adverse effect on competition (AAEC)** (स्पर्धा लक्षात येण्याइतकी कमी होणे) in India. Under **Section 3(2)**, such an agreement is **void** (कायद्याच्या दृष्टीने शून्य).
+
+**How CCI judges the effect (Section 19(3)).** It weighs both sides:
+
+- *Signs of harm:* it blocks new firms, drives out existing firms, or closes the market to others.
+- *Signs of benefit:* it helps consumers, or improves production or distribution.
+
+### Situation A: Agreements between competitors (एकमेकांचे स्पर्धक असलेल्यांचे संगनमत)
+
+These are **horizontal agreements** (एकाच पातळीवरील कंपन्यांमधील करार). They include **cartels** (मिळून भाव आणि पुरवठा ठरवणाऱ्या स्पर्धकांचा गट), defined in Section 2(c). Under **Section 3(3)**, an agreement or decision is presumed harmful if it does any of these four things:
+
+```mermaid
+flowchart TD
+    A["Section 3(3): harm presumed"] --> B["(a) Fixing prices"]
+    A --> C["(b) Limiting supply"]
+    A --> D["(c) Sharing the market"]
+    A --> E["(d) Rigging bids"]
+```
+
+*Figure: Four agreements presumed to be anti-competitive (draw this in the exam)*
+
+1. **Fixes prices (clause a).** This includes an agreement not to give discounts. *Case:* in the beer cartel case (2021), CCI penalised United Breweries, Carlsberg India and others for coordinating prices.
+2. **Limits supply (clause b).** Firms keep output low, so that prices rise. *Case:* in *Builders Association of India v. Cement Manufacturers' Association* (2016), cement companies shared information and kept production below capacity.
+3. **Shares the market (clause c).** Firms divide areas, customers or products among themselves. *Case:* *HFB Holding v. Commission* (EU, 2001), on pipe makers in Europe.
+4. **Rigs bids (clause d).** In **bid rigging** (निविदा कोणी जिंकायची हे आधीच ठरवणे), bidders decide the winner in advance. *Case:* four public sector insurance companies (2015) in a Kerala Government health insurance tender.
+
+**Effect of the presumption.** CCI does not have to prove harm separately. The parties must prove that there was no harm. A joint venture that increases efficiency is not covered by this presumption.
+
+### Situation B: Agreements at different levels (उत्पादक, वितरक आणि दुकानदार यांच्यातील अटी)
+
+These are **vertical agreements** under **Section 3(4)**. They are illegal only if an AAEC is proved. This is the **rule of reason** (प्रत्येक प्रकरणात प्रत्यक्ष परिणाम तपासणे).
+
+| Type | Meaning | Case |
+|---|---|---|
+| **Tie-in** (एक वस्तू हवी तर दुसरीही घ्यावी लागणे) | Buy product B to get product A | *Tetra Pak* (EU) |
+| **Exclusive supply** | Buyer cannot buy from other sellers | *Jindal Steel v. SAIL* (2012): held legal |
+| **Exclusive distribution** | Only one dealer for an area | — |
+| **Refusal to deal** | Limits on whom to sell to or buy from | *EWS Railway v. E.ON* (UK, 2007) |
+| **Resale price maintenance** (दुकानदाराचा विक्री भाव कंपनीने ठरवणे) | Maker fixes the dealer's price | *Fx Enterprise v. Hyundai* (2017) |
+
+*Table: Five vertical agreements (draw this in the exam)*
+
+*Note (not in the IGNOU book — addition):* in 2018 the NCLAT set aside the Hyundai order, because there was no independent proof.
+
+### What is not covered (कोणते करार चालतात)
+
+**Section 3(5)** protects reasonable conditions to guard intellectual property. *Example:* a patent owner can put fair limits in a licence.
+
+### Horizontal and vertical compared
+
+| Basis | Horizontal | Vertical |
+|---|---|---|
+| Parties | Competitors at the same level | Firms at different levels |
+| Section | 3(3) | 3(4) |
+| Test | Harm is presumed | Harm must be proved |
+
+*Table: Horizontal and vertical agreements*
+
+### Example
+
+*(Hypothetical)* Four cement dealers of a town meet and decide that nobody will sell a bag below ₹400. They also divide the villages among themselves. This is price fixing and market sharing, so harm is presumed. Now take a pump maker who asks its dealer to keep only its brand. This is a vertical deal. Many other brands are sold nearby, so competition may not suffer. It may be legal.
+
+### Conclusion
+
+An agreement is anti-competitive when it causes real or likely harm to competition in India. The law is strict with competitors who join hands, and flexible with maker–dealer deals. Managers should never discuss prices or bids with rivals.
+
+> **मराठीत समजून घ्या:** बसस्थानकाबाहेरील सर्व रिक्षावाल्यांनी ठरवले की कोणीच ठरावीक रकमेपेक्षा कमी घ्यायचे नाही, तर प्रवाशाला पर्यायच राहत नाही. हे स्पर्धकांचे संगनमत आहे; म्हणून कायदा ते थेट हानिकारक मानतो. पण एखादा दुकानदार एकाच कंपनीचा माल ठेवत असेल, तर शेजारच्या दुकानात दुसरी कंपनी मिळते. तिथे ग्राहकाचे खरोखर नुकसान झाले का, हे तपासूनच निर्णय होतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Section 3(1) चा अर्थ लिहा आणि AAEC चे पूर्ण रूप द्या.
+> - 3(3) चे चार प्रकार आणि 3(4) चे पाच प्रकार वेगळे ठेवा; दोन्हींची कसोटी वेगळी आहे.
+> - Tie-in साठी *Tetra Pak* लिहा; पुस्तकात चुकून *Hilti* हे नाव छापले आहे.
+
+*📘 Source: Block 6, Unit 13 "Competition Law" — §13.7–13.8*
+
+## Q8. Discuss the applicability of the Consumer Protection (E-commerce) Rules, 2020. Explain the duties of E-commerce Entities under these Rules. (ऑनलाइन विक्रीचे नियम कोणाला लागू आणि कंपन्यांनी काय करायलाच हवे) [20 marks]
+
+> **In short:** The Rules cover all online sale to consumers in India, by Indian or foreign platforms. Platforms and sellers must give clear information, solve complaints and take back defective goods.
+
+### Introduction
+
+In online shopping, the buyer cannot touch the goods or see the seller. Fake reviews, hidden charges and refused refunds became common. So the Government made the **Consumer Protection (E-Commerce) Rules, 2020** under the Consumer Protection Act, 2019. They came into force on **23 July 2020**.
+
+### Applicability of the Rules (नियम कोणाला लागू आणि कोणाला नाही)
+
+The Rules apply to:
+
+1. **All goods and services** sold over a digital network, including **digital products** (ॲप, ई-पुस्तक यांसारख्या वस्तू).
+2. **All models of e-commerce**, both marketplace and inventory.
+3. **All e-commerce retail**, including single-brand retailers.
+4. **All unfair trade practices** (ग्राहकाला फसवणाऱ्या विक्रीच्या पद्धती) in every model.
+5. **Foreign entities** that offer goods or services to consumers in India.
+
+They do **not** apply to a person who sells in a personal capacity and not as a regular business. *Example:* a student who sells his old book once.
+
+| Model | Meaning | Who sells? |
+|---|---|---|
+| **Marketplace** (कंपनी फक्त जागा देते) | Platform connects buyers and sellers | Many outside sellers |
+| **Inventory** (कंपनी स्वतःचा माल विकते) | Platform owns the stock | The platform itself |
+
+*Table: Two models of e-commerce*
+
+### Duties of e-commerce entities (ऑनलाइन कंपन्यांची कर्तव्ये)
+
+```mermaid
+flowchart TD
+    A["Duties under the Rules"] --> B["Every entity: Rule 4"]
+    A --> C["Marketplace: Rule 5"]
+    A --> D["Sellers: Rule 6"]
+    A --> E["Inventory entity: Rule 7"]
+```
+
+*Figure: Who has duties under the E-Commerce Rules (draw this in the exam)*
+
+#### 1. Duties of every e-commerce entity (Rule 4)
+
+1. **Nodal person** (नियम पाळले जातात का हे पाहणारी जबाबदार व्यक्ती). Appoint a responsible person who is resident in India.
+2. **Clear identity.** Show the legal name, addresses, website details and customer care contacts.
+3. **No unfair trade practice**, on the platform or outside it.
+4. **Grievance officer** (ग्राहकाची तक्रार ऐकून सोडवणारा अधिकारी). He must acknowledge a complaint within **48 hours** and solve it within **one month**.
+5. **Imported goods.** Show the name of the importer.
+6. **Consumer helpline.** Try to join the National Consumer Helpline process.
+7. **Cancellation.** Do not charge the buyer for cancelling, unless the entity bears a similar charge when it cancels.
+8. **Real consent.** The buyer must agree by a clear action. **Pre-ticked boxes** (आधीच खूण करून ठेवलेले पर्याय) are not allowed.
+9. **Refunds.** Pay them within the prescribed or a reasonable time.
+10. **Fair price.** Do not manipulate prices for unreasonable profit. Do not discriminate between buyers of the same class.
+
+#### 2. Extra duties of a marketplace entity (Rule 5)
+
+- Take an undertaking from sellers that descriptions and pictures are correct.
+- Show the seller's name, address, customer care details and rating.
+- Give a **ticket number** (तक्रारीचा मागोवा घेण्याचा क्रमांक) for every complaint.
+- Give information on return, refund, warranty, delivery and payment.
+- Explain in plain language how goods are ranked in search results.
+- To avoid liability for sellers' acts, it must follow Section 79 of the IT Act, 2000.
+
+#### 3. Extra duties of an inventory entity (Rule 7)
+
+- Show the total price with a full break-up.
+- Do not post fake reviews. Advertisements must match the goods.
+- Take back **defective, deficient, spurious** (बनावट) or late goods, and refund the money.
+- If it promises that goods are genuine, it is liable for that promise.
+
+#### 4. Duties of sellers on a marketplace (Rule 6)
+
+A seller must have a written contract with the platform and a grievance officer. He must show the **country of origin**, expiry date and total price. He cannot refuse to take back defective goods.
+
+**Breach of the Rules.** The Consumer Protection Act, 2019 applies. The buyer can go to the Consumer Commission, and the CCPA can act for all buyers.
+
+*Update (not in the IGNOU book — addition):* the E-Commerce (Amendment) Rules, 2026 start from 1 January 2027. Joining the National Consumer Helpline process becomes compulsory. Sponsored listings must be labelled, and the lowest price of the last 30 days must be shown with a price cut.
+
+### Example
+
+*(Hypothetical)* Meena of Kolhapur buys a mixer for ₹3,200 from a seller on a marketplace. It arrives broken. The page shows the seller's name and a complaint button. She gets a ticket number, and the grievance officer replies the next day. The seller says, "No return". This is not allowed for defective goods. The seller must take back the mixer and refund ₹3,200.
+
+### Conclusion
+
+The Rules cover almost every online sale to an Indian consumer. They demand three things: true information, free consent and quick remedy. If platforms follow them, trust in online trade will grow.
+
+> **मराठीत समजून घ्या:** आठवडी बाजारात विक्रेता समोर दिसतो; वस्तू खराब निघाली तर पुढच्या आठवड्यात जाऊन विचारता येते. ऑनलाइन खरेदीत विक्रेता दिसत नाही. म्हणून नियम सांगतात: विक्रेत्याचे नाव आणि पत्ता दाखवा, तक्रार ऐकणारा माणूस नेमा, दोन दिवसांत तक्रारीची पोच द्या आणि एका महिन्यात ती सोडवा. खराब वस्तू परत घ्यावीच लागते. मात्र घरातील जुनी सायकल एकदाच विकणाऱ्या माणसाला हे नियम लागू नाहीत.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन भाग आहेत: applicability ला एक पान आणि duties ला दोन पाने द्या.
+> - Rule क्रमांक लिहा: 4 सर्वांसाठी, 5 marketplace, 6 sellers, 7 inventory.
+> - मुदती लक्षात ठेवा: तक्रारीची पोच ४८ तासांत, निकाल एका महिन्यात.
+
+*📘 Source: Block 6, Unit 14 "Consumer Protection Law" — §14.8*

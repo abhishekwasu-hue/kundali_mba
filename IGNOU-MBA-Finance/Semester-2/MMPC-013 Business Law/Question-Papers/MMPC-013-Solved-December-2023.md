@@ -1,559 +1,653 @@
-# MMPC-013: Business Law — Term-End Examination, December 2023 (Solved)
+# MMPC-013: Business Law — Solved Paper, December 2023
 
-| Item | Details |
-|---|---|
-| Course | MMPC-013: Business Law (MBA / MBA (B&F)) |
-| Term | December 2023 |
-| Time / Max. Marks | 3 hours / 100 (weightage 70%) |
-| Instructions | Answer any **five** questions. All questions carry equal marks (20 each). |
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> All eight questions are answered for practice; in the exam, answer any five. Write in your own words.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Business law: meaning, objectives and purposes | 1 | Theory | 9 of 9 (objectives: 4 of 9) |
+| Q2 | Partner: rights and duties | 3 | Theory | 2 of 9 |
+| Q3 | Company: definition and principal documents | 4 | Theory | 2 of 9 |
+| Q4 | Banks: need for regulation; bank management | 7 | Theory | 3 of 9 (each part) |
+| Q5 | Four pillars of the Insolvency Code | 9 | Theory | 4 of 9 |
+| Q6 | Right to privacy; data protection framework | 11 | Theory | 5 of 9 |
+| Q7 | Environment: need and judicial forums | 12 | Theory | 6 of 9 (forums: 3 of 9) |
+| Q8 | Consumer protection: evolution, authorities | 14 | Theory | 5 of 9 (this question: 3 of 9) |
 
-## Q1. What is Business Law? Discuss the different objectives and purposes that the Business Law serves in today's business world.
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper.*
 
-**Meaning.** Business law is the body of legal rules governing the formation, operation, financing and closure of businesses, and their relations with the State, consumers, employees and other businesses.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३४ मिनिटे द्या: १० + ५ × ३४ = १८० मिनिटे. Q1, Q5, Q6 आणि Q8 यांची रचना ठरलेली आहे, म्हणून ते लिहायला सोपे जातात. कलमे नीट आठवत असतील तर Q2 किंवा Q3 घ्या.
 
-**Significance**
-1. **Orderly conduct of business.** It promotes the orderly treatment of business affairs and regulates commercial activities according to established law.
-2. **Dispute settlement.** It provides mechanisms (courts, tribunals, arbitration and mediation) for settling disputes fairly and amicably.
-3. **Wealth creation.** It is the part of the legal system most fundamental to national wealth creation. It sets the rules for successful relationships between the government, businesses and the public.
-4. **Responsible dealings.** It creates an environment for responsible, peaceful dealings among enterprises and safeguards **employees' rights.**
-5. **Response to a dynamic environment.** Technology, globalisation and digital markets require constantly updated laws.
-6. **Managerial relevance.** Every functional area (finance, marketing, HR, operations) involves legal compliance and legal risk.
+## Q1. What is Business Law? Discuss the different objectives and purposes that the Business Law serves in the today's business world. (व्यवसायाचे कायदे म्हणजे काय आणि ते कोणती कामे करतात) [20 marks]
 
-**Major objectives / purposes**
-1. **Uniform standards.** A comprehensive and uniform set of rules for all businesses of a category. It defines rights and liabilities, reduces harm from fraud, and guides due diligence.
-2. **Promoting industrial growth.** It facilitates capital formation, licensing, industrial relations, ease of doing business and financial inclusion.
-3. **Procedure for establishing a business.** *Example:* the incorporation process, MoA and AoA under the Companies Act, 2013.
-4. **Enforcement of rights.** Recovery of debts and enforcement of IP and property rights. Businesses can also defend themselves against regulators.
-5. **Healthy business relationships.** *Examples:* partners' rights and duties under the Partnership Act; the framework for **mergers and acquisitions**, including cross-border inbound and outbound mergers.
-6. **Reducing fraud** through clear rights and strict enforcement.
-7. **Maintaining equilibrium and uniformity** across the country.
-8. **Ethical conduct and governance.**
-   - After the **Satyam scam (2009)**, the Companies Act, 2013 strengthened governance: one-third independent directors (no stock options), related-party transaction controls, class-action suits and auditor accountability.
-9. **Social responsibility.**
-   - Fair employment, non-discrimination, sustainable use of resources and environmental protection.
-   - **CSR** under Section 135: 2% of average net profits for qualifying companies.
-10. **Keeping pace with change.** *Example:* the CCI now looks at non-price factors (privacy, data, innovation) in digital markets.
-11. **Penalties for violations**, e.g., Chapter VI of the Competition Act and Chapter VII of the IBC. These deter misconduct.
+> **In short:** Business law governs commercial dealings. Its objectives run from uniform rules and industrial growth to ethics, penalties and cover against risk.
 
-**Conclusion.** Business law gives certainty, fairness and accountability to economic life. It enables growth while protecting stakeholders and society.
+### Introduction
 
-Source: Block 1, Unit 1 – Introduction to Business Law (1.4 Significance; 1.5 Objectives)
+A business owner makes many promises every day: to customers, banks, workers and suppliers. Each promise creates legal rights and duties. A clear set of laws is needed to keep all this in order.
 
----
+### Meaning of business law (व्यवसायाला लागू होणारे नियम)
 
-## Q2. Who is a Partner? Discuss the different rights and duties of a Partner.
+**Business law** (व्यापार व उद्योगाला लागू होणारे कायदे) is the branch of law that governs the relations between companies, enterprises and individuals in commercial matters. It is also called commercial law or mercantile law. It decides the rights, duties and liabilities of the people who take part in a business deal.
 
-**Who is a partner?** Section 4 of the Indian Partnership Act, 1932 defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all". The persons who enter into this relation are individually called **partners** and collectively a **firm**. The name under which they do business is the **firm name**.
+It does two main jobs:
 
-A partner is therefore a person who:
-1. has **agreed** (by contract, oral or written, not by status) to be in partnership;
-2. **shares the profits** of the business;
-3. carries on the business, or has it carried on by others, **as principal and as agent** of the others (**mutual agency**, the true test, *Cox v. Hickman*).
+1. It keeps business affairs orderly.
+2. It settles genuine disputes in a just manner.
 
-Partners may be active, sleeping, nominal, by estoppel, or partners in profits only. A **minor** cannot be a full partner but may be admitted to the **benefits** of partnership with the consent of all partners (Section 30).
+It is not one single Act. It includes the Indian Contract Act, 1872, the Indian Partnership Act, 1932, the Companies Act, 2013, the Competition Act, 2002 and many more.
 
-Mutual rights and duties are governed first by the **partnership deed**. Where the deed is silent, **Sections 9–17** apply. The rules below apply "unless otherwise agreed".
+### Objectives and purposes of business law (हे कायदे कोणती बारा कामे करतात)
 
-### Rights of a partner
+```mermaid
+flowchart TD
+    O["Objectives of business law"] --> A["Uniform rules, growth"]
+    O --> B["Easy start of business"]
+    O --> C["Rights and good relations"]
+    O --> D["Less fraud, balance"]
+    O --> E["Ethics, social duty"]
+    O --> F["Change, penalty, insurance"]
+```
 
-**(A) In the normal course**
+*Figure: Objectives of business law in six groups (draw this in the exam)*
 
-| Right | Section | Explanation |
+1. **Uniform standards** (सगळ्यांना सारखे लागू नियम). The same rules apply to all businesses of one kind. Buyers, lenders and suppliers know what to expect, and they can check a company before dealing with it.
+2. **Industrial growth.** Good laws help capital formation, licensing and **ease of doing business** (कमी अडथळ्यांत व्यवसाय करता येणे). The LLP Act, 2008 helped many professionals to start firms.
+3. **Procedure for starting a business.** The Companies Act, 2013 lays down each step, from the memorandum to the certificate of incorporation.
+4. **Enforcement of rights** (हक्क मोडला तर न्यायालयातून तो मिळवणे). A firm can sue debtors and protect its patent, copyright or property.
+5. **Healthy business relations.** The Partnership Act fixes the rights and duties of partners. The law also makes **mergers and acquisitions** (कंपन्या एकत्र करणे किंवा विकत घेणे) possible.
+6. **Less fraud.** Companies must give true facts to investors. When people know their rights, it is harder to cheat them.
+7. **Equilibrium** (मालक, कामगार, ग्राहक यांच्या हिताचा मेळ). A trader in Nagpur and a trader in Chennai follow the same Sale of Goods Act, 1930. This makes trade smooth across India.
+8. **Ethical conduct.** In the Satyam scam (2009), the promoters falsified the accounts. After this, the Companies Act, 2013 brought **independent directors** (कंपनीशी हितसंबंध नसलेला निष्पक्ष संचालक), class action suits and stricter duties for auditors.
+9. **Social responsibility.** Business uses the resources of society, so it must give something back. The law promotes fair jobs, no discrimination and care of the environment.
+10. **Keeping pace with change.** Laws are amended when business changes. The Competition Commission now also looks at loss of privacy in digital markets.
+11. **Penalties.** Punishment keeps business conduct at the required level. For example, the Insolvency Code punishes a person who falsifies the books of a company.
+12. **Insurance against risk** (नुकसानीची भरपाई विम्यातून मिळवणे). Insurance law lets a firm cover fire, transport and other losses. Directors can also take insurance against personal claims.
+
+### Why these objectives matter today
+
+Business now crosses States and countries, and much of it is online. The buyer and the seller may never meet. So trust must come from law. Investors, workers and consumers all feel safer when the rules are clear and are applied to everyone.
+
+### Example
+
+*(hypothetical)* Two sisters start a snacks company in Kolhapur. The law gives them a clear way to register it (objective 3). They register their brand and stop a copycat (objective 4). They insure a truckload of goods (objective 12). Food safety rules protect their customers (objective 9). One small firm meets many objectives of business law.
+
+### Conclusion
+
+Business law does not only punish wrongdoers. It helps honest people to start, grow and protect a business. It also keeps a fair balance between profit and the interest of society.
+
+> **मराठीत समजून घ्या:** क्रिकेटच्या सामन्यात नियम नसतील तर खेळ सुरूच होणार नाही. नियम सगळ्यांना सारखे असतात, पंच निर्णय देतो आणि चूक करणाऱ्याला शिक्षा मिळते. त्यामुळे चांगला खेळाडू निर्धास्तपणे खेळतो. व्यवसायाचे कायदेही फक्त शिक्षा करण्यासाठी नसतात. दुकान कसे सुरू करायचे, हक्क कसे मिळवायचे, फसवणूक कशी टाळायची आणि समाजाचे भले कसे जपायचे, हे सगळे ते ठरवतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - किमान आठ उद्दिष्टे लिहा आणि प्रत्येकाला एका ओळीचे उदाहरण द्या.
+> - Satyam (2009) आणि Companies Act, 2013 मधील बदल हे चांगले उदाहरण आहे.
+> - Objectives विचारले असताना sources लिहू नका; ती वेगळी यादी आहे.
+
+*📘 Source: Block 1, Unit 1 "Introduction to Business Law" — §1.2, §1.5*
+
+## Q2. Who is a Partner? Discuss the different rights and duties of a Partner. (भागीदार कोण, त्याला काय मिळते आणि काय पाळावे लागते) [20 marks]
+
+> **In short:** A partner is a person who agrees with others to share the profits of a joint business. The Act gives him rights and demands good faith.
+
+### Introduction
+
+Many shops, clinics and law offices in India are run by partners. Their relation is governed by the Indian Partnership Act, 1932. A partner enjoys certain rights, but he also carries serious duties.
+
+### Who is a partner? (भागीदार कोणाला म्हणतात)
+
+**Section 4** defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all". Each person is called a **partner** and all of them together are called a **firm** (सगळ्या भागीदारांना मिळून दिलेले नाव).
+
+So a partner is a person who:
+
+1. has made an agreement with the others, oral or written;
+2. shares the profits of the business; and
+3. is an owner and also an agent of the others. This is **mutual agency** (प्रत्येक भागीदार दुसऱ्याच्या वतीने व्यवहार करतो).
+
+A person below 18 cannot be a full partner. He may only be admitted to the benefits of the firm with the consent of all (Section 30).
+
+The **partnership deed** (भागीदारीच्या सगळ्या अटींचा लेखी करार) decides the rights and duties first. Where the deed is silent, Sections 9 to 17 apply.
+
+### Rights of a partner (भागीदाराला काय मिळते)
+
+| Right | Section | Meaning |
 |---|---|---|
-| Take part in conduct of business | 12(a) | Every partner may participate in management. |
-| Be consulted / express opinion | 12(c) | Ordinary matters are decided by majority; a **change in the nature of business needs the consent of all**. |
-| Access to books | 12(d) | Inspect and copy all books and accounts. Heirs or legal representatives of a deceased partner have the same right (12(e)). |
-| Share profits | 13(b) | **Equally**, unless agreed otherwise. Losses are also shared equally, irrespective of capital contributed. |
-| Interest on capital | 13(c) | Only if there is an agreement, practice or trade custom, and payable only out of profits. |
-| Interest on advances | 13(d) | On amounts beyond agreed capital: at the agreed rate, or **6% p.a.** if none is fixed. |
-| Indemnity | 13(e) | For expenses incurred and payments made in the ordinary and proper conduct of business, and in an emergency to protect the firm from loss, as a prudent person would. |
-| Use of partnership property | 15 | Joint owner. Property must be used exclusively for the firm. |
+| Take part in business | 12(a) | Every partner may join in management |
+| Be consulted | 12(c) | Ordinary matters go by majority; a change in the nature of business needs the consent of all |
+| See the books | 12(d) | Every partner may inspect and copy the firm's books |
+| Share profits | 13(b) | Equal shares, unless agreed otherwise |
+| Interest on capital | 13(c) | Only if agreed, and only out of profits |
+| Interest on loans to the firm | 13(d) | Agreed rate, or 6% per year |
+| Indemnity (धंद्यासाठी केलेला योग्य खर्च परत मिळणे) | 13(e) | The firm repays proper business expenses |
+| Use of firm property | 15 | Only for the business of the firm |
 
-**(B) In special circumstances**
-- **Act in an emergency** to protect the firm from loss (Section 21).
-- **Prevent the admission of a new partner.** Admission requires the consent of all partners (Section 31).
-- **Retire:** with the consent of all, as per the agreement, or by notice in a partnership at will (Section 32).
-- **Not to be expelled** by a majority, except in good faith under an express power in the contract (Section 33).
-- **Outgoing partner may carry on a competing business** (Section 36). However, unless otherwise agreed, they may not use the firm name, represent that they are carrying on the firm's business, or solicit the firm's customers.
-- **Share subsequent profits** (Section 37). If the continuing partners use the outgoing partner's share without settling accounts, the outgoing partner may claim either the profits attributable to that share or **interest at 6% p.a.**
+*Table: Rights of a partner in the normal course (draw this in the exam)*
 
-### Duties of a partner
+In special situations a partner also has these rights:
 
-Duties may come from the **contract** (express or implied by a course of dealing, consistent with the Act) or from the **Act**:
+1. **Emergency.** He may do any reasonable act to save the firm from loss (Section 21).
+2. **New partner.** He can stop the entry of a new partner, because the consent of all is needed (Section 31).
+3. **Retirement.** He may retire with the consent of all, as the deed allows, or by notice in a **partnership at will** (मुदत न ठरवलेली, नोटीस देऊन संपवता येणारी भागीदारी) (Section 32).
+4. **No unfair expulsion.** A majority cannot remove him, except in good faith and as the deed allows (Section 33).
+5. **After leaving.** He may start a competing business, but without using the firm's name (Section 36). If the others keep using his share, he may claim the profit on it or 6% interest (Section 37).
 
-1. **Good faith (Section 9).** Carry on business to the greatest common advantage, be just and faithful to each other, and render true accounts and full information. This is the foundation of the relationship (*uberrimae fidei*).
-2. **Indemnify for fraud (Section 10).** Make good any loss caused to the firm by one's own fraud in the conduct of business.
-3. **Diligence (Sections 12(b) and 13(a)).** Attend diligently to the business. There is **no right to remuneration** unless agreed.
-4. **Compensate for wilful neglect (Section 13(f)).** Compensate the firm for losses caused by wilful neglect.
-5. **Proper use of property (Section 15).** Use firm property exclusively for firm business.
-6. **Account for personal profits (Section 16(a)).** Any profit made from a firm transaction, or from the use of firm property, business connection or name, belongs to the firm (no secret profits).
-7. **Not to compete (Section 16(b)).** Profits from a competing business carried on without consent must be paid to the firm.
-8. **Act within authority.** Compensate co-partners for loss if acting beyond actual authority, unless they ratify the act.
-9. **Not to assign one's interest so as to make the assignee a partner (Section 29).** The transferee gets only a share of profits, and on dissolution a share of assets, without any right to interfere in management or inspect accounts.
+### Duties of a partner (भागीदाराने काय पाळायचे)
 
-**Relation to third parties.** Every partner is an **agent of the firm**: implied authority under Section 19. Partners are **jointly and severally liable** for acts of the firm (Section 25) and for wrongful acts of a co-partner in the ordinary course of business (Section 26).
+1. **Good faith** (व्यवहारात प्रामाणिक राहून काहीही न लपवणे), Section 9. He must be just and faithful to the others and give true accounts. This is the base of every partnership.
+2. **Pay for fraud**, Section 10. If his fraud causes a loss to the firm, he must make it good.
+3. **Work with care**, Sections 12(b) and 13(a). He must attend to the business carefully. He gets no salary unless it is agreed.
+4. **Pay for wilful neglect** (मुद्दाम केलेले दुर्लक्ष), Section 13(f). He must make good the loss caused by it.
+5. **No secret profit**, Section 16(a). Profit earned by using the firm's property, name or connections belongs to the firm.
+6. **No competing business**, Section 16(b). If he competes without consent, he must hand over that profit.
+7. **Stay within authority.** If he goes beyond his powers, he must pay for the loss, unless the others approve the act.
+8. **Not to transfer his place**, Section 29. A buyer of his share gets only the profits. He does not become a partner.
 
-**Conclusion.** The rights give each partner a voice and a fair share. The duties rest on mutual trust and good faith, the basis of every partnership.
+### Example
 
-Source: Block 2, Unit 3 – The Partnership Act, 1932 (3.2 Nature of Partnership; 3.4 Relation of Partners to One Another – 3.4.1 Rights, 3.4.2 Duties; 3.5 Relation to Third Parties)
+*(hypothetical)* Anita, Bharat and Chetan run a medical shop. Bharat lends the firm ₹1,00,000 above his agreed capital, and no interest rate is fixed. The Act gives him 6% per year, so he gets ₹6,000. Later the others want to turn the shop into a hotel. They cannot do so without his consent, because the nature of the business would change.
 
----
+### Conclusion
 
-## Q3. Define 'Company'. Briefly explain the different principal documents of a Company.
+A partner has a voice, a share and protection under the Act. In return he must be honest, careful and loyal to the firm. When both sides are respected, a partnership lasts for many years.
 
-**Definition.** Section 2(20) of the Companies Act, 2013: "company" means a company incorporated under this Act or under any previous company law. In general terms (Lord Justice Lindley), a company is an association of many persons who contribute money or money's worth to a common stock and use it in a trade or business.
+> **मराठीत समजून घ्या:** दोन शेतकरी करार करून एकत्र ट्रॅक्टर भाड्याने देण्याचा धंदा करतात असे समजा. दोघेही हिशेब पाहू शकतात आणि नफा समान वाटतात. एकाने धंद्यासाठी खिशातून डिझेल भरले तर ते पैसे त्याला परत मिळतात. पण त्याने गुपचूप स्वतःसाठी ट्रॅक्टर वापरून पैसे कमावले, तर ते धंद्यात जमा करावे लागतात. हक्क आणि प्रामाणिकपणा हे नेहमी जोडीने येतात.
 
-**Main features:**
-- an incorporated association and a **separate legal entity** (*Salomon v. Salomon & Co.*, 1897);
-- **limited liability** of members;
-- **perpetual succession** ("members may come and go, but the company goes on forever");
-- a **common seal** (optional since 2015);
-- **transferable shares** (restricted in a private company);
-- **separate property;**
-- capacity to **sue and be sued** in its own name;
-- **separation of ownership and management:** the shareholders own the company and the Board manages it.
+<!-- -->
 
-A company is formed on the basis of **three principal documents**: the **Memorandum of Association**, the **Articles of Association** and the **Prospectus** (or a private-placement offer letter).
+> **परीक्षेत लिहिताना:**
+>
+> - "Who is a partner" याचे उत्तर कलम ४ वरून तीन-चार ओळींत द्या. मग हक्कांचा तक्ता काढा.
+> - कलमे 9, 12, 13, 16 आणि 6% व्याज हे लक्षात ठेवा.
+> - हक्क आणि कर्तव्ये वेगळ्या शीर्षकांखाली लिहा; एकाच यादीत मिसळू नका.
 
-### 1. Memorandum of Association (MoA)
+*📘 Source: Block 2, Unit 3 "The Partnership Act, 1932" — §3.2, §3.4*
 
-**Meaning.** Section 2(56) defines the MoA as the memorandum "as originally framed or as altered from time to time". It is the **charter or constitution** of the company. It defines the company's objects, powers and relations with outsiders, and is "the foundation on which the whole edifice of the company is built". An act beyond the MoA is **ultra vires and void** and cannot be ratified even by all the shareholders (*Ashbury Railway Carriage Co. v. Riche*, 1875). Forms are given in **Tables A–E of Schedule I** (Section 4):
-- **A:** limited by shares;
-- **B:** limited by guarantee without share capital;
-- **C:** limited by guarantee with share capital;
-- **D:** unlimited without share capital;
-- **E:** unlimited with share capital.
+## Q3. Define 'Company'. Briefly, explain the different principal documents of a Company. (कंपनी म्हणजे काय आणि तिची तीन मुख्य कागदपत्रे) [20 marks]
 
-**Contents (compulsory clauses, Section 4)**
-1. **Name clause.**
-   - The name must end with "Limited" (public company) or "Private Limited" (private company). Section 8 companies are exempt.
-   - An OPC must show "One Person Company" below its name.
-   - If the company's activities change, the name must be changed to match within six months.
-2. **Registered office clause.** The State where the registered office is situated. The office must exist from the 15th day after incorporation.
-3. **Object clause.** The objects to be pursued, and matters considered necessary in furtherance of them. (Under the old form: main objects, incidental objects, and other objects.)
-4. **Liability clause.**
-   - Shares: liability limited to the amount unpaid on shares.
-   - Guarantee: the amount each member undertakes to contribute on winding up, while a member or within one year after ceasing to be one.
-5. **Capital clause.** Authorised capital and its division into shares of a fixed value. Each subscriber takes at least one share.
-6. **Association (subscription) clause.** The subscribers declare their wish to form the company. There must be at least **7 subscribers for a public company, 2 for a private company and 1 for an OPC**, and their signatures must be attested by a witness.
-7. **For an OPC:** the name of the **nominee** who becomes the member on the subscriber's death.
+> **In short:** A company is an artificial person created by law, separate from its members. Its three principal documents are the memorandum, the articles and the prospectus.
 
-**Alteration.** By special resolution (Section 13). Some changes also need Central Government, Registrar or Tribunal approval, e.g. shifting the registered office between States.
+### Introduction
 
-### 2. Articles of Association (AoA)
+Large businesses need huge capital and a long life. A company gives both. The Companies Act, 2013 tells how it is formed and which documents it needs.
 
-**Meaning.** Section 2(5) defines the AoA. It contains the **bye-laws for internal management**. It forms a **contract between the company and its members and among the members** (Section 10). It is **subordinate to the MoA** and the Act. Model forms are **Tables F–J of Schedule I**; a company may adopt them wholly or in part.
+### Definition of company (कायद्याने निर्माण केलेली वेगळी व्यक्ती)
 
-**Contents (Section 5)**
-- Regulations for management:
-  - share capital, calls, transfer, transmission and forfeiture of shares;
-  - general meetings and voting;
-  - the appointment, powers and remuneration of directors;
-  - borrowing powers;
-  - dividends and reserves;
-  - accounts and audit;
-  - the common seal;
-  - winding up.
-- Matters prescribed by the Rules, and any additional matters the company considers necessary.
-- **Entrenchment provisions.** Specified articles can be altered only under conditions stricter than a special resolution. They are allowed only on formation, or later by agreement of all members (private company) or by special resolution (public company), with notice to the Registrar.
+**Section 2(20)** says that a company means a company incorporated under this Act or under any previous company law. This is only a legal definition. Professor Haney explains it better: a company is "an incorporated association, which is an **artificial person** created by law, having a separate entity, with a perpetual succession and a common seal".
 
-**Alteration.** By special resolution (Section 14). The company cannot give up this power (*Andrews v. Gas Meter Co.*, 1897).
+From this we learn three things:
 
-**Doctrines linked to these documents**
-- **Constructive notice:** outsiders are deemed to know the contents of the MoA and AoA, which are public documents.
-- **Indoor management** (*Royal British Bank v. Turquand*, 1856): outsiders acting in good faith may assume internal formalities were complied with.
+1. It is separate from its members, as held in *Salomon v. A. Salomon and Co. Ltd.* (1897).
+2. It has **perpetual succession** (सदस्य बदलले किंवा गेले तरी कंपनी चालूच राहणे).
+3. In a company limited by shares, a member can lose only the unpaid amount on his shares. (The common seal is optional since 2015.)
 
-### 3. Prospectus
+### Principal documents of a company
 
-**Meaning (Section 2(70)).** "Any document described or issued as a prospectus", including a red herring prospectus (Section 32), shelf prospectus (Section 31), or any notice, circular, advertisement or other document **inviting offers from the public** for the subscription or purchase of securities.
+```mermaid
+flowchart TD
+    D["Principal documents"] --> A["Memorandum: powers"]
+    D --> B["Articles: internal rules"]
+    D --> C["Prospectus: public offer"]
+```
 
-**Purpose.** It is the basis of the investor's decision. It must give **true and full disclosure**, which is required by Section 26 and SEBI's ICDR Regulations.
+*Figure: Three principal documents of a company (draw this in the exam)*
 
-**Contents include:**
-- company details and objects of the issue;
-- capital structure;
-- details of directors and promoters;
-- risk factors;
-- the opening and closing dates of the issue;
-- financial information;
-- the auditor's report;
-- material contracts;
-- litigation;
-- expert consents.
+### 1. Memorandum of Association (कंपनीचे नाव, उद्देश, भांडवल सांगणारे मूळ कागदपत्र)
 
-**Liability for mis-statement:**
-- civil liability (Section 35);
-- criminal liability (Section 34, punishable as fraud under Section 447).
+The memorandum (MoA) is defined in Section 2(56). It is the **charter** (कंपनीच्या अधिकारांचा मूळ दस्तऐवज) of the company. It fixes the limits of its powers and its relation with outsiders. An act beyond the MoA is **ultra vires** (कंपनीच्या अधिकाराबाहेरील, म्हणून रद्द ठरणारी कृती). It is void, and even all the members cannot approve it later. *Ashbury Railway Carriage and Iron Co. v. Riche* (1875) laid down this rule.
 
-**Types:**
-- red herring;
-- shelf;
-- abridged (Section 33);
-- deemed prospectus (offer for sale, Section 25);
-- statement in lieu of prospectus (old law).
+**Contents (Section 4):**
 
-| Basis | MoA | AoA |
+1. **Name clause.** The name ends with "Limited" for a public company and "Private Limited" for a private company.
+2. **Registered office clause.** It names the State where the office will be.
+3. **Object clause.** It states the main objects and the matters needed for them.
+4. **Liability clause.** It says whether the members' liability is limited or not.
+5. **Capital clause.** It gives the **authorised capital** (कंपनी जास्तीत जास्त काढू शकते ते भांडवल) and its division into shares.
+6. **Subscription clause.** The first members agree to form the company and to take shares. At least 7 must sign for a public company, 2 for a private company and 1 for a One Person Company.
+
+### 2. Articles of Association (कंपनीचा रोजचा कारभार चालवण्याचे नियम)
+
+The articles (AoA) are defined in Section 2(5). They are the rules for internal management, like the bye-laws of a housing society. They bind the company and its members as a contract. They cannot go against the MoA or the Act.
+
+**Contents (Section 5):**
+
+1. **Shares:** issue, calls, transfer and forfeiture.
+2. **Meetings:** notice, voting and general meetings.
+3. **Directors:** appointment, powers and pay.
+4. **Money matters:** borrowing, dividends, accounts and audit.
+5. **Entrenchment provisions** (बदलायला जास्त कठीण केलेले नियम): some clauses can be changed only by a stricter procedure.
+
+### 3. Prospectus (जनतेला शेअर घेण्याचे आमंत्रण देणारे कागदपत्र)
+
+Under Section 2(70), a prospectus is any document that invites offers from the public to subscribe for or buy the securities of a company. A company needs it only when it raises money from the public. It must be filed with the Registrar before issue. It is valid only if issued within 90 days of that filing.
+
+**Contents (Section 26):**
+
+1. Names of the company secretary, auditors, bankers and underwriters.
+2. Opening and closing dates of the issue.
+3. Capital structure and objects of the issue.
+4. Business, risk factors and litigation against the promoters.
+5. Details of the directors and their interests.
+6. Financial reports, as SEBI requires.
+
+A **misstatement** (खोटी किंवा दिशाभूल करणारी माहिती) brings criminal liability (Section 34) and civil liability (Section 35). The main types are red herring, shelf, abridged and deemed prospectus.
+
+| Basis | Memorandum | Articles |
 |---|---|---|
-| Nature | Charter; defines objects and powers | Bye-laws; internal management |
-| Relation | External (company and outsiders) | Internal (company and members) |
-| Status | Supreme; subordinate only to the Act | Subordinate to MoA |
-| Act beyond it | Ultra vires, void, cannot be ratified | Can be ratified by members if within the MoA |
-| Schedule I | Tables A–E | Tables F–J |
+| Nature | Charter of the company | Internal rules |
+| Relation | Company and outsiders | Company and its members |
+| Position | Above the articles | Below the memorandum |
+| Act beyond it | Void; cannot be approved | Members can approve it |
+| Alteration | Section 13 | Section 14 |
 
-**Conclusion.**
-- The MoA tells the world **what** the company may do.
-- The AoA governs **how** it will be managed internally.
-- The prospectus tells investors **why** they should invest, on the basis of full and true disclosure.
+*Table: Memorandum and articles compared*
 
-Source: Block 2, Unit 4 – The Companies Act, 2013 (4.1 Introduction; 4.2 Formation; 4.3 Principal Documents – 4.3.1 MoA, 4.3.2 AoA, 4.3.3 Prospectus)
+### Example
 
----
+*(hypothetical)* "Krishna Dairy Ltd" writes in its MoA that it will process and sell milk. Its AoA says that the Board meets every two months. To raise ₹50 crore, it issues a prospectus with its accounts and risk factors. One day it wants to start a film studio. That is outside the MoA, so it must alter the memorandum first.
 
-## Q4. What is the need for regulation of Banking Company? Explain the Regulation in relation to the Bank Management.
+### Conclusion
 
-**Need for regulating banks**
+A company is a person in the eyes of law, but it can speak only through its documents. The memorandum gives its powers, the articles give its rules, and the prospectus gives the public the facts. All three must be true and lawful.
 
-1. **Special role of banks.** Banks are custodians of the public's savings and run the **payment system** (cheques, transfers, UPI). People treat a bank balance "as good as money", but it is really a **debt** of the bank, repayable on demand.
-2. **Fragile business model.** Banks borrow **short-term** (demand deposits) and lend **long-term.** This **maturity mismatch** makes them vulnerable to **runs** if depositors lose confidence, even when the bank is solvent.
-3. **Contagion and systemic risk.** One bank failure can trigger panic and runs on other banks. Businesses that depend on the bank (for payments, overdrafts, guarantees) also fail. Isolated failures can snowball into crises, as in the **Great Depression (1929)** and the **Great Recession (2008).**
-4. **Money creation.** Through the money multiplier, banks create several times the base money. Failures shrink the money supply and hurt the real economy.
-5. **Protecting depositors.** Small depositors cannot monitor banks themselves. Deposit insurance is provided by the DICGC (now up to ₹5 lakh).
-6. **Public policy goals:** credit to priority sectors, financial inclusion, preventing money laundering (KYC/AML), and **monetary policy transmission.**
+> **मराठीत समजून घ्या:** नवीन बाळ जन्मले की त्याचा जन्मदाखला बनतो, घरात वागण्याचे नियम ठरतात आणि पुढे शिष्यवृत्तीसाठी त्याची खरी माहिती लिहून द्यावी लागते. कंपनीही कायद्याने जन्माला येते. तिचा MoA म्हणजे नाव, ठिकाण आणि उद्देश सांगणारा मूळ दाखला. AoA म्हणजे घरातले नियम. आणि लोकांकडून पैसे मागताना दिलेली खरी माहिती म्हणजे prospectus. यांतला पहिला कागद सगळ्यांत वरचा मानला जातो.
 
-### Regulation in relation to bank management
-The regulation has two aspects: who controls the bank, and the quality and conduct of its management.
+<!-- -->
 
-**Control and shareholding**
-- Preference shareholders have no voting rights.
-- No shareholder can vote beyond **10%** of total voting rights. The RBI can raise this cap up to **26%**.
-- Acquiring **5% or more** of shares or voting rights requires prior RBI approval.
-- Licence conditions require promoters to dilute their holding over time.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी कलम 2(20) आणि Haney ची व्याख्या लिहा; "Define" साठी हे पुरेसे आहे.
+> - MoA चे सहा clauses, AoA मधील विषय आणि prospectus मधील माहिती अशी तीन भागांत मांडणी करा.
+> - MoA बाहेरची कृती ultra vires असते; सगळ्या सदस्यांनी मान्यता दिली तरी ती वैध होत नाही.
 
-**Conflict of interest**
-- A bank cannot lend to its directors or to firms in which they are interested.
-- It cannot remit such debts without RBI approval.
-- A bank's director generally cannot be on the board of another company, except a subsidiary or a not-for-profit company.
+*📘 Source: Block 2, Unit 4 "The Companies Act, 2013" — §4.2–4.3*
 
-**Board composition**
-- A majority of directors must have specified professional or technical knowledge (accountancy, agriculture, banking, economics, law, SSI etc.).
-- There is only one whole-time Chairman or Managing Director.
+## Q4. What is the need for regulation of Banking Company? Explain the Regulation in relation to the Bank Management. (बँकांवर नियंत्रण का हवे; मालक आणि संचालक यांच्यावरील नियम) [20 marks]
 
-**RBI powers over management**
-- RBI approval is needed for the appointment, re-appointment, remuneration and removal of the Chairman, MD, CEO and whole-time directors.
-- The RBI can order the Board to be reconstituted.
-- It can remove managerial personnel and appoint its own nominees and additional directors.
-- With the Central Government, it can **supersede the Board and appoint an Administrator**, as was done with Yes Bank in 2020.
+> **In short:** Banks run on public trust and can fail quickly, so they need control. The law limits shareholding, stops conflicts of interest and gives the RBI strong powers.
 
-**Other points**
-- Bank employees are treated as public servants under the Prevention of Corruption Act.
-- Similar rules apply to cooperative banks. For public-sector banks, many of these powers lie with the Central Government.
+### Introduction
 
-**Conclusion.** Regulating bank management keeps banks in "fit and proper" hands, free of conflicts of interest, and under RBI oversight. These are needed because banks hold the public's money and are central to the payment system.
+Under Section 5(b) of the Banking Regulation Act, 1949, **banking** (कर्ज देण्यासाठी लोकांकडून मागताच परत देण्याच्या ठेवी घेणे) means accepting public deposits for lending or investment. The deposits are repayable on demand or otherwise. So a bank works mainly with other people's money. If a shop fails, its owner loses. If a bank fails, thousands of depositors lose. This is why it is controlled more strictly than other companies. The Reserve Bank of India (RBI) is its regulator.
 
-Source: Block 4, Unit 7 – Banking and Other Allied Regulations (7.1 Introduction – need for regulation; 7.2 Evolution; 7.4 Regulation in relation to Bank Management)
+### Need for regulating banks (बँक बुडाली तर सगळ्यांनाच फटका का बसतो)
 
----
+1. **Banks run the payment system.** People treat a bank balance as good as money. In law, it is only a debt which the bank must repay on demand. The whole system runs on trust. The law must protect that trust.
+2. **Fragile business model** (विश्वास गेला की लगेच कोसळणारी धंद्याची पद्धत). A bank takes deposits for a short time but gives loans for a long time. This gap is called **maturity mismatch** (ठेव लवकर परत द्यायची, कर्ज मात्र उशिरा परत येते).
+3. **Danger of a bank run** (घाबरून सगळ्या ठेवीदारांनी एकदम पैसे काढणे). If depositors lose confidence, even a healthy bank can fail.
+4. **Spread of failure.** Panic moves from one bank to others, and even sound banks may close. The Great Depression of 1929 and the Great Recession of 2008 showed this danger.
+5. **Loss to business.** Firms lose their payment service, overdraft and bank guarantees when their bank fails.
+6. **Fall in money supply** (देशात फिरणारा एकूण पैसा). Banks multiply money through lending. When banks fail, this money shrinks and trade slows down.
 
-## Q5. Describe the four pillars of institutional infrastructure created by the Insolvency and Bankruptcy Code, 2016.
+### Regulation of bank management (बँकेचे मालक आणि संचालक कसे असावेत)
 
-**Definition of insolvency**
-- **UNCITRAL Legislative Guide:** "Insolvency is when a debtor is generally unable to pay its debts as they mature or when its liabilities exceed the value of its assets." This covers two tests: the **cash-flow test** and the **balance-sheet test.**
-- Sir Roy Goode: a company is insolvent when it is unable to pay its debts. Insolvency itself is not a wrong; legal consequences follow only from formal proceedings.
-- The **IBC does not define "insolvency"** explicitly. It uses **"default"** (non-payment of a debt that is due, of at least **₹1 crore** for corporate cases since 2020) as the trigger for proceedings.
-- The **Bankruptcy Law Reform Committee (BLRC)** distinguished:
-  - **financial failure:** a persistent mismatch between payments and receivables, though the business model generates revenue;
-  - **business failure:** a breakdown of the business model itself.
+```mermaid
+flowchart TD
+    M["Control over bank management"] --> A["Limits on shareholding"]
+    M --> B["No conflict of interest"]
+    M --> C["Qualified Board"]
+    M --> D["RBI approval and removal"]
+```
 
-**IBC 2016.** The IBC consolidated the scattered laws (SICA 1985, the RDDBFI Act, SARFAESI, the Companies Act's winding-up provisions, and the Presidency Towns and Provincial Insolvency Acts) into a **unified, time-bound code.** It covers companies, LLPs, partnership firms and individuals. It is creditor-in-control, with a 180 + 90-day (maximum 330-day) CIRP. It rests on **four institutional pillars.**
+*Figure: Four controls on bank management (draw this in the exam)*
 
-**Pillar 1: Insolvency Professionals (IPs) and Insolvency Professional Agencies (IPAs)**
-- IPs are a regulated class of professionals who act as:
-  - **interim resolution professional / resolution professional** (running the debtor and conducting the CIRP);
-  - **liquidator;**
-  - **bankruptcy trustee** (for individuals).
-- **Eligibility:**
-  - pass the Limited Insolvency Examination;
-  - have the required experience (e.g., 10 years as a CA, CS, cost accountant or advocate, or 15 years in management);
-  - be enrolled with an IPA and registered with the IBBI.
-- **IPAs** are front-line self-regulators that enrol and monitor IPs. There are three: IIIP of ICAI, ICSI IIP, and IPA of ICMAI.
+**(i) Control through shareholding**
 
-**Pillar 2: Information Utilities (IUs)**
-- A new industry that **collects, authenticates and stores financial information** about debts and defaults (Chapter V, Part IV).
-- They reduce disputes over the existence of a default and speed up admission.
-- *Example:* **National E-Governance Services Ltd (NeSL)**, India's first IU.
+- Preference shareholders have no voting rights in a banking company.
+- One shareholder cannot use more than **10%** of the total votes. The RBI may raise this limit up to **26%** (Section 12).
+- Buying **5%** or more of the shares or votes needs prior RBI approval (Section 12B).
+- While giving a licence, the RBI fixes a timetable for the promoters to reduce their stake. So one dominant owner cannot mix his own interest with the bank's interest.
 
-**Pillar 3: Adjudicating authorities**
-| Debtor | Adjudicating Authority | Appeal | Further appeal |
+**(ii) No conflict of interest** (स्वतःचा फायदा आणि बँकेचे हित यांत संघर्ष)
+
+- A bank cannot lend to its directors or to firms in which they are interested (Section 20).
+- It cannot write off such a debt, or give more time for it, without RBI approval (Section 20A).
+
+**(iii) Qualified Board**
+
+- Most directors must have the expert knowledge listed in Section 10A.
+- The Chairman and Managing Director need special knowledge and practical experience in the work.
+- Directors and employees are treated as **public servants** (सरकारी नोकराप्रमाणे भ्रष्टाचारासाठी जबाबदार) under the anti-corruption law (Section 46A).
+
+**(iv) Powers of the RBI**
+
+- Appointment, pay and removal of the Chairman, MD, CEO and directors need RBI approval (Section 35B).
+- The RBI can remove a manager who is not a **fit and proper person** (चारित्र्य व क्षमता यांनी पदाला योग्य व्यक्ती) (Section 36AA) and can add directors (Section 36AB).
+- In consultation with the Central Government, it can supersede the whole Board and appoint an **Administrator** (मंडळाऐवजी बँक चालवायला नेमलेली व्यक्ती) (Section 36ACA).
+
+For public sector banks, the Central Government uses many of these powers.
+
+### Example
+
+In March 2020, Yes Bank was in serious trouble. The RBI superseded its Board and appointed an Administrator. State Bank of India then invested under a rescue scheme. This shows both parts of the answer: why control is needed and how the RBI uses it. (not in the IGNOU book — addition)
+
+### Conclusion
+
+A bank failure hurts depositors, business and the whole economy. So the law does not leave bank management only to shareholders. The RBI watches who owns a bank, who runs it and how they behave.
+
+> **मराठीत समजून घ्या:** गावाच्या पाण्याच्या टाकीची किल्ली कोणाकडे द्यायची हे गाव विचार करून ठरवते, कारण टाकी खराब झाली तर सगळ्यांनाच त्रास होतो. बँक म्हणजे लोकांच्या पैशांची टाकी. म्हणून तिची किल्ली एकाच माणसाच्या हातात जाऊ नये, यासाठी मतांवर मर्यादा असते. संचालक स्वतःलाच कर्ज देऊ शकत नाहीत. कारभार बिघडला तर रिझर्व्ह बँक संचालकांना बाजूला करून आपला माणूस नेमते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - गरज आणि व्यवस्थापनाचे नियम, दोन्हींना समान जागा द्या.
+> - Maturity mismatch, 1929 आणि 2008, तसेच 5%, 10%, 26% हे आकडे लिहा.
+> - Licensing चे नियम येथे सविस्तर लिहू नका; प्रश्न फक्त bank management चा आहे.
+
+*📘 Source: Block 4, Unit 7 "Banking and Other Allied Regulations" — §7.1, §7.4*
+
+## Q5. Describe the four pillars of institutional infrastructure created by the Insolvency and Bankruptcy Code, 2016. (दिवाळखोरी कायदा प्रत्यक्ष चालवणाऱ्या चार यंत्रणा) [20 marks]
+
+> **In short:** The Code works through four pillars: insolvency professionals, information utilities, adjudicating authorities and the regulator, IBBI.
+
+### Introduction
+
+**Insolvency** (देणी वेळेवर फेडता न येण्याची स्थिती) means that a debtor cannot pay his debts when they fall due. Before 2016, many laws and forums, such as SICA, the Debt Recovery Tribunals and the High Courts, worked side by side in India. Cases took years and assets lost their value. The **Insolvency and Bankruptcy Code, 2016** (IBC) replaced this with one time-bound process. But a good law also needs people and institutions to run it. The Code created four such pillars.
+
+```mermaid
+flowchart TD
+    I["Four pillars of the IBC"] --> A["Insolvency professionals"]
+    I --> B["Information utilities"]
+    I --> C["Adjudicating authorities"]
+    I --> D["IBBI: the regulator"]
+```
+
+*Figure: Four pillars of institutional infrastructure (draw this in the exam)*
+
+### Pillar 1: Insolvency professionals and agencies (प्रक्रिया प्रत्यक्ष चालवणारी प्रशिक्षित माणसे)
+
+An **insolvency professional (IP)** is a trained and licensed person. He controls the debtor's assets, protects their value and acts fairly to all sides. He may work as:
+
+1. a **resolution professional** (कंपनी वाचवण्याची प्रक्रिया चालवणारा);
+2. a **liquidator** (मालमत्ता विकून पैसे वाटणारा), when the company is closed; or
+3. a **bankruptcy trustee**, in the case of an individual.
+
+An IP must pass the required examination. The Limited Insolvency Examination also needs experience: 10 years as a CA, company secretary, cost accountant or advocate, or 15 years in management. **Insolvency Professional Agencies** enrol IPs and watch their conduct first.
+
+### Pillar 2: Information utilities (कर्जाची खरी माहिती साठवणाऱ्या संस्था)
+
+An **information utility (IU)** keeps electronic records of loans and defaults (Sections 209 to 216). Its main duties are:
+
+1. to accept and store financial information in a standard form;
+2. to get it **authenticated** (माहिती बरोबर आहे असे सर्व संबंधितांनी मान्य करणे) by all the parties;
+3. to give access to the persons allowed by the rules; and
+4. to connect with other IUs.
+
+So a borrower cannot easily deny a default, and the case starts faster. India's first IU is National E-Governance Services Ltd (NeSL). (not in the IGNOU book — addition)
+
+### Pillar 3: Adjudicating authorities (निर्णय देणारी न्यायाधिकरणे)
+
+| Debtor | Authority | First appeal | Final appeal |
 |---|---|---|---|
-| Companies and LLPs | **National Company Law Tribunal (NCLT)** | NCLAT | Supreme Court |
-| Individuals and partnership firms | **Debt Recovery Tribunal (DRT)** | DRAT | Supreme Court |
+| Companies and LLPs | National Company Law Tribunal (NCLT) | NCLAT | Supreme Court |
+| Individuals and partnership firms | Debt Recovery Tribunal (DRT) | DRAT | Supreme Court |
 
-- Territorial jurisdiction depends on the registered office (corporates) or residence (individuals).
-- These bodies admit applications, approve resolution plans and order liquidation.
+*Table: Adjudicating authorities under the IBC*
 
-**Pillar 4: Insolvency and Bankruptcy Board of India (IBBI)**
-- The **regulator** under the Code, established on **1 October 2016.**
-- Registers and regulates IPs, IPAs and IUs.
-- Frames regulations (CIRP, liquidation, voluntary liquidation).
-- Conducts inspections and investigations, and promotes the development of the profession.
+The NCLT of the place where the company has its **registered office** hears the case. It admits the application, approves the resolution plan or orders liquidation. It also handles the case of a person who gave a personal guarantee for the company's loan. Civil courts cannot interfere (Section 63).
 
-**How they work together.**
-1. A creditor files with the **NCLT**, using records from an **IU** as proof of default.
-2. The NCLT appoints an **IP** as the IRP/RP.
-3. The **Committee of Creditors** approves a resolution plan.
-4. The **IBBI** oversees the conduct of IPs throughout.
+### Pillar 4: Insolvency and Bankruptcy Board of India (सर्वांवर लक्ष ठेवणारी नियामक संस्था)
 
-**Example.** In the *Essar Steel* CIRP, the NCLT admitted the case, an RP ran the company, and the CoC approved ArcelorMittal's plan. The Supreme Court upheld the plan in 2019, which established CoC primacy.
+The **IBBI** is the regulator, set up under Section 188.
 
-**Conclusion.** The four pillars give the IBC professional, informational, judicial and regulatory backing. This makes insolvency resolution faster and market-driven.
+- **Members (Section 189):** a Chairperson; one member each from the Ministries of Finance, Corporate Affairs and Law; one nominee of the RBI; and five others named by the Central Government.
+- **Term:** five years or up to the age of 65, whichever is earlier.
+- **Work:** it makes regulations, registers IPs, agencies and IUs, and inspects them.
+- **Aim:** high recovery, little delay and public trust in the system.
 
-Source: Block 4, Unit 9 – Insolvency and Bankruptcy (9.2 Definition; 9.4 Unified Code; 9.5 Four Pillars)
+### How the four pillars work together
 
----
+1. A company fails to repay a bank. The IU record proves the default.
+2. The NCLT admits the case and appoints an IP.
+3. The IP runs the company and invites plans to save it.
+4. The **Committee of Creditors** (पैसे देणाऱ्यांचा निर्णय घेणारा गट) selects a plan and the NCLT approves it.
+5. The IBBI watches the conduct of the IP throughout.
 
-## Q6. Why is Right to Privacy important? Discuss the data protection framework in India.
+### Example
 
-### Part A: Why the right to privacy is important
+*(hypothetical)* A steel company does not repay a loan of ₹200 crore. Under the old laws, the parties might fight for years about the default itself. Now the bank shows the IU record and the NCLT admits the case. An IP keeps the factory running, and a new owner takes it over. The workers keep their jobs.
 
-1. **Dignity and autonomy.** Privacy protects the "inviolate personality". It covers the freedom to make personal choices (decisional privacy), control over one's body (bodily privacy) and one's home (spatial privacy). In 1890, Warren and Brandeis called it the "right to be let alone".
+### Conclusion
 
-2. **Control of personal information.** Smartphones, social media, e-commerce, digital payments, Aadhaar-linked services, wearables and IoT produce huge volumes of personal data, which big data and AI analyse. Privacy now chiefly means **informational self-determination**: deciding who collects one's data, for what purpose, how long it is kept, and with whom it is shared.
+Each pillar has a separate role: people, information, decision and control. If one is weak, the whole process slows down. Together they make insolvency faster, fairer and more professional than before 2016.
 
-3. **Protection against harm.** Privacy guards against:
-   - data breaches, identity theft and financial fraud;
-   - profiling, discrimination and manipulation (micro-targeting);
-   - unwanted marketing;
-   - **surveillance** by the State and by corporations.
+> **मराठीत समजून घ्या:** गंभीर आजारी रुग्णासाठी चार गोष्टी लागतात: उपचार करणारा डॉक्टर, आजाराची खरी नोंद असलेली कागदपत्रे, मोठे निर्णय देणारे तज्ज्ञ मंडळ आणि डॉक्टरांवर लक्ष ठेवणारी परिषद. कर्जात बुडालेली कंपनीही आजारीच असते. तिच्यासाठी insolvency professional उपचार करतो, information utility नोंदी ठेवते, NCLT निर्णय देते आणि IBBI सगळ्यांवर लक्ष ठेवते. यांतली एक गोष्ट नसेल तर रुग्ण वाचायला उशीर होतो.
 
-4. **Protection of other freedoms.** Speech, association, religion and political choice cannot be exercised freely without privacy. Surveillance has a chilling effect on them.
+<!-- -->
 
-5. **Unequal bargaining power.** Users accept "take-it-or-leave-it" terms and in effect "pay" for free services with their data. The law must protect the weaker party.
+> **परीक्षेत लिहिताना:**
+>
+> - चार चौकटींची आकृती पहिल्या पानावरच काढा.
+> - प्रत्येक स्तंभाला समान जागा द्या: कोण, काय काम, कोणते कलम.
+> - NCLT कंपनी व LLP साठी, DRT व्यक्ती व भागीदारी फर्मसाठी. RBI हा नियामक नाही; या कायद्याचा नियामक IBBI आहे.
 
-6. **Trust in the digital economy.** Consumers adopt digital services only if they trust that their data is safe. Privacy protection therefore supports e-commerce, fintech and cross-border data trade (adequacy decisions under the GDPR).
+*📘 Source: Block 4, Unit 9 "Insolvency and Bankruptcy" — §9.2–9.5*
 
-7. **Constitutional status.** In *Justice K.S. Puttaswamy v. Union of India* (2017), a **9-judge bench unanimously** held privacy to be a **fundamental right** under **Article 21** and Part III. It covers bodily, spatial, informational and decisional privacy. Restrictions must satisfy legality, a legitimate aim and **proportionality**. The Court also called for a data-protection law.
+## Q6. Why Right to Privacy is important? Discuss the data protection framework in India. (खासगीपणाचा हक्क का महत्त्वाचा; भारतात माहिती कशी जपली जाते) [20 marks]
 
-**Why specific data-protection laws are needed.** Constitutional rights mainly bind the State, while much data is collected by private companies. Data is of two kinds:
-- **personal data**, which can identify an individual;
-- **non-personal data**, which is aggregated and anonymised.
+> **In short:** Privacy protects dignity and control over personal data; it is a fundamental right since 2017. India's framework runs from the IT Act to the DPDP Act, 2023.
 
-Specific rules are needed for both private and public processing. Approaches differ:
-- the **EU** has the comprehensive **GDPR (2018)**, which replaced the 1995 Directive;
-- the **USA** takes a laissez-faire, sectoral approach;
-- **China** relies on sectoral laws and the Cybersecurity Law, 2017.
+### Introduction
 
-### Part B: Data protection framework in India
+Every payment, message and search leaves a small trace. Companies and governments can collect these traces and learn almost everything about us. So the right to privacy matters today more than ever before.
 
-**1. Information Technology Act, 2000 (the base framework until 2023)**
-- **Section 43A:** a body corporate that negligently fails to maintain reasonable security practices for *sensitive personal data*, causing wrongful loss, must pay compensation.
-- **Section 72:** breach of confidentiality and privacy by persons who gained access under the Act.
-- **Section 72A:** disclosure of personal information in breach of a lawful contract, without consent. Punishable with up to 3 years' imprisonment and/or a fine of up to ₹5 lakh.
-- **Section 66E:** violation of bodily privacy (voyeurism). Section 69 allows lawful interception.
-- **SPDI Rules, 2011:** define sensitive personal data (passwords, financial, health and biometric information, sexual orientation, etc.). They require:
-  - a privacy policy;
-  - **written consent** for collection;
-  - purpose limitation;
-  - the right to review and correct data;
-  - limits on disclosure and transfer;
-  - a grievance officer;
-  - reasonable security practices (e.g., ISO 27001).
+### Need for the right to privacy (खासगीपणाचा हक्क का महत्त्वाचा)
 
-**2. Sectoral rules**
-- RBI rules on bank confidentiality, KYC, and payment data localisation (2018).
-- The Aadhaar Act, 2016 (as amended after the 2018 *Puttaswamy* Aadhaar judgment).
-- Telecom licence conditions.
-- Health-records guidelines.
-- The CERT-In directions (2022) on reporting cyber incidents.
+Warren and Brandeis (1890) linked privacy with the "inviolate personality" of a person. Today it also means **informational privacy** (माझी माहिती कोणाकडे जावी यावर माझे नियंत्रण). It is important for these reasons:
 
-**3. Justice B.N. Srikrishna Committee (2017–18)**
-- **Basis:** a fiduciary relationship, with an individual as the **data principal** and an entity as the **data fiduciary**.
-- **Data categories:** personal data, sensitive personal data and critical personal data.
-- **Consent:** must be free, specific, clear, informed and capable of withdrawal.
-- **Obligations:** purpose limitation, storage limitation, notice and transparency.
-- **Rights:** confirmation, access, correction, portability, and the **right to be forgotten**.
-- **Regulator:** an independent **Data Protection Authority**, with significant data fiduciaries, audits and DPIAs.
-- **Localisation:** a serving copy of personal data to be kept in India; critical personal data to be processed only in India.
-- **Penalties and appeals:** penalties, plus an Appellate Tribunal.
+1. **Dignity** (माणूस म्हणून असलेला मान). A person must be free to make personal choices about body, home and family.
+2. **Protection from profiling.** Companies join small pieces of data and build a full picture of a person. This is called **aggregation** (तुकड्या-तुकड्यांची माहिती जोडून पूर्ण चित्र बनवणे).
+3. **Protection from watching.** Both the State and private companies can track people.
+4. **Weak consent.** Many apps say "accept our policy or do not use the service". This is not real consent.
 
-**4. Personal Data Protection Bill, 2019.** Introduced in December 2019 and referred to a Joint Parliamentary Committee. Changes from the draft:
-- wider government exemptions;
-- a selection committee without a judicial member;
-- social-media intermediaries as significant data fiduciaries;
-- mirror copies needed only for sensitive data;
-- non-personal data brought in;
-- "privacy by design" policies.
+In *K.S. Puttaswamy v. Union of India* (2017), the Supreme Court held that privacy is a **fundamental right**. It is part of the right to life under Article 21. But it is not absolute. The State can limit it only if four tests are met: there is a law, the aim is legitimate, the action is linked to the aim, and it is **proportionate** (गरजेपेक्षा जास्त बंधन न घालणारे).
 
-It was **withdrawn in August 2022**.
+**How the courts reached this view.** In *M.P. Sharma* (1954) and *Kharak Singh* (1962), the Supreme Court did not accept privacy as a fundamental right. In *PUCL v. Union of India* (1997), it held that telephone tapping hurts privacy. The *Puttaswamy* case settled the question in 2017.
 
-**5. Digital Personal Data Protection Act, 2023 (current law)**
-- **Scope:** applies to digital personal data processed in India, and abroad if goods or services are offered to people in India.
-- **Grounds for processing:** **consent** (with notice), or "certain legitimate uses".
-- **Duties of data fiduciaries:**
-  - accuracy;
-  - reasonable security safeguards;
-  - **breach notification** to the Board and to affected persons;
-  - erasure once the purpose is served;
-  - a grievance mechanism;
-  - verifiable parental consent for children's data.
-- **Significant data fiduciaries** must have a Data Protection Officer, independent audits and DPIAs.
-- **Rights of data principals:** access to information, correction and erasure, grievance redress, and **nomination**. Principals also have duties.
-- **Consent managers** are registered with the Board.
-- **Cross-border transfer** is allowed except to countries the government restricts (a negative list).
-- **Data Protection Board of India** adjudicates. Penalties go up to **₹250 crore** per instance.
-- The Act **omits Section 43A** of the IT Act.
-- The **DPDP Rules were notified in November 2025**, with phased commencement.
+### Data protection framework in India (भारतात माहिती कशी जपली जाते)
 
-**Conclusion.** India has moved from a thin, security-focused regime under the IT Act to a comprehensive, consent-based data protection law. Businesses must build privacy by design, consent management and breach response into their operations.
+```mermaid
+flowchart LR
+    A["IT Act, 2000"] --> B["SPDI Rules, 2011"]
+    B --> C["Puttaswamy, 2017"]
+    C --> D["Srikrishna report, 2018"]
+    D --> E["PDP Bill, 2019"]
+    E --> F["DPDP Act, 2023"]
+```
 
-Source: Block 5, Unit 11 – Data Protection and Privacy (11.2 Privacy as an Evolving Concept; 11.3 Right to Privacy in India; 11.4 IT Act and Right to Privacy; 11.5 Need for Specific Data Protection Laws; 11.6 Data Protection Framework in India; 11.7 PDP Bill 2019)
+*Figure: Growth of the data protection framework (draw this in the exam)*
 
----
+**1. Information Technology Act, 2000**
 
-## Q7. Explain the need for protecting the Environment. Discuss the role of Judicial Forums on Environmental Protection in India.
+| Section | What it covers | Result |
+|---|---|---|
+| 43A | Company careless with sensitive data | Compensation |
+| 66E | Private images without consent | Up to 3 years, or fine up to ₹2 lakh, or both |
+| 72 | Officials disclosing data without consent | Up to 2 years, or fine up to ₹1 lakh, or both |
+| 72A | Disclosure in breach of a contract | Up to 3 years, or fine up to ₹5 lakh, or both |
 
-### Part A: Need for protecting the environment
+*Table: Privacy provisions of the IT Act*
 
-1. **Survival and health.**
-   - Clean air, water and soil are basic to life.
-   - Pollution causes respiratory disease, water-borne illness and poisoning. Disasters such as **Bhopal (1984)** and the **Oleum gas leak (1985)** showed the human cost.
-   - The courts treat a pollution-free environment as part of the **right to life (Article 21)**.
-2. **Constitutional mandate.**
-   - **Article 48A:** a duty on the State.
-   - **Article 51A(g):** a duty on every citizen.
-3. **Sustainable development.**
-   - Resources (forests, groundwater, minerals, biodiversity) are finite. Present needs must be met without compromising future generations (Brundtland, 1987).
-   - The **public trust doctrine** makes the State a trustee of natural resources.
-4. **Market failure.** Pollution is a negative **externality**: firms do not bear its full cost unless regulated. The **polluter pays principle** internalises the cost. The **precautionary principle** prevents irreversible harm when science is uncertain.
-5. **Climate change and global commitments.** India has commitments under:
-   - Stockholm (1972) and Rio (1992);
-   - the Paris Agreement (NDCs; net zero by 2070);
-   - the SDGs (especially SDG 12 and 13).
-6. **Economic and business reasons.**
-   - Resource efficiency cuts costs.
-   - Green products open new markets.
-   - Investors demand ESG performance (BRSR), and lenders price environmental risk.
-   - Polluting units face closure, compensation and reputational damage.
-7. **Rapid industrialisation and urbanisation.** These increase waste, emissions and pressure on land. India's consumption pattern produces large quantities of plastic, e-waste and hazardous waste, which need regulation (EPR).
+The Rules of 2011 cover sensitive data such as passwords, bank details, health and biometric data. A company needs a privacy policy, written consent, and permission before it shares such data.
 
-India's response is a framework that includes:
-- the Water Act (1974), Air Act (1981), Environment (Protection) Act (1986), Forest (Conservation) Act (1980) and Wildlife (Protection) Act (1972);
-- EIA;
-- specialised forums.
+**2. Srikrishna Committee (2017–18).** It said that the link between a person and a company is one of trust.
 
-The **judicial forums** have played the key role in enforcing it.
+- The person is the **data principal** (माहिती ज्याची आहे ती व्यक्ती). The company is the **data fiduciary** (माहिती घेऊन ती कशी वापरायची हे ठरवणारी संस्था).
+- Consent must be free, specific, clear, informed and open to withdrawal.
+- Data must be used only for the stated purpose and kept only as long as needed.
+- People get rights of access, correction, portability and the right to be forgotten.
+- An independent Data Protection Authority was suggested.
 
-### Part B: Role of judicial forums
+**3. Personal Data Protection Bill, 2019.** It kept most of these ideas. But it gave the government wide power to exempt its agencies. It went to a Joint Parliamentary Committee, which reported in December 2021.
 
-**1. Supreme Court (and High Courts)**
-- **Writ jurisdiction** under Articles 32 and 226 through PILs.
-- **Absolute liability.** In *M.C. Mehta v. Union of India* (Oleum gas leak, 1987), the Court held that an enterprise engaged in a **hazardous or inherently dangerous activity** owes an **absolute and non-delegable duty**. It is liable without the exceptions allowed under *Rylands v. Fletcher* (strict liability).
-- **Polluter pays.** *Indian Council for Enviro-Legal Action v. Union of India* (1996) and *Vellore Citizens Welfare Forum v. Union of India* (1996): the polluter must compensate the victims **and** bear the cost of restoring the environment. The precautionary principle and the polluter pays principle are part of Indian law.
-- **Exemplary damages.** *M.C. Mehta v. Kamal Nath*: ₹10 lakh exemplary damages, in addition to compensation, under the public trust doctrine.
-- **Sterlite Industries (2013):** damages of 10% of PBDIT, about ₹100 crore, for operating without a valid consent.
-- The Court also recognised that the **NGT has suo motu powers.**
+**4. Present position (not in the IGNOU book — addition).** The Bill was withdrawn in August 2022. Parliament passed the **Digital Personal Data Protection Act, 2023**. It has a Data Protection Board and penalties up to ₹250 crore. Its Rules came in November 2025 and start in stages. Until the main duties begin in 2027, Section 43A and the 2011 Rules continue.
 
-**2. National Green Tribunal (NGT), 2010**
-- A statutory, specialised tribunal for **effective and expeditious** environmental justice. It has benches across India and expert members.
-- It hears civil cases on substantial environmental questions under seven laws, including the Water, Air and EP Acts.
-- It orders **environmental compensation** on the polluter-pays basis. *Examples:*
-  - *Paryavaran Suraksha Samiti* (2018): CPCB to recover compensation for non-functional effluent and sewage treatment plants;
-  - *Praveen Kakar* (2019): CPCB directed to determine and recover damages.
-- The CPCB now maintains an **Environmental Compensation Fund.**
-- Non-compliance with NGT orders is punishable with up to **3 years' imprisonment or a fine of up to ₹10 crore** (Section 26).
+### Example
 
-**3. Pollution Control Boards (CPCB and SPCBs)** (regulatory and quasi-judicial)
-- They grant **consent to establish and consent to operate**, inspect and take samples.
-- They can order **closure or stoppage of power and water** (Section 33A of the Water Act; Section 31A of the Air Act).
-- They prosecute. Under these Acts, company officers in charge are liable.
+*(hypothetical)* Sunita wears a fitness watch. The company sells her health data to an insurance firm without asking her, and her premium goes up. Health data is sensitive data, so her consent was necessary. If careless security leaked it, she could claim compensation under Section 43A.
 
-**Corporate liability summary**
-| Type | Examples |
-|---|---|
-| Criminal | Water, Air and EP Acts (officers in charge are liable) |
-| Civil | Absolute liability, compensation, restoration cost |
-| Administrative | Closure, cancellation of consent |
-| Disclosure | BRSR |
+### Conclusion
 
-**Conclusion.** Indian environmental law has moved from reactive statutes to a comprehensive, court-driven regime with specialised forums. Corporates now face strict, even absolute, liability and must build environmental compliance into their strategy.
+Without privacy, a person cannot live and choose freely. The *Puttaswamy* judgment gave this right a strong base. The laws must now make every company and government office handle personal data with care.
 
-Source: Block 6, Unit 12 – Environment Protection and Sustainability (12.1–12.2 Need and Evolution; 12.3 Framework; 12.5 Judicial Forums for Environmental Protection and Liability of Corporates)
+> **मराठीत समजून घ्या:** आपली रोजनिशी कोणी न विचारता वाचली तर राग येतो, जरी त्यात काही वाईट लिहिलेले नसले तरी. कारण कोणाला काय सांगायचे हे ठरवण्याचा हक्क आपला असतो. आजचा फोन म्हणजे अशीच रोजनिशी आहे. म्हणून न्यायालयाने खासगीपणाला मूलभूत हक्क मानले. आपल्या माहितीचे मालक आपणच असतो; कंपनी फक्त ती सांभाळणारी असते. विश्वासाने दिलेली वस्तू जशी जपतात, तशी तिने ती जपली पाहिजे.
 
----
+<!-- -->
 
-## Q8. Discuss the evolution of Consumer Protection in India and explain the Authorities working for consumer protection under the Consumer Protection Act, 2019.
+> **परीक्षेत लिहिताना:**
+>
+> - महत्त्वाची चार कारणे, Puttaswamy (2017) आणि चार चाचण्या आधी लिहा.
+> - सहा टप्प्यांची आकृती आणि IT Act च्या कलमांचा तक्ता काढा.
+> - खासगीपणाचा हक्क पूर्ण अमर्याद आहे असे लिहू नका; योग्य कायद्याने त्यावर बंधने येतात.
 
-**Evolution of consumer protection**
+*📘 Source: Block 5, Unit 11 "Data Protection and Privacy" — §11.2–11.8*
 
-1. **Ancient roots.** Kautilya's *Arthashastra* prescribed punishments for adulteration and for false weights and measures.
-2. **Global movement.**
-   - US President **John F. Kennedy**, in his message to Congress on **15 March 1962**, spoke of four consumer rights: safety, information, choice and to be heard. *(The IGNOU unit prints "1952"; the correct year is 1962.)*
-   - 15 March is now observed as **World Consumer Rights Day.**
-   - In **1985** the **UN adopted Guidelines for Consumer Protection**, asking member states to enact consumer laws.
-3. **Earlier Indian laws** protected consumers indirectly:
-   - Indian Contract Act;
-   - Sale of Goods Act;
-   - Standards of Weights and Measures Act;
-   - Prevention of Food Adulteration Act;
-   - Agricultural Produce (Grading and Marking) Act;
-   - ISI (Certification Marks) Act;
-   - Drugs Acts;
-   - MRTP Act.
-   
-   Remedies under these were costly, slow and complex.
-4. **Consumer Protection Act, 1986.**
-   - India was among the first countries to act after the UN Guidelines.
-   - It set up Consumer Protection Councils and a three-tier quasi-judicial machinery (District Forum, State Commission, National Commission) for speedy, inexpensive redress.
-   - **Problems:**
-     - delays;
-     - forums became like civil courts (lawyers, voluminous evidence);
-     - no regulator for unfair trade practices or misleading advertisements;
-     - no product liability;
-     - new challenges from e-commerce, tele-marketing, multi-level marketing and global supply chains.
-5. **Consumer Protection Act, 2019** (in force from **20 July 2020**) replaced the 1986 Act. It introduced:
-   - the **Central Consumer Protection Authority (CCPA);**
-   - **product liability;**
-   - **mediation;**
-   - **e-filing** and filing where the complainant resides;
-   - higher pecuniary limits;
-   - penalties for misleading advertisements (including on endorsers);
-   - the **E-commerce Rules, 2020.**
+## Q7. Explain the need for protecting the Environment. Discuss the role of Judicial Forums on Environmental Protection in India. (पर्यावरण का जपायचे; सर्वोच्च न्यायालय आणि हरित न्यायाधिकरण काय करतात) [20 marks]
 
-**Authorities under the 2019 Act**
+> **In short:** Life, health and future growth depend on nature. In India, the Supreme Court made strong principles, and the NGT gives quick justice and compensation.
 
-**1. Consumer Protection Councils** (Sections 3–9): Central, State and District
-- **Advisory bodies** that render advice on promoting and protecting consumer rights. The Central Council is chaired by the Union Minister of Consumer Affairs.
+### Introduction
 
-**2. Central Consumer Protection Authority (CCPA)** (Sections 10–27)
-- A new **regulator** to protect, promote and enforce the rights of consumers **as a class.** It has an investigation wing headed by a Director-General.
-- **Powers:**
-  - inquire into violations of consumer rights and **unfair trade practices**, suo motu or on complaint;
-  - order **recall** of unsafe goods and **withdrawal** of services, refunds and discontinuation of practices;
-  - act against **false or misleading advertisements.** It can impose a penalty of up to **₹10 lakh** (₹50 lakh for repeat offences) on manufacturers or endorsers, and debar endorsers for up to 1 year (3 years for a repeat);
-  - issue safety notices and guidelines (e.g., on dark patterns, 2023);
-  - search and seizure; file complaints before the Commissions.
+For many years industry thought only of profit. Waste went into rivers and smoke went into the air. Forests were cut for mines, roads and factories. The Stockholm Conference of 1972 made the world think again. India then added environmental duties to its Constitution and passed new laws.
 
-**3. Consumer Disputes Redressal Commissions** (Sections 28–73): three tiers
-| Tier | Composition | Original pecuniary jurisdiction (current) | Other jurisdiction |
+### Need for protecting the environment (निसर्ग जपणे का गरजेचे आहे)
+
+1. **Life and health.** Clean air, water and soil are basic needs. Pollution causes disease and shortens life. The Bhopal gas tragedy of 1984 killed thousands of people.
+2. **Future generations.** Forests, water and minerals are limited. **Sustainable development** (पुढच्या पिढीच्या गरजांना धक्का न लावता प्रगती) means using them with care.
+3. **Constitutional duty.** Article 48A binds the State and Article 51A(g) binds every citizen. Article 21 includes the right to a pollution-free environment.
+4. **Control of selfish use.** A factory gets the profit, but the village suffers the smoke. Law must make the polluter pay.
+5. **Climate change.** Heat, floods and crop loss are rising. Poor farmers suffer first. Every country must reduce its harmful gases.
+6. **Long-term business.** Industry itself needs water, raw material and healthy workers. If nature is ruined, business also stops.
+
+### Role of the Supreme Court (सर्वोच्च न्यायालयाने घालून दिलेली तत्त्वे)
+
+Citizens can go directly to the Supreme Court (Article 32) or a High Court (Article 226). Many cases came as **public interest litigation** (लोकहितासाठी कोणीही दाखल करू शकतो अशी याचिका). The Court gave these principles:
+
+| Principle | Leading case | Meaning |
+|---|---|---|
+| Absolute liability (कोणतीही सबब न चालणारी संपूर्ण जबाबदारी) | *M.C. Mehta v. Union of India* (Oleum gas, 1987) | A hazardous industry has no defence if it causes harm |
+| Polluter pays (जो प्रदूषण करतो त्यानेच नुकसान भरून द्यायचे) | *Indian Council for Enviro-Legal Action* (1996) | The polluter bears the cost of the damage |
+| Precautionary principle (पुरावा पूर्ण नसला तरी धोका दिसताच काळजी घेणे) | *Vellore Citizens Welfare Forum* (1996) | Lack of full proof is no excuse for delay |
+| Public trust | *M.C. Mehta v. Kamal Nath* (1997) | The State holds natural resources for the people |
+| Sustainable development | *Narmada Bachao Andolan* (2000) | Balance growth and nature |
+
+*Table: Principles laid down by the Supreme Court (draw this in the exam)*
+
+### Role of the National Green Tribunal (पर्यावरण प्रकरणांचे खास न्यायालय)
+
+The **National Green Tribunal (NGT)** was set up under the NGT Act, 2010. Its aim is quick and effective environmental justice.
+
+1. It hears environmental cases and gives relief and compensation to victims.
+2. In *Paryavaran Suraksha Samiti v. Union of India* (order of 2018), it said that the Central Pollution Control Board (CPCB) can recover compensation from polluters. This money goes to an **Environmental Compensation Fund** (प्रदूषकांकडून घेतलेल्या भरपाईचा निसर्ग दुरुस्तीसाठी निधी).
+3. It can act **suo motu** (तक्रारीची वाट न पाहता स्वतःहून). The Supreme Court accepted this power in *Municipal Corporation of Greater Mumbai v. Ankita Sinha* (2021).
+4. Disobeying its order can bring up to 3 years in prison, or a fine up to ₹10 crore, or both (Section 26).
+
+### Effect of the judicial forums
+
+- They filled the gap left by weak Pollution Control Boards. The courts found that many Boards did not use their powers.
+- They made companies pay large sums. In the Sterlite case (2013), the amount was about ₹100 crore, or 10% of the profit before depreciation, interest and taxes.
+- They used **exemplary damages** (इतरांनाही धडा मिळावा म्हणून लावलेली जादा भरपाई), such as ₹10 lakh in the *Kamal Nath* case.
+- They acted as teachers too. The Court ordered environment study in schools.
+
+### Example
+
+*(hypothetical)* A stone crusher near a village runs without consent, and its dust ruins the crops. The villagers send a complaint to the NGT. The Tribunal stops the work and orders payment to the farmers. The owner must also pay to repair the land.
+
+### Conclusion
+
+Nature supports both life and business, so protecting it is not a luxury. Laws alone were not enough in India. The Supreme Court and the NGT gave these laws real strength.
+
+> **मराठीत समजून घ्या:** विहिरीतले पाणी आपण काढतो, पण ती आटवून टाकत नाही, कारण उद्या मुलांनाही पाणी लागणार असते. पर्यावरण जपणे म्हणजे हेच. एखाद्या कारखान्याने मात्र फक्त आजचा फायदा पाहिला, तर त्याला कोणीतरी थांबवावे लागते. ते काम न्यायालये करतात. सर्वोच्च न्यायालयाने नियम घालून दिले: बिघडवणाऱ्याने भरून द्यायचे, धोका दिसताच थांबायचे. हरित न्यायाधिकरण हेच नियम रोजच्या प्रकरणांना लवकर लावते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - गरज थोडक्यात लिहा; न्यायालयांच्या भागाला जास्त जागा द्या.
+> - तत्त्व, खटला आणि वर्ष यांचा तक्ता काढा. NGT ची स्थापना 2010 मध्ये झाली हे लिहा.
+> - Vellore आणि Oleum gas हे खटले वेगळे आहेत: पहिला precautionary principle साठी, दुसरा absolute liability साठी.
+
+*📘 Source: Block 6, Unit 12 "Environment Protection and Sustainability" — §12.1–12.2, §12.5*
+
+## Q8. Discuss the evolution of Consumer Protection in India and explain the Authorities working for consumer protection under the Consumer Protection Act, 2019. (ग्राहक संरक्षण टप्प्याटप्प्याने कसे वाढले आणि आज कोणत्या संस्था काम करतात) [20 marks]
+
+> **In short:** Consumer protection grew from old scattered laws to the Acts of 1986 and 2019. Today Councils advise, the CCPA regulates, Commissions decide and Mediation Cells settle.
+
+### Introduction
+
+A single buyer is weak before a large company. He may get a bad product, a false advertisement or a wrong bill. Fighting alone in a civil court takes years. Consumer law gives him a simple and cheap way to get justice.
+
+### Evolution of consumer protection (कौटिल्यापासून २०१९ च्या कायद्यापर्यंतचा प्रवास)
+
+```mermaid
+flowchart LR
+    A["Kautilya's rules"] --> B["Kennedy, 1962"]
+    B --> C["UN Guidelines, 1985"]
+    C --> D["CP Act, 1986"]
+    D --> E["CP Act, 2019"]
+```
+
+*Figure: Evolution of consumer protection (draw this in the exam)*
+
+1. **Ancient India.** Kautilya's Arthashastra had rules against false weights and **adulteration** (भेसळ — मालात हलकी वस्तू मिसळणे).
+2. **World movement.** On 15 March 1962, US President Kennedy spoke of four consumer rights: safety, information, choice and to be heard. So 15 March is World Consumer Rights Day. In 1985 the United Nations issued Guidelines for Consumer Protection.
+3. **Indian laws before 1986.** The Contract Act, the Sale of Goods Act, the weights and measures law and the food adulteration law gave some help. But each law covered only a small part of the problem, and this route was slow and costly.
+4. **Consumer Protection Act, 1986.** It created special consumer forums at three levels and consumer councils. But cases got delayed, and lawyers made the forums work like civil courts. There was no regulator to act for all consumers. Online buying and tele-marketing also brought new problems.
+5. **Consumer Protection Act, 2019.** It came into force on 20 July 2020. It added a regulator, mediation, online complaints, **product liability** (सदोष वस्तूमुळे झालेल्या इजेची भरपाई) and rules for e-commerce and misleading advertisements.
+
+### Authorities under the 2019 Act (ग्राहकासाठी काम करणाऱ्या चार यंत्रणा)
+
+#### 1. Consumer Protection Councils (Sections 3 to 9)
+
+They work at the Central, State and District levels. They review the government's consumer policies and suggest improvements. The Union Minister, the State Minister and the District Collector head them. They are **advisory** (फक्त सल्ला देतात, निकाल देत नाहीत).
+
+#### 2. Central Consumer Protection Authority (Sections 10 to 27)
+
+The **CCPA** (सर्व ग्राहकांच्या वतीने कारवाई करणारी संस्था) protects consumers as a class. It is a new regulator with its own investigation wing. It can:
+
+- start an inquiry on its own or on a complaint;
+- order **recall of goods** (विकलेला धोकादायक माल बाजारातून परत घेणे) and refund;
+- stop a misleading advertisement;
+- impose a penalty up to ₹10 lakh, or ₹50 lakh for a repeat offence; and
+- ban a celebrity from endorsements for up to 1 year, or 3 years for a repeat offence.
+
+#### 3. Consumer Disputes Redressal Commissions (Sections 28 to 73)
+
+These three levels decide individual complaints. They have some powers of a civil court, but their procedure is simpler. The limit depends on the price paid, not on the compensation claimed.
+
+| Commission | Limit in the IGNOU book | Current limit (2021 Rules — addition) | Headed by |
 |---|---|---|---|
-| **District Commission** | President (a district judge or one qualified to be) + at least 2 members (at least one woman) | Up to **₹50 lakh** | Original; review of its own orders |
-| **State Commission** | President (a former High Court judge) + at least 4 members | **₹50 lakh – ₹2 crore** | Original, appeal from District, revision, review |
-| **National Commission** | President (a former Supreme Court judge) + at least 4 members | **Above ₹2 crore** | Original, appeal, revision, review; appeals against CCPA orders |
+| District | Up to ₹1 crore | Up to ₹50 lakh | District Judge level |
+| State | ₹1 crore to ₹10 crore | Above ₹50 lakh to ₹2 crore | High Court Judge level |
+| National | Above ₹10 crore | Above ₹2 crore | Supreme Court Judge level |
 
-- The Act originally fixed the limits at ₹1 crore and ₹10 crore. The **Consumer Protection (Jurisdiction) Rules, 2021** revised them to the figures shown above, based on the value of the consideration paid.
-- Appeals from the National Commission lie to the **Supreme Court.**
-- The Commissions have the powers of a civil court. Non-compliance with their orders is punishable with up to 3 years' imprisonment.
-- Complaints can be filed **where the complainant resides**, and **online** (e-Daakhil).
-- Time limits: complaints are decided within 3 months (5 months if testing is needed).
+*Table: Three-tier consumer commissions (draw this in the exam)*
 
-**4. Consumer Mediation Cells** (Sections 74–81)
-- Attached to each Commission. Disputes are referred to mediation with the parties' consent. A settlement recorded by the Commission is final, with no appeal.
+A party can appeal from the District to the State Commission, then to the National Commission and the Supreme Court. A consumer can now file the complaint where he lives or works.
 
-**Conclusion.** Consumer protection in India has evolved from scattered laws to a dedicated, modern framework. Through its regulator, three-tier commissions, mediation and product-liability provisions, the 2019 Act offers faster and more effective justice, especially in the digital marketplace.
+#### 4. Mediation Cells (Sections 74 to 81)
 
-Source: Block 6, Unit 14 – Consumer Protection Law (14.2 Evolution; 14.3 Consumer Authorities; 14.6 Powers of CCPA; 14.11–14.12)
+They are attached to every commission. In **mediation** (तटस्थ व्यक्तीच्या मदतीने समजुतीने वाद मिटवणे), both sides reach a settlement by agreement. This saves time and money.
 
----
+### Example
+
+*(hypothetical)* Kavita in Latur buys a refrigerator online for ₹30,000. It stops working in a week and the seller refuses to help. She files a complaint in the District Commission in Latur itself. If the same brand cheats thousands of buyers, the CCPA can order a recall for all of them.
+
+### Conclusion
+
+Consumer protection has moved from scattered laws to a strong system. One body advises, one regulates, one decides and one settles. The law now works only if consumers know their rights and use them.
+
+> **मराठीत समजून घ्या:** पूर्वी दुकानदाराने खराब माल दिला तर ग्राहकाला न्यायालयाच्या अनेक फेऱ्या माराव्या लागत. आता जिल्ह्यातच तक्रार करता येते, आणि तीही स्वतःच्या राहत्या ठिकाणी. एका ग्राहकाचा वाद असेल तर आयोग निकाल देतो. पण एकच खोटी जाहिरात लाखो लोकांना फसवत असेल, तर सर्वांच्या वतीने केंद्रीय प्राधिकरण कारवाई करते. दोघांनी बसून वाद मिटवायचा असेल तर मध्यस्थी कक्ष मदत करतो. परिषद मात्र फक्त सरकारला सल्ला देते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - उत्क्रांतीसाठी 1962, 1985, 1986 आणि 2019 ही वर्षे क्रमाने लिहा. पुस्तकात 1952 छापले आहे; बरोबर वर्ष 1962 आहे.
+> - आयोगांच्या मर्यादा लिहिताना पुस्तकातील आकडे आधी, नंतर आजचे आकडे एका ओळीत लिहा.
+> - CCPA आणि Commission यांची गल्लत करू नका: पहिली संस्था सर्व ग्राहकांसाठी, दुसरी एका तक्रारीसाठी.
+
+*📘 Source: Block 6, Unit 14 "Consumer Protection Law" — §14.2–14.3, §14.6, §14.11*

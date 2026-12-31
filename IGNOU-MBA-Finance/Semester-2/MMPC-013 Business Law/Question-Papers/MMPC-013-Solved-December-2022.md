@@ -1,652 +1,645 @@
-# MMPC-013: Business Law — Term-End Examination, December 2022 (Solved)
+# MMPC-013: Business Law — Solved Paper, December 2022
 
-| Item | Details |
-|---|---|
-| Course | MMPC-013: Business Law (MBA / MBA (B&F)) |
-| Term | December 2022 |
-| Time / Max. Marks | 3 hours / 100 (weightage 70%) |
-| Instructions | Answer any **five** questions. All questions carry equal marks (20 each). |
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
 
-> All eight questions are answered for practice; in the exam, answer any five. Write in your own words.
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
----
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Business law: meaning, significance, sources | 1 | Theory | 9 of 9 (sources: 3 of 9) |
+| Q2 | Partnership: rights and duties of a partner | 3 | Theory | 2 of 9 |
+| Q3 | Documents of a company: MoA, AoA, prospectus | 4 | Theory | 2 of 9 |
+| Q4 | Essentials of a valid contract; free consent | 5 | Theory | 5 of 9 |
+| Q5 | Banks: need for regulation and its evolution | 7 | Theory | 3 of 9 (evolution: 2 of 9) |
+| Q6 | Intellectual property, patents, copyright | 10 | Theory | 5 of 9 |
+| Q7 | Right to privacy and data protection | 11 | Theory | 5 of 9 |
+| Q8 | Environment: judicial forums, corporate liability | 12 | Theory | 6 of 9 (forums: 3 of 9) |
 
-## Q1. What do you mean by 'Business Law'? How is it significant to Business? What are the sources of Business Law?
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper.*
 
-**Meaning.** Business law is the body of legal rules governing the formation, operation, financing and closure of businesses, and their relations with the State, consumers, employees and other businesses.
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच निवडा. मग प्रत्येक उत्तराला ३४ मिनिटे द्या: १० + ५ × ३४ = १८० मिनिटे. Q1, Q4 आणि Q8 यांचे विषय इतर पेपरमध्येही वारंवार आले आहेत, म्हणून ते आधी पाहा. कलम क्रमांक नीट आठवत असतील तर Q2 आणि Q3 निवडा. क्रमांक आठवत नसेल तर चुकीचा लिहू नका; फक्त नियम लिहा.
 
-**Significance**
-1. **Orderly conduct of business.** It promotes the orderly treatment of business affairs and regulates commercial activities according to established law.
-2. **Dispute settlement.** It provides mechanisms (courts, tribunals, arbitration and mediation) for settling disputes fairly and amicably.
-3. **Wealth creation.** It is the part of the legal system most fundamental to national wealth creation. It sets the rules for successful relationships between the government, businesses and the public.
-4. **Responsible dealings.** It creates an environment for responsible, peaceful dealings among enterprises and safeguards **employees' rights.**
-5. **Response to a dynamic environment.** Technology, globalisation and digital markets require constantly updated laws.
-6. **Managerial relevance.** Every functional area (finance, marketing, HR, operations) involves legal compliance and legal risk.
+## Q1. What do you mean by 'Business Law'? How is it significant to Business? What are the sources of Business Law? (व्यवसायाचे कायदे म्हणजे काय, ते का हवेत आणि कुठून येतात) [20 marks]
 
-**Sources of business law**
+> **In short:** Business law is the set of rules for business dealings. It keeps business orderly and fair, and it comes from six main sources.
 
-**1. The Constitution** (the supreme law)
-- **Article 19(1)(g):** the right to carry on any trade or business, subject to reasonable restrictions.
-- **Articles 301–302:** freedom of trade, commerce and intercourse throughout India, with Parliament's power to impose restrictions in the public interest.
-- **Articles 38–39 (DPSP):** prevent concentration of wealth. These led to the Mahalanobis and Monopolies Inquiry Committees, and then to the MRTP Act, 1969 and, later, competition law.
+### Introduction
 
-**2. Statutes (legislation)**
-- Acts of Parliament and the State legislatures, e.g., the Contract, Companies, Competition and Consumer Protection Acts.
-- **Delegated or subordinate legislation:** rules, regulations and notifications by the executive and regulators (SEBI, RBI, MCA).
+Every business deal touches the law. A firm signs contracts, takes loans, hires workers, pays taxes and sells to consumers. Each step gives it some rights and some duties. Business law tells what these are.
 
-**3. Case law (judicial precedents)**
-- Judges interpret statutes. The *ratio decidendi* of higher courts binds lower courts, giving stability and predictability.
-- *Examples:* *Mohori Bibee* (minor's agreement void); *Salomon v. Salomon* (separate legal entity); *M.C. Mehta* (absolute liability).
+### Meaning of business law (व्यवसायाला लागू होणारे नियम)
 
-**4. Custom and usage**
-- Long, consistent, general practices accepted as binding.
-- The Contract Act preserves "any usage or custom of trade". The Negotiable Instruments Act preserves local usages for instruments in oriental languages, such as **hundis.**
+**Business law** (व्यापार व उद्योगाला लागू होणारे कायदे) is the branch of law that governs the relations between companies, enterprises and individuals in commercial matters. It is also called commercial law or mercantile law. It decides the rights, duties and liabilities of the people who take part in a business deal.
 
-**5. Treaties and international conventions**
-- *Pacta sunt servanda:* treaties bind the parties.
-- *Examples:* WTO/TRIPS (which shaped Indian IP law), the **CISG** for international sales, bilateral investment treaties, and the UNCITRAL model laws (the basis of the Arbitration Act).
+It does two main jobs:
 
-**6. Government policies**
-- Laws follow policy. *Examples:*
-  - "ease of doing business" reforms, such as the Commercial Courts Act and the IBC;
-  - the 1991 LPG reforms (MRTP to Competition Act; FERA to FEMA);
-  - MSME financing policies;
-  - e-commerce and FDI policy.
+1. It keeps business affairs orderly.
+2. It settles genuine disputes in a just manner.
 
-**7. English mercantile law and principles of equity** (historical source)
-- Indian commercial statutes were modelled on English law. Courts apply "justice, equity and good conscience" where the law is silent.
+It is not one single Act. It includes the Indian Contract Act, 1872, the Indian Partnership Act, 1932, the Companies Act, 2013, the Competition Act, 2002 and many more.
 
-**Conclusion.** Business law has a wide scope that touches every stage of business. It draws on several sources, with the Constitution at the top, statutes and precedents at the core, and custom, treaties and policy shaping it further.
+### Significance of business law (व्यवसायाला कायदा का हवा)
 
-Source: Block 1, Unit 1 – Introduction to Business Law (1.2 Meaning; 1.4 Significance; 1.8 Sources of Business Law)
+1. **Clear rules of conduct.** The government, businesses and the public know what behaviour is expected from them. This keeps their relations smooth.
+2. **Peaceful settlement of disputes.** Courts, tribunals and arbitration settle quarrels without force.
+3. **Creation of national wealth** (देशाची संपत्ती वाढण्याचा पाया). People invest money only when their rights are safe.
+4. **Protection of employees.** The law protects wages, safety and social security. Treated fairly, workers give better results.
+5. **Responsible dealings.** Firms deal with each other with more trust, because a broken promise has legal results.
+6. **Response to change.** Business keeps changing. New laws answer new problems such as online fraud.
 
----
+A manager also needs this knowledge for daily work. Contract, company, tax and labour law touch every department, so one law alone is not enough.
 
-## Q2. What is 'Partnership'? Discuss the rights and duties of a partner.
+### Sources of business law (हे कायदे कुठून तयार होतात)
 
-**Who is a partner?** Section 4 of the Indian Partnership Act, 1932 defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all". The persons who enter into this relation are individually called **partners** and collectively a **firm**. The name under which they do business is the **firm name**.
+```mermaid
+flowchart TD
+    S["Sources of business law"] --> A["Constitution"]
+    S --> B["Statutes"]
+    S --> C["Cases"]
+    S --> D["Custom"]
+    S --> E["Treaties"]
+    S --> F["Government policies"]
+```
 
-A partner is therefore a person who:
-1. has **agreed** (by contract, oral or written, not by status) to be in partnership;
-2. **shares the profits** of the business;
-3. carries on the business, or has it carried on by others, **as principal and as agent** of the others (**mutual agency**, the true test, *Cox v. Hickman*).
+*Figure: Six sources of business law (draw this in the exam)*
 
-Partners may be active, sleeping, nominal, by estoppel, or partners in profits only. A **minor** cannot be a full partner but may be admitted to the **benefits** of partnership with the consent of all partners (Section 30).
+1. **Constitution** (सगळ्या कायद्यांच्या वरचा कायदा). It is the supreme law of the land. Every other law must agree with it. Article 19(1)(g) gives citizens the right to carry on any trade or business, with reasonable restrictions. Article 301 makes trade free throughout India. Article 39 asks the State to stop the concentration of wealth. This idea later led to the MRTP Act, 1969 and to competition law.
+2. **Statutes** (संसद किंवा विधानसभेने केलेले लेखी कायदे). These are written laws passed by Parliament and the State legislatures. They are the most common source. Parliament also lets the government and regulators make detailed rules. Such rules are called **delegated legislation** (कायद्याखाली सरकार किंवा संस्थेने केलेले नियम).
+3. **Cases.** Judges explain the meaning of a law. The legal reason behind a judgment is the **ratio decidendi** (निकाल ज्या कायदेशीर कारणावर उभा आहे ते). Older decisions become **precedents** (पुढच्या तशाच खटल्यात पाळायचे जुने निकाल). In *Mohori Bibee v. Dharmodas Ghose* (1903), the Privy Council held that a minor's agreement is void. Courts still follow this rule.
+4. **Custom** (वर्षानुवर्षे पाळल्याने नियम बनलेली प्रथा). A trade practice that is old, regular and accepted as binding can become law. For example, the Negotiable Instruments Act does not disturb the local customs about **hundis** (व्यापाऱ्यांची जुनी लेखी पैसे-चिठ्ठी).
+5. **Treaties** (देशांनी एकमेकांशी केलेले करार). They are the main source of international business law. They may be bilateral (two countries) or multilateral (many countries), such as the WTO agreements.
+6. **Government policies.** New policies bring new laws. The policy of ease of doing business led to the Commercial Courts Act, 2015.
 
-Mutual rights and duties are governed first by the **partnership deed**. Where the deed is silent, **Sections 9–17** apply. The rules below apply "unless otherwise agreed".
+### Example
 
-### Rights of a partner
+*(hypothetical)* A grape exporter in Nashik sells to a buyer in Dubai. His contract is under the Contract Act (statute). His freedom to trade comes from Article 19(1)(g) (Constitution). A trade agreement between the two countries may lower the customs duty (treaty). So one sale uses several sources of law.
 
-**(A) In the normal course**
+### Conclusion
 
-| Right | Section | Explanation |
+Business law gives certainty and fairness to business. The Constitution stands at the top. Statutes and cases form the main body, while custom, treaties and policies add to it. A manager who knows these sources can avoid costly mistakes.
+
+> **मराठीत समजून घ्या:** आठवडी बाजारात जागा, वजन-माप आणि पैसे देण्याचे काही नियम ठरलेले असतात. म्हणूनच अनोळखी माणसेही एकमेकांशी निर्धास्त व्यवहार करतात. यांतले काही नियम ग्रामपंचायतीने लिहून दिलेले असतात, काही जुन्या प्रथेतून आलेले असतात, तर काही एखाद्या भांडणाच्या निकालातून ठरलेले असतात. व्यवसायाचे कायदेही असेच वेगवेगळ्या ठिकाणांहून येतात. राज्यघटना मात्र सर्वांत वर असते; तिच्याविरुद्ध कोणताही नियम टिकत नाही.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे तीन भाग आहेत: अर्थ, महत्त्व आणि स्रोत. स्रोतांना सर्वांत जास्त जागा द्या.
+> - सहा स्रोतांची आकृती काढा. प्रत्येक स्रोतापुढे एक कायदा, कलम किंवा खटला लिहा.
+> - "Sources" ऐवजी फक्त कायद्यांची यादी लिहिणे ही नेहमीची चूक आहे.
+
+*📘 Source: Block 1, Unit 1 "Introduction to Business Law" — §1.2, §1.4, §1.8*
+
+## Q2. What is 'Partnership'? Discuss the rights and duties of a partner. (भागीदारी म्हणजे काय, भागीदाराला काय मिळते आणि काय पाळावे लागते) [20 marks]
+
+> **In short:** Partnership is an agreement to share the profits of a business run by all or any for all. Each partner gets rights and owes good faith.
+
+### Introduction
+
+A small business often needs more money and skill than one person has. So two or more persons join together. The Indian Partnership Act, 1932 governs their relation.
+
+### Meaning of partnership (भागीदारी कशाला म्हणतात)
+
+**Section 4** defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all". Each person is called a **partner** and all of them together are called a **firm** (सगळ्या भागीदारांना मिळून दिलेले नाव).
+
+So a partnership has these main points:
+
+- two or more persons;
+- an agreement, oral or written;
+- a lawful business;
+- sharing of profits; and
+- **mutual agency** (प्रत्येक भागीदार दुसऱ्याच्या वतीने व्यवहार करतो), which is the true test.
+
+The **partnership deed** (भागीदारीच्या सगळ्या अटींचा लेखी करार) decides the rights and duties first. Where the deed is silent, Sections 9 to 17 apply.
+
+### Rights of a partner (भागीदाराला काय मिळते)
+
+| Right | Section | Meaning |
 |---|---|---|
-| Take part in conduct of business | 12(a) | Every partner may participate in management. |
-| Be consulted / express opinion | 12(c) | Ordinary matters are decided by majority; a **change in the nature of business needs the consent of all**. |
-| Access to books | 12(d) | Inspect and copy all books and accounts. Heirs or legal representatives of a deceased partner have the same right (12(e)). |
-| Share profits | 13(b) | **Equally**, unless agreed otherwise. Losses are also shared equally, irrespective of capital contributed. |
-| Interest on capital | 13(c) | Only if there is an agreement, practice or trade custom, and payable only out of profits. |
-| Interest on advances | 13(d) | On amounts beyond agreed capital: at the agreed rate, or **6% p.a.** if none is fixed. |
-| Indemnity | 13(e) | For expenses incurred and payments made in the ordinary and proper conduct of business, and in an emergency to protect the firm from loss, as a prudent person would. |
-| Use of partnership property | 15 | Joint owner. Property must be used exclusively for the firm. |
+| Take part in business | 12(a) | Every partner may join in management |
+| Be consulted | 12(c) | Ordinary matters go by majority; a change in the nature of business needs the consent of all |
+| See the books | 12(d) | Every partner may inspect and copy the firm's books |
+| Share profits | 13(b) | Equal shares, unless agreed otherwise |
+| Interest on capital | 13(c) | Only if agreed, and only out of profits |
+| Interest on loans to the firm | 13(d) | Agreed rate, or 6% per year |
+| Indemnity (धंद्यासाठी केलेला योग्य खर्च परत मिळणे) | 13(e) | The firm repays proper business expenses |
+| Use of firm property | 15 | Only for the business of the firm |
 
-**(B) In special circumstances**
-- **Act in an emergency** to protect the firm from loss (Section 21).
-- **Prevent the admission of a new partner.** Admission requires the consent of all partners (Section 31).
-- **Retire:** with the consent of all, as per the agreement, or by notice in a partnership at will (Section 32).
-- **Not to be expelled** by a majority, except in good faith under an express power in the contract (Section 33).
-- **Outgoing partner may carry on a competing business** (Section 36). However, unless otherwise agreed, they may not use the firm name, represent that they are carrying on the firm's business, or solicit the firm's customers.
-- **Share subsequent profits** (Section 37). If the continuing partners use the outgoing partner's share without settling accounts, the outgoing partner may claim either the profits attributable to that share or **interest at 6% p.a.**
+*Table: Rights of a partner in the normal course (draw this in the exam)*
 
-### Duties of a partner
+In special situations a partner also has these rights:
 
-Duties may come from the **contract** (express or implied by a course of dealing, consistent with the Act) or from the **Act**:
+1. **Emergency.** He may do any reasonable act to save the firm from loss (Section 21).
+2. **New partner.** He can stop the entry of a new partner, because the consent of all is needed (Section 31).
+3. **Retirement.** He may retire with the consent of all, as the deed allows, or by notice in a **partnership at will** (मुदत न ठरवलेली, नोटीस देऊन संपवता येणारी भागीदारी) (Section 32).
+4. **No unfair expulsion.** A majority cannot remove him, except in good faith and as the deed allows (Section 33).
+5. **After leaving.** He may start a competing business, but without using the firm's name (Section 36). If the others keep using his share, he may claim the profit on it or 6% interest (Section 37).
 
-1. **Good faith (Section 9).** Carry on business to the greatest common advantage, be just and faithful to each other, and render true accounts and full information. This is the foundation of the relationship (*uberrimae fidei*).
-2. **Indemnify for fraud (Section 10).** Make good any loss caused to the firm by one's own fraud in the conduct of business.
-3. **Diligence (Sections 12(b) and 13(a)).** Attend diligently to the business. There is **no right to remuneration** unless agreed.
-4. **Compensate for wilful neglect (Section 13(f)).** Compensate the firm for losses caused by wilful neglect.
-5. **Proper use of property (Section 15).** Use firm property exclusively for firm business.
-6. **Account for personal profits (Section 16(a)).** Any profit made from a firm transaction, or from the use of firm property, business connection or name, belongs to the firm (no secret profits).
-7. **Not to compete (Section 16(b)).** Profits from a competing business carried on without consent must be paid to the firm.
-8. **Act within authority.** Compensate co-partners for loss if acting beyond actual authority, unless they ratify the act.
-9. **Not to assign one's interest so as to make the assignee a partner (Section 29).** The transferee gets only a share of profits, and on dissolution a share of assets, without any right to interfere in management or inspect accounts.
+### Duties of a partner (भागीदाराने काय पाळायचे)
 
-**Relation to third parties.** Every partner is an **agent of the firm**: implied authority under Section 19. Partners are **jointly and severally liable** for acts of the firm (Section 25) and for wrongful acts of a co-partner in the ordinary course of business (Section 26).
+1. **Good faith** (व्यवहारात प्रामाणिक राहून काहीही न लपवणे), Section 9. He must be just and faithful to the others and give true accounts. This is the base of every partnership.
+2. **Pay for fraud**, Section 10. If his fraud causes a loss to the firm, he must make it good.
+3. **Work with care**, Sections 12(b) and 13(a). He must attend to the business carefully. He gets no salary unless it is agreed.
+4. **Pay for wilful neglect** (मुद्दाम केलेले दुर्लक्ष), Section 13(f). He must make good the loss caused by it.
+5. **No secret profit**, Section 16(a). Profit earned by using the firm's property, name or connections belongs to the firm.
+6. **No competing business**, Section 16(b). If he competes without consent, he must hand over that profit.
+7. **Stay within authority.** If he goes beyond his powers, he must pay for the loss, unless the others approve the act.
+8. **Not to transfer his place**, Section 29. A buyer of his share gets only the profits. He does not become a partner.
 
-**Conclusion.** The rights give each partner a voice and a fair share. The duties rest on mutual trust and good faith, the basis of every partnership.
+### Liability to outsiders
 
-Source: Block 2, Unit 3 – The Partnership Act, 1932 (3.2 Nature of Partnership; 3.4 Relation of Partners to One Another – 3.4.1 Rights, 3.4.2 Duties; 3.5 Relation to Third Parties)
+Every partner is an agent of the firm. All partners are **jointly and severally liable** (सगळे मिळून आणि प्रत्येक जण एकटाही पूर्ण देण्याला जबाबदार) for the acts of the firm (Section 25). Their private property can also be used to pay the firm's debts.
 
----
+### Example
 
-## Q3. Discuss the fundamental documents that are important in formation of a company and briefly explain the contents of these documents.
+*(hypothetical)* Ramesh puts ₹6 lakh and Suresh puts ₹2 lakh into a mobile shop. They sign no deed. The profit is ₹2 lakh. Each gets ₹1 lakh, because the Act gives equal shares. Later, Suresh sells phone covers from the shop and keeps that profit secretly. Under Section 16(a), he must give it to the firm.
 
-**Definition.** Section 2(20) of the Companies Act, 2013: "company" means a company incorporated under this Act or under any previous company law. In general terms (Lord Justice Lindley), a company is an association of many persons who contribute money or money's worth to a common stock and use it in a trade or business.
+### Conclusion
 
-**Main features:**
-- an incorporated association and a **separate legal entity** (*Salomon v. Salomon & Co.*, 1897);
-- **limited liability** of members;
-- **perpetual succession** ("members may come and go, but the company goes on forever");
-- a **common seal** (optional since 2015);
-- **transferable shares** (restricted in a private company);
-- **separate property;**
-- capacity to **sue and be sued** in its own name;
-- **separation of ownership and management:** the shareholders own the company and the Board manages it.
+The rights give each partner a voice and a fair share. The duties protect the trust between them. A clear written deed avoids most quarrels, because the Act only fills the gaps.
 
-A company is formed on the basis of **three principal documents**: the **Memorandum of Association**, the **Articles of Association** and the **Prospectus** (or a private-placement offer letter).
+> **मराठीत समजून घ्या:** दोन मित्र मिळून चहाचे दुकान चालवतात. दोघेही गल्ला आणि वही पाहू शकतात, दोघांचेही मत विचारात घेतले जाते आणि नफा वाटून घेतला जातो. हे झाले हक्क. पण एकाने शेजारीच गुपचूप दुसरे चहाचे दुकान काढले किंवा गल्ल्यातील पैसे लपवले, तर तो विश्वासघात होतो. कायदा अशा भागीदाराला तो नफा दुकानाला परत द्यायला लावतो. लेखी करार असेल तर आधी त्यातील अटी पाहिल्या जातात.
 
-### 1. Memorandum of Association (MoA)
+<!-- -->
 
-**Meaning.** Section 2(56) defines the MoA as the memorandum "as originally framed or as altered from time to time". It is the **charter or constitution** of the company. It defines the company's objects, powers and relations with outsiders, and is "the foundation on which the whole edifice of the company is built". An act beyond the MoA is **ultra vires and void** and cannot be ratified even by all the shareholders (*Ashbury Railway Carriage Co. v. Riche*, 1875). Forms are given in **Tables A–E of Schedule I** (Section 4):
-- **A:** limited by shares;
-- **B:** limited by guarantee without share capital;
-- **C:** limited by guarantee with share capital;
-- **D:** unlimited without share capital;
-- **E:** unlimited with share capital.
+> **परीक्षेत लिहिताना:**
+>
+> - कलम ४ ची व्याख्या जशीच्या तशी लिहा. मग हक्कांचा तक्ता काढा.
+> - 6% व्याज, समान नफा, कलम 9 आणि कलम 16 या गोष्टी विसरू नका.
+> - भांडवल जास्त म्हणून नफा जास्त, असे लिहू नका. करार नसेल तर नफा समान वाटला जातो.
 
-**Contents (compulsory clauses, Section 4)**
-1. **Name clause.**
-   - The name must end with "Limited" (public company) or "Private Limited" (private company). Section 8 companies are exempt.
-   - An OPC must show "One Person Company" below its name.
-   - If the company's activities change, the name must be changed to match within six months.
-2. **Registered office clause.** The State where the registered office is situated. The office must exist from the 15th day after incorporation.
-3. **Object clause.** The objects to be pursued, and matters considered necessary in furtherance of them. (Under the old form: main objects, incidental objects, and other objects.)
-4. **Liability clause.**
-   - Shares: liability limited to the amount unpaid on shares.
-   - Guarantee: the amount each member undertakes to contribute on winding up, while a member or within one year after ceasing to be one.
-5. **Capital clause.** Authorised capital and its division into shares of a fixed value. Each subscriber takes at least one share.
-6. **Association (subscription) clause.** The subscribers declare their wish to form the company. There must be at least **7 subscribers for a public company, 2 for a private company and 1 for an OPC**, and their signatures must be attested by a witness.
-7. **For an OPC:** the name of the **nominee** who becomes the member on the subscriber's death.
+*📘 Source: Block 2, Unit 3 "The Partnership Act, 1932" — §3.2, §3.4–3.5*
 
-**Alteration.** By special resolution (Section 13). Some changes also need Central Government, Registrar or Tribunal approval, e.g. shifting the registered office between States.
+## Q3. Discuss the fundamental documents that are important in formation of a company and briefly explain the contents of these documents. (कंपनी काढताना लागणारी तीन मूळ कागदपत्रे आणि त्यांत काय असते) [20 marks]
 
-### 2. Articles of Association (AoA)
+> **In short:** A company stands on three documents: the memorandum fixes its powers, the articles fix its internal rules, and the prospectus invites the public to invest.
 
-**Meaning.** Section 2(5) defines the AoA. It contains the **bye-laws for internal management**. It forms a **contract between the company and its members and among the members** (Section 10). It is **subordinate to the MoA** and the Act. Model forms are **Tables F–J of Schedule I**; a company may adopt them wholly or in part.
+### Introduction
 
-**Contents (Section 5)**
-- Regulations for management:
-  - share capital, calls, transfer, transmission and forfeiture of shares;
-  - general meetings and voting;
-  - the appointment, powers and remuneration of directors;
-  - borrowing powers;
-  - dividends and reserves;
-  - accounts and audit;
-  - the common seal;
-  - winding up.
-- Matters prescribed by the Rules, and any additional matters the company considers necessary.
-- **Entrenchment provisions.** Specified articles can be altered only under conditions stricter than a special resolution. They are allowed only on formation, or later by agreement of all members (private company) or by special resolution (public company), with notice to the Registrar.
+A company is created by law. So the law must know its name, purpose, capital and rules. The promoters write these in certain documents and file them with the **Registrar of Companies** (कंपन्यांची नोंदणी करणारा सरकारी अधिकारी). The Companies Act, 2013 speaks of three principal documents.
 
-**Alteration.** By special resolution (Section 14). The company cannot give up this power (*Andrews v. Gas Meter Co.*, 1897).
+```mermaid
+flowchart TD
+    D["Principal documents"] --> A["Memorandum: powers"]
+    D --> B["Articles: internal rules"]
+    D --> C["Prospectus: public offer"]
+```
 
-**Doctrines linked to these documents**
-- **Constructive notice:** outsiders are deemed to know the contents of the MoA and AoA, which are public documents.
-- **Indoor management** (*Royal British Bank v. Turquand*, 1856): outsiders acting in good faith may assume internal formalities were complied with.
+*Figure: Three principal documents of a company (draw this in the exam)*
 
-### 3. Prospectus
+### 1. Memorandum of Association (कंपनीचे नाव, उद्देश, भांडवल सांगणारे मूळ कागदपत्र)
 
-**Meaning (Section 2(70)).** "Any document described or issued as a prospectus", including a red herring prospectus (Section 32), shelf prospectus (Section 31), or any notice, circular, advertisement or other document **inviting offers from the public** for the subscription or purchase of securities.
+The memorandum (MoA) is defined in Section 2(56). It is the **charter** (कंपनीच्या अधिकारांचा मूळ दस्तऐवज) of the company. It fixes the limits of its powers and its relation with outsiders. An act beyond the MoA is **ultra vires** (कंपनीच्या अधिकाराबाहेरील, म्हणून रद्द ठरणारी कृती). It is void, and even all the members cannot approve it later. *Ashbury Railway Carriage and Iron Co. v. Riche* (1875) laid down this rule.
 
-**Purpose.** It is the basis of the investor's decision. It must give **true and full disclosure**, which is required by Section 26 and SEBI's ICDR Regulations.
+**Contents (Section 4):**
 
-**Contents include:**
-- company details and objects of the issue;
-- capital structure;
-- details of directors and promoters;
-- risk factors;
-- the opening and closing dates of the issue;
-- financial information;
-- the auditor's report;
-- material contracts;
-- litigation;
-- expert consents.
+1. **Name clause.** The name ends with "Limited" for a public company and "Private Limited" for a private company.
+2. **Registered office clause.** It names the State where the office will be.
+3. **Object clause.** It states the main objects and the matters needed for them.
+4. **Liability clause.** It says whether the members' liability is limited or not.
+5. **Capital clause.** It gives the **authorised capital** (कंपनी जास्तीत जास्त काढू शकते ते भांडवल) and its division into shares.
+6. **Subscription clause.** The first members agree to form the company and to take shares. At least 7 must sign for a public company, 2 for a private company and 1 for a One Person Company.
 
-**Liability for mis-statement:**
-- civil liability (Section 35);
-- criminal liability (Section 34, punishable as fraud under Section 447).
+The MoA follows Tables A to E of Schedule I. It can be altered under Section 13, usually by a special resolution.
 
-**Types:**
-- red herring;
-- shelf;
-- abridged (Section 33);
-- deemed prospectus (offer for sale, Section 25);
-- statement in lieu of prospectus (old law).
+### 2. Articles of Association (कंपनीचा रोजचा कारभार चालवण्याचे नियम)
 
-| Basis | MoA | AoA |
+The articles (AoA) are defined in Section 2(5). They are the rules for internal management, like the bye-laws of a housing society. They bind the company and its members as a contract. They cannot go against the MoA or the Act.
+
+**Contents (Section 5):**
+
+1. **Shares:** issue, calls, transfer and forfeiture.
+2. **Meetings:** notice, voting and general meetings.
+3. **Directors:** appointment, powers and pay.
+4. **Money matters:** borrowing, dividends, accounts and audit.
+5. **Entrenchment provisions** (बदलायला जास्त कठीण केलेले नियम): some clauses can be changed only by a stricter procedure.
+
+Model articles are given in Tables F to J of Schedule I. The company can alter its articles by a special resolution (Section 14).
+
+### 3. Prospectus (जनतेला शेअर घेण्याचे आमंत्रण देणारे कागदपत्र)
+
+Under Section 2(70), a prospectus is any document that invites offers from the public to subscribe for or buy the securities of a company. A company needs it only when it raises money from the public. It must be filed with the Registrar before issue. It is valid only if issued within 90 days of that filing.
+
+**Contents (Section 26):**
+
+1. Names of the company secretary, auditors, bankers and underwriters.
+2. Opening and closing dates of the issue.
+3. Capital structure and objects of the issue.
+4. Business, risk factors and litigation against the promoters.
+5. Details of the directors and their interests.
+6. Financial reports, as SEBI requires.
+
+A **misstatement** (खोटी किंवा दिशाभूल करणारी माहिती) brings criminal liability (Section 34) and civil liability (Section 35). The main types are red herring, shelf, abridged and deemed prospectus.
+
+### MoA and AoA compared
+
+| Basis | Memorandum | Articles |
 |---|---|---|
-| Nature | Charter; defines objects and powers | Bye-laws; internal management |
-| Relation | External (company and outsiders) | Internal (company and members) |
-| Status | Supreme; subordinate only to the Act | Subordinate to MoA |
-| Act beyond it | Ultra vires, void, cannot be ratified | Can be ratified by members if within the MoA |
-| Schedule I | Tables A–E | Tables F–J |
+| Nature | Charter of the company | Internal rules |
+| Relation | Company and outsiders | Company and its members |
+| Position | Above the articles | Below the memorandum |
+| Act beyond it | Void; cannot be approved | Members can approve it |
+| Alteration | Section 13 | Section 14 |
 
-**Conclusion.**
-- The MoA tells the world **what** the company may do.
-- The AoA governs **how** it will be managed internally.
-- The prospectus tells investors **why** they should invest, on the basis of full and true disclosure.
+*Table: Memorandum and articles compared*
 
-Source: Block 2, Unit 4 – The Companies Act, 2013 (4.1 Introduction; 4.2 Formation; 4.3 Principal Documents – 4.3.1 MoA, 4.3.2 AoA, 4.3.3 Prospectus)
+### Example
 
----
+*(hypothetical)* Three friends start "Sahyadri Foods Private Limited". The MoA says that the object is food processing. The AoA says that two directors must sign every cheque. If the company starts an airline, the act is ultra vires. If one director signs a cheque alone, only an internal rule is broken. It needs no prospectus, because a private company cannot invite the public.
 
-## Q4. What are the essentials of a valid contract? When is a consent of a party to the contract said to be free? Discuss.
+### Conclusion
 
-**Section 10:** "All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void."
+The memorandum tells what the company can do. The articles tell how it will work. The prospectus tells the public why and on what terms to invest. Clear and true documents protect members, creditors and investors.
 
-**Essentials of a valid contract**
+> **मराठीत समजून घ्या:** शाळा काढताना तीन कागद लागतात असे समजा. पहिल्या कागदावर शाळेचे नाव, गाव आणि उद्देश असतो; तो बाहेरच्या लोकांसाठी असतो. दुसऱ्यावर वेळ, सुट्ट्या आणि शिस्त यांचे आतले नियम असतात. तिसरा कागद म्हणजे लोकांकडून पैसे गोळा करण्यासाठी काढलेले खरे माहितीपत्रक. कंपनीचेही असेच असते. पहिल्या कागदाबाहेरचे काम केले तर ते रद्दच ठरते; दुसऱ्यातला नियम मोडला तर सदस्य ती चूक मान्य करू शकतात.
 
-1. **Proper offer and acceptance.**
-   - An offer must be definite and communicated.
-   - The acceptance must be **absolute and unqualified** (Section 7) and communicated.
-   - A counter-offer is a rejection.
-2. **Intention to create legal relations.** *Balfour v. Balfour* (1919): a domestic promise was not enforceable. Commercial agreements are presumed to be intended as binding.
-3. **Lawful consideration** (Section 2(d)). The promisor must receive something in return.
-   - It may move from the promisee or any other person, and may be past, present or future.
-   - It need not be adequate, but it must be real and lawful.
-   - Without consideration the agreement is **void** (Section 25), except for:
-     - a written, registered promise made out of natural love and affection;
-     - compensation for past voluntary services;
-     - a written promise to pay a time-barred debt.
-4. **Competent parties** (Section 11). The parties must have attained the age of majority (18), be of **sound mind** (Section 12), and not be disqualified by law (e.g., alien enemies, insolvents).
-   - **Minor's agreement: void ab initio** (*Mohori Bibee v. Dharmodas Ghose*, 1903).
-5. **Free consent** (Sections 13–22). Consent is not free if caused by:
-   - **coercion** (Section 15);
-   - **undue influence** (Section 16);
-   - **fraud** (Section 17);
-   - **misrepresentation** (Section 18);
-   - **mistake** (Sections 20–22).
-   
-   The first four make the contract **voidable**. A **bilateral mistake of fact** makes it **void.**
-6. **Lawful object** (Section 23). The object or consideration must not be:
-   - forbidden by law;
-   - one that defeats the law;
-   - fraudulent;
-   - injurious to person or property;
-   - immoral;
-   - opposed to public policy.
-7. **Not expressly declared void** (Sections 24–30). These include agreements:
-   - in restraint of marriage (Section 26);
-   - in restraint of trade (Section 27, subject to the exception for the sale of goodwill);
-   - in restraint of legal proceedings (Section 28);
-   - that are uncertain (Section 29);
-   - by way of wager (Section 30).
-8. **Certainty of meaning** (Section 29). The terms must be certain or capable of being made certain.
-9. **Possibility of performance** (Section 56). An agreement to do an impossible act is void. Supervening impossibility frustrates the contract.
-10. **Legal formalities.** Writing, registration or stamping where required. *Examples:* a gift of immovable property; a lease of over one year; an arbitration agreement.
+<!-- -->
 
-### When is consent said to be free?
+> **परीक्षेत लिहिताना:**
+>
+> - MoA चे सहा clauses क्रमाने लिहा. "Contents" हा शब्द प्रश्नात आहे, म्हणून प्रत्येक कागदपत्रातील मजकूर सांगा.
+> - Ashbury खटला आणि ultra vires हा शब्द विसरू नका.
+> - MoA आणि AoA यांतील फरकाचा तक्ता काढा. Prospectus खासगी कंपनीला लागतो असे लिहू नका.
 
-**Consent (Section 13).** Two or more persons consent when they **agree upon the same thing in the same sense** (*consensus ad idem*). If there is no such identity of minds, for example when the parties mean different things, there is no consent at all and the agreement is void.
+*📘 Source: Block 2, Unit 4 "The Companies Act, 2013" — §4.2–4.3*
 
-**Free consent (Section 14).** Consent is **free** when it is **not caused by**:
-1. coercion (Section 15);
-2. undue influence (Section 16);
-3. fraud (Section 17);
-4. misrepresentation (Section 18); or
-5. mistake, subject to Sections 20, 21 and 22.
+## Q4. What are the essentials of a valid contract? When is a consent of a party to the contract said to be free? Discuss. (करार टिकण्याच्या अटी आणि होकार "स्वतःच्या मनाने" कधी मानतात) [20 marks]
 
-Consent is "caused by" one of these only when the person **would not have consented without it**.
+> **In short:** A valid contract needs all the conditions of Section 10. Consent is free when no coercion, undue influence, fraud, misrepresentation or mistake caused it.
 
-**1. Coercion (Section 15).** This means committing or threatening to commit any act forbidden by the **Indian Penal Code** (now the Bharatiya Nyaya Sanhita), or unlawfully detaining or threatening to detain property, to make a person enter an agreement. It is immaterial whether the IPC is in force where the coercion takes place. Coercion can come from anyone, even a stranger, and can be directed against anyone. *Example:* *Chikham Amiraju v. Chikham Seshamma*: a threat of suicide was held to be coercion. **Effect:** voidable at the option of the coerced party (Section 19). Anything received must be repaid (Section 72).
+### Introduction
 
-**2. Undue influence (Section 16).** One party is in a position to **dominate the will** of the other and uses it to obtain an **unfair advantage**. Domination is presumed where there is:
-- real or apparent authority (employer–employee);
-- a fiduciary relationship (doctor–patient, solicitor–client, guardian–ward, spiritual adviser–devotee); or
-- mental incapacity through age, illness or distress.
+A **contract** (कायद्याने पाळावाच लागणारा समझोता) is "an agreement enforceable by law", says Section 2(h) of the Indian Contract Act, 1872. So every contract is an agreement, but every agreement is not a contract. Section 10 gives the conditions that turn an agreement into a contract.
 
-If the transaction appears **unconscionable**, the **burden of proof** shifts to the dominant party. *Example:* *Mannu Singh v. Umadat Pande*: a gift of property to a spiritual guru. **Effect:** voidable (Section 19A). The court may set the contract aside absolutely or on terms.
+### Essentials of a valid contract (करार टिकण्यासाठी लागणाऱ्या अटी)
 
-**3. Fraud (Section 17).** Acts done **with intent to deceive** or induce a party to contract:
-- a false suggestion of fact by one who does not believe it true;
-- **active concealment** of a fact;
-- a promise made without intention of performing it;
-- any other deceitful act, or any act the law declares fraudulent.
+1. **Offer and acceptance.** One party makes a clear offer. The other accepts it fully, without changing its terms. A changed acceptance is only a new offer.
+2. **Intention to create legal relations** (कायद्याने बांधून घेण्याचा हेतू). A family promise is usually not a contract, as in *Balfour v. Balfour* (1919).
+3. **Lawful consideration** (वचनाच्या बदल्यात मिळणारी किंमत), Section 2(d). Each side must give or promise something. Without it an agreement is generally void (Section 25).
+4. **Capacity**, Section 11. The person must be 18 or above, of sound mind and not disqualified by law. A minor's agreement is **void ab initio** (सुरुवातीपासूनच कायद्यात अस्तित्व नसलेला), as held in *Mohori Bibee v. Dharmodas Ghose* (1903).
+5. **Free consent**, Sections 13 to 22. It is explained below.
+6. **Lawful object**, Section 23. The purpose must not be illegal, immoral or against public policy.
+7. **Not declared void**, for example agreements in restraint of trade (Section 27) or by way of wager (Section 30).
+8. **Certain terms and possible performance**, Sections 29 and 56.
+9. **Legal formalities**, such as writing, stamp or registration, where some law asks for them.
 
-Mere silence is not fraud, **unless** there is a duty to speak (e.g., insurance contracts are *uberrimae fidei*) or silence is itself equivalent to speech. **Effect:** voidable, plus **damages**. If the party could have discovered the truth with ordinary diligence, the contract is not voidable (exception to Section 19).
+### When is consent free? (होकार मोकळा कधी मानतात)
 
-**4. Misrepresentation (Section 18).** A false statement made **innocently**, without intent to deceive, believing it to be true. It includes a breach of duty that gives an advantage without intent to deceive, and causing a party, however innocently, to make a mistake about the subject matter. **Effect:** voidable, or the party may insist on being put in the position as if the statement were true. There are no damages as for fraud.
+**Consent** (दोघांनीही एकच गोष्ट एकाच अर्थाने मान्य करणे) means that both parties agree upon the same thing in the same sense (Section 13). If they think of two different things, there is no agreement at all.
 
-**5. Mistake (Sections 20–22)**
-- **Bilateral mistake of fact** about a matter **essential** to the agreement: the agreement is **void** (Section 20). *Example:* *Couturier v. Hastie*: the goods (corn) had already perished before the sale, without either party knowing.
-- **Mistake of Indian law:** does not affect the contract, since ignorance of law is no excuse. A mistake of **foreign law** is treated as a mistake of fact (Section 21).
-- **Unilateral mistake:** the contract is **not voidable** merely because one party was mistaken (Section 22). The exceptions are mistakes as to the **identity of the party** or the **nature of the document** (*non est factum*).
+Under Section 14, consent is **free** when it is not caused by any of the five factors below. The factor must be the real cause: without it, the party would not have agreed.
 
-**Summary**
+```mermaid
+flowchart TD
+    F["Consent is NOT free if caused by"] --> A["Coercion: s.15"]
+    F --> B["Undue influence: s.16"]
+    F --> C["Fraud: s.17"]
+    F --> D["Misrepresentation: s.18"]
+    F --> E["Mistake: s.20 to 22"]
+```
 
-| Factor | Section | Element | Effect |
-|---|---|---|---|
-| Coercion | 15 | Act forbidden by IPC; unlawful detention of property | Voidable (Section 19) |
-| Undue influence | 16 | Domination of will + unfair advantage | Voidable (Section 19A) |
-| Fraud | 17 | Intentional deception | Voidable + damages |
-| Misrepresentation | 18 | Innocent false statement | Voidable |
-| Mistake of fact (bilateral) | 20 | Both parties mistaken on an essential fact | Void |
+*Figure: Five factors that spoil free consent (draw this in the exam)*
 
-**Conclusion.** A contract is valid only if the parties' agreement is a true, free and informed meeting of minds. Where consent is obtained by pressure or deception, the law lets the aggrieved party avoid the contract, and in some cases claim damages.
+1. **Coercion** (धमकी किंवा बेकायदेशीर कृतीने मिळवलेला होकार). A person commits or threatens an act forbidden by the Indian Penal Code, or unlawfully holds property. Example: A threatens to beat B's son unless B sells his land. (The Bharatiya Nyaya Sanhita, 2023 has replaced the Penal Code: not in the IGNOU book — addition.)
+2. **Undue influence** (वरचढ स्थानाचा फायदा घेऊन मिळवलेला होकार). One party can dominate the will of the other and takes an unfair advantage. Example: a guru persuades an old disciple to gift him her house. The stronger party must prove that he was fair.
+3. **Fraud** (माहीत असून खोटे सांगून फसवणे). A party tells a lie or hides a fact on purpose. Example: a seller paints over the wounds of a horse. Mere silence is not fraud, unless there is a duty to speak.
+4. **Misrepresentation** (खरे समजून अजाणता दिलेली चुकीची माहिती). The statement is false, but the speaker honestly believes it. Example: a farmer wrongly but honestly states the yield of his field.
+5. **Mistake.** If both parties are wrong about an essential fact, the agreement is void (Section 20). If only one party is wrong, the contract stays valid (Section 22).
 
-Source: Block 3, Unit 5 – General Principles of Contracts (5.5 Essentials of Valid Contract – Free Consent, Sections 13–22 of the Indian Contract Act, 1872)
+### Effect of consent that is not free
 
----
+| Factor | Section | Effect |
+|---|---|---|
+| Coercion | 15 | Voidable (Section 19) |
+| Undue influence | 16 | Voidable (Section 19A) |
+| Fraud | 17 | Voidable, and damages can be claimed |
+| Misrepresentation | 18 | Voidable, no damages for fraud |
+| Mistake of both parties | 20 | Void |
 
-## Q5. What is the need for regulating Banks? Discuss the evolution of Banking regulation.
+*Table: Effect on the contract*
 
-**Need for regulating banks**
+**Voidable** (फसलेल्या बाजूला हवा तर रद्द करता येणारा) means that the affected party may cancel the contract or continue it.
 
-1. **Special role of banks.** Banks are custodians of the public's savings and run the **payment system** (cheques, transfers, UPI). People treat a bank balance "as good as money", but it is really a **debt** of the bank, repayable on demand.
-2. **Fragile business model.** Banks borrow **short-term** (demand deposits) and lend **long-term.** This **maturity mismatch** makes them vulnerable to **runs** if depositors lose confidence, even when the bank is solvent.
-3. **Contagion and systemic risk.** One bank failure can trigger panic and runs on other banks. Businesses that depend on the bank (for payments, overdrafts, guarantees) also fail. Isolated failures can snowball into crises, as in the **Great Depression (1929)** and the **Great Recession (2008).**
-4. **Money creation.** Through the money multiplier, banks create several times the base money. Failures shrink the money supply and hurt the real economy.
-5. **Protecting depositors.** Small depositors cannot monitor banks themselves. Deposit insurance is provided by the DICGC (now up to ₹5 lakh).
-6. **Public policy goals:** credit to priority sectors, financial inclusion, preventing money laundering (KYC/AML), and **monetary policy transmission.**
+### Example
 
-**Evolution of banking regulation**
+*(hypothetical)* Meena sells a scooter to Anil for ₹40,000. She knows that the engine is repaired but tells him that it is original. Anil agrees because of this lie. All other essentials are present, but his consent is not free. He can cancel the contract and claim damages.
 
-**1. Self-regulation through clearing houses.**
-- Banks in a locality met at clearing houses to settle cheques on a net basis. Membership required confidence in each member's solvency, which was an informal form of regulation.
-- Industry bodies later set standards that the courts came to recognise. In India, the IBA and the Banking Codes and Standards Board played this role.
+### Conclusion
 
-**2. Lender of last resort.**
-- Because even solvent banks could fail in a panic, a lender of last resort was needed.
-- The **Bank of England** took on this role in the late 19th century, and the **US Federal Reserve** was created in 1913.
-- In India, the **Reserve Bank of India was established in 1934** (operational from 1935, under the RBI Act, 1934). Banks wanting access to RBI support had to keep reserves with it and follow prudent practices (**scheduled banks**). This gave the RBI oversight of the system.
+A signature alone does not make a contract. All the essentials must be present, and both minds must meet freely. If force or deceit is used, the law lets the innocent party get out of the contract.
 
-**3. Statutory regulation.**
-- After the nationalisation of the RBI (1949), the **Banking Regulation Act, 1949** gave the RBI statutory powers over:
-  - licensing;
-  - management;
-  - capital;
-  - liquidity (CRR/SLR);
-  - lending;
-  - inspection;
-  - penalties.
-- The Government retained the power to give directions and to hear appeals.
+> **मराठीत समजून घ्या:** शेजाऱ्याने गाय विकत घ्यायला होकार दिला, पण तो होकार कसा मिळाला हे महत्त्वाचे असते. त्याला धमकावले, गाय आजारी असल्याचे लपवले किंवा त्याच्या अडचणीचा फायदा घेतला, तर तो होकार मोकळा नसतो. अशा वेळी शेजारी तो व्यवहार मोडू शकतो. पण सौदा ठरण्याआधीच गाय मेली होती आणि हे दोघांनाही माहीत नव्हते, तर तो करार मुळातच रद्द असतो. म्हणजे कधी करार रद्द असतो, तर कधी फक्त रद्द करता येतो.
 
-**4. Expansion of the RBI's reach**
-- **Public sector banks:** after the 1969 and 1980 nationalisations, the RBI exercises most of its powers over PSBs, except certain powers over their boards, which remain with the Government.
-- **Cooperative banks:** the **BR (Amendment) Act, 2020** brought urban and multi-state cooperative banks under the RBI's regulation nearly on par with commercial banks. State Registrars still have a role for state cooperatives.
-- **NABARD** regulates and supervises rural cooperative banks and RRBs.
+<!-- -->
 
-**5. International soft law**
-- The **Bank for International Settlements (BIS)**, after the **Herstatt crisis (1974)**, issued capital-adequacy norms through the Basel Committee: **Basel I (1988), Basel II and Basel III.** India implemented these through RBI guidelines (CRAR, capital conservation buffer, liquidity coverage ratio).
-- The **Financial Action Task Force (FATF)** recommendations led to India's PMLA, 2002 and the KYC norms.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी essentials थोडक्यात लिहा. निम्मी जागा free consent ला द्या, कारण तो प्रश्नाचा दुसरा भाग आहे.
+> - पाच घटक, त्यांची कलमे 15 ते 22 आणि परिणामांचा तक्ता नक्की लिहा.
+> - Fraud आणि misrepresentation यांतील फरक सांगा: पहिल्यात खोटे मुद्दाम बोललेले असते, दुसऱ्यात अजाणता.
 
-**6. Recent developments**
-- Prudential norms such as IRAC (1992, Narasimham Committee) and NPA recognition.
-- The Asset Quality Review (2015) and the IBC (2016).
-- The Prompt Corrective Action framework.
-- Digital-lending guidelines.
-- Rising focus on governance (board and CEO norms).
+*📘 Source: Block 3, Unit 5 "General Principles of Contracts" — §5.5*
 
-**Conclusion.** Because banks are fragile and systemically important, regulation evolved from informal clearing-house discipline, through the lender-of-last-resort role, to comprehensive statutory and international prudential frameworks, with the RBI at the centre.
+## Q5. What is the need for regulating Banks? Discuss the evolution of Banking regulation. (बँकांवर नियंत्रण का हवे आणि ते टप्प्याटप्प्याने कसे आले) [20 marks]
 
-Source: Block 4, Unit 7 – Banking and Other Allied Regulations (7.1 Introduction; 7.2 Evolution of Banking Regulation)
+> **In short:** Banks hold public money and can fail quickly, so they need strict control. Regulation grew from clearing houses to the RBI, the 1949 Act and Basel rules.
 
----
+### Introduction
 
-## Q6. Explain the justification for 'Intellectual Property' and discuss the basic aspects of patents and copyright.
+A bank is not like an ordinary shop. It works mostly with other people's money. If one bank fails, many families and firms suffer. So every country regulates banks more strictly than other businesses. In India, the Reserve Bank of India (RBI) does this work.
 
-**Meaning of intellectual property.** Intellectual property (IP) means creations of the mind: inventions, literary and artistic works, designs, and symbols, names and images used in commerce. **IP rights** are legal rights that give creators **exclusive control for a limited time** over the use and exploitation of their creations.
+### Need for regulating banks (बँक बुडाली तर सगळ्यांनाच फटका का बसतो)
 
-**Characteristics**
-- intangible;
-- territorial;
-- time-bound (except trademarks, which are renewable indefinitely);
-- assignable and licensable;
-- an exception to free competition, justified by public benefit.
+1. **Banks run the payment system.** People treat a bank balance as good as money. In law, it is only a debt which the bank must repay on demand. The whole system runs on trust. The law must protect that trust.
+2. **Fragile business model** (विश्वास गेला की लगेच कोसळणारी धंद्याची पद्धत). A bank takes deposits for a short time but gives loans for a long time. This gap is called **maturity mismatch** (ठेव लवकर परत द्यायची, कर्ज मात्र उशिरा परत येते).
+3. **Danger of a bank run** (घाबरून सगळ्या ठेवीदारांनी एकदम पैसे काढणे). If depositors lose confidence, even a healthy bank can fail.
+4. **Spread of failure.** Panic moves from one bank to others, and even sound banks may close. The Great Depression of 1929 and the Great Recession of 2008 showed this danger.
+5. **Loss to business.** Firms lose their payment service, overdraft and bank guarantees when their bank fails.
+6. **Fall in money supply** (देशात फिरणारा एकूण पैसा). Banks multiply money through lending. When banks fail, this money shrinks and trade slows down.
 
-**Main types**
-- patents;
-- copyright and related rights;
-- trademarks;
-- industrial designs;
-- geographical indications;
-- trade secrets;
-- semiconductor layout designs;
-- plant varieties.
+### Evolution of banking regulation (नियंत्रणाचे पाच टप्पे)
 
-India's laws comply with **TRIPS**: Patents Act 1970, Copyright Act 1957, Trade Marks Act 1999, Designs Act 2000 and GI Act 1999.
+```mermaid
+flowchart LR
+    A["Clearing houses"] --> B["Lender of last resort"]
+    B --> C["BR Act, 1949"]
+    C --> D["Shared regulators"]
+    D --> E["International rules"]
+```
 
-**Need to protect IP (justifications)**
-1. **Incentive / utilitarian theory.** Without protection, others could copy at near-zero cost (free-riding), and nobody would invest in costly R&D or creative work. Exclusive rights let creators recover their costs and earn returns.
-2. **Labour (Lockean) / natural-rights theory.** A person is entitled to the fruits of their intellectual labour.
-3. **Personality theory (Hegel).** Creative works express the creator's personality. This is the basis of **moral rights** such as attribution and integrity.
-4. **Disclosure bargain.** Patents require full public disclosure in return for limited protection. Knowledge thus enters the public domain and builds future innovation.
-5. **Consumer protection and fair competition.** Trademarks and GIs prevent confusion and passing off, so consumers know the source and quality of goods.
-6. **Economic development.** IP attracts FDI and technology transfer, supports start-ups, and creates tradable assets for licensing, valuation and finance.
-7. **Balance.** IP protection is limited in time and scope, with exceptions such as fair dealing and compulsory licensing (*Natco v. Bayer*, 2012). This balances creators' rights with public access, for example to medicines.
+*Figure: Five stages in the evolution of banking regulation (draw this in the exam)*
 
-Two important types, **patents** and **copyright**, are discussed in detail below.
+**1. Clearing houses: self-regulation.** Banks of one area met at a **clearing house** (बँका एकमेकांचे चेक मिटवतात ती जागा) and paid only the net amount. A cheque could bounce later. So every member had to be financially sound. Membership itself became an informal check on banks.
 
-### (a) Patent
+**2. Lender of last resort** (संकटात कोणीच कर्ज देत नाही तेव्हा बँकांना कर्ज देणारी संस्था). A panic can break even a well-run bank, and no ordinary lender will help it then. So a body was needed that could lend at such a time. The Bank of England played this role in the late 19th century. The US Federal Reserve came in the early 20th century. India set up the **RBI in 1934**. Banks that wanted its help had to keep a part of their deposits with it and work carefully.
 
-- **Meaning.** A patent is a **limited-term monopoly granted for an invention in exchange for public disclosure** of the invention. It is governed by the **Patents Act, 1970.** **Registration is mandatory.**
-- **Term: 20 years from the date of filing**, subject to annual renewal fees. During the term, others cannot make, use, sell, distribute or import the invention without consent. After expiry it enters the **public domain.**
-- **Subject matter:** products or processes.
-- **Criteria for patentability:**
-  1. **Novelty** (Section 2(1)(l)): not anticipated by publication or use anywhere in the world before the filing date. It is judged against a **single** prior-art reference; mosaicking is not permitted.
-  2. **Inventive step** (Section 2(1)(ja)): a technical advance or economic significance, or both, that is **non-obvious to a person skilled in the art.** This is the hardest test (*Biswanath Prasad Radhey Shyam v. Hindustan Metal Industries*: a mixed question of law and fact).
-  3. **Industrial application** (Section 2(1)(ac)): capable of being made or used in an industry.
-  4. **Not excluded** under **Section 3** or **Section 4.**
-     - Section 3 excludes, among other things, business methods, computer programs per se, traditional knowledge, and mere new forms of known substances without enhanced efficacy (Section 3(d)).
-     - Section 4 excludes atomic-energy inventions.
-- **Application contents:** title; a description that enables a person skilled in the art to work the invention; **claims** that define the legal boundaries.
-- **Procedure:** filing (provisional or complete) → publication → request for examination → examination → pre- or post-grant opposition → grant.
-- **Rights and safeguards:**
-  - exclusive rights, licensing and assignment;
-  - **compulsory licences** (Section 84; e.g., *Natco v. Bayer*, 2012);
-  - government use;
-  - revocation.
-- **Importance:** encourages R&D and investment, disseminates technical knowledge, and allows the commercialisation of innovation, e.g., in pharmaceuticals, electronics and engineering.
+**3. Statutory power.** Trust and contract alone were not enough. After the RBI was nationalised, the **Banking Regulation Act, 1949** gave it legal power over most banks. The central bank got this power because it already had the expertise and the lender's role. It now controls licences, management, capital, liquidity, lending, inspection and penalties. The Central Government kept the power to give directions and to hear appeals against many RBI decisions.
 
-### (b) Copyright
+**4. Shared regulators.**
 
-- **Meaning.** Copyright protects **original creative and artistic works**:
-  - literary works (including software);
-  - dramatic, musical and artistic works;
-  - cinematograph films;
-  - sound recordings.
-  
-  It is governed by the **Copyright Act, 1957.**
-- **Automatic protection.** Copyright arises **the moment a work is created.** Registration is optional, though it is useful evidence.
-- **Originality.** The work must originate from the author and show minimal creativity. In ***Eastern Book Company v. D.B. Modak* (2008)** the Supreme Court rejected the "sweat of the brow" test and adopted the **"skill and judgment"** test.
-- **Bundle of economic rights.** These vary by work. For literary works:
-  - reproduce;
-  - issue copies;
-  - perform or communicate to the public;
-  - make films or sound recordings;
-  - translate;
-  - adapt.
-  
-  For films: make copies, sell or rent, and communicate to the public.
-- **Moral rights (Section 57):** the **right of attribution** and the **right of integrity.** These continue even after the economic rights are assigned.
-- **Term:**
-  - literary, dramatic, musical and artistic works: **author's lifetime + 60 years** (counted from the year after death);
-  - photographs, films and sound recordings: **60 years from publication.**
-- **Infringement and exceptions.** Unauthorised reproduction is infringement. **Fair dealing** (Section 52) permits private use, research, criticism, review and news reporting, among other uses.
-- **Remedies:** civil (injunction, damages, accounts) and criminal (imprisonment and fine). Border measures are also available.
-- **Business relevance:** software firms, publishers, media and OTT platforms, and the music industry depend on copyright for licensing revenue.
+- NABARD also regulates agricultural cooperative banks and regional rural banks.
+- Urban cooperative banks came under stronger RBI control through a recent amendment. The State Registrar still has a role.
+- For public sector banks, the RBI has almost all the powers it has over private banks, except powers over their Board and officers.
 
-**Patent vs copyright**
+**5. International standards.**
+
+- After the Herstatt Bank failure in the mid-1970s, the **Bank for International Settlements (BIS)** framed capital rules. They are now known as the **Basel norms** (कर्जाच्या धोक्यानुसार बँकेने स्वतःचा किती पैसा ठेवायचा याचे जागतिक नियम).
+- The **Financial Action Task Force (FATF)** sets standards against money laundering.
+- The RBI also controls NBFCs under a 1997 amendment to the RBI Act. Otherwise risky lending would shift to these **shadow banks** (बँकेसारखे कर्ज देणारी, पण बँकेचे नियम नसलेली संस्था).
+
+### Example
+
+In March 2020, Yes Bank was in trouble. The RBI superseded its Board and appointed an Administrator. State Bank of India then invested under a rescue scheme. The aim was to protect depositors and stop panic. (not in the IGNOU book — addition)
+
+### Conclusion
+
+Banks need regulation because they run on public trust. Control began as an informal check among banks. It is now a full legal system with the RBI at the centre and world standards around it.
+
+> **मराठीत समजून घ्या:** गावातल्या भिशीत सगळे जण विश्वासाने पैसे ठेवतात. पैसे बुडाले अशी अफवा उठली की प्रत्येक जण लगेच आपले पैसे मागतो आणि भिशी मोडते. बँकेचेही तसेच असते, फक्त आकार फार मोठा असतो. बँकेने आपल्या ठेवी दुसऱ्यांना कर्ज म्हणून दिलेल्या असतात, त्यामुळे सगळ्यांना एकदम पैसे देता येत नाहीत. म्हणून कोणी बँक काढावी, किती रोख ठेवावी आणि कर्ज कसे द्यावे यावर रिझर्व्ह बँक लक्ष ठेवते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - उत्तराचे दोन समान भाग करा: गरज आणि उत्क्रांती.
+> - पाच टप्प्यांची आकृती काढा. 1934, 1949, BIS आणि FATF या गोष्टी विसरू नका.
+> - RBI ची स्थापना 1934 आणि Banking Regulation Act 1949; या दोन वर्षांची अदलाबदल करू नका.
+
+*📘 Source: Block 4, Unit 7 "Banking and Other Allied Regulations" — §7.1–7.2*
+
+## Q6. Explain the justification for 'Intellectual Property' and discuss the basic aspects of patents and copyright. (बुद्धीच्या निर्मितीला कायदेशीर हक्क का द्यायचा; पेटंट आणि कॉपीराइट) [20 marks]
+
+> **In short:** Creators need legal protection because copying is easy and cheap. Patents protect new inventions for 20 years; copyright protects original expression for a longer time.
+
+### Introduction
+
+**Intellectual property** (बुद्धीने केलेल्या निर्मितीवरील मालकी) has no single accepted definition. The World Intellectual Property Organization (WIPO) says that it means **creations of the mind**. These include inventions, literary and artistic works, designs, and the symbols, names and images used in commerce. The law gives the creator **exclusive rights** (फक्त मालकालाच वापरता येणारे हक्क) over them.
+
+### Justification for protecting intellectual property (निर्मात्याला हक्क देण्यामागची कारणे)
+
+The main argument is the **incentive theory** (फायदा मिळेल म्हणून लोक नवे शोध लावतात). Books, songs and software behave like public goods. They have two features:
+
+1. **Non-rivalrous use** (एकाने वापरले तरी दुसऱ्यासाठी कमी होत नाही). Thousands of people can read the same digital book together.
+2. **Non-excludability** (पैसे न देणाऱ्याला वापरापासून रोखणे कठीण). It is hard to stop people from copying a song or a file.
+
+So a creator spends years and money, but others copy the work at almost no cost. Then fewer people will create new things. The law solves this problem by giving the creator a right for a limited time.
+
+The protection must be balanced. Too little protection kills the incentive. Too much protection keeps knowledge away from the public. So the law fixes a **limited term** and allows some exceptions.
+
+Trade marks have another reason. They save the buyer's time in finding a trusted product, and they push the maker to keep up quality.
+
+### Patents (नव्या शोधावर २० वर्षांचा हक्क)
+
+A **patent** (शोध उघड करण्याच्या बदल्यात मिळणारा ठरावीक काळाचा हक्क) is a limited-term monopoly over an invention. In return, the inventor must tell the public how the invention works. The law is the **Patents Act, 1970**.
+
+- **Subject:** a new product or a new process.
+- **Registration:** compulsory. There is no patent without a grant.
+- **Application:** it has a title, a full description and the **claims** (शोधाची कायदेशीर सीमा ठरवणारी विधाने).
+- **Term:** 20 years from the date of filing (Section 53). After that, anyone may use the invention.
+- **Rights:** nobody may make, sell, distribute or use the invention without the owner's consent.
+
+An invention must pass three tests:
+
+1. **Novelty.** It was not published or used anywhere in the world before the filing date.
+2. **Inventive step** (त्या क्षेत्रातील तज्ज्ञालाही सहज न सुचणारी गोष्ट). It is not obvious to a person skilled in that field.
+3. **Industrial application.** It can be made or used in an industry.
+
+It must also not fall in the excluded list. Section 3 excludes, for example, business methods, computer programs as such and traditional knowledge. Section 4 excludes atomic energy inventions.
+
+### Copyright (लेखन, संगीत, चित्र, चित्रपट यांवरील निर्मात्याचा हक्क)
+
+**Copyright** protects creative works such as books, music, films, paintings and software. The law is the **Copyright Act, 1957**. It protects the expression of an idea, not the idea itself.
+
+- **Registration:** not needed. Protection starts as soon as the work is created.
+- **Originality.** The work must come from the author and show **skill and judgment**. The Supreme Court laid down this test in *Eastern Book Company v. D.B. Modak* (2008).
+- **Economic rights** (Section 14): to copy, publish, perform, translate and adapt the work, and to make a film of it.
+- **Moral rights** (हक्क विकला तरी निर्मात्याचे नाव व मान राहतो), Section 57: the author has the right to be named and to stop harmful changes.
+- **Term:** life of the author plus 60 years for books, music and art. For films, photographs and sound recordings it is 60 years from publication.
+- **Exceptions:** Section 52 allows **fair dealing** (अभ्यास, टीका अशा योग्य कारणासाठी परवानगीशिवाय वापर) and some educational uses.
+
+### Patent and copyright compared
+
 | Basis | Patent | Copyright |
 |---|---|---|
-| Protects | Inventions (ideas applied technically) | Expression of ideas, not the ideas themselves |
-| Registration | Mandatory | Not required |
-| Term | 20 years | Life + 60 years (generally) |
-| Test | Novelty, inventive step, industrial application | Originality |
+| Law | Patents Act, 1970 | Copyright Act, 1957 |
+| Protects | Inventions | Original expression |
+| Registration | Compulsory | Not needed |
+| Main test | New, inventive, useful in industry | Original: skill and judgment |
+| Term | 20 years from filing | Usually life + 60 years |
 
-Source: Block 5, Unit 10 – Intellectual Property Rights (10.2 Meaning of IP; 10.3 Justification for Protecting IP; 10.4.1 Patents; 10.4.2 Copyright)
+*Table: Patent and copyright compared (draw this in the exam)*
 
----
+### Example
 
-## Q7. Discuss the need for 'Right-to-Privacy' and 'Data Protection Laws'. Also describe the data protection framework in India.
+*(hypothetical)* A small firm in Nashik invents a low-cost solar dryer for grapes. It takes a patent on the dryer for 20 years. It also writes a user manual with drawings. Copyright protects the manual at once, without registration. A rival may write its own manual, but it cannot copy this one or make the same dryer.
 
-### Part A: Why the right to privacy is important
+### Conclusion
 
-1. **Dignity and autonomy.** Privacy protects the "inviolate personality". It covers the freedom to make personal choices (decisional privacy), control over one's body (bodily privacy) and one's home (spatial privacy). In 1890, Warren and Brandeis called it the "right to be let alone".
+Intellectual property law rewards the creator and also serves the public. Patents bring new technology into the open. Copyright encourages books, music and software. A limited term keeps a fair balance between the two sides.
 
-2. **Control of personal information.** Smartphones, social media, e-commerce, digital payments, Aadhaar-linked services, wearables and IoT produce huge volumes of personal data, which big data and AI analyse. Privacy now chiefly means **informational self-determination**: deciding who collects one's data, for what purpose, how long it is kept, and with whom it is shared.
+> **मराठीत समजून घ्या:** एका शेतकऱ्याने दहा वर्षे मेहनत करून कमी पाण्यात चालणारे यंत्र बनवले. शेजारच्या कारखान्याने ते पाहून लगेच तसेच यंत्र विकायला काढले, तर पुढच्या वेळी कोणीच मेहनत करणार नाही. म्हणून कायदा सांगतो: शोध सर्वांना उघड करून सांग, त्या बदल्यात वीस वर्षे तो फक्त तुझा. त्याच्याबद्दल लिहिलेले पुस्तक मात्र कॉपीराइटने जपले जाते. मुदत संपली की दोन्ही सर्वांसाठी खुले होतात.
 
-3. **Protection against harm.** Privacy guards against:
-   - data breaches, identity theft and financial fraud;
-   - profiling, discrimination and manipulation (micro-targeting);
-   - unwanted marketing;
-   - **surveillance** by the State and by corporations.
+<!-- -->
 
-4. **Protection of other freedoms.** Speech, association, religion and political choice cannot be exercised freely without privacy. Surveillance has a chilling effect on them.
+> **परीक्षेत लिहिताना:**
+>
+> - आधी incentive theory आणि public goods ची दोन वैशिष्ट्ये लिहा; हाच "justification" चा भाग आहे.
+> - पेटंटच्या तीन चाचण्या आणि कॉपीराइटचा Eastern Book Company खटला विसरू नका.
+> - पेटंटचा कालावधी अर्जाच्या तारखेपासून मोजतात, मंजुरीच्या तारखेपासून नाही.
 
-5. **Unequal bargaining power.** Users accept "take-it-or-leave-it" terms and in effect "pay" for free services with their data. The law must protect the weaker party.
+*📘 Source: Block 5, Unit 10 "Intellectual Property Rights" — §10.2–10.3, §10.4.1–10.4.2*
 
-6. **Trust in the digital economy.** Consumers adopt digital services only if they trust that their data is safe. Privacy protection therefore supports e-commerce, fintech and cross-border data trade (adequacy decisions under the GDPR).
+## Q7. Discuss the need for 'Right-to-Privacy' and 'Data Protection Laws'. Also describe the data protection framework in India. (खासगीपणाचा हक्क व माहिती जपणारा कायदा का हवा; भारतातील व्यवस्था) [20 marks]
 
-7. **Constitutional status.** In *Justice K.S. Puttaswamy v. Union of India* (2017), a **9-judge bench unanimously** held privacy to be a **fundamental right** under **Article 21** and Part III. It covers bodily, spatial, informational and decisional privacy. Restrictions must satisfy legality, a legitimate aim and **proportionality**. The Court also called for a data-protection law.
+> **In short:** Digital life exposes our personal data, so privacy needs legal protection. India moved from the IT Act to the Srikrishna report and then to the DPDP Act, 2023.
 
-**Why specific data-protection laws are needed.** Constitutional rights mainly bind the State, while much data is collected by private companies. Data is of two kinds:
-- **personal data**, which can identify an individual;
-- **non-personal data**, which is aggregated and anonymised.
+### Introduction
 
-Specific rules are needed for both private and public processing. Approaches differ:
-- the **EU** has the comprehensive **GDPR (2018)**, which replaced the 1995 Directive;
-- the **USA** takes a laissez-faire, sectoral approach;
-- **China** relies on sectoral laws and the Cybersecurity Law, 2017.
+Our phone knows where we go, what we buy and whom we call. Each small fact looks harmless. But when all the facts are joined, they show our whole life. So privacy has become a serious legal question.
 
-### Part B: Data protection framework in India
+### Need for the right to privacy (खासगीपणाचा हक्क का महत्त्वाचा)
 
-**1. Information Technology Act, 2000 (the base framework until 2023)**
-- **Section 43A:** a body corporate that negligently fails to maintain reasonable security practices for *sensitive personal data*, causing wrongful loss, must pay compensation.
-- **Section 72:** breach of confidentiality and privacy by persons who gained access under the Act.
-- **Section 72A:** disclosure of personal information in breach of a lawful contract, without consent. Punishable with up to 3 years' imprisonment and/or a fine of up to ₹5 lakh.
-- **Section 66E:** violation of bodily privacy (voyeurism). Section 69 allows lawful interception.
-- **SPDI Rules, 2011:** define sensitive personal data (passwords, financial, health and biometric information, sexual orientation, etc.). They require:
-  - a privacy policy;
-  - **written consent** for collection;
-  - purpose limitation;
-  - the right to review and correct data;
-  - limits on disclosure and transfer;
-  - a grievance officer;
-  - reasonable security practices (e.g., ISO 27001).
+Warren and Brandeis (1890) linked privacy with the "inviolate personality" of a person. Today it also means **informational privacy** (माझी माहिती कोणाकडे जावी यावर माझे नियंत्रण). It is important for these reasons:
 
-**2. Sectoral rules**
-- RBI rules on bank confidentiality, KYC, and payment data localisation (2018).
-- The Aadhaar Act, 2016 (as amended after the 2018 *Puttaswamy* Aadhaar judgment).
-- Telecom licence conditions.
-- Health-records guidelines.
-- The CERT-In directions (2022) on reporting cyber incidents.
+1. **Dignity** (माणूस म्हणून असलेला मान). A person must be free to make personal choices about body, home and family.
+2. **Protection from profiling.** Companies join small pieces of data and build a full picture of a person. This is called **aggregation** (तुकड्या-तुकड्यांची माहिती जोडून पूर्ण चित्र बनवणे).
+3. **Protection from watching.** Both the State and private companies can track people.
+4. **Weak consent.** Many apps say "accept our policy or do not use the service". This is not real consent.
 
-**3. Justice B.N. Srikrishna Committee (2017–18)**
-- **Basis:** a fiduciary relationship, with an individual as the **data principal** and an entity as the **data fiduciary**.
-- **Data categories:** personal data, sensitive personal data and critical personal data.
-- **Consent:** must be free, specific, clear, informed and capable of withdrawal.
-- **Obligations:** purpose limitation, storage limitation, notice and transparency.
-- **Rights:** confirmation, access, correction, portability, and the **right to be forgotten**.
-- **Regulator:** an independent **Data Protection Authority**, with significant data fiduciaries, audits and DPIAs.
-- **Localisation:** a serving copy of personal data to be kept in India; critical personal data to be processed only in India.
-- **Penalties and appeals:** penalties, plus an Appellate Tribunal.
+In *K.S. Puttaswamy v. Union of India* (2017), the Supreme Court held that privacy is a **fundamental right**. It is part of the right to life under Article 21. But it is not absolute. The State can limit it only if four tests are met: there is a law, the aim is legitimate, the action is linked to the aim, and it is **proportionate** (गरजेपेक्षा जास्त बंधन न घालणारे).
 
-**4. Personal Data Protection Bill, 2019.** Introduced in December 2019 and referred to a Joint Parliamentary Committee. Changes from the draft:
-- wider government exemptions;
-- a selection committee without a judicial member;
-- social-media intermediaries as significant data fiduciaries;
-- mirror copies needed only for sensitive data;
-- non-personal data brought in;
-- "privacy by design" policies.
+### Need for data protection laws (वेगळा कायदा का लागतो)
 
-It was **withdrawn in August 2022**.
+1. A fundamental right works mainly against the State. A separate law is needed to control private companies too.
+2. The IT Act covers mainly companies and "sensitive" data. It does not cover all personal data.
+3. **Personal data** (ज्यावरून ती व्यक्ती कोण हे कळते) is collected at a huge scale, and data breaches are rising.
+4. Other places already have models. The European Union has a full law, the GDPR. The USA leaves more to the market.
 
-**5. Digital Personal Data Protection Act, 2023 (current law)**
-- **Scope:** applies to digital personal data processed in India, and abroad if goods or services are offered to people in India.
-- **Grounds for processing:** **consent** (with notice), or "certain legitimate uses".
-- **Duties of data fiduciaries:**
-  - accuracy;
-  - reasonable security safeguards;
-  - **breach notification** to the Board and to affected persons;
-  - erasure once the purpose is served;
-  - a grievance mechanism;
-  - verifiable parental consent for children's data.
-- **Significant data fiduciaries** must have a Data Protection Officer, independent audits and DPIAs.
-- **Rights of data principals:** access to information, correction and erasure, grievance redress, and **nomination**. Principals also have duties.
-- **Consent managers** are registered with the Board.
-- **Cross-border transfer** is allowed except to countries the government restricts (a negative list).
-- **Data Protection Board of India** adjudicates. Penalties go up to **₹250 crore** per instance.
-- The Act **omits Section 43A** of the IT Act.
-- The **DPDP Rules were notified in November 2025**, with phased commencement.
+### Data protection framework in India (भारतात माहिती कशी जपली जाते)
 
-**Conclusion.** India has moved from a thin, security-focused regime under the IT Act to a comprehensive, consent-based data protection law. Businesses must build privacy by design, consent management and breach response into their operations.
+```mermaid
+flowchart LR
+    A["IT Act, 2000"] --> B["SPDI Rules, 2011"]
+    B --> C["Puttaswamy, 2017"]
+    C --> D["Srikrishna report, 2018"]
+    D --> E["PDP Bill, 2019"]
+    E --> F["DPDP Act, 2023"]
+```
 
-Source: Block 5, Unit 11 – Data Protection and Privacy (11.2 Privacy as an Evolving Concept; 11.3 Right to Privacy in India; 11.4 IT Act and Right to Privacy; 11.5 Need for Specific Data Protection Laws; 11.6 Data Protection Framework in India; 11.7 PDP Bill 2019)
+*Figure: Growth of the data protection framework (draw this in the exam)*
 
----
+**1. Information Technology Act, 2000**
 
-## Q8. What is 'Environmental Protection'? Discuss the role played by different Judicial Forums on environmental protection and the liability of corporates.
+| Section | What it covers | Result |
+|---|---|---|
+| 43A | Company careless with sensitive data | Compensation |
+| 66E | Private images without consent | Up to 3 years, or fine up to ₹2 lakh, or both |
+| 72 | Officials disclosing data without consent | Up to 2 years, or fine up to ₹1 lakh, or both |
+| 72A | Disclosure in breach of a contract | Up to 3 years, or fine up to ₹5 lakh, or both |
 
-### Part A: What is environmental protection?
+*Table: Privacy provisions of the IT Act*
 
-**Environment.** Section 2(a) of the **Environment (Protection) Act, 1986** defines it to include "water, air and land and the inter-relationship which exists among and between water, air and land, and human beings, other living creatures, plants, micro-organism and property".
+The Rules of 2011 cover sensitive data such as passwords, bank details, health and biometric data. A company needs a privacy policy, written consent, and permission before it shares such data.
 
-**Environmental protection** means the practices, laws and institutions that:
-- **prevent, control and abate pollution** of air, water and land;
-- **conserve natural resources**, forests and biodiversity;
-- **restore** damaged ecosystems; and
-- ensure that development is **sustainable**, meeting present needs without compromising future generations.
+**2. Srikrishna Committee (2017–18).** It said that the link between a person and a company is one of trust.
 
-In India the protection rests on three supports.
-1. **Constitutional provisions.**
-   - **Article 48A** (State duty) and **Article 51A(g)** (citizens' duty), both added by the 42nd Amendment, 1976.
-   - **Article 21**, which the courts read as including the right to a pollution-free environment (*Virender Gaur*; *M.C. Mehta*; *Subhash Kumar*).
-   - *Burrabazar Fireworks*: Article 19(1)(g) gives no right to carry on a polluting trade.
-2. **Statutes.**
-   - Wildlife (Protection) Act 1972;
-   - Water Act 1974;
-   - Forest (Conservation) Act 1980;
-   - Air Act 1981;
-   - Environment (Protection) Act 1986, an umbrella law enacted after Bhopal;
-   - Public Liability Insurance Act 1991;
-   - NGT Act 2010;
-   - the EIA Notification 2006, the waste-management rules with **Extended Producer Responsibility**, and the CRZ notifications.
-3. **Guiding principles** developed by courts:
-   - **sustainable development;**
-   - the **precautionary principle;**
-   - **polluter pays;**
-   - the **public trust doctrine;**
-   - **absolute liability** for hazardous industries.
+- The person is the **data principal** (माहिती ज्याची आहे ती व्यक्ती). The company is the **data fiduciary** (माहिती घेऊन ती कशी वापरायची हे ठरवणारी संस्था).
+- Consent must be free, specific, clear, informed and open to withdrawal.
+- Data must be used only for the stated purpose and kept only as long as needed.
+- People get rights of access, correction, portability and the right to be forgotten.
+- An independent Data Protection Authority was suggested.
 
-**Regulators.**
-- The **CPCB** and the **SPCBs** grant consent to establish and to operate, monitor, and order closure.
-- The **MoEFCC** handles environmental clearances.
+**3. Personal Data Protection Bill, 2019.** It kept most of these ideas. But it gave the government wide power to exempt its agencies. It went to a Joint Parliamentary Committee, which reported in December 2021.
 
-### Part B: Role of judicial forums and liability of corporates
+**4. Present position (not in the IGNOU book — addition).** The Bill was withdrawn in August 2022. Parliament passed the **Digital Personal Data Protection Act, 2023**. It has a Data Protection Board and penalties up to ₹250 crore. Its Rules came in November 2025 and start in stages. Until the main duties begin in 2027, Section 43A and the 2011 Rules continue.
 
-**1. Supreme Court (and High Courts)**
-- **Writ jurisdiction** under Articles 32 and 226 through PILs.
-- **Absolute liability.** In *M.C. Mehta v. Union of India* (Oleum gas leak, 1987), the Court held that an enterprise engaged in a **hazardous or inherently dangerous activity** owes an **absolute and non-delegable duty**. It is liable without the exceptions allowed under *Rylands v. Fletcher* (strict liability).
-- **Polluter pays.** *Indian Council for Enviro-Legal Action v. Union of India* (1996) and *Vellore Citizens Welfare Forum v. Union of India* (1996): the polluter must compensate the victims **and** bear the cost of restoring the environment. The precautionary principle and the polluter pays principle are part of Indian law.
-- **Exemplary damages.** *M.C. Mehta v. Kamal Nath*: ₹10 lakh exemplary damages, in addition to compensation, under the public trust doctrine.
-- **Sterlite Industries (2013):** damages of 10% of PBDIT, about ₹100 crore, for operating without a valid consent.
-- The Court also recognised that the **NGT has suo motu powers.**
+### Example
 
-**2. National Green Tribunal (NGT), 2010**
-- A statutory, specialised tribunal for **effective and expeditious** environmental justice. It has benches across India and expert members.
-- It hears civil cases on substantial environmental questions under seven laws, including the Water, Air and EP Acts.
-- It orders **environmental compensation** on the polluter-pays basis. *Examples:*
-  - *Paryavaran Suraksha Samiti* (2018): CPCB to recover compensation for non-functional effluent and sewage treatment plants;
-  - *Praveen Kakar* (2019): CPCB directed to determine and recover damages.
-- The CPCB now maintains an **Environmental Compensation Fund.**
-- Non-compliance with NGT orders is punishable with up to **3 years' imprisonment or a fine of up to ₹10 crore** (Section 26).
+*(hypothetical)* Ramesh takes a small loan through an app. The app reads his contact list. When he misses one instalment, its agents call his relatives. The data was taken to check credit, but it was used to shame him. This breaks the rule of purpose and hurts his right to privacy.
 
-**3. Pollution Control Boards (CPCB and SPCBs)** (regulatory and quasi-judicial)
-- They grant **consent to establish and consent to operate**, inspect and take samples.
-- They can order **closure or stoppage of power and water** (Section 33A of the Water Act; Section 31A of the Air Act).
-- They prosecute. Under these Acts, company officers in charge are liable.
+### Conclusion
 
-**Corporate liability summary**
-| Type | Examples |
-|---|---|
-| Criminal | Water, Air and EP Acts (officers in charge are liable) |
-| Civil | Absolute liability, compensation, restoration cost |
-| Administrative | Closure, cancellation of consent |
-| Disclosure | BRSR |
+Privacy protects dignity and freedom in the digital age. The Supreme Court gave it the status of a fundamental right. India's framework is now moving from a few sections of the IT Act to a full law based on consent.
 
-**Conclusion.** Indian environmental law has moved from reactive statutes to a comprehensive, court-driven regime with specialised forums. Corporates now face strict, even absolute, liability and must build environmental compliance into their strategy.
+> **मराठीत समजून घ्या:** घराच्या भिंती आणि दार असतात, कारण प्रत्येक गोष्ट सर्वांनी पाहावी असे आपल्याला वाटत नाही. आज आपली अर्धी माहिती फोनमध्ये असते: पैसे, आजार, फोटो, प्रवास. दुकानदाराला आपण वहीत नाव लिहायला दिले, म्हणजे ती वही गावभर दाखवायला परवानगी दिली असे होत नाही. माहिती ज्या कामासाठी घेतली त्याच कामासाठी वापरावी, हेच या कायद्याचे सूत्र आहे. सरकारही ठोस कारण आणि कायदा असल्याशिवाय आपल्या खासगी गोष्टींत डोकावू शकत नाही.
 
-Source: Block 6, Unit 12 – Environment Protection and Sustainability (12.2 Evolution; 12.3 Environmental Framework; 12.5 Judicial Forums for Environmental Protection and Liability of Corporates)
+<!-- -->
 
----
+> **परीक्षेत लिहिताना:**
+>
+> - Puttaswamy (2017), कलम 21 आणि चार चाचण्या नक्की लिहा.
+> - IT Act च्या कलमांचा तक्ता काढा. त्यानंतर Srikrishna समितीचे मुद्दे लिहा.
+> - पुस्तक 2021 पर्यंतच आहे. शेवटी DPDP Act, 2023 बद्दल दोन-तीन ओळी जोडा; 2019 चे विधेयक सध्याचा कायदा आहे असे लिहू नका.
+
+*📘 Source: Block 5, Unit 11 "Data Protection and Privacy" — §11.1–11.8*
+
+## Q8. What is 'Environmental Protection'? Discuss the role played by different Judicial Forums on environmental protection and the liability of corporates. (पर्यावरण रक्षण म्हणजे काय; न्यायालये व हरित न्यायाधिकरण कंपन्यांना जबाबदार कसे धरतात) [20 marks]
+
+> **In short:** Environmental protection means saving air, water, land and wildlife from harm. The Supreme Court and the NGT make polluting companies pay for the damage.
+
+### Introduction
+
+Industry gives jobs and goods. But it can also poison rivers and air. India has many environmental laws, yet the Boards that enforce them are often weak. So courts and tribunals have played a very large role.
+
+### Meaning of environmental protection (पाणी, हवा, जमीन व जीवसृष्टी जपणे)
+
+**Environmental protection** means preventing, controlling and reducing pollution of air, water and land. It also includes saving forests and wildlife, and repairing the damage already done. Its goal is **sustainable development** (पुढच्या पिढीच्या गरजांना धक्का न लावता प्रगती).
+
+In India it rests on three supports:
+
+1. **Constitution.** Article 48A puts a duty on the State and Article 51A(g) puts a duty on every citizen. Article 21 includes the right to a pollution-free environment.
+2. **Laws.** The main ones are the Water Act, 1974, the Air Act, 1981 and the Environment (Protection) Act, 1986. The last one came after the Bhopal gas tragedy of 1984.
+3. **Forums.** The Supreme Court, the High Courts and the National Green Tribunal enforce these laws.
+
+### Role of the Supreme Court (सर्वोच्च न्यायालयाने घालून दिलेली तत्त्वे)
+
+Citizens can go directly to the Supreme Court (Article 32) or a High Court (Article 226). Many cases came as **public interest litigation** (लोकहितासाठी कोणीही दाखल करू शकतो अशी याचिका). The Court gave these principles:
+
+| Principle | Leading case | Meaning |
+|---|---|---|
+| Absolute liability (कोणतीही सबब न चालणारी संपूर्ण जबाबदारी) | *M.C. Mehta v. Union of India* (Oleum gas, 1987) | A hazardous industry has no defence if it causes harm |
+| Polluter pays (जो प्रदूषण करतो त्यानेच नुकसान भरून द्यायचे) | *Indian Council for Enviro-Legal Action* (1996) | The polluter bears the cost of the damage |
+| Precautionary principle (पुरावा पूर्ण नसला तरी धोका दिसताच काळजी घेणे) | *Vellore Citizens Welfare Forum* (1996) | Lack of full proof is no excuse for delay |
+| Public trust | *M.C. Mehta v. Kamal Nath* (1997) | The State holds natural resources for the people |
+| Sustainable development | *Narmada Bachao Andolan* (2000) | Balance growth and nature |
+
+*Table: Principles laid down by the Supreme Court (draw this in the exam)*
+
+### Role of the National Green Tribunal (पर्यावरण प्रकरणांचे खास न्यायालय)
+
+The **National Green Tribunal (NGT)** was set up under the NGT Act, 2010. Its aim is quick and effective environmental justice.
+
+1. It hears environmental cases and gives relief and compensation to victims.
+2. In *Paryavaran Suraksha Samiti v. Union of India* (order of 2018), it said that the Central Pollution Control Board (CPCB) can recover compensation from polluters. This money goes to an **Environmental Compensation Fund** (प्रदूषकांकडून घेतलेल्या भरपाईचा निसर्ग दुरुस्तीसाठी निधी).
+3. It can act **suo motu** (तक्रारीची वाट न पाहता स्वतःहून). The Supreme Court accepted this power in *Municipal Corporation of Greater Mumbai v. Ankita Sinha* (2021).
+4. Disobeying its order can bring up to 3 years in prison, or a fine up to ₹10 crore, or both (Section 26).
+
+### Liability of corporates (कंपनीला काय भोगावे लागते)
+
+1. **Compensation and restoration.** The company pays the victims and also the cost of repairing nature (*Vellore*, 1996).
+2. **Exemplary damages** (इतरांनाही धडा मिळावा म्हणून लावलेली जादा भरपाई). In the *Kamal Nath* case the Court ordered ₹10 lakh.
+3. **Damages linked to profit.** Sterlite Industries (2013) ran its copper plant without a valid consent. It had to pay about ₹100 crore, which was 10% of its profit before depreciation, interest and taxes.
+4. **Personal liability of officers.** Persons in charge of the company are also guilty (Water Act, Section 47; Air Act, Section 40).
+5. **Closure.** The Boards can close a unit or cut its water and power.
+
+(From 2024, amendments replaced most prison terms under these Acts with money penalties: not in the IGNOU book — addition.)
+
+### Example
+
+*(hypothetical)* The waste-water plant of a paper mill fails, and dirty water reaches the river. Farmers go to the NGT. It orders the mill to pay the farmers and to pay for cleaning the river. The mill cannot say, "It was an accident".
+
+### Conclusion
+
+Courts turned environmental duties into real liability. The Supreme Court gave the principles, and the NGT applies them quickly. For a company, it is cheaper to prevent pollution than to pay for it.
+
+> **मराठीत समजून घ्या:** एखाद्याने गावाच्या विहिरीत घाण टाकली, तर गाव त्यालाच विहीर साफ करायला लावते आणि ज्यांना त्रास झाला त्यांना भरपाईही द्यायला लावते. "चुकून झाले" हे कारण चालत नाही. कंपन्यांच्या बाबतीत हेच काम सर्वोच्च न्यायालय आणि राष्ट्रीय हरित न्यायाधिकरण करतात. धोकादायक उद्योग असेल तर कोणतीही सबब ऐकली जात नाही. दंड मोठा असल्याने इतर कंपन्याही आधीच काळजी घेतात.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - तत्त्व, खटला आणि वर्ष असा तक्ता काढा.
+> - Absolute liability आणि strict liability यांत फरक आहे: पहिल्यात कोणताही अपवाद नसतो.
+> - कंपन्यांच्या जबाबदारीचा भाग वेगळ्या शीर्षकाखाली लिहा. ₹10 कोटी दंड आणि Sterlite चे ₹100 कोटी हे आकडे द्या.
+
+*📘 Source: Block 6, Unit 12 "Environment Protection and Sustainability" — §12.2, §12.5*

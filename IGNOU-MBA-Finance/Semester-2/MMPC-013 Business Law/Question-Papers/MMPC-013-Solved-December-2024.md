@@ -1,438 +1,694 @@
-# MMPC-013: Business Law — Term-End Examination, December 2024 (Solved)
+# MMPC-013: Business Law — Solved Paper, December 2024
 
-| Item | Details |
+*3 hours · 100 marks · attempt any five of eight questions · 20 marks each · weightage 70%*
+
+## Paper at a glance (या पेपरमध्ये काय विचारले)
+
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 | Significance and objectives of business law | 1 | Theory | 6 of 9 |
+| Q2 | Statutes under business law | 2 | Theory | 2 of 9 |
+| Q3 | Partnership: essentials and types of partners | 3 | Theory | 3 of 9 |
+| Q4 | Company: definition and features | 4 | Theory | 3 of 9 |
+| Q5 (a) | FEMA: classes of capital account transactions | 8 | Short notes | 1 of 9 |
+| Q5 (b) | FEMA: duties of an authorised person | 8 | Short notes | 1 of 9 |
+| Q6 | Privacy in the digital context; right to privacy | 11 | Theory | 5 of 9 |
+| Q7 | Environmental framework and its impact on business | 12 | Theory | 2 of 9 |
+| Q8 | Consumer protection: evolution and authorities | 14 | Theory | 3 of 9 |
+
+*Counted from all 9 papers, June 2022 to June 2026. A topic is counted once per paper. FEMA as a whole came in 3 papers, environment in 6 and consumer law in 5.*
+
+> **परीक्षेत लिहिताना:** आधी १० मिनिटे सगळे प्रश्न वाचा आणि पाच प्रश्न निवडा. मग प्रत्येक उत्तराला ३४ मिनिटे द्या: १० + ५ × ३४ = १८० मिनिटे. या पेपरमध्ये Q1, Q3, Q4 आणि Q6 यांची रचना सोपी आहे, म्हणून ते आधी पाहा. Q5 निवडताना दोन्ही टिपा येत आहेत का ते तपासा; प्रत्येक टिपेला १७ मिनिटे मिळतात. Q2 साठी कायद्यांची नावे आणि वर्षे पक्की हवीत.
+
+## Q1. What is the significance of Business Law? Explain its major objectives. (व्यवसायाला कायदा का हवा आणि तो कोणती कामे करतो) [20 marks]
+
+> **In short:** Business law keeps business orderly and settles disputes peacefully. Its objectives run from uniform standards and industrial growth to penalties and insurance against risk.
+
+### Introduction
+
+**Business law** (व्यापार व उद्योगाला लागू होणारे कायदे) is the branch of law that governs relations between enterprises, companies and individuals in commercial matters. It decides the rights, duties and liabilities of everyone in a business deal. It is also called commercial or mercantile law. Every contract, every hiring decision and every payment is limited and protected by it.
+
+### Significance of business law (व्यवसायाला कायद्याची गरज का आहे)
+
+1. **Clear rules of conduct.** The law tells government, business and the public what conduct is expected. So their relations run smoothly.
+2. **Peaceful dealings.** It creates a responsible and peaceful environment between enterprises. Disputes are settled in a just manner.
+3. **Wealth creation.** It is the part of the legal system most basic to **national wealth creation** (देशाची संपत्ती वाढण्याचा पाया). People invest only when their money is safe in law.
+4. **Protection of employees.** It guards workers' rights, such as wages, safety and social security.
+5. **Knowledge of many laws.** A business person needs contract, company, tax and labour law together. One law alone is not enough.
+6. **Response to change.** Business changes every day. Updated laws are needed to govern it.
+
+### Major objectives of business law (हे कायदे नेमके काय साध्य करतात)
+
+```mermaid
+flowchart TD
+    A["Objectives of business law"] --> B["Uniform standards"]
+    A --> C["Growth and set-up"]
+    A --> D["Rights and relations"]
+    A --> E["Less fraud, balance"]
+    A --> F["Ethics and society"]
+    A --> G["Change with time"]
+    A --> H["Penalty and insurance"]
+```
+
+*Figure: Objectives of business law in seven groups (draw this in the exam)*
+
+1. **Uniform standards** (सगळ्यांना सारखे लागू नियम). One set of rules applies to all businesses of a category. It also guides **due diligence** (व्यवहार करण्यापूर्वी केलेली सखोल तपासणी). *Example:* every company must keep books of account.
+2. **Promoting industrial growth.** Laws support capital formation, easier licensing, good industrial relations and **ease of doing business** (कमी अडथळ्यांत व्यवसाय करता येणे). *Example:* the LLP Act, 2008 helped small professional firms.
+3. **Procedure for setting up a business.** The Companies Act, 2013 gives the steps of incorporation. It also gives rules on the Memorandum and the Articles.
+4. **Enforcement of rights** (हक्क मोडला तर न्यायालयातून तो मिळवणे). A business can sue debtors, protect its patent or defend its property. It can also defend itself against the action of an authority.
+5. **Healthy business relationships.** The Partnership Act lists the rights and duties of partners. Other laws make **mergers and acquisitions** (कंपन्या एकत्र करणे किंवा विकत घेणे) possible.
+6. **Less fraud.** People who know their rights are cheated less often. *Example:* a prospectus must state true facts before the public buys shares.
+7. **Maintaining equilibrium** (मालक, कामगार, ग्राहक यांच्या हिताचा मेळ). The same standard applies across the country. A Nagpur trader and a Chennai trader follow the same Sale of Goods Act, 1930.
+8. **Ethical conduct.** Law must be followed in letter and in spirit. After the Satyam scam of 2009, the Companies Act, 2013 brought **independent directors** (कंपनीशी हितसंबंध नसलेला निष्पक्ष संचालक), class action suits and strict rules on related party deals.
+9. **Social responsibility.** Law supports fair employment, careful use of resources and prevention of environmental damage. *Example:* a factory must treat its waste water before release.
+10. **Keeping pace with change.** Under the Competition Act, 2002, the CCI now looks also at privacy, quality and innovation, not only at price.
+11. **Penalties for violation.** *Example:* Chapter VI of the Competition Act and Chapter VII of the Insolvency and Bankruptcy Code punish wrongdoers.
+12. **Insurance against risks.** Insurance laws let a firm cover fire, transit and financial risks. Directors can take **D&O insurance** (संचालकांवरील दाव्यांचा खर्च भरणारा विमा).
+
+### Example
+
+*(Hypothetical)* Sunita starts a snack unit in Satara. She registers a private company, so the procedure is clear. She sells to a Mumbai distributor under a written contract. His cheque bounces, and the Negotiable Instruments Act, 1881 helps her enforce her right. She insures her stock against fire and treats her waste water. One small business uses many objectives of business law.
+
+### Conclusion
+
+Business law is not only a list of restrictions. It gives certainty, protects weaker parties and supports growth. A manager who knows it can avoid disputes and take safer decisions.
+
+> **मराठीत समजून घ्या:** क्रिकेटच्या सामन्यात नियम आणि पंच नसतील तर खेळाडू भांडतील आणि खेळ थांबेल. नियम सगळ्यांना सारखे असतात, चूक केली तर शिक्षा असते आणि म्हणून सामना नीट पार पडतो. बाजारातही तसेच असते. कायदा विक्रेता, ग्राहक, कामगार आणि सरकार यांना काय करायचे व काय नाही ते सांगतो. त्यामुळे लोक विश्वासाने पैसा लावतात, फसवणूक कमी होते आणि व्यवसाय वाढतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग आहेत: आधी significance चे ५–६ मुद्दे, मग objectives.
+> - किमान आठ उद्दिष्टे लिहा आणि प्रत्येकाला एका ओळीचे उदाहरण द्या.
+> - Satyam (2009) आणि Companies Act, 2013 हे उदाहरण विसरू नका.
+
+*📘 Source: Block 1, Unit 1 "Introduction to Business Law" — §1.2, §1.4–1.5*
+
+## Q2. Explain different Statutes which come under the purview of Business Law. (व्यवसायाला लागू होणारे वेगवेगळे कायदे आणि त्यांचे काम) [20 marks]
+
+> **In short:** Many Acts together govern business in India. They cover contracts, business forms, workers and tax, markets, finance, consumers, intellectual property and settlement of disputes.
+
+### Introduction
+
+A **statute** (विधिमंडळाने मंजूर केलेला लेखी कायदा) is a law passed by Parliament or a State Legislature. Many statutes guide business activity, its procedure, regulation and enforcement. The IGNOU book lists eighteen. They are easier to remember in six groups.
+
+```mermaid
+flowchart TD
+    A["Statutes under business law"] --> B["1. Contracts and payments"]
+    A --> C["2. Business forms"]
+    A --> D["3. Labour and tax"]
+    A --> E["4. Market and finance"]
+    A --> F["5. Consumer and IP"]
+    A --> G["6. Disputes and insolvency"]
+```
+
+*Figure: Six groups of business statutes (draw this in the exam)*
+
+### 1. Contracts and payments (व्यवहार आणि पैसे देण्याचे नियम)
+
+1. **Indian Contract Act, 1872.** It says when an agreement becomes a contract. It also covers agency, guarantee, **bailment** (वस्तू ठरावीक कामासाठी दुसऱ्याच्या ताब्यात देणे) and **indemnity** (झालेले नुकसान भरून देण्याचे वचन).
+2. **Sale of Goods Act, 1930.** It gives rules on transfer of ownership and on remedies. It follows **caveat emptor** (माल तपासून घेणे ही खरेदीदाराची जबाबदारी).
+3. **Negotiable Instruments Act, 1881.** It covers promissory notes, bills of exchange and cheques. *Example:* a bounced cheque can bring criminal liability.
+
+### 2. Business forms (व्यवसाय कोणत्या स्वरूपात चालवायचा)
+
+1. **Indian Partnership Act, 1932.** It governs persons who share the profits of a business carried on by all, or by any of them acting for all.
+2. **Limited Liability Partnership Act, 2008.** An LLP joins the flexibility of a partnership with limited liability.
+3. **Companies Act, 2013.** It covers incorporation, management, CSR, mergers and closure. It also applies to banking and insurance companies where their own laws are silent.
+
+### 3. Labour and tax laws (कामगारांचे हक्क आणि सरकारचे कर)
+
+1. **Four Labour Codes.** These are the Code on Wages, 2019, the Industrial Relations Code, 2020, the Code on Social Security, 2020 and the Occupational Safety, Health and Working Conditions Code, 2020. They came into force on 21 November 2025. (not in the IGNOU book — addition)
+2. **Tax laws.** **Direct tax** (उत्पन्नावर थेट भरायचा कर) is paid by the taxpayer himself. The book names the Income Tax Act, 1961. The Income-tax Act, 2025 replaced it from 1 April 2026. (not in the IGNOU book — addition) **Indirect tax** (वस्तू-सेवेच्या किमतीतून वसूल होणारा कर), such as GST, is collected by the seller.
+
+### 4. Market and finance laws (स्पर्धा, कर्ज, शेअर आणि परकीय चलन)
+
+| Law | Main work |
 |---|---|
-| Course | MMPC-013: Business Law |
-| Term | December 2024 |
-| Time / Max. Marks | 3 hours / 100 (weightage 70%) |
-| Instructions | Attempt any **five** questions. All questions carry equal marks (20 each). |
+| Competition Act, 2002 | Stops anti-competitive agreements and **abuse of dominance** (मोठ्या कंपनीने बाजारातील ताकदीचा गैरवापर करणे); replaced the MRTP Act, 1969 |
+| Finance laws | Regulate banks and NBFCs; deal with mortgage, pledge and other security for loans |
+| Securities Contracts (Regulation) Act, 1956 and SEBI Act, 1992 | Control the stock market and protect investors |
+| International business law | Governs sale and purchase across borders |
+| Foreign Exchange Management Act, 1999 (FEMA) | Governs foreign exchange; the RBI manages it |
 
-> All eight questions are answered for practice; in the exam, answer any five. Write in your own words.
+*Table: Market and finance laws*
 
----
+### 5. Consumer and intellectual property laws (ग्राहकाचे आणि निर्मात्याचे रक्षण)
 
-## Q1. What is the significance of Business Law? Explain its major objectives.
+1. **Consumer Protection Act, 2019.** It replaced the Act of 1986. It added product liability, mediation and a central authority.
+2. **Intellectual property laws.** They protect creations of the mind:
 
-**Meaning.** Business law is the body of legal rules governing the formation, operation, financing and closure of businesses, and their relations with the State, consumers, employees and other businesses.
-
-**Significance**
-1. **Orderly conduct of business.** It promotes the orderly treatment of business affairs and regulates commercial activities according to established law.
-2. **Dispute settlement.** It provides mechanisms (courts, tribunals, arbitration and mediation) for settling disputes fairly and amicably.
-3. **Wealth creation.** It is the part of the legal system most fundamental to national wealth creation. It sets the rules for successful relationships between the government, businesses and the public.
-4. **Responsible dealings.** It creates an environment for responsible, peaceful dealings among enterprises and safeguards **employees' rights.**
-5. **Response to a dynamic environment.** Technology, globalisation and digital markets require constantly updated laws.
-6. **Managerial relevance.** Every functional area (finance, marketing, HR, operations) involves legal compliance and legal risk.
-
-**Major objectives / purposes**
-1. **Uniform standards.** A comprehensive and uniform set of rules for all businesses of a category. It defines rights and liabilities, reduces harm from fraud, and guides due diligence.
-2. **Promoting industrial growth.** It facilitates capital formation, licensing, industrial relations, ease of doing business and financial inclusion.
-3. **Procedure for establishing a business.** *Example:* the incorporation process, MoA and AoA under the Companies Act, 2013.
-4. **Enforcement of rights.** Recovery of debts and enforcement of IP and property rights. Businesses can also defend themselves against regulators.
-5. **Healthy business relationships.** *Examples:* partners' rights and duties under the Partnership Act; the framework for **mergers and acquisitions**, including cross-border inbound and outbound mergers.
-6. **Reducing fraud** through clear rights and strict enforcement.
-7. **Maintaining equilibrium and uniformity** across the country.
-8. **Ethical conduct and governance.**
-   - After the **Satyam scam (2009)**, the Companies Act, 2013 strengthened governance: one-third independent directors (no stock options), related-party transaction controls, class-action suits and auditor accountability.
-9. **Social responsibility.**
-   - Fair employment, non-discrimination, sustainable use of resources and environmental protection.
-   - **CSR** under Section 135: 2% of average net profits for qualifying companies.
-10. **Keeping pace with change.** *Example:* the CCI now looks at non-price factors (privacy, data, innovation) in digital markets.
-11. **Penalties for violations**, e.g., Chapter VI of the Competition Act and Chapter VII of the IBC. These deter misconduct.
-
-**Conclusion.** Business law gives certainty, fairness and accountability to economic life. It enables growth while protecting stakeholders and society.
-
-Source: Block 1, Unit 1 – Introduction to Business Law (1.4 Significance; 1.5 Objectives)
-
----
-
-## Q2. Explain different Statutes which come under the purview of Business Law.
-
-Business law in India is made up of many statutes, each covering an area of business activity.
-
-| # | Statute | Key coverage |
+| Act | Protects | Term |
 |---|---|---|
-| 1 | **Indian Contract Act, 1872** | Formation, validity, performance and breach of contracts; indemnity, guarantee, bailment, pledge, agency. The foundation of commercial law. |
-| 2 | **Sale of Goods Act, 1930** | Contracts of sale of goods (separated from Chapter VII of the Contract Act); conditions and warranties; *caveat emptor*; transfer of property; rights of the unpaid seller. |
-| 3 | **Negotiable Instruments Act, 1881** | Promissory notes, bills of exchange and cheques; holder in due course; **dishonour of cheques (Section 138)**. Local usages such as hundis are preserved. |
-| 4 | **Indian Partnership Act, 1932** | Partnership relations, rights and duties, registration, and dissolution. |
-| 5 | **Limited Liability Partnership Act, 2008** | LLPs as body corporates with limited liability (amended in 2021, which decriminalised many offences and introduced the "small LLP"). |
-| 6 | **Companies Act, 2013** | Incorporation, capital, prospectus, management, meetings, accounts and audit, CSR, mergers, winding up. Applies also to banking, insurance and electricity companies unless their special laws conflict. |
-| 7 | **Employment and labour laws** | Wages, industrial relations, social security and safety; now consolidated into **four Labour Codes** (Wages, 2019; Industrial Relations, 2020; Social Security, 2020; OSH, 2020). |
-| 8 | **Tax laws** | Income-tax Act, 1961 (new Income-tax Act, 2025, effective 2026); **GST** laws (2017); customs. |
-| 9 | **Antitrust law: Competition Act, 2002** | Anti-competitive agreements, abuse of dominance, combinations. Replaced the MRTP Act, 1969. |
-| 10 | **Finance and banking laws** | RBI Act, 1934; Banking Regulation Act, 1949; SARFAESI, 2002; RDB Act, 1993. |
-| 11 | **Securities laws** | **SCRA 1956** (contracts and listing); **SEBI Act 1992** (investor protection); Depositories Act, 1996. |
-| 12 | **International business law** | **FEMA 1999** (foreign exchange; RBI as regulator); Foreign Trade (Development and Regulation) Act, 1992; customs. |
-| 13 | **Consumer Protection Act, 2019** | Consumer rights, CCPA, three-tier commissions, product liability, e-commerce rules. |
-| 14 | **Arbitration and Conciliation Act, 1996** | Domestic and international arbitration and conciliation (based on the UNCITRAL Model Law); enforcement of awards. |
-| 15 | **Intellectual property laws** | Patents Act, 1970 (20 years); Copyright Act, 1957 (life + 60 years for literary works); Trade Marks Act, 1999 (10 years, renewable); Designs Act, 2000 (10 + 5 years); GI Act, 1999; Semiconductor IC Layout-Design Act, 2000 (10 years). |
-| 16 | **Insolvency and Bankruptcy Code, 2016** | Time-bound corporate and individual insolvency; moratorium (Section 14); liquidation. |
-| 17 | **Commercial Courts Act, 2015** | Commercial courts and divisions for the speedy disposal of high-value commercial disputes. |
-| 18 | **Environment laws** | Water Act, 1974; Air Act, 1981; Environment (Protection) Act, 1986; NGT Act, 2010. |
-| 19 | **IT and data laws** | IT Act, 2000; **Digital Personal Data Protection Act, 2023.** |
+| Patents Act, 1970 | Inventions | 20 years |
+| Copyright Act, 1957 | Books, music, art, films | Author's life + 60 years (literary and artistic works) |
+| Trade Marks Act, 1999 | Brand names and logos | 10 years, renewable |
+| Designs Act, 2000 | Look of an article | 10 years, extendable by 5 |
 
-**Dispute resolution.** Business disputes go through:
-- civil courts and commercial courts;
-- tribunals (NCLT/NCLAT, DRT, SAT, NGT, consumer commissions);
-- **alternative dispute resolution:** arbitration, conciliation, mediation (Mediation Act, 2023), and Lok Adalats.
+*Table: Main intellectual property laws*
 
-**Conclusion.** These statutes together govern a business from birth to closure. A manager needs working knowledge of them to ensure compliance and to protect the firm's rights.
+### 6. Disputes and insolvency (वाद आणि कर्जबुडी यांसाठीचे कायदे)
 
-Source: Block 1, Unit 2 – Concepts and Principles (2.4 Statutes under Business Law; 2.6 ADR)
+1. **Arbitration and Conciliation Act, 1996.** It lets parties settle disputes outside court through a private judge called an **arbitrator** (दोन्ही बाजूंनी मान्य केलेला पंच).
+2. **Commercial Courts Act, 2015.** It set up special courts for quick decision of commercial disputes above a fixed value.
+3. **Insolvency and Bankruptcy Code, 2016.** It gives a time-bound process for those who cannot pay. During the process a **moratorium** (वसुली व दावे काही काळ थांबवणे) under Section 14 stops all suits against the company.
 
----
+### Example
 
-## Q3. What is 'Partnership'? What are its essentials? Explain different types of Partners.
+*(Hypothetical)* A Pune firm makes water bottles. It is registered under the Companies Act and buys plastic under a contract. It pays workers under the wage code, collects GST and registers its brand as a trade mark. If a bottle is faulty, the buyer uses the Consumer Protection Act. So one firm obeys many statutes at the same time.
 
-**Definition.** **Section 4, Indian Partnership Act, 1932:** "Partnership is the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all."
-- The persons are individually called **partners**, collectively a **firm**, and the name under which they do business is the **firm name.**
-- A firm is **not a separate legal entity.** It is only a collective name for the partners.
-- The firm name must not mislead the public, imply government patronage, or use the word "Limited".
+### Conclusion
 
-**Essentials of partnership**
-1. **Association of two or more persons.**
-   - At least 2 persons, who must be competent to contract.
-   - Maximum **50** (Rule 10, Companies (Miscellaneous) Rules, 2014, under **Section 464** of the Companies Act, 2013, which caps the number at 100).
-   - If the number falls to one, the partnership ends.
-2. **Agreement.** The relationship arises from **contract, not status** (Section 5). So a Hindu Undivided Family business is not a partnership. The agreement may be oral or written; a written **partnership deed** is preferable.
-3. **Business.** There must be a lawful business, which includes trade, occupation and profession (Section 2(b)). Even a single venture counts. A charitable activity does not.
-4. **Sharing of profits.** Partners agree to share profits. Sharing losses is usual but not essential. If one person takes all the profit, there is no partnership.
-5. **Mutual agency.** The business is carried on by all, or any of them acting for all. Each partner is both a **principal and an agent** of the others. This is the true test of partnership (*Cox v. Hickman*).
-6. **Unlimited liability.** Partners are **jointly and severally liable** for the firm's acts, and their personal assets can be used to pay the firm's debts.
+These statutes guide a business from its birth to its closure. They are linked, and a manager cannot study only one. Knowing the Act, its year and its purpose helps a firm follow the law and protect its rights.
 
-**Types of partners**
+> **मराठीत समजून घ्या:** घर बांधताना पाया, भिंती, वीज आणि पाणी यांसाठी वेगवेगळे कारागीर लागतात; एकटा माणूस सगळे करत नाही. व्यवसायालाही एकच कायदा पुरत नाही. खरेदी-विक्रीसाठी करार कायदा, कामगारांसाठी वेतनाचा कायदा, नावासाठी व्यापारचिन्हाचा कायदा आणि वाद झाल्यास लवादाचा कायदा लागतो. प्रत्येक कायदा आपले काम करतो आणि सगळे मिळून व्यवसाय सुरक्षित ठेवतात.
 
-There are two broad categories: partners by **agreement**, and partners by **holding out or estoppel** (Section 28). By role and liability:
+<!-- -->
 
-| Type | Capital | Management | Profit share | Liability to third parties | Public notice on retirement |
-|---|---|---|---|---|---|
-| **Active / actual / ostensible** | Yes | Takes active part; agent of the others | Yes | Unlimited | Required |
-| **Sleeping / dormant** | Yes | No | Yes | Unlimited (for acts while a partner) | Not required |
-| **Nominal** | No | No | No | Liable to third parties as he lends his name | Required |
-| **Partner in profits only** | Yes | Usually no | Profits only, not losses (by agreement) | Liable to third parties | — |
-| **Sub-partner** | Shares a partner's profit | No | From the partner's share | **Not** liable to the firm's creditors; not a partner of the firm | — |
-| **Partner by estoppel / holding out** | No | No | No | Liable to those who gave credit on the faith of the representation | — |
+> **परीक्षेत लिहिताना:**
+>
+> - आधी सहा गटांची आकृती काढा, मग प्रत्येक गटातील कायदे लिहा.
+> - प्रत्येक कायद्यासोबत वर्ष लिहाच: 1872, 1930, 1932, 2013, 2016, 2019.
+> - फक्त नावांची यादी लिहू नका; प्रत्येक कायदा काय करतो ते एका वाक्यात सांगा.
 
-- **Minor admitted to the benefits** (Section 30):
-  - A minor cannot be a full partner, but may be admitted to the benefits with the consent of all partners.
-  - Liability is limited to their share. They may inspect and copy the accounts.
-  - On attaining majority, they must elect within **6 months** (by public notice) whether to become a partner. If they stay silent, they become a partner and are personally liable from the date of admission to the benefits.
-- **Outgoing and incoming partners** are also recognised for liability purposes.
+*📘 Source: Block 1, Unit 2 "Concepts and Principles" — §2.4*
 
-**Example.** A, B and C run a CA firm. D lends his reputable name but invests nothing (a nominal partner). E invests ₹10 lakh but does not participate (a sleeping partner). All of them are liable to the firm's creditors.
+## Q3. What is 'Partnership'? What are its essentials? Explain different types of Partners. (भागीदारी म्हणजे काय, ती कधी मानली जाते, भागीदार किती प्रकारचे) [20 marks]
 
-**Conclusion.** A partnership rests on agreement, profit-sharing and mutual agency, with unlimited liability. The type of partner determines their role and liability, but every partner except a sub-partner faces third-party liability.
+> **In short:** Partnership is an agreement to share the profits of a business run by all, or by any acting for all. Partners differ in role, but almost all are liable.
 
-Source: Block 2, Unit 3 – The Partnership Act, 1932 (3.2 Nature of Partnership; 3.2.2 Essentials; 3.2.3 Types of Partner; 3.2.4 Minor)
+### Introduction
 
----
+When a business grows, one owner's money and skill are often not enough. So two or more people join hands and share the profit and the risk. This form is governed by the **Indian Partnership Act, 1932**.
 
-## Q4. Define 'Company'. Discuss the different features of a Company.
+### Meaning of partnership (नफा वाटून घेत एकत्र केलेला धंदा)
 
-**Definition**
-- **Section 2(20), Companies Act, 2013:** "Company means a company incorporated under this Act or under any previous company law."
-- **Chief Justice Marshall:** "A corporation is an artificial being, invisible, intangible, existing only in contemplation of law."
-- **Prof. Haney:** "A company is an incorporated association, which is an artificial person created by law, having a separate entity, with a perpetual succession and a common seal."
+**Section 4** defines partnership as "the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all".
 
-The Companies Act, 2013 has 29 chapters, 470 sections and 7 schedules, supported by the Companies Rules. It replaced the much-amended 1956 Act.
+- The persons are individually called **partners** and together a **firm** (सगळ्या भागीदारांना मिळून दिलेले नाव).
+- The name used for business is the firm name. It cannot contain the word "Limited".
+- In law, a firm is not a separate person. It is only a collective name for the partners.
 
-**Features of a company**
+### Essentials of a partnership (या सर्व गोष्टी असतील तरच भागीदारी)
 
-1. **Incorporated association.** Registration is mandatory. The minimum number of members is **7** for a public company, **2** for a private company and **1** for a One Person Company (OPC).
-2. **Separate legal entity.** On incorporation, the company becomes a person distinct from its members. It owns property, contracts, sues and is sued in its own name. Members are not owners of the company's property.
-   - ***Salomon v. Salomon & Co.* (1897):** the company is separate even from its controlling shareholder.
-   - *Macaura v. Northern Assurance* (1925): a shareholder has no insurable interest in company property.
-3. **Artificial legal person.** It is created by law and acts through its board and officers, but has legal rights and duties.
-4. **Limited liability.** Members' liability is limited to the **unpaid amount on their shares** (company limited by shares) or to the **guarantee** amount. Unlimited companies are rare. Limited liability is what made large-scale capital formation possible.
-5. **Perpetual succession.** "Members may come and go, but the company goes on forever." Death, insolvency or transfer of shares does not affect its existence. It ends only by winding up or strike-off.
-6. **Common seal** (optional since the 2015 amendment). Documents may be authenticated by two directors, or by a director and the company secretary.
-7. **Transferability of shares.**
-   - Shares of a **public company** are freely transferable (Section 44, Section 58).
-   - A **private company** restricts transfer by its Articles.
-8. **Separate property.** The company owns its assets. Creditors of members cannot attach them.
-9. **Capacity to sue and be sued** in its own name.
-10. **Separation of ownership and management.**
-    - Shareholders own the company; an elected **Board of Directors** manages it.
-    - Governance safeguards: independent directors, audit committees, auditors.
-11. **Statutory regulation and disclosure.** The company must comply with:
-    - filings with the ROC (MCA21);
-    - annual returns;
-    - audited financial statements;
-    - board and general meetings.
-12. **Lifting the corporate veil.** In cases of fraud, tax evasion, or companies acting as enemy agents, courts or statute may disregard the separate entity and hold the persons behind it liable.
-    - *Examples:* *Daimler Co. v. Continental Tyre* (1916); Section 339 (fraudulent conduct during winding up).
+```mermaid
+flowchart TD
+    A["Partnership"] --> B["Two or more persons"]
+    A --> C["Agreement"]
+    A --> D["Lawful business"]
+    A --> E["Sharing of profits"]
+    A --> F["Mutual agency"]
+```
 
-**Example.** If Tata Steel Ltd defaults on a loan, the lender can proceed against the company's assets, but not against the personal property of its lakhs of shareholders. The company continues regardless of changes in its shareholding every day on the stock exchange.
+*Figure: Essentials of a partnership (draw this in the exam)*
 
-**Conclusion.** Separate legal personality, limited liability, perpetual succession and transferable shares make the company the dominant form of organising large businesses, balanced by strict regulation and disclosure.
+1. **Two or more persons.** At least two competent persons are needed. The maximum is 50, under Section 464 of the Companies Act, 2013 read with Rule 10 of the Companies (Miscellaneous) Rules, 2014.
+2. **Agreement.** Section 5 says partnership arises from contract, not from **status** (जन्माने किंवा नात्याने मिळालेले स्थान). So members of a Hindu undivided family are not partners by birth. The agreement may be oral or written.
+3. **Business.** There must be a lawful business. Section 2(b) includes every trade, occupation and profession. Charity is not a business.
+4. **Sharing of profits.** Partners must agree to share profits. Sharing of losses is usual, but not essential.
+5. **Mutual agency** (प्रत्येक भागीदार दुसऱ्याच्या वतीने व्यवहार करतो). The business is run by all, or by any acting for all. Each partner is a **principal** (ज्याच्या वतीने काम होते तो) and also an **agent** (दुसऱ्याच्या वतीने काम करणारा) of the others.
 
-Source: Block 2, Unit 4 – The Companies Act, 2013 (4.1 Introduction; 4.2 Formation of a Company – Features)
+**Result: unlimited liability.** Every partner is liable jointly and severally for the acts of the firm (Section 25). His private property can be used to pay the firm's debts.
 
----
+**The true test.** Sharing of profits alone does not prove partnership. Section 6 asks us to look at the real relation between the parties. In ***Cox v Hickman* (1860)**, creditors received a share of profits to recover their debts. The court held that they were not partners. The real test is mutual agency.
 
-## Q5. Write notes on the following:
-### (a) Classes of Capital Account transactions as per FEMA
-### (b) Duties of an Authorised Person under FEMA
+### Types of partners (कोण सक्रिय, कोण फक्त नावाचा)
 
-**Background.** **FEMA, 1999** (in force from 1 June 2000) replaced FERA, 1973. It aims to facilitate external trade and payments and the orderly development of the forex market. It classifies transactions as **current account** (generally free, subject to reasonable restrictions) and **capital account** (permitted only as specified).
+The Act does not list the types. In practice, partners are classified by their role and liability.
 
-### (a) Classes of capital account transactions
+1. **Active or ostensible partner** (रोजच्या कारभारात भाग घेणारा भागीदार). He takes part in running the business. On retirement he must give public notice, or he stays liable.
+2. **Sleeping or dormant partner** (पैसा लावतो, पण कारभारात नसतो). He brings money and shares profits, but does not manage. He can retire without public notice.
+3. **Nominal partner** (फक्त नाव वापरू देणारा भागीदार). He gives only his name. He brings no money and does not manage, yet he is liable to outsiders.
+4. **Partner in profits only.** By agreement he does not share losses. This binds only the partners. Outsiders can still claim from him.
+5. **Sub-partner** (भागीदाराच्या नफ्यातून वाटा घेणारा बाहेरचा माणूस). He shares one partner's profit. He is not a partner of the firm and is not liable for its debts.
+6. **Partner by estoppel or holding out** (मी भागीदार आहे असे भासवल्याने जबाबदार ठरणारा). He lets others believe that he is a partner. Under Section 28, he is liable to anyone who gave credit on that belief.
 
-**Meaning.** A capital account transaction is "a transaction which alters the assets or liabilities, including contingent liabilities, **outside India of persons resident in India**, or assets or liabilities **in India of persons resident outside India**" (Section 2(e)). Under **Section 6**, the RBI (in consultation with the Central Government) specifies the permissible classes, limits and conditions. For non-debt instruments, the Central Government prescribes them in consultation with the RBI.
+| Type | Invests? | Manages? | Liable to outsiders? | Public notice on leaving |
+|---|---|---|---|---|
+| Active | Yes | Yes | Yes | Needed |
+| Sleeping | Yes | No | Yes | Not needed |
+| Nominal | No | No | Yes | Needed |
+| Profits only | Usually | Maybe | Yes | As per role |
+| Sub-partner | No | No | No | Not applicable |
+| By holding out | No | No | Yes, to those misled | Not applicable |
 
-They are listed in **Schedules I and II of the FEM (Permissible Capital Account Transactions) Regulations, 2000.**
+*Table: Types of partners compared*
 
-**Schedule I: Persons resident in India**
-1. Investment in **foreign securities.**
-2. **Foreign currency loans** raised in India and abroad.
-3. **Transfer of immovable property outside India.**
-4. **Guarantees** in favour of persons resident outside India.
-5. **Export, import and holding of currency or currency notes.**
-6. **Loans and overdrafts** (borrowings) from persons resident outside India.
-7. **Foreign currency accounts** in India and abroad.
-8. **Insurance policies** from insurers outside India.
-9. **Loans and overdrafts** to persons resident outside India.
-10. **Remittance of capital assets** outside India.
-11. **Sale and purchase of foreign exchange derivatives** in India and abroad, and commodity derivatives abroad.
+**Position of a minor.** A minor cannot be a full partner. Under Section 30 he may be admitted to the benefits of the firm if all partners agree. His liability is limited to his share in the firm.
 
-**Schedule II: Persons resident outside India**
-1. **Investment in India:**
-   - issue of securities by an Indian body corporate and investment in them (FDI, FPI);
-   - contribution to the capital of a firm, proprietary concern or association of persons.
-2. **Acquisition and transfer of immovable property in India.**
-3. **Guarantees** in favour of, or on behalf of, persons resident in India.
-4. **Import and export of currency** into or from India.
-5. **Deposits** between residents and non-residents.
-6. **Foreign currency accounts** in India.
-7. **Remittance outside India of capital assets in India.**
+### Example
 
-**Restrictions**
-- Non-residents may not invest in an Indian entity engaged in:
-  - chit funds;
-  - Nidhi companies;
-  - agricultural or plantation activities;
-  - real estate business or construction of farm houses;
-  - trading in transferable development rights.
-- Every person drawing foreign exchange for a capital account transaction must furnish a **declaration** to the RBI as required.
-- The RBI cannot restrict drawals for loan amortisation or for depreciation of direct investments in the ordinary course of business.
+*(Hypothetical)* Ramesh and Suresh each put ₹2 lakh into a mobile shop and share profits equally. Ramesh buys stock on credit. Suresh is also bound, because Ramesh acted for both. Their uncle gives ₹3 lakh but never visits the shop, so he is a sleeping partner. The shop's manager gets a bonus from profits, but he is not a partner. There is no mutual agency.
 
-*Examples:* an Indian company acquiring shares of a US firm (ODI); an NRI buying a flat in Pune.
+### Conclusion
 
-### (b) Duties of an Authorised Person
+Partnership rests on agreement, profit sharing and mutual agency. The type of partner decides his role inside the firm. Towards outsiders, almost every partner has unlimited liability, so partners must be chosen with care.
 
-**Meaning.** An authorised person is an **authorised dealer, money changer, offshore banking unit** or other person authorised by the RBI to deal in foreign exchange or foreign securities (Section 2(c), Section 10).
-- The authorisation is **in writing** and subject to conditions.
-- The RBI may **revoke** it in the public interest or for non-compliance, after giving an opportunity of being heard.
+> **मराठीत समजून घ्या:** दोन मित्र मिळून किराणा दुकान काढतात. एक जण घाऊक बाजारातून उधारीवर माल आणतो, तर दुसऱ्यालाही ते पैसे द्यावे लागतात; कारण पहिल्याने दोघांच्या वतीने व्यवहार केला. हीच भागीदारीची खरी खूण आहे. दुकानातील नोकराला नफ्यातून बक्षीस मिळाले तरी तो भागीदार होत नाही, कारण तो मालकाला कर्जात बांधू शकत नाही. फक्त नाव वापरू दिले तरीही लोकांसमोर जबाबदारी येते.
 
-**Duties (Sections 10–12)**
-1. **Comply with RBI directions.**
-   - Follow all general or special directions and orders of the RBI in every forex dealing.
-   - Do not engage in any transaction outside the terms of the authorisation without prior RBI permission.
-2. **Obtain declarations and information (KYC and purpose).**
-   - Before undertaking a transaction for any person, require them to make a declaration and give enough information to satisfy the authorised person that the transaction does not contravene or evade FEMA, the Rules or the Regulations.
-3. **Refuse and report.**
-   - If the person refuses or gives unsatisfactory information, **refuse the transaction in writing.**
-   - If a contravention is suspected, **report it to the RBI.**
-4. **Follow directions on payments.** Make or withhold payments, or do or refrain from acts relating to foreign exchange or securities, as directed by the RBI.
-5. **Furnish information and returns** to the RBI as required.
-6. **Submit to inspection.** The RBI may inspect an authorised person to:
-   - verify statements;
-   - obtain information not furnished;
-   - secure compliance.
-   
-   The authorised person must produce books and records and answer questions.
+<!-- -->
 
-**Penalty (Section 11(3)).** For contravening an RBI direction or failing to file returns: up to **₹10,000**, plus up to **₹2,000 per day** for continuing contravention, after a hearing.
+> **परीक्षेत लिहिताना:**
+>
+> - Section 4 ची व्याख्या शब्दशः लिहा आणि पाच घटकांची आकृती काढा.
+> - Mutual agency हीच खरी कसोटी आहे; तिथे *Cox v Hickman* (1860) लिहा.
+> - भागीदारांचे प्रकार तक्त्यात मांडा. Sub-partner हा firm चा भागीदार नसतो, ही चूक टाळा.
 
-*Example:* a bank (AD Category-I) remitting fees for a student studying abroad under the LRS must collect Form A2, verify the purpose and limit, report the transaction, and refuse if documents are missing.
+*📘 Source: Block 2, Unit 3 "The Partnership Act, 1932" — §3.2.1–3.2.4*
 
-**Conclusion.** Capital account transactions are allowed only through defined classes and limits. Authorised persons act as the RBI's front-line gatekeepers, so their compliance duties are central to FEMA's working.
+## Q4. Define 'Company'. Discuss the different features of a Company. (कंपनी म्हणजे काय आणि ती भागीदारीपेक्षा वेगळी कशी) [20 marks]
 
-Source: Block 4, Unit 8 – Foreign Exchange Management and Related Regulations (8.5 Definitions; 8.8 Capital Account Transactions; 8.10 Authorised Person)
+> **In short:** A company is an artificial person created by law. It is separate from its members, has limited liability and continues even when members change.
 
----
+### Introduction
 
-## Q6. Discuss 'Privacy' as an evolving concept in the Digital context and explain status of 'Right to Privacy' in India.
+Large business needs huge capital. A few partners with unlimited liability cannot raise it. The company solves this problem, because thousands of people can invest with limited risk. In India companies are governed by the **Companies Act, 2013**, which replaced the Act of 1956.
 
-**Privacy as an evolving concept**
+### Definition of a company (कायद्यानुसार कंपनी म्हणजे काय)
 
-1. **The classical idea.** In 1890, **Warren and Brandeis** described privacy as the **"right to be let alone"**: protection of the "inviolate personality" against unwanted publicity and intrusion. The focus was on physical space and dignity.
-2. **The shift to informational privacy.** In the digital economy, enormous volumes of personal data are generated by smartphones, social media, e-commerce, digital payments, wearables, CCTV and IoT. This data is stored and analysed using **big data and AI.** Privacy now means **control over one's personal information**: who collects it, for what purpose, how long it is kept, and with whom it is shared.
-3. **Data as currency.** Many "free" services are paid for with personal data. Users accept long, "take it or leave it" terms. Firms profile users for targeted advertising, credit scoring and pricing.
-4. **New risks:**
-   - data breaches and identity theft;
-   - surveillance by States and corporations;
-   - manipulation (micro-targeting);
-   - discrimination by algorithms;
-   - loss of autonomy.
-5. **A global response.** Specific data-protection laws:
-   - the EU's **GDPR (2018)**, a comprehensive, rights-based law;
-   - the US, which relies on sectoral and constitutional protection (a laissez-faire approach);
-   - China, with sectoral laws and the Cybersecurity Law (2017), and later the PIPL (2021).
-   
-   Privacy is now linked to competition law as well, since data monopolies raise concerns.
+1. **Section 2(20), Companies Act, 2013:** a company means a company incorporated under this Act or under any previous company law.
+2. **Chief Justice Marshall:** a corporation is "an artificial being, invisible, intangible, and existing only in contemplation of law".
+3. **Prof. Haney:** a company is an incorporated association, which is an artificial person created by law, having a separate entity, with a perpetual succession and a common seal.
 
-**Status of the right to privacy in India**
+Haney's definition is the most useful, because it contains the main features.
 
-1. **No express provision** in the Constitution.
-2. **Early judicial view.** *M.P. Sharma v. Satish Chandra* (1954, 8 judges) and *Kharak Singh v. State of U.P.* (1962, 6 judges, majority) held that privacy was not a fundamental right. However, the minority in *Kharak Singh* (Subba Rao J.) recognised it.
-3. **Gradual recognition**
-   - *Gobind v. State of M.P.* (1975).
-   - *R. Rajagopal v. State of T.N.* (1994): the right to be let alone.
-   - *PUCL v. Union of India* (1997): telephone tapping infringes privacy, with procedural safeguards laid down.
-   - *Selvi v. State of Karnataka* (2010): involuntary narco-analysis violates privacy.
-4. **The landmark: *Justice K.S. Puttaswamy (Retd.) v. Union of India* (2017).** A **9-judge bench unanimously** held:
-   - **privacy is a fundamental right**, protected under **Article 21** and the freedoms in Part III;
-   - *M.P. Sharma* and *Kharak Singh* are overruled to that extent;
-   - privacy includes **bodily, spatial, informational and decisional privacy;**
-   - any restriction must satisfy **legality, a legitimate aim, and proportionality;**
-   - the State must enact a **data-protection law.**
-5. **Follow-up cases**
-   - *Puttaswamy (Aadhaar)* (2018): Aadhaar was upheld for welfare, but Section 57 (private use) was struck down.
-   - *Navtej Singh Johar* (2018): decisional privacy.
-6. **Statutory framework**
-   - **IT Act, 2000:**
-     - Section 43A: compensation for negligent handling of sensitive personal data;
-     - Section 72: breach of confidentiality by officials;
-     - **Section 72A:** disclosure in breach of a lawful contract (up to 3 years' imprisonment or a fine of ₹5 lakh);
-     - Section 66E: voyeurism.
-   - **SPDI Rules, 2011:** privacy policy, written consent, limits on disclosure and transfer.
-   - **Justice B.N. Srikrishna Committee (2018)** proposed a draft bill introducing the concepts of "data principal" and "data fiduciary". This led to the PDP Bill, 2019 (withdrawn in 2022).
-   - **Digital Personal Data Protection Act, 2023**, with the **DPDP Rules notified in November 2025:**
-     - consent-based processing for a lawful purpose;
-     - notice;
-     - duties of data fiduciaries (security safeguards, breach notification, erasure);
-     - additional obligations for significant data fiduciaries;
-     - rights of data principals (access, correction, erasure, grievance redress, nomination);
-     - the **Data Protection Board of India;**
-     - penalties of up to **₹250 crore.**
+### Features of a company (कंपनीची खास वैशिष्ट्ये)
 
-**Conclusion.** Privacy has evolved from the "right to be let alone" to a constitutionally guaranteed right of informational self-determination. Businesses handling personal data in India must now treat consent, purpose limitation and security as legal obligations.
+```mermaid
+flowchart TD
+    A["Features of a company"] --> B["Incorporated association"]
+    A --> C["Separate legal entity"]
+    A --> D["Perpetual succession"]
+    A --> E["Limited liability"]
+    A --> F["Artificial person"]
+    A --> G["Common seal (optional)"]
+    A --> H["Transferable shares"]
+```
 
-Source: Block 5, Unit 11 – Data Protection and Privacy (11.2 Privacy as an Evolving Concept; 11.3–11.6)
+*Figure: Features of a company (draw this in the exam)*
 
----
+1. **Incorporated association** (कायद्याखाली नोंदवलेला लोकांचा गट). Registration is compulsory. A public company needs at least 7 persons, a private company 2 and a One Person Company 1 (Section 3(1)).
 
-## Q7. Explain the Environmental Protection Framework in India and its impact on businesses and industries.
+2. **Separate legal entity** (कंपनी तिच्या मालकांपासून वेगळी व्यक्ती). After registration the company is a person different from its members. It owns property, makes contracts, sues and is sued in its own name.
+    - ***Salomon v Salomon & Co. (1897)*:** Mr Salomon sold his boot business to his own company and took secured debentures. When it failed, he was paid before the unsecured creditors, because the company was a different person.
+    - ***Macaura v Northern Assurance Co. (1925)*:** a shareholder insured the company's timber in his own name. It burnt, but he could not claim. The timber belonged to the company.
 
-**Constitutional base**
-- **Article 48A** (DPSP) and **Article 51A(g)** (Fundamental Duty) were added by the **42nd Amendment, 1976.**
-- **Article 21** includes the right to a pollution-free environment (*M.C. Mehta*; *Virender Gaur*).
-- **Article 19(1)(g)** does not protect polluting trade (*Burrabazar Fireworks Dealers Association*).
+3. **Perpetual succession** (सदस्य बदलले तरी कंपनी चालूच). Members may come and go, but the company goes on. Death, insolvency or sale of shares does not end it. Only winding up under law ends it.
 
-**Statutory framework and impact on business**
+4. **Limited liability** (तोट्यात भागधारक ठरलेल्या रकमेपुरताच देतो). In a company limited by shares, a member pays only the amount unpaid on his shares. In a company limited by guarantee, he pays only the guaranteed amount on winding up.
 
-| Law | Key provisions | Impact on business |
+5. **Artificial person** (कायद्याने मानलेली, प्रत्यक्ष शरीर नसलेली व्यक्ती). The company has rights and duties, but no body or mind. So it acts through its directors and officers. It is not a citizen, but it has nationality, domicile and residence.
+
+6. **Common seal** (कंपनीची अधिकृत सही म्हणून वापरलेला शिक्का). It was once compulsory. The Companies (Amendment) Act, 2015 made it optional. Without a seal, two directors, or one director and the company secretary, sign the documents.
+
+7. **Transferable shares** (शेअर दुसऱ्याला विकता येतात). Under Section 44, shares are movable property. A public company's shares can be sold easily. A private company restricts transfer through its Articles.
+
+**Other features** (not in the IGNOU book — addition): ownership is separate from management, because shareholders elect a board of directors. Also, a company cannot act beyond the objects written in its Memorandum.
+
+### Company and partnership compared
+
+| Basis | Company | Partnership |
 |---|---|---|
-| **Water (Prevention and Control of Pollution) Act, 1974** | CPCB and SPCBs; effluent standards; prohibition of discharging polluting matter; SPCB powers of information, sampling and entry; **consent to establish (CTE) and consent to operate (CTO)** before discharging effluent; penalties of 3 months to 6 years' imprisonment plus daily fines; officers in charge are liable for company offences | Must install ETPs or CETPs; obtain and renew consents; risk of closure (Section 33A) and prosecution of directors |
-| **Air (Prevention and Control of Pollution) Act, 1981** | Covers noise as well; emission standards; consent needed in air-pollution control areas; similar powers and penalties | Stack monitoring, emission control equipment; closure risk (Section 31A); mining without consent held illegal (*M.C. Mehta*) |
-| **Environment (Protection) Act, 1986** | An umbrella law after Bhopal; sweeping powers for the Centre to set standards, restrict industry locations, and regulate hazardous substances and accidents; rules made under it | Compliance with many rules: hazardous waste, e-waste, plastics, CRZ, EIA |
-| **EIA Notification, 2006** | Prior **environmental clearance** for new or expanded projects. Category A by MoEFCC; Category B (B1/B2) by SEIAA; district bodies for minor minerals | Time and cost for clearances; public hearings; project design must reduce impact |
-| **CRZ Notification, 2019** | Regulates coastal construction. CRZ-I/IV clearance by MoEFCC, CRZ-II/III by States; relaxed no-development zones | Boost to tourism and real estate, within limits |
-| **Waste management rules (2016)** | **Extended Producer Responsibility (EPR)** for plastic, e-waste, batteries; producers must arrange take-back and recycling | Collection systems and compliance costs; new recycling business opportunities |
-| **Forest (Conservation) Act, 1980** | Central approval before diverting forest land (above 40 ha by MoEFCC) | Delays for mining and infrastructure; compensatory afforestation |
-| **Wildlife (Protection) Act, 1972** | Permits for activities affecting protected areas; National Board for Wild Life | Constraints on projects near sanctuaries |
-| **NGT Act, 2010** | Specialised tribunal; environmental compensation; up to 3 years' imprisonment or a ₹10 crore fine for non-compliance | Swift, heavy liability; the CPCB Environmental Compensation Fund |
+| Legal status | Separate person | Not separate from partners |
+| Liability | Limited, usually | Unlimited |
+| Life | Continues even if members change | May end on death or insolvency |
+| Transfer of share | Easy in a public company | Needs consent of partners |
+| Registration | Compulsory | Optional |
 
-**Colour-coding of industries (2016).** Industries are classed by a Pollution Index (PI):
-- **Red:** PI of 60 and above (e.g., asbestos, oil and gas). Normally not allowed in eco-fragile areas.
-- **Orange:** PI of 41–59.
-- **Green:** PI of 21–40.
-- **White:** PI up to 20. Non-polluting; only intimation is needed, with no consent.
+*Table: Why a company is different from a partnership*
 
-**PARIVESH (2018)** is a single-window online portal for environment, forest, wildlife and CRZ clearances.
+### Example
 
-**Judicial principles affecting business**
-- **Polluter pays** and the **precautionary principle** (*Vellore Citizens*, *Indian Council for Enviro-Legal Action*).
-- **Absolute liability** for hazardous industries (*M.C. Mehta*, Oleum gas).
-- **Exemplary damages** (*Kamal Nath*).
-- In **Sterlite (2013)**, damages equal to 10% of PBDIT (≈ ₹100 crore) were imposed.
+*(Hypothetical)* Meera buys fully paid shares worth ₹50,000 in a listed steel company. The company takes a bank loan of ₹500 crore and fails to repay it. The bank can claim the company's property. It cannot touch Meera's house, because the company is a separate person and her liability is limited. If Meera sells her shares, the company continues as before.
 
-**Market-based and disclosure measures**
-- The **PAT scheme** (tradable energy-saving certificates).
-- **Green bonds.**
-- **SEBI BRR/BRSR** disclosures (top 1,000 listed companies).
-- The MSME **ZED** certification.
-- India's climate commitments (NAPCC, NDC, net zero by 2070).
+### Conclusion
 
-**Overall impact**
-- **Costs and compliance:** consents, clearances, monitoring, EPR and reporting. There is also a risk of closure, penalties, and the personal liability of officers.
-- **Opportunities:** green products, the renewable energy and recycling industries, access to green finance, ESG investors and reputation.
-- **Strategic shift:** environmental compliance is now part of corporate governance and sustainability strategy.
+Separate legal entity and limited liability are the two strongest features of a company. They allow large capital and long life. In return, the law asks a company to register, disclose its accounts and follow strict rules.
 
-**Conclusion.** India's environmental framework is stringent and increasingly enforced by courts and the NGT. Businesses that build sustainability into operations reduce legal risk and gain a competitive edge.
+> **मराठीत समजून घ्या:** गावातील देवस्थान संस्थेचे विश्वस्त बदलतात, पण संस्था चालूच राहते. तिची जमीन आणि बँक खाते संस्थेच्या नावावर असते, विश्वस्तांच्या नावावर नसते. कंपनीही अशीच वेगळी व्यक्ती मानली जाते. भागधारक बदलला किंवा वारला तरी कंपनी संपत नाही. कंपनीने कर्ज बुडवले तर बँक कंपनीची मालमत्ता घेते; भागधारकाचे घर घेत नाही. त्याचे नुकसान त्याने गुंतवलेल्या रकमेपुरतेच असते.
 
-Source: Block 6, Unit 12 – Environment Protection and Sustainability (12.2–12.5, 12.7)
+<!-- -->
 
----
+> **परीक्षेत लिहिताना:**
+>
+> - सुरुवात Section 2(20) आणि Haney यांच्या व्याख्येने करा.
+> - Separate legal entity सोबत *Salomon* (1897) आणि *Macaura* (1925) हे निकाल लिहा.
+> - Common seal आता optional आहे (2015); तो compulsory आहे असे लिहू नका.
 
-## Q8. Briefly explain the evolution of Consumer Protection in India and discuss the role of Authorities which have been created under the Consumer Protection Act, 2019, for the protection of consumer rights.
+*📘 Source: Block 2, Unit 4 "The Companies Act, 2013" — §4.1–4.2*
 
-**Evolution**
-1. **Ancient India.** Kautilya's *Arthashastra* provided for punishing adulteration and short weighing.
-2. **Global movement.**
-   - **President John F. Kennedy's** message to the US Congress on **15 March 1962** listed four consumer rights: safety, information, choice and to be heard. 15 March became **World Consumer Rights Day.** *(The course book prints 1952; the correct year is 1962.)*
-   - The **UN Guidelines for Consumer Protection (1985)** asked states to legislate.
-3. **Pre-1986 Indian laws** gave indirect protection:
-   - Contract Act; Sale of Goods Act;
-   - Prevention of Food Adulteration Act;
-   - Standards of Weights and Measures Act;
-   - ISI (Certification Marks) Act;
-   - Agricultural Produce (Grading and Marking) Act;
-   - Drugs Acts; MRTP Act.
-   
-   Remedies under them were slow and costly.
-4. **Consumer Protection Act, 1986.**
-   - Passed the year after the UN Guidelines. It created Consumer Protection Councils and a three-tier quasi-judicial redressal machinery.
-   - India was perhaps unique in having such dedicated machinery.
-   - **Over time:**
-     - delays;
-     - court-like procedures;
-     - lawyers' dominance;
-     - no regulator for unfair trade practices or misleading advertisements;
-     - no product liability;
-     - new challenges from e-commerce, tele-marketing, direct selling and global supply chains.
-5. **Consumer Protection Act, 2019** (effective **20 July 2020**). A modern law with:
-   - the **CCPA;**
-   - **product liability;**
-   - **mediation;**
-   - **e-filing;**
-   - filing at the complainant's place;
-   - penalties for **misleading advertisements** (including on endorsers);
-   - **unfair contracts;**
-   - the **E-commerce Rules, 2020;**
-   - CCPA guidelines on dark patterns (2023).
+## Q5. Write notes on the following: (a) Classes of Capital Account transactions as per Foreign Exchange Management Act (FEMA) (b) Duties of an Authorised Person under FEMA (परदेशी मालमत्ता-देणी बदलणारे व्यवहार आणि परकीय चलन हाताळणाऱ्या बँकेची कर्तव्ये) [20 marks]
 
-**Authorities under the 2019 Act and their roles**
+> **In short:** FEMA allows capital account transactions only in listed classes. An authorised person, usually a bank, must check every deal and follow RBI directions.
 
-**1. Consumer Protection Councils** (Central, State and District; Sections 3–9)
-- **Advisory bodies** that promote and protect consumer rights and advise governments on consumer policy.
+### Introduction
 
-**2. Central Consumer Protection Authority (CCPA)** (Sections 10–27; set up in July 2020)
-- A regulator for consumers **as a class**, with an investigation wing under a Director-General.
-- Inquires into violations of consumer rights and unfair trade practices, **suo motu** or on complaint.
-- Orders the **recall** of unsafe goods, the withdrawal of services, **refunds**, and the discontinuation of unfair practices.
-- Takes action against **false or misleading advertisements:**
-  - penalty of up to ₹10 lakh (₹50 lakh for a repeat offence) on manufacturers and endorsers;
-  - prohibition of endorsers for up to 1 year (3 years for a repeat).
-- Issues safety notices and guidelines; carries out search and seizure; files complaints before the Commissions.
-- *Example:* CCPA actions against misleading claims in coaching-centre advertisements, and against e-commerce dark patterns.
+The **Foreign Exchange Management Act, 1999 (FEMA)** replaced FERA, 1973. It has two aims: to make foreign trade and payments easy, and to keep the foreign exchange market orderly. It divides all deals into **current account** and **capital account** transactions. Only an authorised person may deal in foreign exchange.
 
-**3. Consumer Disputes Redressal Commissions** (three tiers; Sections 28–73)
-| Level | Composition | Pecuniary jurisdiction (current, by the value of consideration paid) | Powers |
+### (a) Classes of capital account transactions (मालमत्ता किंवा देणी बदलणारे परदेशी व्यवहार)
+
+#### Meaning
+
+Under Section 2(e), a **capital account transaction** changes the assets or liabilities, including **contingent liabilities** (पुढे येऊ शकणारी संभाव्य देणी), of:
+
+- a resident, outside India; or
+- a non-resident, in India.
+
+Under Section 6, such deals are allowed only within set classes, limits and conditions. The classes are listed in two schedules of the FEM (Permissible Capital Account Transactions) Regulations, 2000.
+
+#### The two classes
+
+**Schedule I: by persons resident in India**
+
+1. Investment in foreign securities.
+2. Foreign currency loans raised in India or abroad.
+3. Transfer of **immovable property** (जमीन, घर यांसारखी न हलणारी मालमत्ता) outside India.
+4. Guarantees in favour of non-residents.
+5. Export, import and holding of currency.
+6. Loans and overdrafts to non-residents.
+7. Foreign currency accounts in India and abroad.
+8. Insurance policy from a foreign insurer.
+9. **Remittance** (पैसे एका देशातून दुसऱ्या देशात पाठवणे) abroad of capital assets.
+10. Sale and purchase of forex derivatives, and of commodity derivatives abroad.
+
+**Schedule II: by persons resident outside India**
+
+1. Investment in India: buying securities of an Indian company, or adding capital to a firm.
+2. Buying and transferring immovable property in India.
+3. Guarantees for residents.
+4. Import and export of currency.
+5. Deposits with residents.
+6. Foreign currency accounts in India.
+7. Remittance abroad of capital assets in India.
+
+#### Conditions and prohibited sectors
+
+1. A person may draw foreign exchange only within the limit. He must file a **declaration** (व्यवहाराची खरी माहिती देणारे लेखी निवेदन) in the required form.
+2. The RBI cannot stop drawal for repayment of loans in instalments or for depreciation of direct investments.
+3. A non-resident cannot invest in five areas: chit funds, Nidhi companies, agriculture or plantation, real estate business or farm houses, and trading in Transferable Development Rights.
+
+*Update (not in the IGNOU book — addition):* today the RBI makes the rules for debt instruments. The Central Government makes them for non-debt instruments.
+
+*Example (hypothetical):* An Indian company buys shares of a firm in Germany. This is Schedule I. An NRI in Dubai buys a flat in Pune. This is Schedule II. But school fees sent abroad are a current account transaction.
+
+### (b) Duties of an authorised person (परकीय चलन हाताळण्याची RBI ची परवानगी असलेल्या संस्थेची कामे)
+
+#### Meaning
+
+Under Section 2(c), an authorised person is an **authorised dealer** (परकीय चलन व्यवहाराची परवानगी असलेली बँक), a money changer, an off-shore banking unit or any other person authorised to deal in foreign exchange or foreign securities. The RBI gives this authority **in writing** and with conditions (Section 10). It can **revoke** (दिलेली परवानगी काढून घेणे) the authority in the public interest or if conditions are broken. But it must first give a chance of being heard.
+
+#### Duties
+
+```mermaid
+flowchart LR
+    A["Take declaration"] --> B["Check purpose"]
+    B --> C["Allow or refuse"]
+    C --> D["Report doubt to RBI"]
+    D --> E["Keep records, file returns"]
+```
+
+*Figure: How an authorised person handles a request (draw this in the exam)*
+
+1. **Follow RBI directions.** It must obey RBI directions in all dealings. It cannot go beyond the terms of its authority without RBI permission (Section 10(4)).
+2. **Know the purpose.** Before a deal, it must take a declaration and enough information from the customer. It must be reasonably satisfied that the deal does not break or evade FEMA (Section 10(5)).
+3. **Refuse in writing.** If the customer refuses or gives unsatisfactory answers, it must refuse the deal in writing.
+4. **Report to the RBI.** If it suspects a **contravention** (कायद्यातील नियम मोडणे), it must report the matter.
+5. **Obey payment directions.** The RBI can direct it to do, or not to do, any act about payments (Section 11(1)).
+6. **Furnish information.** It must give information and returns as directed (Section 11(2)).
+7. **Allow inspection.** The RBI may inspect its business. It must produce books, accounts and documents (Section 12).
+
+**Penalty.** For breach of directions or failure to file returns, the RBI may fine it up to ₹10,000. A continuing breach costs up to ₹2,000 more per day (Section 11(3)).
+
+*Example (hypothetical):* Mrs Patil asks her bank to send USD 40,000 to a university in the USA. The bank takes Form A2, a declaration and the fee letter. The purpose is clear, so it sends the money. Another customer refuses to state his purpose. The bank refuses in writing.
+
+### Conclusion
+
+FEMA does not ban foreign deals. It allows them in fixed classes and through known channels. The authorised person is the gatekeeper who makes this system work.
+
+> **मराठीत समजून घ्या:** गावातील धान्य गोदामात माल ठेवायला किंवा काढायला ठरलेले प्रकार आणि मर्यादा असतात. दारावरचा रखवालदार चिठ्ठी तपासतो, कारण विचारतो आणि संशय आला तर मालकाला कळवतो. परकीय चलनाचेही असेच आहे. कोणते मोठे व्यवहार चालतील याची यादी कायद्यात आहे. बँक हा रखवालदार आहे आणि रिझर्व्ह बँक मालक आहे. कागद नीट नसतील तर बँक व्यवहार नाकारते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - दोन्ही टिपांना प्रत्येकी १० गुण समजून सारखा वेळ द्या (प्रत्येकी १७ मिनिटे).
+> - (a) साठी Schedule I आणि II अशा दोन याद्या, (b) साठी पाच चौकटींची आकृती काढा.
+> - शिक्षण किंवा प्रवास खर्च हा current account व्यवहार आहे; तो (a) मध्ये उदाहरण म्हणून देऊ नका.
+
+*📘 Source: Block 4, Unit 8 "Foreign Exchange Management and Related Regulations" — §8.5, §8.7, §8.8, §8.10*
+
+## Q6. Discuss 'Privacy' as an evolving concept in the Digital context and explain status of 'Right to Privacy' in India. (डिजिटल युगात खासगीपणाचा अर्थ कसा बदलला आणि भारतात हा हक्क आहे का) [20 marks]
+
+> **In short:** Privacy has grown from the right to be let alone to control over one's own information. In India it is a fundamental right since the Puttaswamy judgment of 2017.
+
+### Introduction
+
+Every phone call, digital payment and online search creates data about us. Each small piece may look harmless. Together the pieces can show our habits, health and money. So privacy, an old idea, has become very important in the digital age.
+
+### Privacy as an evolving concept (काळानुसार खासगीपणाचा अर्थ कसा बदलला)
+
+```mermaid
+flowchart LR
+    A["Dignity of the person"] --> B["Right to be let alone"]
+    B --> C["Freedom to shape identity"]
+    C --> D["Digital data and AI"]
+    D --> E["Informational privacy"]
+```
+
+*Figure: How the idea of privacy evolved (draw this in the exam)*
+
+1. **The early idea.** Privacy first protected the **dignity** (माणूस म्हणून असलेला मान) of a person. Warren and Brandeis wrote about it in 1890. They spoke of the "inviolate personality" of a person.
+2. **What was not covered.** It did not cover matters published with consent or already known to the public.
+3. **Self-definition.** Later, privacy came to mean the freedom to shape one's own identity, in public or in private.
+4. **The digital shift.** Firms can now store and study huge volumes of data. **Aggregation** (तुकड्या-तुकड्यांची माहिती जोडून पूर्ण चित्र बनवणे) helps them build a full profile of a person.
+5. **Artificial intelligence.** AI adds a new threat to **personal autonomy** (स्वतःचे निर्णय स्वतः घेण्याचे स्वातंत्र्य).
+6. **Informational privacy** (माझी माहिती कोणाकडे जावी यावर माझे नियंत्रण). This is the modern meaning of privacy. A person must be able to control information about himself.
+7. **The consent problem.** Many apps say, "accept our policy or do not use the service". Such **take-it-or-leave-it consent** (पर्याय न ठेवता घेतलेली नावापुरती संमती) is not real consent. So strong laws are needed.
+
+### Status of the right to privacy in India (न्यायालयांनी हा हक्क कसा मान्य केला)
+
+The Constitution does not mention a right to privacy in clear words. So the courts had to decide.
+
+| Year | Case | What the court said |
+|---|---|---|
+| 1954 | *M.P. Sharma v. Satish Chandra* | Privacy is not a guaranteed fundamental right (8 judges) |
+| 1962 | *Kharak Singh v. State of U.P.* | Repeated the same view |
+| 1997 | *PUCL v. Union of India* | Telephone tapping infringes privacy |
+| 2010 | *Selvi v. State of Karnataka* | Narco-analysis and similar tests without consent violate privacy |
+| 2017 | *K.S. Puttaswamy v. Union of India* | Privacy is a fundamental right (9 judges, unanimous) |
+
+*Table: Journey of the right to privacy in Indian courts (draw this in the exam)*
+
+#### The Puttaswamy judgment, 2017
+
+The case came from **Aadhaar**. The petitioners said that storing fingerprints and iris scans could lead to misuse and data leaks. The Court held that privacy is part of human dignity. It is protected under **Article 21** and Part III of the Constitution. The two early cases were overruled on this point.
+
+The right is not absolute. The State may limit it only if four tests are passed:
+
+1. **Legality** (सरकारला तसा अधिकार देणारा कायदा हवा): there must be a law.
+2. **Legitimate aim** (कारण योग्य व गरजेचे हवे): the purpose must be proper.
+3. **Rational connection** (उपाय आणि कारण यांचा थेट संबंध हवा): the action must serve that purpose.
+4. **Proportionality** (गरजेपेक्षा जास्त बंधन घालायचे नाही): the limit must not be heavier than needed.
+
+The Court also asked the government to create a data protection regime.
+
+#### Protection by statute
+
+1. **Information Technology Act, 2000.** Section 43A gives compensation if a company is careless with sensitive data. Section 72A punishes disclosure in breach of a contract, with up to 3 years in prison or a fine up to ₹5 lakh, or both.
+2. **SPDI Rules, 2011.** A company must publish a privacy policy and take written consent before collecting sensitive data.
+3. **Srikrishna Committee, 2018.** It prepared a draft Bill. The Personal Data Protection Bill, 2019 followed.
+4. **Present position** (not in the IGNOU book — addition). The 2019 Bill was withdrawn in August 2022. The **Digital Personal Data Protection Act, 2023** was passed, and its Rules were notified in November 2025. It is being applied in stages. Until about May 2027, Section 43A and the SPDI Rules continue.
+
+### Example
+
+*(Hypothetical)* Ramesh takes a ₹20,000 loan from an app. The app forces him to share his contacts. He misses one instalment, and agents send messages to his relatives. His consent was not free. The data was taken for the loan, but it was used to shame him. This breaks his informational privacy.
+
+### Conclusion
+
+Privacy has moved from a wall around the home to control over data. The courts first refused this right, but in 2017 they made it fundamental. Now good laws and careful companies must make it real in daily life.
+
+> **मराठीत समजून घ्या:** पूर्वी घराला कुंपण आणि दाराला कडी असली की खासगीपणा जपला जाई. आज आपली माहिती कुंपणाबाहेर असते: मोबाईलमध्ये, बँकेत आणि दुकानाच्या संगणकात. आपली रोजनिशी कोणी विचारल्याशिवाय वाचू नये, तसेच आपली माहिती कोण वापरतो हे आपणच ठरवावे. आधी न्यायालयाने हा मूलभूत हक्क मानला नव्हता. २०१७ मध्ये पुट्टस्वामी खटल्यात तो मान्य झाला. तरी योग्य कायदा आणि गरज असेल तर सरकार मर्यादा घालू शकते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - प्रश्नाचे दोन भाग सारखे महत्त्वाचे आहेत: privacy चा बदलता अर्थ आणि भारतातील स्थिती.
+> - खटल्यांचा तक्ता वर्षांसह लिहा: 1954, 1962, 1997, 2010, 2017.
+> - Puttaswamy मधील चार कसोट्या आणि Article 21 विसरू नका. 2019 चे Bill हा कायदा झाला असे लिहू नका.
+
+*📘 Source: Block 5, Unit 11 "Data Protection and Privacy" — §11.1–11.4, §11.6–11.7*
+
+## Q7. Explain the Environmental Protection Framework in India and its impact on businesses and industries. (निसर्ग जपण्यासाठी कोणते कायदे आहेत आणि त्यांचा उद्योगांवर काय परिणाम होतो) [20 marks]
+
+> **In short:** The Constitution, several Acts, Pollution Control Boards and courts protect the environment. They add cost and risk for business, but also open new opportunities.
+
+### Introduction
+
+In the beginning, India made environmental laws piece by piece, after a problem had become serious. The Stockholm Declaration of 1972 started the change. The Bhopal gas tragedy of 1984 was the turning point. Today India has a wide legal framework.
+
+### The framework (राज्यघटना, कायदे, मंडळे आणि न्यायालये)
+
+```mermaid
+flowchart TD
+    A["Environmental framework"] --> B["Constitution"]
+    A --> C["Acts of Parliament"]
+    A --> D["Rules and notifications"]
+    A --> E["Pollution Control Boards"]
+    A --> F["Supreme Court and NGT"]
+```
+
+*Figure: Environmental protection framework in India (draw this in the exam)*
+
+#### 1. Constitution
+
+- **Article 48A** asks the State to protect the environment, forests and wildlife. **Article 51A(g)** makes it a duty of every citizen. Both were added by the 42nd Amendment, 1976.
+- **Article 21**, the right to life, includes a **pollution-free environment** (*Virender Gaur v. State of Haryana*, 1995).
+- **Article 19(1)(g)** gives freedom of trade, but not freedom to pollute.
+
+#### 2. Main Acts
+
+| Law | What it does |
+|---|---|
+| Water Act, 1974 | Created Central and State **Pollution Control Boards** (संमती देणारे व तपासणी करणारे मंडळ); consent needed before releasing **effluent** (कारखान्यातून बाहेर पडणारे घाण पाणी) (Section 25) |
+| Air Act, 1981 | Sets emission standards; covers noise; consent needed in control areas (Section 21) |
+| Forest (Conservation) Act, 1980 | Central approval needed to use forest land for other work |
+| Wildlife (Protection) Act, 1972 | Permit needed for work that may harm a protected area |
+| Environment (Protection) Act, 1986 | **Umbrella law** (सर्व पर्यावरण विषयांना एका छत्राखाली आणणारा कायदा); the Centre can set standards and make rules |
+| National Green Tribunal Act, 2010 | Special tribunal for environmental cases |
+
+*Table: Main environmental laws*
+
+#### 3. Rules and notifications under the 1986 Act
+
+1. **EIA Notification, 2006.** A new or expanding project needs **prior environmental clearance** (प्रकल्पाआधी निसर्गावरील परिणाम तपासून घ्यायची परवानगी). Category A goes to the Central Ministry and Category B to the State authority.
+2. **CRZ Notification, 2019.** It controls building near the sea coast.
+3. **Waste rules and EPR.** Under **Extended Producer Responsibility** (विकलेल्या वस्तूचा कचरा उत्पादकानेच परत घेणे), companies must collect back plastic and e-waste.
+4. **Colour categories, 2016.** Industries are marked red, orange, green or white by a pollution score. Red is the most polluting. *Update:* a blue category was added in January 2025. (not in the IGNOU book — addition)
+
+### Impact on businesses and industries (उद्योगांचा खर्च, धोका आणि संधी)
+
+1. **Prior permissions.** A firm needs consent to establish, consent to operate and, for many projects, environmental clearance. This takes time and money.
+2. **Limits on location.** Red category units are normally not allowed in eco-fragile areas. Coastal zones decide what can be built near the sea.
+3. **Compliance cost** (नियम पाळण्यासाठी कंपनीला करावा लागणारा खर्च). Firms must build treatment plants, test emissions and take back waste.
+4. **Personal liability.** If a company breaks the law, the officers in charge are also guilty (Water Act, Section 47).
+5. **Closure and damages.** Running without consent can lead to closure. In the Sterlite case (2013), a copper smelter ran without valid renewal of its consent. The Supreme Court ordered it to pay about ₹100 crore.
+6. **Heavy liability.** Under **absolute liability** (कोणतीही सबब न चालणारी संपूर्ण जबाबदारी), a hazardous industry has no excuse. Under the **polluter pays principle** (जो प्रदूषण करतो त्यानेच नुकसान भरून द्यायचे), it pays victims and also the cost of cleaning.
+7. **Disclosure.** SEBI's BRSR asks the top 1,000 listed companies to report on emissions and waste.
+8. **New opportunities.** Recycling, renewable energy, green bonds and green products are growing. The PARIVESH portal gives clearances through a single window.
+
+*Update (not in the IGNOU book — addition):* since 1 April 2024, breach of the 1986 Act brings a money penalty from ₹10,000 up to ₹15 lakh in place of imprisonment.
+
+**Limits of the framework.** The laws are strong, but enforcement is weak. Some State Boards lack experts and independence. Small firms also find many permissions costly.
+
+### Example
+
+*(Hypothetical)* Godavari Paper Mills near Nashik wants to expand. It applies on PARIVESH for clearance and takes consent from the State Board. One year its treatment plant fails and dirty water reaches the river. The NGT orders it to pay the farmers and clean the river. Later the mill saves energy and earns money by selling its extra energy certificates.
+
+### Conclusion
+
+India's framework joins the Constitution, Acts, rules, boards and courts. For business, it means more cost and responsibility. But firms that plan for the environment early reduce their legal risk and gain a better name.
+
+> **मराठीत समजून घ्या:** नदीच्या वरच्या बाजूला एखाद्याने घाण पाणी सोडले तर खालच्या शेतकऱ्यांचे पीक आणि गुरे यांचे नुकसान होते. म्हणून आधी परवानगी घ्या, पाणी शुद्ध करा आणि नुकसान केले तर भरपाई द्या, असे कायदा सांगतो. उद्योगाला यामुळे जादा खर्च येतो. पण कचऱ्यापासून नवीन वस्तू बनवणे, सौर ऊर्जा असे नवे व्यवसायही उभे राहतात. जो आधीपासून काळजी घेतो त्याला दंड आणि बंदीची भीती राहत नाही.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - आधी framework (घटना, कायदे, नियम, न्यायालये), मग impact. Impact ला किमान सहा मुद्दे द्या.
+> - कायद्यांची वर्षे लिहा: 1972, 1974, 1980, 1981, 1986, 2010.
+> - फक्त कायद्यांची यादी लिहून impact विसरणे ही नेहमीची चूक आहे.
+
+*📘 Source: Block 6, Unit 12 "Environment Protection and Sustainability" — §12.2–12.5, §12.7*
+
+## Q8. Briefly explain the evolution of Consumer Protection in India and discuss the role of Authorities which have been created under the Consumer Protection Act, 2019, for the protection of consumer rights. (ग्राहक संरक्षण कसे वाढत गेले आणि ग्राहकासाठी कोणत्या यंत्रणा काम करतात) [20 marks]
+
+> **In short:** Consumer protection grew from ancient rules to the Acts of 1986 and 2019. Today Councils advise, the CCPA regulates, Commissions decide and Mediation Cells settle.
+
+### Introduction
+
+Every person is a **consumer** (स्वतःच्या वापरासाठी वस्तू किंवा सेवा विकत घेणारा). But a single buyer is weak before a large company. So the law gives him rights and special authorities. India's main law today is the **Consumer Protection Act, 2019**.
+
+### Evolution of consumer protection (कौटिल्यापासून २०१९ च्या कायद्यापर्यंतचा प्रवास)
+
+```mermaid
+flowchart LR
+    A["Kautilya's rules"] --> B["1962: Kennedy's rights"]
+    B --> C["1985: UN Guidelines"]
+    C --> D["1986: First Act"]
+    D --> E["2019: New Act"]
+    E --> F["2020: Act in force"]
+```
+
+*Figure: Evolution of consumer protection (draw this in the exam)*
+
+1. **Ancient India.** Kautilya's Arthashastra had rules against cheating in weights, measures and quality.
+2. **World movement.** On 15 March 1962, US President John F. Kennedy spoke of four rights: safety, information, choice and the right to be heard. (The book prints 1952; the correct year is 1962.) 15 March is now World Consumer Rights Day. The **UN Guidelines for Consumer Protection** came in 1985.
+3. **Laws before 1986.** The Contract Act, the Sale of Goods Act, the Weights and Measures Act and the Prevention of Food Adulteration Act gave partial help. But the remedy was slow and costly.
+4. **Consumer Protection Act, 1986.** It set up councils and a three-tier system of consumer forums. Over time cases were delayed and lawyers made them like civil courts. There was no regulator for misleading advertisements or online fraud.
+5. **Consumer Protection Act, 2019.** It came into force on 20 July 2020. It added a regulator, mediation, **product liability** (सदोष वस्तूमुळे झालेल्या हानीची भरपाई देण्याची जबाबदारी), online complaints and rules for e-commerce.
+
+### Authorities under the 2019 Act and their role (ग्राहकासाठी काम करणाऱ्या चार यंत्रणा)
+
+```mermaid
+flowchart TD
+    A["Authorities under the 2019 Act"] --> B["Consumer Councils: advise"]
+    A --> C["CCPA: regulates"]
+    A --> D["Commissions: decide"]
+    A --> E["Mediation Cells: settle"]
+```
+
+*Figure: Four authorities and their main role (draw this in the exam)*
+
+#### 1. Consumer Protection Councils (Sections 3–9)
+
+These are **advisory bodies** (फक्त सल्ला देतात, निकाल देत नाहीत). They work at Central, State and District levels. They review consumer policy and suggest improvements. The Union Minister, the State Minister and the District Collector head them.
+
+#### 2. Central Consumer Protection Authority or CCPA (Sections 10–27)
+
+The CCPA protects consumers **as a class** (एका व्यक्तीसाठी नव्हे, सर्व ग्राहकांसाठी एकत्र). It has its own investigation wing. Its main roles are:
+
+- It inquires into unfair trade practices **suo motu** (तक्रार नसतानाही स्वतःहून), on a complaint or on government direction.
+- It orders **recall of goods** (विकलेला धोकादायक माल बाजारातून परत घेणे) and refund of the price.
+- It stops misleading advertisements. The penalty is up to ₹10 lakh, and up to ₹50 lakh for a repeat offence.
+- It can ban a careless **endorser** (जाहिरातीत वस्तूची शिफारस करणारी प्रसिद्ध व्यक्ती) for up to 1 year, or up to 3 years for a repeat offence.
+- It issues safety notices and guidelines, and files complaints before the Commissions.
+
+#### 3. Consumer Disputes Redressal Commissions (Sections 28–73)
+
+These are quick courts for consumers at three levels. The level depends on the price paid.
+
+| Commission | Limit in the book | Present limit (addition) | Powers |
 |---|---|---|---|
-| District Commission | President + at least 2 members | Up to ₹50 lakh | Original; review |
-| State Commission | President (former HC judge) + at least 4 members | ₹50 lakh – ₹2 crore | Original, appellate, revision, review |
-| National Commission | President (former SC judge) + at least 4 members | Above ₹2 crore | Original, appellate, revision, review; appeals from the CCPA |
+| District | Up to ₹1 crore | Up to ₹50 lakh | Original, review |
+| State | ₹1 crore to ₹10 crore | Above ₹50 lakh, up to ₹2 crore | Original, appeal, revision, review |
+| National | Above ₹10 crore | Above ₹2 crore | Original, appeal, revision, review; appeals against the CCPA |
 
-- The Act's original limits were ₹1 crore and ₹10 crore. These were revised by the **Consumer Protection (Jurisdiction) Rules, 2021.**
-- The Commissions have **civil-court powers.** Non-compliance with their orders is punishable with up to 3 years' imprisonment.
-- Complaints can be filed online (e-Daakhil) and at the complainant's place.
-- Further appeal lies to the **Supreme Court.**
+*Table: Three-tier consumer commissions. The present limits come from the Rules of December 2021 (not in the IGNOU book — addition).*
 
-**4. Consumer Mediation Cells** (Sections 74–81)
-- Attached to the Commissions. A settlement reached through mediation is final, with no appeal.
+A consumer can file the complaint where he lives or works. The Commission can order repair, replacement, refund or compensation. Disobeying its order can bring up to 3 years in prison. Appeal goes from District to State, then to the National Commission and the Supreme Court.
 
-**Conclusion.** From ancient rules to a dedicated statute with a regulator, commissions and mediation, India's consumer-protection framework now offers quick, low-cost and effective remedies suited to the digital marketplace.
+#### 4. Mediation Cells (Sections 74–81)
 
-Source: Block 6, Unit 14 – Consumer Protection Law (14.2 Evolution; 14.3 Consumer Authorities; 14.6 CCPA; 14.11 Councils; 14.12 Mediation)
+A cell is attached to every Commission. A neutral **mediator** (तोडगा काढायला मदत करणारी तटस्थ व्यक्ती) helps both sides to settle. The process is voluntary and confidential. If they agree, the Commission passes an order based on the settlement.
+
+### Example
+
+*(Hypothetical)* Meena of Kolhapur buys a ₹45,000 washing machine online. It arrives broken and the seller refuses a refund. She complains to the District Commission in her own city. Mediation is tried, but the seller does not agree. The Commission then orders replacement and compensation. If many buyers face the same defect, the CCPA can order a recall.
+
+### Conclusion
+
+Consumer law has moved from scattered rules to one strong Act. Councils, the CCPA, the Commissions and Mediation Cells do different jobs. Together they give the consumer a quick and cheap remedy.
+
+> **मराठीत समजून घ्या:** बाजारातून आणलेले बियाणे उगवले नाही, तर एकटा शेतकरी मोठ्या कंपनीशी कसा भांडणार? यासाठी चार मदतनीस आहेत. परिषद सरकारला सल्ला देते. केंद्रीय प्राधिकरण खराब माल बाजारातून परत घ्यायला लावते आणि खोटी जाहिरात थांबवते. आयोग त्या शेतकऱ्याची तक्रार ऐकून भरपाई देतो. मध्यस्थ दोघांना समोरासमोर बसवून तडजोड घडवतो. १९८६ च्या कायद्यात हे प्राधिकरण नव्हते; ते २०१९ च्या कायद्याने आले.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - Evolution थोडक्यात (एक पान), authorities सविस्तर (दोन पाने) लिहा; प्रश्नात "briefly" आहे.
+> - Kennedy चे भाषण 1962 चे आहे, 1952 चे नाही.
+> - आयोगांच्या मर्यादा पुस्तकाप्रमाणे लिहा (₹1 कोटी / ₹10 कोटी) आणि सध्याच्या मर्यादा एका ओळीत जोडा.
+
+*📘 Source: Block 6, Unit 14 "Consumer Protection Law" — §14.1–14.3, §14.6, §14.11–14.12*
