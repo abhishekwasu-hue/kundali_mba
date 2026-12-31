@@ -1,344 +1,627 @@
-# MMPC-006: Marketing Management
-## Solved Question Paper – Term-End Examination, December 2023
+# MMPC-006: Marketing Management — Solved Paper, December 2023
 
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+*3 hours · 100 marks · Section A: any three of four questions · Section B: compulsory case · all questions carry equal marks (25 each) · weightage 70%*
 
-**Note:** Attempt any **three** questions from Section A. Section B is **compulsory**. All questions carry equal marks (25 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All questions of Section A are answered so the student can choose any three.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 (a) | Relationship marketing and its popularity | 15, 1 | Theory | 2 of 10 |
+| Q1 (b) | Consumer vs industrial segmentation | 3 | Theory | 2 of 10 (industrial segmentation) |
+| Q2 (a) | Consumer decision-making process | 4 | Theory | 3 of 10 |
+| Q2 (b) | Marketing communication vs IMC | 9 | Theory | 2 of 10 |
+| Q3 (a) | Channel system and channel conflict | 12 | Theory | 2 of 10 |
+| Q3 (b) | Push and pull approaches in digital marketing | 14 | Theory | 2 of 10 |
+| Q4 (a) | Selling concept | 1 | Short notes | 6 of 10 (marketing philosophies) |
+| Q4 (b) | Psychographic segmentation | 3 | Short notes | 1 of 10 |
+| Q4 (c) | Functions of packaging | 6 | Short notes | 6 of 10 (packaging) |
+| Q4 (d) | Role of IMC in demand creation | 9 | Short notes | 2 of 10 |
+| Q4 (e) | Challenges in rural marketing | 15 | Short notes | 5 of 10 |
+| Q5 (i) | Pigeon: evaluate the communication strategy | 9, 10 | Case | 1 of 10 |
+| Q5 (ii) | Pigeon: other promotion mix elements | 9, 11 | Case | 5 of 10 (IMC and promotion tools) |
+| Q5 (iii) | Pigeon: channels of distribution | 12 | Case | 5 of 10 (distribution and channels) |
 
----
+*Counted from all 10 papers, December 2021 to June 2026. A topic is counted once per paper.*
 
-# Section A
+> **परीक्षेत लिहिताना:** सर्व प्रश्नांना सारखे म्हणजे २५ गुण आहेत. १० मिनिटे वाचन आणि निवड, मग तीन प्रश्न × ४० मिनिटे = १२० मिनिटे, आणि केसला ५० मिनिटे: एकूण १८० मिनिटे. Q2 (a) ग्राहकाची खरेदी प्रक्रिया आणि Q4 मधील ग्रामीण विपणन, आवरण हे विषय इतर पेपरमध्येही आले आहेत; ते आधी पाहा. IMC चा अभ्यास Q2, Q4 आणि Q5 या तिन्ही ठिकाणी उपयोगी पडतो.
 
-## Q1 (a). Define relationship marketing and provide reasons for its growing popularity in the current business environment.
+## Q1. (a) Define relationship marketing and provide reasons for its growing popularity in the current business environment. (b) Distinguish consumer segmentation and industrial segmentation. Discuss the bases for segmenting industrial markets with a suitable example. (ग्राहकाशी दीर्घ नाते का जपतात, आणि कंपन्या-ग्राहकांचे गट कसे पाडतात) [25 marks]
 
-### Definition
-**Relationship marketing** is a marketing approach whose main objective is to build **sustainable, long-term, mutually beneficial relationships with customers** (and other stakeholders) and to satisfy their needs continuously, rather than focusing on one-time sales. Kotler describes it as building mutually satisfying long-term relationships with key parties (customers, employees, suppliers, distributors and the financial community) in order to earn and retain their business. Its outcome is a **marketing network**: a company and its supporting stakeholders, with whom it has built mutually profitable relationships. The principle is simple: build an effective network of relationships with key stakeholders, and profits will follow.
+### (a) Relationship marketing and reasons for its popularity (एका विक्रीऐवजी ग्राहकाशी दीर्घ नाते जपणे)
 
-### Transactional vs relationship marketing (IGNOU)
+> **In short:** Relationship marketing builds long and satisfying ties with customers and partners. It is popular because keeping a customer costs less than finding a new one.
+
+#### Definition
+
+**Relationship marketing** aims at mutually satisfying, long-term relationships with key people: customers, employees, suppliers, distributors and investors. It tries to satisfy the customer again and again, not only once.
+
+These relationships together form a **marketing network** (कंपनी, ग्राहक, पुरवठादार यांच्या पक्क्या नात्यांचे जाळे). Today competition is between networks. The firm with the better network wins.
+
+It is the opposite of **transactional marketing** (फक्त एकदाच्या विक्रीकडे लक्ष देणारे विपणन).
+
 | Basis | Transactional marketing | Relationship marketing |
 |---|---|---|
-| Focus | One-time sale | Long-term relationship and repeat orders |
-| Time horizon | Short term | Long term |
-| Customer goal | Attracting new customers | Retaining customers |
-| Customer loyalty | Low | High |
-| Customer interaction | Minimum | Maximum |
-| Sales objective | Maximise current sales | Become the preferred supplier |
+| Time | Short term | Long term |
+| Customer goal | Attract new customers | Retain customers |
+| Loyalty | Low | High |
+| Interaction | Minimum | Maximum |
+| Nature | Getting an order | Getting repeat orders |
 
-### Tools of relationship marketing
-Loyalty and membership programmes (Myntra Insider, Amazon Prime, Shoppers Stop First Citizen, Zomato Gold, airlines' frequent-flyer points), personalised communication (CRM, e-mail, WhatsApp), excellent after-sales service, customer communities, key-account management in B2B, and measuring **customer lifetime value**.
+*Table: Transactional and relationship marketing compared (draw this in the exam)*
 
-### Reasons for its growing popularity
-1. **Retention is cheaper than acquisition:** acquiring a new customer costs several times more than retaining an existing one; loyal customers buy more, cost less to serve and are less price-sensitive.
-2. **Intense competition and commoditisation:** products are similar; relationships and service become the main differentiators.
-3. **Empowered customers:** with easy access to information and alternatives, customers switch easily; relationships build loyalty.
-4. **Technology and data:** CRM systems, analytics, mobile apps and AI make it possible to know and serve customers individually and at scale.
-5. **Growth of services and subscription models:** banking, telecom, OTT, SaaS and e-commerce depend on continuing relationships.
-6. **Word of mouth and social media:** satisfied, loyal customers become brand advocates; dissatisfied ones can damage reputation publicly.
-7. **Customer lifetime value:** firms now value customers over their lifetime, not per transaction.
-8. **Lower transaction costs:** in B2B, routine repeat transactions reduce negotiation cost and time; competition is between marketing networks, not individual companies.
-9. **Holistic marketing:** the shift from "make and sell" to sensing and serving the needs of all stakeholders.
+#### Reasons for its growing popularity
 
-### Conclusion
-Relationship marketing shifts the focus from making a sale to creating a customer for life. In today's competitive, digital and service-driven environment, it is a key source of sustainable competitive advantage.
+1. **Lower cost.** Keeping an old customer usually costs less than winning a new one.
+2. **More competition.** Products look alike and buyers have many choices. A good relationship stops them from going to a rival.
+3. **Better technology.** Customer databases, apps and messages make personal contact cheap. This is called **CRM** (ग्राहकाच्या नोंदी वापरून त्याच्याशी नाते जपणे).
+4. **Customer lifetime value** (एक ग्राहक आयुष्यभरात कंपनीला किती फायदा देतो). Firms now count the total value of a customer over many years. It includes purchases, referrals and feedback.
+5. **Word of mouth.** Loyal customers bring friends and try new products. Unhappy customers can complain online at once.
+6. **Growth of services.** Banks, hospitals and hotels depend on trust, and trust needs a long relationship.
+7. **Easier business deals.** Between firms, repeat transactions become routine. This saves time in bargaining.
 
-*Source: Block 4, Unit 15 – Other Emerging Issues in Marketing (15.6 Relationship marketing; 15.6.1 Elements); Block 1, Unit 1 (Holistic marketing: relationship marketing)*
+#### How firms practise it
 
----
+The book gives three elements of a programme:
 
-## Q1 (b). Distinguish consumer segmentation and industrial segmentation. Discuss the bases for segmenting industrial markets with a suitable example.
+1. Build a customer database.
+2. Send a suitable message to each customer.
+3. Track the result and the cost of the relationship.
 
-### Consumer vs industrial segmentation
-| Basis | Consumer market segmentation | Industrial (organisational) market segmentation |
+*Examples:* Amazon Prime, Shoppers Stop's First Citizen card and airline frequent-flyer points.
+
+#### Conclusion
+
+Relationship marketing changes the question from "How many did we sell today?" to "How many came back?" In a competitive market, a loyal customer is a real asset.
+
+> **मराठीत समजून घ्या:** गावातला जुना किराणा दुकानदार नाव घेऊन बोलतो, आवडीचा चहा आठवणीने ठेवतो आणि अडचणीत उधारी देतो. म्हणून कुटुंब पिढ्यान् पिढ्या तिथेच खरेदी करते. जत्रेतला विक्रेता मात्र एकदा विकतो आणि निघून जातो. मोठ्या कंपन्यांना प्रत्येक ग्राहक ओळखता येत नाही, म्हणून त्या नोंदी, सदस्यत्व कार्ड आणि संदेश वापरतात. साधन वेगळे असले तरी हेतू तोच: ग्राहक परत यावा.
+
+*📘 Source: Block 4, Unit 15 "Other Emerging Issues in Marketing" — §15.6; Block 1, Unit 1 — §1.7*
+
+### (b) Consumer and industrial segmentation (घरगुती ग्राहकांचे गट आणि कंपन्या-ग्राहकांचे गट)
+
+> **In short:** Consumer segmentation groups people by who they are and how they live. Industrial segmentation groups firms by type, size and buying situation.
+
+#### Meaning
+
+**Segmentation** (ग्राहकांचे गरजेनुसार गट पाडणे) means dividing a mixed market into groups of buyers with similar needs. **Consumer segmentation** divides people and families. **Industrial segmentation** divides factories, offices, government bodies and other institutions.
+
+#### Difference
+
+| Basis | Consumer segmentation | Industrial segmentation |
 |---|---|---|
-| Buyers | Individuals and households buying for personal use | Firms, institutions and government buying for production, resale or operations |
-| Number and size | Very many, small buyers | Fewer, larger buyers; each large customer may be a segment by itself |
-| Bases | Geographic, demographic, psychographic, behavioural | Type of customer / end use, customer size, buying situation, geographic location, purchasing approach, buying criteria, operating variables |
-| Buying motives | Emotional as well as rational | Mainly rational and economic (cost, quality, delivery, service) |
-| Decision makers | Individual or family | Buying centre (users, influencers, buyers, deciders, approvers) |
-| Demand | Direct | Derived from consumer demand |
-| Marketing approach | Mass media, retail channels | Personal selling, key-account management, customised offers |
+| Buyers | Millions of individuals and families | Few, but large buyers |
+| Bases used | Age, income, lifestyle, benefit, usage | Industry, size, buying situation, location |
+| Purpose of buying | Personal or family use | To produce, resell or run the work |
+| Decision | One person or a family | A group with fixed rules |
+| Reaching the buyer | Mass media and shops | Sales staff and direct contact |
+| Example | Soap for beauty, herbal or low-price buyers | Pumps for car makers or government |
 
-IGNOU notes that industrial segmentation uses comparable variables: segmenting by end-use application is essentially **benefit segmentation**; geographical location is a **demographic** basis; the way a company buys is a **behavioural** basis. With growing knowledge, segmentation can also use buying criteria (technical, economic, commercial).
+*Table: Consumer and industrial segmentation (draw this in the exam)*
 
-### Bases for segmenting industrial markets (IGNOU: three common bases)
-1. **Type of customer (end-use application):** e.g. a pump manufacturer segments customers into automobiles, electrical appliances, agriculture, government departments; each needs different specifications and service.
-2. **Customer size:** major and minor accounts. *IGNOU example:* an office-furniture maker treats large, reputed companies as **major accounts** handled by national account managers with field managers, and smaller accounts as **dealer accounts** handled by field staff with authorised dealers.
-3. **Type of buying situation:** **new buy** (new task: needs extensive information and consultative selling), **modified re-buy** (some change in specifications, price or supplier), **straight re-buy** (routine reorder: needs reliable supply and convenience).
+#### Bases for segmenting industrial markets
 
-**Additional bases (Bonoma and Shapiro's nested approach):**
-4. **Geographic location:** industrial clusters (textiles in Tiruppur, auto parts in Pune and Chennai, pharma in Hyderabad).
-5. **Operating variables:** technology used, user/non-user status, customer capabilities.
-6. **Purchasing approach:** centralised vs decentralised purchasing, buying criteria (quality, service, price), nature of existing relationships.
-7. **Situational factors:** urgency, order size, specific applications.
-8. **Personal characteristics:** buyer–seller similarity, risk attitude, loyalty.
+```mermaid
+flowchart TD
+    I["Bases for industrial markets"] --> A["Type of customer"]
+    I --> B["Customer size"]
+    I --> C["Buying situation"]
+```
 
-### Example: an industrial lubricants company
-- *By end use:* automotive OEMs, steel plants, cement plants, power plants, mining.
-- *By size:* large OEMs and PSUs as key accounts with dedicated technical teams; small workshops served through distributors.
-- *By buying situation:* new plants (new buy, needing technical trials), existing customers changing grade (modified re-buy), regular reorders (straight re-buy, needing just-in-time delivery).
-- *By geography:* industrial belts such as Jamshedpur, Pune, Chennai.
-This lets the firm design suitable products, technical service, pricing and channels for each segment.
+*Figure: Three common bases (draw this in the exam)*
 
-### Conclusion
-Industrial segmentation follows the same logic as consumer segmentation, but uses organisational variables such as end use, customer size and buying situation, reflecting the rational, relationship-based nature of B2B buying.
+We take one example *(hypothetical)*: a company in Kolhapur makes industrial pumps.
 
-*Source: Block 1, Unit 3 – Market Segmentation, Targeting and Positioning (3.6 Bases for segmentation; 3.7 Segmenting industrial markets); Unit 4 (Organisational buying)*
+1. **Type of customer** (वस्तू कोणत्या उद्योगात वापरतात). Buyers are grouped by their industry or end use.
+    - *Pump maker:* sugar factories, chemical plants and water-supply departments are three segments. A chemical plant needs a pump that does not rust.
+2. **Customer size** (मोठा की छोटा खरेदीदार). Large accounts and small accounts need different service.
+    - *Pump maker:* its own managers visit big factories. Small workshops buy from dealers.
+3. **Type of buying situation** (पहिल्यांदाच घेतात की नेहमीचीच खरेदी).
+    - *New buy:* a new factory needs advice and a demonstration.
+    - *Modified re-buy:* an old customer wants a bigger or power-saving pump.
+    - *Straight re-buy:* a regular customer orders the same pump or spare part.
 
----
+**Other points.** Location is also useful, because many industries are found together in one area. As the seller learns more, he can use technical and commercial criteria too. If one customer is very large and has special needs, that single customer can be one segment.
 
-## Q2 (a). Explain the various steps in the consumer decision-making process. Do all consumer decisions involve these steps? Discuss with an example.
+#### Conclusion
 
-### Steps in the consumer decision-making process
-1. **Problem (need) recognition:** the consumer perceives a difference between the desired and actual state, triggered by internal stimuli (hunger, a broken phone) or external stimuli (an advertisement, a friend's purchase).
-2. **Information search:** internal (memory, past experience) and external (family, friends, advertisements, salespeople, websites, reviews, trial). The search produces an **evoked set** of brands.
-3. **Evaluation of alternatives:** comparing brands on attributes weighted by importance (price, features, brand image, service), forming beliefs and attitudes.
-4. **Purchase decision:** choosing the brand, store, quantity, time and payment method; the intention can be changed by others' attitudes and unexpected situational factors (price change, stock-out).
-5. **Post-purchase behaviour:** satisfaction or dissatisfaction; **cognitive dissonance** after major purchases; repeat purchase, word of mouth, complaints or returns.
+Both types group similar buyers, but the bases are different. In industrial markets the seller must know the buyer's business, not his age or lifestyle.
 
-IGNOU's theory of reasoned action (Ajzen and Fishbein): human beings are usually rational and make systematic use of available information; even buying bread involves some active reasoning, though much less than buying a sofa.
+> **मराठीत समजून घ्या:** दूध विकणाऱ्या माणसाचा विचार करा. घरांसाठी तो पाहतो की लहान मुले किती, म्हशीचे दूध हवे की गाईचे. हॉटेल आणि मिठाईवाले यांच्यासाठी मात्र रोज किती लिटर लागते, कोणत्या वेळी हवे आणि पैसे कधी मिळतील हे पाहतो. ग्राहक बदलला की गट पाडण्याचा आधारही बदलतो. कंपनीला माल विकताना तिचा धंदा आणि आकार महत्त्वाचा असतो, आवडनिवड नाही.
 
-### Do all consumer decisions involve all these steps?
-**No.** The extent to which the steps are followed depends on **involvement, perceived risk, price, frequency of purchase, experience and differences between brands**. IGNOU and Assael identify types of purchase decision behaviour:
+<!-- -->
 
-| Type | Involvement / brand differences | Steps followed | Example |
-|---|---|---|---|
-| **Complex buying behaviour (extensive problem solving)** | High involvement, significant brand differences | All five steps, carefully | Buying a car, house, laptop or sofa: research, comparisons, test drives, consulting family |
-| **Dissonance-reducing behaviour** | High involvement, few brand differences | Limited search; quick purchase; post-purchase reassurance | Buying a carpet or a branded ceiling fan |
-| **Habitual buying behaviour (routine response)** | Low involvement, few brand differences | Steps largely skipped: need → purchase | Salt, matchboxes, the usual brand of milk |
-| **Variety-seeking behaviour** | Low involvement, significant brand differences | Little evaluation; frequent switching | Biscuits, snacks, soft drinks |
-| **Limited problem solving** | Moderate | Brief search and evaluation | Trying a new shampoo variant |
-| **Impulse buying** | Very low | Need recognition and purchase almost simultaneous | Chocolate at the billing counter |
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये व्याख्येनंतर लगेच transactional आणि relationship यांचा तक्ता काढा, मग किमान सहा कारणे लिहा.
+> - (b) चे दोन भाग आहेत: फरक आणि औद्योगिक बाजाराचे आधार. दुसरा भाग सोडू नका.
+> - तिन्ही आधारांना एकच उदाहरण लावा, म्हणजे उत्तर सोपे आणि स्पष्ट होते.
 
-### Example
-- **Buying a smartphone (₹30,000):** the consumer notices the old phone is slow (need), reads YouTube reviews, asks friends and visits stores (search), compares camera, battery and price of three brands (evaluation), buys online during a festive sale with an EMI (purchase), and posts a review after a month (post-purchase): **all steps**.
-- **Buying a packet of salt:** the consumer runs out (need) and picks up the usual brand at the kirana store (purchase): **search and evaluation are skipped**.
+*📘 Source: Block 1, Unit 3 "Market Segmentation, Targeting and Positioning" — §3.4–3.7*
 
-### Marketing implications
-For high-involvement products, marketers provide detailed information, demonstrations and reassurance; for low-involvement products, they ensure wide availability, attractive packaging, reminder advertising and point-of-purchase promotions.
+## Q2. (a) Explain the various steps in the consumer decision making process. Do all consumer decisions involve these steps? Discuss with an example. (b) Differentiate between marketing communication and integrated marketing communication. How do they differ in terms of their approach in promotional decision? Explain with an example. (ग्राहक कसा ठरवतो; सुटा व एकत्र प्रचार) [25 marks]
 
-### Conclusion
-The five-step model describes the full decision process, but consumers telescope or skip stages depending on involvement and experience. Marketers must understand which type of decision their product involves and act accordingly.
+### (a) Steps in consumer decision making (गरज जाणवण्यापासून खरेदीनंतरच्या समाधानापर्यंत)
 
-*Source: Block 1, Unit 4 – Consumer Behaviour (4.11–4.13 Decision and process of decision-making; 4.14 Types of purchase decision behaviour; 4.15 Stages in consumer buying process)*
+> **In short:** A buyer passes through five steps, from recognising a need to post-purchase feeling. Routine and impulse purchases skip some of these steps.
 
----
+#### Introduction
 
-## Q2 (b). Differentiate between marketing communication and integrated marketing communication. How do they differ in terms of their approach in promotional decisions? Explain with an example.
+Buying does not start at the shop. It starts when a person feels a need, and it continues after the purchase. The book describes five steps.
 
-### Marketing communication
-Marketing communication is the means by which firms **inform, persuade and remind** customers about their products and brands, using the promotion mix: advertising, sales promotion, personal selling, public relations and direct marketing. Traditionally, each tool was handled separately by different departments or agencies, with its own objectives and budget.
+```mermaid
+flowchart LR
+    A["1. Problem recognition"] --> B["2. Information search"]
+    B --> C["3. Evaluation"]
+    C --> D["4. Purchase decision"]
+    D --> E["5. Post-purchase behaviour"]
+```
 
-### Integrated marketing communication (IMC)
-IMC is a strategic approach in which a company **carefully integrates and coordinates its many communication channels and tools to deliver a clear, consistent and compelling message** about the organisation and its products. It considers every customer touchpoint (packaging, salespeople, website, social media, store) as communication.
+*Figure: Five steps in consumer decision making (draw this in the exam)*
 
-### Differences in approach to promotional decisions
+#### The five steps with an example
 
-| Basis | Traditional marketing communication | IMC |
+Example *(hypothetical)*: Sunita, a teacher in Satara, buys a washing machine.
+
+1. **Problem recognition** (काहीतरी हवे आहे असे जाणवणे). The buyer feels a gap between the present state and the desired state. *Sunita gets no time to wash clothes by hand.*
+2. **Information search** (पर्यायांची चौकशी करणे). The buyer first uses her memory. Then she asks others. Sources are personal (family), commercial (ads, shops) and public (reviews). *Sunita asks her sister and watches videos.*
+3. **Evaluation of alternatives** (पर्यायांची तुलना करणे). The buyer compares brands on the features that matter to her. *Sunita compares price, water use and service for three brands.*
+4. **Purchase decision** (एक निवडून प्रत्यक्ष विकत घेणे). She chooses one. But the opinion of others, a stock-out or a big discount can change the final choice. *Her first choice is out of stock, so she buys the second.*
+5. **Post-purchase behaviour** (घेतल्यानंतर समाधान की पस्तावा). If the product meets her expectation, she is satisfied and tells others. If not, she feels **cognitive dissonance** (आपली निवड चुकली का अशी मनातील हुरहूर). *A call from the service centre makes Sunita feel sure.*
+
+#### Do all decisions involve these steps?
+
+**No.** It depends on **involvement** (या खरेदीची मनात किती काळजी व रस), on the difference between brands and on the time available.
+
+| Type of purchase | Example | Steps followed |
 |---|---|---|
-| **Planning** | Tool-by-tool; each department plans its own activity (bottom-up) | Planned as one integrated programme starting from customer insight and communication objectives |
-| **Message** | Different messages and looks across media; risk of confusion | "One voice, one look": a single positioning and theme across all tools |
-| **Media focus** | Heavy reliance on mass media advertising | Mix of mass, digital, direct, PR, events and in-store; chosen by the customer's journey |
-| **Direction** | One-way, persuasion | Two-way, dialogue and relationship |
-| **Budgeting** | Separate budgets per tool, often by percentage of sales | Zero-based, objective-and-task budgeting across tools; resources shifted to the most effective tools |
-| **Target** | Mass audiences | Segmented and individual customers; all stakeholders |
-| **Measurement** | Tool-specific measures (ad recall, coupons redeemed) | Overall effect on brand equity, customer behaviour and sales |
-| **Responsibility** | Fragmented among agencies | Coordinated by one team or lead agency |
-| **Synergy** | Little | Each tool reinforces the others, giving greater impact at lower cost |
+| Routine (सवयीची खरेदी) | Salt, soap, newspaper | Goes from step 1 to step 4; almost no search |
+| Limited problem solving (थोडी चौकशी करून) | New brand of cooking oil | All steps, but search and evaluation are short |
+| Extensive problem solving (खूप विचार करून) | First washing machine, house | All five steps in full |
+| Impulse buying (दिसताच मोहाने घेणे) | Chocolate at the billing counter | Search and evaluation are skipped |
 
-### Example
-**Without IMC:** a bank's TV ad says "We are the most modern digital bank", but its branch staff are unhelpful, its app crashes, its newspaper ad focuses only on low loan rates, and its social-media posts are unrelated. Customers receive confusing signals.
+*Table: Which steps are used in which purchase (draw this in the exam)*
 
-**With IMC:** the bank builds a campaign around "Banking in 5 minutes". TV and YouTube ads show account opening in 5 minutes; branch posters and staff training reinforce speed; the app's onboarding is simplified; social-media influencers demonstrate it; PR highlights the bank's technology; SMS and e-mail follow up with leads; a referral promotion rewards customers. All tools deliver the same promise.
+The same product can change its type. A first car needs all five steps. When the same family buys its third car of the same brand, the search becomes short.
 
-*Real-world illustration (IGNOU):* Uber's "Apnapan" campaign in India integrated stories of riders and driver-partners across media to build everyday relevance.
+**Use for the marketer.** For routine goods, keep the product always available. For costly goods, give full information and good after-sales service.
 
-### Conclusion
-Traditional marketing communication treats promotion tools as separate activities, whereas IMC plans them together around the customer to deliver a consistent message. IMC produces synergy, stronger brands and better use of the promotional budget.
+#### Conclusion
 
-*Source: Block 3, Unit 9 – Integrated Marketing Communications (9.2 Communication process; 9.4 IMC and its tools; 9.5 IMC planning process and budget; 9.6 Factors affecting IMC strategy)*
+The five steps are a useful map of buying. But the buyer walks the full road only for costly, new or risky purchases.
 
----
+> **मराठीत समजून घ्या:** मीठ संपले की आपण दुकानात जाऊन नेहमीचे पाकीट घेतो; कोणाला विचारत नाही. ट्रॅक्टर घ्यायचा असेल तर शेतकरी शेजाऱ्यांना विचारतो, दोन-तीन दुकाने फिरतो, कर्जाचा हिशोब करतो आणि मग ठरवतो. घेतल्यावरही आपली निवड बरोबर होती का याचा विचार करतो. म्हणजे खरेदी जितकी महाग आणि जोखमीची, तितक्या जास्त पायऱ्या. स्वस्त वस्तूंमध्ये मधल्या पायऱ्या गळतात.
 
-## Q3 (a). Explain the concept of the channel system. What are the reasons for channel conflict, and how can they be resolved? Explain with an example.
+*📘 Source: Block 1, Unit 4 "Consumer Behaviour" — §4.13–4.15*
 
-### Channel system
-A **channel of distribution** is the set of interdependent organisations (manufacturers, wholesalers, distributors, retailers, agents) that make a product available to final customers. The **channel system** is the connecting link between the manufacturer and the ultimate customer; it is built around local situations and requirements, the product and marketing mix, the expectations of channel partners, the degree of involvement and control the firm wants, and cost. IGNOU describes three types:
-1. **Vertical marketing system (VMS):** producer, wholesalers and retailers act as a **unified system**, with one member owning the others or having contracts with them (corporate, contractual or administered VMS). It reduces conflict and achieves economies through size, bargaining power and elimination of duplication (e.g. IKEA, Starbucks; franchising such as McDonald's).
-2. **Horizontal marketing system:** two or more unrelated companies at the same level join to exploit an opportunity, combining resources (e.g. Johnson & Johnson's collaboration with Google on robotic-assisted surgery; banks and insurers co-selling).
-3. **Hybrid (multi-channel) system:** one firm uses two or more channels to reach one or more segments (e.g. a company selling through dealers, its own stores and e-commerce).
+### (b) Marketing communication and IMC (प्रत्येक साधन वेगळे चालवणे की सर्वांतून एकच संदेश देणे)
 
-### Reasons for channel conflict (IGNOU)
-Types: **vertical** (between levels, e.g. distributor vs retailer), **horizontal** (same level, e.g. two retailers undercutting prices) and **multi-channel** (e.g. wholesalers feel bypassed when the company sells directly to large retailers).
-1. **Role ambiguity:** unclear roles and territories in multi-channel arrangements.
-2. **Incompatible goals:** manufacturer wants market share; intermediaries want margins and stock turnover.
-3. **Marketing/strategic misalignment:** partners promote the product differently, creating conflicting brand images.
-4. **Different market perceptions:** manufacturer and intermediary disagree on market potential.
-5. **Resistance to change:** intermediaries resist channel modifications.
-6. **Improper geographic or demographic distribution:** too many partners in a narrow market.
-Also: price differences between channels, margin cuts, credit disputes, delayed incentive payments.
+> **In short:** Marketing communication uses promotion tools, often separately. IMC plans all tools together, so that every contact gives one brand message.
 
-### Resolving conflict (IGNOU)
-1. **Mediation, arbitration and diplomacy:** a third party mediates; an arbitrator decides; or representatives negotiate an amicable solution.
-2. **Co-optation:** inviting experienced experts or channel leaders onto advisory boards or grievance committees.
-3. **Dealer councils and trade associations:** forums where dealers jointly present grievances.
-4. **Superordinate goals:** aligning all members to a common goal (e.g. survival against a strong competitor, growing the category).
-5. **Regular communication:** formal and informal meetings and feedback.
-6. **Fair pricing:** uniform prices across territories and fair margins.
-7. **Legal procedure:** as a last resort.
-Other measures: clear written channel policies; differentiated products or pack sizes for each channel; exchange of personnel; joint planning.
+#### Meaning
 
-### Example
-A consumer-electronics firm sells through distributors and dealers, but its products are also sold online at lower prices. Dealers complain of lost sales and stop recommending the brand (multi-channel conflict). The firm resolves it by: forming a **dealer council**; offering **online-exclusive models** distinct from dealer models; enforcing a **uniform pricing policy** with minimum advertised prices; letting dealers fulfil online orders locally and earn commissions (omnichannel integration); and holding **regular review meetings**. Dealer support recovers and sales grow in both channels.
+1. **Marketing communication** (ग्राहकाला माहिती देणे, आठवण करणे व पटवणे) means the ways a firm uses to inform, remind and persuade buyers. Its four classic tools form the **promotion mix**: advertising, publicity and PR, personal selling and sales promotion.
+2. **Integrated marketing communication (IMC)** (सर्व माध्यमांतून एकच संदेश देणे) joins these four tools and newer ones, such as digital, events, direct marketing and outdoor media. Smith, Berry and Pulford (1999) describe it as the strategic analysis, choice, implementation and control of all elements of marketing communications.
 
-### Conclusion
-A well-designed channel system links the firm efficiently to its customers, but conflicts are inevitable when members pursue their own goals. Clear roles, fair margins and pricing, communication and shared goals keep the channel cooperative and productive.
+#### Difference in approach
 
-*Source: Block 3, Unit 12 – Distribution Management (12.4–12.5 Channels; 12.9 Channel systems; 12.10 Channel conflict: causes and management)*
+| Basis | Marketing communication | IMC |
+|---|---|---|
+| Planning | Each tool is planned separately | All tools are planned together |
+| Tools | Mainly the four classic tools | Four tools plus digital, events, outdoor and direct |
+| Message | May differ from tool to tool | One message and one image everywhere |
+| Flow | Mostly one-way | Two-way where possible |
+| Focus | What the firm wants to say | What the customer sees at each contact |
+| Budget | Each team protects its own share | Shared by objective and task |
+| Result | Repeated work and waste | **Synergy** (एकत्र आल्याने होणारा जादा फायदा) |
 
----
+*Table: Marketing communication and IMC (draw this in the exam)*
 
-## Q3 (b). Discuss the terms push marketing approach and pull marketing approach in the context of digital marketing. Enumerate the advantages and limitations, if any.
+#### How they differ in promotional decisions
 
-### Push marketing approach
-- The marketer **actively pushes** the message or product to the audience, whether or not they are searching for it. IGNOU calls it basically a form of traditional marketing (TV, radio, direct mail, print, billboards); in digital marketing it includes **pay-per-click (PPC) search ads, display banners, social-media ads, e-mail campaigns, SMS and push notifications, pop-ups, sponsored marketplace listings**.
-- A broad "shotgun" approach that makes the brand more visible, but at a cost; preferred for quick results.
-- **Used for:** launching a new business, site, product or seasonal offer; promoting sales; entering a new niche; generating quick sales or cash flow; clearing stock before season-end; building brand recognition; supporting a multi-channel strategy.
-- *IGNOU example:* a new travel agency ("Galaxia") in New Delhi uses search ads and social-media ads to attract its first customers quickly.
+1. **Starting point.** The traditional manager asks, "Which ad should we make?" The IMC manager asks, "Whom do we want to reach, and where does he meet our brand?"
+2. **Choice of tools.** In the first approach, the tools are chosen by habit. In IMC, they are chosen by the product, target group, budget, life-cycle stage and law.
+3. **Timing.** Separate campaigns may run in different months. In IMC, the ad, the offer and the shop display come together.
+4. **Measurement.** The first approach checks each tool alone. IMC checks the total effect on awareness, image and sales.
 
-**Advantages:** fast results and quick awareness; precise targeting options in digital ads; good for new brands with no reputation; measurable (clicks, conversions); controllable timing and budget.
-**Limitations:** costly (payment for every click or impression); effect stops when spending stops; can be intrusive (ad fatigue, ad-blockers, spam complaints); lower trust than organic content; privacy regulations limit unsolicited messages.
+#### Example
 
-### Pull marketing approach
-- The marketer **attracts customers who are already looking** for information or solutions, drawing them to the brand (inbound marketing). Tools: **search engine optimisation (SEO), content marketing (blogs, videos, podcasts, guides), social-media communities, influencer content, reviews and ratings, webinars, word of mouth, a useful website and app**.
-- *Example:* a personal-finance company publishes free educational articles and videos on tax planning; people searching for tax-saving tips find the content, trust the brand and open accounts. Zerodha's investor-education content is an Indian example.
+The book gives a new gearless scooter called "Drivo" (hypothetical).
 
-**Advantages:** builds trust, credibility and long-term relationships; lower cost per lead over time; attracts high-intent customers; content keeps working long after creation; supports brand authority and loyalty; non-intrusive.
-**Limitations:** slow to show results (SEO and content take months); requires consistent, high-quality content and expertise; outcomes less predictable (search algorithms change); harder for unknown brands at launch.
+- *Separate approach:* the newspaper ad talks about mileage, the salesman talks about style, and the website shows an old price. The buyer is confused.
+- *IMC approach:* the morning newspaper, the hoarding at the signal, the social media ad, the display tent at the office and the evening TV ad all show the same scooter and the same message. By night, the buyer remembers the name.
 
-### Comparison
+#### Conclusion
+
+Marketing communication gives the tools; IMC gives them one plan and one voice. That is why IMC gives a stronger result from the same money.
+
+> **मराठीत समजून घ्या:** लग्नात वाजंत्री, फुलवाला आणि आचारी यांनी आपापल्या मनाने काम केले तर गोंधळ होतो. एकच माणूस सर्वांना वेळ आणि रंगसंगती ठरवून देतो, तेव्हा सोहळा सुंदर दिसतो. प्रचाराचेही असेच असते. जाहिरात, सवलत आणि विक्रेता वेगवेगळे बोलले तर ग्राहकाला नेमके काय खरे ते कळत नाही. सर्वांनी एकच गोष्ट सांगितली की ती मनात बसते आणि पैसाही वाचतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये "Do all decisions involve these steps?" याचे स्पष्ट उत्तर "No" असे लिहा आणि तक्त्याने दाखवा.
+> - (b) मध्ये तक्त्यानंतर promotional decision मधील फरक वेगळ्या मथळ्याखाली लिहा; तो प्रश्नात स्वतंत्र विचारला आहे.
+> - नेहमीची चूक: IMC म्हणजे फक्त जास्त साधने असे लिहिणे. मुख्य मुद्दा एकच संदेश हा आहे.
+
+*📘 Source: Block 3, Unit 9 "Integrated Marketing Communications" — §9.3–9.4, §9.6*
+
+## Q3. (a) Explain the concept of channel system. What are the reasons for channel conflict, and how can they be resolved? Explain with an example. (b) Discuss the terms push marketing approach and pull marketing approach in the context of digital marketing. Enumerate the advantages and limitations, if any. (माल विकणाऱ्या साखळीतील भांडणे, आणि संदेश ढकलणे की ग्राहक ओढणे) [25 marks]
+
+### (a) Channel system and channel conflict (मार्गातील सदस्य एकत्र कसे काम करतात आणि का भांडतात)
+
+> **In short:** A channel system links the maker with the final buyer. Conflict comes when members have different goals, and it is solved by clear roles, talks and fair prices.
+
+#### Concept of channel system
+
+A **channel of distribution** (माल ग्राहकापर्यंत नेणाऱ्या लोकांची साखळी) is the route by which goods reach the customer. A **channel system** is the way in which the members of this route work together. It is of three types:
+
+1. **Vertical marketing system** (उत्पादक, घाऊक, किरकोळ एकाच नियंत्रणाखाली). The producer, wholesaler and retailer act as one unit under one leader. *Example:* Titan selling watches in its own stores.
+2. **Horizontal marketing system** (एकाच पातळीवरील कंपन्यांनी एकत्र येणे). Two firms at the same level join hands. *Example:* a bank and a consumer brand offering one credit card.
+3. **Hybrid or multi-channel system** (एकाच वेळी अनेक मार्गांनी विक्री). One firm uses two or more channels. *Example:* a phone brand selling through its website, its own stores and dealers.
+
+#### Meaning and types of conflict
+
+**Channel conflict** (एका सदस्यामुळे दुसऱ्याचे ध्येय अडणे) means a clash of interests among channel members. It can be **vertical** (company and wholesaler), **horizontal** (two retailers) or **multi-channel** (dealer and online seller).
+
+#### Reasons and solutions
+
+| Reason for conflict | What happens | How to resolve it |
+|---|---|---|
+| Role ambiguity (कोणी काय करायचे हे स्पष्ट नसणे) | Two members serve the same customer | Write clear roles and areas |
+| Incompatible goals (प्रत्येकाचे ध्येय वेगळे) | Maker wants volume, dealer wants margin | Set a **superordinate goal** (सर्वांना मिळूनच गाठता येणारे मोठे ध्येय) |
+| Strategic misalignment | Partners show different images of one brand | One joint promotion plan |
+| Different market perceptions | Maker sees demand, dealer does not | Share market data in regular meetings |
+| Resistance to change | Dealers oppose online sales | Consult a dealer council before the change |
+| Improper distribution of areas | Too many dealers in one small area | Redraw areas; appoint fewer partners |
+
+*Table: Six reasons and matching solutions (draw this in the exam)*
+
+If the problem continues, the firm can use these methods:
+
+1. **Mediation:** a neutral person helps both sides to agree.
+2. **Arbitration** (तिसरी व्यक्ती निर्णय देते, तो पाळावा लागतो): a third person gives a decision.
+3. **Co-optation:** an experienced expert joins the grievance committee.
+4. **Fair pricing:** the same price in all areas and a fair margin for all.
+5. **Legal procedure:** this is the last step.
+
+#### Example
+
+*(Hypothetical)* A mixer brand sells through dealers in Maharashtra. It also starts selling online at a 15% lower price. Customers see the mixer in the shop but buy it online. Dealers become angry and stop showing the brand. This is multi-channel conflict.
+
+The company calls a dealer council. It keeps the same price everywhere and makes one special model for online sale. It also pays dealers a service fee for repairing online purchases. The dealers start supporting the brand again.
+
+#### Conclusion
+
+Some conflict is natural in every channel. Clear roles, fair prices and regular talks keep it small, so that members compete with rivals and not with each other.
+
+> **मराठीत समजून घ्या:** दोन भाऊ एकाच शेतमालाचा व्यवसाय करतात. एक गावात विकतो, दुसरा शहरात. शहरातल्याने गावातही कमी भावात विकायला सुरुवात केली की भांडण होते. उपाय सोपा असतो: प्रत्येकाचे क्षेत्र ठरवा, भाव सारखा ठेवा आणि महिन्यातून एकदा बसून बोला. कंपनी, घाऊक व्यापारी आणि दुकानदार यांच्यातही असेच घडते. न्यायालयात जाणे हा शेवटचा मार्ग असतो.
+
+*📘 Source: Block 3, Unit 12 "Distribution Management" — §12.4, §12.9–12.10*
+
+### (b) Push and pull approaches in digital marketing (संदेश ग्राहकाकडे ढकलणे की ग्राहकाला खेचून आणणे)
+
+> **In short:** Push sends the message to the customer and gives quick results. Pull attracts a customer who is already searching and builds lasting trust.
+
+#### Push marketing approach (कंपनी स्वतःहून संदेश ग्राहकासमोर नेते)
+
+In **push marketing** the firm sends its message to people, whether they are searching or not. It is close to traditional marketing. Its digital form is **pay-per-click (PPC)** ads (जाहिरातीवर कोणी दाबले तरच पैसे) and other paid online ads.
+
+It is used to launch a new product, enter a new market, clear old stock or get quick cash.
+
+*Book example:* Abhinav Sood starts a travel agency called Galaxia in New Delhi. He uses TV, radio, print and search ads for trips to Kullu-Manali and Goa. He needs quick visibility.
+
+#### Pull marketing approach (उपयोगी माहितीमुळे ग्राहक स्वतःहून येतो)
+
+In **pull marketing** the firm creates useful content that people are already looking for. The customer comes on his own. The main tools are **search engine optimisation (SEO)** (शोध निकालांत पैसे न देता वर येण्याचे प्रयत्न), creative social media content and display ads.
+
+It is used for long-term growth, loyalty and brand recognition.
+
+*Book example:* Nisha Malik often found Amazon at the top of her search results. She downloaded the app. Its new-item alerts and wish-list reminders kept bringing her back.
+
+#### Comparison
+
 | Basis | Push | Pull |
 |---|---|---|
-| Direction | Brand to customer (outbound) | Customer to brand (inbound) |
-| Customer state | Not necessarily searching | Actively searching / interested |
-| Speed | Quick | Slow, cumulative |
-| Cost pattern | Continuous spending | Upfront investment in content; lower later |
-| Relationship | Transactional | Relationship-oriented |
-| Examples | PPC ads, display ads, e-mail blasts, notifications | SEO, blogs, videos, social communities, reviews |
+| Direction | Firm goes to the customer | Customer comes to the firm |
+| Customer's state | May not be searching | Already searching or interested |
+| Speed | Fast | Slow |
+| Cost | Continues with every click or ad | Low in the long run |
+| Aim | Quick sale, launch | Trust and loyalty |
+| Main tools | PPC, paid ads, TV, print | SEO, social media content, reviews |
 
-### Best practice
-Most firms **combine both**: push tactics to launch and generate quick traffic, and pull tactics to build sustainable organic demand. Retargeting ads (push) can follow up visitors who came through content (pull).
+*Table: Push and pull approaches (draw this in the exam)*
+
+#### Advantages and limitations
+
+| Approach | Advantages | Limitations |
+|---|---|---|
+| Push | Quick results; high visibility; good for launches | Costly; may irritate people; effect stops when payment stops |
+| Pull | High trust; steady free traffic; builds loyalty | Slow; needs good content all the time; search rules keep changing |
+
+*Table: Advantages and limitations*
+
+#### Using both together
+
+A new sweet shop's website *(hypothetical)* can use PPC ads in the Diwali week. This is push. Through the year it can post recipe videos and collect reviews. This is pull. The first brings buyers quickly, and the second keeps them.
+
+#### Conclusion
+
+Push is like a sprint and pull is like a long walk. A wise firm uses push for launch and pull for a lasting relationship.
+
+> **मराठीत समजून घ्या:** भाजीवाला गाडी घेऊन दारात येतो आणि आवाज देतो, ही ढकल पद्धत. लगेच विक्री होते, पण रोज फिरावे लागते. काही शेतकऱ्यांची भाजी इतकी चांगली असते की लोक स्वतः त्यांच्या शेतावर जातात, ही ओढ पद्धत. असे नाव कमवायला वेळ लागतो, पण मग खर्च कमी होतो. नवा व्यवसाय आधी आवाज देतो आणि हळूहळू विश्वास कमावतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये तीन गोष्टी विचारल्या आहेत: system, reasons, resolution. एक तक्ता काढला तर कारणे आणि उपाय शेजारी येतात.
+> - (b) मध्ये दोन्ही पद्धतींचे फायदे आणि मर्यादा नक्की लिहा; Galaxia आणि Amazon ही पुस्तकातील उदाहरणे द्या.
+> - Push म्हणजे फक्त इंटरनेटवरील जाहिरात नव्हे; टीव्ही, रेडिओ आणि वर्तमानपत्रही त्यात येतात.
+
+*📘 Source: Block 4, Unit 14 "Digital Marketing" — §14.6, §14.9*
+
+## Q4. Answer any three from the following: (a) Selling Concept (b) Psychographic Segmentation (c) Functions of Packaging (d) Role of IMC in Demand Creation (e) Challenges in Rural Marketing. (पाचपैकी कोणत्याही तीन विषयांवर छोटी टीप) [25 marks]
+
+> **In short:** Each note needs a meaning, four or five points and one example. All five notes are given here; write any three.
+
+### (a) Selling concept (मागे लागल्याशिवाय ग्राहक घेत नाही असा विचार)
+
+**Meaning.** The selling concept is the third of the five marketing philosophies. It says that customers will not buy enough unless the firm uses **aggressive selling and promotion**. The aim is to sell what the firm has already made.
+
+**Where it is used.** It is common for **unsought goods** (ज्या वस्तूंचा ग्राहक स्वतःहून विचार करत नाही), such as insurance and fire extinguishers. Firms with extra stock also use it.
+
+| Basis | Selling concept | Marketing concept |
+|---|---|---|
+| Starts with | The product | The customer's need |
+| Goal | Sales volume | Profit through satisfaction |
+| Time view | Short run | Long run |
+| Method | Pushing and discounts | All 4Ps planned for the customer |
+| Customer is | The last link | The purpose of the business |
+
+*Table: Selling concept and marketing concept (draw this in the exam)*
+
+**Weaknesses:**
+
+1. It creates the false idea that marketing means only selling.
+2. It may bring one sale, but not a loyal customer.
+3. Buyers may regret the purchase and speak against the firm.
+
+**Example** *(hypothetical)*. An agent sells a costly policy by calling a person ten times. The buyer stops paying after one year. If the agent had first studied the family's need, the relationship could have lasted for 20 years.
+
+**Takeaway:** selling is necessary, but it should come after the need is understood.
+
+*📘 Source: Block 1, Unit 1 "Marketing: An Overview" — §1.7*
+
+### (b) Psychographic segmentation (जगण्याची पद्धत व विचारांवरून ग्राहकांचे गट)
+
+**Meaning.** **Psychographics** (माणूस कसा जगतो व विचार करतो याचा अभ्यास) studies people by their activities, interests and opinions. This is called **AIO**. Two people of the same age and income may live very differently. So this basis explains why people buy.
+
+| Activities | Interests | Opinions |
+|---|---|---|
+| Work, hobbies, sports | Home, food, media | Social issues, politics |
+| Shopping, clubs, entertainment | Job, community | Education, culture |
+
+*Table: AIO variables (draw this in the exam)*
+
+**Main variables:**
+
+1. **Lifestyle.** People answer many AIO statements, and similar answers are put in one group.
+2. **Personality.** Buyers like brands that match their **self-image** (मी कसा आहे याबद्दलचे स्वतःचे मत).
+3. **VALS** (Values and Lifestyles). This tool groups people by primary motivation and by resources. It gives eight groups, such as innovators, achievers and strivers.
+
+**Example.** One young man wants a bike for long mountain rides. Another of the same age wants a simple bike for office. Their income is equal, but their lifestyle is different. So the company makes two bikes and two different ads.
+
+**Merit and limit.** It gives a deep picture and helps in making ads. But it is costly to measure and harder to use than age or income.
+
+**Takeaway:** demographics tells who buys; psychographics tells why he buys.
+
+*📘 Source: Block 1, Unit 3 "Market Segmentation, Targeting and Positioning" — §3.6*
+
+### (c) Functions of packaging (चांगल्या आवरणाने करायची पाच कामे)
+
+**Meaning.** Packaging is "the art, science and technology of preparing goods for transport and sale". It has five functions:
+
+```mermaid
+flowchart TD
+    P["Functions of packaging"] --> A["Protection"]
+    P --> B["Appeal"]
+    P --> C["Performance"]
+    P --> D["Convenience"]
+    P --> E["Cost-effectiveness"]
+```
+
+*Figure: Five functions of packaging (draw this in the exam)*
+
+1. **Protection.** It saves the product from breakage, heat, moisture, germs and theft. A pack with zero risk is too costly, so the firm accepts a small loss.
+2. **Appeal.** In a self-service shop, the pack attracts the buyer, tells the product's story and builds confidence. So it is called the **silent salesman** (दुकानात न बोलता वस्तू विकणारे आवरण).
+3. **Performance.** The pack must do its job. A pump that does not work spoils the product's name.
+4. **Convenience.** Shopkeepers want easy stocking. Users want easy opening, closing and disposal.
+5. **Cost-effectiveness.** The firm must count the total cost: buying, storing, filling, transport, insurance and damage.
+
+**Sales promotion use.** A "₹10 off" flash, a coupon or a reusable jar on the pack can increase sales.
+
+**Example.** Edible oil moved from messy tins to clear PET bottles. The new pack is clean and easy to pour, and the buyer can see the oil.
+
+**Takeaway:** a good pack protects, attracts, works well, is easy to use and does not cost too much.
+
+*📘 Source: Block 2, Unit 6 "Branding and Packaging Decisions" — §6.6, §6.8*
+
+### (d) Role of IMC in demand creation (एकत्रित संदेशाने मागणी कशी निर्माण होते)
+
+**Meaning.** **IMC** (सर्व माध्यमांतून एकच संदेश देणे) creates demand by moving a buyer from "I do not know this brand" to "I will buy it". The buyer passes three stages: knowing, liking and buying.
+
+| Stage | AIDA model | Hierarchy of Effects model | Useful IMC tool |
+|---|---|---|---|
+| Cognitive (माहिती होते) | Attention | Awareness, knowledge | Advertising, PR |
+| Affective (आवड निर्माण होते) | Interest, desire | Liking, preference, conviction | Videos, reviews, events |
+| Conative (खरेदी करतो) | Action | Purchase | Offers, personal selling |
+
+*Table: How IMC tools work at each stage (draw this in the exam)*
+
+**Points:**
+
+1. **Lavidge and Steiner (1961)** gave the Hierarchy of Effects model with six steps.
+2. Two other models are Innovation Adoption and Information Processing.
+3. IMC can create **primary demand** (संपूर्ण प्रकारच्या वस्तूची मागणी), such as demand for tea as a drink.
+4. It can also create **secondary demand** (एका ठरावीक ब्रँडची मागणी), such as demand for one tea brand.
+5. The same message in all tools moves the buyer faster and avoids confusion.
+
+**Book example.** "Smiley" is a new toothpaste (hypothetical). First, ads make people aware of it. Then the message explains its benefits against rivals. Next, a clear **USP** (फक्त आपल्याच वस्तूत असलेला खास फायदा) builds preference. Finally, trust leads to purchase.
+
+**Takeaway:** one tool can create notice, but only joined tools take the buyer up to the shop.
+
+*📘 Source: Block 3, Unit 9 "Integrated Marketing Communications" — §9.8*
+
+### (e) Challenges in rural marketing (गावात विकताना येणाऱ्या अडचणी)
+
+**Meaning.** **Rural marketing** (गावांकडून, गावांसाठी आणि गावांमध्ये होणारे विपणन) means marketing to village buyers and also selling village products. About 68.8% of Indians lived in villages in the 2011 Census. The market is large, but it is scattered and varied.
+
+```mermaid
+flowchart TD
+    R["Rural challenges"] --> A["Low, seasonal income"]
+    R --> B["Distribution bottlenecks"]
+    R --> C["Communication problems"]
+    R --> D["Fake brands"]
+    R --> E["Different buying behaviour"]
+```
+
+*Figure: Five challenges of rural marketing (draw this in the exam)*
+
+1. **Low and seasonal income.** Money comes mostly at harvest time and depends on rain.
+2. **Distribution bottlenecks.** Roads are poor and shops are few and small. So the cost of supply is high.
+3. **Communication problems.** There are many languages, lower literacy and limited media reach.
+4. **Fake brands.** Look-alike products cheat buyers who recognise a pack only by its colour.
+5. **Different buying behaviour.** Families decide together. Customs, festivals and the opinion of the village matter.
+
+**How firms answer: the 4As.**
+
+| 4A | Solution | Example |
+|---|---|---|
+| Acceptability (गावातील गरजेला पटणारी वस्तू) | Strong, simple products | LG Sampoorna TV with regional-language menus |
+| Affordability (झेपणारी किंमत) | Small packs | Chik shampoo sachet |
+| Awareness (माहिती पोहोचवणे) | Haats, melas, wall paintings | Puppet shows by LIC |
+| Accessibility (सहज मिळणे) | Vans, local women sellers | HUL's Project Shakti |
+
+*Table: 4As of rural marketing*
+
+**Takeaway:** a village is not a small city, so the full marketing mix must be redesigned.
+
+*📘 Source: Block 4, Unit 15 "Other Emerging Issues in Marketing" — §15.4*
+
+> **मराठीत समजून घ्या:** खेड्यात बिस्किटे विकणाऱ्या कंपनीचा विचार करा. पावसाळ्यात हातात पैसे कमी, म्हणून छोटे पाकीट लागते. दमट हवेत बिस्किटे मऊ होऊ नयेत म्हणून आवरण मजबूत लागते. नाव वाचता न येणारा माणूस चित्र पाहून ओळखतो, म्हणून तेच चित्र भिंतीवर, गाडीवर आणि पाकिटावर लागते. फक्त "घ्या, घ्या" म्हणून एकदा विक्री होते; गरज ओळखली तर घर दर आठवड्याला तेच पाकीट मागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - पाचपैकी तीनच टिपा लिहा; प्रत्येकीला साधारण १३ मिनिटे द्या.
+> - (e) ही टीप दहापैकी चार पेपरमध्ये आली आहे; पाच अडचणी आणि 4As पाठ ठेवा.
+> - (d) मध्ये AIDA किंवा Hierarchy of Effects यांपैकी एक नमुना नावासह लिहा; नुसत्या साधनांची यादी पुरेशी नाही.
+
+## Q5. Case: Pigeon's new line of electrical items. (i) Critically evaluate its marketing communication strategy. Will it serve the purpose? (ii) Besides advertising, what other elements of promotion mix are appropriate and why? (iii) What channels of distribution would you propose? Give reasons. (विजेची बटणे विकायला प्रचार व मार्ग कसा ठरवावा) [25 marks]
+
+> **In short:** Pigeon's advertising will create awareness, but it is not enough for sales. It needs personal selling, trade offers and electricians' support, with separate channels for homes and industry.
+
+**The case (as given in the paper):** Pigeon, a fast growing home appliances brand, has now diversified into a wide range of electrical items, from modular switches to extension cords and allied items. The new product line caters to domestic as well as industrial applications.
+
+The company has started a new marketing communication strategy. It advertises on a leading English business channel. It also uses a couple of regional channels for the southern part of the country, because of the growth prospects in real estate and infrastructure there. It advertises in business magazines too, for better reach and exposure to the target market.
+
+The core message announces the new product line to all for whom it is intended. It says that this new line is from the house of Pigeon, which is recognised as a hallmark for its quality and price.
+
+### Introduction: the situation
+
+Pigeon is using a **brand extension** (ओळखीच्या ब्रँडचे नाव नव्या प्रकारच्या वस्तूला देणे). A known kitchen brand enters a new product class. It must now convince two very different buyers:
+
+| Point | Home buyer | Industrial buyer |
+|---|---|---|
+| Who decides | Family, with advice from the electrician | Builder, engineer, purchase department |
+| What matters | Safety, look, price | Specification, bulk price, supply on time |
+| Where he buys | Electrical shop, online | From the company or a distributor |
+
+*Table: Two buyers of the new line (draw this in the exam)*
+
+### (i) Critical evaluation of the communication strategy (प्रचार योजनेत काय चांगले आणि काय कमी)
+
+#### Strong points
+
+1. **Clear objective.** The product line is new, so announcing it is the right first step.
+2. **Use of the brand name.** Pigeon's name for quality and price lowers the fear of trying a new product.
+3. **Business channel and magazines.** They reach builders, contractors and company managers.
+4. **Regional channels in the south.** The ads go where construction is growing, and in the local language.
+5. **One core message.** The same message in all media is a principle of **IMC** (सर्व माध्यमांतून एकच संदेश देणे).
+
+#### Weak points
+
+1. **The home buyer is missed.** Few families choose switches after watching an English business channel.
+2. **The electrician is forgotten.** In many homes, he suggests the brand. No tool reaches him.
+3. **The message is too general.** For electrical goods, **safety** comes first. The message speaks only of quality and price.
+4. **The name may not fit fully.** People know Pigeon for kitchen appliances. They may doubt its skill in switches.
+5. **It is one-way and only advertising.** There is no digital media, demonstration or feedback.
+6. **No measurable target.** The case does not mention any target for awareness, enquiries or sales.
+
+#### Will the strategy serve its purpose?
+
+**Partly yes.** If the purpose is only to announce the new line, the strategy will work, mainly among business viewers and in the south. In the **AIDA model** (लक्ष, रस, इच्छा, खरेदी या चार पायऱ्या), it covers Attention and some Interest. It will not create enough Desire and Action. For that, Pigeon needs other tools and products ready in the shops. An advertisement is wasted if the shop does not have the switch.
+
+### (ii) Other elements of the promotion mix and why (जाहिरातीशिवाय कोणती साधने लागतील)
+
+| Element | What Pigeon should do | Why it suits |
+|---|---|---|
+| Personal selling (समोरासमोर बोलून विकणे) | Sales engineers meet builders, contractors and factories | Bulk, technical orders need discussion and samples |
+| Trade promotion (दुकानदारांना प्रोत्साहन) | Extra margin, free display board, first-order credit | Shops must agree to keep a new brand |
+| Electricians' programme | Training meetings and reward points | They influence the home buyer |
+| Consumer sales promotion | Free extension cord with a full set of switches | Gives a reason for the first trial |
+| PR and publicity | Home safety drives; news in trade magazines | Builds trust at a low cost |
+| Digital marketing | Videos on safe wiring, product pages, search ads | Home owners search online before they buy |
+| Trade fairs | Stall in building and electrical exhibitions | Builders and architects come together |
+
+*Table: Promotion mix for the new line (draw this in the exam)*
+
+**Priority.** For industrial buyers, personal selling comes first. For home buyers, electricians and shop displays come first. All tools should carry one message: "Safe switches from the trusted house of Pigeon."
+
+### (iii) Channels of distribution and reasons (घर आणि कारखाना यांसाठी वेगळे मार्ग)
+
+I propose a **hybrid (multi-channel) system** (एकाच वेळी अनेक मार्गांनी विक्री), because the two buyers behave differently.
+
+```mermaid
+flowchart TD
+    P["Pigeon"] --> D["Distributor"]
+    P --> S["Own sales team"]
+    P --> O["Online stores"]
+    D --> R["Electrical shops"]
+    R --> H["Home buyers"]
+    O --> H
+    S --> I["Builders and factories"]
+```
+
+*Figure: Proposed channels for the new line (draw this in the exam)*
+
+1. **Two-level channel for homes:** company, distributor, electrical shop, consumer.
+    - *Reason:* switches are low in value and buyers are spread everywhere. Electrical shops give stock, advice and credit.
+2. **Direct channel for large industrial buyers:** company sales team to builder or factory.
+    - *Reason:* buyers are few, orders are big and technical help is needed. A short channel is best.
+3. **Industrial distributor for small contractors.**
+    - *Reason:* they need small quantities quickly, so direct service would be costly.
+4. **Online channel for extension cords and simple items.**
+    - *Reason:* they need no fitting and are easy to send.
+
+**Coverage.** Start in the southern states, where the ads are running. Use the present kitchen-appliance dealers only for extension cords. Modular switches need electrical shops.
+
+**Care about channel conflict.** Keep the same price online and in shops. Decide clearly which orders go to the sales team and which go to dealers.
 
 ### Conclusion
-In digital marketing, push approaches deliver speed and reach, while pull approaches build trust and long-term demand. A balanced combination, matched to the firm's stage and goals, gives the best results.
 
-*Source: Block 4, Unit 14 – Digital Marketing (14.6 Push and pull approaches of digital marketing; 14.7 Importance; 14.9 Types)*
+Pigeon's strategy is a good announcement but not a complete campaign. It should add safety to the message and personal selling, trade support and electricians to the tools. With separate channels for homes and industry, awareness can turn into sales.
 
----
+> **मराठीत समजून घ्या:** गावात लाडवांसाठी प्रसिद्ध असलेल्या माणसाने पाण्याचे नळ विकायला सुरुवात केली. नाव ओळखीचे असल्याने लोक ऐकून घेतात, पण नळ टिकतील का ही शंका असते. तो फक्त भोंगा लावून सांगत राहिला तर पुरेसे नाही. नळ बसवणाऱ्या कारागिराला पटवावे लागते, दुकानात माल ठेवावा लागतो आणि मोठ्या इमारतीच्या मालकाला स्वतः भेटावे लागते. Pigeon लाही जाहिरातीच्या पुढे जाऊन हेच करावे लागेल.
 
-## Q4. Answer any three of the following.
+<!-- -->
 
-### (a) Selling concept
-- Holds that consumers, if left alone, will **not buy enough** of the firm's products, so the firm must undertake **aggressive selling and promotion**. Philosophy: "sell what we make, rather than make what the market wants."
-- **Starting point:** the factory; **focus:** existing products; **means:** selling and promotion; **end:** profits through sales volume.
-- Common for **unsought goods** (insurance, encyclopaedias, timeshares) and when firms have **excess capacity**.
-- **Risks:** high-pressure selling can cause dissatisfaction, negative word of mouth and no repeat business; it ignores customer needs.
-- Contrast with the **marketing concept**, which starts with customer needs and profits through satisfaction ("selling focuses on the needs of the seller, marketing on the needs of the buyer" – Levitt).
-*Source: Block 1, Unit 1 – Marketing: An Overview (1.7 Firm orientation)*
+> **परीक्षेत लिहिताना:**
+>
+> - (i) मध्ये चांगले आणि कमकुवत असे दोन्ही मुद्दे लिहा, आणि शेवटी स्पष्ट मत द्या: "Partly yes".
+> - (ii) मध्ये जाहिरात पुन्हा लिहू नका; प्रश्नात "besides advertising" आहे. प्रत्येक साधनापुढे कारण द्या.
+> - (iii) मध्ये घरगुती आणि औद्योगिक ग्राहकांसाठी दोन वेगळे मार्ग दाखवणारी आकृती काढा.
 
-### (b) Psychographic segmentation
-- Dividing buyers into groups on the basis of **lifestyle (activities, interests and opinions: AIO), personality traits, values and social class**.
-- Psychographics is the study of consumers based on their activities, interests and opinions; people in the same demographic group can have very different psychographic profiles.
-- **Variables:** lifestyle (health-conscious, adventurous, homebodies, techies), personality (ambitious, conservative, impulsive), values and attitudes (eco-conscious, traditional), social class.
-- *Examples:* Royal Enfield targets adventure- and freedom-seeking riders; organic food brands target health- and eco-conscious consumers; Fastrack targets youthful, trendy personalities; luxury brands target status seekers.
-- **Merits:** deeper understanding of motives; helps creative positioning and messaging. **Limitations:** harder to measure and reach than demographic segments; needs research.
-*Source: Block 1, Unit 3 – Market Segmentation (3.6 Bases: psychographic segmentation)*
-
-### (c) Functions of packaging
-1. **Protection:** against breakage, spoilage, contamination, moisture, theft and tampering during transport and storage (balancing packaging cost against expected loss from damage).
-2. **Containment and convenience:** holding the product in convenient quantities; easy handling, storage, opening, use and disposal (resealable pouches, dispensers).
-3. **Identification:** brand name, logo and design make the product recognisable.
-4. **Information:** contents, usage, ingredients, dates, MRP and legal requirements.
-5. **Appeal and promotion ("silent salesman"):** attracts attention, tells the product story, builds confidence, looks clean and hygienic, and reflects good value; important in self-service stores.
-6. **Sales promotion:** money-off packs, coupon packs, pack-in premiums, reusable containers.
-7. **Differentiation and positioning:** premium packs for gifts and cosmetics; sachets for rural affordability.
-8. **Economy and logistics:** standard sizes for efficient transport and storage; environmental (recyclable) considerations.
-*Source: Block 2, Unit 6 – Branding and Packaging Decisions (6.8 Functions of packaging)*
-
-### (d) Role of IMC in demand creation
-- IMC creates demand by moving consumers through the stages of **consumer response hierarchy models**: cognitive (awareness, knowledge) → affective (liking, preference, conviction) → conative (purchase, behaviour).
-- **Models (IGNOU):** (i) **AIDA** (Attention, Interest, Desire, Action); (ii) **Hierarchy of Effects** (Lavidge and Steiner, 1961: awareness → knowledge → liking → preference → conviction → purchase); (iii) **Innovation adoption** (awareness → interest → evaluation → trial → adoption); (iv) **Information processing** (presentation → attention → comprehension → yielding → retention → behaviour).
-- Each IMC tool plays a role at a particular stage: advertising and PR create awareness and knowledge; content, influencers and demonstrations build liking and preference; sales promotion and personal selling convert conviction into purchase; direct marketing and CRM drive repeat purchase.
-- *IGNOU example:* for a toothpaste brand "Smiley", IMC must first make target customers aware of it, then communicate benefits so it is evaluated favourably against Shiny, Whity and Senso, and finally prompt purchase.
-- Integrated, consistent messages across tools accelerate demand creation and build brand equity.
-*Source: Block 3, Unit 9 – Integrated Marketing Communications (9.8 Demand creation role of IMC)*
-
-### (e) Challenges in rural marketing
-1. **Low per-capita and seasonal income:** dependence on agriculture makes demand irregular and weather-dependent.
-2. **Distribution bottlenecks:** poor roads and connectivity to remote villages, scattered population, high distribution cost.
-3. **Communication problems:** low literacy, many languages and dialects, limited reach of traditional media.
-4. **Fake and spurious brands:** low brand awareness allows look-alike products to flourish.
-5. **Different buying behaviour:** collective decision-making, strong influence of culture, customs and rituals, need for social approval.
-6. Others: inadequate banking and credit (improving with digital payments), storage problems, limited retail outlets, heterogeneous markets.
-**Responses:** the 4As (acceptability, affordability, availability, awareness): small packs, durable products, haats and melas, rural sales networks (e.g. Project Shakti), local-language and folk-media promotion, distinctive colours, numbers and symbols in branding.
-*Source: Block 4, Unit 15 – Other Emerging Issues (15.4.3 Challenges in rural marketing; 15.4.4 Strategies)*
-
----
-
-# Section B (Compulsory)
-
-## Q5. Case: Pigeon's new line of electrical parts (modular switches to extension cords)
-
-*Pigeon, a fast-growing home-appliances brand, has diversified into electrical items (modular switches, extension cords and allied products) for both domestic and industrial applications. It advertises on a leading English business TV channel, a couple of regional channels in South India (where real estate and infrastructure are growing) and business magazines. The core message announces the new line and communicates that it comes from the house of Pigeon, recognised as a hallmark of quality and price.*
-
-### (i) Critical evaluation of Pigeon's marketing communication strategy
-
-**Strengths:**
-1. **Clear communication objective:** announcing the new line and building awareness, an appropriate first-stage objective (AIDA: attention).
-2. **Leveraging the parent brand (brand extension):** linking the line to Pigeon's reputation for quality and value transfers trust and reduces perceived risk.
-3. **Business channel and business magazines:** reach decision makers in industry, real estate, builders, contractors and institutional buyers relevant to the industrial segment.
-4. **Regional channels in the South:** geographically focused on high-growth markets (real estate and infrastructure), with local-language messages for wider reach among households and dealers.
-5. **Consistent core message** across media (an IMC element).
-
-**Weaknesses and gaps:**
-1. **Audience mismatch for domestic buyers:** households rarely choose switches by watching an English business channel; the purchase is strongly influenced by **electricians, contractors, interior designers and retailers** (influencers in the buying process). The strategy under-targets them.
-2. **Industrial buyers** (builders, contractors, project managers, procurement teams) are better reached through **personal selling, trade fairs and technical literature** than mass TV advertising.
-3. **Brand perception risk:** Pigeon is known for **kitchen appliances**; consumers may doubt its expertise in electrical safety products, where brands such as Anchor (Panasonic), Havells, Legrand and Schneider are established. The message must emphasise **safety, certification (ISI/BIS), durability and design**, not only "quality and price".
-4. **Awareness alone does not create sales:** without **availability** at electrical shops and influencer endorsement, advertising spend may be wasted (IGNOU warns that advertising without distribution is a waste).
-5. **Limited digital presence:** today's homebuyers, architects and contractors research online; the plan lacks digital and social media.
-6. **Measurement:** no mention of objectives for recall, enquiries or dealer sign-ups.
-
-**Verdict:** the strategy will **partly** achieve its purpose: it will create awareness of the new line among business audiences and in southern markets and transfer some brand equity. But to generate trial and sales, it must be broadened into an **integrated** programme targeting influencers (electricians, contractors, architects), trade partners and digital audiences, with messages focused on safety and reliability.
-
-### (ii) Other elements of the promotion mix and why
-1. **Personal selling:** a field sales force to sign up electrical distributors and retailers; key-account managers for builders, real-estate developers, contractors and industrial buyers; technical presentations and samples. *Why:* B2B and project sales depend on relationships and specifications.
-2. **Trade promotions:** introductory margins, display allowances, stocking incentives, dealer contests, credit support. *Why:* to gain shelf space and retailer recommendation in a market dominated by established brands.
-3. **Influencer (electrician) programmes:** loyalty schemes with points or QR-code rewards for electricians, training meets, free tool kits, insurance. *Why:* electricians strongly influence switch and wire choice in Indian homes.
-4. **Consumer sales promotion:** introductory offers, combo packs (switch plates + extension cord), extended warranty. *Why:* induce trial.
-5. **Trade fairs and exhibitions:** electrical and construction expos (e.g. building-material and electrical industry exhibitions). *Why:* reach builders, architects and industrial buyers.
-6. **Point-of-purchase displays:** demonstration boards showing modular switch designs at electrical stores. *Why:* the decision is often made at the shop counter.
-7. **Public relations and publicity:** press releases, trade-magazine articles, safety awareness campaigns, CSR. *Why:* builds credibility in a safety-sensitive category.
-8. **Digital marketing:** website with product catalogues and specifications, search ads for "modular switches", YouTube installation videos, social media aimed at homeowners and interior designers, LinkedIn for B2B. *Why:* buyers research online; it is measurable and cost-effective.
-9. **Direct marketing:** catalogues and e-mail to architects, contractors and builders.
-
-### (iii) Channels of distribution proposed and reasons
-
-**For the domestic (retail) segment:**
-- **Manufacturer → distributor/stockist → electrical retailers / hardware shops → consumers (and electricians).**
-  *Reasons:* electrical goods are bought mainly from specialised electrical and hardware shops; distributors provide wide coverage, credit to retailers and quick replenishment; electricians often buy on behalf of homeowners from these shops.
-- **Modern retail and home-improvement stores** (large-format home-improvement chains) for urban customers.
-- **E-commerce marketplaces and the company website** for extension cords and DIY items; quick-commerce for small items.
-- Use Pigeon's **existing appliance distribution network** where suitable, but supplement it with specialist electrical channel partners, since appliance dealers may not serve electricians and contractors.
-
-**For the industrial / institutional segment:**
-- **Direct channel** (company sales force → builders, real-estate developers, infrastructure projects, factories, government projects via tenders and the GeM portal).
-  *Reasons:* large-volume orders, technical specifications, negotiated pricing and after-sales support need direct relationships.
-- **Authorised project dealers / system integrators and electrical contractors** for mid-sized projects.
-
-**Overall:** a **hybrid (multi-channel) system**, with clear roles and pricing policies to avoid conflict between project sales and retail dealers, and with a strong presence in the **southern states** first (to align with the advertising focus) before national expansion.
-
-### Conclusion
-Pigeon's current communication builds awareness among business audiences and southern markets, but it should evolve into an integrated programme that targets influencers and trade partners, stresses safety and reliability, and is backed by a hybrid distribution system combining electrical retail channels with direct project sales.
-
-*Source: Block 3, Unit 9 (IMC tools and planning), Unit 10 (Advertising and sales promotion), Unit 11 (Personal selling), Unit 12 (Distribution channels and channel systems); Block 1, Unit 4 (Organisational buying); Block 2, Unit 6 (Brand extension)*
+*📘 Source: Block 3, Unit 9 "Integrated Marketing Communications" — §9.3–9.6; Block 3, Unit 10 "Advertising and Sales Promotion"; Block 3, Unit 12 "Distribution Management" — §12.5, §12.7–12.10*

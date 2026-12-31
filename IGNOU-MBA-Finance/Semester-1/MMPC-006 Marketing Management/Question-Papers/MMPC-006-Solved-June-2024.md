@@ -1,349 +1,681 @@
-# MMPC-006: Marketing Management
-## Solved Question Paper – Term-End Examination, June 2024
+# MMPC-006: Marketing Management — Solved Paper, June 2024
 
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+*3 hours · 100 marks · Section A: any three of four questions · Section B: compulsory case · all questions carry equal marks (25 each) · weightage 70%*
 
-**Note:** Answer any **three** questions from Section A. Section B is **compulsory**. All questions carry equal marks (25 each).
+## Paper at a glance (या पेपरमध्ये काय विचारले)
 
-> All questions of Section A are answered so the student can choose any three.
+| Q | Topic | Unit | Type | Asked in how many papers |
+|---|---|---|---|---|
+| Q1 (a) | Market vs marketing; marketing philosophies | 1 | Theory | 6 of 10 (marketing philosophies) |
+| Q1 (b) | STP; evaluating and selecting segments | 3 | Theory | 5 of 10 (targeting) |
+| Q2 (a) | Product and its classification | 5 | Theory | 4 of 10 |
+| Q2 (b) | PLC, positioning and price of an electric bike | 8 | Theory | 2 of 10 (pricing over the PLC) |
+| Q3 (a) | Marketing communication vs IMC; IMC tools | 9 | Theory | 2 of 10 |
+| Q3 (b) | Pricing of services | 13 | Theory | 1 of 10 |
+| Q4 (a) | Levels of consumer decisions | 4 | Short notes | 1 of 10 |
+| Q4 (b) | Brand name selection process | 6 | Short notes | 4 of 10 (brand name) |
+| Q4 (c) | Types of advertising | 10 | Short notes | 1 of 10 |
+| Q4 (d) | Types of selling jobs | 11 | Short notes | 1 of 10 |
+| Q4 (e) | Traditional vs digital marketing | 14 | Short notes | 2 of 10 |
+| Q5 (a) | Millets: marketing environment | 2 | Case | 4 of 10 |
+| Q5 (b) | Millets: target market and positioning | 3 | Case | 10 of 10 (segmentation, targeting, positioning) |
+| Q5 (c) | Millets: brand name and packaging | 6 | Case | 6 of 10 (packaging) |
 
----
+*Counted from all 10 papers, December 2021 to June 2026. A topic is counted once per paper.*
 
-# Section A
+> **परीक्षेत लिहिताना:** सर्व प्रश्नांना सारखे म्हणजे २५ गुण आहेत. १० मिनिटे वाचन आणि निवड, मग तीन प्रश्न × ४० मिनिटे = १२० मिनिटे, आणि केसला ५० मिनिटे: एकूण १८० मिनिटे. Q1 (a) मार्केटिंगचे विचार, Q1 (b) गट निवडणे आणि Q2 (a) वस्तूंचे प्रकार हे विषय इतर पेपरमध्येही आले आहेत; ते आधी पाहा. केसमध्ये तीन वेगळे भाग आहेत, म्हणून प्रत्येकाला १५ मिनिटे ठेवा.
 
-## Q1 (a). Distinguish market from marketing. Briefly discuss the various marketing philosophies that have evolved over a period of time.
+## Q1. (a) Distinguish market from marketing. Briefly discuss the various marketing philosophies that have evolved over a period of time. (b) What is STP strategy? Discuss the approaches that a smart phone marketer may use in the evaluation and selection process of market segments. (ग्राहकाकडे पाहण्याचे बदलते विचार, आणि फोनसाठी योग्य गट निवडणे) [25 marks]
 
-### Market vs marketing
-- **Market:** originally a physical place where buyers and sellers meet (a mandi, a haat, a mall). In marketing terms, a market is the **set of actual and potential buyers** of a product who share a need or want that can be satisfied through exchange, and who have the **ability and willingness to pay**. Markets can be classified as consumer, industrial, government, international, rural or urban; or as physical vs online (marketspaces such as Amazon).
-- **Marketing:** the **process (set of activities)** of identifying customer needs and satisfying them profitably by creating, communicating, delivering and exchanging offerings of value. Kotler: "a social and managerial process by which individuals and groups obtain what they need and want through creating, offering and exchanging products of value with others."
+### (a) Market, marketing and marketing philosophies (बाजार म्हणजे ग्राहक, विपणन म्हणजे काम, आणि त्यामागचे पाच विचार)
+
+> **In short:** A market is a group of buyers; marketing is the work of satisfying them at a profit. Its thinking moved from cheap production to caring for everyone.
+
+#### Market and marketing
 
 | Basis | Market | Marketing |
 |---|---|---|
-| Nature | Place or group of buyers (the "where" and "who") | Process or activity (the "how") |
-| Focus | Demand: buyers with need and purchasing power | Creating and delivering value to the market |
-| Scope | Exists independently of the firm | Managed by the firm (research, 4Ps, relationships) |
-| Example | The Indian two-wheeler market | Hero's research, product design, pricing, dealer network and advertising to serve that market |
+| Meaning | People with a need, money and willingness to buy | Process of finding needs and satisfying them at a profit |
+| Nature | A group of buyers | A set of activities |
+| Main question | Who will buy? | How will we satisfy them? |
+| Role of the firm | The firm studies and chooses it | The firm plans and carries it out |
+| Example | All people who want a two-wheeler and can pay for it | Study, design, pricing, dealers and ads for these buyers |
 
-### Evolution of marketing philosophies (firm orientations)
-1. **Production concept:** consumers prefer products that are widely available and inexpensive; management focuses on production and distribution efficiency. Suited to demand exceeding supply (e.g. early Ambassador and Fiat cars with long waiting lists; Henry Ford's "any colour as long as it is black").
-2. **Product concept:** consumers favour products with the best quality, performance and features; firms focus on making superior products. Danger: **"marketing myopia"** (loving the product, not the customer's need).
-3. **Selling concept:** consumers will not buy enough unless the firm undertakes aggressive selling and promotion; "sell what you make." Common for unsought goods (insurance) and in times of excess capacity.
-4. **Marketing concept:** achieving goals depends on knowing the needs of target markets and delivering satisfaction better than competitors; "make what you can sell." Based on target market, customer needs, integrated marketing and profitability through satisfaction.
-5. **Societal marketing concept:** the firm should satisfy customer needs in a way that preserves or enhances the **consumer's and society's long-term well-being** (e.g. eco-friendly products, health warnings, fair trade).
-6. **Holistic marketing concept (Kotler):** recognises that "everything matters"; integrates **relationship marketing, integrated marketing, internal marketing and performance marketing** (including legal, ethical, social and environmental performance). It developed in response to new realities: technology, globalisation, inequality, climate change and the COVID-19 disruption.
+*Table: Market and marketing (draw this in the exam)*
 
-### Conclusion
-A market is the group of buyers, while marketing is the process of serving them. Marketing thinking has evolved from a focus on production and products to selling, then to customer satisfaction, and now to social responsibility and an integrated, holistic perspective.
+So the market comes first, and marketing serves it.
 
-*Source: Block 1, Unit 1 – Marketing: An Overview (1.2–1.3 Meaning and definition; 1.5 Basic concepts; 1.7 Firm orientation towards its customers)*
+#### Evolution of marketing philosophies
 
----
+A **marketing philosophy** (धंदा चालवताना कशाला पहिला मान द्यायचा तो विचार) is the basic belief that guides a firm. The book gives five.
 
-## Q1 (b). What is STP strategy? Discuss the approaches that a smartphone marketer may use in the evaluation and selection of market segments.
+```mermaid
+flowchart LR
+    A["Production"] --> B["Product"]
+    B --> C["Selling"]
+    C --> D["Marketing"]
+    D --> E["Holistic marketing"]
+```
 
-### STP strategy
-**STP (Segmentation, Targeting, Positioning)** is the core of strategic marketing:
-1. **Segmentation:** dividing the market into distinct groups of buyers with similar needs, characteristics or behaviour, using geographic, demographic, psychographic and behavioural bases.
-2. **Targeting:** evaluating the attractiveness of each segment and selecting one or more to serve.
-3. **Positioning:** arranging for the product to occupy a clear, distinctive and desirable place in the minds of target customers relative to competitors, and designing the marketing mix to support it.
+*Figure: Five marketing philosophies (draw this in the exam)*
 
-*Smartphone example:* segments by price band (entry, budget, mid-range, premium), by benefit sought (camera, gaming, battery, status) and by user (students, professionals, seniors).
+1. **Production concept** (खूप बनवा, स्वस्त विका). Customers buy what is available and cheap. So the firm produces in large quantity at a low cost. It works only when demand is more than supply. *Example:* basic goods during a shortage.
+2. **Product concept** (वस्तू उत्तम बनवा, ग्राहक येईलच). Customers prefer the best quality and features. The danger is **marketing myopia** (वस्तूच्या प्रेमात पडून ग्राहकाची गरज न दिसणे), a term given by Theodore Levitt in 1960. *Example:* Kodak lost to digital cameras.
+3. **Selling concept** (मागे लागल्याशिवाय ग्राहक घेत नाही). Customers will not buy enough without strong selling and promotion. *Example:* insurance and fire extinguishers. It brings a sale, but not always a loyal customer.
+4. **Marketing concept** (आधी ग्राहकाची गरज, मग वस्तू). The firm first studies the need and then satisfies it better than rivals. *Example:* Maruti Suzuki built a wide service network, because Indian buyers worry about after-sales service.
+5. **Holistic marketing concept** (धंद्याशी जोडलेल्या सगळ्यांचा एकत्र विचार). Kotler says that everything matters: customers, employees, partners and society. It has four parts:
+    - *Relationship marketing:* long ties with customers and partners.
+    - *Integrated marketing:* all activities and departments work together.
+    - *Internal marketing:* employees are trained and respected.
+    - *Performance marketing:* money results and social results are both measured.
 
-### Evaluating segments
-The marketer evaluates each segment on:
-- **Size, growth and profitability:** e.g. the mid-range segment is large and growing as users upgrade; the premium segment is smaller but more profitable.
-- **Structural attractiveness:** competitive intensity, substitutes, power of buyers and suppliers (chip and display suppliers), and entry barriers.
-- **Company objectives, resources and competencies:** does the firm have the R&D, brand, cost structure and distribution needed? Does the segment fit its vision?
-- **Scale economies** and ability to reach the segment (online vs offline channels).
+#### Conclusion
 
-### Approaches to selecting target segments (Abell's patterns, IGNOU)
-1. **Single-segment concentration:** focus on one segment to gain deep understanding and a strong presence.
-   *Smartphone example:* a brand that targets only gamers with high-performance phones, or one that targets only senior citizens with simple, large-button smartphones. (IGNOU examples: Nirma targeted only the low-income segment; Woodland's footwear for adolescents.) Risk: dependence on one segment.
-2. **Selective specialisation:** select several attractive segments that may not be related, diversifying risk but with little synergy.
-   *Example:* a firm serving budget youth buyers online and premium photography enthusiasts with a separate camera-focused line.
-3. **Product specialisation:** sell one product type to many customer groups.
-   *Example:* a rugged smartphone sold to individuals, construction firms, logistics companies and the defence sector. Risk: technological replacement (as with typewriters and landlines).
-4. **Market specialisation:** serve many needs of one customer group.
-   *Example:* a brand offering an ecosystem for students: phones, tablets, earbuds and laptops; or enterprise solutions (phones, security software, device management) for corporates. Risk: dependence on one customer group.
-5. **Full market coverage:** serve all customer groups with all the products they need, through **undifferentiated** (one offer for all) or **differentiated** (different offers for different segments) marketing.
-   *Example:* Samsung covers the entry level (Galaxy M/F series), mid range (A series), premium (S series) and foldables, with different marketing for each. Apple covers mainly the premium segment; Xiaomi covers budget to upper-mid with Redmi, Poco and Xiaomi brands.
+The centre of attention moved from the factory, to the product, to the sale, to the customer and finally to all people connected with the firm. All five ideas can still be seen in different firms today.
 
-### Positioning after targeting
-Once segments are chosen, the marketer positions each offering, e.g. "best camera in its price range", "longest battery life for heavy users", or "premium status and ecosystem".
+> **मराठीत समजून घ्या:** आठवडी बाजारातील पोह्यांच्या गाडीचा विचार करा. आधी मालक फक्त भरपूर आणि स्वस्त पोहे बनवतो. मग चव सुधारतो. स्पर्धा वाढली की हाका मारून गिऱ्हाईक बोलावतो. पुढे तो विचारतो, "तुम्हाला काय हवे?" आणि कमी तिखट पोहेही ठेवतो. शेवटी तो स्वच्छता, नोकराचा पगार आणि कचरा यांचीही काळजी घेतो. हेच पाच विचार क्रमाने आले. भुकेले लोक म्हणजे बाजार; त्यांच्यासाठी केलेली ही धडपड म्हणजे विपणन.
 
-### Conclusion
-STP ensures that a smartphone marketer does not try to be everything to everyone. By evaluating segments on size, growth, competition and fit, and choosing an appropriate coverage pattern, the firm can focus resources where it can win.
+*📘 Source: Block 1, Unit 1 "Marketing: An Overview" — §1.2–1.3, §1.6–1.7*
 
-*Source: Block 1, Unit 3 – Market Segmentation, Targeting and Positioning (3.4 Meaning of segmentation; 3.6 Bases; 3.8 Market targeting; 3.9 Evaluation and selection of market segments; 3.10 Positioning)*
+### (b) STP strategy for a smartphone marketer (गट पाडा, योग्य गट निवडा, मनात ओळख बसवा)
 
----
+> **In short:** STP means dividing the market, choosing the best groups and creating a clear image. A phone firm can choose one group, a few groups or all.
 
-## Q2 (a). Define the term product and discuss various classifications of products. Support your answer with relevant examples.
+#### Meaning of STP
 
-### Meaning of product
-A **product** is anything that can be offered to a market for attention, acquisition, use or consumption that might satisfy a want or need. It includes physical goods, services, experiences, events, persons, places, organisations, information and ideas. A product is a **bundle of benefits**, tangible and intangible, including brand, packaging, quality, warranty and service.
+```mermaid
+flowchart LR
+    S["Segmentation"] --> T["Targeting"]
+    T --> P["Positioning"]
+```
 
-**Product levels:** core benefit (e.g. rest and sleep in a hotel), basic product (room with bed and bathroom), expected product (clean linen, working lights), augmented product (free Wi-Fi, breakfast, fast check-in) and potential product (future augmentations).
+*Figure: Three steps of STP (draw this in the exam)*
 
-### Classification of products
+1. **Segmentation** (ग्राहकांचे गरजेनुसार गट पाडणे): divide buyers into groups with similar needs.
+2. **Targeting** (कोणत्या गटाला विकायचे ते निवडणे): judge each group and choose one or more.
+3. **Positioning** (ग्राहकाच्या मनात ठरावीक ओळख बसवणे): create a clear image of the product in the target buyer's mind.
 
-**A. By durability and tangibility**
-1. **Non-durable goods:** consumed in one or a few uses; bought frequently; sold through many outlets with low margins and heavy advertising (soap, toothpaste, biscuits).
-2. **Durable goods:** used over a long period; need personal selling, service and warranties (refrigerators, cars, furniture).
-3. **Services:** intangible, inseparable, variable and perishable activities or benefits (banking, haircuts, education, telecom).
+For smartphones, the segments can be students, office workers, gamers, senior citizens and business firms.
 
-**B. Consumer products** (bought by final consumers for personal use), by shopping habits:
-1. **Convenience products:** bought frequently, immediately and with minimum effort.
-   - *Staples* (milk, bread, rice), *impulse products* (chocolates and gum at the checkout), *emergency products* (umbrellas in sudden rain, medicines at night).
-2. **Shopping products:** buyers compare suitability, quality, price and style.
-   - *Homogeneous* (similar quality, compared on price: e.g. basic appliances) and *heterogeneous* (features and style matter more: clothes, furniture).
-3. **Specialty products:** unique characteristics or brand identification for which buyers make a special purchasing effort; little comparison (Rolex watches, Harley-Davidson motorcycles, designer wear).
-4. **Unsought products:** consumers do not know about them or do not normally think of buying them; need aggressive selling and advertising (life insurance, burial plots, new innovations initially).
+#### Evaluation of segments
 
-**C. Industrial products** (bought for further processing or business use):
-1. **Materials and parts:**
-   - *Raw materials:* farm products (cotton, sugarcane) and natural products (iron ore, crude oil).
-   - *Manufactured materials and parts:* component materials (steel, cement, yarn) and component parts (tyres, batteries, chips).
-2. **Capital items:**
-   - *Installations:* buildings and heavy equipment (factories, generators, lathes).
-   - *Accessory equipment:* portable tools and office equipment (computers, forklifts).
-3. **Supplies and business services:**
-   - *Supplies:* operating supplies (lubricants, paper) and maintenance and repair items (paint, nails).
-   - *Business services:* maintenance and repair, advisory services (legal, consultancy, advertising).
+| Factor | Question for the smartphone marketer |
+|---|---|
+| Company thrust | Can we make the phone this group wants? |
+| Size and growth | How many buyers, and is the number rising? |
+| Investment | How much money is needed for design and ads? |
+| Profitability | Is there enough margin at this price? |
+| Risk | Will a new model eat the sales of our old model? |
+| Competition | How strong are the present brands? |
+| Accessibility (त्या गटापर्यंत पोहोचता येते का) | Can we reach them online and in shops? |
+| Durability | Is it a lasting need or only a fashion? |
 
-### Marketing significance
-Classification guides marketing strategy: convenience goods need intensive distribution and mass advertising; shopping goods need fewer outlets and well-informed salespeople; specialty goods need exclusive distribution and brand building; unsought goods need personal selling; industrial products need technical selling, direct channels and service support.
+*Table: Factors for evaluating a segment*
 
-### Conclusion
-A product is more than its physical form; it is a bundle of benefits. Classifying products by durability and by type of buyer and buying behaviour helps marketers design appropriate distribution, pricing and promotion.
+*Example:* the student segment is large and growing, but the margin is low and rivals are many. The senior-citizen segment is smaller, but few brands serve it well.
 
-*Source: Block 2, Unit 5 – Product Decisions (5.2 Nature and concept of product; 5.3 Product levels; 5.4 Product classification)*
+#### Approaches to selection: Abell's five patterns
 
----
-
-## Q2 (b). How do the stage of the product life cycle (PLC) and product positioning affect pricing decisions with reference to a recently launched electric bike?
-
-### Context
-Electric bikes (e-motorcycles and e-scooters) are relatively new in India; the category is in the **introduction to early-growth stage** of the PLC, with many new entrants, government incentives, and customer concerns about range, charging and resale. Pricing depends both on the PLC stage and on the **positioning** chosen.
-
-### A. Effect of the PLC stage on pricing
-IGNOU (Joel Dean) explains that new products have **perishable distinctiveness**: pricing freedom is highest when the product is new and declines as competitors imitate it.
-
-**1. Introduction stage – skimming or penetration?**
-- **Skimming price** (high initial price + heavy promotion) is suitable when demand is relatively inelastic among early adopters, the product is technologically distinctive, competitors cannot quickly copy it, and high prices help recover R&D. *For an e-bike:* a high-performance e-motorcycle with advanced battery technology and connected features aimed at enthusiasts can launch at a premium and reduce prices as costs fall.
-- **Penetration price** (low initial price) suits when sales respond strongly to price, scale economies exist, mass acceptance is the goal, and competitors may enter soon. *For an e-bike:* a commuter e-bike targeted at price-sensitive buyers and delivery workers should be priced close to comparable petrol bikes (after subsidies) to win share quickly and build scale.
-- Other launch tactics: introductory offers, financing at low EMIs, battery-as-a-service or subscription models that lower the upfront price.
-
-**2. Growth stage:** as competitors enter and battery costs fall, prices are reduced gradually, more variants are offered at different price points, and promotional pricing is used to expand the market.
-
-**3. Maturity stage:** prices converge to competitive levels; firms rely on non-price competition (service network, range, brand), discounts and exchange offers.
-
-**4. Decline:** clearance pricing or drop the model when superior technology arrives.
-
-### B. Effect of product positioning on pricing
-Price must be **consistent with the position** chosen in customers' minds (IGNOU: product positioning and price):
-1. **Premium / performance positioning:** high price signals superior technology, speed, range and status (e.g. premium e-motorcycles positioned against petrol performance bikes). Discounting would damage the image.
-2. **Value-for-money positioning:** moderate price with good features; emphasis on total cost of ownership (low running and maintenance costs) and EMI affordability.
-3. **Economy / mass positioning:** low price for budget commuters, students and fleet users; basic features, swappable batteries.
-4. **Eco-friendly positioning:** may justify a modest premium among green-conscious buyers.
-5. **Positioning against petrol bikes:** price comparison on a cost-per-kilometre basis, highlighting savings over the life of the vehicle.
-
-### Integrated example
-A new e-bike brand positioned as "the smart, affordable city commuter" in the introduction stage would use **penetration pricing** (close to a 125 cc petrol bike after incentives), low-EMI financing and free home charger installation; as volumes grow and battery costs decline, it would introduce a premium variant with more range at a higher price, moving towards a range of price points as the market matures.
-
-### Conclusion
-For an electric bike, the PLC stage determines how much pricing freedom the firm has (high in introduction, declining later), while positioning determines where within the possible range the price should be set. The two together must be aligned with target customers and competition.
-
-*Source: Block 2, Unit 8 – Pricing Decisions (8.2 Determinants; 8.8 Pricing over the life cycle: skimming and penetration; 8.10 Product positioning and price); Unit 7 – PLC*
-
----
-
-## Q3 (a). Distinguish marketing communication and integrated marketing communication (IMC). Explain the various tools of IMC that help an FMCG brand marketer in selling products.
-
-### Marketing communication vs IMC
-- **Marketing communication** refers to the means by which firms inform, persuade and remind consumers, directly or indirectly, about their products and brands, using the promotion mix (advertising, sales promotion, personal selling, public relations, direct marketing). Traditionally, each tool was planned and executed **separately**, often by different departments and agencies, which could lead to inconsistent messages.
-- **Integrated marketing communication (IMC)** is a planning concept that recognises the added value of a comprehensive plan that evaluates the strategic roles of a variety of communication disciplines and **combines them to provide clarity, consistency and maximum communication impact** (American Association of Advertising Agencies). It coordinates all communication tools and touchpoints to deliver **one consistent message** ("one voice, one look").
-
-| Basis | Marketing communication (traditional) | IMC |
+| Pattern | Meaning | Smartphone example *(hypothetical)* |
 |---|---|---|
-| Approach | Tools used separately | Tools coordinated strategically |
-| Message | May be inconsistent across tools | Single, consistent message and image |
-| Focus | Mostly mass media, one-way | All touchpoints, including digital and two-way |
-| Planning | Bottom-up, tool by tool | Customer-focused, integrated (zero-based) planning |
-| Measurement | Tool-specific | Overall impact on brand and sales |
-| Relationship | Transaction-oriented | Relationship-oriented |
+| Single-segment concentration (एकाच गटावर सर्व लक्ष) | Serve one group only | Simple phones for senior citizens |
+| Selective specialisation (काही निवडक गट) | Serve a few different groups | Low-price student phone and strong gaming phone |
+| Product specialisation (एकच वस्तू, अनेक गट) | One product for many groups | One tough phone for factories, delivery staff and travellers |
+| Market specialisation (एकच गट, अनेक वस्तू) | Many products for one group | Phone, tablet and earphones for students |
+| Full market coverage (सर्व गटांना विकणे) | Serve everyone | Models from low price to premium |
 
-### IMC tools for an FMCG brand (e.g. a new instant-noodles or shampoo brand)
-1. **Advertising:** TV, print, radio, outdoor and digital ads to build awareness and brand image quickly across a mass market (e.g. TV commercials and YouTube pre-rolls during cricket matches).
-2. **Sales promotion:** consumer promotions (free samples, price-offs, "buy 2 get 1", contests, coupons, combo packs), trade promotions (extra margins, display allowances, dealer contests) to induce trial and push stock through channels.
-3. **Personal selling:** distributors' salesmen visiting kirana stores to take orders, secure shelf space and place point-of-purchase material.
-4. **Public relations and publicity:** press releases, events, CSR activities, managing crises (e.g. food-safety issues).
-5. **Direct and digital marketing:** social media campaigns, influencer marketing, e-mail and WhatsApp offers, e-commerce and quick-commerce listings with sponsored ads.
-6. **Point-of-purchase (POP) and merchandising:** shelf strips, danglers, display racks and in-store demonstrations that influence impulse buying.
-7. **Sponsorships and events:** sponsoring sports events, college festivals, music shows.
-8. **Packaging:** as a "silent salesman" carrying the brand message at the shelf.
-9. **Word of mouth and buzz marketing:** sampling and influencer reviews to generate conversations.
+*Table: Five patterns of target selection (draw this in the exam)*
 
-**Integration example:** a shampoo launch uses one theme (e.g. "strong hair in 14 days") across TV ads, Instagram reels by influencers, free sachet sampling in colleges, retailer display contests, in-store posters and an online "hair-check" contest. All tools reinforce the same promise and push the consumer from awareness to purchase.
+Full coverage can be **undifferentiated** (one phone for all) or **differentiated** (different phones for different groups). The second costs more, but usually sells more.
 
-### Conclusion
-IMC goes beyond merely using several promotion tools: it plans them together around the customer to deliver one consistent message. For FMCG brands, where purchases are frequent and competition intense, IMC builds awareness, trial, availability and loyalty more effectively and economically.
+#### Recommendation
 
-*Source: Block 3, Unit 9 – Integrated Marketing Communications (9.2 Communication process; 9.4 IMC and its tools; 9.5 IMC planning; 9.8 Demand-creation role of IMC); Unit 10*
+A new brand has limited money. It should start with one or two segments, for example students. It can position the phone as "the longest battery for a full college day". A large company can use differentiated full coverage.
 
----
+#### Conclusion
 
-## Q3 (b). Why is pricing of services a challenging task for marketers? Discuss with a suitable example. Comment on the pricing methods that may be used to price service offerings.
+STP saves a firm from trying to please everyone. Careful evaluation shows where to compete, and positioning tells the buyer why to choose the brand.
 
-### Why service pricing is challenging (IGNOU)
-1. **Perishability:** services cannot be stored; unused capacity (an empty airline seat, an unsold hotel room) is lost forever, and demand fluctuates. Prices must balance demand and supply, e.g. off-season hotel tariffs, cheaper calls in off-peak hours.
-2. **Intangibility:** the higher the intangible component, the harder it is to calculate cost and the less uniform the service (doctors, consultants, lawyers). Prices may be negotiated. Customers also find it hard to judge value, so price often becomes an **indicator of quality**.
-3. **Heterogeneity / variability:** service quality varies with the provider and the occasion, making standard prices difficult.
-4. **Inseparability:** the service provider's time and skill are part of the product; capacity is limited by people.
-5. **Regulation:** many service prices are regulated by government or associations (bank charges, electricity and water tariffs, rail fares, international air fares by agreements, shipping conferences), limiting freedom.
-6. **Varied price terminology:** fees, fares, premiums, tuition, rent, tariff, interest, commission, which shows how different each service is.
-7. **Difficulty in cost allocation:** high fixed costs and low variable costs (e.g. telecom networks) make cost-based pricing tricky.
+> **मराठीत समजून घ्या:** पाणीपुरीवाला गाडी लावण्याआधी विचार करतो. शाळेजवळ मुले जास्त, पण खिशात पैसे कमी. कार्यालयाजवळ गर्दी फक्त संध्याकाळी. मंदिराजवळ कुटुंबे येतात. तो गर्दी, कमाई आणि शेजारच्या गाड्या पाहून जागा निवडतो. मग "आमच्याकडे फक्त शुद्ध पाणी" असे सांगून मनात ओळख बसवतो. फोनची कंपनीही आधी गट पाहते, मग एक किंवा काही गट निवडते.
 
-**Example – a private hospital:** costs of doctors' time, equipment and rooms are mostly fixed; the patient cannot easily judge the quality of treatment; outcomes vary; demand fluctuates; regulation (price caps on stents and implants) applies; and ethical concerns limit charging what the market will bear. The hospital therefore uses package pricing for common procedures (e.g. a normal-delivery package), differential room categories (general ward, semi-private, private) and separate consultation fees.
+<!-- -->
 
-### Pricing methods for services (IGNOU)
-**1. Cost-based pricing:** price = cost + margin; sometimes regulated on the basis of the cost of the most efficient unit (utilities). Simple, but ignores demand and value.
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये पुस्तकातील पाचच विचार क्रमाने लिहा आणि प्रत्येकाला एक उदाहरण द्या.
+> - (b) मध्ये evaluation आणि selection हे दोन वेगळे मथळे करा. Derek Abell चे नाव आणि पाच प्रकार विसरू नका.
+> - प्रत्येक मुद्दा स्मार्टफोनला लावा; फक्त सिद्धांत लिहिणे ही नेहमीची चूक आहे.
 
-**2. Market-oriented pricing:**
-- *Competition-oriented:* matching competitors' prices or pricing lower to gain share (e.g. telecom tariffs, airline fares).
-- *Customer-oriented:* pricing according to customers' ability to pay and perceived value (professional fees).
+*📘 Source: Block 1, Unit 3 "Market Segmentation, Targeting and Positioning" — §3.4, §3.8–3.12*
 
-**Pricing tactics:**
-1. **Differential (flexible) pricing:** to smooth demand: by customer (ability to pay), by time (peak/off-peak, season: hotels, airlines, cinemas), by place (balcony vs front-row seats; better locations).
-2. **Discount pricing:** commissions to intermediaries (travel agents, brokers), discounts to encourage off-peak use or trial.
-3. **Diversionary pricing:** low price for a basic service to attract customers, who then buy extras (a restaurant's cheap basic meal).
-4. **Guaranteed pricing:** payment only after results (placement agencies, property brokers).
-5. **High-price maintenance:** high price as an indicator of quality (top doctors, lawyers, premium salons).
-6. **Loss-leader pricing:** low initial price to win business, hoping to charge more later (risk: the low price may stick).
-7. **Offset pricing:** low basic price but high prices for extras (a gynaecologist's low check-up fee but higher delivery charges).
-Modern additions: dynamic pricing (ride-hailing surge pricing, airline yield management), subscription and membership pricing (OTT, gyms), bundling (telecom plus OTT) and freemium models (apps).
+## Q2. (a) Define the term product and discuss various classifications of products. Support your answer with relevant examples. (b) How do the stage of product life-cycle (PLC) and product positioning affect the pricing decisions with reference to recently launched electric bike? (वस्तूंचे प्रकार, आणि विजेवरील गाडीची किंमत कशावर ठरते) [25 marks]
 
-### Conclusion
-Service pricing is difficult because services are perishable, intangible, variable and often regulated. Marketers combine cost, competition and customer-value considerations with flexible tactics such as differential, discount and guaranteed pricing to manage demand and communicate quality.
+### (a) Product and its classification (गरज भागवणारी कोणतीही गोष्ट आणि तिचे प्रकार)
 
-*Source: Block 4, Unit 13 – Marketing of Services (13.4 Characteristics of services; 13.7 Pricing)*
+> **In short:** A product is anything offered to satisfy a need. It is classified by durability and by use, as consumer or industrial goods.
 
----
+#### Meaning
 
-## Q4. Write short notes on any three of the following.
+A **product** is anything that can be offered to a market to satisfy a need or want. It is not only a physical thing. Services, events, places, persons and ideas are also products. A customer buys a **bundle of benefits** (एका वस्तूतून मिळणारे अनेक फायदे एकत्र). A person buying a refrigerator really buys fresh food and less waste.
 
-### (a) Levels of consumer decisions
-Consumers make purchase decisions at several levels, from broad to specific (IGNOU Table 1):
-1. **Generic product category:** whether to buy at all and what kind of product (e.g. a book or a shirt as a birthday gift; a two-wheeler or a car).
-2. **Product type / form:** which form within the category (scooter vs motorcycle; ready-made vs made-to-order sofa).
-3. **Brand:** which brand (Honda, TVS, Bajaj).
-4. **Model / variant and attributes:** features, colour, size, price.
-5. **Retail outlet / channel:** where to buy (dealer, showroom, online).
-6. **Quantity, timing and payment:** how much, when, cash or EMI.
-The number of decision variables and the depth of reasoning increase with **involvement**, risk and price (bread involves only brand, quantity and outlet; a sofa involves many variables). Marketers must influence the decision at the level where it is actually made.
-*Source: Block 1, Unit 4 – Consumer Behaviour (4.12 Levels of consumer decisions; 4.13 Process of decision-making)*
+```mermaid
+flowchart TD
+    P["Products"] --> C["Consumer goods"]
+    P --> I["Industrial goods"]
+    C --> C1["By durability"]
+    C --> C2["By shopping habits"]
+    I --> I1["Materials and parts"]
+    I --> I2["Capital items"]
+    I --> I3["Supplies and services"]
+```
 
-### (b) Brand name selection process
-**Steps:** (1) set branding objectives and the desired positioning; (2) generate many candidate names (brainstorming, agencies, word combinations); (3) screen against marketing criteria; (4) consumer research (associations, liking, recall, pronunciation in different languages); (5) legal search and **trade-mark registration**; (6) final selection.
-**IGNOU's marketing criteria:** the name should (i) **reflect some aspect of the product** (benefit or function), e.g. "Fair & Lovely" suggests skin care; (ii) be **distinctive**, e.g. "Chancellor" cigarettes suggests status; (iii) be **easy to pronounce and remember**, e.g. BRU, USHA, JAWA; (iv) be **legally protectable**.
-**Protecting the mark:** use the generic name with the trade mark (PEARL PET), use the ® notice, distinctive graphics, correct grammatical usage, no alteration or abbreviation, use for a line of products.
-*Source: Block 2, Unit 6 – Branding and Packaging Decisions (6.2 Brand name and trade mark; 6.5 Selecting a brand name)*
+*Figure: Classification of products (draw this in the exam)*
 
-### (c) Types of advertising
-IGNOU classifies advertising as:
-- **Consumer vs industrial:** footwear, cornflakes, edible oil vs machinery and machine tools.
-- **Product vs institutional (corporate):** promoting a product vs improving the corporate image (e.g. Tata Group's nation-building campaigns).
-- **Primary demand vs selective (brand) demand:** promoting a category (e.g. "drink more tea", "Sunday ho ya Monday, roz khao ande") vs a specific brand (Brooke Bond Taj Mahal, Nescafé).
-- **Direct action vs indirect action:** aimed at immediate sale (limited-period offers) vs building awareness, interest or attitudes (launch announcements).
-- **Manufacturer, co-operative and retail advertising:** paid by the manufacturer; cost shared between manufacturer and dealer to promote the product through a specific dealer; or by a retailer to attract traffic to its store.
-Other types: comparative, advocacy, public-service and digital/online advertising.
-*Source: Block 3, Unit 10 – Advertising and Sales Promotion (10.3 Types of advertising)*
+#### A. Consumer goods (घरच्या वापरासाठी घेतलेल्या वस्तू)
 
-### (d) Types of selling jobs
-Robert McMurry classified sales positions by the degree of creativity required (IGNOU):
-1. **Merchandise deliverer:** mainly delivers the product against routine orders (e.g. milk or bread delivery staff).
-2. **Inside order-taker:** a retail salesperson in a store who serves customers' requests.
-3. **Outside order-taker:** takes orders from resellers without hard selling (e.g. FMCG salesmen visiting kirana stores).
-4. **Missionary salesperson:** educates, details products and builds goodwill; does not normally take orders (pharmaceutical medical representatives meeting doctors).
-5. **Sales engineer (technical salesperson):** acts as a technical consultant and helps design solutions (industrial machinery, software).
-6. **Tangible product seller:** sells physical products such as furniture, appliances and automobiles; needs persuasion.
-7. **Intangible product seller:** sells services such as insurance, advertising, education, banking and telecom; requires the **greatest creativity**, since benefits cannot be demonstrated immediately.
-Each company should define the salesperson's tasks clearly (new vs existing accounts, large vs small accounts, new vs old products).
-*Source: Block 3, Unit 11 – Personal Selling and Managing Sales Personnel (11.3 Types of selling jobs)*
+**By durability and tangibility:**
 
-### (e) Traditional marketing vs digital marketing
+1. **Non-durable goods:** used up quickly, such as soap and salt.
+2. **Durable goods:** used for years, such as televisions.
+3. **Services:** cannot be touched, such as banking and hotels.
+
+**By shopping habits:**
+
+| Type | Buying habit | Examples |
+|---|---|---|
+| Convenience goods (वारंवार, पटकन घेतलेल्या वस्तू) | Often, with little effort | Toothpaste (staple), chocolate (impulse), umbrella in sudden rain (emergency) |
+| Shopping goods (तुलना करून घेतलेल्या वस्तू) | After comparing price and quality | Furniture, clothing, cars |
+| Specialty goods (ठरावीक नावासाठी शोधून घेतलेल्या वस्तू) | With special effort for one brand | Luxury watch, branded suit |
+| Unsought goods (ज्यांचा ग्राहक स्वतःहून विचार करत नाही) | Only after someone explains | Life insurance, encyclopaedia |
+
+*Table: Consumer goods by shopping habits*
+
+#### B. Industrial goods (कारखाना किंवा कार्यालय चालवायला घेतलेल्या वस्तू)
+
+| Type | Meaning | Examples |
+|---|---|---|
+| Materials and parts (तयार मालात मिसळणाऱ्या वस्तू) | Become part of the final product | Cotton, iron ore, cement, tyres for a car maker |
+| Capital items (वर्षानुवर्षे कामाला येणारी यंत्रे व इमारती) | Help to make the product for many years | Factory building, generator, lift, tools |
+| Supplies and business services | Used in daily running; do not enter the product | Lubricants, paper, AC repair, legal advice |
+
+*Table: Industrial goods*
+
+#### Use of classification
+
+1. The **purpose of buying** decides the class. A laptop bought by a student is a consumer good. The same laptop bought for an office is an industrial good.
+2. Each class needs a different marketing mix. Soap needs lakhs of shops and TV ads. A generator needs direct sale, demonstration and service.
+
+#### Conclusion
+
+A product is a solution to a need. Classification tells the marketer how the buyer thinks, and so helps him choose the price, place and promotion.
+
+> **मराठीत समजून घ्या:** एकच गहू दोन प्रकारे विकला जातो. आईने घरच्या पोळ्यांसाठी घेतला तर ती घरगुती वस्तू. बिस्किट कारखान्याने घेतला तर तो कच्चा माल. गहू तोच, पण घेणारा आणि हेतू वेगळा. आईला पाच किलोची स्वच्छ पिशवी हवी असते; कारखान्याला ट्रकभर माल आणि कमी भाव हवा असतो. म्हणून वस्तूचा प्रकार ओळखला की ती कशी विकायची हे लगेच कळते.
+
+*📘 Source: Block 2, Unit 5 "Product Decisions" — §5.2, §5.4*
+
+### (b) Effect of PLC stage and positioning on the price of an electric bike (वस्तूचे वय आणि मनातील ओळख यांवर किंमत कशी ठरते)
+
+> **In short:** The PLC stage decides how freely a firm can set its price. Positioning decides whether that price should be high, middle or low.
+
+#### Introduction
+
+A new electric bike is generally in the **introduction or early growth stage** of the PLC. Buyers have doubts about range, battery life and charging. Rivals are entering. So pricing needs special care.
+
+#### Effect of the PLC stage
+
+A new product is unique at first, but rivals soon copy it. Joel Dean called this **perishable distinctiveness** (नव्या वस्तूचे वेगळेपण हळूहळू संपणे). So the firm's freedom in pricing falls with time.
+
+| Stage | Situation | Price decision for the electric bike |
+|---|---|---|
+| Introduction | Few buyers, high cost | Choose skimming or penetration price |
+| Growth | More buyers, rivals enter | Hold or cut slightly; easy EMI |
+| Maturity | Many similar bikes | Match rivals; exchange offers |
+| Saturation | Only replacement demand | Protect share; models at different prices |
+| Decline | Better technology comes | Cut to clear stock, or hold and harvest |
+
+*Table: Price at each stage of the PLC (Unit 8 uses five stages; draw this in the exam)*
+
+**Two choices at launch:**
+
+1. **Skimming price** (सुरुवातीला मुद्दाम जास्त किंमत). It suits a bike with special technology, whose first buyers care less about price. It recovers development cost early.
+2. **Penetration price** (बाजार पटकन मिळवायला सुरुवातीला कमी किंमत). It suits a commuter bike for the mass market. A low price brings volume, lowers unit cost and keeps rivals away.
+
+#### Effect of positioning
+
+The price must match the image in the buyer's mind.
+
+| Position of the bike | Suitable price | Reason |
+|---|---|---|
+| High-performance, smart bike | High (skimming) | A low price creates doubt about quality |
+| Dependable family commuter | Middle, near a petrol bike | Buyer compares with his present vehicle |
+| Lowest-cost ride for students and delivery work | Low (penetration) | Price is the main reason to buy |
+| Green bike for nature lovers | Slightly higher | Buyer pays a little more for the cause |
+
+*Table: Positioning and price*
+
+#### Both factors together: an example
+
+*(Hypothetical)* "Pavan" is a new electric bike for daily office travel. It is in the introduction stage, so awareness is low. It is positioned as "the dependable city ride". A very high price will stop common buyers. A very low price will create doubt about the battery.
+
+So the company chooses ₹1.20 lakh, close to a petrol bike. It gives easy EMI and a long battery warranty. When rivals increase, it will hold the price and add features. Later it can bring a cheaper model for students.
+
+#### Conclusion
+
+The PLC tells how the price should move with time. Positioning tells where the price should stand. A good price for an electric bike respects both.
+
+> **मराठीत समजून घ्या:** हंगामातला पहिला हापूस आंबा महाग विकला जातो, कारण तो नवा आणि कमी असतो. महिन्याने सगळीकडे आंबे येतात आणि भाव उतरतो; हा वेळेचा परिणाम. पण देवगडचा म्हणून ओळखला जाणारा आंबा गर्दीतही थोडा महागच राहतो; हा मनातील ओळखीचा परिणाम. विजेवरील गाडीची किंमत ठरवतानाही वस्तू बाजारात किती नवी आहे आणि लोक तिला काय समजतात, हे दोन्ही पाहावे लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये Consumer आणि Industrial हे दोन्ही गट लिहा; फक्त घरगुती वस्तू लिहिल्या तर उत्तर अपुरे राहते.
+> - (b) मध्ये Skimming आणि Penetration हे शब्द नक्की वापरा, आणि प्रत्येक टप्पा विजेवरील गाडीला लावा.
+> - PLC आणि positioning असे दोन वेगळे मथळे करा; शेवटी दोन्ही एकत्र दाखवणारे एक उदाहरण द्या.
+
+*📘 Source: Block 2, Unit 8 "Pricing Decisions" — §8.8, §8.10; Block 2, Unit 7 — §7.2*
+
+## Q3. (a) Distinguish Marketing Communication and Integrated Marketing Communication (IMC). Explain the various tools of IMC that help an FMCG brand marketer in selling their products. (b) Why pricing of services is a challenging task for marketers? Discuss with a suitable example of your choice or you are familiar with. Comment on the pricing methods that may be used to price service offerings. (एकत्र प्रचार; सेवेची किंमत) [25 marks]
+
+### (a) Marketing communication, IMC and tools for an FMCG brand (सर्व साधनांतून एकच संदेश देऊन रोजच्या वस्तू विकणे)
+
+> **In short:** Marketing communication uses separate tools; IMC joins them into one message. An FMCG brand mainly needs advertising, sales promotion, shop display and digital media.
+
+#### Difference
+
+**Marketing communication** (ग्राहकाला माहिती देणे, आठवण करणे व पटवणे) uses advertising, publicity and PR, personal selling and sales promotion. **IMC** (सर्व माध्यमांतून एकच संदेश देणे) plans these and the newer tools together.
+
+| Basis | Marketing communication | IMC |
+|---|---|---|
+| Planning | Each tool separately | All tools together |
+| Tools | Mainly four | Four plus digital, events, outdoor, direct |
+| Message | May differ | One consistent message |
+| Flow | Mostly one-way | Two-way where possible |
+| Result | Waste and repeated work | **Synergy** (एकत्र आल्याने होणारा जादा फायदा) |
+
+*Table: Marketing communication and IMC (draw this in the exam)*
+
+#### IMC tools for an FMCG brand
+
+**FMCG** (रोज लागणाऱ्या, लवकर संपणाऱ्या स्वस्त वस्तू) products are low in price, bought often and chosen quickly. So the brand must be seen everywhere. We take one example *(hypothetical)*: "Tulsi Fresh", a new bathing soap.
+
+| IMC tool | Use for the soap | How it helps selling |
+|---|---|---|
+| Media advertising | TV and radio ads in regional languages | Quick awareness among lakhs of homes |
+| Digital marketing | Short videos, skin-care tips, search and shopping-app ads | Reaches young buyers at a low cost |
+| OOH (घराबाहेर दिसणारे फलक) | Hoardings, bus ads, village wall paintings | Repeats the name every day |
+| POS advertising (दुकानात वस्तूजवळच लावलेली जाहिरात) | Poster and hanger near the soap shelf | Creates impulse buying |
+| Sales promotion (लगेच खरेदीसाठी थोड्या काळाची सवलत) | Free small soap, "buy 3 get 1", dealer discount | First trial and more stock in shops |
+| Events and sponsorship | Stall in a village fair, hand-wash day in schools | People try the product |
+| PR and publicity | News on a cleanliness drive | Trust at a low cost |
+| Personal selling | Salesmen visit kirana shops and take orders | The soap is always available |
+| Direct marketing | WhatsApp or SMS coupon | Brings the buyer back |
+
+*Table: IMC tools for an FMCG brand (draw this in the exam)*
+
+**Most important for FMCG:** media advertising creates the wish, sales promotion gives the push, and POS display closes the sale. Personal selling is mainly for shopkeepers, not for each consumer.
+
+**One voice.** The TV ad, the pack, the poster and the video must all show the same green colour and the same line: "Fresh like tulsi, every morning."
+
+#### Conclusion
+
+A buyer spends only a few seconds on choosing a soap. IMC makes the same message meet him at home, on the road and in the shop, so the brand is easily remembered.
+
+> **मराठीत समजून घ्या:** आईने मुलाला "हात धू" असे सांगितले, शिक्षकांनी सांगितले आणि शाळेच्या भिंतीवरही तेच चित्र दिसले, तर सवय लागते. प्रत्येकाने वेगळे सांगितले तर मूल विसरते. साबणाच्या कंपनीचेही असेच असते. दूरचित्रवाणी, रस्त्यावरील फलक, दुकानातील चित्र आणि पाकीट यांवर एकच रंग आणि एकच ओळ असली की दुकानात उभे राहिल्यावर हात आपोआप त्याच साबणाकडे जातो.
+
+*📘 Source: Block 3, Unit 9 "Integrated Marketing Communications" — §9.3–9.4, §9.6*
+
+### (b) Pricing of services (हात न लावता येणाऱ्या सेवेची किंमत कशी ठरवायची)
+
+> **In short:** Service pricing is hard because a service cannot be stored, seen or measured easily. Firms use cost-based and market-oriented methods with flexible tactics.
+
+#### Why it is challenging
+
+1. **Perishability** (सेवा साठवता न येणे, न वापरल्यास वाया जाणे). An empty hotel room tonight cannot be sold tomorrow. Demand also goes up and down. So price must be used to shift demand.
+2. **Intangibility** (सेवा घेण्याआधी पाहता न येणे). The customer cannot see the quality before buying. The firm also finds it hard to calculate the cost of one unit, such as one hour of a doctor's skill.
+3. **Regulation** (दर सरकार किंवा संघटना ठरवते). Some prices, such as electricity and rail fares, are controlled. The firm has little freedom.
+4. **Variation in quality.** The same service differs with the person who gives it. So one standard price may look unfair.
+
+These difficulties are seen even in the names. A service price is called a fee, fare, premium, rent, tariff or commission.
+
+#### Example: a hill-station hotel
+
+*(Hypothetical)* A hotel in Mahabaleshwar has 50 rooms. In May all rooms are full. In the monsoon only 15 are full, but salaries and electricity must still be paid. The guest does not know the quality before coming, so he uses the price as a clue. A very low price may even create doubt. So the manager needs different prices for different times.
+
+#### Pricing methods
+
+```mermaid
+flowchart TD
+    P["Service pricing methods"] --> A["Cost-based"]
+    P --> B["Competition-oriented"]
+    P --> C["Customer-oriented"]
+```
+
+*Figure: Methods of service pricing (draw this in the exam)*
+
+1. **Cost-based pricing.** Price is fixed on cost plus a minimum profit. It is common where the government or an industry body fixes the rate. It is simple, but it ignores demand.
+2. **Market-oriented pricing.** It has two forms:
+    - *Competition-oriented:* match or go below the rival's price.
+    - *Customer-oriented:* price by the customer's ability to pay and the value he sees.
+
+#### Pricing tactics
+
+| Tactic | Meaning | Example |
+|---|---|---|
+| Differential pricing (ग्राहक, वेळ किंवा जागेनुसार वेगळी किंमत) | Different price by time, place or customer | Season and off-season room rates |
+| Discount pricing | Lower price to agents or in slack hours | Commission to travel agents |
+| Diversionary pricing | Cheap basic service, extras sold later | Low-price meal, costly desserts |
+| Guaranteed pricing | Pay only after the result | Placement agency |
+| High price maintenance | High price as a sign of quality | Famous doctor or lawyer |
+| Loss leader pricing | Low first price to win business | First order of a consultant |
+| Offset pricing | Low basic price, high price for extras | Low check-up fee, higher delivery charge |
+
+*Table: Seven pricing tactics for services*
+
+#### Comment
+
+No single method is enough. Cost gives the lowest limit, and the customer's view of value gives the upper limit. Competition decides the place in between. For the hotel, **differential pricing** is best, because it fills rooms in the slack season.
+
+#### Conclusion
+
+A service price does more than recover cost. It also shifts demand and gives a signal of quality. So it must be flexible, but fair and clearly told.
+
+> **मराठीत समजून घ्या:** लग्नसराईत मंगल कार्यालयाचे भाडे जास्त असते आणि पावसाळ्यात तेच कार्यालय निम्म्या भाड्यात मिळते. कारण रिकामा गेलेला दिवस मालकाला पुन्हा विकता येत नाही. तांदळाची पिशवी मात्र पुढच्या महिन्यात विकता येते. कार्यालयाची व्यवस्था कशी असेल हे आधी कळत नाही, म्हणून लोक भाड्यावरून अंदाज करतात. त्यामुळे सेवेची किंमत ठरवताना फक्त खर्च पाहून चालत नाही; वेळ, गर्दी आणि ग्राहकाचा विश्वास हेही पाहावे लागते.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये फरकाचा तक्ता छोटा ठेवा; जास्त जागा FMCG साठी वापरायच्या साधनांना द्या.
+> - (b) मध्ये तीन मुख्य कारणे लक्षात ठेवा: perishability, intangibility, regulation. प्रत्येकाला उदाहरण द्या.
+> - "Comment" म्हणजे तुमचे मत: कोणती पद्धत कोणत्या सेवेला योग्य हे एका परिच्छेदात लिहा.
+
+*📘 Source: Block 4, Unit 13 "Marketing of Services" — §13.4, §13.7*
+
+## Q4. Write short notes on any three of the following: (a) Levels of consumer decisions (b) Brand name selection process (c) Types of advertising (d) Types of selling jobs (e) Traditional marketing vs. Digital marketing. (पाचपैकी कोणत्याही तीन विषयांवर छोटी टीप) [25 marks]
+
+> **In short:** Each note needs a meaning, four or five points and one example. All five notes are given here; write any three.
+
+### (a) Levels of consumer decisions (पैसा खर्च करायचा का यापासून दुकान निवडेपर्यंत)
+
+**Meaning.** A decision is the choice of one option from two or more. A consumer does not make only one decision. He decides at many levels, from the broad product to the shop.
+
+| Level | Question | Example: gift for a friend |
+|---|---|---|
+| 1. Generic product (कोणत्या प्रकारची वस्तू) | Which kind of product? | Book or shirt? |
+| 2. Product type | Which type in it? | Formal or casual shirt? |
+| 3. Brand | Which brand? | Raymond or Peter England? |
+| 4. Model and features | Which size, colour? | Size 40, blue, cotton |
+| 5. Shop | From where? | Showroom, mall or online? |
+| 6. Quantity, time, payment | How many, when, how? | One, in the festive sale, by UPI |
+
+*Table: Levels of consumer decisions (draw this in the exam)*
+
+**Points:**
+
+1. The number of levels changes with the product. Bread needs only brand, shop and quantity. A sofa needs many decisions.
+2. High **involvement** (या खरेदीची मनात किती काळजी व रस) means more thinking at each level.
+3. Many decisions are taken together. A big discount in one shop may decide the brand also.
+
+**Use for marketers.** There is competition at every level. A shirt brand competes with books also, not only with other shirts. So the first task may be to make people think of a shirt as a gift.
+
+**Takeaway:** the marketer must know at which level the buyer is still undecided, and give information there.
+
+*📘 Source: Block 1, Unit 4 "Consumer Behaviour" — §4.11–4.13*
+
+### (b) Brand name selection process (नाव सुचवण्यापासून नोंदणीपर्यंतच्या पायऱ्या)
+
+**Meaning.** A **brand name** (वस्तूचे उच्चारता येणारे नाव) is the part of a brand that can be spoken. Choosing it is difficult, because it must be attractive and also free for legal use.
+
+```mermaid
+flowchart TD
+    A["1. Set objectives"] --> B["2. Generate names"]
+    B --> C["3. Screen names"]
+    C --> D["4. Legal search"]
+    D --> E["5. Consumer test"]
+    E --> F["6. Select and register"]
+```
+
+*Figure: Six steps in selecting a brand name (draw this in the exam)*
+
+1. **Set objectives.** Decide the image the brand should have.
+2. **Generate names.** Collect many names from staff, agencies and customers.
+3. **Screen names.** Remove weak names by using the four criteria below.
+4. **Legal search.** Check the **trade mark** (कायद्याने संरक्षण मिळालेले नाव किंवा चिन्ह) register and the domain name.
+5. **Consumer test.** Check whether people like, understand and remember it.
+6. **Select and register** the final name.
+
+**Four criteria given in the book.** The name should:
+
+- suggest the benefit or use, such as Boost for energy;
+- be distinctive;
+- be easy to say, spell and remember, such as Bru, Usha or Tata;
+- be capable of legal protection.
+
+**Takeaway:** a good name helps the product, but no name can save a poor product.
+
+*📘 Source: Block 2, Unit 6 "Branding and Packaging Decisions" — §6.2, §6.5*
+
+### (c) Types of advertising (कोणासाठी आणि कशाची जाहिरात)
+
+**Meaning.** Advertising is any **paid, non-personal** presentation of ideas, goods or services by an identified sponsor. The book classifies it as follows:
+
+| Basis | Types | Example |
+|---|---|---|
+| Target buyer | Industrial; consumer | Machine tools; edible oil |
+| What is promoted | Product; corporate (कंपनीविषयी चांगले मत निर्माण करणारी) | One car model; the Tata group's name |
+| Demand created | Primary; selective (brand) | "Drink more tea"; Taj Mahal tea |
+| Response wanted | Direct action; indirect action | "Offer till Sunday"; launch announcement |
+| Who pays | Manufacturer; co-operative; retail | Company alone; company and dealer together; local jeweller |
+
+*Table: Types of advertising (draw this in the exam)*
+
+**Points to explain:**
+
+1. **Primary demand advertising** (संपूर्ण प्रकारच्या वस्तूची मागणी वाढवणारी जाहिरात) helps all sellers of that product. An industry body often pays for it.
+2. **Selective advertising** says, "Buy our brand."
+3. **Direct action** ads want a sale today. **Indirect action** ads build interest for a future purchase.
+4. In **co-operative advertising** (कंपनी व दुकानदार मिळून खर्च करतात ती जाहिरात), the maker and the dealer share the cost.
+
+One ad can belong to more than one type. An ad saying "New soap, buy two get one till Sunday" is consumer, product, selective and direct action advertising.
+
+**Takeaway:** the type of ad depends on who should act, on what, and how soon.
+
+*📘 Source: Block 3, Unit 10 "Advertising and Sales Promotion" — §10.3*
+
+### (d) Types of selling jobs (विक्रेत्यांची कामे किती वेगवेगळी असतात)
+
+**Meaning.** All salespeople sell, but their work is different. Robert N. McMurry arranged selling jobs into seven types by the **creativity** they need. The list goes from least to most creative.
+
+| Type | Main work | Example |
+|---|---|---|
+| 1. Merchandise deliverer | Delivers regular orders | Milk or bread delivery person |
+| 2. Inside order-taker | Serves customers in the shop | Salesperson in a shoe shop |
+| 3. Outside order-taker | Visits shops and takes orders | FMCG salesman on his route |
+| 4. Missionary salesperson (माहिती देऊन चांगले मत तयार करणारा) | Gives information and goodwill; takes no order | Medical representative |
+| 5. Sales engineer (ग्राहकाला तांत्रिक सल्ला देणारा विक्रेता) | Gives technical advice | Seller of factory equipment |
+| 6. Tangible product seller | Persuades buyers of physical goods | Car showroom salesperson |
+| 7. Intangible product seller | Sells what cannot be seen | Insurance agent |
+
+*Table: McMurry's seven selling jobs (draw this in the exam)*
+
+**Points:**
+
+1. Jobs 1 to 3 mainly handle orders. Jobs 4 and 5 give information and help. Jobs 6 and 7 create sales.
+2. The last job is the most difficult, because the benefit cannot be shown at once.
+3. The type of job decides the selection, training and pay of the salesperson.
+4. The company must also tell each salesperson how to divide time between old and new customers.
+
+**Takeaway:** a good milk deliverer and a good insurance agent need very different abilities.
+
+*📘 Source: Block 3, Unit 11 "Personal Selling and Managing Sales Personnel" — §11.3*
+
+### (e) Traditional marketing vs digital marketing (जुनी माध्यमे आणि इंटरनेट माध्यमे यांतील फरक)
+
+**Meaning.** Traditional marketing uses newspapers, magazines, TV, radio, flyers and hoardings. Digital marketing uses search engines, social media, e-mail, websites and apps.
+
 | Basis | Traditional marketing | Digital marketing |
 |---|---|---|
-| Channels | TV, radio, print, outdoor, direct mail, personal selling | Websites, search, social media, e-mail, mobile apps, online ads |
-| Communication | Mainly one-way (push) | Two-way and interactive (pull and push) |
-| Targeting | Broad, mass audiences | Precise targeting by demographics, interests and behaviour; personalisation |
-| Measurement | Difficult and delayed (surveys, sales) | Real-time measurement (clicks, conversions, ROI) |
-| Cost | Usually high; costly for small firms | Relatively low and scalable |
-| Reach | Local or national, limited by media | Global, 24×7 |
-| Flexibility | Hard to change once released | Campaigns can be modified instantly |
-| Engagement | Low customer participation | High: comments, shares, reviews, user-generated content |
-| Limitations | Expensive, less measurable | Clutter, privacy issues, digital divide, dependence on platforms |
-Most firms combine both in an **integrated (omnichannel) strategy**.
-*Source: Block 4, Unit 14 – Digital Marketing (14.5 Difference between traditional and digital marketing)*
+| Communication | One-way | Two-way |
+| Targeting | Large, general audience | Exact group by age, place, interest |
+| Cost | High | Lower; can start small |
+| Measurement | Difficult | Clicks and sales seen at once |
+| Change | Hard after printing | Can be changed any time |
+| Reach | Mostly local or national | Local to global |
+| Strength | Useful where internet use is low | Useful for young, online buyers |
 
----
+*Table: Traditional and digital marketing (draw this in the exam)*
 
-# Section B (Compulsory)
+**Points:**
 
-## Q5. Case: Marketing of millets by four young agri-business graduates
+1. Traditional marketing follows the **AIDA model** (लक्ष, रस, इच्छा, खरेदी या चार पायऱ्या).
+2. Digital marketing can show the ad again to a person who left the item in the cart. This is called **retargeting** (वस्तू पाहून गेलेल्या ग्राहकाला तीच जाहिरात पुन्हा दाखवणे).
+3. Digital marketing has limits too. It needs internet, regular updating and care about privacy.
 
-*Millet-based products are increasingly favoured by health-conscious consumers, especially vegetarians and vegans, because of their high protein content. Four young Agri-Business Management graduates with 4–6 years' work experience, dissimilar in personality but sharing entrepreneurial spirit, start a millet marketing business.*
+**Book example.** Coca-Cola used TV and hoardings for many years. In its "Share a Coke" campaign, it printed names on bottles and asked people to share photos online. The two methods worked together.
 
-### (a) Aspects of the marketing environment the new firm should consider, and why
+**Takeaway:** the choice is not old or new. The best plan uses both for one message.
 
-**Micro environment** (close forces that directly affect the firm's ability to serve customers):
-1. **The company itself:** the four founders have complementary skills but **dissimilar personalities**. They need clear roles (sourcing, operations, marketing, finance), shared goals, a shareholders' agreement and conflict-resolution mechanisms, or differences may hurt decisions.
-2. **Suppliers:** millet farmers, Farmer Producer Organisations (FPOs) and processors. Supply is seasonal and region-specific (e.g. ragi in Karnataka, bajra in Rajasthan, jowar in Maharashtra). Quality, consistency, fair prices to farmers and storage must be ensured.
-3. **Marketing intermediaries:** distributors, retailers (modern trade and kiranas), e-commerce and quick-commerce platforms, logistics firms, packaging suppliers, advertising and digital agencies, banks and fintech for payments.
-4. **Customers:** health-conscious urban consumers, fitness enthusiasts, diabetics, vegans and vegetarians, parents seeking nutritious food for children, HoReCa (hotels, restaurants, cafés), institutional buyers (schools, corporates), and export markets.
-5. **Competitors:** large FMCG brands launching millet products, start-ups and D2C millet brands, local mills selling loose millet flour, and substitutes (oats, quinoa, multigrain atta).
-6. **Publics:** media, food bloggers and nutritionists, government bodies, local communities, financial institutions and investors.
+*📘 Source: Block 4, Unit 14 "Digital Marketing" — §14.5*
 
-**Macro environment** (broader forces):
-1. **Demographic:** growing urban middle class, young working population, rising lifestyle diseases (diabetes, obesity) increase demand for healthy foods; nuclear families want convenient products.
-2. **Economic:** rising disposable incomes; willingness to pay a premium for health foods; but price sensitivity, inflation and raw-material price fluctuations matter. Millets are cheaper to grow, which supports margins.
-3. **Socio-cultural:** shift towards healthy, organic, plant-based and traditional foods; revival of traditional diets; but some consumers perceive millets as "poor man's food" or find them hard to cook, so education is needed. Regional tastes vary.
-4. **Natural:** millets need less water and are climate-resilient, which supports sustainability positioning; but weather affects supply. Eco-friendly packaging expectations.
-5. **Technological:** processing technology (de-hulling, flaking, extrusion for ready-to-eat products), food-safety testing, e-commerce, digital marketing, traceability (QR codes), cold chain and storage.
-6. **Political-legal:** strong government promotion of millets (India led the **International Year of Millets 2023** and promotes millets as "Shree Anna"); millets in the public distribution system and mid-day meals; schemes for start-ups, FPOs and food processing (e.g. production-linked incentives); FSSAI licensing and labelling rules; Legal Metrology packaging rules; GST; export regulations.
+> **मराठीत समजून घ्या:** मुलाच्या वाढदिवसाला भेट घ्यायची आहे. आधी ठरते की सायकल की पुस्तक, मग कोणत्या कंपनीची, मग कोणत्या दुकानातून; हे निर्णयाचे स्तर. सायकलचे नाव सोपे आणि लक्षात राहणारे असेल तर मूल तेच मागते. वर्तमानपत्रातील जाहिरात सर्वांना एकच दिसते, पण फोनवरची जाहिरात सायकल शोधणाऱ्यालाच दिसते. दुकानात मात्र माहिती देणारा चांगला विक्रेता शेवटचा निर्णय सोपा करतो.
 
-**Why:** environmental scanning helps the firm spot opportunities (rising health awareness, government support, export demand), anticipate threats (big-brand competition, supply variability, consumer misconceptions) and design an appropriate marketing mix.
+<!-- -->
 
-### (b) Target markets and positioning strategy
-**Target markets (in order of priority):**
-1. **Primary:** urban, health-conscious households in metros and Tier-1 cities (age 25–45, middle and upper-middle income), including working professionals, fitness enthusiasts, vegetarians and vegans, and people managing diabetes or weight. *Why:* high awareness, willingness to pay for health, accessible through online and modern trade.
-2. **Secondary:** parents of young children (nutritious snacks and breakfast) and senior citizens.
-3. **Institutional / B2B:** cafés, health restaurants, cloud kitchens, corporate cafeterias, schools and hostels; later, export markets with Indian diaspora and vegan consumers.
-Approach: **differentiated targeting** with products such as millet flours, ready-to-cook mixes (dosa, upma, khichdi), ready-to-eat snacks (cookies, puffs, bars) and breakfast cereals.
+> **परीक्षेत लिहिताना:**
+>
+> - पाचपैकी तीनच टिपा लिहा; प्रत्येकीला साधारण १३ मिनिटे द्या.
+> - (d) मध्ये McMurry चे नाव आणि सात प्रकार योग्य क्रमाने लिहा: सर्वात कमी कल्पकतेपासून सर्वात जास्त कल्पकतेपर्यंत.
+> - (c) आणि (e) या टिपा तक्त्याने पटकन लिहिता येतात; तक्त्यानंतर दोन-तीन वाक्ये स्पष्टीकरण द्या.
 
-**Positioning strategy:**
-- **Positioning statement:** "For health-conscious Indian families who want nutritious food without compromising on taste or convenience, [brand] offers tasty, easy-to-cook millet foods sourced directly from farmers, bringing the goodness of our grandparents' grains to modern kitchens."
-- **Bases:** benefit (high protein, high fibre, gluten-free, low glycaemic index; claims must be backed by lab tests and FSSAI rules); convenience (ready-to-cook in minutes); taste (modern recipes); authenticity and sustainability (farm-to-fork, supports small farmers, climate-friendly crops).
-- **Differentiation from competitors:** traceable sourcing (QR code showing the farm or FPO), clean label (no maida, no preservatives), recipe support, affordable premium pricing.
-- **Tagline idea:** *"Ancient Grains, Modern Health."*
+## Q5. Case: a new millet business by four young graduates. (a) What aspects of marketing environment should the new firm consider and why? (b) Identify suitable target markets for the business and offer a feasible positioning strategy. (c) Suggest a brand name and explain packaging decisions/options you would consider and why? (नाचणी-ज्वारीचा नवा धंदा: परिस्थिती, ग्राहक, नाव आणि आवरण) [25 marks]
 
-### (c) Brand name and packaging decisions
-**Suggested brand name:** **"MilletMitra"** (alternatives: "Shree Dhanya", "AnnaVeda").
-- *Why:* reflects the product (millets) and a benefit/relationship ("mitra" = friend: a friend for your health); short, easy to pronounce and remember in many Indian languages; distinctive; suitable for a whole product line (family branding to save promotion costs); can be registered as a trade mark (after a trade-mark search). This meets IGNOU's brand-name criteria.
+> **In short:** The firm should study demand, rivals, suppliers and food law. It should first target health-conscious city families with easy millet foods in a clear, honest pack.
 
-**Packaging decisions and options:**
-1. **Protective packaging:** millets and flours are prone to moisture, pests and rancidity; use multilayer laminated or kraft pouches with an inner food-grade barrier, **zip-lock resealable** pouches, nitrogen flushing for snacks.
-2. **Pack sizes:** small trial packs (e.g. 250 g / 500 g) to encourage first purchase; 1 kg family packs; bulk packs for institutions; single-serve snack packs.
-3. **Design and appeal (silent salesman):** earthy, natural colours (green, brown) with fresh imagery of grains and dishes; a clear brand logo; a window to show the product; consistent family look across the range for shelf impact.
-4. **Information and labelling:** nutritional table, health benefits (as permitted), **recipes and cooking instructions** (critical because many consumers do not know how to cook millets), source of the grain (QR code for farm traceability), FSSAI licence number, MRP, net weight, dates, allergen information, veg mark; regional-language labels for different markets.
-5. **Sustainable packaging:** recyclable or compostable materials, paper-based outer packs, less plastic; consistent with the eco-friendly positioning and attractive to young buyers.
-6. **Convenience features:** easy-tear notches, measuring scoop or markings, stand-up pouches for easy storage.
-7. **Promotional packaging:** combo packs (flour + recipe mix), festive gift hampers of millet sweets and snacks, coupon packs for repeat purchase.
-8. **E-commerce suitability:** durable outer cartons to prevent damage in transit; attractive unboxing for D2C orders.
+**The case (as given in the paper):** The Millet Market Research Report offers an indispensable roadmap to the expanding industry landscape. With its high protein content, millet is increasingly favored by health-conscious consumers, notably within the vegetarian and vegan populations. This shift in dietary preferences has led to a rapid growth in demand for millet-based products, a trend that is set to positively drive the millet market.
 
-**Why:** for a new, unfamiliar product category, the package must protect quality, educate consumers, build trust through transparency and certifications, and stand out on shelves and online thumbnails.
+Taking a cue, a group of four young and enterprising Agri-Business Management graduates having post qualification work experience between 4-6 years have joined hands together to start a new business of marketing of millets. Each member in the group is very dissimilar in their personality and outlook but they share a strong bond of entrepreneurial spirit which probably was the reason to collaborate to form an entity.
+
+### Introduction: the situation
+
+Millets are small, strong grains such as ragi (नाचणी), jowar (ज्वारी) and bajra (बाजरी). The demand is growing, but the firm is new and small. It has knowledge and energy, but limited money and no brand name. Its success depends on three decisions: reading the environment, choosing the right buyers and building trust through name and pack.
+
+### (a) Aspects of the marketing environment and why (धंदा सुरू करण्याआधी आजूबाजूला काय पाहायचे)
+
+The **marketing environment** (कंपनीवर परिणाम करणारी बाहेरची माणसे व बदल) has two parts: micro and macro.
+
+#### Micro environment: close to the firm
+
+| Factor | What to study | Why it matters |
+|---|---|---|
+| Consumers | Who eats millets, how often, what stops them | Many like the health benefit but do not know how to cook them |
+| Suppliers | Millet farmers and farmer groups; quality and price | Regular and clean grain is needed all year |
+| Intermediaries (कंपनी व ग्राहक यांच्यामधील व्यापारी) | Kirana shops, organic stores, online platforms | They decide whether the product is seen |
+| Competitors | Large food companies, local mills, wheat and oats products | The firm must offer something different |
+
+*Table: Micro factors for the millet firm (draw this in the exam)*
+
+#### Macro environment: large outside forces
+
+| Factor | What to study | Why it matters |
+|---|---|---|
+| Demographic | Age, city or village, working couples | Busy families want ready-to-cook food |
+| Economic | Income, price of wheat and rice | Millet products may cost more, so the price must be acceptable |
+| Socio-cultural | Food habits, vegetarian and vegan trend | Older people know bhakri; the young want new tastes |
+| Natural | Rain, crop yield, storage | Millets need less water, but the crop still depends on weather |
+| Technological | Cleaning, processing, longer shelf life, online sale | Better processing removes the rough taste |
+| Political-legal | Food licence, label rules, support schemes | A food business cannot start without following food law |
+
+*Table: Six macro factors for the millet firm (draw this in the exam)*
+
+The main laws are the Food Safety and Standards Act, 2006 and the Legal Metrology Act, 2009. The United Nations also observed 2023 as the International Year of Millets, which increased public awareness. (the 2023 event is not in the IGNOU book — addition)
+
+**Result in one line.** The *opportunity* is rising health awareness. The *threats* are big rivals, irregular supply and low knowledge of cooking.
+
+### (b) Target markets and positioning strategy (कोणाला विकायचे आणि मनात कोणती ओळख बसवायची)
+
+#### Possible segments
+
+| Segment | Main benefit wanted | Fit for a new firm |
+|---|---|---|
+| Health-conscious working families in cities | Healthy food that cooks quickly | High |
+| Fitness lovers, vegetarians and vegans | Protein from plants | High |
+| Mothers of school children | Healthy tiffin and snacks | Medium to high |
+| Senior citizens | Light, traditional food | Medium |
+| Hotels, canteens, hostels | Bulk grain at a low price | Later stage |
+
+*Table: Segments for the millet business*
+
+#### Target choice
+
+1. **Primary target:** health-conscious working families in large cities, aged 28–50, with middle or higher income. The group is large, can pay, and can be reached online and in modern shops.
+2. **Secondary target:** vegetarian and vegan fitness lovers. They already look for plant protein.
+3. **Later:** school tiffin products and bulk supply to canteens.
+
+This is **selective specialisation** (काही निवडक गट निवडणे). It suits a small firm, because the money is not spread too thin. The firm can start in two or three cities.
+
+#### Positioning
+
+- **Points of parity** (स्पर्धकांमध्येही असलेले सारखे गुण): clean, tasty and safe food.
+- **Points of difference** (फक्त आपल्यात असलेले वेगळे गुण): ready in 10 minutes, known farm source and no unnecessary ingredients.
+
+> **Positioning statement:** "For busy families who want to eat better, our millet foods bring traditional grains to the table in ten minutes, because they are cleaned, pre-cooked and bought directly from known farmers."
+
+**Is it feasible?** Yes, if the 4Ps support it:
+
+| P | Decision |
+|---|---|
+| Product | Millet dosa mix, upma mix, flour and cookies |
+| Price | Slightly above wheat products; small trial pack at a low price |
+| Place | Online, organic stores, housing-society stalls, then kirana shops |
+| Promotion | Recipe videos, tasting counters, advice from dieticians |
+
+*Table: 4Ps that support the position*
+
+### (c) Brand name and packaging (नाव आणि आवरण कसे असावे व का)
+
+#### Brand name
+
+**Suggested name: "MilletMaa"** *(a suggestion for the answer)*, with the line "Old grains, new mornings."
+
+Reasons:
+
+1. It tells the product at once, because "Millet" is in the name.
+2. "Maa" gives a feeling of home, care and trust.
+3. It is short and easy to say in most Indian languages.
+4. It can cover flour, mixes and snacks in future.
+5. **Care:** "millet" alone is a common word and cannot be owned. The firm must search the trade marks register and register the full name with its logo.
+
+#### Packaging decisions and reasons
+
+| Decision | Option chosen | Why |
+|---|---|---|
+| Primary pack (वस्तू प्रत्यक्ष ठेवलेले आवरण) | Moisture-proof zip pouch | Protects flour from moisture and insects; can be closed again |
+| Size | 200 g trial, 500 g and 1 kg | A small pack reduces the risk of first purchase |
+| Look | Earth colours, clear window, picture of the dish | Works as a **silent salesman** (दुकानात न बोलता वस्तू विकणारे आवरण) |
+| Information | Recipe in three steps, nutrition facts, QR code for video | Many buyers do not know how to cook millets |
+| Legal details | Licence number, ingredients, net quantity, MRP, dates, green vegetarian symbol | Required by law; builds trust |
+| Material | Recyclable as far as possible | Suits the values of health- and nature-loving buyers |
+| Special packs | Gift box for Diwali; larger pack for canteens | Opens new occasions and buyers |
+
+*Table: Packaging decisions for the millet brand (draw this in the exam)*
+
+The pack must do the five functions given in the book: protect, appeal, perform, give convenience and be cost-effective. The firm should avoid a very costly box in the beginning, because it will raise the price.
+
+**A caution on claims.** The pack should not say that millets cure a disease. A false health claim can break the law and destroy trust.
 
 ### Conclusion
-By scanning the micro and macro environment, targeting health-conscious urban families and institutional buyers, positioning the brand on health, taste, convenience and farm-to-fork authenticity, and using an easy-to-remember brand name with protective, informative and sustainable packaging, the start-up can build a strong millet brand in a growing market.
 
-*Source: Block 1, Unit 2 – Marketing Environment Analysis (2.3–2.9 Macro and micro environment); Unit 3 – STP; Block 2, Unit 6 – Branding and Packaging Decisions; Block 4, Unit 15 – Green marketing*
+The demand for millets gives a good chance, but demand alone does not build a brand. The four partners should watch the environment, begin with one clear group of city families and offer easy, honest products. A homely name and an informative pack will turn first-time buyers into regular ones.
+
+> **मराठीत समजून घ्या:** आजी रोज नाचणीची भाकरी करायची, पण नोकरी करणाऱ्या सुनेला तेवढा वेळ मिळत नाही. तिला पौष्टिक खायचे आहे, पण दहा मिनिटांत. हीच या धंद्याची संधी. चार मित्रांनी आधी शेतकरी, पाऊस, भाव आणि अन्नाचे नियम पाहावेत. मग सगळ्यांना विकण्याऐवजी अशा घरांपासून सुरुवात करावी. पाकिटावर कृती सोप्या भाषेत लिहिली आणि धान्य कोणत्या गावचे हे सांगितले, तर विश्वास बसतो.
+
+<!-- -->
+
+> **परीक्षेत लिहिताना:**
+>
+> - (a) मध्ये "and why" आहे, म्हणून प्रत्येक घटकापुढे कारण लिहा. चार जवळचे आणि सहा दूरचे घटक पूर्ण करा.
+> - (b) मध्ये एकच मुख्य गट ठामपणे निवडा आणि एक positioning statement लिहा.
+> - (c) मध्ये नाव, त्याची कारणे आणि आवरणाचे किमान पाच निर्णय कारणांसह द्या. तुम्ही वेगळे नावही सुचवू शकता.
+
+*📘 Source: Block 1, Unit 2 "Marketing Environment Analysis" — §2.3–2.9; Block 1, Unit 3 — §3.6–3.13; Block 2, Unit 6 "Branding and Packaging Decisions" — §6.5–6.9*
