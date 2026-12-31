@@ -43,7 +43,7 @@ adm_f_severity: ["गांभीर्य", "गंभीरता", "Severity"
 adm_f_language: ["भाषा", "भाषा", "Language"]
 adm_f_clarity: ["स्पष्टता", "स्पष्टता", "Clarity"]
 adm_f_consistency: ["सुसंगती", "संगति", "Consistency"]
-adm_e_aiKeyNeeded: ["सर्व्हरच्या .env फाइलमध्ये ANTHROPIC_API_KEY भरलेली नाही.", "सर्वर की .env फ़ाइल में ANTHROPIC_API_KEY नहीं भरी है।", "ANTHROPIC_API_KEY is not set in the server's .env file."]
+adm_e_aiKeyNeeded: ["सर्व्हरच्या env फाइलमध्ये ANTHROPIC_API_KEY भरलेली नाही.", "सर्वर की env फ़ाइल में ANTHROPIC_API_KEY नहीं भरी है।", "ANTHROPIC_API_KEY is not set in the server's env file."]
 adm_e_aiCliNeeded: ["या सर्व्हरवर Claude Code सापडला नाही.", "इस सर्वर पर Claude Code नहीं मिला।", "Claude Code was not found on this server."]
 adm_f_reports: ["अहवाल", "रिपोर्ट", "Reports"]
 adm_f_report_id: ["अहवाल", "रिपोर्ट", "Report"]

@@ -2317,7 +2317,7 @@
  "adm_f_language": "भाषा",
  "adm_f_clarity": "स्पष्टता",
  "adm_f_consistency": "संगति",
- "adm_e_aiKeyNeeded": "सर्वर की .env फ़ाइल में ANTHROPIC_API_KEY नहीं भरी है।",
+ "adm_e_aiKeyNeeded": "सर्वर की env फ़ाइल में ANTHROPIC_API_KEY नहीं भरी है।",
  "adm_e_aiCliNeeded": "इस सर्वर पर Claude Code नहीं मिला।",
  "adm_f_reports": "रिपोर्ट",
  "adm_f_report_id": "रिपोर्ट",

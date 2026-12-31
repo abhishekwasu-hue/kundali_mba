@@ -2317,7 +2317,7 @@
  "adm_f_language": "Language",
  "adm_f_clarity": "Clarity",
  "adm_f_consistency": "Consistency",
- "adm_e_aiKeyNeeded": "ANTHROPIC_API_KEY is not set in the server's .env file.",
+ "adm_e_aiKeyNeeded": "ANTHROPIC_API_KEY is not set in the server's env file.",
  "adm_e_aiCliNeeded": "Claude Code was not found on this server.",
  "adm_f_reports": "Reports",
  "adm_f_report_id": "Report",
