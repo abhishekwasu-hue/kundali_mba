@@ -1,4 +1,4 @@
-# usage: python3 -I notes2html.py <notes.md> <out.html> [<out.pdf>]
+# usage: python3 notes2html.py <notes.md> <out.html> [<out.pdf>]
 # Markdown notes -> standalone offline HTML (interactive markmap mindmaps) and optional PDF.
 # Mindmaps: fenced blocks ```markmap ... ``` containing markdown headings / bullet lists.
 import sys, re, html, base64, json, subprocess, os, tempfile, markdown
@@ -30,7 +30,7 @@ if "```mermaid" in md:
         b = b[:t.start()] + ("pie" if t.group(1) else "") + b[t.end():]
         return f"```mermaid{b}```\n\n*{tt}*"
     md = re.sub(r"```mermaid(\s*pie[\s\S]*?)```", _pie, md)
-    cfg={"themeCSS":".section-root text{fill:#ffffff !important}.section-root span{color:#ffffff !important}.section-root rect,.section-root circle,.section-root path,.section-root polygon{fill:#b45309 !important}","theme":"dark","themeVariables":{"background":BG,"primaryColor":"#1f3a5f","primaryTextColor":"#ffffff","primaryBorderColor":"#5fa8ff","lineColor":"#9fb3c8","secondaryColor":"#2d2a4a","tertiaryColor":"#203030","fontSize":"18px","fontFamily":"Times New Roman, Liberation Serif, serif","pie1":"#5fa8ff","pie2":"#ffb454","pie3":"#7bd88f","pie4":"#ff6b8b","pie5":"#c792ea","pieTextColor":"#f2f4f8","pieLegendTextColor":"#f2f4f8","pieTitleTextColor":"#f2f4f8","cScale0":"#2563eb","cScaleLabel0":"#ffffff","cScale1":"#d97706","cScaleLabel1":"#ffffff","cScale2":"#059669","cScaleLabel2":"#ffffff","cScale3":"#db2777","cScaleLabel3":"#ffffff","cScale4":"#7c3aed","cScaleLabel4":"#ffffff","cScale5":"#0891b2","cScaleLabel5":"#ffffff","cScale6":"#dc2626","cScaleLabel6":"#ffffff","cScale7":"#65a30d","cScaleLabel7":"#ffffff","cScale8":"#c2410c","cScaleLabel8":"#ffffff","cScale9":"#4f46e5","cScaleLabel9":"#ffffff","cScale10":"#0d9488","cScaleLabel10":"#ffffff","cScale11":"#be185d","cScaleLabel11":"#ffffff"}}
+    cfg={"flowchart":{"curve":"basis","padding":14,"nodeSpacing":36,"rankSpacing":46},"themeCSS":".node rect,.node polygon,.node path{stroke-width:1.6px !important;filter:none !important}.node .label-container{rx:9px;ry:9px}.edgeLabel,.edgeLabel p,.edgeLabel rect{background:#14171f !important;fill:#14171f !important;color:#ffd79a !important}.edgePath path,.flowchart-link{stroke:#8fb7e0 !important;stroke-width:1.8px !important}.section-root text{fill:#ffffff !important}.section-root span{color:#ffffff !important}.section-root rect,.section-root circle,.section-root path,.section-root polygon{fill:#b45309 !important}","theme":"base","themeVariables":{"darkMode":True,"background":BG,"mainBkg":"#1d3557","nodeBorder":"#5fa8ff","textColor":"#e6e9ef","titleColor":"#ffd79a","clusterBkg":"#191e2a","clusterBorder":"#4a5a75","nodeTextColor":"#ffffff","secondaryTextColor":"#ffffff","tertiaryTextColor":"#ffffff","primaryColor":"#1f3a5f","primaryTextColor":"#ffffff","primaryBorderColor":"#5fa8ff","lineColor":"#9fb3c8","secondaryColor":"#2d2a4a","tertiaryColor":"#203030","fontSize":"18px","fontFamily":"Times New Roman, Liberation Serif, serif","pie1":"#5fa8ff","pie2":"#ffb454","pie3":"#7bd88f","pie4":"#ff6b8b","pie5":"#c792ea","pieTextColor":"#f2f4f8","pieLegendTextColor":"#f2f4f8","pieTitleTextColor":"#f2f4f8","cScale0":"#2563eb","cScaleLabel0":"#ffffff","cScale1":"#d97706","cScaleLabel1":"#ffffff","cScale2":"#059669","cScaleLabel2":"#ffffff","cScale3":"#db2777","cScaleLabel3":"#ffffff","cScale4":"#7c3aed","cScaleLabel4":"#ffffff","cScale5":"#0891b2","cScaleLabel5":"#ffffff","cScale6":"#dc2626","cScaleLabel6":"#ffffff","cScale7":"#65a30d","cScaleLabel7":"#ffffff","cScale8":"#c2410c","cScaleLabel8":"#ffffff","cScale9":"#4f46e5","cScaleLabel9":"#ffffff","cScale10":"#0d9488","cScaleLabel10":"#ffffff","cScale11":"#be185d","cScaleLabel11":"#ffffff"}}
     open(f"{w}/cfg.json", "w").write(json.dumps(cfg))
     def run(text):
         open(f"{w}/in.md", "w").write(text)
@@ -79,13 +79,77 @@ def _lim(m):
     return re.sub(r"<strong>(.*?)</strong>", k, m.group(0), flags=re.S)
 body=re.sub(r"<(p|li|td)>.*?</\1>", _lim, body, flags=re.S)
 body = re.sub(r"<blockquote>(\s*<p>\s*<strong>मराठी)", r'<blockquote class="mr">\1', body)
-# 4. table of contents from h2/h3
+# 3b. visual structure: gloss colour, unit openers, numbered heads, cards
+DV = "[\u0900-\u097f]"
+def _gl(seg):
+    parts = re.split(r"(<[^>]+>)", seg)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"\(([^()<>]*" + DV + r"[^()<>]*)\)", r'<span class="gl">(\1)</span>', parts[i])
+    return "".join(parts)
+body = re.sub(r"<(p|li|td|h4)( [^>]*)?>.*?</\1>", lambda m: _gl(m.group(0)), body, flags=re.S)
+for key, cls in (("In short", "short"), ("Exam tip", "tip"), ("Caution", "warn"), ("Remember", "tip")):
+    body = re.sub(r"<blockquote>(\s*<p>\s*(?:<strong>)?\s*" + key + ")", rf'<blockquote class="{cls}">\1', body)
+def _split(txt):
+    """'Title (मराठी) [§1.2]' -> title, marathi, section"""
+    sec = ""; m = re.search(r"\s*\[(§[^\]]*)\]\s*$", txt)
+    if m: sec = m.group(1); txt = txt[:m.start()]
+    m = re.search(r"\s*\(([^()]*" + DV + r"[^()]*)\)\s*$", txt)
+    return (txt[:m.start()], m.group(1), sec) if m else (txt, "", sec)
+def _h2(m):
+    i, x = m.group(1), m.group(2); a, mr, sec = _split(x)
+    k = re.match(r"(Unit|Block)\s+(\d+)\s*(?:—|–|-|:)\s*(.*)", a, re.S)
+    sub = f'<span class="hm">{mr}</span>' if mr else ""
+    if k: return f'<h2 id="{i}" class="{k.group(1).lower()}"><span class="kick">{k.group(1)} {k.group(2)}</span><span class="ht">{k.group(3)}</span>{sub}</h2>'
+    return f'<h2 id="{i}" class="plain"><span class="ht">{a}</span>{sub}</h2>'
+def _h3(m):
+    i, x = m.group(1), m.group(2); a, mr, sec = _split(x)
+    k = re.match(r"(\d+)\.\s*(.*)", a, re.S)
+    num = f'<span class="num">{k.group(1)}</span>' if k else ""
+    if k: a = k.group(2)
+    return (f'<h3 id="{i}">{num}<span class="hb"><span class="ht">{a}</span>' + (f' <span class="sec">{sec}</span>' if sec else "") +
+            (f'<span class="hm">{mr}</span>' if mr else "") + "</span></h3>")
 toc = []
-for lvl, hid, txt in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body):
-    t = re.sub(r"<[^>]+>", "", txt)
-    toc.append(f'<a class="t{lvl}" href="#{hid}">{t}</a>')
+def _plain(x): return re.sub(r"<[^>]+>", "", x)
+for lvl, hid, txt in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body, re.S):
+    a, mr, sec = _split(_plain(txt)); toc.append((lvl, hid, a, mr))
+body = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', _h2, body, flags=re.S)
+body = re.sub(r'<h3 id="([^"]+)">(.*?)</h3>', _h3, body, flags=re.S)
+# cards: everything from a special h3 to the next h2/h3
+pc = re.split(r"(?=<h[23] )", body); out = []
+for s in pc:
+    h = _plain(s.split("</h3>")[0]) if s.startswith("<h3") else ""
+    cls = "key" if re.match(r"1?\s*Key idea", h) else "ex" if re.search(r"^\d*\s*(Worked )?Example(?![a-z])", h) else \
+          "exam" if "Exam importance" in h else "rev" if "5-line revision" in h else ""
+    out.append(f'<section class="card {cls}">{s}</section>' if cls else s)
+body = "".join(out)
+# keep a heading with its first paragraph; the first unit of a block follows the block intro on the same page
+body = re.sub(r"(<h[34][^>]*>(?:(?!</h[34]>).)*</h[34]>\s*(?:<h4[^>]*>(?:(?!</h4>).)*</h4>\s*)?(?:<p>(?:(?!</p>).)*</p>|<blockquote class=\"short\">(?:(?!</blockquote>).)*</blockquote>))", r'<div class="kp">\1</div>', body, flags=re.S)
+_bl = re.split(r'(?=<h2 [^>]*class="block")', body)
+body = _bl[0] + "".join(x.replace('class="unit"', 'class="unit first"', 1) for x in _bl[1:])
+def _wide(m):
+    n = len(re.findall(r"<th[ >]", m.group(0).split("</tr>")[0]))
+    return m.group(0) if n < 7 else m.group(0).replace("<table", f'<table class="w{min(n,10)}"', 1)
+body = re.sub(r"<table.*?</table>", _wide, body, flags=re.S)
+# 4. table of contents from h2/h3
+tocprint = "".join(f'<a class="{"tb" if x.startswith("Block") else "tu"}" href="#{h}"><b>{html.escape(x)}</b>' + (f'<i>{m}</i>' if m else "") + "</a>"
+                   for l, h, x, m in ((l, h, html.unescape(x), m) for l, h, x, m in toc) if l == "2")
+toc = [f'<a class="t{l}" href="#{h}">{x}</a>' for l, h, x, m in toc]
 title = re.search(r"<h1[^>]*>(.*?)</h1>", body)
 title = re.sub(r"<[^>]+>", "", title.group(1)) if title else "Notes"
+# cover: h1 + first h3 + first italic paragraph
+cm = re.match(r"\s*<h1[^>]*>(.*?)</h1>\s*(?:<div class=\"kp\">)?\s*<h3[^>]*>(.*?)</h3>\s*(<p>.*?</p>)(?:</div>)?", body, re.S)
+if cm:
+    k = re.match(r"(\S+)\s*—\s*(.*)", cm.group(1), re.S)
+    code, nm = (k.group(1), k.group(2)) if k else ("", cm.group(1))
+    nu = len(re.findall(r'class="unit(?: first)?"', body)); nd = body.count('class="dg"')
+    sm = (re.search(r"Semester\s*(\d)", _plain(cm.group(2))) or re.search(r"Semester-(\d)", os.path.abspath(src)))
+    st = [(nu, "Units"), (len(maps), "Mindmaps"), (nd, "Diagrams"), (body.count("<table"), "Tables")]
+    cover = (f'<header class="cover"><div class="cv0">IGNOU MBA (Financial Management){" · Semester " + sm.group(1) if sm else ""}</div><h1 class="cvc">{code}</h1>'
+             f'<div class="cvn">{nm}</div><div class="cvs">Study Notes <span class="gl">(परीक्षेसाठी सोप्या भाषेत समजावलेल्या नोट्स)</span></div>'
+             '<div class="cvst">' + "".join(f"<div><b>{n}</b><span>{l}</span></div>" for n, l in st) + f'</div><div class="cvi">{cm.group(3)}</div>'
+             '<div class="cvk"><span class="k1">Key idea</span><span class="k2">In short</span><span class="k3">मराठीत समजून घ्या</span><span class="k4">Example</span><span class="k5">Exam</span><span class="k6">Revision</span></div></header>'
+             f'<nav class="ptoc"><div class="pth">Contents <span class="gl">(काय कुठे आहे)</span></div>{tocprint}</nav>')
+    body = cover + body[cm.end():]
 
 font = base64.b64encode(open(S + "/fonts/sakal.ttf", "rb").read()).decode()
 js = "\n".join(open(NM + p, encoding="utf-8").read() for p in
@@ -104,11 +168,37 @@ body{{font-family:'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,
 main{{margin-left:290px;max-width:960px;padding:22px 28px 80px}}
 @media (max-width:900px){{#toc{{display:none;width:80%;z-index:9}}#toc.open{{display:block}}main{{margin-left:0;padding:14px}}
  #toggle{{display:block;position:fixed;right:12px;bottom:12px;z-index:10;background:var(--acc);color:#000;border:0;border-radius:20px;padding:10px 14px;font-size:12pt}}}}
+.gl{{color:#8fd8c4}}
+.cover{{border:1px solid #2f4a6d;border-radius:14px;background:linear-gradient(150deg,#15233a,#14171f 60%,#1b2a2a);padding:34px 30px;margin-bottom:22px;text-align:center}}
+.cv0{{color:#9fb3c8;font-size:12pt;letter-spacing:.04em}}.cover h1.cvc{{font-size:40pt;border:0;margin:14px 0 0;color:#7cc4ff;padding:0}}
+.cvn{{font-size:23pt;font-weight:bold;color:#ffd79a;line-height:1.25;margin:4px 0 12px}}.cvs{{font-size:14pt}}
+.cvst{{display:flex;justify-content:center;gap:14px;margin:22px 0;flex-wrap:wrap}}.cvst div{{background:#1a2333;border:1px solid #31435f;border-radius:10px;padding:8px 18px;min-width:78px}}
+.cvst b{{display:block;font-size:20pt;color:#fff}}.cvst span{{color:#9fb3c8;font-size:11pt}}.cvi p{{text-align:center}}
+.cvk span{{display:inline-block;margin:4px;padding:3px 11px;border-radius:12px;font-size:11pt;border:1px solid;white-space:nowrap}}
+.k1{{color:#7cc4ff}}.k2{{color:#ffd79a}}.k3{{color:#5fdba6}}.k4{{color:#c9b3ff}}.k5{{color:#ff9db0}}.k6{{color:#f2d56b}}
+.ptoc{{border:1px solid #2a3142;border-radius:12px;padding:12px 18px;margin-bottom:20px}}.pth{{font-size:16pt;font-weight:bold;color:#fff;margin-bottom:6px}}
+.ptoc a{{display:block;text-decoration:none;color:#dfe6f0;padding:4px 0 4px 18px;border-bottom:1px solid #222a38;line-height:1.3}}.ptoc a b{{font-weight:normal}}.ptoc a i{{display:block;font-style:normal;color:#8fd8c4;font-size:11.5pt}}
+.ptoc a.tb{{padding-left:0;margin-top:8px}}.ptoc a.tb b{{color:#7cc4ff;font-weight:bold}}
+.short{{background:none!important;border-left:3px solid #ffd79a!important;color:#ffe9c4!important;padding:3px 12px!important}}
+.tip{{background:#2a1c26!important;border-left-color:#ff9db0!important;color:#ffe3e8!important}}.warn{{background:#2c1b18!important;border-left-color:#ff8a65!important;color:#ffe2d8!important}}
+.card{{border:1px solid;border-radius:10px;padding:2px 16px 10px;margin:18px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}}.card h3{{margin-top:10px}}
+.card blockquote:not(.mr):not(.tip){{background:none;border-left:0;padding:0;color:inherit}}
+.key{{background:#142033;border-color:#335a86}}.ex{{background:#1e1a2e;border-color:#5a4a8c}}.ex .num,.ex h3 .ht{{color:#c9b3ff}}
+.exam{{background:#241820;border-color:#80485a}}.exam h3 .ht{{color:#ff9db0}}.rev{{background:#242013;border-color:#7d6a2c}}.rev h3 .ht{{color:#f2d56b}}
+.rev ol{{list-style:none;padding:0;counter-reset:q}}.rev ol>li{{counter-increment:q;position:relative;padding-left:34px;margin:6px 0}}
+.rev ol>li::before{{content:counter(q);position:absolute;left:0;top:1px;width:22px;height:22px;line-height:22px;border-radius:50%;background:#f2d56b;color:#14171f;text-align:center;font-weight:bold;font-size:11pt}}
+#q{{width:92%;margin:0 4px 10px;padding:6px 8px;border-radius:6px;border:1px solid #31435f;background:#171c27;color:#fff;font:inherit}}
 h1{{font-size:22pt;color:var(--acc);border-bottom:2px solid #3b82c4;padding-bottom:6px}}
-h2{{font-size:16pt;color:#0f1115;background:var(--acc);padding:7px 12px;border-radius:5px;margin-top:34px}}
-h3{{font-size:14pt;color:var(--org);margin:18px 0 6px}}h4{{font-size:13pt;color:#9fe0b0;margin:12px 0 4px}}
-strong{{color:#f6e7b8;background:rgba(255,214,120,0.10);padding:0 2px;border-radius:2px;font-weight:bold}}h1 strong,h2 strong,h3 strong,th strong{{background:none;padding:0;color:inherit}}
-table{{border-collapse:collapse;width:100%;margin:10px 0;font-size:12pt}}th,td{{border:1px solid #3c4658;padding:5px 7px;vertical-align:top}}
+h2{{font-size:18pt;color:#fff;margin:38px 0 12px;line-height:1.25}}h2 .ht{{display:block}}.hm{{display:block;color:#8fd8c4;font-weight:normal;font-size:12.5pt;line-height:1.35;margin-top:2px}}
+h2 .kick{{display:inline-block;font-size:11.5pt;font-weight:bold;letter-spacing:.06em;padding:1px 12px;border-radius:11px;margin-bottom:6px}}
+h2.unit{{background:linear-gradient(100deg,#1c3a60,#1a2333);border:1px solid #37608f;border-radius:12px;padding:14px 18px;font-size:20pt}}h2.unit .kick{{background:#7cc4ff;color:#0f1115}}
+h2.block{{border-top:3px solid var(--org);border-bottom:1px solid #4a3c22;padding:12px 2px;font-size:20pt;color:#ffd79a}}h2.block .kick{{background:var(--org);color:#14171f}}
+h2.plain{{border-bottom:2px solid #3b82c4;padding-bottom:6px;color:#7cc4ff}}
+h3{{font-size:15pt;color:var(--org);margin:24px 0 8px;display:flex;gap:10px;align-items:flex-start;line-height:1.3}}h3 .hb{{flex:1}}
+h3 .num{{flex:none;min-width:27px;height:27px;line-height:27px;text-align:center;border-radius:7px;background:#33291a;color:#ffd79a;font-size:12.5pt}}
+.sec{{font-size:10pt;font-weight:normal;color:#8d9bb0;border:1px solid #39455a;border-radius:8px;padding:0 6px;white-space:nowrap;vertical-align:2px}}h4{{font-size:13pt;color:#9fe0b0;margin:12px 0 4px}}
+strong{{color:#fbe3a6;font-weight:bold}}strong .gl{{font-weight:normal}}h1 strong,h2 strong,h3 strong,th strong{{background:none;padding:0;color:inherit}}
+.w7{{font-size:10.8pt!important}}.w8{{font-size:10pt!important}}.w9{{font-size:9.2pt!important}}.w10{{font-size:8.4pt!important}}.w8 td,.w8 th,.w9 td,.w9 th,.w10 td,.w10 th{{padding:4px 3px!important}}tr:nth-child(even) td{{background:#1f2531!important}}table{{border-collapse:collapse;width:100%;margin:10px 0;font-size:12pt}}th,td{{border:1px solid #3c4658;padding:5px 7px;vertical-align:top}}
 th{{background:#1f3a5f;color:#fff}}td{{background:#1a1e28}}
 p,li,blockquote{{text-align:justify;text-justify:inter-word}}td,th,.mmbar,figure,em:only-child{{text-align:left}}
 blockquote{{background:#2a2414;border-left:4px solid var(--org);margin:10px 0;padding:8px 12px;color:#f3e7cf}}
@@ -119,21 +209,22 @@ em{{color:#9fb3c8}}a{{color:var(--acc)}}hr{{border:0;border-top:1px dashed #3c46
 .mmbar{{padding:6px 8px;border-bottom:1px solid #2f3a4d;font-size:10.5pt}}
 .mmbar button{{background:#1f3a5f;color:#fff;border:0;border-radius:4px;padding:4px 10px;margin-right:6px;font-family:inherit;cursor:pointer}}
 .mmhint{{color:#8d9bb0;font-size:9.5pt}}
-svg.mm{{width:100%;height:460px;display:block}}
+svg.mm{{width:100%;height:520px;display:block}}svg.mm foreignObject div{{font-family:'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,serif!important;line-height:1.3}}
 .markmap-foreign,.markmap-foreign div{{color:#e6e9ef!important;opacity:1}}svg.mm text{{fill:#e6e9ef}}
-.markmap{{--markmap-text-color:#e6e9ef;--markmap-font:500 15px 'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,serif;--markmap-circle-open-bg:#14171f;--markmap-code-bg:#1a1e28;--markmap-code-color:#7bd88f;--markmap-a-color:#7cc4ff}}
+.markmap{{--markmap-text-color:#e6e9ef;--markmap-font:500 17px 'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,serif;--markmap-circle-open-bg:#14171f;--markmap-code-bg:#1a1e28;--markmap-code-color:#7bd88f;--markmap-a-color:#7cc4ff}}
 @media print{{
  @page{{size:A4;margin:0}}
  svg.mm{{width:180mm!important}}
  #toc,#toggle,.mmbar{{display:none!important}}
  main{{margin:0;max-width:none;padding:12mm 13mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
- h2,h3,h4{{break-after:avoid}}table,blockquote,.mmwrap{{break-inside:avoid}}
- svg.mm{{height:420px}}
- body{{line-height:1.38}} h2{{margin-top:18px}} h3{{margin:12px 0 4px}} p{{margin:6px 0}} blockquote{{margin:6px 0;padding:5px 10px}} table{{margin:6px 0}} .dg{{margin:6px 0}} .dg img{{max-height:440px}} .mmwrap{{margin:6px 0}} ul,ol{{margin:4px 0}}
+ h2,h3,h4{{break-after:avoid}}h2.unit,h2.block{{break-before:page}}.kp{{break-inside:avoid}}h2.unit.first{{break-before:auto;margin-top:16px}}.key,.rev{{break-inside:avoid}}tr{{break-inside:avoid}}
+ .cover{{min-height:236mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;margin:0}}.ptoc{{break-before:page;border:0;padding:0}}blockquote,.mmwrap{{break-inside:avoid}}thead{{display:table-header-group}}
+ svg.mm{{height:590px}}
+ body{{line-height:1.38}} h2.plain{{margin-top:20px}} h2.unit,h2.block{{margin-top:0}} h3{{margin:15px 0 5px}} p{{margin:6px 0}} blockquote{{margin:6px 0;padding:5px 10px}} table{{margin:6px 0}} .card{{margin:12px 0;padding:0 12px 8px}} .dg{{margin:6px 0}} .dg img{{max-height:440px}} .mmwrap{{margin:6px 0}} ul,ol{{margin:4px 0}}
 }}"""
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{css}</style></head>
-<body><nav id="toc"><div class="tt">Contents</div>{''.join(toc)}</nav>
+<body><nav id="toc"><div class="tt">Contents</div><input id="q" placeholder="Search topic…" oninput="var v=this.value.toLowerCase();document.querySelectorAll('#toc a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(v)?'':'none')">{''.join(toc)}</nav>
 <button id="toggle" onclick="document.getElementById('toc').classList.toggle('open')">☰ Contents</button>
 <main>{body}</main>
 <script>{js}</script>
@@ -142,7 +233,7 @@ const MAPS={json.dumps(maps, ensure_ascii=False)};
 const tr=new markmap.Transformer(); const MM=[];
 function setAll(n,f){{n.payload={{...(n.payload||{{}}),fold:f}};(n.children||[]).forEach(c=>setAll(c,f));}}
 MAPS.forEach((m,i)=>{{const {{root}}=tr.transform(m);
-  const opts={{duration:PRINT?0:300,maxWidth:260,initialExpandLevel:PRINT?-1:2,spacingVertical:8,paddingX:10,fitRatio:0.95}};
+  const opts={{duration:PRINT?0:300,maxWidth:PRINT?210:280,initialExpandLevel:PRINT?-1:2,spacingVertical:PRINT?7:9,paddingX:8,spacingHorizontal:PRINT?38:70,fitRatio:0.95}};
   MM[i]={{mm:markmap.Markmap.create('#mm'+i,opts,root),root}};}});
 function mmAct(i,a){{const o=MM[i];if(a==='fit')return o.mm.fit();
   setAll(o.root,a==='open'?0:1);if(a==='close')o.root.payload.fold=0;o.mm.setData(o.root).then(()=>o.mm.fit());}}
@@ -162,8 +253,19 @@ if out_pdf:
 const p=await b.newPage({{viewport:{{width:900,height:1200}}}});
 await p.goto('file://{w}/p.html',{{waitUntil:'load'}});await p.waitForTimeout(1500);
 await p.evaluate(()=>MM.forEach(o=>o.mm.fit()));await p.waitForTimeout(800);
-await p.emulateMedia({{media:'print'}});await p.evaluate(()=>MM.forEach(o=>o.mm.fit()));await p.waitForTimeout(800);
-await p.pdf({{path:'{out_pdf}',format:'A4',printBackground:true,margin:{{top:'0',bottom:'0',left:'0',right:'0'}}}});await b.close();}})();"""
+await p.emulateMedia({{media:'print'}});
+await p.evaluate(()=>MM.forEach((o,i)=>{{const s=document.getElementById('mm'+i),g=s.querySelector('g').getBBox(),w=s.clientWidth;if(g.width>0)s.style.height=Math.max(200,Math.min(640,Math.round(g.height*Math.min(w*0.95/g.width,1.5)+30)))+'px';}}));await p.waitForTimeout(300);await p.evaluate(()=>MM.forEach(o=>o.mm.fit()));await p.waitForTimeout(800);
+await p.pdf({{path:'{out_pdf}',format:'A4',printBackground:true,outline:true,tagged:true,margin:{{top:'0',bottom:'0',left:'0',right:'0'}}}});await b.close();}})();"""
     open(w + "/r.js", "w").write(jsr)
     subprocess.run(["node", w + "/r.js"], check=True, cwd=w)
-    print("pdf", out_pdf)
+    # page numbers + running title
+    import io; from pypdf import PdfReader, PdfWriter; from reportlab.pdfgen import canvas
+    wr = PdfWriter(clone_from=PdfReader(out_pdf)); N = len(wr.pages); short = html.unescape(title).split("—")
+    for i, pg in enumerate(wr.pages):
+        if i == 0: continue
+        W, H = float(pg.mediabox.width), float(pg.mediabox.height); b = io.BytesIO(); c = canvas.Canvas(b, pagesize=(W, H))
+        c.setFont("Times-Roman", 9.5); c.setFillColorRGB(.52, .59, .68)
+        c.drawString(37, 15, " - ".join(x.strip() for x in short)); c.drawRightString(W - 37, 15, f"{i+1} / {N}"); c.save(); b.seek(0)
+        pg.merge_page(PdfReader(b).pages[0])
+    [pg.compress_content_streams() for pg in wr.pages]; wr.compress_identical_objects(); wr.write(out_pdf)
+    print("pdf", out_pdf, N, "pages")
