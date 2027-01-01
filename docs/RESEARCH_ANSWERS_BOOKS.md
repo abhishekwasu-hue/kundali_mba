@@ -17,6 +17,7 @@ How far to trust it:
 - B40: kept, the published tables disagree with each other on gana points.
 - B402: changed, the cap stays and now cites Jataka Parijata 6.35; no new records were added.
 - B443: changed, the cap stays and now cites Jataka Parijata 6.35; no new records were added.
+- B405: changed, except `ad.ketu.mars.4`: the clause on the lord of the 9th or 10th is in verses 37-39, inside the range it cites, and the placement clause already has its own record.
 - B441: changed, Mars for Leo and Saturn for Libra are yogakarakas, and the maraka lists of Libra and Scorpio are filled. The optional Virgo note was not taken.
 - B261: changed, the 12 records of A7 by house from the lagna are removed. The career rules already read A7 from the Arudha Lagna; no further records were added.
 - B701: kept, the verses found are mostly harsh judgements of people; none added.

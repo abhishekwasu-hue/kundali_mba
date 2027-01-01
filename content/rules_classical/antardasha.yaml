@@ -5912,7 +5912,7 @@
   when:
     md: ketu
     ad: mars
-    ad_house_from_md: [1, 3, 4, 5, 7, 9, 10, 11]
+    ad_rules_house: [9, 10]
   polarity: good
   themes: [land, courage]
   part: null
