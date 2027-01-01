@@ -136,3 +136,15 @@ def test_the_note_under_a_career_table_uses_the_words_of_that_table(lang):
     for block in _report(0, lang)["part1"]["partb"]["blocks"]:
         if block["id"] in ("career_timing", "career_advice"):
             assert all(t["note"] == note for t in block["tables"])
+
+
+def test_a_card_names_the_level_of_the_period_lord():
+    """B1217: two lords of two levels are not both "lord of this period"; one planet at two levels is said once."""
+    deck = karma_cards.Deck.__new__(karma_cards.Deck)
+    deck.lang = "en"
+    two = deck.chart_why(["c.md.saturn.house_from_lagna.4", "c.ad.mercury.house_from_lagna.7"])
+    assert "Saturn, the mahadasha lord, sits in house 4" in two and "Mercury, the antardasha lord" in two
+    one = deck.chart_why(["c.md.saturn", "c.ad.saturn"])
+    assert one.count("Saturn") == 1 and "mahadasha and antardasha lord" in one
+    assert "sits in house 4 and rules house 9" in deck.chart_why(
+        ["c.ad.saturn.house_from_lagna.4", "c.ad.saturn.rules_house.9"])  # fmt: skip

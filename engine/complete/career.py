@@ -64,11 +64,13 @@ def _level(score: int, floors: dict) -> str:
 
 
 def stay_tendency(cx: ChapterContext, first) -> dict:
-    """Years, within the horizon and from the first going window, under antardashas of the 9th or 12th: a
-    dasha-based tendency, not a duration."""
+    """Years of the longest unbroken run of antardashas of the 9th or 12th, within the horizon and from the first
+    going window: a dasha-based tendency, not a duration."""
     cfg = cx.cfg["foreign"]["stay_years"]
-    days = sum((min(a.end, cx.horizon) - max(a.start, first)).days for _, a in
-               cx.depth.antardashas_between(first, cx.horizon) if cx.signifies(a.lord) & {9, 12})  # fmt: skip
+    days = run = 0
+    for _, a in cx.depth.antardashas_between(first, cx.horizon):
+        run = run + (min(a.end, cx.horizon) - max(a.start, first)).days if cx.signifies(a.lord) & {9, 12} else 0
+        days = max(days, run)
     years = round(days / 365.25, 1)
     name = "long" if years >= cfg["long"] else "medium" if years >= cfg["medium"] else "short"
     return {"tendency": name, "years_of_abroad_periods": years}
@@ -134,6 +136,10 @@ def career_chapter(cx: ChapterContext) -> dict:
         first = next((w["start"] for w in windows["go_abroad"]), None)
         living = cx.inputs.abroad == "living"
         data["stay"] = stay_tendency(cx, cx.as_of if living or first is None else first)
+        data["stay"]["told"] = living or level != "weak"  # no long stay abroad where going is not indicated
+        if windows["go_abroad"]:  # nobody returns before the first going is over
+            back = windows["go_abroad"][0]["end"]
+            windows["return_home"] = [w for w in windows["return_home"] if w["start"] >= back]
         if cx.reader.at_work:
             actions.append(action("career.prepare_before_window", purpose="promotion"))
         else:

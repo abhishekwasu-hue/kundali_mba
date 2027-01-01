@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `9efe53544636`
+hash `3140435d9c8a`
 
 ```text
 ad_change.title: {lord} अंतर्दशा {date} पासून सुरू होते
@@ -24,6 +24,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -42,7 +43,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -76,7 +77,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_pd_change
 
-hash `9bb746dea89e`
+hash `57076fdda85e`
 
 ```text
 pd_change.title: {lord} प्रत्यंतर दशा {date} पासून सुरू होते
@@ -94,6 +95,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -112,7 +114,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -146,7 +148,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_slow_ingress
 
-hash `bb2d375c483c`
+hash `9b04b351a10b`
 
 ```text
 slow_ingress.title: {lord} राशी बदल: {date} पासून {sign} राशी
@@ -165,6 +167,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -183,7 +186,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -217,7 +220,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_natal_hit
 
-hash `8845884bf0dd`
+hash `bcc98dbe4915`
 
 ```text
 natal_hit.title: {lord} तुमच्या जन्मबिंदूवरून {date}च्या सुमारास जातो
@@ -237,6 +240,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -255,7 +259,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -289,7 +293,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_sade_sati_phase
 
-hash `d845c1f39857`
+hash `2903b8a21691`
 
 ```text
 sade_sati_phase.title: साडेसातीचा टप्पा {date} पासून बदलतो
@@ -311,6 +315,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -329,7 +334,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -363,7 +368,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_ashtama_shani
 
-hash `efd9eeb5a4d3`
+hash `9690b7c938c3`
 
 ```text
 ashtama_shani.title: अष्टम शनीचा काळ {date} पासून बदलतो
@@ -382,6 +387,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -400,7 +406,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -434,7 +440,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_station
 
-hash `4381a3debfe9`
+hash `6d851e38159b`
 
 ```text
 station.title_retrograde: {lord} {date} पासून वक्री होतो
@@ -454,6 +460,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -472,7 +479,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -506,7 +513,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_birthday
 
-hash `c3b59caf9b9e`
+hash `951ad32ff39d`
 
 ```text
 birthday.title: तुमच्या नव्या ज्योतिषीय वर्षाचा आढावा
@@ -528,6 +535,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -546,7 +554,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.
@@ -580,7 +588,7 @@ disclaimer: आत्मचिंतन आणि कृतीसाठी म�
 
 ## update_monthly_digest
 
-hash `1caae4a5330e`
+hash `142b75f26c86`
 
 ```text
 monthly_digest.title: {month} महिन्याचा तुमचा आढावा
@@ -601,6 +609,7 @@ shared.topic_none: दैनंदिन नियोजन आणि जबा�
 shared.and: आणि
 shared.more: या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.
 shared.moon_note: जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.
+shared.date_note: जन्मवेळ अंदाजे असल्याने ही तारीख काही आठवडे पुढे-मागे होऊ शकते.
 shared.link: पूर्ण माहिती येथे वाचा: {link}
 shared.fact: तुमच्या जन्मकुंडलीत {planet} {placed} {house}व्या स्थानात आहे, ज्यात {theme} येतात, {second}.
 shared.also_rules: आणि त्याच्याकडे {houses}व्या स्थानाचेही स्वामित्व आहे, ज्यात {themes} येतात
@@ -619,7 +628,7 @@ shared.dignity_debilitated: नीच राशीत असून
 shared.gochara_good: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमात या ग्रहासाठी अनुकूल मानले जाते, {second}.
 shared.gochara_hard: चंद्र राशीपासून मोजता {planet} आता {house}व्या स्थानात आहे, जे गोचर नियमातील या ग्रहाच्या अनुकूल स्थानांत येत नाही, {second}.
 shared.from_lagna: आणि लग्नापासून तो {house}व्या स्थानातून जात असल्यामुळे {theme} या बाबतींत त्याचा परिणाम जाणवेल
-shared.from_birth: आणि जन्मावेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
+shared.from_birth: आणि जन्माच्या वेळी तो {house}व्या स्थानात होता, म्हणून {theme} या बाबतींतही त्याचा परिणाम जाणवेल
 shared.why_dasha: {action}, कारण {planet} याचा हा काळ {theme} या बाबतींतून काम करतो.
 shared.why_transit: {action}, कारण या गोचरात {planet} याला आधाराची गरज आहे आणि जन्मकुंडलीत तो {theme} या बाबतींशी जोडलेला आहे.
 shared.why_year: {action}, कारण या वर्षाचा स्वामी {planet} जन्मकुंडलीत {theme} या बाबतींशी जोडलेला आहे.

@@ -79,17 +79,26 @@ def _days(city: dict) -> shraddha._Days:
 
 @lru_cache(maxsize=4096)
 def _observance(number: int, month: int, after: date, latitude: float, longitude: float, offset: int | None,
-                moment: str = "aparahna") -> shraddha.Observance:  # fmt: skip
+                moment: str = "aparahna", death: date | None = None,
+                died_adhik: bool = False) -> shraddha.Observance:  # fmt: skip
     days = shraddha.days_of(latitude, longitude, offset)
-    return shraddha.next_observance(number, month, after, days, moment)
+    return shraddha.next_observance(number, month, after, days, moment, death=death, died_adhik=died_adhik)
 
 
-def observance(number: int, month: int, after: date, city: dict, moment: str = "aparahna"):
+def observance(number: int, month: int, after: date, city: dict, moment: str = "aparahna",
+               death: date | None = None, died_adhik: bool = False):  # fmt: skip
     return engine_call(lambda: _observance(number, month, after, city["latitude"], city["longitude"],
-                                           city.get("utc_offset_minutes"), moment))  # fmt: skip
+                                           city.get("utc_offset_minutes"), moment, death, died_adhik))  # fmt: skip
 
 
 # -- ancestors -------------------------------------------------------------------------------------------------------
+
+
+def _death_tithi(death: dict):
+    day = date.fromisoformat(death["date"])
+    clock = time.fromisoformat(death.get("time") or "12:00")
+    jd = _days(death["place"]).midnight(day) + (clock.hour * 60 + clock.minute) / 1440
+    return engine_call(lambda: shraddha.tithi_at(jd))
 
 
 def observed_tithi(data: dict) -> tuple[int, int, str] | None:
@@ -99,11 +108,7 @@ def observed_tithi(data: dict) -> tuple[int, int, str] | None:
         month = shraddha.amanta_month(MONTHS.index(given["month"]), number, data["month_system"])
         return number, month, ""
     if death := data.get("death"):
-        place = death["place"]
-        day = date.fromisoformat(death["date"])
-        clock = time.fromisoformat(death.get("time") or "12:00")
-        jd = _days(place).midnight(day) + (clock.hour * 60 + clock.minute) / 1440
-        found = engine_call(lambda: shraddha.tithi_at(jd))
+        found = _death_tithi(death)
         return found.number, found.month, "" if death.get("time") else "time_unknown"
     return None
 
@@ -113,8 +118,8 @@ def death_day(data: dict) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
-def _occurrence(found: shraddha.Observance, extra: str, lang: str) -> dict:
-    flags = [*found.flags, *([extra] if extra else [])]
+def _occurrence(found: shraddha.Observance, extra: list[str], lang: str) -> dict:
+    flags = [*found.flags, *filter(None, extra)]
     return {"date": found.date.isoformat(), "candidates": [d.isoformat() for d in found.candidates],
             "notes": [i18n.t(f"p17Note_{f}", lang) for f in flags], "flags": flags}  # fmt: skip
 
@@ -126,13 +131,16 @@ def occurrences(data: dict, today: date, city: dict | None = None) -> dict[str, 
     tithi, died = observed_tithi(data), death_day(data)
     out: dict[str, shraddha.Observance | None] = {"next": None, "pitru_paksha": None, "sarva_pitru": None}
     start = today
+    # a tithi typed in by name does not tell an adhik month
+    died_adhik = bool(not data.get("tithi") and data.get("death") and _death_tithi(data["death"]).adhik)
+    kept = {"death": died, "died_adhik": died_adhik}
     if tithi:
         number, month, _ = tithi
         after = max(today, died + timedelta(days=200)) if died else today  # the first one is about a year later
-        out["next"] = observance(number, month, after, city)
+        out["next"] = observance(number, month, after, city, **kept)
     if died:
         number, month = (tithi[0], tithi[1]) if tithi else (None, None)
-        first = observance(number, month, died + timedelta(days=200), city).date if tithi \
+        first = observance(number, month, died + timedelta(days=200), city, **kept).date if tithi \
             else died + timedelta(days=354)
         start = max(today, first)
     key = "pitru_paksha" if tithi else "sarva_pitru"
@@ -154,12 +162,14 @@ def ancestor_view(db: Session, user_id: str, row: Ancestor, lang: str, at: datet
         observed = {"tithi": number, "paksha": "krishna" if number > 15 else "shukla", "month": MONTHS[shown],
                     "month_name": month_label(shown, lang),
                     "tithi_name": i18n.name("tithis", number, lang)}  # fmt: skip
-    extra = tithi[2] if tithi else ""
+    extra = {"next": [tithi[2]], "pitru_paksha": [tithi[2]], "sarva_pitru": []} if tithi else {}
+    if tithi and tithi[0] % 15 in (0, 14) and tithi[0] != shraddha.AMAVASYA:
+        extra["pitru_paksha"].append("sarva_pitru_tithi")
     found = occurrences(data, today)
     return {"id": row.id, **{k: data.get(k) for k in ("name", "relation", "month_system", "city", "death", "tithi",
                                                       "death_date", "remind")},
             "observed": observed,
-            **{k: _occurrence(v, extra if k != "sarva_pitru" else "", lang) if v else None for k, v in found.items()},
+            **{k: _occurrence(v, extra.get(k, []), lang) if v else None for k, v in found.items()},
             "book": {"rite_key": booking_link(db, user_id, "shraddha")}}  # fmt: skip
 
 

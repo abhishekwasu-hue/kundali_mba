@@ -6,7 +6,8 @@ On the Sripati bhava madhya of each house:
 - drishti (v. 29): a quarter of the benefic less a quarter of the malefic Sputa Drishti on the cusp, with the whole
   of Jupiter's and Mercury's (B.V. Raman's reading of "add that Grah's Drik Bal also"; docs/OPEN_QUESTIONS.md);
 - occupant (v. 30): +60 for each of Jupiter, Mercury in the bhava, -60 for each of Saturn, Mars, Sun;
-- rising (v. 31): +15 to Sirshodaya signs for a day birth, Prishtodaya for a night birth, dual signs in twilight.
+- rising (v. 31): +15 to Sirshodaya signs for a day birth, Prishtodaya for a night birth, Ubhayodaya (Pisces) in
+  twilight.
 """
 
 from engine.constants import SEVEN, SIGN_LORDS
@@ -17,8 +18,8 @@ from engine.shadbala import benefics, sputa_drishti
 _HUMAN, _QUADRUPED, _INSECT, _WATER = 6, 3, 0, 9  # the powerless house (0 = the 1st)
 SIRSHODAYA = {2, 4, 5, 6, 7, 10}
 PRISHTODAYA = {0, 1, 3, 8, 9}
-DUAL = {2, 5, 8, 11}
-TWILIGHT_DAYS = 24 / 1440  # one ghati either side of sunrise or sunset
+UBHAYODAYA = {11}
+TWILIGHT_DAYS = 72 / 1440  # BPHS ch. 9 v. 14: three ghatis before sunrise and after sunset
 
 
 def powerless_house(cusp: float) -> int:
@@ -43,7 +44,7 @@ def _birth_part(chart) -> str | None:
     rise, sset, next_rise = sun_times(jd, chart.birth.latitude, chart.birth.longitude)
     if rise is None or sset is None:
         return None
-    if any(m is not None and abs(jd - m) <= TWILIGHT_DAYS for m in (rise, sset, next_rise)):
+    if sset <= jd <= sset + TWILIGHT_DAYS or (next_rise is not None and next_rise - TWILIGHT_DAYS <= jd < next_rise):
         return "twilight"
     return "day" if rise <= jd < sset else "night"
 
@@ -55,7 +56,7 @@ def bhava_bala(chart) -> list[dict]:
     at = {p: chart.planets[p].longitude for p in SEVEN}
     good = benefics(chart.planets, {p: v.sign for p, v in chart.planets.items()})
     part = _birth_part(chart)
-    rising = {"day": SIRSHODAYA, "night": PRISHTODAYA, "twilight": DUAL}.get(part, set())
+    rising = {"day": SIRSHODAYA, "night": PRISHTODAYA, "twilight": UBHAYODAYA}.get(part, set())
     out = []
     for n, cusp in enumerate(cusps, 1):
         sign = int(cusp % 360 // 30)

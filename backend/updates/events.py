@@ -88,6 +88,8 @@ def _dashas(frame: Frame, today: date, until: date) -> list[Event]:
     if chart.time_dependent:  # without a birth time the periods are not known
         return out
     threshold = config()["importance"]["pd_threshold"]
+    # a quarter of an hour moves these dates by weeks, more than most Pratyantars last (RESEARCH_ANSWERS_BOOKS B805)
+    fine = chart.birth.time_accuracy == "exact"
 
     def houses(lord: str) -> list[int]:
         return frame.ruled(lord) + frame.occupied(lord)
@@ -100,7 +102,7 @@ def _dashas(frame: Frame, today: date, until: date) -> list[Event]:
                 out.append(frame.event("ad_change", antar.start, houses(lord), planet=lord, level=level,
                                        maha=maha.lord, antar=antar.lord, end=antar.end))  # fmt: skip
             for pd in antar.children:
-                if pd.start == antar.start or not today <= pd.start <= until:
+                if not fine or pd.start == antar.start or not today <= pd.start <= until:
                     continue
                 if frame.significance(pd.lord) < threshold:
                     continue

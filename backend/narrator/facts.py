@@ -243,18 +243,6 @@ class FactReader:
         return {y.id for y in rated_yogas(self.chart) if y.status == "present"}
 
     @cached_property
-    def named_yogas(self) -> set[str]:
-        """Yogas a sentence may name: those formed, and two that the career library reads more widely than the yoga
-        engine - Gajakesari from the lagna as well as the Moon, Adhi from part of the benefics."""
-        found, signs = set(self.yogas), {p: self.chart.planets[p].sign for p in PLANETS}
-        points = (self.chart.lagna.sign, self.chart.moon_sign)
-        if any((signs["jupiter"] - s) % 3 == 0 for s in points):
-            found.add("gajakesari")
-        if any((signs[p] - s) % 12 in (5, 6, 7) for p in ("mercury", "jupiter", "venus") for s in points):
-            found.add("adhi")
-        return found
-
-    @cached_property
     def yoga_names(self) -> dict[str, re.Pattern]:
         out = {}
         for yid, names in i18n.glossary()["yogas"].items():
@@ -578,7 +566,7 @@ class FactReader:
         # "Neecha-bhanga Raja yoga" also holds the words "Raja yoga"
         if said & {"neecha_bhanga", "vipareeta_raja"}:
             said.discard("raja_kendra_trikona")
-        out += [f"yoga not in the chart: {i18n.name('yogas', y, self.lang)}" for y in sorted(said - self.named_yogas)]
+        out += [f"yoga not in the chart: {i18n.name('yogas', y, self.lang)}" for y in sorted(said - self.yogas)]
         if m := re.search(rf"(?<!{_W})(?:{_UNKNOWN_YOGA[self.lang]})(?!{_W})", clause, re.I):  # noqa: SIM102
             if re.search(r"yoga|dosha|योग|दोष", m[0], re.I):
                 out.append(f"yoga not in the library: {m[0]}")

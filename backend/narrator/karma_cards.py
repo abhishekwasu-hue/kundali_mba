@@ -49,9 +49,9 @@ _FACTS = (
     ("lord_in", re.compile(r"c\.house\.(?P<h>\d+)\.lord_in\.(?P<m>\d+)$")),
     ("occupant", re.compile(rf"c\.house\.(?P<h>\d+)\.occupant\.(?P<p>{'|'.join(PLANETS)})$")),
     ("aspect", re.compile(rf"c\.house\.(?P<h>\d+)\.aspect\.(?P<p>{'|'.join(PLANETS)})$")),
-    ("sits", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.house_from_lagna\.(?P<h>\d+)$")),
-    ("rules", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.rules_house\.(?P<h>\d+)$")),
-    ("period", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})$")),
+    ("sits", re.compile(rf"c\.(?P<l>ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.house_from_lagna\.(?P<h>\d+)$")),
+    ("rules", re.compile(rf"c\.(?P<l>ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.rules_house\.(?P<h>\d+)$")),
+    ("period", re.compile(rf"c\.(?P<l>ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})$")),
 )  # fmt: skip
 _BRACKET = re.compile(r"\s*\((?:[^()]|\([^()]*\))*\)")
 _QA = re.compile(rf"c\.qa\.({'|'.join(QA_CARE)})\.([a-z]*)\.(\d*)$")
@@ -89,12 +89,23 @@ class Deck:
         matched: list[tuple[str, dict]] = []
         for key, pattern in _FACTS:
             for c in conditions:
-                if len(matched) < 2 and (m := pattern.match(c)):
-                    values = {k: i18n.planet(v, self.lang) if k == "p" else i18n.num(int(v), self.lang)
-                              for k, v in m.groupdict().items()}  # fmt: skip
+                if not (m := pattern.match(c)):
+                    continue
+                values = m.groupdict()
+                twin = next((v for k, v in matched if k == key and "l" in values
+                             and v | {"l": ""} == values | {"l": ""}), None)  # fmt: skip
+                if twin is not None:  # one planet ruling two levels is said once
+                    both = {twin["l"], values["l"]}
+                    twin["l"] = "md_ad" if both == {"md", "ad"} else "ad_pd" if both == {"ad", "pd"} else twin["l"]
+                elif len(matched) < 2:
                     matched.append((key, values))
+        words = {"p": lambda v: i18n.planet(v, self.lang), "l": lambda v: self.say("fact", "level", v)}
+        matched = [(key, {k: words.get(k, lambda v: i18n.num(int(v), self.lang))(v) for k, v in values.items()})
+                   for key, values in matched]  # fmt: skip
         keys = [k for k, _ in matched]
-        if keys == ["sits", "rules"] and matched[0][1]["p"] == matched[1][1]["p"]:  # said once, not twice
+        if keys == ["sits", "rules"] and all(
+            matched[0][1][k] == matched[1][1][k] for k in "pl"
+        ):  # said once, not twice
             matched = [("sits_rules", matched[0][1] | {"r": matched[1][1]["h"]})]
         found = [self.say("fact", key, **values) for key, values in matched]
         if not found:

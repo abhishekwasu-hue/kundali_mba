@@ -47,7 +47,7 @@
   closing: {mr: 'शांत उत्तर देणारी तुमची बाजू लोकांच्या लक्षात राहते.', hi: 'शांति से जवाब देने वाला आपका रूप लोगों को याद रहता है।', en: 'People remember you best when you answer calmly.'}
 - id: confidence
   answered_by: null
-  daily: {mr: 'उदाहरणार्थ, बैठकीत चांगली कल्पना असूनही ती न मांडली जाऊ शकते.', hi: 'उदाहरण के लिए, बैठक में अच्छा विचार होते हुए भी वह कहा नहीं जाता।', en: 'For example, a good idea may stay unspoken in a meeting.'}
+  daily: {mr: 'उदाहरणार्थ, बैठकीत चांगली कल्पना असूनही ती मांडायची राहून जाऊ शकते.', hi: 'उदाहरण के लिए, बैठक में अच्छा विचार होते हुए भी वह कहा नहीं जाता।', en: 'For example, a good idea may stay unspoken in a meeting.'}
   reduces: {mr: 'यामुळे तुमच्या कामाची दखल घेतली जाण्यास उशीर होऊ शकतो.', hi: 'इससे आपके काम को पहचान मिलने में देर हो सकती है।', en: 'This can delay the recognition your work deserves.'}
   actions:
     - {mr: 'बोलण्याआधी तुमचे मुद्दे लिहून तयार ठेवा.', hi: 'बोलने से पहले अपने मुद्दे लिखकर तैयार रखें।', en: 'You can write your points down before you have to speak.'}

@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `e9eeb2a8a77c`
+hash `ba55a1a1d812`
 
 ```text
 ad_change.title: {lord} अंतर्दशा {date} से शुरू होती है
@@ -24,6 +24,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -76,7 +77,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_pd_change
 
-hash `9b511d9e6780`
+hash `3a7679b5fea4`
 
 ```text
 pd_change.title: {lord} प्रत्यंतर दशा {date} से शुरू होती है
@@ -94,6 +95,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -146,7 +148,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_slow_ingress
 
-hash `c023de9ec83b`
+hash `29060150fdec`
 
 ```text
 slow_ingress.title: {lord} का राशि परिवर्तन: {date} से {sign} राशि
@@ -165,6 +167,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -217,7 +220,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_natal_hit
 
-hash `626c1cb8d742`
+hash `e3cd35a2285c`
 
 ```text
 natal_hit.title: {lord} आपके जन्म बिंदु से {date} के आसपास गुज़रता है
@@ -237,6 +240,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -289,7 +293,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_sade_sati_phase
 
-hash `fd87d5d36040`
+hash `883a686d0613`
 
 ```text
 sade_sati_phase.title: साढ़ेसाती का चरण {date} से बदलता है
@@ -311,6 +315,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -363,7 +368,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_ashtama_shani
 
-hash `5bbcb6ffa5fb`
+hash `5faa9d06a055`
 
 ```text
 ashtama_shani.title: अष्टम शनि का समय {date} से बदलता है
@@ -382,6 +387,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -434,7 +440,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_station
 
-hash `42ee96055be1`
+hash `bf5e1bcd9934`
 
 ```text
 station.title_retrograde: {lord} {date} से वक्री होता है
@@ -454,6 +460,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -506,7 +513,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_birthday
 
-hash `dfe3bb66b4a7`
+hash `0975f4e88c52`
 
 ```text
 birthday.title: आपके नए ज्योतिषीय वर्ष की झलक
@@ -528,6 +535,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं
@@ -580,7 +588,7 @@ disclaimer: आत्मचिंतन और कर्म के लिए म
 
 ## update_monthly_digest
 
-hash `acbbbd72f221`
+hash `1dcc2c7585bc`
 
 ```text
 monthly_digest.title: {month} महीने का आपका सार
@@ -601,6 +609,7 @@ shared.topic_none: रोज़ की योजना और ज़िम्म
 shared.and: और
 shared.more: इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।
 shared.moon_note: जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।
+shared.date_note: जन्म समय अनुमानित होने से यह तारीख कुछ सप्ताह आगे-पीछे हो सकती है।
 shared.link: पूरी जानकारी यहाँ पढ़ें: {link}
 shared.fact: आपकी जन्मकुंडली में {planet} {placed} {house}वें भाव में है, जिसमें {theme} आते हैं, {second}।
 shared.also_rules: और इसके पास {houses}वें भाव का स्वामित्व भी है, जिसमें {themes} आते हैं

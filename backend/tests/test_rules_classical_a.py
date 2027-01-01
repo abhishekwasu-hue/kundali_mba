@@ -36,7 +36,8 @@ def test_nakshatra_and_avastha_complete():
 
 def test_jaimini_complete():
     got = Counter(r["when"]["point"] for r in load("jaimini"))
-    points = ["karakamsha_sign", "arudha_house", "upapada_house", "a7_house", "a10_house"]
+    points = ["karakamsha_sign", "arudha_house", "upapada_house", "a10_house"]
+    assert got["a7_house"] == 0  # BPHS 29.30-37 reads A7 from the Arudha Lagna (B261): see c.career.arudha.a7_from_al
     assert {p: got[p] for p in points} == dict.fromkeys(points, 12)
     for point in ["amatyakaraka", "darakaraka"]:
         values = [r["when"]["value"] for r in load("jaimini") if r["when"]["point"] == point]

@@ -40,7 +40,7 @@
     - गायी, घोडे किंवा घरचे प्राणी यांची देखभाल तुम्हाला आनंद आणि आधार देऊ शकते.
     hi:
     - आपको पालतू जानवरों और पशुधन के साथ से संतोष मिल सकता है।
-    - चौपाया जानवरों से आपका नाता सुख देने वाला हो सकता है।
+    - चौपाये जानवरों से आपका नाता सुख देने वाला हो सकता है।
     - गाय, घोड़े या घरेलू जानवरों की देखभाल आपको खुशी और सहारा दे सकती है।
     en:
     - You can draw real contentment from the company of animals and from livestock.
@@ -200,30 +200,30 @@
   rule_ids:
   - jm.karakamsha_sign.8
   topic: safety
-  meaning_en: Be mindful of snakes and reptiles, and of the mother's health.
+  meaning_en: Steady care in unfamiliar places serves you well.
   alt:
     mr:
-    - साप-सरपटणारे प्राणी आणि आईचे आरोग्य या बाबतीत तुम्ही जागरूक राहावे.
-    - तुमच्या आईच्या तब्येतीची नियमित विचारपूस करा आणि झाडाझुडपांत सावधपणे वावरा.
-    - आईला वेळ देणे आणि अंधाऱ्या ठिकाणी पाय टाकताना काळजी घेणे तुमच्यासाठी हिताचे आहे.
+    - अनोळखी जागी सावध आणि शांत राहण्याची सवय तुमच्या उपयोगी पडते.
+    - नवीन ठिकाणी घाई न करता आधी आजूबाजूचा अंदाज घेणे तुमच्यासाठी हिताचे आहे.
+    - अंधाऱ्या किंवा नवख्या जागी पाऊल जपून टाकण्याची सवय तुम्हाला साथ देते.
     hi:
-    - साँप जैसे रेंगने वाले जीवों और माँ की सेहत के बारे में आप जागरूक रहें।
-    - अपनी माँ की तबीयत का नियमित हाल लें और झाड़ियों में सावधानी से चलें।
-    - माँ को समय देना और अंधेरी जगह पर कदम सँभालकर रखना आपके लिए हितकर है।
+    - अनजान जगह पर सजग और शांत रहने की आदत आपके काम आती है।
+    - नई जगह पर जल्दबाज़ी किए बिना पहले आसपास को समझ लेना आपके लिए हितकर है।
+    - अंधेरी या अपरिचित जगह पर कदम सँभालकर रखने की आदत आपका साथ देती है।
     en:
-    - Stay mindful of snakes and other reptiles, and attentive to your mother's health.
-    - Check on your mother's wellbeing regularly, and tread carefully through bushes and tall grass.
-    - Time given to your mother and care over your step in dark places both stand you in good stead.
+    - A habit of staying alert and calm in unfamiliar places serves you well.
+    - In a new place it helps you to look around first rather than rush in.
+    - Careful steps in dark or unknown places are a habit that stands by you.
   actions:
     mr:
     - रात्री बाहेर पडताना विजेरी आणि पायभर बूट वापरा.
-    - आईची आरोग्य तपासणी ठरलेल्या वेळी करून घेण्यास मदत करा.
+    - नवीन ठिकाणी जाण्यापूर्वी तिथली माहिती घ्या.
     hi:
     - रात में बाहर निकलते समय टॉर्च और पूरे जूते इस्तेमाल करें।
-    - माँ की सेहत की जाँच तय समय पर करवाने में मदद करें।
+    - नई जगह जाने से पहले वहाँ की जानकारी लें।
     en:
     - Carry a torch and wear covered boots when walking outdoors at night.
-    - Help your mother keep her routine health check-ups.
+    - Find out about a new place before you go there.
 - key: jm.karakamsha_sign.9
   rule_ids:
   - jm.karakamsha_sign.9

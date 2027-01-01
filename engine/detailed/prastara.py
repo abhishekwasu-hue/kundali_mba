@@ -3,14 +3,15 @@
 Contributors are the seven planets and the lagna. ch. 67 trikona shodhana: the least of the three signs of a trine is
 taken from each (nothing if one of them is zero). ch. 68 ekadhipatya shodhana on the two signs of one lord, occupied
 meaning by one of the seven planets: nothing if either is zero or both are occupied; both empty: both get the smaller,
-equal ones become zero; one occupied: the empty one keeps only its excess over the occupied one (v. 1-5 as written),
-otherwise zero. ch. 69 pinda with the Rasimana and Grahamana multipliers of the chapter's two charts.
+equal ones become zero; one occupied: a larger empty one is made equal to the occupied one (the Sanskrit of v. 3-5 and
+Phaladeepika ch. 24), otherwise zero. ch. 69 pinda with the Rasimana and Grahamana multipliers; Virgo 5, as in the
+Sanskrit.
 """
 
 from engine.constants import ASHTAKAVARGA, SEVEN
 
 CONTRIBUTORS = SEVEN + ["lagna"]
-RASI_MULTIPLIER = (7, 10, 8, 4, 10, 6, 7, 8, 9, 5, 11, 12)
+RASI_MULTIPLIER = (7, 10, 8, 4, 10, 5, 7, 8, 9, 5, 11, 12)
 GRAHA_MULTIPLIER = {"sun": 5, "moon": 5, "mars": 8, "mercury": 5, "jupiter": 10, "venus": 7, "saturn": 5}
 OWNED_PAIRS = ((0, 7), (1, 6), (2, 5), (8, 11), (9, 10))  # Mars, Venus, Mercury, Jupiter, Saturn
 
@@ -53,7 +54,7 @@ def ekadhipatya(bindus: list[int], occupied: set[int]) -> list[int]:
             out[a] = out[b] = 0 if x == y else min(x, y)
             continue
         full, empty = (a, b) if a in occupied else (b, a)
-        out[empty] = max(bindus[empty] - bindus[full], 0)
+        out[empty] = bindus[full] if bindus[empty] > bindus[full] else 0
     return out
 
 

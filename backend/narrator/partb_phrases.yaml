@@ -123,7 +123,7 @@ summary:
   no_window: {mr: "पुढील पाच वर्षांत वेगळा ठळक अनुकूल टप्पा नोंदलेला नाही; महिन्यांची योजना पाहा.", hi: "अगले पाँच वर्षों में कोई अलग खास अनुकूल दौर दर्ज नहीं है; महीनेवार योजना देखें।", en: "No separate favourable stretch stands out in the next five years; see the month plan."}
   saturn_on: {mr: "{name} सध्या सुरू आहे ({start} ते {end}).", hi: "{name} अभी चल रही है ({start} से {end})।", en: "{name} is running now, from {start} to {end}."}
   saturn_off: {mr: "अहवालाच्या तारखेला साडेसाती किंवा अष्टम शनी सुरू नाही.", hi: "रिपोर्ट की तारीख पर साढ़ेसाती या अष्टम शनि नहीं चल रहा है।", en: "Neither Sade Sati nor Ashtama Shani is running on the report date."}
-  saturn_gap: {mr: "{name} याच्या काळात ({start} ते {end}) अहवालाच्या तारखेला खंड आहे; तो काळ {back} पासून पुन्हा सुरू होतो.", hi: "{name} की अवधि ({start} से {end}) में रिपोर्ट की तारीख पर अंतराल है; यह {back} से फिर शुरू होती है।", en: "The {name} period ({start} to {end}) is in a break on the report date; it resumes on {back}."}
+  saturn_gap: {mr: "{name}: {start} ते {end} या कालावधीत अहवालाच्या तारखेला खंड आहे; हा काळ {back} पासून पुन्हा सुरू होतो.", hi: "{name} की अवधि ({start} से {end}) में रिपोर्ट की तारीख पर अंतराल है; यह {back} से फिर शुरू होती है।", en: "The {name} period ({start} to {end}) is in a break on the report date; it resumes on {back}."}
   actions_head: {mr: "तीन कृती", hi: "तीन काम", en: "Three things to do"}
   confirm: {mr: "जन्मदाखला किंवा रुग्णालयातील नोंद पाहून जन्मवेळ एकदा पडताळा.", hi: "जन्म प्रमाणपत्र या अस्पताल के रिकॉर्ड से जन्म समय एक बार जाँच लें।", en: "Check your birth time once against a birth record."}
   action:
@@ -261,7 +261,7 @@ remedies:
   daan: {mr: "इच्छा असल्यास तुम्ही {day}ी गरजूंना {grain} देऊ शकता.", hi: "{day} को ज़रूरतमंद को {grain} दे सकते हैं।", en: "On {day} you may give {grain} to someone in need."}
   seva: {mr: "सेवा म्हणून {seva}.", hi: "सेवा के रूप में {seva}।", en: "As service, {seva}."}
   routine: {mr: "या साधनेसोबत तुम्ही हा सरावही ठेवू शकता: {routine}.", hi: "साथ ही {routine}।", en: "Alongside this, {routine}."}
-  fast: {mr: "इच्छा असल्यास {day}ी हलका उपवास ऐच्छिक आहे.", hi: "इच्छा हो तो {day} को हल्का उपवास वैकल्पिक है।", en: "A light fast on {day} is optional, if you wish."}
+  fast: {mr: "इच्छा असल्यास {day}ी हलका उपवास करता येतो.", hi: "इच्छा हो तो {day} को हल्का उपवास रखा जा सकता है।", en: "A light fast on {day} is optional, if you wish."}
   fast_note: {mr: "उपवास फक्त तब्येत अनुमती देत असेल तरच करा; मुले, गर्भवती महिला आणि औषधे सुरू असलेल्यांनी डॉक्टरांच्या सल्ल्याशिवाय करू नये.", hi: "उपवास तभी रखें जब सेहत अनुमति दे; बच्चे, गर्भवती महिलाएँ और दवा ले रहे लोग डॉक्टर की सलाह के बिना न रखें।", en: "Fast only if your health allows; children, pregnant women and anyone on medication should not fast without a doctor's advice."}
   footer: {mr: "ही पारंपरिक साधना चिंतन आणि शिस्तीसाठी आहे. ती ऐच्छिक आहे आणि तिच्यातून कोणत्याही फलाचे आश्वासन नाही. ती वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ल्याची जागा घेत नाही.", hi: "ये पारंपरिक साधनाएँ चिंतन और अनुशासन के लिए हैं। ये वैकल्पिक हैं और किसी फल का वादा नहीं करतीं। ये चिकित्सा, कानूनी या आर्थिक सलाह का विकल्प नहीं हैं।", en: "These are traditional practices for reflection and discipline. They are optional and promise no result. They do not replace medical, legal or financial advice."}
   day:
@@ -321,7 +321,7 @@ remedies:
       mantra: "ॐ राहवे नमः"
       stotra: {mr: "दुर्गा स्तोत्र", hi: "दुर्गा स्तोत्र", en: "a Durga stotra"}
       grain: {mr: "उडीद", hi: "उड़द", en: "black gram"}
-      seva: {mr: "समाजाच्या काठावर राहणाऱ्यांना मदत करा", hi: "हाशिए पर रहने वालों की मदद करें", en: "help people on the margins"}
+      seva: {mr: "समाजातील वंचित लोकांना मदत करा", hi: "हाशिए पर रहने वालों की मदद करें", en: "help people on the margins"}
       routine: {mr: "दररोज काही वेळ शांत बसून दिवसाची आखणी करा", hi: "रोज़ कुछ देर शांत बैठकर दिन की रूपरेखा बनाएँ", en: "sit quietly for a while and plan your day"}
     ketu:
       mantra: "ॐ केतवे नमः"
@@ -349,7 +349,7 @@ glossary:
   yoni: {mr: "योनी: नक्षत्राशी जोडलेले प्रतीकात्मक प्राणीचिन्ह.", hi: "योनि: नक्षत्र से जुड़ा प्रतीकात्मक पशु चिह्न।", en: "Yoni: a symbolic animal tied to the nakshatra."}
   gana: {mr: "गण: नक्षत्राचा स्वभावगट.", hi: "गण: नक्षत्र का स्वभाव वर्ग।", en: "Gana: a temperament group of the nakshatra."}
   nadi: {mr: "नाडी: गुणमिलनातील नक्षत्रांचा तीन भागांतील गट.", hi: "नाड़ी: गुण मिलान में नक्षत्रों का तीन भागों वाला वर्ग।", en: "Nadi: one of three groups of nakshatras used in matching."}
-  paya: {mr: "पाया: जन्मावेळच्या चंद्रस्थानावरून ठरणारे धातुनाम.", hi: "पाया: जन्म के समय चंद्र के भाव से तय धातु नाम।", en: "Paya: a metal name set by the house of the Moon at birth."}
+  paya: {mr: "पाया: जन्माच्या वेळच्या चंद्रस्थानावरून ठरणारे धातुनाम.", hi: "पाया: जन्म के समय चंद्र के भाव से तय धातु नाम।", en: "Paya: a metal name set by the house of the Moon at birth."}
   lord: {mr: "स्वामी: एखाद्या राशीवर किंवा नक्षत्रावर अधिकार असलेला ग्रह.", hi: "स्वामी: किसी राशि या नक्षत्र का अधिपति ग्रह।", en: "Lord: the planet that rules a sign or nakshatra."}
   mahadasha: {mr: "महादशा: एका ग्रहाचा अनेक वर्षांचा मोठा काळ.", hi: "महादशा: किसी ग्रह की कई वर्षों की बड़ी अवधि।", en: "Mahadasha: a long period of years ruled by one planet."}
   antardasha: {mr: "अंतर्दशा: महादशेच्या आतील लहान काळ.", hi: "अंतर्दशा: महादशा के भीतर की छोटी अवधि।", en: "Antardasha: a shorter period inside a Mahadasha."}

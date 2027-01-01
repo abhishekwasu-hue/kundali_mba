@@ -140,11 +140,11 @@
   action: *id003
   source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.03.c
-  when: {house: 3, lord_in: 3}
+  when: {house: 3, lord_in: 3, lord_with: mars}
   polarity: good
   themes: [effort]
   part: null
-  text: {mr: पराक्रमेश स्वस्थानात असल्याने पुढाकाराला आधार मिळतो., hi: तृतीयेश के स्वभाव में होने से पहल को सहारा मिलता है।, en: The 3rd lord in its own house supports initiative and the good results of this house.}
+  text: {mr: 'पराक्रमेश मंगळासह स्वस्थानात असल्याने पुढाकाराला आधार मिळतो.', hi: 'तृतीयेश के मंगल के साथ अपने भाव में होने से पहल को सहारा मिलता है।', en: 'The 3rd lord in its own house with Mars supports initiative and the good results of this house.'}
   action: *id003
   source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '2', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.03.d
@@ -164,7 +164,7 @@
   part: null
   text: {mr: तृतीय स्थानात पापग्रह असल्याने भावंडांच्या बाबतीत संयम ठेवावा., hi: तीसरे भाव में पाप ग्रह से भाई-बहनों के मामलों में धैर्य रखना चाहिए।, en: 'A malefic in the 3rd house asks for patience in sibling matters, even while it gives push.'}
   action: *id003
-  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+  source: {work: BPHS, chapter: 14 (Santhanam translation), verses: '3', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.04.a
   when: {house: 4, lord_in: 4, benefic_aspect: true}
   polarity: good
@@ -268,11 +268,11 @@
   action: *id005
   source: {work: BPHS, chapter: 16 (Santhanam translation), verses: '16', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.05.f
-  when: {house: 5, jupiter_aspect: true}
+  when: {house: 5, all_benefics_aspect: true, lord_strong: true}
   polarity: good
   themes: [children]
   part: null
-  text: {mr: 'पंचमावर गुरू, शुक्र किंवा बुधाची दृष्टी सर्जनशील आणि कौटुंबिक जीवनाला पोषक आहे.', hi: 'पंचम पर गुरु, शुक्र या बुध की दृष्टि रचनात्मक और पारिवारिक जीवन के लिए पोषक है।', en: 'Aspects from Jupiter, Venus or Mercury on the 5th support a fruitful creative and family life.'}
+  text: {mr: 'पंचमेश बलवान असून पंचमावर गुरू, शुक्र आणि बुधाची दृष्टी आहे; हे सर्जनशील आणि कौटुंबिक जीवनाला पोषक आहे.', hi: 'पंचमेश बलवान है और पंचम पर गुरु, शुक्र और बुध की दृष्टि है; यह रचनात्मक और पारिवारिक जीवन के लिए पोषक है।', en: 'A strong 5th lord with aspects from Jupiter, Venus and Mercury on the 5th supports a fruitful creative and family life.'}
   action: *id005
   source: {work: BPHS, chapter: 16 (Santhanam translation), verses: '12', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.06.a
@@ -335,11 +335,12 @@
   when:
     house: 7
     benefic_in: true
+    lord1_in: 7
     lord_dignity: [exalted]
   polarity: good
   themes: [partnership]
   part: null
-  text: {mr: उच्च सप्तमेश आणि स्थानात शुभ ग्रह असल्याने गुणी जोडीदार व कुटुंबवृद्धीला आधार मिळतो., hi: उच्च सप्तमेश और भाव में शुभ ग्रह से गुणी जीवनसाथी और परिवार-वृद्धि को सहारा मिलता है।, en: An exalted 7th lord with a benefic in the house supports a virtuous partner and family growth.}
+  text: {mr: 'उच्च सप्तमेश आणि सप्तमात लग्नेशासह शुभ ग्रह असल्याने गुणी जोडीदार व कुटुंबवृद्धीला आधार मिळतो.', hi: 'उच्च सप्तमेश और सप्तम में लग्नेश के साथ शुभ ग्रह होने से गुणी जीवनसाथी और परिवार-वृद्धि को सहारा मिलता है।', en: 'An exalted 7th lord, with the lagna lord and a benefic in the house, supports a virtuous partner and family growth.'}
   action: *id006
   source: {work: BPHS, chapter: 18 (Santhanam translation), verses: 14-15, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.09.a
@@ -362,14 +363,15 @@
   when:
     house: 9
     lord_group: [kendra]
+    lord_aspected_by: jupiter
   polarity: good
   themes: [fortune]
   part: null
-  text: {mr: भाग्येश केंद्रात असल्याने वडील आणि गुरुजनांचा आधार मिळतो., hi: भाग्येश के केंद्र में होने से पिता और गुरुजनों का सहारा मिलता है।, en: The 9th lord in an angle supports your father's standing and help from teachers.}
+  text: {mr: 'भाग्येश केंद्रात असून त्यावर गुरूची दृष्टी असल्याने वडील आणि गुरुजनांचा आधार मिळतो.', hi: 'भाग्येश के केंद्र में होने और उस पर गुरु की दृष्टि होने से पिता और गुरुजनों का सहारा मिलता है।', en: 'The 9th lord in an angle with the aspect of Jupiter supports your father''s standing and help from elders.'}
   action: *id007
-  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: 6-7, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+  source: {work: BPHS, chapter: 20 (Santhanam translation), verses: '6', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.09.d
-  when: {house: 9, lord_in: 10}
+  when: {house: 9, lord_in: 10, lord10_benefic_aspect: true}
   polarity: good
   themes: [fortune]
   part: null
@@ -388,6 +390,7 @@
   when:
     house: 9
     lord_dignity: [debilitated]
+    lords_3_10_weak: true
   polarity: care
   themes: [fortune]
   part: null
@@ -423,11 +426,11 @@
   action: *id008
   source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.10.d
-  when: {house: 10, malefic_in: true}
+  when: {house: 10, malefic_in: true, malefic_in_11: true}
   polarity: care
   themes: [career]
   part: null
-  text: {mr: कर्मस्थानात पापग्रह असल्याने कामाचा मार्ग स्वच्छ ठेवावा आणि आपल्या लोकांचा आदर करावा., hi: कर्म भाव में पाप ग्रह से काम का तरीका साफ़ रखें और अपनों का सम्मान करें।, en: A malefic in the 10th asks you to keep your methods clean and your people respected.}
+  text: {mr: 'दशम आणि एकादश दोन्ही स्थानांत पापग्रह असल्याने कामाचा मार्ग स्वच्छ ठेवावा आणि आपल्या लोकांचा आदर करावा.', hi: 'दशम और एकादश दोनों भावों में पाप ग्रह होने से काम का तरीका साफ़ रखें और अपनों का सम्मान करें।', en: 'Malefics in both the 10th and the 11th ask you to keep your methods clean and your people respected.'}
   action: *id008
   source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '5', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.10.e
@@ -442,11 +445,11 @@
   action: *id008
   source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '14', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.10.f
-  when: {house: 10, lord_in: 8}
+  when: {house: 10, lord_in: 8, lord_with: rahu}
   polarity: care
   themes: [career]
   part: null
-  text: {mr: कर्मेश अष्टमात असल्याने करिअरच्या वळणांवर संयमी आणि नीतिमत्तेचे निर्णय घ्या., hi: कर्मेश के अष्टम में होने से करियर के मोड़ पर धैर्य और नीति से निर्णय लें।, en: 'The 10th lord in the 8th asks for patient, ethical choices in career turns.'}
+  text: {mr: 'कर्मेश राहूसह अष्टमात असल्याने करिअरच्या वळणांवर संयमी आणि नीतिमत्तेचे निर्णय घ्या.', hi: 'कर्मेश के राहु के साथ अष्टम में होने से करियर के मोड़ पर धैर्य और नीति से निर्णय लें।', en: 'The 10th lord in the 8th with Rahu asks for patient, ethical choices in career turns.'}
   action: *id008
   source: {work: BPHS, chapter: 21 (Santhanam translation), verses: '6', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: hr.11.a

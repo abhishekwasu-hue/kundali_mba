@@ -50,6 +50,7 @@ class KindRule(NamedTuple):
     tithis: frozenset[int] | None = None  # only these tithis (1-30)
     avoid_sun_signs: frozenset[int] = frozenset()  # 0 = Aries
     open_months: frozenset[str] = frozenset()  # months that Chaturmas does not close
+    combustion_allowed: bool = False  # Guru or Shukra may be combust
 
 
 _FIXED = "rohini uttara_phalguni uttara_ashadha uttara_bhadrapada"
@@ -140,7 +141,12 @@ def _building() -> dict[str, KindRule]:
         raise ValueError(f"{BUILDING_DATA}: unexpected same_as")
     entry = _with_months("griha_pravesh")
     extra = frozenset(kinds["griha_pravesh_renovation"]["extra_months"])
-    renovation = entry._replace(open_months=extra, months=entry.months | extra if entry.months else None)
+    renovation = entry._replace(
+        nakshatras=entry.nakshatras | frozenset(kinds["griha_pravesh_renovation"]["extra_nakshatras"]),
+        open_months=extra,
+        months=entry.months | extra if entry.months else None,
+        combustion_allowed=kinds["griha_pravesh_renovation"]["combustion_allowed"],
+    )
     return {"bhoomi_puja": first, "door_fixing": first, "griha_pravesh_renovation": renovation}
 
 
@@ -225,7 +231,7 @@ def day_blocks(kind: Kind | BuildingKind, p: DayPanchang, settings: EngineSettin
     tithi = next(t for t in months if t.start <= jd < t.end)
     month = MONTHS[tithi.month]
     if rule.seasonal:
-        for planet in ("jupiter", "venus"):
+        for planet in () if rule.combustion_allowed else ("jupiter", "venus"):
             body = eph.position(jd, planet, settings.ayanamsa)
             if is_combust(planet, body.longitude, sun, body.speed < 0):
                 out.append("guru_shukra_asta")

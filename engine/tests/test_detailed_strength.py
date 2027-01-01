@@ -120,7 +120,7 @@ def test_reductions_by_hand():
     # pair (Aries, Scorpio): both empty, unequal; (Taurus, Libra): both occupied; (Gemini, Virgo): one occupied,
     # the empty larger; (Sagittarius, Pisces): both empty, equal; (Capricorn, Aquarius): one is zero
     row = [5, 3, 2, 1, 1, 6, 4, 3, 2, 0, 5, 2]
-    assert prastara.ekadhipatya(row, {1, 6, 2}) == [3, 3, 2, 1, 1, 4, 4, 3, 0, 0, 5, 0]
+    assert prastara.ekadhipatya(row, {1, 6, 2}) == [3, 3, 2, 1, 1, 2, 4, 3, 0, 0, 5, 0]
     assert prastara.ekadhipatya(row, {5})[2] == 0  # the empty smaller beside an occupied larger
 
 

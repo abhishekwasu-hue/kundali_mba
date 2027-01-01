@@ -38,6 +38,7 @@ def test_questions_answers_and_idempotence(client):  # noqa: F811
     body = {"answers": {first: True, second: False}}
     once = client.put(f"{url}/past-periods", json=body, headers=me)
     assert once.status_code == 200 and once.json()["answered"] == 2
+    assert once.json()["ranking"] == []  # too few answers for a list of birth times (B322)
     assert client.put(f"{url}/past-periods", json=body, headers=me).json() == once.json()
     taken_back = client.put(f"{url}/past-periods", json={"answers": {first: None}}, headers=me).json()
     assert taken_back["answered"] == 1 and len(rows()) == 1

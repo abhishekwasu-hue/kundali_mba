@@ -63,7 +63,8 @@ import 'app_localizations_mr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,7 +72,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,13 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi'), Locale('mr')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('hi'),
+    Locale('mr'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -6622,7 +6629,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'The counts above include the Ayadi checks: favourable {favourable}, neutral {neutral}, needs attention {attention}.'**
-  String vastuRptAyadiCounts(String favourable, String neutral, String attention);
+  String vastuRptAyadiCounts(
+    String favourable,
+    String neutral,
+    String attention,
+  );
 
   /// No description provided for @vastuRptAyadiLook.
   ///
@@ -9273,7 +9284,7 @@ abstract class AppLocalizations {
   /// No description provided for @pastQuestion.
   ///
   /// In en, this message translates to:
-  /// **'The chart points to a notable development in this period in: {topics}. Did it happen?'**
+  /// **'The chart points to something notable in this period in one of these: {topics}. Did anything like that happen?'**
   String pastQuestion(String topics);
 
   /// No description provided for @pastTitle.
@@ -13758,6 +13769,18 @@ abstract class AppLocalizations {
   /// **'This year has an extra (Adhika) month. The day is kept in the regular (Nija) month.'**
   String get p17Note_adhik_month;
 
+  /// No description provided for @p17Note_adhik_kept.
+  ///
+  /// In en, this message translates to:
+  /// **'This year has an extra (Adhika) month. By the Dharmasindhu this day is kept in the extra month itself.'**
+  String get p17Note_adhik_kept;
+
+  /// No description provided for @p17Note_sarva_pitru_tithi.
+  ///
+  /// In en, this message translates to:
+  /// **'For a Purnima or Chaturdashi tithi the Pitru Paksha day is kept on Sarva Pitru Amavasya. If your family\'s custom differs, please follow it.'**
+  String get p17Note_sarva_pitru_tithi;
+
   /// No description provided for @p17Note_kshaya_month.
   ///
   /// In en, this message translates to:
@@ -14497,7 +14520,8 @@ abstract class AppLocalizations {
   String get signInAgain;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -14506,7 +14530,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hi', 'mr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi', 'mr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

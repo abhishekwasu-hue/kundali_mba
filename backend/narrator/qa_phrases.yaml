@@ -76,7 +76,7 @@ verdict:
     prepare: {mr: "आधी कागदपत्रे, कौशल्य आणि निधी तयार ठेवा.", hi: "पहले कागज़ात, कौशल और धन तैयार रखें।", en: "Keep papers, skills and funds ready first."}
     needs: {mr: "कागदपत्रे, कौशल्य आणि पुरेसा निधी", hi: "कागज़ात, कौशल और पर्याप्त धन", en: "papers, skills and enough funds"}
   children:
-    supported: {mr: "मुलांविषयीच्या गोष्टींना तुमच्या कुंडलीचा आधार आहे.", hi: "बच्चों से जुड़ी बातों को आपकी कुंडली का आधार है।", en: "Your chart is supportive for matters of children."}
+    supported: {mr: "मुलांविषयीच्या गोष्टींना तुमच्या कुंडलीचा आधार आहे; गर्भधारणेच्या प्रश्नांसाठी डॉक्टरांचा सल्ला घ्या.", hi: "बच्चों से जुड़ी बातों को आपकी कुंडली का आधार है; गर्भधारण से जुड़े प्रश्नों के लिए डॉक्टर की सलाह लें।", en: "Your chart is supportive for matters of children; for questions of conception, please ask a doctor."}
     conditions: {mr: "या बाबतीत संयम आणि काळजी उपयोगी पडेल; लक्षात ठेवा: {needs}.", hi: "इस मामले में धैर्य और ध्यान काम आएगा: {needs}।", en: "This area rewards patience and care: {needs}."}
     prepare: {mr: "या बाबतीत संयम ठेवा; कुटुंब नियोजनाच्या प्रश्नांसाठी डॉक्टरांचा सल्ला घ्या.", hi: "इस मामले में धैर्य रखें; परिवार नियोजन के प्रश्नों के लिए डॉक्टर से सलाह लें।", en: "Give this area patience, and consult a doctor for family planning questions."}
     needs: {mr: "रोजचा वेळ आणि शांत संवाद", hi: "रोज़ का समय और शांत बातचीत", en: "daily time and calm talk"}

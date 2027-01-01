@@ -7,7 +7,7 @@
     hi: ['अब आप कितने टिककर काम करते हैं, उसी से आपकी साख और कमाई तय होगी।', 'आपका नाम और आमदनी अभी सबकी नज़र में हैं, इसलिए अच्छे-बुरे दिन में व्यवहार एक-सा रखें।', 'आपको पहचान मिल सकती है, बशर्ते दूसरों के सामने आपका संयम बना रहे।']
     en: ['You will be judged now by how steadily you behave, and your pay and name follow that.', 'Your own reputation and income take centre stage, so act the same on good and bad days.', 'Recognition is within reach for you, provided your conduct stays measured while others watch.']
   actions:
-    mr: [वरिष्ठांच्या लक्षात यावी अशी दोन सवय निवडा आणि महिनाभर न चुकता पाळा.]
+    mr: [वरिष्ठांच्या लक्षात याव्यात अशा दोन सवयी निवडा आणि महिनाभर न चुकता पाळा.]
     hi: ['दो ऐसी आदतें चुनें जो आपके वरिष्ठ देखें, और एक महीने तक बिना चूके निभाएँ।']
     en: [Choose two habits you want seniors to notice and keep them without a break for a month.]
 - key: ad.sun.sun.2
@@ -267,7 +267,7 @@
   topic: work
   meaning_en: Property, income from several sources and a wider reputation can build up through patient management.
   alt:
-    mr: ['धीराने व्यवस्थापन केल्यास मालमत्ता, अनेक उत्पन्नस्रोत आणि मोठे नाव तुम्ही कमावू शकता.', काळजीपूर्वक सांभाळून थांबलात तर एकापेक्षा जास्त मार्गांनी पैसा येऊ शकतो., 'शांत आणि दूरच्या नियोजनाने संपत्ती वाढते, तशी तुमची कीर्तीही पसरते.']
+    mr: ['धीराने व्यवस्थापन केल्यास मालमत्ता, अनेक उत्पन्नस्रोत आणि मोठे नाव तुम्ही कमावू शकता.', काळजीपूर्वक सांभाळून थांबलात तर एकापेक्षा जास्त मार्गांनी पैसा येऊ शकतो., 'शांत आणि दूरदृष्टीच्या नियोजनाने संपत्ती वाढते, तशी तुमची कीर्तीही पसरते.']
     hi: ['धैर्य से प्रबंधन करें तो संपत्ति, कई आमदनी के रास्ते और बड़ा नाम बना सकते हैं।', 'सँभलकर चलाएँ और इंतज़ार करें, पैसा एक से ज़्यादा रास्तों से आ सकता है।', 'शांत और लंबी योजना से संपत्ति बढ़ती है, साथ ही आपकी साख भी फैलती है।']
     en: ['Patient management can build you property, several incomes and a wider name.', You may earn from more than one source when you manage carefully and wait., 'Your reputation spreads as your assets grow through calm, long planning.']
   actions:
@@ -1059,7 +1059,7 @@
   topic: authority
   meaning_en: Trouble during foreign travel and friction with government offices are possible, so prepare documents and contingencies.
   alt:
-    mr: ['कागदपत्रे आणि पर्यायी योजना तयार ठेवा, कारण परदेश प्रवास आणि सरकारी कार्यालये त्रास देऊ शकतात.', 'परदेशात किंवा खिडकीवर विलंब होऊ शकतो, म्हणून सर्वांच्या प्रती सोबत ठेवा.', अधिकाऱ्यांशी खटके होतील याची तयारी केलीत तर प्रवासात कमी त्रास होईल.]
+    mr: ['कागदपत्रे आणि पर्यायी योजना तयार ठेवा, कारण परदेश प्रवास आणि सरकारी कार्यालये त्रास देऊ शकतात.', 'परदेशात किंवा सरकारी कार्यालयात विलंब होऊ शकतो, म्हणून सर्व कागदपत्रांच्या प्रती सोबत ठेवा.', अधिकाऱ्यांशी खटके होतील याची तयारी केलीत तर प्रवासात कमी त्रास होईल.]
     hi: ['काग़ज़ और वैकल्पिक योजना तैयार रखें, विदेश यात्रा और सरकारी दफ़्तर परेशान कर सकते हैं।', 'परदेस या काउंटर पर देरी हो सकती है, इसलिए हर चीज़ की प्रति साथ रखें।', अधिकारियों से तकरार की तैयारी रखेंगे तो सफ़र में कम दिक्कत होगी।]
     en: ['Keep documents and backup plans ready, since foreign travel and government offices may bother you.', 'You might hit delays abroad or at counters, so carry copies of everything.', 'Prepare for friction with officials, and your journeys will suffer less.']
   actions:
@@ -1119,7 +1119,7 @@
   topic: courage
   meaning_en: Haste can bring mishaps and friction with officials, so slow down and act with care.
   alt:
-    mr: ['वेग कमी करा, कारण घाईने अपघातासारखे प्रसंग आणि अधिकाऱ्यांशी खटके होऊ शकतात.', काळजीने वागलात आणि राग आवरलात तर तुम्ही सुरक्षित रहाल., 'आता धावपळ अडचणी ओढवते, म्हणून हालचालीपूर्वी दोनदा तपासा.']
+    mr: ['वेग कमी ठेवा; घाई टाळली तर दुखापत आणि अधिकाऱ्यांशी मतभेद दोन्ही टाळता येतात.', काळजीने वागलात आणि राग आवरलात तर तुम्ही सुरक्षित रहाल., 'आता धावपळ अडचणी ओढवते, म्हणून हालचालीपूर्वी दोनदा तपासा.']
     hi: ['रफ़्तार धीमी करें, हड़बड़ी से चोट और अधिकारियों से तकरार हो सकती है।', सावधानी से चलें और ग़ुस्सा क़ाबू रखें तो आप सुरक्षित रहेंगे।, 'जल्दबाज़ी अभी मुसीबत बुलाती है, कदम से पहले दो बार जाँचें।']
     en: ['Slow down, since haste can bring mishaps and friction with officials your way.', You are safer when you act carefully and keep your temper in check., 'Rushing invites trouble now, so double-check before you move.']
   actions:
@@ -1528,7 +1528,7 @@
   meaning_en: Property, gardens or water works and marriage in the family are favoured with this emotional steadiness.
   alt:
     mr: ['मन स्थिर असताना बाग, पाण्याची कामे, मालमत्ता आणि घरातील लग्न अनुकूल असतात.', शांत भावनांच्या आधारावर आता बांधकाम किंवा बागेचे काम सुरू करता येईल., जमीन सुधारण्यासाठी आणि घरी विवाह साजरा करण्यासाठी हा छान काळ आहे.]
-    hi: ['मन टिका हो तो बगीचा, जल-कार्य, संपत्ति और घर की शादी के लिए समय शुभ है।', शांत मन के सहारे अब निर्माण या बाग़वानी शुरू कर सकते हैं।, ज़मीन सँवारने और घर में ब्याह मनाने के लिए यह बढ़िया मौसम है।]
+    hi: ['मन टिका हो तो बगीचा, जल-कार्य, संपत्ति और घर की शादी के लिए समय शुभ है।', शांत मन के सहारे अब निर्माण या बाग़वानी शुरू कर सकते हैं।, ज़मीन सँवारने और घर में विवाह मनाने के लिए यह अच्छा समय है।]
     en: ['Gardens, water works, property and a family wedding are favoured when your mood is steady.', 'You can start building or landscaping now, with calm feelings supporting you.', This is a fine season to improve land and celebrate a marriage at home.]
   actions:
     mr: [बागेचा किंवा बांधकामाचा आराखडा सुरू करण्याची तारीख ठरवा.]
@@ -1735,8 +1735,8 @@
     hi: [पैसे या विवाह की ज़िम्मेदारियाँ शरीर पर दबाव दें तो बोझ बाँटें और जाँच कराएँ।, 'आप अकेले बहुत ढो सकते हैं, काम सौंपें और सेहत देखें।', ज़िम्मेदारी बँटे और डॉक्टर देखे तो शरीर का तनाव घटता है।]
     en: [Share the load and book check-ups while money or marriage duties press on your body., 'You may carry too much alone, so delegate and watch your health.', Bodily strain eases when responsibilities are split and reviewed by a doctor.]
   actions:
-    mr: [पैशाचे एक काम जोडीदाराला द्या आणि चाचणी ठरवा.]
-    hi: [पैसे का एक काम साथी को दें और जाँच तय करें।]
+    mr: [पैशाचे एक काम जोडीदाराकडे सोपवा आणि आरोग्य तपासणीची वेळ ठरवा.]
+    hi: [पैसे का एक काम साथी को सौंपें और सेहत की जाँच का समय तय करें।]
     en: [Hand one money task to your partner and schedule a test.]
 - key: ad.rahu.mercury.1
   rule_ids: [ad.rahu.mercury.1]
@@ -1915,8 +1915,8 @@
     hi: [मज़बूत सहारे से सरकारी प्रोत्साहन और विदेश यात्रा आपकी महत्वाकांक्षा पूरी कर सकती है।, 'परदेस का अवसर या अनुदान मिल सकता है, अपना रिकॉर्ड साफ़ रखें।', 'आपके लक्ष्यों को अभी सहारा है, साफ़ काग़ज़ इसका लाभ दिलाएँगे।']
     en: [Official encouragement and travel abroad can fulfil an ambition with strong support., 'You may get a chance overseas or a grant, so keep your record clean.', 'Your aims are backed now, and clean documents will help you use it.']
   actions:
-    mr: [या हंगामात एक परदेशी नियुक्ती वा अनुदानासाठी अर्ज करा.]
-    hi: [इस मौसम में एक विदेशी नियुक्ति या अनुदान के लिए आवेदन करें।]
+    mr: [या काळात एका परदेशी नियुक्तीसाठी वा अनुदानासाठी अर्ज करा.]
+    hi: [इस समय एक विदेशी नियुक्ति या अनुदान के लिए आवेदन करें।]
     en: [Apply for one foreign posting or grant this season.]
 - key: ad.rahu.sun.6
   rule_ids: [ad.rahu.sun.6, ad.rahu.sun.7]
@@ -1983,7 +1983,7 @@
   topic: comfort
   meaning_en: Fragile reserves or expenses can take a toll on the body now, so keep emergency funds and medical care ready.
   alt:
-    mr: ['आपत्कालीन निधी आणि वैद्यकीय सोय तयार ठेवा, कारण खर्च शरीरावर परिणाम करू शकतो.', 'शिल्लक पातळ होताना दमणूक जाणवेल, म्हणून अनपेक्षितासाठी तयारी करा.', प्रकृती आणि पैशाची गादी एकाच वेळी जपा.]
+    mr: ['आपत्कालीन निधी आणि वैद्यकीय सोय तयार ठेवा, कारण खर्च शरीरावर परिणाम करू शकतो.', 'शिल्लक पातळ होताना दमणूक जाणवेल, म्हणून अनपेक्षितासाठी तयारी करा.', प्रकृती आणि राखीव पैसा दोन्ही एकाच वेळी जपा.]
     hi: ['आपातकालीन कोष और डॉक्टर तक पहुँच का इंतज़ाम रखें, ख़र्च शरीर पर भी असर करता है।', 'बचत पतली होने पर थकान लग सकती है, अनसोचे के लिए तैयार रहें।', सेहत और पैसे का सहारा एक साथ बचाएँ।]
     en: ['Keep an emergency fund and medical care ready, since expenses can wear on your body.', 'You may feel drained as reserves thin, so plan for the unexpected.', Protect your health and a money cushion at the same time.]
   actions:
@@ -2043,8 +2043,8 @@
   topic: prosperity
   meaning_en: A broad phase of expansion can bring respect, a new home, comforts and good fortune for the family.
   alt:
-    mr: ['विस्ताराचा हा काळ मान, नवे घर आणि घरात भाग्य आणू शकतो.', उदार ध्येय ठेवलेत तर सुख आणि प्रतिष्ठा वाढताना दिसेल., 'हा मोठा ऋतू आहे, म्हणून त्याला साजेसे लक्ष्य ठरवा.']
-    hi: ['फैलाव वाला यह दौर आदर, नया घर और परिवार का सौभाग्य ला सकता है।', उदार लक्ष्य रखें तो सुख-साधन और रुतबा बढ़ते दिखेंगे।, 'यह बड़ा मौसम है, इसके लायक लक्ष्य तय करें।']
+    mr: ['विस्ताराचा हा काळ मान, नवे घर आणि घरात भाग्य आणू शकतो.', उदार ध्येय ठेवलेत तर सुख आणि प्रतिष्ठा वाढताना दिसेल., 'हा मोठ्या संधींचा काळ आहे, म्हणून त्याला साजेसे लक्ष्य ठरवा.']
+    hi: ['फैलाव वाला यह दौर आदर, नया घर और परिवार का सौभाग्य ला सकता है।', उदार लक्ष्य रखें तो सुख-साधन और रुतबा बढ़ते दिखेंगे।, 'यह बड़े अवसरों का समय है, इसके लायक लक्ष्य तय करें।']
     en: ['A wide, growing phase can bring you respect, a new home and family good fortune.', You may see comforts and standing expand if you aim generously., 'This is a large season, so set a goal worthy of it.']
   actions:
     mr: [एक उदार ध्येय निवडा आणि दरवर्षी त्याचा आढावा घ्या.]
@@ -2163,7 +2163,7 @@
   topic: business
   meaning_en: Money leaks, aimless travel and loose ends may trouble a scattered phase.
   alt:
-    mr: ['वाया जाणारे कमी करा आणि प्रती ठेवा, कारण विखुरलेपणात पैसा गळतो.', दिशाहीन भटकून लहान तपशील नजरेआड होऊ शकतात., 'वर्गण्या आणि कागद नीट लावा, म्हणजे विचलित काळ कमी महागात पडेल.']
+    mr: ['वाया जाणारे कमी करा आणि प्रती ठेवा, कारण विखुरलेपणात पैसा गळतो.', दिशाहीन भटकून लहान तपशील नजरेआड होऊ शकतात., 'सदस्यत्वे आणि कागदपत्रे नीट लावा, म्हणजे लक्ष विचलित झाले तरी नुकसान कमी होईल.']
     hi: ['फ़िज़ूलख़र्ची घटाएँ और प्रतियाँ रखें, बिखराव में पैसा रिस सकता है।', बेमक़सद भटकते हुए छोटी बातें छूट सकती हैं।, 'सदस्यताएँ और काग़ज़ समेटें, ताकि भटका समय कम महँगा पड़े।']
     en: ['Cut waste and keep copies, as scattered effort can let money leak away.', You may wander without aim and lose track of small details., 'Tidy your subscriptions and documents, so a distracted time costs you less.']
   actions:
@@ -2307,7 +2307,7 @@
   topic: relationships
   meaning_en: Relationship and money pressures can affect your body, so set aside quiet time and consult a doctor when needed.
   alt:
-    mr: [पैसा किंवा प्रेमाचा दबाव शरीरावर येत असेल तर निवांत वेळ काढा आणि गरजेला डॉक्टरांना भेटा., 'नात्याचा ताण शारीरिक होऊ शकतो, म्हणून विश्रांतीला जागा करा.', प्रेम आणि पैसा गुंतले असताना शरीराच्या इशाऱ्यांची निगा घ्या.]
+    mr: [पैसा किंवा प्रेमाचा दबाव शरीरावर येत असेल तर निवांत वेळ काढा आणि गरजेला डॉक्टरांना भेटा., 'नात्याचा ताण शारीरिक होऊ शकतो, म्हणून विश्रांतीला जागा करा.', प्रेम आणि पैसा गुंतले असताना शरीराच्या इशाऱ्यांकडे लक्ष द्या.]
     hi: [पैसे या प्रेम का दबाव शरीर पर पड़े तो सुकून निकालें और ज़रूरत पर डॉक्टर से मिलें।, 'रिश्ते का तनाव शरीर पर उतर सकता है, आराम के लिए जगह बनाएँ।', प्यार और पैसा उलझें तो शरीर के इशारों पर ध्यान दें।]
     en: [Set aside quiet time and consult a doctor when money or love pressures touch your body., 'You may feel the strain of a relationship physically, so make space to rest.', Body signals deserve care when affection and finances are tangled.]
   actions:
@@ -2403,7 +2403,7 @@
   topic: reputation
   meaning_en: Guard your stamina when savings or marriage are in question, and see a doctor if symptoms linger.
   alt:
-    mr: [बचत किंवा विवाहाचा प्रश्न असताना दम जपा आणि टिकणारी लक्षणे दुर्लक्षू नका., पैसा वा जोडीदाराच्या काळजीने थकाल; त्रास टिकल्यास डॉक्टरांकडे जा., 'आता ताकद राखा, कारण न सुटलेले सामायिक प्रश्न प्रकृतीवर भार टाकतात.']
+    mr: [बचत किंवा विवाहाचा प्रश्न असताना धीर ठेवा आणि जास्त दिवस राहणारी लक्षणे दुर्लक्षित करू नका., पैसा वा जोडीदाराच्या काळजीने थकाल; त्रास टिकल्यास डॉक्टरांकडे जा., 'आता ताकद राखा, कारण न सुटलेले सामायिक प्रश्न प्रकृतीवर भार टाकतात.']
     hi: [बचत या विवाह का सवाल हो तो अपना दम बचाएँ और टिके लक्षणों को अनदेखा न करें।, 'पैसे या साथी की चिंता थका सकती है, तकलीफ़ बनी रहे तो डॉक्टर दिखाएँ।', 'अभी ऊर्जा सहेजें, अनसुलझे साझा मामले सेहत पर भारी पड़ते हैं।']
     en: [Guard your stamina and do not ignore lingering symptoms while savings or marriage are in question., 'You may tire from money or partner concerns, so see a doctor if it persists.', 'Conserve your energy now, since unresolved shared matters can weigh on your health.']
   actions:
@@ -3151,7 +3151,7 @@
     hi: [पैसे या साथी की चिंता जोड़ों में उतरे तो धीरे चलें-फिरें और जाँच कराएँ।, 'फ़िक्र अकड़न या दर्द बनकर आ सकती है, अनदेखा न करें।', 'चिंता शरीर में बैठ जाती है, हल्की कसरत और जाँच मदद करती है।']
     en: [Move gently and get checked if worry over money or partner shows up in your joints., 'You may carry anxiety as stiffness or ache, so do not ignore it.', Worry settles in the body now; gentle exercise and a check-up help.]
   actions:
-    mr: [रोज सकाळी अंग ताणा आणि टिकणारी सांधेदुखी डॉक्टरांना सांगा.]
+    mr: [रोज सकाळी हलके ताणाचे व्यायाम करा आणि सांधेदुखी राहिल्यास डॉक्टरांना सांगा.]
     hi: [हर सुबह स्ट्रेच करें और टिका जोड़ों का दर्द डॉक्टर को बताएँ।]
     en: [Stretch each morning and report lasting joint aches to a doctor.]
 - key: ad.mercury.ketu.1
@@ -3183,8 +3183,8 @@
   topic: health
   meaning_en: A fall from a vehicle, scorpion or insect stings, petty quarrels and sorrow can trouble a careless stretch.
   alt:
-    mr: ['हेल्मेट वापरा आणि कीटक तपासा, कारण पडणे, डंख आणि क्षुल्लक भांडणे शक्य आहेत.', 'निष्काळजीपणा होऊ शकतो, म्हणून पाऊल टाकण्याआधी पहा आणि गप्पाटप्पा टाळा.', लक्ष दिल्याने छोट्या दुखापती आणि वाद सहज टळतात.]
-    hi: ['हेलमेट पहनें और कीड़े-मकोड़े देखें, गिरना, डंक और छोटे झगड़े हो सकते हैं।', 'लापरवाही हो सकती है, कदम से पहले देखें और गपशप से बचें।', ध्यान देने से छोटे हादसे और बहस आसानी से टलते हैं।]
+    mr: ['प्रवासात हेल्मेट वापरा, कीटकांपासून नेहमीची काळजी घ्या आणि किरकोळ वाद टाळा.', 'निष्काळजीपणा होऊ शकतो, म्हणून पाऊल टाकण्याआधी पहा आणि गप्पाटप्पा टाळा.', लक्ष दिल्याने छोट्या दुखापती आणि वाद सहज टळतात.]
+    hi: ['सफ़र में हेलमेट पहनें, कीड़े-मकोड़ों से सामान्य सावधानी रखें और छोटे झगड़े टालें।', 'लापरवाही हो सकती है, कदम से पहले देखें और गपशप से बचें।', ध्यान देने से छोटे हादसे और बहस आसानी से टलते हैं।]
     en: ['Wear a helmet and check for insects, as falls, stings and petty quarrels are possible.', 'You may get careless, so look before you step and avoid gossip.', Small mishaps and arguments are best prevented by paying attention.]
   actions:
     mr: ['बूट आणि कोपरे तपासा, आणि इतरांविषयी निरर्थक बोलणे टाळा.']
@@ -3435,7 +3435,7 @@
   topic: courage
   meaning_en: The middle turns comfortable and profitable, a good window for important work.
   alt:
-    mr: [मधला भाग आरामाचा आणि नफ्याचा ठरतो; महत्त्वाच्या कामासाठी चांगली खिडकी., 'सर्वात सोपी धाव मधेच येते, म्हणून मुख्य कामे तेव्हा ठेवा.', खडतर सुरुवात आणि शेवट यांच्या मधे सुख व कमाई उंचावते.]
+    mr: [मधला भाग आरामाचा आणि नफ्याचा ठरतो; महत्त्वाच्या कामासाठी ही चांगली संधी आहे., 'सर्वात सोपी धाव मधेच येते, म्हणून मुख्य कामे तेव्हा ठेवा.', खडतर सुरुवात आणि शेवट यांच्या मधे सुख व कमाई उंचावते.]
     hi: ['बीच का हिस्सा आरामदेह और फ़ायदेमंद रहता है, अहम काम का अच्छा मौका।', 'सबसे आसान दौर बीच में आता है, मुख्य काम तभी रखें।', कठिन शुरुआत और अंत के बीच सुख और कमाई ऊँचाई पर होती है।]
     en: ['The middle part turns comfortable and profitable, a good window for important work.', 'You get your easiest run midway, so place key tasks there.', Comfort and earnings peak between the rough start and the close.]
   actions:
@@ -4243,7 +4243,7 @@
     hi: [पैसे या विवाह से बेचैनी हो तो कोमल आदतें और डॉक्टर की सलाह साथ रखें।, 'साझा बातों से शारीरिक असहजता लग सकती है, जल्दी कदम लें।', थोड़ी लगातार देखभाल और विशेषज्ञ की राह तनाव घटाती है।]
     en: [Join gentle habits with a doctor's advice while money or marriage bring discomfort., 'You may feel physically uneasy from shared matters, so act early.', 'Small, steady care and expert guidance ease this strain.']
   actions:
-    mr: [रोज थोडे अंग ताणा आणि पुढची डॉक्टर भेट पाळा.]
+    mr: [रोज थोडे ताणाचे व्यायाम करा आणि डॉक्टरांची ठरलेली भेट चुकवू नका.]
     hi: [रोज़ थोड़ा स्ट्रेच करें और अगली डॉक्टरी भेंट निभाएँ।]
     en: [Add a daily stretch and keep your next doctor visit.]
 - key: ad.venus.moon.1
@@ -4299,7 +4299,7 @@
   topic: home
   meaning_en: The opening weeks feel fit and pleasant, so tackle demanding tasks then.
   alt:
-    mr: ['पहिले आठवडे तंदुरुस्त आणि आनंदी वाटतील, म्हणून कठीण कामे तेव्हा करा.', सुरुवातीला उत्तम ऊर्जा असते; सर्वात कठीण कामासाठी वापरा., दम लागणाऱ्या श्रमासाठी आरंभीचे सुख हीच खिडकी आहे.]
+    mr: ['पहिले आठवडे तंदुरुस्त आणि आनंदी वाटतील, म्हणून कठीण कामे तेव्हा करा.', सुरुवातीला उत्तम ऊर्जा असते; सर्वात कठीण कामासाठी वापरा., जास्त मेहनतीच्या कामासाठी सुरुवातीचा सुखाचा काळच योग्य आहे.]
     hi: ['पहले हफ़्ते स्वस्थ और प्रसन्न लगेंगे, कठिन काम तभी निपटाएँ।', 'शुरू में अच्छी ऊर्जा रहती है, उसे सबसे भारी काम में लगाएँ।', दम माँगने वाली मेहनत के लिए आरंभ का आराम सबसे अच्छा मौका है।]
     en: ['The first weeks feel fit and cheerful, so tackle your demanding tasks then.', 'You start with good energy, so use it for the hardest work.', Early comfort is your window for effort that needs stamina.]
   actions:
@@ -4419,7 +4419,7 @@
   topic: travel
   meaning_en: Good results run strongest for about five months from the start, so act then.
   alt:
-    mr: ['पहिल्या पाच महिन्यांत पावले उचला, कारण तेव्हा चांगले निकाल जोरात असतात.', आरंभी उजळ खिडकी आहे; महत्त्वाचे तेव्हाच हलवा., 'उशीर नको, कारण सर्वोत्तम फळ सुरुवातीनंतर लगेच मिळते.']
+    mr: ['पहिल्या पाच महिन्यांत पावले उचला, कारण तेव्हा चांगले निकाल जोरात असतात.', सुरुवातीचा काळ चांगला आहे; महत्त्वाची कामे तेव्हाच पुढे न्या., 'उशीर नको, कारण सर्वोत्तम फळ सुरुवातीनंतर लगेच मिळते.']
     hi: ['पहले पाँच महीनों में कदम उठाएँ, तब अच्छे नतीजे सबसे तेज़ होते हैं।', 'शुरू में उजला मौका है, ज़रूरी काम तभी आगे बढ़ाएँ।', 'देर न करें, सबसे अच्छा फल आरंभ के तुरंत बाद मिलता है।']
     en: ['Act in the first five months, when your good results run strongest.', 'You have a bright early window, so move on what matters.', 'Do not delay, because the best returns come soon after the start.']
   actions:
@@ -4516,7 +4516,7 @@
   meaning_en: Lethargy, expenses above income, strain for parents and spouse and losses at work may appear early.
   alt:
     mr: ['नवे खर्च थांबवा आणि रोज हालचाल करा, कारण सुरुवातीला मरगळ व नुकसान होऊ शकते.', आरंभी खर्च कमाईपेक्षा वाढेल आणि ऊर्जा कमी वाटेल., सुरुवातीची ओढ सरेपर्यंत आवर घाला आणि सक्रिय रहा.]
-    hi: ['नए ख़र्च रोकें और रोज़ शरीर हिलाएँ, शुरू में सुस्ती और घाटा हो सकता है।', आरंभ में ख़र्च आमदनी से आगे और ऊर्जा कम लग सकती है।, शुरुआती खिंचाव निकलने तक संयम रखें और सक्रिय रहें।]
+    hi: ['नए ख़र्च रोकें और रोज़ थोड़ा व्यायाम करें, शुरू में सुस्ती और घाटा हो सकता है।', आरंभ में ख़र्च आमदनी से आगे और ऊर्जा कम लग सकती है।, शुरुआती खिंचाव निकलने तक संयम रखें और सक्रिय रहें।]
     en: ['Freeze new spending and move your body daily, as lethargy and losses may appear early.', You may find expenses outpacing income and energy sinking at the start., Hold back and stay active until the early drag passes.]
   actions:
     mr: [रोज सकाळी चाला आणि ऐच्छिक खरेदी थांबवा.]
@@ -4564,7 +4564,7 @@
   meaning_en: Happiness from employers, stories of wisdom and sweet living are favoured by strong intellect.
   alt:
     mr: ['तल्लख बुद्धीला मालकाची कृपा, ज्ञानकथा आणि गोड जीवन लाभते.', 'तुमच्या कल्पनांची किंमत होईल, म्हणून नव्या ग्राहकांना सांगा.', 'लेखन, रचना वा सल्ला आनंददायी कमाईचे दार उघडू शकतो.']
-    hi: ['तेज़ बुद्धि को मालिक की कृपा, ज्ञान की कथाएँ और मधुर जीवन मिलता है।', 'आपके विचारों की कद्र होगी, उन्हें नए ग्राहकों तक पहुँचाएँ।', 'लेखन, डिज़ाइन या सलाह से सुखद कमाई खुल सकती है।']
+    hi: ['तेज़ बुद्धि से वरिष्ठों की कृपा, ज्ञान की बातें और मधुर जीवन मिल सकता है।', 'आपके विचारों की कद्र होगी, उन्हें नए ग्राहकों तक पहुँचाएँ।', 'लेखन, डिज़ाइन या सलाह से सुखद कमाई खुल सकती है।']
     en: ['Employers'' favour, wise stories and sweet living are favoured by a sharp intellect.', 'You may be valued for your ideas, so offer them to new clients.', 'Writing, design or advice can open a pleasant income.']
   actions:
     mr: [या महिन्यात एका नव्या ग्राहकाला एक कल्पना सादर करा.]
@@ -4603,7 +4603,7 @@
     hi: [स्थिति तंग लगे तब भी शुरू के अच्छे असर का लाभ लें।, 'तंगी में भी जल्दी अवसर दिख सकता है, उसे थाम लें।', 'जो पहले सामने आए उस पर झट कदम लें, फिर टिक जाएँ।']
     en: ['Use the good effects at the start, even if the setting feels strained.', 'You may see an early opening in a tight time, so take it.', 'Act quickly on what appears first, then steady yourself.']
   actions:
-    mr: [पहिल्या आशादायक धाग्याचा आठवडाभरात पाठपुरावा करा.]
+    mr: [पहिल्या आशादायक संधीचा आठवडाभरात पाठपुरावा करा.]
     hi: [पहले होनहार सुराग का हफ़्ते भर में पीछा करें।]
     en: [Follow up the first promising lead within a week.]
 - key: ad.venus.mercury.10

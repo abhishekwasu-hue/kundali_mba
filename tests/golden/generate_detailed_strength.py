@@ -1,6 +1,6 @@
 """Write tests/golden/detailed_strength.json: maitri, sputa drishti, Sripati house middles, bhava dig bala, prastara
 and the shodhanas of the four PROMPT_08 dummy profiles from PyJHora (AGPL), as a black box. Set here: the lagna and
-the nodes do not count as occupants in ekadhipatya, and the Rasimana table with Virgo 6 (the one printed in ch. 69).
+the nodes do not count as occupants in ekadhipatya.
 Nothing of the engine is imported. Run only in the oracle virtualenv:
 
     /opt/k/oracle/bin/python tests/golden/generate_detailed_strength.py
@@ -35,7 +35,7 @@ def profile(day: str, clock: str, lat: float, lon: float, offset: int) -> dict:
     trikona = ashtakavarga._trikona_sodhana([row[:] for row in bav])
     seven = ["/".join(x for x in cell.split("/") if x not in ("L", "7", "8")) for cell in cells]
     eka = ashtakavarga._ekadhipatya_sodhana(trikona, seven)
-    pinda = ashtakavarga._sodhya_pindas(eka, seven, rasimana_option=const.RASIMANA_MULTIPLIER_OPTION.RASIMANA_PVR)
+    pinda = ashtakavarga._sodhya_pindas(eka, seven)
     return {
         "input": [day, clock, lat, lon, offset],
         "signs": [sign for _, (sign, _) in rasi[1:8]],

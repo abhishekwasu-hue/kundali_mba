@@ -60,8 +60,8 @@
   polarity: care
   themes: [soul, karakamsha]
   part: null
-  text: {mr: वृश्चिक नवांशातील आत्मकारक सरपटणारे प्राणी आणि आईच्या आरोग्याविषयी जागरूकता सुचवतो., hi: वृश्चिक नवांश का आत्मकारक रेंगने वाले जीवों और माता की सेहत के प्रति जागरूक रहने को कहता है।, en: 'With your soul planet in the Scorpio navamsha, be mindful of reptiles and of your mother''s health.'}
-  action: {mr: अंधारात जाताना टॉर्च आणि बूट वापरा आणि आईची नियमित आरोग्य तपासणी करवा., hi: अंधेरे में टॉर्च और जूते रखें तथा माता की नियमित स्वास्थ्य-जाँच कराएँ।, en: 'Carry a torch and wear boots after dark, and arrange check-ups for your mother.'}
+  text: {mr: वृश्चिक नवांशातील आत्मकारक अनोळखी जागी सावध आणि शांत राहण्याची सवय सुचवतो., hi: वृश्चिक नवांश का आत्मकारक अनजान जगह पर सजग और शांत रहने की आदत सुझाता है।, en: 'With your soul planet in the Scorpio navamsha, steady care in unfamiliar places serves you well.'}
+  action: {mr: नवीन ठिकाणी जाण्यापूर्वी माहिती घ्या आणि अंधारात टॉर्च वापरा., hi: नई जगह जाने से पहले जानकारी लें और अंधेरे में टॉर्च रखें।, en: 'Find out about a new place before you go, and carry a torch after dark.'}
   source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: jm.karakamsha_sign.9
   when: {point: karakamsha_sign, value: 9}
@@ -286,102 +286,6 @@
   part: null
   text: {mr: 'विवाहात खर्च, अंतर किंवा दूरच्या ठिकाणी राहणे यांचा भाग असू शकतो.', hi: 'विवाह में खर्च, दूरी या दूसरे शहर में रहना शामिल हो सकता है।', en: 'Marriage may involve expense, distance or living far from home.'}
   action: {mr: एकत्र वेळेचे दिवस आणि प्रवासखर्चाची तरतूद आधीच करा., hi: साथ बिताने के दिन और यात्रा-खर्च का प्रावधान पहले से करें।, en: Set aside days together and a travel fund in advance.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.1
-  when: {point: a7_house, value: 1}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: दारापद पहिल्या स्थानी असल्याने जोडीदार आणि भागीदार तुमच्याकडे सहज ओढले जातात., hi: दारापद पहले भाव में होने से साथी और साझेदार आपकी ओर सहज खिंचते हैं।, en: 'With Dara Pada in the first house, partners and associates are readily drawn to you.'}
-  action: {mr: नाते जोडण्याआधी तुमच्या वेळेची आणि स्वातंत्र्याची मर्यादा सांगा., hi: रिश्ता जोड़ने से पहले अपने समय और स्वतंत्रता की सीमा बताएँ।, en: State your limits on time and freedom before committing.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.2
-  when: {point: a7_house, value: 2}
-  polarity: mixed
-  themes: [partnership]
-  part: null
-  text: {mr: नातेसंबंध आणि भागीदारीत पैसा व कुटुंब हे दृश्य विषय ठरतात., hi: रिश्तों और साझेदारी में धन और परिवार सामने के विषय बनते हैं।, en: Money and family become visible themes in relationships and partnerships.}
-  action: {mr: भागीदाराशी नफा-तोटा वाटणीचे सूत्र आधीच निश्चित करा., hi: साझेदार से लाभ-हानि के बँटवारे का सूत्र पहले तय करें।, en: Fix the profit and loss split with a partner up front.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.3
-  when: {point: a7_house, value: 3}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: 'धाडसी, संवादप्रिय लोकांशी जुळणी होते; लहान प्रवास आणि संदेश नाते जिवंत ठेवतात.', hi: साहसी और बातूनी लोगों से जोड़ी बनती है; छोटी यात्राएँ और संदेश रिश्ते को जीवंत रखते हैं।, en: 'You pair with bold, talkative people, and short trips and messages keep the bond alive.'}
-  action: {mr: जोडीदारासोबत महिन्याला एक छोटी सफर ठरवा., hi: साथी के साथ महीने में एक छोटी सैर तय करें।, en: Plan one short outing together each month.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.4
-  when: {point: a7_house, value: 4}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: घरगुती आणि आधार देणाऱ्या भागीदारांशी तुमचे जमते; स्थावर कामात सहकार्य फायदेशीर., hi: घरेलू और सहारा देने वाले साथियों से आपकी बनती है; संपत्ति के काम में सहयोग लाभकारी।, en: 'You get on with home-loving, supportive partners, and joint property work can pay.'}
-  action: {mr: घर किंवा जागेशी जोडलेला एक संयुक्त प्रकल्प तपासा., hi: घर या ज़मीन से जुड़ी कोई साझा परियोजना परखें।, en: Explore one shared project linked to property.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.5
-  when: {point: a7_house, value: 5}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: मैत्रीतून प्रेम आणि सर्जनशील कामांत भागीदारी फुलू शकते., hi: मित्रता से प्रेम और रचनात्मक कामों में साझेदारी खिल सकती है।, en: 'Friendship can ripen into affection, and creative partnerships can flower.'}
-  action: {mr: आवडीचा विषय निवडून सहकाऱ्यासोबत छोटा प्रयोग करा., hi: पसंद का विषय चुनकर साथी के साथ छोटा प्रयोग करें।, en: Choose a shared interest and try a small experiment with a collaborator.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.6
-  when: {point: a7_house, value: 6}
-  polarity: care
-  themes: [partnership]
-  part: null
-  text: {mr: 'भागीदारांशी मतभेद किंवा स्पर्धा उभी राहू शकते, त्यामुळे स्पष्ट करार हा आधार.', hi: 'साझेदारों से मतभेद या होड़ खड़ी हो सकती है, इसलिए साफ़ अनुबंध ही सहारा है।', en: 'Friction or rivalry with partners is possible, so clear agreements are your support.'}
-  action: {mr: 'लिखित करार, हिशेब आणि बाहेर पडण्याचा मार्ग ठरवूनच व्यवहार सुरू करा.', hi: 'लिखित अनुबंध, हिसाब और अलग होने का रास्ता तय करके ही काम शुरू करें।', en: 'Start dealings only with written terms, accounts and an exit route.'}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.7
-  when: {point: a7_house, value: 7}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: जोडीदार आणि भागीदार तुमच्या बरोबरीचे व स्वतंत्र विचारांचे असण्याची शक्यता., hi: साथी और साझेदार आपके बराबरी के और स्वतंत्र सोच वाले हो सकते हैं।, en: Partners are likely to be your equals with minds of their own.}
-  action: {mr: दोघांच्या जबाबदाऱ्या समान मानाने वाटून घ्या., hi: दोनों की जिम्मेदारियाँ बराबर सम्मान से बाँटें।, en: Divide responsibilities with equal respect.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.8
-  when: {point: a7_house, value: 8}
-  polarity: care
-  themes: [partnership]
-  part: null
-  text: {mr: नात्यांत गुप्त अपेक्षा किंवा अचानक बदल गोंधळ निर्माण करू शकतात., hi: रिश्तों में छिपी अपेक्षाएँ या अचानक बदलाव उलझन पैदा कर सकते हैं।, en: Unspoken expectations or sudden shifts can unsettle relationships.}
-  action: {mr: सामायिक निधी आणि गोपनीय माहितीसाठी आधीच नियम ठरवा., hi: साझा निधि और गोपनीय जानकारी के नियम पहले से बनाएँ।, en: Set rules in advance for shared funds and confidential matters.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.9
-  when: {point: a7_house, value: 9}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: 'ज्ञान, प्रवास आणि श्रद्धा यांतून चांगले भागीदार लाभू शकतात.', hi: 'विद्या, यात्रा और आस्था के रास्ते अच्छे साझेदार मिल सकते हैं।', en: 'Good partners can come through learning, travel and shared belief.'}
-  action: {mr: एखाद्या अभ्यासक्रमात किंवा सेवाउपक्रमात संभाव्य सहकारी शोधा., hi: किसी पाठ्यक्रम या सेवा-कार्य में संभावित साथी खोजें।, en: Look for collaborators in a course or service project.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.10
-  when: {point: a7_house, value: 10}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: भागीदारी तुमच्या करिअरचा दृश्य भाग ठरू शकते; एकत्र काम यश देते., hi: साझेदारी आपके करियर का दिखने वाला हिस्सा बन सकती है; साथ काम सफलता देता है।, en: 'Partnership can be a visible part of your career, with joint work bringing results.'}
-  action: {mr: कामातील भागीदाराच्या भूमिका लेखी करून संयुक्त नाव उभे करा., hi: कार्य-साझेदार की भूमिकाएँ लिखें और साझा पहचान बनाएँ।, en: Write partners' roles down and build a joint name.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.11
-  when: {point: a7_house, value: 11}
-  polarity: good
-  themes: [partnership]
-  part: null
-  text: {mr: भागीदारीतून नियमित लाभ आणि मोठे जाळे तयार होण्याची शक्यता., hi: साझेदारी से नियमित लाभ और बड़ा नेटवर्क बनने की संभावना है।, en: Partnerships can produce regular gains and a broad network.}
-  action: {mr: नफा पुन्हा गुंतवण्याचा भागीदारांसोबत ठराव करा., hi: लाभ को दोबारा लगाने पर साझेदारों के साथ सहमति बनाएँ।, en: Agree with partners on how profits are reinvested.}
-  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
-- id: jm.a7_house.12
-  when: {point: a7_house, value: 12}
-  polarity: care
-  themes: [partnership]
-  part: null
-  text: {mr: नात्यांवर खर्च किंवा अंतर यांचा भार पडू शकतो; परदेशी भागीदार शक्य., hi: रिश्तों पर खर्च या दूरी का भार पड़ सकता है; विदेशी साझेदार संभव हैं।, en: 'Relationships may carry costs or distance, and overseas partners are possible.'}
-  action: {mr: भागीदारीतील खर्च दर महिन्याला ताळेबंदात तपासा., hi: साझेदारी के खर्च हर महीने बही-खाते में जाँचें।, en: Reconcile partnership expenses every month.}
   source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
 - id: jm.a10_house.1
   when: {point: a10_house, value: 1}

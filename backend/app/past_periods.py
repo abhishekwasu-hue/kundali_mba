@@ -67,6 +67,7 @@ def save(db: Session, kundli: Kundli, changes: dict[str, bool | None]) -> None:
 
 def view(db: Session, kundli: Kundli, lang: str, chart, periods: list[dict]) -> dict:
     answers = stored(db, kundli.id)
+    least = load_settings(None)["past"]["min_answers"]
     ranked = rank_candidates(chart, [{**p, "happened": answers.get(p["id"])} for p in periods])
     return {
         "lang": lang,
@@ -78,12 +79,12 @@ def view(db: Session, kundli: Kundli, lang: str, chart, periods: list[dict]) -> 
             for p in periods
         ],  # fmt: skip
         "answered": ranked["answered"],
-        "min_answers": load_settings(None)["past"]["min_answers"],
+        "min_answers": least,
         "ranking": [
             {"birth_time": r["birth_time"].strftime("%H:%M"), "offset_minutes": r["offset_minutes"],
              "match": round(100 * r["score"]), "lagna": r["lagna"], "d9_lagna": r["d9_lagna"],
              "d10_lagna": r["d10_lagna"], "d12_lagna": r["d12_lagna"]}
-            for r in ranked["ranking"][:TOP_TIMES]
+            for r in (ranked["ranking"][:TOP_TIMES] if ranked["answered"] >= least else [])
         ],  # fmt: skip
         "available": ranked["available"],
     }

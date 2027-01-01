@@ -16,7 +16,7 @@
 - id: pers.lagna.cancer
   when: {lagna_sign: 3}
   text: {mr: 'तुम्ही बुद्धिमान आहात आणि मित्रपरिवार जोडून घर-आधार उभा करण्याकडे तुमचा कल असतो.', hi: 'आप बुद्धिमान हैं और मित्रों का साथ जोड़कर घर का आधार बनाने की ओर आपका झुकाव रहता है।', en: 'You are intelligent and tend to gather friends around you and build a secure home.'}
-  care: {theme: trust, text: {mr: 'काही वेळा सरळ बोलण्याऐवजी वळणाने विचार करण्याची सवय गैरसमज निर्माण करू शकते.', hi: 'कभी-कभी सीधे कहने के बजाय घुमाकर सोचने की आदत गलतफ़हमी पैदा कर सकती है।', en: 'Sometimes an indirect way of thinking may lead others to misunderstand you.'}}
+  care: {theme: trust, text: {mr: 'काही वेळा सरळ बोलण्याऐवजी आडवळणाने बोलण्याची सवय गैरसमज निर्माण करू शकते.', hi: 'कभी-कभी सीधे कहने के बजाय घुमाकर सोचने की आदत गलतफ़हमी पैदा कर सकती है।', en: 'Sometimes an indirect way of thinking may lead others to misunderstand you.'}}
   source: {work: Phaladeepika, chapter: '9', verses: '4', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
 - id: pers.lagna.leo
   when: {lagna_sign: 4}

@@ -176,10 +176,11 @@ def _kala_parts(
             value = 5 * from_noon
         parts[p]["natonnata"] = value
 
-    # v. 10 Paksha; the Moon's value is doubled.
+    # v. 10 Paksha, to v. 11. The Sanskrit names the Moon, Mercury, Venus and Jupiter for the Moon-Sun arc / 3, and
+    # the malefics for 60 minus it, so the Moon takes the arc in both halves of the month (B1210), doubled.
     waxing = separation(pos["moon"].longitude, pos["sun"].longitude) / 3
     for p in SEVEN:
-        value = waxing if p in good else 60 - waxing
+        value = waxing if p == "moon" or p in good else 60 - waxing
         parts[p]["paksha"] = value * 2 if p == "moon" else value
 
     # v. 11 Tribhaga

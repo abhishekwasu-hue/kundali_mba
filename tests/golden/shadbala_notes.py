@@ -24,7 +24,7 @@ ROWS = [
      "Folded (120 - value), every value matches within 0.01."),
     ("natonnata", "Kala", "Mercury 60; Sun, Jupiter, Venus 60 - 5 x hours from local apparent noon; others 5 x hours",
      "BPHS ch. 27 v. 8-9", "Noon is taken from sunrise and sunset at the place; the oracle defines it differently."),
-    ("paksha", "Kala", "Moon-Sun arc / 3 for benefics, 60 minus it for malefics; the Moon's value doubled",
+    ("paksha", "Kala", "Moon-Sun arc / 3 for benefics and always for the Moon, doubled for her; 60 minus it for malefics",
      "BPHS ch. 27 v. 10; benefics ch. 3 v. 11",
      "The oracle goes negative or above 60 in the waning half; Mercury's nature can also be read differently."),
     ("tribhaga", "Kala", "60 to the lord of the third of day or night, and always to Jupiter", "BPHS ch. 27 v. 11",
