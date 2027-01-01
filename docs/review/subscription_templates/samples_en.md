@@ -4,7 +4,7 @@
 
 `ad_change` | 2027-01-22 | templates: update_ad_change
 
-**Short (565):** From 22 January 2027 to 1 October 2029, the Mercury antardasha runs inside your Saturn mahadasha. In your birth chart Mercury sits in the house for income and goals. (BPHS ch. 3, 11; the joined reading is ours) Before 22 January 2027, write the first step of one task for income and goals. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002012 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (565):** From 22 January 2027 to 1 October 2029, the Mercury antardasha runs inside your Saturn mahadasha. In your birth chart Mercury sits in the house for income and goals. (BPHS ch. 3, 11; the joined reading is ours) Before 31 January 2027, write the first step of one task for income and goals. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002012 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -12,13 +12,13 @@ From 22 January 2027 to 1 October 2029, the Mercury antardasha runs inside your 
 
 ### What it means for your chart
 
-At birth Mercury is in a neutral sign, in house 11, which covers income, friends and wishes fulfilled, and it also rules houses 5 and 8, which cover thinking, study and matters of children as well as change, research and shared money. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
+At birth Mercury is in a neutral sign, in house 11, which covers income, friends and wishes fulfilled, and it also rules houses 5 and 8, which cover thinking, study and creative work as well as change, research and shared money. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
 
 Good name, charitable works, devotion, comfortable travel and a lift in the family can follow sharp planning. _(BPHS 57, 8-15)_
 
 ### What to do
 
-Before 22 January 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 31 January 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 Turn experience into a simple checklist that others can use. _(our suggestion, not a classical statement)_
 
@@ -68,11 +68,11 @@ As the birth time is not certain, treat the annual lagna, muntha, year lord and 
 
 Sun is the year lord: give special attention to confidence and leadership this year. _(Tajika Neelakanthi (year lord))_
 
-At birth Sun is in a friendly sign, in house 11, which covers income, friends and wishes fulfilled, and it also rules house 7, which covers partner, partnerships and agreements. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
+At birth Sun is in a friendly sign, in house 11, which covers income, friends and wishes fulfilled, and it also rules house 7, which covers close ties, partnerships and agreements. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
 
 ### What to do
 
-Before 3 January 2028, pick one task from income, friends and wishes fulfilled and one from partner, partnerships and agreements, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 3 January 2028, pick one task from income, friends and wishes fulfilled and one from close ties, partnerships and agreements, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 Plan to finish the most important task of the day first. Keep your seniors briefly informed about your work. _(our suggestion, not a classical statement)_
 
@@ -98,9 +98,9 @@ September 2028: the Mudda period of Saturn runs, and as it sits in house 10 at b
 
 October 2028: the Mudda period of Saturn runs, and as it sits in house 10 at birth, bring discipline, patience and responsibility to career, responsibility and public standing and link it with your energy, confidence and way of being. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
-November 2028: the Mudda period of Mercury runs, and as it sits in house 11 at birth, bring clear thinking, communication and practical skill to income, friends and wishes fulfilled and link it with thinking, study and matters of children. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+November 2028: the Mudda period of Mercury runs, and as it sits in house 11 at birth, bring clear thinking, communication and practical skill to income, friends and wishes fulfilled and link it with thinking, study and creative work. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-December 2028: the Mudda period of Mercury runs, and as it sits in house 11 at birth, bring clear thinking, communication and practical skill to income, friends and wishes fulfilled and link it with thinking, study and matters of children, and the main change, on 26 December 2028, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+December 2028: the Mudda period of Mercury runs, and as it sits in house 11 at birth, bring clear thinking, communication and practical skill to income, friends and wishes fulfilled and link it with thinking, study and creative work, and the main change, on 26 December 2028, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
 ### What changes and when
 
@@ -130,7 +130,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-01-01 | templates: update_monthly_digest
 
-**Short (554):** In January 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 January 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002010 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (555):** In January 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 31 January 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002010 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -146,11 +146,11 @@ On 25 January 2027, Jupiter moves into the sign Cancer and stays there until 26 
 
 ### What to focus on this month
 
-With Mercury in house 11 of your chart, give trade and agreements and money and savings one planned step at a time and keep thinking, study and matters of children in view. _(our suggestion, not a classical statement)_ [app page only]
+With Mercury in house 11 of your chart, give trade and agreements and money and savings one planned step at a time and keep thinking, study and creative work in view. _(our suggestion, not a classical statement)_ [app page only]
 
 ### What to do
 
-Before 22 January 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 22 January 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 
@@ -336,7 +336,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-07-10 | templates: update_birthday, update_pd_change
 
-**Short (564):** On 18 July 2027 the Sun returns to its birth place, and your new astrological year runs until 17 July 2028. In your birth chart Jupiter sits in the house for research and close review. (BPHS ch. 3, 11; the joined reading is ours) Before 10 July 2027, write the first step of one task for research and close review. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. Read the full page here: /#/updates/sim005071 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (564):** On 18 July 2027 the Sun returns to its birth place, and your new astrological year runs until 17 July 2028. In your birth chart Jupiter sits in the house for research and close review. (BPHS ch. 3, 11; the joined reading is ours) Before 18 July 2027, write the first step of one task for research and close review. (our suggestion, not a classical statement) The full page also explains the further changes, 1 in number. Read the full page here: /#/updates/sim005071 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -364,7 +364,7 @@ July 2027: the Mudda period of Sun runs, and as it sits in house 8 at birth, bri
 
 August 2027: the Mudda period of Moon runs, and as it sits in house 11 at birth, bring emotional steadiness and care to income, friends and wishes fulfilled and link it with change, research and shared money, and the main change, on 9 August 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
-September 2027: the Mudda period of Mars runs, and as it sits in house 8 at birth, bring courage, action and drive to change, research and shared money and link it with thinking, study and matters of children, and the main change, on 1 September 2027, concerns Mars. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+September 2027: the Mudda period of Mars runs, and as it sits in house 8 at birth, bring courage, action and drive to change, research and shared money and link it with thinking, study and creative work, and the main change, on 1 September 2027, concerns Mars. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
 October 2027: the Mudda period of Rahu runs, and as it sits in house 6 at birth, bring ambition and new paths to daily work, service and routine and link it with faith, teachers and long journeys, and the main change, on 20 October 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
@@ -376,9 +376,9 @@ January 2028: the Mudda period of Saturn runs, and as it sits in house 6 at birt
 
 February 2028: the Mudda period of Saturn runs, and as it sits in house 6 at birth, bring discipline, patience and responsibility to daily work, service and routine and link it with money, savings and family talk, and the main change, on 28 February 2028, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
-March 2028: the Mudda period of Mercury runs, and as it sits in house 7 at birth, bring clear thinking, communication and practical skill to partner, partnerships and agreements and link it with career, responsibility and public standing, and the main change, on 14 March 2028, concerns Ketu. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+March 2028: the Mudda period of Mercury runs, and as it sits in house 7 at birth, bring clear thinking, communication and practical skill to close ties, partnerships and agreements and link it with career, responsibility and public standing, and the main change, on 14 March 2028, concerns Ketu. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-April 2028: the Mudda period of Mercury runs, and as it sits in house 7 at birth, bring clear thinking, communication and practical skill to partner, partnerships and agreements and link it with career, responsibility and public standing, and the main change, on 3 April 2028, concerns Venus. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+April 2028: the Mudda period of Mercury runs, and as it sits in house 7 at birth, bring clear thinking, communication and practical skill to close ties, partnerships and agreements and link it with career, responsibility and public standing, and the main change, on 3 April 2028, concerns Venus. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
 May 2028: the Mudda period of Ketu runs, and as it sits in house 12 at birth, bring focus, reflection and simplicity to spending, rest and quiet time and link it with change, research and shared money, and the main change, on 14 May 2028, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
@@ -402,7 +402,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-02-01 | templates: update_monthly_digest
 
-**Short (556):** In February 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 February 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002020 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (557):** In February 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 28 February 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002020 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -412,9 +412,9 @@ At present the Mercury antardasha of your Saturn mahadasha runs until 1 October 
 
 ### What to focus on this month
 
-With Mercury in house 11 of your chart, give your daily plans and duties one planned step at a time and keep thinking, study and matters of children in view. _(our suggestion, not a classical statement)_ [app page only]
+With Mercury in house 11 of your chart, give your daily plans and duties one planned step at a time and keep thinking, study and creative work in view. _(our suggestion, not a classical statement)_ [app page only]
 
-Before 28 February 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 28 February 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 
@@ -462,13 +462,13 @@ From 26 January 2027 to 15 March 2027, the Mars pratyantar period runs inside th
 
 ### What it means for your chart
 
-At birth Mars is debilitated in house 8, which covers change, research and shared money, and it also rules houses 5 and 12, which cover thinking, study and matters of children as well as spending, rest and quiet time. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
+At birth Mars is debilitated in house 8, which covers change, research and shared money, and it also rules houses 5 and 12, which cover thinking, study and creative work as well as spending, rest and quiet time. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
 
 Religious feeling and wealth grow, but fire and rivals need watching. _(BPHS 61, 61)_
 
 ### What to do
 
-Before 26 January 2027, pick one task from change, research and shared money and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 26 January 2027, pick one task from change, research and shared money and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 Make your offering or gift and check your electrical fittings, because this period of Mars works through change, research and shared money. _(our suggestion, not a classical statement)_
 
@@ -584,7 +584,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-03-13 | templates: update_birthday
 
-**Short (578):** On 20 March 2027 the Sun returns to its birth place, and your new astrological year runs until 19 March 2028. In your birth chart Saturn sits in the house for study and learning. (BPHS ch. 3, 11; the joined reading is ours) Before 13 March 2027, write the first step of one task for study and learning. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim008031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (578):** On 20 March 2027 the Sun returns to its birth place, and your new astrological year runs until 19 March 2028. In your birth chart Saturn sits in the house for study and learning. (BPHS ch. 3, 11; the joined reading is ours) Before 20 March 2027, write the first step of one task for study and learning. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim008031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -604,13 +604,13 @@ Plan to finish the most important task of the day first. Keep your seniors brief
 
 ### Month by month outline
 
-March 2027: the Mudda period of Venus runs, and as it sits in house 3 at birth, bring relationships, creativity and enjoyment to courage, contacts and your own effort and link it with thinking, study and matters of children. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+March 2027: the Mudda period of Venus runs, and as it sits in house 3 at birth, bring relationships, creativity and enjoyment to courage, contacts and your own effort and link it with thinking, study and creative work. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-April 2027: the Mudda period of Venus runs, and as it sits in house 3 at birth, bring relationships, creativity and enjoyment to courage, contacts and your own effort and link it with thinking, study and matters of children, and the main change, on 13 April 2027, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+April 2027: the Mudda period of Venus runs, and as it sits in house 3 at birth, bring relationships, creativity and enjoyment to courage, contacts and your own effort and link it with thinking, study and creative work, and the main change, on 13 April 2027, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-May 2027: the Mudda period of Venus runs, and as it sits in house 3 at birth, bring relationships, creativity and enjoyment to courage, contacts and your own effort and link it with thinking, study and matters of children. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+May 2027: the Mudda period of Venus runs, and as it sits in house 3 at birth, bring relationships, creativity and enjoyment to courage, contacts and your own effort and link it with thinking, study and creative work. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-June 2027: the Mudda period of Moon runs, and as it sits in house 1 at birth, bring emotional steadiness and care to your energy, confidence and way of being and link it with partner, partnerships and agreements, and the main change, on 3 June 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+June 2027: the Mudda period of Moon runs, and as it sits in house 1 at birth, bring emotional steadiness and care to your energy, confidence and way of being and link it with close ties, partnerships and agreements, and the main change, on 3 June 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
 July 2027: the Mudda period of Mars runs, and as it sits in house 11 at birth, bring courage, action and drive to income, friends and wishes fulfilled and link it with home, mother and peace of mind. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
@@ -618,11 +618,11 @@ August 2027: the Mudda period of Rahu runs, and as it sits in house 6 at birth, 
 
 September 2027: the Mudda period of Rahu runs, and as it sits in house 6 at birth, bring ambition and new paths to daily work, service and routine and link it with money, savings and family talk. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
-October 2027: the Mudda period of Jupiter runs, and as it sits in house 5 at birth, bring knowledge, guidance and growth to thinking, study and matters of children and link it with courage, contacts and your own effort, and the main change, on 20 October 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+October 2027: the Mudda period of Jupiter runs, and as it sits in house 5 at birth, bring knowledge, guidance and growth to thinking, study and creative work and link it with courage, contacts and your own effort, and the main change, on 20 October 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-November 2027: the Mudda period of Saturn runs, and as it sits in house 5 at birth, bring discipline, patience and responsibility to thinking, study and matters of children and link it with your energy, confidence and way of being, and the main change, on 26 November 2027, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+November 2027: the Mudda period of Saturn runs, and as it sits in house 5 at birth, bring discipline, patience and responsibility to thinking, study and creative work and link it with your energy, confidence and way of being, and the main change, on 26 November 2027, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
-December 2027: the Mudda period of Saturn runs, and as it sits in house 5 at birth, bring discipline, patience and responsibility to thinking, study and matters of children and link it with your energy, confidence and way of being, and the main change, on 24 December 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+December 2027: the Mudda period of Saturn runs, and as it sits in house 5 at birth, bring discipline, patience and responsibility to thinking, study and creative work and link it with your energy, confidence and way of being, and the main change, on 24 December 2027, concerns Saturn. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
 January 2028: the Mudda period of Mercury runs, and as it sits in house 2 at birth, bring clear thinking, communication and practical skill to money, savings and family talk and link it with daily work, service and routine, and the main change, on 12 January 2028, concerns Jupiter. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
@@ -636,7 +636,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-03-01 | templates: update_monthly_digest
 
-**Short (550):** In March 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 March 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002030 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (551):** In March 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 31 March 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002030 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -646,9 +646,9 @@ At present the Mercury antardasha of your Saturn mahadasha runs until 1 October 
 
 ### What to focus on this month
 
-With Mercury in house 11 of your chart, give your daily plans and duties one planned step at a time and keep thinking, study and matters of children in view. _(our suggestion, not a classical statement)_ [app page only]
+With Mercury in house 11 of your chart, give your daily plans and duties one planned step at a time and keep thinking, study and creative work in view. _(our suggestion, not a classical statement)_ [app page only]
 
-Before 31 March 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 31 March 2027, pick one task from income, friends and wishes fulfilled and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 
@@ -708,9 +708,9 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 ## 23. A phase of Sade Sati changes on 20 October 2027
 
-`sade_sati_phase` | 2027-09-15 | templates: update_pd_change, update_sade_sati_phase
+`sade_sati_phase` | 2027-09-20 | templates: update_sade_sati_phase
 
-**Short (560):** From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for your Moon sign. Counted from your Moon sign, Saturn is not in a favourable place of the transit rule, touching money and savings. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) The full page also explains the further changes, 1 in number. As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim038091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (498):** From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for your Moon sign. Counted from your Moon sign, Saturn is not in a favourable place of the transit rule, touching money and savings. (Phaladeepika ch. 26 v. 2-8; the joined reading is ours) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim038091 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -720,35 +720,19 @@ From 20 October 2027 to 23 February 2028, the third phase of Sade Sati runs for 
 
 Sade Sati is not bad by itself. Saturn's bindus in the sign and the running dasha decide what the period asks of you. _(Phaladeepika ch. 26; BPHS ch. 66 and 72 (ashtakavarga))_
 
-Counted from your Moon sign, Saturn is in house 2, not a favourable place for it in the transit rule, and it stood in house 5 at birth, so its effect also reaches thinking, study and matters of children. _(Phaladeepika ch. 26 v. 2-8; the joined reading is ours)_ [app page only]
+Counted from your Moon sign, Saturn is in house 2, not a favourable place for it in the transit rule, and it stood in house 5 at birth, so its effect also reaches thinking, study and creative work. _(Phaladeepika ch. 26 v. 2-8; the joined reading is ours)_ [app page only]
 
 Money needs thrift and family talk needs restraint. _(our suggestion, not a classical statement)_
 
-At birth Saturn is in a friendly sign, in house 5, which covers thinking, study and matters of children, and it also rules houses 1 and 12, which cover your energy, confidence and way of being as well as spending, rest and quiet time. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
+At birth Saturn is in a friendly sign, in house 5, which covers thinking, study and creative work, and it also rules houses 1 and 12, which cover your energy, confidence and way of being as well as spending, rest and quiet time. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
 
 ### What to do
 
-Before 20 October 2027, pick one task from thinking, study and matters of children and one from your energy, confidence and way of being, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 20 October 2027, pick one task from thinking, study and creative work and one from your energy, confidence and way of being, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 Write a monthly budget and follow it for three months. _(our suggestion, not a classical statement)_
 
-You can help older people or manual workers on a regular basis, because Saturn needs support in this transit and is tied to thinking, study and matters of children in your birth chart. _(our suggestion, not a classical statement)_ [app page only]
-
-### What changes and when
-
-From 22 September 2027 to 15 November 2027, the Ketu pratyantar period runs inside the Jupiter antardasha.
-
-### What it means for your chart
-
-At birth Ketu is in Scorpio in house 10, which covers career, responsibility and public standing, and the lord of that sign, Mars, sits in house 1, which covers your energy, confidence and way of being. _(BPHS ch. 3, 11; the joined reading is ours)_
-
-Water and unattended belongings deserve caution now. _(BPHS 61, 41)_
-
-### What to do
-
-Before 22 September 2027, pick one task from career, responsibility and public standing and one from your energy, confidence and way of being, and write the first step of each. _(our suggestion, not a classical statement)_
-
-Skip risky swimming and lock your bags, because this period of Ketu works through career, responsibility and public standing. _(our suggestion, not a classical statement)_
+You can help older people or manual workers on a regular basis, because Saturn needs support in this transit and is tied to thinking, study and creative work in your birth chart. _(our suggestion, not a classical statement)_ [app page only]
 
 As the birth time or lagna is not certain, houses here are counted from your Moon sign.
 
@@ -838,11 +822,11 @@ Counted from your Moon sign, Mars is in house 6, a favourable place for it in th
 
 Heavy work can be finished quickly. _(our suggestion, not a classical statement)_
 
-At birth Mars is in a neutral sign, in house 4, which covers home, mother and peace of mind, and it also rules houses 5 and 10, which cover thinking, study and matters of children as well as career, responsibility and public standing. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
+At birth Mars is in a neutral sign, in house 4, which covers home, mother and peace of mind, and it also rules houses 5 and 10, which cover thinking, study and creative work as well as career, responsibility and public standing. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
 
 ### What to do
 
-Before 12 September 2027, pick one task from home, mother and peace of mind and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 12 September 2027, pick one task from home, mother and peace of mind and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 Pay off one due or close a lingering quarrel. _(our suggestion, not a classical statement)_ [app page only]
 
@@ -852,7 +836,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `birthday` | 2027-03-15 | templates: update_birthday
 
-**Short (485):** On 22 March 2027 the Sun returns to its birth place, and your new astrological year runs until 21 March 2028. In your birth chart Venus sits in the house for income and goals. (BPHS ch. 3, 11; the joined reading is ours) Before 15 March 2027, write the first step of one task for income and goals. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (485):** On 22 March 2027 the Sun returns to its birth place, and your new astrological year runs until 21 March 2028. In your birth chart Venus sits in the house for income and goals. (BPHS ch. 3, 11; the joined reading is ours) Before 22 March 2027, write the first step of one task for income and goals. (our suggestion, not a classical statement) Read the full page here: /#/updates/sim011031 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -874,7 +858,7 @@ Plan to finish the most important task of the day first. Keep your seniors brief
 
 ### Month by month outline
 
-March 2027: the Mudda period of Mars runs, and as it sits in house 12 at birth, bring courage, action and drive to spending, rest and quiet time and link it with partner, partnerships and agreements. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
+March 2027: the Mudda period of Mars runs, and as it sits in house 12 at birth, bring courage, action and drive to spending, rest and quiet time and link it with close ties, partnerships and agreements. _(Tajika Neelakanthi (year lord); the suggestion is ours)_ [app page only]
 
 April 2027: the Mudda period of Rahu runs, and as it sits in house 10 at birth, bring ambition and new paths to career, responsibility and public standing and link it with spending, rest and quiet time, and the main change, on 22 April 2027, concerns Mercury. _(Tajika Neelakanthi (year lord); the suggestion is ours)_
 
@@ -904,7 +888,7 @@ Guidance for self-reflection and action, not a guarantee; not medical, legal or 
 
 `monthly_digest` | 2027-04-01 | templates: update_monthly_digest
 
-**Short (550):** In April 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 1 April 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002040 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
+**Short (551):** In April 2027, keep these dasha and transit changes of your chart in view. In your birth chart Saturn sits in the house for career and public work. (BPHS ch. 3, 11; the joined reading is ours) Before 30 April 2027, write the first step of one task for career and public work. (our suggestion, not a classical statement) As the birth time or lagna is not certain, houses here are counted from your Moon sign. Read the full page here: /#/updates/sim002040 Guidance for self-reflection and action, not a guarantee; not medical, legal or financial advice.
 
 ### What changes and when
 
@@ -942,11 +926,11 @@ Counted from your Moon sign, Mars is in house 1, not a favourable place for it i
 
 Patience runs short and small things can set you off. _(our suggestion, not a classical statement)_
 
-At birth Mars is debilitated in house 8, which covers change, research and shared money, and it also rules houses 5 and 12, which cover thinking, study and matters of children as well as spending, rest and quiet time. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
+At birth Mars is debilitated in house 8, which covers change, research and shared money, and it also rules houses 5 and 12, which cover thinking, study and creative work as well as spending, rest and quiet time. _(BPHS ch. 3, 11; the joined reading is ours)_ [app page only]
 
 ### What to do
 
-Before 1 September 2027, pick one task from change, research and shared money and one from thinking, study and matters of children, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
+Before 1 September 2027, pick one task from change, research and shared money and one from thinking, study and creative work, and write the first step of each. _(our suggestion, not a classical statement)_ [app page only]
 
 When anger rises, you can pause a while before you reply, because Mars needs support in this transit and is tied to change, research and shared money in your birth chart. _(our suggestion, not a classical statement)_
 

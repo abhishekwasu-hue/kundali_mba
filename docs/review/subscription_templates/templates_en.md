@@ -4,7 +4,7 @@ Each template stays `review_pending`, and nothing made from it is sent, until th
 
 ## update_ad_change
 
-hash `436c7ff6298e`
+hash `fb486adc2621`
 
 ```text
 ad_change.title: The {lord} antardasha begins on {date}
@@ -24,6 +24,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -76,7 +77,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_pd_change
 
-hash `9740e4dda8ab`
+hash `2c926722c731`
 
 ```text
 pd_change.title: The {lord} sub-period begins on {date}
@@ -94,6 +95,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -146,7 +148,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_slow_ingress
 
-hash `6c8cb7e2429f`
+hash `f279834b5ad3`
 
 ```text
 slow_ingress.title: {lord} moves into {sign} on {date}
@@ -165,6 +167,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -217,7 +220,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_natal_hit
 
-hash `00f94929b93b`
+hash `1dddb851e704`
 
 ```text
 natal_hit.title: {lord} crosses a birth point of yours around {date}
@@ -237,6 +240,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -289,7 +293,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_sade_sati_phase
 
-hash `797b630ecb5a`
+hash `eddeff0d4241`
 
 ```text
 sade_sati_phase.title: A phase of Sade Sati changes on {date}
@@ -311,6 +315,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -363,7 +368,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_ashtama_shani
 
-hash `55ad64419980`
+hash `dd40495736ba`
 
 ```text
 ashtama_shani.title: The Ashtama Shani period changes on {date}
@@ -382,6 +387,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -434,7 +440,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_station
 
-hash `6445bf7db3ca`
+hash `13548e11f969`
 
 ```text
 station.title_retrograde: {lord} turns retrograde on {date}
@@ -454,6 +460,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -506,7 +513,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_birthday
 
-hash `58aa115cda8c`
+hash `2fe4bb82c85b`
 
 ```text
 birthday.title: A look at your new astrological year
@@ -528,6 +535,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
@@ -580,7 +588,7 @@ disclaimer: Guidance for self-reflection and action, not a guarantee; not medica
 
 ## update_monthly_digest
 
-hash `d44ea2fdbe8d`
+hash `a5ae72df9934`
 
 ```text
 monthly_digest.title: Your summary for {month}
@@ -601,6 +609,7 @@ shared.topic_none: your daily plans and duties
 shared.and: and
 shared.more: The full page also explains the further changes, {n} in number.
 shared.moon_note: As the birth time or lagna is not certain, houses here are counted from your Moon sign.
+shared.date_note: As the birth time is approximate, this date may be off by some weeks.
 shared.link: Read the full page here: {link}
 shared.fact: At birth {planet} is {placed} in house {house}, which covers {theme}, {second}.
 shared.also_rules: and it also rules house {houses}, which covers {themes}
