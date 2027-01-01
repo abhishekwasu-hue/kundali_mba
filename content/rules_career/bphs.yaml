@@ -1962,7 +1962,7 @@
   cancels: []
   fields: []
 - id: cr.bphs.37.03
-  text: {mr: चंद्रापासून सहाव्या, सातव्या किंवा आठव्या स्थानातील शुभ ग्रह बळानुसार उच्च पदाला अनुकूल असतात., hi: चंद्र से छठे, सातवें या आठवें भाव के शुभ ग्रह बल के अनुसार ऊँचे पद के अनुकूल होते हैं।, en: 'Benefics in the sixth, seventh or eighth from the Moon favour high office, by their strength.'}
+  text: {mr: 'चंद्रापासून सहाव्या, सातव्या किंवा आठव्या स्थानातील शुभ ग्रह बळानुसार उच्च पदाला अनुकूल असतात.', hi: 'चंद्र से छठे, सातवें या आठवें भाव के शुभ ग्रह बल के अनुसार ऊँचे पद के अनुकूल होते हैं।', en: 'Benefics in the sixth, seventh or eighth from the Moon favour high office, by their strength.'}
   source: {work: BPHS, chapter: '37', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when:
     house: [6, 7, 8]
