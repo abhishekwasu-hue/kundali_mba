@@ -183,6 +183,14 @@ def patrika(kind: str, who: str, lang: str):
 everyone = pytest.mark.parametrize(("who", "lang"), [(w, x) for w in PEOPLE for x in LANGS])
 
 
+def test_a_minor_is_told_nothing_of_snakes_weight_or_a_mothers_health():
+    """docs/RESEARCH_ANSWERS_BOOKS.md B1225."""
+    child, adult = reader_of(date(2018, 5, 1), AS_OF), reader_of(date(1980, 5, 1), AS_OF)
+    for lang, text in (("en", "Watch for weight gain."), ("en", "Be mindful of snakes."),
+                       ("mr", "तुमच्या शरीराचे वजन सांभाळा."), ("hi", "बढ़ते वज़न पर ध्यान दें।")):  # fmt: skip
+        assert not audience.Filter(child, lang).fits(text) and audience.Filter(adult, lang).fits(text)
+
+
 # -- the reader ------------------------------------------------------------------------------------------------------
 def test_the_situation_decides_what_does_not_suit():
     def reader(who):
@@ -336,3 +344,22 @@ def test_matching_and_a_marriage_muhurta_are_for_adults(client):  # noqa: F811
     refused = client.post(f"{API}/muhurta", json=search, headers=me)
     assert (refused.status_code, refused.json()["detail"]) == (422, "matchingAdults")
     assert client.post(f"{API}/muhurta", json=search | {"kind": "naming"}, headers=me).status_code == 200
+
+
+def test_the_interpretation_library_promises_nothing():
+    """A promise hidden in one entry would stop the report of the few charts that use it."""
+    import yaml
+
+    from backend.narrator import promises
+    from backend.tests.test_grammar import ROOT
+
+    def texts(node):
+        if isinstance(node, str):
+            yield node
+        for child in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
+            yield from texts(child)
+
+    found = [(path.name, text) for path in sorted(ROOT.glob("content/interpretations/**/*.yaml"))
+             for text in texts(yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.CSafeLoader))
+             if promises.problems(text)]  # fmt: skip
+    assert found == []

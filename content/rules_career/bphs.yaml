@@ -1309,10 +1309,13 @@
   fields: []
 - id: cr.bphs.31.06
   text: {mr: 'आरूढ, लग्न व त्यांच्या सातव्यावरील अर्गला माणसाला प्रसिद्ध आणि भाग्यवान करते.', hi: 'आरूढ़, लग्न व उनके सातवें पर अर्गला व्यक्ति को प्रसिद्ध और भाग्यवान बनाती है।', en: 'Argala on the Arudha, the lagna and the sevenths from them makes a person known and fortunate.'}
-  source: {work: BPHS, chapter: '31', verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  source: {work: BPHS, chapter: '31', verses: 11-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when:
-    argala_on: [al, lagna, 7]
-    argala: unobstructed
+    all:
+    - {argala_on: al, argala: unobstructed}
+    - {argala_on: lagna, argala: unobstructed}
+    - {argala_on: 7, argala: unobstructed}
+    - {argala_on: al7, argala: unobstructed}
   domain: job
   polarity: supporting
   weight: 2
@@ -1836,7 +1839,7 @@
   cancels: []
   fields: []
 - id: cr.bphs.36.01
-  text: {mr: लग्न किंवा चंद्रापासून केंद्रातील शुभ गुरूचा गजकेसरी योग धन व गुणांना अनुकूल असतो., hi: लग्न या चंद्र से केंद्र में शुभ गुरु का गजकेसरी योग धन व गुण के अनुकूल है।, en: 'Gaja Kesari yoga, a well placed Jupiter in an angle from lagna or Moon, favours wealth and merit.'}
+  text: {mr: लग्न किंवा चंद्रापासून केंद्रात असलेला सुस्थित गुरू धन व गुणांना अनुकूल असतो., hi: लग्न या चंद्र से केंद्र में अच्छी स्थिति का गुरु धन व गुण के अनुकूल है।, en: 'A well placed Jupiter in an angle from the lagna or the Moon favours wealth and merit.'}
   source: {work: BPHS, chapter: '36', verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when:
     planet: jupiter
@@ -1959,7 +1962,7 @@
   cancels: []
   fields: []
 - id: cr.bphs.37.03
-  text: {mr: चंद्रापासून सहा-सात-आठव्यातील शुभ ग्रहांचा अधियोग बळानुसार उच्च पद देतो., hi: चंद्र से छठे-सातवें-आठवें में शुभ ग्रहों का अधियोग बल के अनुसार ऊँचा पद देता है।, en: 'Benefics in the sixth, seventh and eighth from the Moon form Adhi yoga of high office, by their strength.'}
+  text: {mr: चंद्रापासून सहाव्या, सातव्या किंवा आठव्या स्थानातील शुभ ग्रह बळानुसार उच्च पदाला अनुकूल असतात., hi: चंद्र से छठे, सातवें या आठवें भाव के शुभ ग्रह बल के अनुसार ऊँचे पद के अनुकूल होते हैं।, en: 'Benefics in the sixth, seventh or eighth from the Moon favour high office, by their strength.'}
   source: {work: BPHS, chapter: '37', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when:
     house: [6, 7, 8]
@@ -2137,9 +2140,10 @@
   text: {mr: आत्मकारक किंवा आरूढापासून तिसऱ्या-सहाव्यातील पापग्रह लष्करी नेतृत्व दाखवतात., hi: आत्मकारक या आरूढ़ से तीसरे-छठे में पाप ग्रह सैन्य नेतृत्व दिखाते हैं।, en: Malefics in the third and sixth from Atma Karaka or Arudha point to command in armed services.}
   source: {work: BPHS, chapter: '40', verses: '7', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when:
-    from: [ak, al]
-    house: [3, 6]
-    occupant: malefic
+    from: [ak, al, lagna]
+    all:
+    - {house: 3, occupant: malefic}
+    - {house: 6, occupant: malefic}
   domain: profession_field
   polarity: supporting
   weight: 1

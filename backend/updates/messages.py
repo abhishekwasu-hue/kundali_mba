@@ -515,6 +515,8 @@ class Writer:
         note = say("shared.moon_note" if moon else "shared.lagna_note", lang)
         if moon:
             blocks.append(self.block("note", note))
+        if self.chart.birth.time_accuracy == "approximate_15min" and any(e.kind == "ad_change" for e in slot.events):
+            blocks.append(self.block("note", say("shared.date_note", lang)))
         blocks.append(self.block("disclaimer", disclaimer(lang)))
         blocks = self._suited(blocks)
         blocks = [b for i, b in enumerate(blocks) if (b.part, b.text) not in {(x.part, x.text) for x in blocks[:i]}]

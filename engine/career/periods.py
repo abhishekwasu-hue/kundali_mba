@@ -45,8 +45,8 @@ def rows(ctx, facts: rules.Facts, records, conflicts: list[dict], cfg: dict, set
             if who in conflicted:
                 ids += conflicted[who]["condition_ids"]
         if sub.lord in conflicted:
-            # C2.8: the Navamsa is never ignored: a D1 exaltation it undoes cannot read as wholly good,
-            # and a D1 fall it lifts cannot read as wholly adverse
+            # C2.8: the Navamsa is never ignored (Jataka Parijata ch. 6 v. 35 lets it decide):
+            # a D1 exaltation it undoes cannot read as wholly good, and a D1 fall it lifts cannot read as wholly adverse
             varga = conflicted[sub.lord]["kind"]
             if (varga, tone) in (("d1_exalted_d9_debilitated", "favourable"), ("d1_debilitated_d9_exalted", "care")):
                 tone = "mixed"

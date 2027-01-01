@@ -40,6 +40,11 @@ rules:
     source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'
     polarity: mixed
     text: {mr: 'एखाद्या भावाचे फळ देण्यात पहिल्या स्तराचे ग्रह सर्वात प्रबळ आणि चौथ्या स्तराचे सौम्य मानले जातात.', hi: 'किसी भाव का फल देने में पहले स्तर के ग्रह सबसे प्रबल और चौथे स्तर के सबसे हल्के माने जाते हैं।', en: 'For the results of a house, level 1 planets are taken as strongest and level 4 as weakest.'}
+  nodes:
+    id: kp.node_agents
+    source: 'K. S. Krishnamurti, KP Reader III (method, paraphrased)'
+    polarity: mixed
+    text: {mr: 'राहू आणि केतू वर दिलेल्या ग्रहांच्या वतीने फळ देतात असे केपीमध्ये मानले जाते: आधी सोबतचे किंवा दृष्टी असलेले ग्रह, मग नक्षत्रस्वामी आणि राशिस्वामी.', hi: 'केपी में माना जाता है कि राहु और केतु ऊपर दिए ग्रहों की ओर से फल देते हैं: पहले साथ के या दृष्टि रखने वाले ग्रह, फिर नक्षत्र स्वामी और राशि स्वामी।', en: 'In KP, Rahu and Ketu are taken to act for the planets listed above: first those joined with or aspecting them, then the lord of their star and of their sign.'}
   ruling:
     id: kp.ruling_planets
     source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'

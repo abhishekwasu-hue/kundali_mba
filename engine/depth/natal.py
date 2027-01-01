@@ -1,9 +1,9 @@
 """S3 nakshatra, S4 Jaimini layer, S5 Baladi avastha."""
 
-from engine.constants import NAKSHATRAS, SEVEN, SIGN_LORDS, SIGNS
+from engine.constants import NAKSHATRAS, SEVEN, SIGNS
 from engine.depth import rules
 from engine.depth.context import Context
-from engine.jaimini import KARAKAS, arudha
+from engine.jaimini import KARAKAS
 from engine.positions import NAK
 
 # The presiding deities of the 27 nakshatras, Ashwini first (BPHS ch. 3; Brihat Samhita ch. 98).
@@ -123,8 +123,7 @@ def jaimini_layer(ctx: Context) -> dict:
     if not chart.time_dependent:  # arudhas are counted from the lagna
         for key, n, rule_point in (("arudha_lagna", 1, "arudha_house"), ("upapada", 12, "upapada_house"),
                                    ("a7", 7, "a7_house"), ("a10", 10, "a10_house")):  # fmt: skip
-            house_sign = (lagna + n - 1) % 12
-            sign = arudha(house_sign, chart.planets[SIGN_LORDS[house_sign]].sign)
+            sign = chart.jaimini.arudhas[n]
             points[key] = point(key, sign, (rule_point, None))
     return {"scheme": scheme, "karakas": karakas, "points": points, "time_sensitive": sorted(tied)}
 

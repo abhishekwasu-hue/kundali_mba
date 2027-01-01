@@ -20,6 +20,8 @@ SIGN_LORDS = [
     "mars", "venus", "mercury", "moon", "sun", "mercury",
     "venus", "mars", "jupiter", "saturn", "saturn", "jupiter",
 ]  # fmt: skip
+# Signs with two lords in the Jaimini scheme.
+CO_LORDS = {7: ("mars", "ketu"), 10: ("saturn", "rahu")}
 
 # BPHS ch. 3 - exaltation sign and deepest degree. Debilitation is the opposite point.
 EXALTATION = {

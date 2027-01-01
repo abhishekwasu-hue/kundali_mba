@@ -26,7 +26,7 @@ BASIS = {
     "strength": f"{TAJIKA}: Pancha-vargiya bala (sign, exaltation, hadda, drekkana, navamsa)",
     "friendship": f"{TAJIKA}: friends and enemies by position in the annual chart",
     "drekkana": f"{TAJIKA}: decans ruled in weekday-lord order from Mars in Aries",
-    "year_lord": f"{TAJIKA}: the strongest claimant that aspects the annual lagna, else the Muntha lord",
+    "year_lord": f"{TAJIKA}: the strongest claimant that aspects the annual lagna, else the strongest claimant",
     "moon_year_lord": f"{TAJIKA}: the Moon hands the year to the planet in itthashala with her, else her sign lord",
     "mudda": "Widely published standard method: Mudda dasha, Vimshottari proportions over one year",
 }
@@ -229,7 +229,7 @@ def varshaphal(natal: Chart, year: int, latitude: float | None = None, longitude
         if p in offices.values()
     ]
     claimants.sort(key=lambda c: (-c.bala, -len(c.offices)))
-    year_lord = next((c.planet for c in claimants if c.aspects_lagna), offices["muntha_lord"])
+    year_lord = next((c.planet for c in claimants if c.aspects_lagna), claimants[0].planet)
     if year_lord == "moon":
         year_lord = moon_year_lord(longitudes, signs, offices["trirashi_lord"])
     return Varshaphal(

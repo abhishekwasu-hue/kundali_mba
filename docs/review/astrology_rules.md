@@ -643,7 +643,7 @@
 ### पक्षबल
 
 - ओळख-क्रमांक: `shadbala.paksha`
-- अट: शुभ ग्रहांना चंद्र-सूर्य अंतर / 3, पापांना 60 वजा ते; चंद्राचे दुप्पट.
+- अट: शुभ ग्रहांना आणि नेहमी चंद्राला चंद्र-सूर्य अंतर / 3, पापांना 60 वजा ते; चंद्राचे दुप्पट.
 - स्रोत: BPHS v. 10 Paksha
 - verified: false
 
@@ -1367,8 +1367,8 @@ third_planet_ratio: 0.8
 ### तुलसी विवाह
 
 - ओळख-क्रमांक: `festival.tulsi_vivah`
-- अट: कार्तिक, शुक्ल द्वादशी (12); तपासण्याचा क्षण: प्रदोष.
-- स्रोत: Widely published standard method (drik almanac practice)
+- अट: कार्तिक, शुक्ल द्वादशी (12); तपासण्याचा क्षण: सूर्योदय.
+- स्रोत: Dharmasindhu, second pariccheda
 - verified: false
 
 ### त्रिपुरी पौर्णिमा
@@ -1505,7 +1505,7 @@ third_planet_ratio: 0.8
 
 - ओळख-क्रमांक: `varshaphal.year_lord`
 - अट: वर्षलग्नावर दृष्टी असलेला सर्वात बलवान अधिकारी; कोणी नसल्यास मुंथेश. ताजिक दृष्टी: 2, 6, 8, 12 वगळून सर्व.
-- स्रोत: Tajika Neelakanthi: the strongest claimant that aspects the annual lagna, else the Muntha lord
+- स्रोत: Tajika Neelakanthi: the strongest claimant that aspects the annual lagna, else the strongest claimant
 - verified: false
 
 ### वर्षेश चंद्र आल्यास
@@ -1643,7 +1643,7 @@ health_mind:
 
 - ओळख-क्रमांक: `judge.period_tone`
 - अट: दशास्वामींचे सरासरी सामर्थ्य; शेवटचा स्वामी 1, 5, 9 चा स्वामी असल्यास +0.1, 6, 8, 12 चा असल्यास -0.05; तो 8 किंवा 12 स्थानी असल्यास -0.05. 0.5 किंवा अधिक: अनुकूल.
-- स्रोत: BPHS ch. 34 and 46
+- स्रोत: BPHS ch. 47 and 48
 - verified: false
 
 ### शनीकाळात 'अनुकूल' नाही
@@ -2485,27 +2485,27 @@ health_mind:
 
 | फाईल | sha256 |
 |---|---|
-| `engine/constants.py` | ac043a4158ff |
+| `engine/constants.py` | c8b9bbf4d552 |
 | `engine/positions.py` | 274b6f42f64f |
 | `engine/chart.py` | 92c77cf0e88a |
 | `engine/houses.py` | 311b43d4e285 |
 | `engine/vargas.py` | 25b6d96fc3c7 |
 | `engine/yogas/rules.yaml` | 0cb9622b17d1 |
 | `engine/yogas/evaluate.py` | 77b5f3551ebc |
-| `engine/manglik.py` | 0e73ff794796 |
+| `engine/manglik.py` | b6bbf536fe70 |
 | `engine/matching.py` | 21b857143983 |
-| `engine/shadbala.py` | 6757b21656e9 |
+| `engine/shadbala.py` | b4aa6f9f3131 |
 | `engine/ashtakavarga.py` | 8c8a5f13d458 |
-| `engine/jaimini.py` | 62f0dadd71f7 |
+| `engine/jaimini.py` | 282af00cf317 |
 | `engine/dashas.py` | e3d75f376411 |
-| `engine/dashas_other.py` | 50c1403a44ae |
+| `engine/dashas_other.py` | 23dbec10d865 |
 | `engine/transits.py` | 0cb6ff380420 |
 | `engine/panchang.py` | 82df63713b53 |
 | `engine/daily.py` | 6dc4e4d14fcc |
 | `engine/lunar.py` | 1f94bbdd53aa |
-| `engine/muhurta.py` | 3c122ca16bba |
-| `engine/festivals.py` | b7c77190c415 |
-| `engine/varshaphal.py` | 5ea645e03622 |
+| `engine/muhurta.py` | 94d2b990f105 |
+| `engine/festivals.py` | 8634f314b4eb |
+| `engine/varshaphal.py` | ee6273cb694e |
 | `engine/timezones.py` | 7ee0bc98dda0 |
 | `engine/ephemeris/ayanamsa.py` | acc578212da0 |
 | `backend/findings/weights.yaml` | 40b3fadcbb1c |
@@ -2516,4 +2516,4 @@ health_mind:
 | `backend/findings/scoring.py` | c263a3f1b8f0 |
 | `backend/findings/builder.py` | 54c6566f8c03 |
 | `backend/findings/transits.py` | c716bd0e2466 |
-| `backend/findings/windows.py` | 4a616bc79dc5 |
+| `backend/findings/windows.py` | fe2c633f11f5 |

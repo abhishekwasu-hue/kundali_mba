@@ -55,13 +55,6 @@
         "tolerance_days": 51
       },
       {
-        "chapter": "career",
-        "purpose": "settle_abroad",
-        "start": "2028-11-27",
-        "end": "2028-12-26",
-        "tolerance_days": 51
-      },
-      {
         "chapter": "income",
         "purpose": "business_start",
         "start": "2028-04-09",
@@ -110,6 +103,12 @@
       "D7",
       "D24",
       "D60"
+    ],
+    "no_windows": [
+      [
+        "career",
+        "settle_abroad"
+      ]
     ]
   }
 }

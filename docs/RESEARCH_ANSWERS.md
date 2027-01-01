@@ -1,5 +1,7 @@
 # Open questions answered by web research (24-12-2026)
 
+The astrology questions left open here were settled later from books: see RESEARCH_ANSWERS_BOOKS.md, which wins where the two differ.
+
 This is web research. It is **not** an astrologer's, lawyer's or accountant's opinion. Many pages were read through a summarising tool, so reopen the source before changing a table. Strength: **settled** (sources agree), **differ** (schools or publishers disagree), **not found**.
 
 ## Changed in the code after this research

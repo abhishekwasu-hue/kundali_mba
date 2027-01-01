@@ -476,7 +476,7 @@
   polarity: care
   themes: [children, expenses]
   part: null
-  text: {mr: स्वतःच्या अपत्यांविषयी ओढ अपूर्ण वाटणे आणि श्रद्धेच्या प्रवासावर खर्च होणे संभवते., hi: संतान-सुख की चाह अधूरी लगना और आस्था से जुड़ी यात्राओं पर खर्च होना संभव है।, en: Longing around children and spending on journeys of faith are possible.}
+  text: {mr: मुलांविषयीच्या काही इच्छांना वेळ लागू शकतो आणि श्रद्धेच्या प्रवासावर खर्च होऊ शकतो., hi: बच्चों से जुड़ी कुछ इच्छाओं में समय लग सकता है और आस्था की यात्राओं पर खर्च हो सकता है।, en: Longing around children and spending on journeys of faith are possible.}
   action: {mr: मानसिक ताण आल्यास समुपदेशकाशी बोला आणि तीर्थयात्रा किंवा सेवेचा खर्च आधी ठरवा., hi: मन पर बोझ हो तो परामर्शदाता से बात करें और तीर्थ या सेवा का बजट पहले तय करें।, en: 'Speak with a counsellor if this weighs on you, and budget pilgrimages beforehand.'}
   source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '60', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: bl.06.01
@@ -716,7 +716,7 @@
   polarity: mixed
   themes: [change, obstacles]
   part: null
-  text: {mr: विरोधकांवर विजय मिळवण्याची शक्ती आहे; पाणी आणि सरपटणाऱ्या प्राण्यांजवळ तसेच आरोग्यात सावधगिरी हवी., hi: विरोधियों पर जीत की क्षमता है; पानी और रेंगने वाले जीवों के पास तथा सेहत में सतर्कता रखें।, en: 'You can overcome opponents, with care advised around water, reptiles and your health.'}
+  text: {mr: विरोधकांवर विजय मिळवण्याची शक्ती आहे; पाण्याजवळ तसेच आरोग्यात सावधगिरी हवी., hi: विरोधियों पर जीत की क्षमता है; पानी के पास तथा सेहत में सतर्कता रखें।, en: 'You can overcome opponents, with care advised around water and about your health.'}
   action: {mr: पाण्याजवळ सुरक्षा साधने वापरा आणि वार्षिक आरोग्य तपासणी ठेवा., hi: पानी के पास सुरक्षा-साधन अपनाएँ और वार्षिक स्वास्थ्य-जाँच कराएँ।, en: Use safety gear near water and keep a yearly health check.}
   source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '90', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: bl.08.07

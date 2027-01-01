@@ -20,7 +20,7 @@ BHADRAPADA = MONTHS.index("bhadrapada")  # amanta: its dark half is the Pitru Pa
 class Observance(NamedTuple):
     date: date
     candidates: tuple[date, ...]  # two days when the choice is in doubt
-    flags: tuple[str, ...]  # "two_days", "no_day", "adhik_month", "kshaya_month"
+    flags: tuple[str, ...]  # "two_days", "no_day", "adhik_month", "adhik_kept", "kshaya_month"
     tithi: int
     month: int  # amanta, 0 = chaitra
 
@@ -66,26 +66,38 @@ def _aparahna(days: _Days, tithi: Tithi) -> tuple[date, tuple[date, ...], tuple[
 
 
 def next_observance(number: int, month: int, after: date, days: _Days, moment: str = "aparahna",
-                    ayanamsa: str = "lahiri") -> Observance:  # fmt: skip
+                    ayanamsa: str = "lahiri", death: date | None = None,
+                    died_adhik: bool = False) -> Observance:  # fmt: skip
     """The first day on or after `after` of tithi `number` (1..30) of amanta `month`. `moment`: "aparahna" for a
-    shraddha, "sunrise" for a birthday."""
+    shraddha, "sunrise" for a birthday. An adhik month is passed over for the nija one, with the two exceptions of
+    Dharmasindhu (third pariccheda): the first yearly shraddha after `death`, and, after a death in an adhik month
+    (`died_adhik`), every year in which that same month is adhik again."""
     start = days.midnight(after)
-    tithis = tithi_span(start - 3, start + 430, ayanamsa)  # a year with a thirteenth month is up to 385 days
-    adhik = False
+    # a year with a thirteenth month is up to 385 days
+    tithis = tithi_span(start - (40 if death else 3), start + 430, ayanamsa)
+    adhik = kept = False
     for t in tithis:
         if t.number != number or month not in (t.month, t.also):
             continue
-        if t.adhik:  # observed in the nija month which follows (docs/OPEN_QUESTIONS.md B903)
-            adhik = True
+        own = bool(death) and t.adhik and (died_adhik or 200 < (_about(t.start) - death).days < 400)
+        if t.adhik and not own:  # observed in the nija month which follows (docs/OPEN_QUESTIONS.md B903)
+            adhik = _about(t.end) >= after
+            continue
+        if kept:  # this year's day stood in the adhik month just before
+            kept = False
             continue
         if moment == "aparahna":
             day, candidates, flags = _aparahna(days, t)
         else:
             day, hit = _observed(days, t, moment)
+            rise, sset, _ = days.sun(day)
+            if hit and t.end - rise < (sset - rise) * 2 / 15:  # Dharmasindhu: more than two muhurtas after sunrise
+                day -= timedelta(days=1)
             candidates, flags = (day,), () if hit else ("no_day",)
         if day < after:
-            adhik = False
+            adhik, kept = False, own
             continue
+        flags += ("adhik_kept",) if own else ()
         flags += ("adhik_month",) if adhik else ()
         flags += ("kshaya_month",) if t.also is not None else ()
         return Observance(day, candidates, flags, number, month)
@@ -93,8 +105,9 @@ def next_observance(number: int, month: int, after: date, days: _Days, moment: s
 
 
 def pitru_paksha_tithi(number: int) -> int:
-    """The tithi of the Pitru Paksha for a death tithi of either paksha. A Purnima death keeps Bhadrapada Purnima,
-    which opens the fortnight (docs/OPEN_QUESTIONS.md B950); Amavasya is Sarva Pitru."""
-    if number in (SHUKLA_PURNIMA, AMAVASYA):
-        return number
+    """The tithi of the Pitru Paksha for a death tithi of either paksha. Dharmasindhu (Mahalaya) moves a Purnima and a
+    Chaturdashi death to Sarva Pitru Amavasya (docs/RESEARCH_ANSWERS_BOOKS.md B950); the Chaturdashi itself is for a
+    violent death."""
+    if number % 15 in (0, 14):
+        return AMAVASYA
     return 15 + (number - 1) % 15 + 1

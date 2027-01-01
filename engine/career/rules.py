@@ -534,8 +534,8 @@ def _planet_atom(f: Facts, key: str, wanted, node: dict, scope: Scope) -> bool |
 
 def _argala_target(f: Facts, on) -> int:
     lagna = f.chart.lagna.sign
-    if on == "al":
-        return f.chart.jaimini.arudhas[1]
+    if on in ("al", "al7"):  # the Arudha Lagna, and the seventh from it
+        return (f.chart.jaimini.arudhas[1] + (6 if on == "al7" else 0)) % 12
     return lagna if on == "lagna" else (lagna + on - 1) % 12
 
 

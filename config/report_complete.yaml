@@ -60,7 +60,7 @@ purposes:
   # `require`: factors a window always needs, whatever the past events kept; `mark`: how it is printed
   promotion: {houses: [10, 11, 6, 2], transit: [10], require: [ad, pd, double_transit]}
   go_abroad: {houses: [12, 9, 3, 7], transit: [12, 9], planets: [rahu]}
-  settle_abroad: {houses: [12, 9, 10, 11], transit: [12, 4]}
+  settle_abroad: {houses: [12, 9, 10], transit: [12]}
   return_home: {houses: [4, 2], transit: [4]}
   profession: {houses: [10, 6, 2, 11], transit: [10]}
   family_business: {houses: [2, 7, 10, 11], transit: [2, 10]}
@@ -69,12 +69,12 @@ purposes:
   property_rent: {houses: [4, 2, 11], transit: [4]}
   teaching_writing: {houses: [3, 5, 9, 2], transit: [5, 9]}
   business_start: {houses: [7, 10, 11, 3], transit: [7, 10]}
-  marriage: {houses: [7, 2, 11], transit: [7]}
-  children: {houses: [5, 9, 2, 11], transit: [5], mark: plan_ahead}
+  marriage: {houses: [7, 2, 11], transit: [7], planets: [venus]}
+  children: {houses: [5, 9, 2, 11], transit: [5], planets: [jupiter], mark: plan_ahead}
   home_move: {houses: [4, 3, 12], transit: [4], mark: plan_ahead}
-  property_purchase: {houses: [4, 11, 2], transit: [4]}
+  property_purchase: {houses: [4, 11, 2], transit: [4], planets: [mars]}
   investment: {houses: [2, 11, 5], transit: [2, 11]}
-  education: {houses: [4, 5], transit: [4, 5]}
+  education: {houses: [4, 5, 9], transit: [4, 5]}
 # the ages (completed years, both ends included) at which a window of a purpose or question topic is given at all:
 # judged at the window's own dates, so a window is cut to them
 ages:
@@ -104,18 +104,18 @@ reader_ages: {teen: 13, adult: 18, children_grown: 50, elder: 60}
 events:
   first_job: {houses: [10, 6, 2, 11], transit: [10]}
   job_change: {houses: [10, 6, 9, 12], transit: [10]}
-  marriage: {houses: [7, 2, 11], transit: [7]}
-  move_abroad: {houses: [12, 9, 3, 7], transit: [12, 9]}
-  child_birth: {houses: [5, 9, 2, 11], transit: [5]}
+  marriage: {houses: [7, 2, 11], transit: [7], planets: [venus]}
+  move_abroad: {houses: [12, 9, 3, 7], transit: [12, 9], planets: [rahu]}
+  child_birth: {houses: [5, 9, 2, 11], transit: [5], planets: [jupiter]}
   business_start: {houses: [7, 10, 11, 3], transit: [7, 10]}
-  property: {houses: [4, 11, 2], transit: [4]}
+  property: {houses: [4, 11, 2], transit: [4], planets: [mars]}
 
 foreign:                  # C3.1, points per factor found; level = the first floor reached
   points: {lord12_in_1_9_10: 2, lord4_afflicted: 1, house4_afflicted: 1, rahu_in_house: 1, rahu_dispositor: 1,
            link_9_12: 2, dasha_sequence: 2}
   rahu_houses: [1, 4, 7, 9, 10, 12]
   levels: {strong: 7, good: 5, moderate: 3}
-  stay_years: {long: 5, medium: 2}      # years of antardashas signifying 9 or 12 within the horizon
+  stay_years: {long: 5, medium: 2}      # the longest unbroken run of antardashas signifying 9 or 12
   money_margin: 2                       # points by which one side must lead
 # C3.2 income streams and C3.4 asset types: houses and natural karakas averaged as in engine.career.verdict
 streams:

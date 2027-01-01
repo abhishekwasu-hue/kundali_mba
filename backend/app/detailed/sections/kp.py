@@ -116,6 +116,8 @@ def build(ctx) -> Section:
             ),
             Note(text=said["levels_note"][lang]),
             rule(said["rules"]["levels"], lang),
+            KV(rows=[(i18n.planet(p, lang), planets(data["node_agents"][p])) for p in ("rahu", "ketu")]),
+            rule(said["rules"]["nodes"], lang),
         ]
     ruling = data["ruling"]
     local = ruling["at"].astimezone(timezone(timedelta(minutes=ruling["offset_minutes"])))

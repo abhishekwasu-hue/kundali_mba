@@ -57,7 +57,38 @@ def test_month_systems_and_pitru_paksha_tithi():
     ashwina = MONTHS.index("ashwina")
     assert shraddha.amanta_month(ashwina, 20, "purnimanta") == MONTHS.index("bhadrapada")
     assert shraddha.amanta_month(ashwina, 5, "purnimanta") == ashwina
-    assert [shraddha.pitru_paksha_tithi(n) for n in (1, 16, 8, 15, 30)] == [16, 16, 23, 15, 30]
+    assert [shraddha.pitru_paksha_tithi(n) for n in (1, 16, 8, 15, 30)] == [16, 16, 23, 30, 30]
+    assert [shraddha.pitru_paksha_tithi(n) for n in (14, 29)] == [30, 30]  # Dharmasindhu, Mahalaya
+
+
+def test_the_two_exceptions_that_keep_a_shraddha_in_the_adhik_month():
+    """2023 had an adhik Shravana (18 July to 16 August), 2004 as well (18 July to 16 August)."""
+    days, shravana = shraddha.days_of(PUNE["latitude"], PUNE["longitude"]), MONTHS.index("shravana")
+
+    def find(after, **kw):
+        return shraddha.next_observance(8, shravana, after, days, **kw)
+
+    usual = find(date(2023, 7, 1))
+    assert usual.date > date(2023, 8, 16) and "adhik_month" in usual.flags
+    first = find(date(2023, 7, 1), death=date(2022, 8, 5))
+    assert date(2023, 7, 18) <= first.date <= date(2023, 8, 16) and "adhik_kept" in first.flags
+    # once it has been observed, the nija month of the same year does not ask for it again
+    assert find(date(2023, 8, 12), death=date(2022, 8, 5)).date.year == 2024
+    assert find(date(2023, 7, 1), death=date(2015, 8, 5)).date == usual.date
+    assert "adhik_kept" in find(date(2023, 7, 1), death=date(2004, 7, 25), died_adhik=True).flags
+
+
+def test_a_tithi_birthday_needs_two_muhurtas_after_sunrise():
+    days = shraddha.days_of(PUNE["latitude"], PUNE["longitude"])
+    moved = 0
+    for number in range(1, 31):
+        found = shraddha.next_observance(number, 0, date(2026, 1, 1), days, "sunrise")
+        rise, sset, _ = days.sun(found.date)
+        tithi = next(t for t in shraddha.tithi_span(rise - 3, rise + 3, "lahiri") if t.number == number)
+        left = (tithi.end - rise) / (sset - rise) * 15
+        assert left > 2 and ("no_day" in found.flags or tithi.start < days.sun(found.date)[2])
+        moved += tithi.start > rise and "no_day" not in found.flags
+    assert moved
 
 
 def test_ancestor_dates_reminders_and_deletion(client, family):

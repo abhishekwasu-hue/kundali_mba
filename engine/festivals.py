@@ -34,6 +34,8 @@ NIGHT_PERIODS = {"pradosh_kaal": (0.0, 0.2)}  # the first fifth of the night
 STANDARD = "Widely published standard method (drik almanac practice)"
 CHINTAMANI = "Muhurta Chintamani tradition, widely published observance rule"
 
+SINDHU = "Dharmasindhu, second pariccheda"
+
 
 class Rule(NamedTuple):
     id: str
@@ -75,7 +77,7 @@ FESTIVALS = [
     Rule("bali_pratipada", "kartika", 1, "sunrise"),
     Rule("bhau_beej", "kartika", 2, "aparahna", later=True),
     Rule("prabodhini_ekadashi", "kartika", 11, "sunrise", later=True),
-    Rule("tulsi_vivah", "kartika", 12, "pradosh"),
+    Rule("tulsi_vivah", "kartika", 12, "sunrise", SINDHU),
     Rule("tripuri_purnima", "kartika", 15, "pradosh"),
     Rule("datta_jayanti", "margashirsha", 15, "pradosh"),
     Rule("vasant_panchami", "magha", 5, "purvahna_kaal"),
@@ -161,6 +163,14 @@ class _Days:
         }[name]
 
 
+def _next_evening(days: _Days, day: Date, tithi: Tithi, following: Tithi) -> bool:
+    """Dharmasindhu on Lakshmi Puja: the day after, when the Amavasya also reaches that evening, or when it fills more
+    than three quarters of that daytime and the Pratipada is the longer of the two."""
+    rise, sset, _ = days.sun(day + timedelta(days=1))
+    longer = following.end - following.start > tithi.end - tithi.start
+    return tithi.end > sset or (tithi.end > rise + 0.75 * (sset - rise) and longer)
+
+
 def _observed(days: _Days, tithi: Tithi, moment: Moment, later: bool = False) -> tuple[Date, bool]:
     """(date, whether the tithi was running at the moment on that date)."""
     start = datetime(2000, 1, 1) + timedelta(days=tithi.start - 2451544.5)
@@ -200,6 +210,7 @@ def festival_calendar(
     days = _Days(lat, lon, utc_offset_minutes)
     first, last = Date(year, 1, 1), Date(year, 12, 31)
     tithis = tithi_span(days.midnight(first) - 3, days.midnight(last) + 3, settings.ayanamsa)
+    after = dict(zip(tithis, tithis[1:], strict=False))
     yearly = [r for r in FESTIVALS if tradition in r.traditions]
     out: list[Festival] = []
 
@@ -210,6 +221,8 @@ def festival_calendar(
             rise, sset, _ = days.sun(day)
             if tithi.end - rise < (sset - rise) * rule.min_after / 15:
                 day -= timedelta(days=1)
+        if rule.id == "lakshmi_puja" and tradition == "mr" and hit and _next_evening(days, day, tithi, after[tithi]):
+            day += timedelta(days=1)
         flags = [] if hit else ["tithi_missed_moment"]
         if rule.id == "sankashti_chaturthi" and day.weekday() == 1:
             flags.append("angarki")

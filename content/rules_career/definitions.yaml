@@ -56,7 +56,7 @@ fields:
   wool_textiles:       {mr: 'लोकर व कापड', hi: 'ऊन व वस्त्र', en: 'Wool and textiles', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
   writing_accounts:    {mr: 'लेखन व हिशेब', hi: 'लेखन व लेखा', en: 'Writing and accounts', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
 
-# Functional nature by rising sign (ch. 34, v. 19-44). `yoga` = planets the text says cause the yoga; `maraka` = named killers
+# Functional nature by rising sign (ch. 34, v. 19-44; Mars for Leo and Saturn for Libra rule an angle and a trine, v. 13). `yoga` = planets the text says cause the yoga; `maraka` = named killers
 # (used only as a money/health-care flag, never worded to a customer). Planets not listed are left unstated by the text.
 functional_by_lagna:
   chapter: '34'
@@ -67,10 +67,10 @@ functional_by_lagna:
     taurus:      {benefic: [saturn, sun], malefic: [jupiter, venus, moon], yoga: [saturn], maraka: [jupiter, moon, venus, mars], neutral: []}
     gemini:      {benefic: [venus], malefic: [mars, jupiter, sun], yoga: [], maraka: [moon], neutral: []}
     cancer:      {benefic: [mars, jupiter, moon], malefic: [venus, mercury], yoga: [mars], maraka: [saturn, sun], neutral: []}
-    leo:         {benefic: [mars, jupiter, sun], malefic: [mercury, venus, saturn], yoga: [], maraka: [saturn, moon], neutral: []}
+    leo:         {benefic: [mars, jupiter, sun], malefic: [mercury, venus, saturn], yoga: [mars], maraka: [saturn, moon], neutral: []}
     virgo:       {benefic: [mercury, venus], malefic: [mars, jupiter, moon], yoga: [venus, mercury], maraka: [venus], neutral: []}
-    libra:       {benefic: [saturn, mercury], malefic: [jupiter, sun, mars], yoga: [moon, mercury], maraka: [mars], neutral: [venus]}
-    scorpio:     {benefic: [jupiter, moon], malefic: [venus, mercury, saturn], yoga: [sun, moon], maraka: [venus], neutral: [mars]}
+    libra:       {benefic: [saturn, mercury], malefic: [jupiter, sun, mars], yoga: [moon, mercury, saturn], maraka: [mars, jupiter, sun], neutral: [venus]}
+    scorpio:     {benefic: [jupiter, moon], malefic: [venus, mercury, saturn], yoga: [sun, moon], maraka: [venus, mercury, saturn], neutral: [mars]}
     sagittarius: {benefic: [mars, sun], malefic: [venus], yoga: [sun, mercury], maraka: [saturn, venus], neutral: [jupiter]}
     capricorn:   {benefic: [venus, mercury], malefic: [mars, jupiter, moon], yoga: [venus], maraka: [mars, jupiter, moon], neutral: [sun]}
     aquarius:    {benefic: [venus, saturn], malefic: [jupiter, moon, mars], yoga: [venus], maraka: [jupiter, sun, mars], neutral: []}

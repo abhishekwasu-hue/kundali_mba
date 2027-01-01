@@ -7,11 +7,11 @@ from datetime import UTC, datetime, timedelta
 
 import numpy as np
 
-from engine.constants import PLANETS, SIGN_LORDS, VIMSHOTTARI, WEEKDAYS
+from engine.constants import PLANETS, SEVEN, SIGN_LORDS, VIMSHOTTARI, WEEKDAYS
 from engine.ephemeris import get_ephemeris
 from engine.models import Chart, EngineSettings
 from engine.panchang import sun_times
-from engine.positions import body_positions
+from engine.positions import aspected_signs, body_positions
 from engine.timezones import jd_to_datetime
 
 AYANAMSA = "kp"
@@ -112,6 +112,19 @@ def significators(planets: dict[str, dict], cusps: list[dict]) -> dict:
     return {"planets": by_planet, "houses": by_house}
 
 
+def node_agents(planets: dict[str, dict]) -> dict[str, list[str]]:
+    """The planets Rahu and Ketu act for (KP Reader III), in order: those joined with the node (same sign), or, when
+    there are none, those aspecting it; then its star lord and its sign lord."""
+    signs = {p: int(d["longitude"] // 30) for p, d in planets.items()}
+    out = {}
+    for node in ("rahu", "ketu"):
+        joined = [p for p in SEVEN if signs[p] == signs[node]]
+        seen = [p for p in SEVEN if signs[node] in aspected_signs(p, signs[p])]
+        own = [planets[node]["star_lord"], planets[node]["sign_lord"]]
+        out[node] = list(dict.fromkeys(p for p in [*(joined or seen), *own] if p in SEVEN))
+    return out
+
+
 def _jd(at: datetime) -> float:
     at = at.astimezone(UTC)
     return at.toordinal() + 1721424.5 + (at.hour + at.minute / 60 + at.second / 3600) / 24
@@ -142,7 +155,7 @@ def ruling_planets(
 def kp(chart: Chart, at: datetime, place: dict | None = None, ayanamsa: str = AYANAMSA) -> dict:
     """`at` (timezone-aware) and `place` ({latitude, longitude, utc_offset_minutes}; default the birth place) are for
     the ruling planets only. Returns {ayanamsa, ayanamsa_degrees, time_dependent, cusps, planets, significators,
-    ruling}. Without a birth time the cusps, houses and significators are None."""
+    node_agents, ruling}. Without a birth time the cusps, houses and significators are None."""
     jd, birth, settings = chart.time.jd_ut, chart.birth, chart.settings
     positions = body_positions(jd, settings.model_copy(update={"ayanamsa": ayanamsa}))
     planets = {p: {"longitude": positions[p].longitude, **kp_lords(positions[p].longitude)} for p in PLANETS}
@@ -165,6 +178,7 @@ def kp(chart: Chart, at: datetime, place: dict | None = None, ayanamsa: str = AY
         "cusps": cusps,
         "planets": planets,
         "significators": sig,
+        "node_agents": node_agents(planets),
         "ruling": ruling_planets(
             at, where["latitude"], where["longitude"], where["utc_offset_minutes"], settings.true_node, ayanamsa
         ),

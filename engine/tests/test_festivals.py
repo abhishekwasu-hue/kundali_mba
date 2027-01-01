@@ -34,7 +34,7 @@ def on(calendar, name):
         ("dhanteras", date(2025, 10, 18)),
         ("bali_pratipada", date(2025, 10, 22)),
         ("tripuri_purnima", date(2025, 11, 5)),
-        ("lakshmi_puja", date(2025, 10, 20)),  # a convention choice: some Maharashtra almanacs print the 21st
+        ("lakshmi_puja", date(2025, 10, 21)),  # Dharmasindhu, and the Maharashtra holiday list
     ],
 )
 def test_published_dates(mr_2025, name, day):
@@ -105,3 +105,23 @@ def test_raksha_bandhan_leaves_bhadra_and_keeps_the_published_dates():
     want = {2022: (8, 11), 2023: (8, 30), 2024: (8, 19), 2025: (8, 9), 2026: (8, 28), 2027: (8, 17), 2028: (8, 5)}
     for year, (month, day) in want.items():
         assert on(festival_calendar(year, *PUNE), "raksha_bandhan") == [date(year, month, day)], year
+
+
+@pytest.mark.parametrize(
+    ("year", "tradition", "day"),
+    [
+        (2023, "mr", (11, 12)),
+        (2024, "mr", (11, 1)),  # Amavasya also reaches the second evening; official Maharashtra holiday
+        (2024, "hi", (10, 31)),
+        (2025, "mr", (10, 21)),  # it fills more than three quarters of the second day and the Pratipada is longer
+        (2025, "hi", (10, 20)),
+        (2026, "mr", (11, 8)),
+    ],
+)
+def test_lakshmi_puja_follows_dharmasindhu_in_marathi_calendars(year, tradition, day):
+    assert on(festival_calendar(year, *PUNE, tradition), "lakshmi_puja") == [date(year, *day)]
+
+
+@pytest.mark.parametrize(("year", "day"), [(2024, (11, 13)), (2027, (11, 11))])
+def test_tulsi_vivah_is_on_the_day_after_ekadashi(year, day):
+    assert on(festival_calendar(year, *PUNE), "tulsi_vivah") == [date(year, *day)]

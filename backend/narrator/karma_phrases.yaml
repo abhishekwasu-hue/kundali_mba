@@ -123,7 +123,13 @@ fact:
   lord_in: {mr: "{h}व्या भावाचा स्वामी {m}व्या भावात आहे", hi: "{h}वें भाव का स्वामी {m}वें भाव में है", en: "the ruler of house {h} sits in house {m}"}
   occupant: {mr: "{p} {h}व्या भावात आहे", hi: "{p} {h}वें भाव में है", en: "{p} sits in house {h}"}
   aspect: {mr: "{p} {h}व्या भावावर दृष्टी टाकतो", hi: "{p} {h}वें भाव को देखता है", en: "{p} looks at house {h}"}
-  sits: {mr: "या काळाचा स्वामी {p} {h}व्या भावात आहे", hi: "इस काल का स्वामी {p} {h}वें भाव में है", en: "{p}, lord of this period, sits in house {h}"}
-  sits_rules: {mr: "या काळाचा स्वामी {p} {h}व्या भावात असून {r}व्या भावाचा स्वामी आहे", hi: "इस काल का स्वामी {p} {h}वें भाव में है और {r}वें भाव का स्वामी है", en: "{p}, lord of this period, sits in house {h} and rules house {r}"}
-  rules: {mr: "या काळाचा स्वामी {p} {h}व्या भावाचा स्वामी आहे", hi: "इस काल का स्वामी {p} {h}वें भाव का स्वामी है", en: "{p}, lord of this period, rules house {h}"}
-  period: {mr: "{p} हा या काळाचा स्वामी आहे", hi: "{p} इस काल का स्वामी है", en: "{p} is the lord of this period"}
+  level:
+    md: {mr: "महादशेचा", hi: "महादशा का", en: "mahadasha"}
+    ad: {mr: "अंतर्दशेचा", hi: "अंतर्दशा का", en: "antardasha"}
+    pd: {mr: "प्रत्यंतर दशेचा", hi: "प्रत्यंतर दशा का", en: "pratyantar dasha"}
+    md_ad: {mr: "महादशा आणि अंतर्दशा या दोन्हींचा", hi: "महादशा और अंतर्दशा दोनों का", en: "mahadasha and antardasha"}
+    ad_pd: {mr: "अंतर्दशा आणि प्रत्यंतर दशा या दोन्हींचा", hi: "अंतर्दशा और प्रत्यंतर दशा दोनों का", en: "antardasha and pratyantar dasha"}
+  sits: {mr: "{l} स्वामी {p} {h}व्या भावात आहे", hi: "{l} स्वामी {p} {h}वें भाव में है", en: "{p}, the {l} lord, sits in house {h}"}
+  sits_rules: {mr: "{l} स्वामी {p} {h}व्या भावात असून {r}व्या भावाचा स्वामी आहे", hi: "{l} स्वामी {p} {h}वें भाव में है और {r}वें भाव का स्वामी है", en: "{p}, the {l} lord, sits in house {h} and rules house {r}"}
+  rules: {mr: "{l} स्वामी {p} {h}व्या भावाचा स्वामी आहे", hi: "{l} स्वामी {p} {h}वें भाव का स्वामी है", en: "{p}, the {l} lord, rules house {h}"}
+  period: {mr: "{p} हा {l} स्वामी आहे", hi: "{p} {l} स्वामी है", en: "{p} is the {l} lord"}

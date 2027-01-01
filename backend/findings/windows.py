@@ -6,7 +6,7 @@ sections can tell one date differently. All dates are the real starts and ends o
 Saturn's stays, transit months), never the edge of the report's own horizon (A1); a period that runs past what a
 section looks at keeps its real end and is marked "continues".
 
-Sources: dasha lords BPHS ch. 34 and 46; transits counted from the Moon Phaladeepika ch. 26.
+Sources: dasha lords BPHS ch. 47 and 48; transits counted from the Moon Phaladeepika ch. 26.
 """
 
 from datetime import date, timedelta
@@ -50,7 +50,7 @@ def window_horizon(today: date) -> date:
 
 def period_tone(chart: Chart, lords: list[str]) -> Tone:
     """One tone per period, used by every section, so no period is called both favourable and difficult.
-    Dasha lord strength and functional role: BPHS ch. 34 and 46."""
+    Dasha lord strength and functional role: BPHS ch. 34, 47 and 48."""
     _, house, _ = reference_houses(chart)
     value = sum(planet_strength(chart, p) for p in lords) / len(lords)
     functional = lords[-1]

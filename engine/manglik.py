@@ -10,7 +10,8 @@ from pydantic import BaseModel
 from engine.models import Chart
 from engine.positions import aspected_signs
 
-# Houses of Mars that make the dosha. The list with the 2nd house, usual in Maharashtra and the south.
+# Houses of Mars that make the dosha. BPHS 80.47-49 names 4, 7, 8 and 12 (and the 1st in Muhurta
+# Chintamani's commentary); the 2nd is later practice.
 MANGLIK_HOUSES = (1, 2, 4, 7, 8, 12)
 # Own and exaltation signs of Mars (Aries, Scorpio, Capricorn), and Leo and Aquarius.
 CANCELLING_SIGNS = {0: "mars_own_sign", 7: "mars_own_sign", 9: "mars_exalted", 4: "mars_in_leo", 10: "mars_in_aquarius"}

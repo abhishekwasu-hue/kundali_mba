@@ -173,3 +173,9 @@ def test_plans_and_message_identity(session):
     message = contract.Message(kind="birthday", lang="en", send_on=TODAY, events=[event], templates=["a"],
                                title="t", short="s", blocks=[], whatsapp_template="w")  # fmt: skip
     assert message.dedup_key == message.model_copy().dedup_key and len(message.dedup_key) == 64
+
+
+def test_an_approximate_time_gives_no_pratyantar_dates():
+    """B805: a quarter of an hour moves these dates by weeks."""
+    found = events.detect(chart(accuracy="approximate_15min"), TODAY, 700)
+    assert not [e for e in found if e.kind == "pd_change"] and [e for e in found if e.kind == "ad_change"]

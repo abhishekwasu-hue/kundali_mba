@@ -67,8 +67,8 @@
       {
         "chapter": "career",
         "purpose": "settle_abroad",
-        "start": "2026-12-27",
-        "end": "2027-02-11",
+        "start": "2030-02-10",
+        "end": "2030-08-07",
         "tolerance_days": 55
       },
       {
@@ -89,7 +89,7 @@
         "chapter": "family",
         "purpose": "marriage",
         "start": "2026-12-27",
-        "end": "2027-04-01",
+        "end": "2027-06-18",
         "tolerance_days": 55
       },
       {

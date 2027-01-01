@@ -23,6 +23,14 @@ p17Note_adhik_month:
   - "या वर्षी अधिक महिना आहे. श्राद्ध निज महिन्यात धरले आहे."
   - "इस वर्ष अधिक मास है। श्राद्ध निज मास में रखा गया है।"
   - "This year has an extra (Adhika) month. The day is kept in the regular (Nija) month."
+p17Note_adhik_kept:
+  - "या वर्षी अधिक महिना आहे. धर्मसिंधूनुसार हे श्राद्ध अधिक महिन्यातच धरले आहे."
+  - "इस वर्ष अधिक मास है। धर्मसिंधु के अनुसार यह श्राद्ध अधिक मास में ही रखा गया है।"
+  - "This year has an extra (Adhika) month. By the Dharmasindhu this day is kept in the extra month itself."
+p17Note_sarva_pitru_tithi:
+  - "पौर्णिमा किंवा चतुर्दशी तिथीचे पितृपक्षातील श्राद्ध सर्वपित्री अमावास्येला धरले आहे. तुमच्या घरची प्रथा वेगळी असल्यास ती पाळा."
+  - "पूर्णिमा या चतुर्दशी तिथि का पितृपक्ष श्राद्ध सर्वपितृ अमावस्या को रखा गया है। आपके परिवार की प्रथा अलग हो तो उसे मानें।"
+  - "For a Purnima or Chaturdashi tithi the Pitru Paksha day is kept on Sarva Pitru Amavasya. If your family's custom differs, please follow it."
 p17Note_kshaya_month:
   - "या वर्षी क्षय महिना आहे. कृपया तुमच्या पंचांगातूनही दिवस तपासा."
   - "इस वर्ष क्षय मास है। कृपया अपने पंचांग से भी दिन देख लें।"

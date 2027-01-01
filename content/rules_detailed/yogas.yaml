@@ -6,7 +6,7 @@
   part: null
   text: {mr: 'केंद्रेश आणि त्रिकोणेश एकत्र आल्यास मान, पद आणि सुख यांना आधार मानला जातो.', hi: 'केंद्रेश और त्रिकोणेश के जुड़ने से सम्मान, पद और सुख को सहारा माना जाता है।', en: 'When lords of an angle and a trine join, the chart is read as supporting honour, position and happiness.'}
   action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
-  source: {work: BPHS, chapter: 39 (Santhanam translation), verses: 6-8, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+  source: {work: BPHS, chapter: 34 (Santhanam translation), verses: 11-13, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: yg.dhana
   when: {yoga: dhana}
   polarity: good
@@ -14,7 +14,7 @@
   part: null
   text: {mr: धनकारक स्वामींचे संबंध धनसंचयाला आधार देणारे मानले जातात., hi: धनदायक स्वामियों के संबंध धन-संचय को सहारा देने वाले माने जाते हैं।, en: Links between wealth-giving lords are read as supporting the building of money.}
   action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
-  source: {work: BPHS, chapter: 41 (Santhanam translation), verses: '1', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+  source: {work: BPHS, chapter: 13 (Santhanam translation), verses: 4-5, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: yg.ruchaka
   when: {yoga: ruchaka}
   polarity: good
@@ -110,7 +110,7 @@
   part: null
   text: {mr: 'केमद्रुम योगात स्थैर्य, बचत आणि आधार देणारी संगत जपणे उपयोगी ठरते.', hi: 'केमद्रुम योग में स्थिरता, बचत और सहारा देने वाली संगति बनाना उपयोगी होता है।', en: 'Kemadruma is read as asking for steadiness, savings and company that supports you.'}
   action: {mr: बचत आणि आधार आधीच आखा आणि आठवड्यात एक स्थिर पाऊल टाका., hi: बचत और सहारे की योजना पहले बनाएँ और हर सप्ताह एक स्थिर कदम रखें।, en: 'Plan savings and support in advance, and take one steady step a week.'}
-  source: {work: BPHS, chapter: 37 (Santhanam translation), verses: '4', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+  source: {work: BPHS, chapter: 37 (Santhanam translation), verses: 11-13, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
 - id: yg.sunapha
   when: {yoga: sunapha}
   polarity: good
@@ -118,7 +118,7 @@
   part: null
   text: {mr: 'सुनफा योग स्वकष्टाची मालमत्ता, शहाणपण आणि धन देणारा मानला आहे.', hi: 'सुनफा योग स्व-अर्जित संपत्ति, बुद्धिमत्ता और धन देने वाला माना गया है।', en: 'Sunapha is read as giving self-earned property, wisdom and wealth.'}
   action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
-  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '5', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: 5-6, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
 - id: yg.anapha
   when: {yoga: anapha}
   polarity: good
@@ -182,7 +182,7 @@
   part: null
   text: {mr: वसुमती योग घरात भरपूर धन टिकवणारा मानला आहे., hi: वसुमती योग घर में भरपूर धन टिकाने वाला माना गया है।, en: Vasumati yoga is read as keeping plentiful money in the person's own home.}
   action: {mr: या महिन्यात एका ठोस उपक्रमात हे बळ वापरा., hi: इस महीने एक ठोस कार्य में इस बल का उपयोग करें।, en: Put this strength to work in one concrete project this month.}
-  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: '12', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  source: {work: Phaladeepika, chapter: '6 (V. Subrahmanya Sastri, 2nd ed.)', verses: 19-20, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
 - id: yg.saraswati
   when: {yoga: saraswati}
   polarity: good

@@ -224,3 +224,29 @@ def test_properties(case):
         assert set(c) == CHAPTER_KEYS
         for rows in c["windows"].values():
             assert all(case["as_of"] <= w["start"] < w["end"] for w in rows)
+
+
+def test_the_windows_take_the_houses_and_karakas_the_texts_name():
+    """RESEARCH_ANSWERS_BOOKS.md B1001, B1002: what a future window counts, the check of a past event counts too."""
+    cfg = load()
+    plans, past = cfg["purposes"], cfg["events"]
+    assert plans["marriage"]["planets"] == ["venus"] and plans["children"]["planets"] == ["jupiter"]
+    assert plans["settle_abroad"]["houses"] == [12, 9, 10] and plans["settle_abroad"]["transit"] == [12]
+    for plan, event in (("marriage", "marriage"), ("children", "child_birth"), ("go_abroad", "move_abroad"),
+                        ("property_purchase", "property")):  # fmt: skip
+        assert {k: plans[plan][k] for k in ("houses", "transit", "planets")} == {
+            k: past[event][k] for k in ("houses", "transit", "planets")}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", BIRTHS)
+def test_no_return_before_the_first_going_and_the_stay_is_one_run(name):
+    """B1006."""
+    career = result(name)["chapters"]["career"]
+    going, back = career["windows"]["go_abroad"], career["windows"]["return_home"]
+    assert not going or all(w["start"] >= going[0]["end"] for w in back)
+    cx = ChapterContext(chart(name), AS_OF, CompleteInputs(events=EVENTS))
+    start = going[0]["start"] if going else AS_OF
+    total = sum((min(a.end, cx.horizon) - max(a.start, start)).days for _, a in
+                cx.depth.antardashas_between(start, cx.horizon) if cx.signifies(a.lord) & {9, 12})  # fmt: skip
+    assert career["data"]["stay"]["years_of_abroad_periods"] <= round(total / 365.25, 1)
+    assert career["data"]["stay"]["told"] == (career["data"]["foreign"]["level"] != "weak")

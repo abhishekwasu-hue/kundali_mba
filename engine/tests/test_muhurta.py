@@ -90,3 +90,13 @@ def test_ast2_1_month_lists_are_per_kind():
     assert "ashadha" in kind_rule("marriage").months and "ashadha" not in kind_rule("griha_pravesh").months
     assert {"shravana", "kartika"} <= kind_rule("griha_pravesh_renovation").months
     assert kind_rule("vehicle").months is None
+
+
+def test_v8_entry_into_a_rebuilt_house_follows_its_own_verse():
+    """Muhurta Chintamani, griha pravesha 2: more stars and months, and Guru or Shukra may be combust."""
+    new, old = kind_rule("griha_pravesh"), kind_rule("griha_pravesh_renovation")
+    assert old.nakshatras - new.nakshatras == {"shatabhisha", "pushya", "swati", "dhanishta"}
+    assert old.combustion_allowed and not new.combustion_allowed
+    result = find_muhurta("griha_pravesh_renovation", date(2027, 1, 1), date(2027, 12, 31), *PUNE, limit=400)
+    assert result.windows and "guru_shukra_asta" not in result.rejected_days
+    assert "punarvasu" not in kind_rule("bhoomi_puja").nakshatras  # V9: in neither Dharmasindhu nor Chintamani

@@ -113,7 +113,7 @@
   cancels: []
   fields: []
 - id: cr.pd.06.03
-  text: {mr: 'शुभ ग्रह सहाव्या, सातव्या आणि आठव्या स्थानांत असल्याने अधियोग होतो; नेतृत्व किंवा प्रशासनाची जबाबदारी मिळू शकते.', hi: 'शुभ ग्रह छठे, सातवें और आठवें भाव में होने से अधियोग बनता है; नेतृत्व या प्रशासन की ज़िम्मेदारी मिल सकती है।', en: 'Benefics in the sixth, seventh and eighth form Adhi yoga, favouring leadership or administrative charge.'}
+  text: {mr: 'शुभ ग्रह सहाव्या, सातव्या आणि आठव्या स्थानांत असल्याने नेतृत्व किंवा प्रशासनाची जबाबदारी मिळू शकते.', hi: 'शुभ ग्रह छठे, सातवें और आठवें भाव में होने से नेतृत्व या प्रशासन की ज़िम्मेदारी मिल सकती है।', en: 'Benefics in the sixth, seventh and eighth favour leadership or administrative charge.'}
   source: {work: Phaladeepika, chapter: '6', verses: 42-43, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
   when:
     benefics_only_in: [6, 7, 8]

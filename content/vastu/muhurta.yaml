@@ -2,10 +2,10 @@
 version: 1
 kinds:
   bhoomi_puja:
-    nakshatras: [ashwini, rohini, mrigashira, punarvasu, pushya, uttara_phalguni, uttara_ashadha, uttara_bhadrapada, hasta, chitra,
+    nakshatras: [ashwini, rohini, mrigashira, pushya, uttara_phalguni, uttara_ashadha, uttara_bhadrapada, hasta, chitra,
       swati, anuradha, shravana, dhanishta, shatabhisha, revati]
-    nakshatra_basis: {text: muhurta_tradition, chapter: null, verse: widely published list (docs/RESEARCH.md V7), page: null,
-      quote: null, verified: false, variants: []}
+    nakshatra_basis: {text: muhurta_tradition, chapter: null, verse: 'Muhurta Chintamani, vastu 15-18; Dharmasindhu, third pariccheda', page: null,
+      quote: null, verified: true, variants: []}
     first_stone_nakshatras: [pushya, ashwini, rohini, uttara_phalguni, uttara_ashadha, uttara_bhadrapada, revati, shravana, hasta]
     first_stone_basis: {text: samarangana_sutradhara, chapter: 35, verse: 35.1-3, page: 200, quote: null, verified: true,
       variants: []}
@@ -34,7 +34,8 @@ kinds:
     basis: {text: mayamata, chapter: 28, verse: 28.1-3, page: 226, quote: null, verified: true, variants: []}
   griha_pravesh_renovation:
     same_as: griha_pravesh
-    extra_months: [shravana, kartika]
-    basis: {text: muhurta_tradition, chapter: null, verse: 'verse on rebuilding, quoted in IGNOU Unit 2: Shravana, Kartika,
-        Magha allowed', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V8, says: 'the verse speaks of building work, not of entry', internal: true,
-              verified: false}]}
+    extra_months: [shravana, kartika, margashirsha]
+    extra_nakshatras: [shatabhisha, pushya, swati, dhanishta]
+    combustion_allowed: true
+    basis: {text: muhurta_tradition, chapter: null, verse: 'Muhurta Chintamani, griha pravesha 2: entry into an old or
+        rebuilt house', page: null, quote: null, verified: true, variants: []}

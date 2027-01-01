@@ -19,7 +19,9 @@ def check_events(cx: ChapterContext) -> dict:
             continue
         spec = cx.cfg["events"][e.kind]
         lords = dict(zip(LEVELS, (p.lord for p in running), strict=True))
-        fired = [k for k, lord in lords.items() if cx.signifies(lord) & set(spec["houses"])]
+        # a natural significator counts as in the windows, but not for its Mahadasha: years long, it times no event
+        fired = [k for k, lord in lords.items() if cx.signifies(lord) & set(spec["houses"])
+                 or (k != "md" and lord in spec.get("planets", ()))]  # fmt: skip
         first = date(e.year, e.month, 1)
         if double_transit_spans(cx, spec["transit"], first, first + timedelta(days=31)):
             fired.append("double_transit")

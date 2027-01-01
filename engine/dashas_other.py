@@ -5,7 +5,7 @@
 
 from datetime import date, timedelta
 
-from engine.constants import SIGN_LORDS, SIGNS
+from engine.constants import CO_LORDS, SIGN_LORDS, SIGNS
 from engine.models import Chart, DashaPeriod
 from engine.positions import NAK
 from engine.timezones import jd_to_datetime
@@ -26,8 +26,6 @@ YOGINIS = [
 YOGINI_CYCLE = 36
 # Signs counted forwards (odd-footed); the other six are counted backwards.
 DIRECT_SIGNS = frozenset({0, 1, 2, 6, 7, 8})
-# Signs with two lords.
-CO_LORDS = {7: ("mars", "ketu"), 10: ("saturn", "rahu")}
 
 
 def _day(chart: Chart):

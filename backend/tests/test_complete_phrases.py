@@ -120,7 +120,7 @@ def test_without_a_birth_time_no_dates_are_given():
 def test_a_question_outside_the_marriage_is_private_and_gives_no_count_or_date(text):
     got = questions.answer(context("en"), text)
     assert got["private"] and got["topic"] == "outside_marriage" and not got["windows"]
-    assert "no classical verse" in got["limit_note"]
+    assert "do not read a verdict" in got["limit_note"]
 
 
 def test_law_questions_state_the_limit():

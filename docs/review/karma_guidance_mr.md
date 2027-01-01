@@ -308,7 +308,7 @@ Domain: mind. Practice: none. Factor ids: 7, such as jm.karakamsha_sign.1, jm.ka
 
 ## g.jaimini.points
 
-Domain: relationship. Practice: none. Factor ids: 21, such as jm.a10_house.12, jm.a10_house.6, jm.a10_house.8.
+Domain: relationship. Practice: none. Factor ids: 17, such as jm.a10_house.12, jm.a10_house.6, jm.a10_house.8.
 
 - term: जैमिनी पद्धतीतील एक आरूढ बिंदू नातेसंबंध आणि प्रतिमेबाबत काळजी सुचवतो.
   - en: An Arudha point of the Jaimini method asks for care with relationships and image.

@@ -36,7 +36,7 @@
   polarity: good
   themes: [success, wealth]
   part: null
-  text: {en: 'A bright, generous window brings victory, gifts and growth for work started now.', mr: 'आता सुरू केलेल्या कामांना विजय, भेटी आणि वाढ देणारी उज्ज्वल, उदार संधी आहे.', hi: 'अभी शुरू किए कामों को जीत, उपहार और बढ़त देने वाली उज्ज्वल, उदार खिड़की है।'}
+  text: {en: 'A bright, generous window brings victory, gifts and growth for work started now.', mr: 'आता सुरू केलेल्या कामांना विजय, भेटी आणि वाढ देणारी उज्ज्वल, उदार संधी आहे.', hi: 'अभी शुरू किए कामों में सफलता, उपहार और बढ़त देने वाला यह अच्छा समय है।'}
   action: {en: Send your proposal or apply for the benefit within this window., mr: या संधीत प्रस्ताव पाठवा किंवा लाभासाठी अर्ज करा., hi: इसी अवसर में प्रस्ताव भेजें या लाभ के लिए आवेदन करें।}
   source: {work: BPHS, chapter: 61, verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.sun.saturn
@@ -148,7 +148,7 @@
   polarity: care
   themes: [caution, conflict]
   part: null
-  text: {en: Rivalry and quarrels can flare and the blood runs hot; choose calm over contest., mr: वैर आणि भांडण भडकू शकतात आणि रक्त तापते; स्पर्धेपेक्षा शांतता निवडा., hi: वैर और झगड़े भड़क सकते हैं और ख़ून गरम रहता है; टकराव के बजाय शांति चुनें।}
+  text: {en: Rivalry and quarrels can flare and the blood runs hot; choose calm over contest., mr: मतभेद आणि भांडण वाढू शकते आणि राग लवकर येऊ शकतो; स्पर्धेपेक्षा शांतता निवडा., hi: मतभेद और झगड़े बढ़ सकते हैं और गुस्सा जल्दी आ सकता है; टकराव के बजाय शांति चुनें।}
   action: {en: Delay risky physical work and keep hydrated., mr: जोखमीचे अंगमेहनतीचे काम लांबवा आणि भरपूर पाणी प्या., hi: जोखिम वाले शारीरिक काम टालें और पानी पीते रहें।}
   source: {work: BPHS, chapter: 61, verses: '20', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mars.rahu
@@ -180,7 +180,7 @@
   polarity: care
   themes: [learning, finance]
   part: null
-  text: {en: Muddled thinking and loss of small things or friends can occur., mr: विचारांत गोंधळ आणि छोट्या वस्तू वा मित्र गमावणे संभवते., hi: सोच में उलझन और छोटी चीज़ें या मित्र खोना हो सकता है।}
+  text: {en: Muddled thinking and misplacing small things or distance from a friend can occur., mr: 'विचारांत गोंधळ, छोट्या वस्तू हरवणे किंवा मित्राशी दुरावा संभवतो.', hi: 'सोच में उलझन, छोटी चीज़ें खोना या किसी मित्र से दूरी हो सकती है।'}
   action: {en: 'Keep a checklist and a spare charger, keys and ledger.', mr: 'कामाची यादी, किल्ल्या आणि नोंदवही यांची दुसरी प्रत ठेवा.', hi: 'काम की सूची, चाबियाँ और बही की अतिरिक्त प्रति रखें।'}
   source: {work: BPHS, chapter: 61, verses: '24', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mars.ketu
@@ -237,14 +237,14 @@
   themes: [restraint, joints]
   part: null
   text: {en: 'Stiffness, confinement and a sense of pressure can dampen spirits for a time.', mr: 'आखडलेपणा, बंधनाची भावना आणि दडपण काही काळ मन खिन्न करू शकतात.', hi: 'अकड़न, बंधन का एहसास और दबाव कुछ समय मन को भारी कर सकते हैं।'}
-  action: {en: Stretch daily and keep legal matters current., mr: रोज अंग ताणा आणि कायदेशीर बाबी अद्ययावत ठेवा., hi: रोज़ अंग खींचें और क़ानूनी काम समय पर रखें।}
+  action: {en: Stretch daily and keep legal matters current., mr: रोज हलके ताणाचे व्यायाम करा आणि कायदेशीर बाबी अद्ययावत ठेवा., hi: रोज़ हल्की स्ट्रेचिंग करें और क़ानूनी काम समय पर निपटाएँ।}
   source: {work: BPHS, chapter: 61, verses: '31', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.rahu.mercury
   when: {ad: rahu, pd: mercury}
   polarity: good
   themes: [partnership, profit]
   part: null
-  text: {en: 'Gains in ventures, including through a partner, are likely in this short burst.', mr: 'या छोट्या झोतात उपक्रमांतून, विशेषतः जोडीदारामार्फत, लाभ शक्य आहे.', hi: 'इस छोटे झोंके में उद्यमों से, ख़ासकर साथी के ज़रिए, लाभ संभव है।'}
+  text: {en: 'Gains in ventures, including through a partner, are likely in this short burst.', mr: 'या छोट्या काळात उपक्रमांतून, विशेषतः जोडीदारामार्फत, लाभ शक्य आहे.', hi: 'इस छोटी अवधि में काम-धंधे से, ख़ासकर साथी के ज़रिए, लाभ संभव है।'}
   action: {en: Include your partner in the next commercial decision., mr: पुढील व्यापारी निर्णयात जोडीदाराला सहभागी करा., hi: अगले कारोबारी निर्णय में साथी को शामिल करें।}
   source: {work: BPHS, chapter: 61, verses: '32', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.rahu.ketu
@@ -292,7 +292,7 @@
   polarity: good
   themes: [wealth, prosperity]
   part: null
-  text: {en: 'Gold, growth of means and a confident mood favour long-term decisions.', mr: 'सोने, साधनवृद्धी आणि आत्मविश्वासी मनःस्थिती दीर्घकालीन निर्णयांना अनुकूल.', hi: 'सोना, साधनों की बढ़त और आत्मविश्वासी मन लंबी अवधि के निर्णय के अनुकूल हैं।'}
+  text: {en: 'Gold, growth of means and a confident mood favour long-term decisions.', mr: 'सोने, साधनवृद्धी आणि आत्मविश्वास यांमुळे हा काळ दीर्घकालीन निर्णयांना अनुकूल आहे.', hi: 'सोना, साधनों की बढ़त और आत्मविश्वासी मन लंबी अवधि के निर्णय के अनुकूल हैं।'}
   action: {en: Set a saving target and start it this week., mr: बचतीचे ध्येय ठरवा आणि याच आठवड्यात सुरू करा., hi: बचत का लक्ष्य तय करें और इसी हफ़्ते शुरू करें।}
   source: {work: BPHS, chapter: 61, verses: '38', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.jupiter.saturn
@@ -380,7 +380,7 @@
   polarity: care
   themes: [restraint, energy]
   part: null
-  text: {en: 'A sense of being fenced in, low shine and hunger for rest may show.', mr: 'कोंडल्याची भावना, निस्तेजपणा आणि विश्रांतीची भूक दिसू शकते.', hi: 'घिरे होने का एहसास, फीकापन और आराम की भूख दिख सकती है।'}
+  text: {en: 'A sense of being fenced in, low shine and hunger for rest may show.', mr: 'अडकल्यासारखे वाटणे, उत्साह कमी होणे आणि विश्रांतीची गरज जाणवू शकते.', hi: 'बँधे होने का एहसास, कम उत्साह और आराम की ज़रूरत महसूस हो सकती है।'}
   action: {en: Block out a free day and nourish yourself well., mr: एक मोकळा दिवस राखा आणि पोषक आहार घ्या., hi: एक खाली दिन रखें और पोषक भोजन लें।}
   source: {work: BPHS, chapter: 61, verses: '49', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.saturn.venus
@@ -412,7 +412,7 @@
   polarity: care
   themes: [courage, safety]
   part: null
-  text: {en: 'Courage sags, with worry for a child and hazards from fire or bile.', mr: 'धैर्य खचते, मुलांची काळजी आणि आग वा पित्ताचा त्रास होऊ शकतो.', hi: 'साहस ढलता है, बच्चे की चिंता और आग या पित्त का जोखिम रहता है।'}
+  text: {en: 'Courage sags, with worry for a child and hazards from fire or bile.', mr: 'उत्साह कमी वाटू शकतो, मुलांची काळजी लागू शकते आणि पित्ताचा त्रास जाणवू शकतो; स्वयंपाकघरात आगीबाबत नेहमीची काळजी घ्या.', hi: 'उत्साह कम लग सकता है, बच्चों की चिंता हो सकती है और पित्त की तकलीफ़ महसूस हो सकती है; रसोई में आग के प्रति सामान्य सावधानी रखें।'}
   action: {en: Check the stove and rest before pushing through fatigue., mr: चुलीकडे लक्ष द्या आणि थकवा टाळून ताण घेण्याआधी विश्रांती घ्या., hi: चूल्हा जाँचें और थकान में ज़ोर लगाने से पहले आराम करें।}
   source: {work: BPHS, chapter: 61, verses: '53', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.saturn.rahu

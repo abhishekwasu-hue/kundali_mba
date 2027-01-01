@@ -6,7 +6,7 @@
 - {id: veshi, name_key: veshi, source: "BPHS ch. 38; Phaladeepika ch. 6", nature: good}
 - {id: voshi, name_key: voshi, source: "BPHS ch. 38; Phaladeepika ch. 6", nature: good}
 - {id: ubhayachari, name_key: ubhayachari, source: "BPHS ch. 38; Phaladeepika ch. 6", nature: good}
-- {id: adhi, name_key: adhi, source: "Brihat Jataka ch. 13; BPHS ch. 36", nature: good}
+- {id: adhi, name_key: adhi, source: "Brihat Jataka ch. 13; BPHS 37.5", nature: good}
 - {id: amala, name_key: amala, source: "BPHS ch. 36; Phaladeepika ch. 6", nature: good}
 - {id: vasumati, name_key: vasumati, source: "Phaladeepika ch. 6", nature: good}
 - {id: saraswati, name_key: saraswati, source: "Phaladeepika ch. 6", nature: good}

@@ -36,7 +36,8 @@ def _foreign(ctx, data: dict) -> list:
             for f in found["factors"]]  # fmt: skip
     out += c.table(c.own("detail_foreign", lang), [c.own("col_factor", lang), c.own("col_found", lang)], rows)
     out += [Note(text=phrases.foreign_text(f["id"], f["params"], lang)) for f in found["factors"] if f["present"]]
-    out.append(Note(text=say(f"stay_{data['stay']['tendency']}")))
+    if data["stay"]["told"]:
+        out.append(Note(text=say(f"stay_{data['stay']['tendency']}")))
     if c.reader(ctx).works:
         out.append(Note(text=say(f"money_{data['money']['lean']}")))
     return out

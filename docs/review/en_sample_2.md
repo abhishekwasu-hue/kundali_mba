@@ -30,7 +30,7 @@ Based on: lord of the house of self in the house of partnership; Moon: Capricorn
 
 Vinay, by earning a name through your talent you can prosper (Mars, lord of your house of work, in the house of self; 27 bindus). Your effort and your good fortune can work together, opening doors to positions of trust (Venus in the house of gains). Lead a project that serves others, since responsibility tends to bring out your finest abilities (Saturn in the house of gains). Recognition can follow naturally when you pair sound action with principles you truly believe in (Mars in the house of self).
 
-You advance well when each practical step is checked against your longer sense of purpose (Moon in the house of partnership). Your power to rise after a fall is unusual (Mars in the house of self).
+Sound action held to your principles can carry you to a place of honour (Moon in the house of partnership). Your power to rise after a fall is unusual (Mars in the house of self).
 
 Build a public portfolio that carries your name (for your house of work).
 

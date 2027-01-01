@@ -39,6 +39,7 @@ def house_facts(chart, n: int) -> dict:
     p = chart.planets[lord]
     good = natural_benefics(chart)
     lagna_lord = chart.planets[chart.houses[0].lord]
+    lord10 = chart.planets[chart.houses[9].lord]
     joined = links(chart, lord)
     aspecting = house.aspected_by
     facts = {
@@ -55,12 +56,18 @@ def house_facts(chart, n: int) -> dict:
         "malefic_aspect": any(x not in good for x in aspecting),
         "benefic_in_kendra_trikona": any(chart.planets[x].house in (1, 4, 5, 7, 9, 10) for x in good),
         "jupiter_link": lord == "jupiter" or "jupiter" in joined,
-        "jupiter_aspect": any(aspects(chart, x, house.sign) for x in ("jupiter", "venus", "mercury")),
+        "all_benefics_aspect": all(aspects(chart, x, house.sign) for x in ("jupiter", "venus", "mercury")),
         "lord_strong": p.dignity in STRONG or weigh(chart, lord)["verdict"] == "strong",
         "lord1_strong": lagna_lord.dignity in STRONG or weigh(chart, chart.houses[0].lord)["verdict"] == "strong",
         "lord5_strong": chart.planets[chart.houses[4].lord].dignity in STRONG,
         "lord_with_lord10": p.house == chart.planets[chart.houses[9].lord].house,
         "lord1_in": lagna_lord.house,
+        "lord_with": [x for x, q in chart.planets.items() if x != lord and q.sign == p.sign],
+        "lord_aspected_by": [x for x in chart.planets if x != lord and aspects(chart, x, p.sign)],
+        "lord10_benefic_aspect": any(x in good and aspects(chart, x, lord10.sign) for x in chart.planets),
+        "lords_3_10_weak": all(weigh(chart, chart.houses[k - 1].lord)["verdict"] == "mild"
+                               for k in (3, 10)),  # fmt: skip
+        "malefic_in_11": any(x not in good for x in chart.houses[10].occupants),
         "lord_with_lord6": lagna_lord.house == chart.planets[chart.houses[5].lord].house,
     }
     return facts

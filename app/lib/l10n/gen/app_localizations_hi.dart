@@ -13,7 +13,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appName => 'कुंडली';
 
   @override
-  String get promise => 'आपकी कुंडली, आपकी भाषा में, कर्म के लिए साफ़ मार्गदर्शन के साथ';
+  String get promise =>
+      'आपकी कुंडली, आपकी भाषा में, कर्म के लिए साफ़ मार्गदर्शन के साथ';
 
   @override
   String get createKundli => 'मुफ़्त कुंडली बनाएँ';
@@ -199,7 +200,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'लग्न दो राशियों की सीमा के पास है। थोड़े समय के अंतर से यह बदल जाता है। कृपया जन्म समय एक बार जाँचें।';
 
   @override
-  String get whyWork => 'आपकी कुंडली संभावनाएँ दिखाती है; आपका रोज़ का काम परिणाम तय करता है। इसलिए यह पूछते हैं।';
+  String get whyWork =>
+      'आपकी कुंडली संभावनाएँ दिखाती है; आपका रोज़ का काम परिणाम तय करता है। इसलिए यह पूछते हैं।';
 
   @override
   String get mainActivity => 'अभी का मुख्य काम';
@@ -392,7 +394,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get habit_daily => 'रोज़';
 
   @override
-  String get questionsHelp => 'हर प्रश्न को आपकी कुंडली में अलग विस्तृत भाग मिलता है।';
+  String get questionsHelp =>
+      'हर प्रश्न को आपकी कुंडली में अलग विस्तृत भाग मिलता है।';
 
   @override
   String get addQuestion => 'प्रश्न जोड़ें';
@@ -452,16 +455,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get consentAge => 'मेरी उम्र १८ या उससे अधिक है।';
 
   @override
-  String get consentStore => 'कुंडली बनाने के लिए मेरा विवरण रखने की मैं सहमति देता/देती हूँ।';
+  String get consentStore =>
+      'कुंडली बनाने के लिए मेरा विवरण रखने की मैं सहमति देता/देती हूँ।';
 
   @override
-  String get consentImprove => 'सेवा बेहतर करने के लिए मेरी गुमनाम जानकारी इस्तेमाल करें (वैकल्पिक)।';
+  String get consentImprove =>
+      'सेवा बेहतर करने के लिए मेरी गुमनाम जानकारी इस्तेमाल करें (वैकल्पिक)।';
 
   @override
   String get privacyNotice => 'गोपनीयता सूचना';
 
   @override
-  String get disclaimer => 'यह आत्मचिंतन और कर्म के लिए मार्गदर्शन है; चिकित्सा, कानूनी या वित्तीय सलाह नहीं।';
+  String get disclaimer =>
+      'यह आत्मचिंतन और कर्म के लिए मार्गदर्शन है; चिकित्सा, कानूनी या वित्तीय सलाह नहीं।';
 
   @override
   String get generate => 'मेरी कुंडली बनाएँ';
@@ -479,7 +485,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get needConsent => 'यह विवरण सहेजने के लिए आपकी सहमति ज़रूरी है।';
 
   @override
-  String get date_out_of_range => 'गणना केवल १८५० से २१४९ के जन्मों के लिए हो सकती है।';
+  String get date_out_of_range =>
+      'गणना केवल १८५० से २१४९ के जन्मों के लिए हो सकती है।';
 
   @override
   String get reportDateRange =>
@@ -709,7 +716,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get saturnNote_sade_sati => 'साढ़ेसाती का चरण: धैर्य और योजना का समय।';
 
   @override
-  String get saturnNote_ashtama_shani => 'अष्टम शनि का चरण: तैयारी और अनुशासन का समय।';
+  String get saturnNote_ashtama_shani =>
+      'अष्टम शनि का चरण: तैयारी और अनुशासन का समय।';
 
   @override
   String get birthDetails => 'जन्म विवरण';
@@ -765,7 +773,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signedIn => 'आपने साइन इन कर लिया है।';
 
   @override
-  String get guestNote => 'अतिथि के रूप में बनी कुंडलियाँ सर्वर से ७ दिन बाद हटा दी जाती हैं।';
+  String get guestNote =>
+      'अतिथि के रूप में बनी कुंडलियाँ सर्वर से ७ दिन बाद हटा दी जाती हैं।';
 
   @override
   String get deleteData => 'मेरा डेटा हटाएँ';
@@ -935,7 +944,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get featureOff => 'यह सुविधा अभी बंद है।';
 
   @override
-  String get needPermission => 'किसी और की जानकारी रखने के लिए पुष्टि करें कि उनकी अनुमति है।';
+  String get needPermission =>
+      'किसी और की जानकारी रखने के लिए पुष्टि करें कि उनकी अनुमति है।';
 
   @override
   String get badIdToken => 'साइन इन की जाँच नहीं हो पाई। कृपया फिर कोशिश करें।';
@@ -990,7 +1000,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get acceptNotice => 'मेरी उम्र १८ साल या उससे ज़्यादा है और मैंने गोपनीयता सूचना पढ़कर स्वीकार की है।';
+  String get acceptNotice =>
+      'मेरी उम्र १८ साल या उससे ज़्यादा है और मैंने गोपनीयता सूचना पढ़कर स्वीकार की है।';
 
   @override
   String get needAccept => 'आगे बढ़ने के लिए यह बॉक्स चुनें।';
@@ -1044,7 +1055,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rel_other => 'अन्य';
 
   @override
-  String get permission => 'इस व्यक्ति ने अपनी जानकारी यहाँ रखने की अनुमति दी है।';
+  String get permission =>
+      'इस व्यक्ति ने अपनी जानकारी यहाँ रखने की अनुमति दी है।';
 
   @override
   String get dailyHoroscope => 'इस व्यक्ति का रोज़ का राशिफल चाहिए';
@@ -1082,13 +1094,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get con_privacy => 'गोपनीयता सूचना';
 
   @override
-  String get con_privacy_help => 'आपकी जानकारी कैसे इस्तेमाल होती है, इसे स्वीकार करना।';
+  String get con_privacy_help =>
+      'आपकी जानकारी कैसे इस्तेमाल होती है, इसे स्वीकार करना।';
 
   @override
   String get con_storage => 'जानकारी सहेजना';
 
   @override
-  String get con_storage_help => 'कुंडली बनाने और दोबारा दिखाने के लिए विवरण रखना।';
+  String get con_storage_help =>
+      'कुंडली बनाने और दोबारा दिखाने के लिए विवरण रखना।';
 
   @override
   String get con_improve => 'सेवा बेहतर करने के लिए इस्तेमाल';
@@ -1205,14 +1219,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get unknownNotice => 'सहमति की सूचना बदल गई है। कृपया फिर कोशिश करें।';
 
   @override
-  String get emailSignInNeeded => 'इस ईमेल का खाता पहले से है। पहले ईमेल पर आने वाले कोड से साइन इन करें।';
+  String get emailSignInNeeded =>
+      'इस ईमेल का खाता पहले से है। पहले ईमेल पर आने वाले कोड से साइन इन करें।';
 
   @override
   String get storageWithdrawn =>
       'आपने जानकारी सहेजने की सहमति वापस ले ली है। सहेजी प्रोफ़ाइल और कुंडलियाँ हटानी हों तो यहाँ दबाएँ।';
 
   @override
-  String get withdrawStorageAsk => 'अब आगे कुछ नहीं सहेजा जाएगा। पहले से सहेजी प्रोफ़ाइल और कुंडलियाँ रखें या हटाएँ?';
+  String get withdrawStorageAsk =>
+      'अब आगे कुछ नहीं सहेजा जाएगा। पहले से सहेजी प्रोफ़ाइल और कुंडलियाँ रखें या हटाएँ?';
 
   @override
   String get keepData => 'रहने दें';
@@ -1221,7 +1237,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get eraseStored => 'सहेजी जानकारी हटाएँ';
 
   @override
-  String get eraseStoredAsk => 'सहेजी सभी प्रोफ़ाइल और कुंडलियाँ हमेशा के लिए हटाएँ?';
+  String get eraseStoredAsk =>
+      'सहेजी सभी प्रोफ़ाइल और कुंडलियाँ हमेशा के लिए हटाएँ?';
 
   @override
   String get profileNeeded => 'पहले एक प्रोफ़ाइल चुनें।';
@@ -1245,7 +1262,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get deletePerson => 'व्यक्ति हटाएँ';
 
   @override
-  String get deletePersonAsk => 'इस सहेजे गए व्यक्ति और इस डिवाइस पर उसकी रिपोर्टें हटाएँ?';
+  String get deletePersonAsk =>
+      'इस सहेजे गए व्यक्ति और इस डिवाइस पर उसकी रिपोर्टें हटाएँ?';
 
   @override
   String get busy => 'सर्वर अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।';
@@ -1474,19 +1492,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get placeLabel => 'स्थान (शहर, तहसील या गाँव)';
 
   @override
-  String get ageNeeded => 'खरीदने के लिए पुष्टि करें कि आपकी उम्र १८ वर्ष या उससे अधिक है।';
+  String get ageNeeded =>
+      'खरीदने के लिए पुष्टि करें कि आपकी उम्र १८ वर्ष या उससे अधिक है।';
 
   @override
   String get priceUnavailable => 'यह अभी बिक्री के लिए उपलब्ध नहीं है।';
 
   @override
-  String get paymentsUnavailable => 'भुगतान अभी उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।';
+  String get paymentsUnavailable =>
+      'भुगतान अभी उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।';
 
   @override
   String get paymentPathBlocked => 'इस डिवाइस पर यह खरीद नहीं हो सकती।';
 
   @override
-  String get purchaseRefunded => 'यह खरीद पूरी नहीं हो सकी। आपका पैसा लौटा दिया जाएगा।';
+  String get purchaseRefunded =>
+      'यह खरीद पूरी नहीं हो सकी। आपका पैसा लौटा दिया जाएगा।';
 
   @override
   String get paymentCancelled => 'भुगतान पूरा नहीं किया गया।';
@@ -1495,7 +1516,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get paymentFailed => 'भुगतान नहीं हो सका। फिर कोशिश करें।';
 
   @override
-  String get paymentPending => 'भुगतान अभी बाकी है। पूरा होने पर खरीद अपने-आप दिख जाएगी।';
+  String get paymentPending =>
+      'भुगतान अभी बाकी है। पूरा होने पर खरीद अपने-आप दिख जाएगी।';
 
   @override
   String get paymentConfirming => 'भुगतान की पुष्टि होने पर वह यहाँ दिखेगा।';
@@ -1519,7 +1541,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get idempotencyKeyNeeded => 'अनुरोध अधूरा है। कृपया ऐप अपडेट करें।';
 
   @override
-  String get idempotencyKeyReused => 'यह अनुरोध पहले अलग विवरण के साथ भेजा गया था।';
+  String get idempotencyKeyReused =>
+      'यह अनुरोध पहले अलग विवरण के साथ भेजा गया था।';
 
   @override
   String get purchaseNotVerified => 'खरीद की पुष्टि नहीं हुई।';
@@ -1540,10 +1563,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get adjustmentTooLarge => 'यह राशि तय सीमा से बाहर है।';
 
   @override
-  String get walletBalanceLow => 'वॉलेट में इस खरीद के लिए पर्याप्त राशि नहीं है।';
+  String get walletBalanceLow =>
+      'वॉलेट में इस खरीद के लिए पर्याप्त राशि नहीं है।';
 
   @override
-  String get walletBalance => 'खाता हटाने से पहले वॉलेट की राशि इस्तेमाल करें या रिफ़ंड माँगें।';
+  String get walletBalance =>
+      'खाता हटाने से पहले वॉलेट की राशि इस्तेमाल करें या रिफ़ंड माँगें।';
 
   @override
   String get activeSubscription => 'आपकी सदस्यता पहले से चालू है।';
@@ -1573,10 +1598,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get walletRecharge => 'वॉलेट रिचार्ज';
 
   @override
-  String get refundTermsDigital => 'रिपोर्ट तैयार न होने पर पूरा रिफ़ंड मिलता है।';
+  String get refundTermsDigital =>
+      'रिपोर्ट तैयार न होने पर पूरा रिफ़ंड मिलता है।';
 
   @override
-  String get refundTermsSubscription => 'सदस्यता कभी भी रद्द की जा सकती है; भुगतान की गई अवधि तक वह चालू रहती है।';
+  String get refundTermsSubscription =>
+      'सदस्यता कभी भी रद्द की जा सकती है; भुगतान की गई अवधि तक वह चालू रहती है।';
 
   @override
   String get refundTermsWallet => 'बची हुई राशि का रिफ़ंड माँगा जा सकता है।';
@@ -1603,7 +1630,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reportQuestions => 'प्रश्नोत्तर रिपोर्ट';
 
   @override
-  String get reportQuestionsAbout => 'आपके पाँच प्रश्नों तक के कुंडली के अनुसार उत्तर।';
+  String get reportQuestionsAbout =>
+      'आपके पाँच प्रश्नों तक के कुंडली के अनुसार उत्तर।';
 
   @override
   String get reportVastu => 'वास्तु रिपोर्ट';
@@ -1619,7 +1647,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'भुगतान की हुई रिपोर्ट अभी नहीं मिली है। रिपोर्ट बनने या रिफ़ंड मिलने के बाद खाता हटाया जा सकेगा।';
 
   @override
-  String get reportOrdered => 'इस संपत्ति की भुगतान की हुई रिपोर्ट अभी बननी बाकी है। वह मिलने के बाद नई ली जा सकेगी।';
+  String get reportOrdered =>
+      'इस संपत्ति की भुगतान की हुई रिपोर्ट अभी बननी बाकी है। वह मिलने के बाद नई ली जा सकेगी।';
 
   @override
   String get notYourself => 'अपने खाते पर यह लेन-देन नहीं किया जा सकता।';
@@ -1643,7 +1672,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chooseProfile => 'किसकी रिपोर्ट?';
 
   @override
-  String get noProfileForReport => 'रिपोर्ट के लिए पहले जन्म विवरण वाली प्रोफ़ाइल सहेजें।';
+  String get noProfileForReport =>
+      'रिपोर्ट के लिए पहले जन्म विवरण वाली प्रोफ़ाइल सहेजें।';
 
   @override
   String get questionShort => 'हर प्रश्न कम से कम ३ अक्षरों का होना चाहिए।';
@@ -1677,7 +1707,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get refundTerms => 'रिफ़ंड की शर्तें';
 
   @override
-  String get paymentsNotYet => 'भुगतान अभी शुरू नहीं हुआ है। आपसे कोई राशि नहीं ली गई है।';
+  String get paymentsNotYet =>
+      'भुगतान अभी शुरू नहीं हुआ है। आपसे कोई राशि नहीं ली गई है।';
 
   @override
   String payAmount(String amount) {
@@ -1810,7 +1841,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cancelSubscription => 'सदस्यता रद्द करें';
 
   @override
-  String get cancelSubscriptionAsk => 'नवीनीकरण रुक जाएगा। भुगतान की गई अवधि तक सदस्यता चालू रहेगी।';
+  String get cancelSubscriptionAsk =>
+      'नवीनीकरण रुक जाएगा। भुगतान की गई अवधि तक सदस्यता चालू रहेगी।';
 
   @override
   String get sessionNotRequested => 'यह अनुरोध अब उपलब्ध नहीं है।';
@@ -1831,7 +1863,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get badSkill => 'विषय का नाम पहचाना नहीं गया।';
 
   @override
-  String get contentNotAllowed => 'इसमें संपर्क विवरण, गारंटी या इलाज का दावा नहीं हो सकता।';
+  String get contentNotAllowed =>
+      'इसमें संपर्क विवरण, गारंटी या इलाज का दावा नहीं हो सकता।';
 
   @override
   String get wrongStatus => 'मौजूदा चरण में यह नहीं किया जा सकता।';
@@ -1846,7 +1879,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rateOutOfRange => 'दर तय सीमा के भीतर रखें।';
 
   @override
-  String get notApproved => 'मंज़ूरी और KYC पूरी होने पर ही यह किया जा सकता है।';
+  String get notApproved =>
+      'मंज़ूरी और KYC पूरी होने पर ही यह किया जा सकता है।';
 
   @override
   String get badSlot => 'समय की शुरुआत अंत से पहले होनी चाहिए।';
@@ -1858,10 +1892,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get astrologerOffline => 'ज्योतिषी अभी ऑनलाइन नहीं हैं।';
 
   @override
-  String get deletionCancelledByStaff => 'हमारी टीम का शुरू किया खाता हटाने का अनुरोध रद्द कर दिया गया है।';
+  String get deletionCancelledByStaff =>
+      'हमारी टीम का शुरू किया खाता हटाने का अनुरोध रद्द कर दिया गया है।';
 
   @override
-  String get previewNoticeOutdated => 'सहमति का पाठ बदल गया है। कृपया ऐप अपडेट करें।';
+  String get previewNoticeOutdated =>
+      'सहमति का पाठ बदल गया है। कृपया ऐप अपडेट करें।';
 
   @override
   String get shareConsentNeeded => 'कुंडली दिखाने के लिए आपकी सहमति चाहिए।';
@@ -1879,7 +1915,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get payoutNotReady => 'भुगतान भेजने के लिए मंज़ूरी और KYC चाहिए।';
 
   @override
-  String get reviewNotAllowed => 'भुगतान वाले सत्र के बाद ही समीक्षा दी जा सकती है।';
+  String get reviewNotAllowed =>
+      'भुगतान वाले सत्र के बाद ही समीक्षा दी जा सकती है।';
 
   @override
   String get alreadyReviewed => 'इस सत्र की समीक्षा पहले ही दी जा चुकी है।';
@@ -1891,7 +1928,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get summaryNotAllowed => 'अब सारांश नहीं भेजा जा सकता।';
 
   @override
-  String get approvalIncomplete => 'परीक्षा, साक्षात्कार और समझौता पूरे होने चाहिए।';
+  String get approvalIncomplete =>
+      'परीक्षा, साक्षात्कार और समझौता पूरे होने चाहिए।';
 
   @override
   String get badScores => 'हर मापदंड के अंक सीमा के भीतर दें।';
@@ -1936,10 +1974,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get interviewScheduled => 'आपके साक्षात्कार का समय तय हो गया है।';
 
   @override
-  String get summaryTemplateGuidance => 'आज हमने इन विषयों पर बात की। आपके लिए अगले कदम: …';
+  String get summaryTemplateGuidance =>
+      'आज हमने इन विषयों पर बात की। आपके लिए अगले कदम: …';
 
   @override
-  String get summaryTemplateFollowUp => 'अगली मुलाकात तक यह करके देखें और क्या बदला, लिखें: …';
+  String get summaryTemplateFollowUp =>
+      'अगली मुलाकात तक यह करके देखें और क्या बदला, लिखें: …';
 
   @override
   String get nothingToSettle => 'देने के लिए कोई राशि बाकी नहीं है।';
@@ -2099,7 +2139,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareNone => 'साझा न करें';
 
   @override
-  String get shareConsent => 'इस सत्र के लिए यह जन्म विवरण और कुंडली ज्योतिषी को दिखाने की मैं सहमति देता/देती हूँ।';
+  String get shareConsent =>
+      'इस सत्र के लिए यह जन्म विवरण और कुंडली ज्योतिषी को दिखाने की मैं सहमति देता/देती हूँ।';
 
   @override
   String get stopSharing => 'साझा करना बंद करें';
@@ -2115,7 +2156,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get previewTitle => 'अनुरोध की झलक';
 
   @override
-  String get previewNotShared => 'स्वीकार करने से पहले दिखाने की सहमति ग्राहक ने नहीं दी है।';
+  String get previewNotShared =>
+      'स्वीकार करने से पहले दिखाने की सहमति ग्राहक ने नहीं दी है।';
 
   @override
   String get previewSharedNow => 'आपकी झलक ज्योतिषी को दिख रही है।';
@@ -2207,7 +2249,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get endedBy_slotEnded => 'तय समय पूरा होने से सत्र समाप्त हुआ।';
 
   @override
-  String get endedBy_reservedUsed => 'अग्रिम राशि पूरी होने से सत्र समाप्त हुआ।';
+  String get endedBy_reservedUsed =>
+      'अग्रिम राशि पूरी होने से सत्र समाप्त हुआ।';
 
   @override
   String get endedBy_noAnswer => 'ज्योतिषी ने उत्तर नहीं दिया। कोई शुल्क नहीं।';
@@ -2281,7 +2324,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get disputeStatus_open => 'आपत्ति की जाँच हो रही है।';
 
   @override
-  String get disputeStatus_rejected => 'आपत्ति पर निर्णय हो चुका है। कोई राशि वापस नहीं की गई।';
+  String get disputeStatus_rejected =>
+      'आपत्ति पर निर्णय हो चुका है। कोई राशि वापस नहीं की गई।';
 
   @override
   String disputeStatus_resolved(String amount) {
@@ -2352,7 +2396,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get skillsTest => 'कौशल परीक्षा';
 
   @override
-  String get testHelp => 'हर कुंडली का अपना विश्लेषण लिखें (कम से कम 20 अक्षर)।';
+  String get testHelp =>
+      'हर कुंडली का अपना विश्लेषण लिखें (कम से कम 20 अक्षर)।';
 
   @override
   String get submitTest => 'परीक्षा भेजें';
@@ -2380,7 +2425,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appStatus_approved => 'आप स्वीकृत ज्योतिषी हैं।';
 
   @override
-  String get appStatus_rejected => 'आवेदन स्वीकार नहीं हुआ। आप फिर आवेदन कर सकते हैं।';
+  String get appStatus_rejected =>
+      'आवेदन स्वीकार नहीं हुआ। आप फिर आवेदन कर सकते हैं।';
 
   @override
   String get appStatus_suspended => 'खाता निलंबित है।';
@@ -2394,7 +2440,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get payoutSetup => 'भुगतान खाता (KYC)';
 
   @override
-  String get payoutHelp => 'पहचान और बैंक विवरण भुगतान गेटवे को दिए जाते हैं, हमें नहीं।';
+  String get payoutHelp =>
+      'पहचान और बैंक विवरण भुगतान गेटवे को दिए जाते हैं, हमें नहीं।';
 
   @override
   String get phoneLabel => 'फ़ोन (10-13 अंक)';
@@ -2494,7 +2541,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noConsults => 'अभी कोई परामर्श सत्र नहीं।';
 
   @override
-  String get disputeWindowOpen => 'कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।';
+  String get disputeWindowOpen =>
+      'कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।';
 
   @override
   String get callsUnavailable => 'कॉल सेवा अभी उपलब्ध नहीं है।';
@@ -2518,16 +2566,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appointmentClosed => 'इस अपॉइंटमेंट में अब बदलाव नहीं हो सकता।';
 
   @override
-  String get appointmentNotNow => 'यह केवल अपॉइंटमेंट के समय के आसपास हो सकता है।';
+  String get appointmentNotNow =>
+      'यह केवल अपॉइंटमेंट के समय के आसपास हो सकता है।';
 
   @override
-  String get rescheduleNotAllowed => 'इस अपॉइंटमेंट का समय अब नहीं बदला जा सकता।';
+  String get rescheduleNotAllowed =>
+      'इस अपॉइंटमेंट का समय अब नहीं बदला जा सकता।';
 
   @override
   String get userNotHere => 'ग्राहक अभी नहीं आए हैं।';
 
   @override
-  String get appointmentOpen => 'तय अपॉइंटमेंट पूरा या रद्द होने पर खाता हटाया जा सकेगा।';
+  String get appointmentOpen =>
+      'तय अपॉइंटमेंट पूरा या रद्द होने पर खाता हटाया जा सकेगा।';
 
   @override
   String get appointmentBooked => 'अपॉइंटमेंट तय हो गया है।';
@@ -2593,7 +2644,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get callBillingNote => 'शुल्क तभी लगता है जब दोनों कॉल में हों।';
 
   @override
-  String get callFailed => 'कॉल नहीं जुड़ सका। माइक और कैमरे की अनुमति तथा इंटरनेट जाँचें।';
+  String get callFailed =>
+      'कॉल नहीं जुड़ सका। माइक और कैमरे की अनुमति तथा इंटरनेट जाँचें।';
 
   @override
   String get recordingTitle => 'कॉल रिकॉर्डिंग';
@@ -2825,7 +2877,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get askTitle => 'अपनी कुंडली के बारे में पूछें';
 
   @override
-  String get askAutomated => 'यह स्वचालित मार्गदर्शन है, ज्योतिषी नहीं। जवाब आपकी कुंडली की गणना से बनता है।';
+  String get askAutomated =>
+      'यह स्वचालित मार्गदर्शन है, ज्योतिषी नहीं। जवाब आपकी कुंडली की गणना से बनता है।';
 
   @override
   String get askHint => 'अपना सवाल एक-दो वाक्यों में लिखें';
@@ -2867,7 +2920,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get con_ai_assistant => 'AI से जवाब की क्रमबद्धता';
 
   @override
-  String get con_ai_assistant_help => 'कुंडली के निष्कर्ष और आपके लिखे शब्द AI सेवा को भेजना।';
+  String get con_ai_assistant_help =>
+      'कुंडली के निष्कर्ष और आपके लिखे शब्द AI सेवा को भेजना।';
 
   @override
   String get con_whatsapp => 'WhatsApp पर सूचनाएँ';
@@ -2918,7 +2972,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_home => 'होम';
 
   @override
-  String get web_tagline => 'हिंदी, मराठी और अंग्रेज़ी में मुफ़्त कुंडली और पंचांग';
+  String get web_tagline =>
+      'हिंदी, मराठी और अंग्रेज़ी में मुफ़्त कुंडली और पंचांग';
 
   @override
   String get web_kundli => 'कुंडली';
@@ -2938,7 +2993,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_panchang => 'आज का पंचांग';
 
   @override
-  String get web_panchangFor => 'पुणे का पंचांग, भारतीय मानक समय। दूसरी जगहों के लिए ऐप देखें।';
+  String get web_panchangFor =>
+      'पुणे का पंचांग, भारतीय मानक समय। दूसरी जगहों के लिए ऐप देखें।';
 
   @override
   String get web_horoscope => 'राशिफल';
@@ -2988,7 +3044,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get publicListing => 'मेरा नाम सार्वजनिक वेबसाइट पर दिखाएँ';
 
   @override
-  String get publicListingHelp => 'नाम, विषय और अनुभव बिना लॉग इन वाले लोगों को भी दिखेंगे।';
+  String get publicListingHelp =>
+      'नाम, विषय और अनुभव बिना लॉग इन वाले लोगों को भी दिखेंगे।';
 
   @override
   String get storeTitle => 'दुकान';
@@ -3108,7 +3165,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get liveSession => 'लाइव सत्र';
 
   @override
-  String get refundTermsGoods => 'भेजने से पहले रद्द करने पर पूरा रिफ़ंड; पहुँचने के बाद तय समय में लौटा सकते हैं।';
+  String get refundTermsGoods =>
+      'भेजने से पहले रद्द करने पर पूरा रिफ़ंड; पहुँचने के बाद तय समय में लौटा सकते हैं।';
 
   @override
   String get refundTermsPuja => 'पूजा से तय समय पहले रद्द करने पर पूरा रिफ़ंड।';
@@ -3181,7 +3239,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get orderPending => 'एक ऑर्डर अभी पूरा होना बाकी है।';
 
   @override
-  String get claimNotAllowed => 'पाठ में इलाज, चमत्कार, गारंटी या डर वाले दावे नहीं चलते।';
+  String get claimNotAllowed =>
+      'पाठ में इलाज, चमत्कार, गारंटी या डर वाले दावे नहीं चलते।';
 
   @override
   String get badHost => 'स्वीकृत ज्योतिषी चुनें।';
@@ -3193,19 +3252,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cancelOrderInStore => 'यह खरीद ऐप स्टोर से ही रद्द करें।';
 
   @override
-  String get tooManyOrders => 'आपके बिना भुगतान वाले ऑर्डर अधिक हैं। पहले उन्हें पूरा या रद्द करें।';
+  String get tooManyOrders =>
+      'आपके बिना भुगतान वाले ऑर्डर अधिक हैं। पहले उन्हें पूरा या रद्द करें।';
 
   @override
   String get storeShippingFee => 'शिपिंग शुल्क';
 
   @override
-  String get couponNotHere => 'यहाँ भुगतान ऐप स्टोर से होता है; कूपन नहीं लग सकता।';
+  String get couponNotHere =>
+      'यहाँ भुगतान ऐप स्टोर से होता है; कूपन नहीं लग सकता।';
 
   @override
   String get serverTitle => 'सर्वर का पता';
 
   @override
-  String get serverHint => 'https:// से शुरू होने वाला पता लिखें। पता बदलने पर दोबारा साइन इन करना होगा।';
+  String get serverHint =>
+      'https:// से शुरू होने वाला पता लिखें। पता बदलने पर दोबारा साइन इन करना होगा।';
 
   @override
   String get serverSave => 'जाँचें और सहेजें';
@@ -3214,7 +3276,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get serverNotSet => 'सर्वर का पता नहीं दिया गया है।';
 
   @override
-  String get serverUnreachable => 'सर्वर से संपर्क नहीं हो पा रहा है। इंटरनेट और पता जाँचें।';
+  String get serverUnreachable =>
+      'सर्वर से संपर्क नहीं हो पा रहा है। इंटरनेट और पता जाँचें।';
 
   @override
   String get serverBadAddress => 'यह https पता नहीं है।';
@@ -3227,10 +3290,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपका भुगतान सीधे बैंक या UPI से भेजा जाता है। खाता संख्या और IFSC, या UPI आईडी दें (दोनों नहीं)। नाम बैंक के अनुसार अंग्रेज़ी अक्षरों में लिखें। आधार न दें।';
 
   @override
-  String get bankChangeNote => 'विवरण बदलने पर जाँच होने तक नए परामर्श और भुगतान रुक जाते हैं।';
+  String get bankChangeNote =>
+      'विवरण बदलने पर जाँच होने तक नए परामर्श और भुगतान रुक जाते हैं।';
 
   @override
-  String get bankSavedAlready => 'बैंक विवरण दर्ज हैं। बदलने के लिए सब दोबारा भरें।';
+  String get bankSavedAlready =>
+      'बैंक विवरण दर्ज हैं। बदलने के लिए सब दोबारा भरें।';
 
   @override
   String get accountHolder => 'खाताधारक का नाम';
@@ -3268,7 +3333,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bankPayoutsOff => 'बैंक हस्तांतरण से भुगतान अभी बंद हैं।';
 
   @override
-  String get bankDetailsSet => 'आपका भुगतान बैंक हस्तांतरण से होता है; गेटवे खाता लागू नहीं।';
+  String get bankDetailsSet =>
+      'आपका भुगतान बैंक हस्तांतरण से होता है; गेटवे खाता लागू नहीं।';
 
   @override
   String get vastuRptTitle => 'वास्तु रिपोर्ट';
@@ -3310,7 +3376,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRptPlan => 'नक्शा और वास्तुपुरुष मंडल';
 
   @override
-  String get vastuRptNoPlan => 'नक्शा नहीं बना है। नक्शा और उत्तर दिशा भरने पर यह भाग बनेगा।';
+  String get vastuRptNoPlan =>
+      'नक्शा नहीं बना है। नक्शा और उत्तर दिशा भरने पर यह भाग बनेगा।';
 
   @override
   String get vastuRptCompass => 'दिशा माप';
@@ -3344,7 +3411,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuRptNoStar => 'जन्म नक्षत्र से तुलना के लिए मालिक की कुंडली जोड़ें।';
+  String get vastuRptNoStar =>
+      'जन्म नक्षत्र से तुलना के लिए मालिक की कुंडली जोड़ें।';
 
   @override
   String get vastuRptMuhurta => 'मुहूर्त';
@@ -3361,7 +3429,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'पहले बिना खर्च के बदलाव: कौन-सा कमरा किस काम के लिए, फ़र्नीचर की व्यवस्था, जगह साफ़ और खुली रखना।';
 
   @override
-  String get vastuRptLadder2 => 'फिर कम खर्च वाले और ढाँचे को न छूने वाले बदलाव।';
+  String get vastuRptLadder2 =>
+      'फिर कम खर्च वाले और ढाँचे को न छूने वाले बदलाव।';
 
   @override
   String get vastuRptLadder3 =>
@@ -3415,10 +3484,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRptBirthRelation => 'जन्म नक्षत्र से तुलना';
 
   @override
-  String get vastuRptFormulaNote => 'ये सूत्र पारंपरिक मान्यता हैं; मूल ग्रंथ में जाँचे नहीं गए।';
+  String get vastuRptFormulaNote =>
+      'ये सूत्र पारंपरिक मान्यता हैं; मूल ग्रंथ में जाँचे नहीं गए।';
 
   @override
-  String vastuRptAyadiCounts(String favourable, String neutral, String attention) {
+  String vastuRptAyadiCounts(
+    String favourable,
+    String neutral,
+    String attention,
+  ) {
     return 'ऊपर की गिनती में आयादि की जाँचें शामिल हैं: अनुकूल $favourable, सामान्य $neutral, ध्यान दें $attention।';
   }
 
@@ -3473,7 +3547,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRptSubject => 'विषय';
 
   @override
-  String get vastuRptClosing => 'घर को साफ़, खुला और खुशहाल रखने में आपकी अपनी देखभाल और मेहनत सबसे अहम है।';
+  String get vastuRptClosing =>
+      'घर को साफ़, खुला और खुशहाल रखने में आपकी अपनी देखभाल और मेहनत सबसे अहम है।';
 
   @override
   String get vastuRptText_brihat_samhita => 'बृहत्संहिता';
@@ -3591,16 +3666,19 @@ class AppLocalizationsHi extends AppLocalizations {
       'भुगतान की पुष्टि की प्रतीक्षा है। यदि आपने भुगतान नहीं किया है, तो कुछ देर बाद फिर से खरीद सकते हैं।';
 
   @override
-  String get vastuVersionConflict => 'यह नक्शा कहीं और से बदला गया है। दोबारा खोलकर बदलाव करें।';
+  String get vastuVersionConflict =>
+      'यह नक्शा कहीं और से बदला गया है। दोबारा खोलकर बदलाव करें।';
 
   @override
   String get vastuPlaceNeeded => 'पहले इस संपत्ति का स्थान चुनें।';
 
   @override
-  String get vastuLimit => 'अधिकतम संपत्तियाँ जुड़ चुकी हैं। नई जोड़ने के लिए कोई एक हटाएँ।';
+  String get vastuLimit =>
+      'अधिकतम संपत्तियाँ जुड़ चुकी हैं। नई जोड़ने के लिए कोई एक हटाएँ।';
 
   @override
-  String get vastuImageLimit => 'सहेजी गई नक्शा-फ़ाइलों की सीमा पूरी हो गई है। नई जोड़ने के लिए कोई एक हटाएँ।';
+  String get vastuImageLimit =>
+      'सहेजी गई नक्शा-फ़ाइलों की सीमा पूरी हो गई है। नई जोड़ने के लिए कोई एक हटाएँ।';
 
   @override
   String get vastuReadings => 'दिशा के माप मेल नहीं खाते। दोबारा मापें।';
@@ -3609,19 +3687,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuDimensions => 'ये माप काम नहीं आते। बदलकर देखें।';
 
   @override
-  String get vastuSessionClosed => 'संपत्ति केवल चालू परामर्श सत्र में ही दिखाई जा सकती है।';
+  String get vastuSessionClosed =>
+      'संपत्ति केवल चालू परामर्श सत्र में ही दिखाई जा सकती है।';
 
   @override
   String get vastuExpertNeeded => 'वास्तु विशेषज्ञ चुनें।';
 
   @override
-  String get vastuAlreadyShared => 'इस सत्र में दूसरी संपत्ति पहले ही दिखाई गई है।';
+  String get vastuAlreadyShared =>
+      'इस सत्र में दूसरी संपत्ति पहले ही दिखाई गई है।';
 
   @override
   String get vastu => 'वास्तु';
 
   @override
-  String get vastuIntro => 'घर, फ़्लैट या दुकान का नक्शा बनाएँ और देखें कि परंपरा के अनुसार क्या मेल खाता है।';
+  String get vastuIntro =>
+      'घर, फ़्लैट या दुकान का नक्शा बनाएँ और देखें कि परंपरा के अनुसार क्या मेल खाता है।';
 
   @override
   String get vastuDisclaimer =>
@@ -3637,7 +3718,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuDeleteProperty => 'यह संपत्ति हटाएँ';
 
   @override
-  String get vastuNoProperties => 'अभी कोई संपत्ति नहीं है। पहली जोड़कर शुरू करें।';
+  String get vastuNoProperties =>
+      'अभी कोई संपत्ति नहीं है। पहली जोड़कर शुरू करें।';
 
   @override
   String get vastuSiteGuide => 'ज़मीन का चुनाव और मिट्टी की जाँच';
@@ -3849,7 +3931,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuImageLarger => 'चित्र बड़ा करें';
 
   @override
-  String get vastuPdfStored => 'PDF सहेज ली गई; पृष्ठभूमि के लिए PNG या JPG जोड़ें।';
+  String get vastuPdfStored =>
+      'PDF सहेज ली गई; पृष्ठभूमि के लिए PNG या JPG जोड़ें।';
 
   @override
   String get vastuBadFile => '५ MB तक की PNG, JPG या PDF फ़ाइल चुनें।';
@@ -3870,10 +3953,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuReload => 'नया रूप लाएँ';
 
   @override
-  String get vastuHintSelect => 'कमरे पर टैप करें; खींचकर खिसकाएँ। दो उँगलियों से ज़ूम करें।';
+  String get vastuHintSelect =>
+      'कमरे पर टैप करें; खींचकर खिसकाएँ। दो उँगलियों से ज़ूम करें।';
 
   @override
-  String get vastuHintOutline => 'कोनों पर क्रम से टैप करें (कम से कम ३), या आयत चुनें।';
+  String get vastuHintOutline =>
+      'कोनों पर क्रम से टैप करें (कम से कम ३), या आयत चुनें।';
 
   @override
   String get vastuHintRoom => 'खींचकर कमरा बनाएँ या टैप करें।';
@@ -4139,7 +4224,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ोन का ऊपरी सिरा नक्शे के ऊपरी भाग की ओर रखें और फ़ोन समतल पकड़ें। दो-तीन जगह नाप लें।';
 
   @override
-  String get vastuFigure8 => 'सटीकता के लिए फ़ोन को हवा में आठ के आकार में कुछ बार घुमाएँ।';
+  String get vastuFigure8 =>
+      'सटीकता के लिए फ़ोन को हवा में आठ के आकार में कुछ बार घुमाएँ।';
 
   @override
   String get vastuWaiting => 'दिशा-सूचक शुरू हो रहा है';
@@ -4150,7 +4236,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuMetalWarning => 'पास में धातु या बिजली का उपकरण लगता है; थोड़ा हट जाएँ।';
+  String get vastuMetalWarning =>
+      'पास में धातु या बिजली का उपकरण लगता है; थोड़ा हट जाएँ।';
 
   @override
   String get vastuMetalHint => 'लोहे, फ़्रिज, मोटर और चुंबक से दूर खड़े हों।';
@@ -4213,7 +4300,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuUseNorthHelp => 'फ़ोन नक्शे के ऊपरी भाग की ओर रहा हो तो यह दिशा नक्शे पर लगाएँ।';
+  String get vastuUseNorthHelp =>
+      'फ़ोन नक्शे के ऊपरी भाग की ओर रहा हो तो यह दिशा नक्शे पर लगाएँ।';
 
   @override
   String get vastuUseNorth => 'नक्शे पर लगाएँ';
@@ -4253,7 +4341,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuTapSquare => 'पद (खाना) का विवरण देखने के लिए टैप करें; दो उँगलियों से बड़ा करें।';
+  String get vastuTapSquare =>
+      'पद (खाना) का विवरण देखने के लिए टैप करें; दो उँगलियों से बड़ा करें।';
 
   @override
   String get vastuInSquares => 'किस पद में क्या';
@@ -4414,7 +4503,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuAyadiIntro => 'लंबाई और चौड़ाई से पारंपरिक सात आयादि मान देखें।';
+  String get vastuAyadiIntro =>
+      'लंबाई और चौड़ाई से पारंपरिक सात आयादि मान देखें।';
 
   @override
   String get vastuLength => 'लंबाई (बड़ी भुजा)';
@@ -4432,7 +4522,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuFindSizes => 'सही माप खोजें';
 
   @override
-  String get vastuNoSizes => 'आसपास के मापों में सभी शर्तें नहीं मिलतीं; थोड़ा अलग आकार आज़माएँ।';
+  String get vastuNoSizes =>
+      'आसपास के मापों में सभी शर्तें नहीं मिलतीं; थोड़ा अलग आकार आज़माएँ।';
 
   @override
   String vastuSize(String length, String breadth) {
@@ -4496,7 +4587,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuMuhurta_griha_pravesh => 'गृह प्रवेश';
 
   @override
-  String get vastuMuhurta_griha_pravesh_renovation => 'नवीनीकरण के बाद गृह प्रवेश';
+  String get vastuMuhurta_griha_pravesh_renovation =>
+      'नवीनीकरण के बाद गृह प्रवेश';
 
   @override
   String get vastuReport => 'रिपोर्ट';
@@ -4511,7 +4603,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuShareExpert => 'वास्तु विशेषज्ञ को दिखाएँ';
 
   @override
-  String get vastuShareHelp => 'परामर्श के एक सत्र के लिए नक्शा और परिणाम दिखा सकते हैं।';
+  String get vastuShareHelp =>
+      'परामर्श के एक सत्र के लिए नक्शा और परिणाम दिखा सकते हैं।';
 
   @override
   String get vastuNoSession => 'पहले किसी विशेषज्ञ से परामर्श शुरू करें।';
@@ -4520,7 +4613,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuSession => 'परामर्श सत्र';
 
   @override
-  String get vastuShareConsent => 'इस सत्र के विशेषज्ञ को मेरा नक्शा और परिणाम दिखाने की मेरी सहमति है।';
+  String get vastuShareConsent =>
+      'इस सत्र के विशेषज्ञ को मेरा नक्शा और परिणाम दिखाने की मेरी सहमति है।';
 
   @override
   String get vastuShared => 'विशेषज्ञ को जानकारी भेज दी।';
@@ -4529,7 +4623,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuSharedTitle => 'साझा की गई संपत्ति';
 
   @override
-  String get vastuNothingShared => 'इस परामर्श के लिए कोई संपत्ति साझा नहीं की गई है।';
+  String get vastuNothingShared =>
+      'इस परामर्श के लिए कोई संपत्ति साझा नहीं की गई है।';
 
   @override
   String get vastuChooseSession => 'परामर्श चुनें';
@@ -4544,7 +4639,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuLeaveTitle => 'सहेजे बिना बाहर जाएँ?';
 
   @override
-  String get vastuLeaveAsk => 'आपके हाल के बदलाव अभी सहेजे नहीं गए हैं। बाहर जाने पर वे मिट जाएँगे।';
+  String get vastuLeaveAsk =>
+      'आपके हाल के बदलाव अभी सहेजे नहीं गए हैं। बाहर जाने पर वे मिट जाएँगे।';
 
   @override
   String get vastuLeaveYes => 'बाहर जाएँ';
@@ -4553,13 +4649,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuReloadAsk => 'इस स्क्रीन के बिना सहेजे बदलाव मिट जाएँगे।';
 
   @override
-  String get vastuConflictHelp => 'नक्शा कहीं और बदला गया है। यहाँ के आपके बदलाव सहेजे नहीं गए।';
+  String get vastuConflictHelp =>
+      'नक्शा कहीं और बदला गया है। यहाँ के आपके बदलाव सहेजे नहीं गए।';
 
   @override
-  String get vastuShowsSaved => 'सभी बदलाव सहेजे नहीं गए हैं। यहाँ सहेजा हुआ नक्शा दिखाया गया है।';
+  String get vastuShowsSaved =>
+      'सभी बदलाव सहेजे नहीं गए हैं। यहाँ सहेजा हुआ नक्शा दिखाया गया है।';
 
   @override
-  String get vastuAyadiNote => 'ये सूत्र पारंपरिक मान्यता हैं; मूल ग्रंथ में जाँचे नहीं गए।';
+  String get vastuAyadiNote =>
+      'ये सूत्र पारंपरिक मान्यता हैं; मूल ग्रंथ में जाँचे नहीं गए।';
 
   @override
   String vastuPadaName(String side, String n) {
@@ -4623,19 +4722,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuDistanceRange => 'दूरी ० या उससे ज़्यादा हो, पर १००००० तक।';
 
   @override
-  String get vastuMaxRooms => 'एक मंज़िल पर अधिक से अधिक ४० कमरे रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
+  String get vastuMaxRooms =>
+      'एक मंज़िल पर अधिक से अधिक ४० कमरे रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
 
   @override
-  String get vastuMaxWater => 'एक मंज़िल पर अधिक से अधिक १० पानी के बिंदु रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
+  String get vastuMaxWater =>
+      'एक मंज़िल पर अधिक से अधिक १० पानी के बिंदु रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
 
   @override
-  String get vastuMaxTrees => 'एक मंज़िल पर अधिक से अधिक ४० पेड़ रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
+  String get vastuMaxTrees =>
+      'एक मंज़िल पर अधिक से अधिक ४० पेड़ रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
 
   @override
-  String get vastuMaxCorners => 'बाहरी रेखा में अधिक से अधिक ६० कोने हो सकते हैं। अब रेखा पूरी करें।';
+  String get vastuMaxCorners =>
+      'बाहरी रेखा में अधिक से अधिक ६० कोने हो सकते हैं। अब रेखा पूरी करें।';
 
   @override
-  String get vastuOutlineCrosses => 'बाहरी रेखा की भुजाएँ एक-दूसरे को काटती हैं। बिना काटे फिर से बनाएँ।';
+  String get vastuOutlineCrosses =>
+      'बाहरी रेखा की भुजाएँ एक-दूसरे को काटती हैं। बिना काटे फिर से बनाएँ।';
 
   @override
   String vastuNotAccepted(String part) {
@@ -4709,10 +4813,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get uploadOnlyChart => 'सिर्फ़ कुंडली है';
 
   @override
-  String get uploadBirthIntro => 'जन्म तारीख, समय और स्थान देने पर हम कुंडली की गणना खुद करके पूरा विवेचन देते हैं।';
+  String get uploadBirthIntro =>
+      'जन्म तारीख, समय और स्थान देने पर हम कुंडली की गणना खुद करके पूरा विवेचन देते हैं।';
 
   @override
-  String get uploadPrefilled => 'आपकी PDF के पाठ से कुछ विवरण भर दिए गए हैं। कृपया हर एक जाँचकर पक्का करें।';
+  String get uploadPrefilled =>
+      'आपकी PDF के पाठ से कुछ विवरण भर दिए गए हैं। कृपया हर एक जाँचकर पक्का करें।';
 
   @override
   String get uploadNoPrefill => 'फ़ाइल में देखकर नीचे विवरण भरें।';
@@ -4721,10 +4827,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get uploadHour24 => 'घंटा (०-२३)';
 
   @override
-  String get uploadAlsoSigns => 'अपनी कुंडली की राशियाँ भी भरें (अंतर देखने के लिए)';
+  String get uploadAlsoSigns =>
+      'अपनी कुंडली की राशियाँ भी भरें (अंतर देखने के लिए)';
 
   @override
-  String get uploadSignsIntro => 'अपनी कुंडली देखकर लग्न राशि और हर ग्रह की राशि चुनें। अंश नहीं चाहिए।';
+  String get uploadSignsIntro =>
+      'अपनी कुंडली देखकर लग्न राशि और हर ग्रह की राशि चुनें। अंश नहीं चाहिए।';
 
   @override
   String get uploadSignsOnlyNote =>
@@ -4751,7 +4859,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get uploadDiffWhy => 'ऐसा अंतर इन कारणों से आ सकता है; इसका मतलब यह नहीं कि कोई एक कुंडली गलत है:';
+  String get uploadDiffWhy =>
+      'ऐसा अंतर इन कारणों से आ सकता है; इसका मतलब यह नहीं कि कोई एक कुंडली गलत है:';
 
   @override
   String get uploadWhyTime => 'जन्म समय में थोड़ा अंतर';
@@ -4778,19 +4887,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get uploadReadingTitle => 'आपकी कुंडली का विवेचन';
 
   @override
-  String get uploadBadFile => '५ MB तक और १० पृष्ठ तक की, बिना पासवर्ड वाली PDF, JPG, PNG या WebP फ़ाइल चुनें।';
+  String get uploadBadFile =>
+      '५ MB तक और १० पृष्ठ तक की, बिना पासवर्ड वाली PDF, JPG, PNG या WebP फ़ाइल चुनें।';
 
   @override
   String get uploadLimit => 'फ़ाइलों की सीमा पूरी हो गई है। कोई पुरानी हटाएँ।';
 
   @override
-  String get uploadNodes => 'राहु और केतु हमेशा आमने-सामने (सातवीं राशि में) होते हैं। अपनी कुंडली में फिर देखें।';
+  String get uploadNodes =>
+      'राहु और केतु हमेशा आमने-सामने (सातवीं राशि में) होते हैं। अपनी कुंडली में फिर देखें।';
 
   @override
-  String get uploadMercury => 'बुध सूर्य से एक राशि से अधिक दूर नहीं जाता। अपनी कुंडली में फिर देखें।';
+  String get uploadMercury =>
+      'बुध सूर्य से एक राशि से अधिक दूर नहीं जाता। अपनी कुंडली में फिर देखें।';
 
   @override
-  String get uploadVenus => 'शुक्र सूर्य से दो राशि से अधिक दूर नहीं जाता। अपनी कुंडली में फिर देखें।';
+  String get uploadVenus =>
+      'शुक्र सूर्य से दो राशि से अधिक दूर नहीं जाता। अपनी कुंडली में फिर देखें।';
 
   @override
   String get pastHouse1 => 'अपना स्वास्थ्य या व्यक्तित्व';
@@ -4827,14 +4940,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String pastQuestion(String topics) {
-    return 'कुंडली के अनुसार इस समय में इन बातों में कोई महत्वपूर्ण घटना दिखती है: $topics. क्या ऐसा हुआ था?';
+    return 'कुंडली के अनुसार इस समय इनमें से किसी विषय में महत्वपूर्ण घटना का संकेत है: $topics। क्या ऐसा कुछ हुआ था?';
   }
 
   @override
   String get pastTitle => 'बीते समय की जाँच';
 
   @override
-  String get pastIntro => 'हर समय के लिए हाँ या नहीं बताएँ। याद न हो तो उत्तर न दें। उत्तर हटाने के लिए दोबारा दबाएँ।';
+  String get pastIntro =>
+      'हर समय के लिए हाँ या नहीं बताएँ। याद न हो तो उत्तर न दें। उत्तर हटाने के लिए दोबारा दबाएँ।';
 
   @override
   String get pastYes => 'हाँ';
@@ -4851,7 +4965,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pastNone => 'जाँचने के लिए अभी कोई बीता समय नहीं है।';
 
   @override
-  String get pastNotFlagged => 'आपके जन्म समय में संवेदनशीलता नहीं मिली। उत्तर सहेजे जाते हैं।';
+  String get pastNotFlagged =>
+      'जन्म समय में थोड़ा अंतर होने पर भी मुख्य निष्कर्ष बदलते नहीं दिखते। आपके उत्तर सहेजे जाते हैं।';
 
   @override
   String get pastRankTitle => 'उत्तरों से मेल खाते संभावित जन्म समय';
@@ -4872,7 +4987,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String pastLagnas(String d1, String d9, String d10) {
-    return 'लग्न $d1 · नवांश $d9 · दशांश $d10';
+    return 'लग्न $d1 · नवांश $d9 · दशमांश $d10';
   }
 
   @override
@@ -4904,7 +5019,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dpWhatTells => 'यह पन्ना क्या बताता है';
 
   @override
-  String get dpSeparateSystem => 'यह अलग पद्धति है; पिछले पाराशरी विश्लेषण से अलग पढ़ें।';
+  String get dpSeparateSystem =>
+      'यह अलग पद्धति है; पिछले पाराशरी विश्लेषण से अलग पढ़ें।';
 
   @override
   String get dpSupports => 'पक्ष में';
@@ -5015,10 +5131,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get karmaCardImproves => 'समय के साथ क्या सुधरता है';
 
   @override
-  String get karmaCardPointer => 'इसका पूरा मार्गदर्शन इस रिपोर्ट में पहले दिया गया है।';
+  String get karmaCardPointer =>
+      'इसका पूरा मार्गदर्शन इस रिपोर्ट में पहले दिया गया है।';
 
   @override
-  String get karmaWhyComputed => 'आपकी कुंडली की ग्रह-स्थिति की गणना से यह बात सामने आती है।';
+  String get karmaWhyComputed =>
+      'आपकी कुंडली की ग्रह-स्थिति की गणना से यह बात सामने आती है।';
 
   @override
   String karmaWeakPlanet(String planet) {
@@ -5026,16 +5144,20 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get karmaConsolidate => 'चुनौती भरा: मज़बूती लाने और धीरे-धीरे बढ़ने का समय';
+  String get karmaConsolidate =>
+      'चुनौती भरा: मज़बूती लाने और धीरे-धीरे बढ़ने का समय';
 
   @override
-  String get karmaCondCurrentLevel => 'यह तब लागू होता है जब आप मौजूदा स्तर पर टिकें और जल्दबाज़ी में विस्तार न करें।';
+  String get karmaCondCurrentLevel =>
+      'यह तब लागू होता है जब आप मौजूदा स्तर पर टिकें और जल्दबाज़ी में विस्तार न करें।';
 
   @override
-  String get karmaCondOwnRules => 'यह तब लागू होता है जब आप अपने तय नियम और लिखित हिसाब निभाते रहें।';
+  String get karmaCondOwnRules =>
+      'यह तब लागू होता है जब आप अपने तय नियम और लिखित हिसाब निभाते रहें।';
 
   @override
-  String get karmaCondRest => 'यह तब लागू होता है जब आप नींद, भोजन और आराम का ध्यान रखें।';
+  String get karmaCondRest =>
+      'यह तब लागू होता है जब आप नींद, भोजन और आराम का ध्यान रखें।';
 
   @override
   String get karmaOffsetNote =>
@@ -5065,7 +5187,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get karmaTrackTitle => 'आपका अब तक का अनुभव';
 
   @override
-  String get karmaTrackNotGiven => 'आपने अपने अनुभव की जानकारी नहीं दी है, इसलिए उसके बारे में कुछ माना नहीं गया है।';
+  String get karmaTrackNotGiven =>
+      'आपने अपने अनुभव की जानकारी नहीं दी है, इसलिए उसके बारे में कुछ माना नहीं गया है।';
 
   @override
   String karmaExperienceNote(String years) {
@@ -5079,7 +5202,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get karmaMaturityTitle => 'ग्रहों की परिपक्वता आयु';
 
   @override
-  String get karmaMaturityNote => 'पारंपरिक प्रचलन, इसका बृहत्पाराशर होरा में कोई श्लोक नहीं है।';
+  String get karmaMaturityNote =>
+      'पारंपरिक प्रचलन, इसका बृहत्पाराशर होरा में कोई श्लोक नहीं है।';
 
   @override
   String get karmaTrackYears => 'इस क्षेत्र में अनुभव (साल, वैकल्पिक)';
@@ -5157,16 +5281,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get renewalSkipped => 'अगला नवीनीकरण छोड़ दिया गया है।';
 
   @override
-  String get sampleEnding => 'आपका मुफ़्त महीना जल्द पूरा होगा। आगे जारी रखना हो तो कोई योजना चुनें।';
+  String get sampleEnding =>
+      'आपका मुफ़्त महीना जल्द पूरा होगा। आगे जारी रखना हो तो कोई योजना चुनें।';
 
   @override
-  String get sampleEnded => 'आपका मुफ़्त महीना पूरा हो गया है। आगे जारी रखना हो तो कोई योजना चुनें।';
+  String get sampleEnded =>
+      'आपका मुफ़्त महीना पूरा हो गया है। आगे जारी रखना हो तो कोई योजना चुनें।';
 
   @override
   String get questionAnswered => 'आपके प्रश्न का उत्तर तैयार है।';
 
   @override
-  String get memberInvite => 'आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।';
+  String get memberInvite =>
+      'आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।';
 
   @override
   String get dataDeletionNotice => 'आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।';
@@ -5190,25 +5317,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_inviteWithdraw => 'मेरी सहमति वापस लें';
 
   @override
-  String get upd_inviteWithdrawn => 'आपकी सहमति वापस ले ली गई है। इस कुंडली के लिए अब संदेश नहीं बनेंगे।';
+  String get upd_inviteWithdrawn =>
+      'आपकी सहमति वापस ले ली गई है। इस कुंडली के लिए अब संदेश नहीं बनेंगे।';
 
   @override
-  String get upd_inviteKeep => 'सहमति कभी भी वापस लेने के लिए यही लिंक दोबारा खोलें।';
+  String get upd_inviteKeep =>
+      'सहमति कभी भी वापस लेने के लिए यही लिंक दोबारा खोलें।';
 
   @override
-  String get whatsappQualityLow => 'WhatsApp गुणवत्ता कम हो गई है; विपणन संदेश रोक दिए गए हैं।';
+  String get whatsappQualityLow =>
+      'WhatsApp गुणवत्ता कम हो गई है; विपणन संदेश रोक दिए गए हैं।';
 
   @override
-  String get sampleUsed => 'मुफ़्त महीना इस खाते में पहले ही इस्तेमाल हो चुका है।';
+  String get sampleUsed =>
+      'मुफ़्त महीना इस खाते में पहले ही इस्तेमाल हो चुका है।';
 
   @override
-  String get skipInStore => 'यह सदस्यता Play Store या App Store से है; बदलाव वहीं से करें।';
+  String get skipInStore =>
+      'यह सदस्यता Play Store या App Store से है; बदलाव वहीं से करें।';
 
   @override
   String get nothingToSkip => 'छोड़ने के लिए कोई अगला नवीनीकरण नहीं है।';
 
   @override
-  String get skipRefused => 'भुगतान सेवा ने यह नवीनीकरण छोड़ने नहीं दिया। ज़रूरत हो तो सदस्यता रद्द करें।';
+  String get skipRefused =>
+      'भुगतान सेवा ने यह नवीनीकरण छोड़ने नहीं दिया। ज़रूरत हो तो सदस्यता रद्द करें।';
 
   @override
   String get noPlan => 'इसके लिए चालू प्लान चाहिए।';
@@ -5223,22 +5356,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ownProfile => 'यह आपकी अपनी कुंडली है।';
 
   @override
-  String get ageMismatch => 'उम्र का चुनाव कुंडली की जन्म तारीख से मेल नहीं खाता।';
+  String get ageMismatch =>
+      'उम्र का चुनाव कुंडली की जन्म तारीख से मेल नहीं खाता।';
 
   @override
-  String get parentNeeded => '१८ वर्ष से कम के सदस्य के लिए अभिभावक का नाम और रिश्ता दें।';
+  String get parentNeeded =>
+      '१८ वर्ष से कम के सदस्य के लिए अभिभावक का नाम और रिश्ता दें।';
 
   @override
   String get familyFull => 'फ़ैमिली प्लान में अधिकतम ४ लोग हो सकते हैं।';
 
   @override
-  String get inviteExpired => 'यह निमंत्रण लिंक पुराना हो गया है। नया लिंक माँगें।';
+  String get inviteExpired =>
+      'यह निमंत्रण लिंक पुराना हो गया है। नया लिंक माँगें।';
 
   @override
   String get con_email_updates => 'ईमेल पर मार्गदर्शन';
 
   @override
-  String get con_email_updates_help => 'आपकी कुंडली के दशा और गोचर बदलावों के संदेश ईमेल से भेजना।';
+  String get con_email_updates_help =>
+      'आपकी कुंडली के दशा और गोचर बदलावों के संदेश ईमेल से भेजना।';
 
   @override
   String get con_whatsapp_updates => 'WhatsApp पर मार्गदर्शन';
@@ -5265,7 +5402,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_sampleStart => 'एक महीना मुफ़्त आज़माएँ';
 
   @override
-  String get upd_sampleNote => 'भुगतान की जानकारी नहीं चाहिए। महीना पूरा होने पर हम पूछेंगे; अपने आप शुल्क नहीं लगता।';
+  String get upd_sampleNote =>
+      'भुगतान की जानकारी नहीं चाहिए। महीना पूरा होने पर हम पूछेंगे; अपने आप शुल्क नहीं लगता।';
 
   @override
   String upd_nextDebit(String amount, String date) {
@@ -5366,7 +5504,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_deleteData => 'सदस्यता खत्म होने पर मेरा डेटा हटाएँ';
 
   @override
-  String get upd_deleteAsk => '४८ घंटे की सूचना के बाद आपका डेटा हटा दिया जाएगा।';
+  String get upd_deleteAsk =>
+      '४८ घंटे की सूचना के बाद आपका डेटा हटा दिया जाएगा।';
 
   @override
   String upd_deleteOn(String date) {
@@ -5380,7 +5519,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_memberAdd => 'इस सदस्य के लिए मार्गदर्शन चालू करें';
 
   @override
-  String get upd_memberPermission => 'इस व्यक्ति की जानकारी इस्तेमाल करने की अनुमति मेरे पास है।';
+  String get upd_memberPermission =>
+      'इस व्यक्ति की जानकारी इस्तेमाल करने की अनुमति मेरे पास है।';
 
   @override
   String get upd_memberMinor => 'सदस्य १८ वर्ष से कम उम्र का है';
@@ -5395,7 +5535,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_parentRelation => 'सदस्य से रिश्ता';
 
   @override
-  String get upd_parentNote => 'अभिभावक के रूप में मैं इस बच्चे के लिए सहमति देता/देती हूँ।';
+  String get upd_parentNote =>
+      'अभिभावक के रूप में मैं इस बच्चे के लिए सहमति देता/देती हूँ।';
 
   @override
   String get upd_memberInvited => 'निमंत्रण भेजा; सदस्य की सहमति बाकी है।';
@@ -5413,7 +5554,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_noMembers => 'पहले परिवार के व्यक्ति की कुंडली सहेजें।';
 
   @override
-  String get upd_inviteSent => 'निमंत्रण सदस्य के ईमेल या फ़ोन पर भेज दिया गया है।';
+  String get upd_inviteSent =>
+      'निमंत्रण सदस्य के ईमेल या फ़ोन पर भेज दिया गया है।';
 
   @override
   String upd_inviteBy(String inviter, String about) {
@@ -5465,7 +5607,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_planSeva_about => 'ऐप और ईमेल पर मार्गदर्शन, मासिक सारांश।';
 
   @override
-  String get upd_planSevaPlus_about => 'सेवा के साथ WhatsApp, जन्मदिन वर्षफल, साल में ६ लिखित प्रश्न और मुहूर्त।';
+  String get upd_planSevaPlus_about =>
+      'सेवा के साथ WhatsApp, जन्मदिन वर्षफल, साल में ६ लिखित प्रश्न और मुहूर्त।';
 
   @override
   String get upd_planFamily_about => 'एक ही खाते में ४ लोगों तक सेवा प्लस।';
@@ -5486,7 +5629,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cpTitle => 'अधिक जानकारी (वैकल्पिक)';
 
   @override
-  String get cpHelp => 'दी गई जानकारी प्रोफ़ाइल में सहेजी जाती है और महापत्रिका आपकी स्थिति के अनुसार लिखी जाती है।';
+  String get cpHelp =>
+      'दी गई जानकारी प्रोफ़ाइल में सहेजी जाती है और महापत्रिका आपकी स्थिति के अनुसार लिखी जाती है।';
 
   @override
   String get cpBadValue => 'यह मान जाँचें';
@@ -5609,7 +5753,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cpEvents => 'जीवन की पिछली घटनाएँ (अधिकतम ५)';
 
   @override
-  String get cpEventsHelp => 'महीना और साल दें; काल-गणना की विधि इन घटनाओं पर जाँची जाती है।';
+  String get cpEventsHelp =>
+      'महीना और साल दें; काल-गणना की विधि इन घटनाओं पर जाँची जाती है।';
 
   @override
   String get cpAddEvent => 'घटना जोड़ें';
@@ -5645,7 +5790,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cpCompare => 'दूसरी रिपोर्ट से तुलना';
 
   @override
-  String get cpCompareHelp => 'कहीं और से मिले मान दें; मिलान और अंतर का कारण रिपोर्ट में दिखाया जाता है।';
+  String get cpCompareHelp =>
+      'कहीं और से मिले मान दें; मिलान और अंतर का कारण रिपोर्ट में दिखाया जाता है।';
 
   @override
   String get cpLagnaSign => 'लग्न राशि';
@@ -5672,17 +5818,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cpDays => 'दिन';
 
   @override
-  String get creditBuysRealtime => 'यह राशि केवल सीधे परामर्श में लगती है; इससे रिपोर्ट या सदस्यता नहीं खरीदी जा सकती।';
+  String get creditBuysRealtime =>
+      'यह राशि केवल सीधे परामर्श में लगती है; इससे रिपोर्ट या सदस्यता नहीं खरीदी जा सकती।';
 
   @override
-  String get creditBuysWeb => 'यह राशि सीधे परामर्श में, और रिपोर्ट जैसी डिजिटल चीज़ों के लिए केवल वेबसाइट पर लगती है।';
+  String get creditBuysWeb =>
+      'यह राशि सीधे परामर्श में, और रिपोर्ट जैसी डिजिटल चीज़ों के लिए केवल वेबसाइट पर लगती है।';
 
   @override
   String get creditBuysPlay =>
       'यह राशि सीधे परामर्श में, और रिपोर्ट जैसी डिजिटल चीज़ों के लिए एंड्रॉइड व वेबसाइट पर लगती है; आईफ़ोन पर नहीं।';
 
   @override
-  String get sharePdf => 'साझा करने के लिए संक्षिप्त प्रति (स्वास्थ्य, विवाह, संतान और आपके प्रश्न छोड़कर)';
+  String get sharePdf =>
+      'साझा करने के लिए संक्षिप्त प्रति (स्वास्थ्य, विवाह, संतान और आपके प्रश्न छोड़कर)';
 
   @override
   String get comingLater => 'जल्द आ रहा है';
@@ -5781,7 +5930,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get topUpContinue => 'राशि जोड़कर आगे बढ़ें';
 
   @override
-  String get consentNeededHint => 'कुंडली साझा करने के लिए ऊपर की सहमति पर निशान लगाएँ।';
+  String get consentNeededHint =>
+      'कुंडली साझा करने के लिए ऊपर की सहमति पर निशान लगाएँ।';
 
   @override
   String get findAstrologer => 'ज्योतिषी खोजें';
@@ -5802,7 +5952,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get upd_addKundli => 'कुंडली जोड़ें';
 
   @override
-  String get upd_noQuestions => 'आपके खाते में अभी लिखित प्रश्न नहीं हैं। कुछ प्लान में ये मिलते हैं।';
+  String get upd_noQuestions =>
+      'आपके खाते में अभी लिखित प्रश्न नहीं हैं। कुछ प्लान में ये मिलते हैं।';
 
   @override
   String get matchingAdults =>
@@ -5842,7 +5993,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17FillRequired => 'कृपया सभी ज़रूरी जानकारी भरें।';
 
   @override
-  String get p17BadTime => 'समय घंटा:मिनट में लिखें, और शुरू का समय अंत से पहले हो।';
+  String get p17BadTime =>
+      'समय घंटा:मिनट में लिखें, और शुरू का समय अंत से पहले हो।';
 
   @override
   String get p17JoinTitle => 'सेवा साझेदार के रूप में जुड़ें';
@@ -5919,7 +6071,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17PublicListing => 'सार्वजनिक सूची में मेरा नाम दिखाएँ';
 
   @override
-  String get p17PublicListingHelp => 'सहमति के बिना आपका नाम वेबसाइट के ज़िला पन्नों पर नहीं आता।';
+  String get p17PublicListingHelp =>
+      'सहमति के बिना आपका नाम वेबसाइट के ज़िला पन्नों पर नहीं आता।';
 
   @override
   String get p17ReferredBy => 'किसी का रेफ़रल कोड (वैकल्पिक)';
@@ -5949,7 +6102,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Pan => 'पैन';
 
   @override
-  String get p17BankSaved => 'बैंक विवरण पहले से सहेजे हैं। बदलना हो तभी दोबारा भरें।';
+  String get p17BankSaved =>
+      'बैंक विवरण पहले से सहेजे हैं। बदलना हो तभी दोबारा भरें।';
 
   @override
   String get p17PanSaved => 'पैन पहले से सहेजा है।';
@@ -6003,7 +6157,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Accepting => 'अभी नई बुकिंग लेता हूँ';
 
   @override
-  String get p17RitesHelp => 'आप जो अनुष्ठान करते हैं उन्हें चुनें। हर अनुष्ठान की दक्षिणा दी गई सीमा में रखें।';
+  String get p17RitesHelp =>
+      'आप जो अनुष्ठान करते हैं उन्हें चुनें। हर अनुष्ठान की दक्षिणा दी गई सीमा में रखें।';
 
   @override
   String get p17ChooseRite => 'कम से कम एक अनुष्ठान चुनें।';
@@ -6066,7 +6221,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Phone => 'फ़ोन नंबर';
 
   @override
-  String get p17AreasHelp => 'जिन ज़िलों या तहसीलों में आप सेवा देते हैं उन्हें जोड़ें।';
+  String get p17AreasHelp =>
+      'जिन ज़िलों या तहसीलों में आप सेवा देते हैं उन्हें जोड़ें।';
 
   @override
   String get p17AreaSearch => 'गाँव या शहर खोजें';
@@ -6083,7 +6239,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17AddArea => 'क्षेत्र जोड़ें';
 
   @override
-  String get p17HoursHelp => 'हर दिन का समय (भारतीय समय) लिखें। खाली छोड़े दिन आप उपलब्ध नहीं माने जाएँगे।';
+  String get p17HoursHelp =>
+      'हर दिन का समय (भारतीय समय) लिखें। खाली छोड़े दिन आप उपलब्ध नहीं माने जाएँगे।';
 
   @override
   String get p17From => 'से';
@@ -6098,7 +6255,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17AddDate => 'तारीख जोड़ें';
 
   @override
-  String get p17AstrologerHelp => 'पहले ज्योतिषी आवेदन, परीक्षा और दरें पूरी करें। आवेदन के बाद यहाँ सहेजें।';
+  String get p17AstrologerHelp =>
+      'पहले ज्योतिषी आवेदन, परीक्षा और दरें पूरी करें। आवेदन के बाद यहाँ सहेजें।';
 
   @override
   String get p17AstrologerApply => 'ज्योतिषी आवेदन खोलें';
@@ -6107,25 +6265,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17IntroOptIn => 'नए ग्राहकों को परिचय सत्र दें';
 
   @override
-  String get p17IntroOptInHelp => 'परिचय सत्र के मिनटों का आपको मानदेय नहीं मिलता; प्लेटफ़ॉर्म भी कुछ नहीं देता।';
+  String get p17IntroOptInHelp =>
+      'परिचय सत्र के मिनटों का आपको मानदेय नहीं मिलता; प्लेटफ़ॉर्म भी कुछ नहीं देता।';
 
   @override
   String get p17InPersonFee => 'प्रत्यक्ष भेंट का शुल्क (₹, वैकल्पिक)';
 
   @override
-  String get p17InPersonFeeHelp => 'खाली छोड़ने पर प्रत्यक्ष भेंट नहीं दी जाती।';
+  String get p17InPersonFeeHelp =>
+      'खाली छोड़ने पर प्रत्यक्ष भेंट नहीं दी जाती।';
 
   @override
   String get p17OfficeAddress => 'भेंट का पता';
 
   @override
-  String get p17OfficeAddressHelp => 'पता बुकिंग का भुगतान होने के बाद ही ग्राहक को दिखता है।';
+  String get p17OfficeAddressHelp =>
+      'पता बुकिंग का भुगतान होने के बाद ही ग्राहक को दिखता है।';
 
   @override
   String get p17SaveInPerson => 'भेंट की जानकारी सहेजें';
 
   @override
-  String get p17ApplicationSent => 'आपका आवेदन हमारे पास है। जाँच होने पर हर भूमिका की स्थिति यहाँ बदलेगी।';
+  String get p17ApplicationSent =>
+      'आपका आवेदन हमारे पास है। जाँच होने पर हर भूमिका की स्थिति यहाँ बदलेगी।';
 
   @override
   String get p17RoleStatus_applied => 'आवेदन किया है';
@@ -6226,7 +6388,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17SortDistance => 'दूरी: पास वाले पहले';
 
   @override
-  String get p17ComingSoon => 'इस इलाके में सेवा जल्द शुरू होगी। यदि आप सेवा साझेदार हैं तो जुड़ें।';
+  String get p17ComingSoon =>
+      'इस इलाके में सेवा जल्द शुरू होगी। यदि आप सेवा साझेदार हैं तो जुड़ें।';
 
   @override
   String p17Km(String km) {
@@ -6269,7 +6432,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Connect => 'संपर्क और बुकिंग';
 
   @override
-  String get p17ContactAfterBooking => 'फ़ोन और पता बुकिंग पक्की होने के बाद ही, ज़रूरत भर दिखाए जाते हैं।';
+  String get p17ContactAfterBooking =>
+      'फ़ोन और पता बुकिंग पक्की होने के बाद ही, ज़रूरत भर दिखाए जाते हैं।';
 
   @override
   String p17InPerson(String price) {
@@ -6333,7 +6497,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17FindPurohit => 'पुरोहित खोजें';
 
   @override
-  String get p17NoPurohit => 'इस तारीख और इलाके में कोई पुरोहित उपलब्ध नहीं है। दूसरी तारीख देखें।';
+  String get p17NoPurohit =>
+      'इस तारीख और इलाके में कोई पुरोहित उपलब्ध नहीं है। दूसरी तारीख देखें।';
 
   @override
   String get p17AddressLine => 'पता';
@@ -6387,7 +6552,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get p17TermsRefund => 'अनुष्ठान न हो या प्रमाण न मिले तो पूरी राशि लौटाई जाती है।';
+  String get p17TermsRefund =>
+      'अनुष्ठान न हो या प्रमाण न मिले तो पूरी राशि लौटाई जाती है।';
 
   @override
   String get p17Status_awaiting_payment => 'भुगतान बाकी';
@@ -6634,7 +6800,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get p17TithiUnknown => 'तिथि पता न हो तो सर्वपितृ अमावस्या को श्राद्ध किया जा सकता है।';
+  String get p17TithiUnknown =>
+      'तिथि पता न हो तो सर्वपितृ अमावस्या को श्राद्ध किया जा सकता है।';
 
   @override
   String get p17NextShraddha => 'अगला श्राद्ध';
@@ -6657,10 +6824,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Board => 'पारिवारिक पंचांग और बोर्ड';
 
   @override
-  String get p17NoMembers => 'पारिवारिक बोर्ड के लिए पहले परिजनों की प्रोफ़ाइल जोड़ें।';
+  String get p17NoMembers =>
+      'पारिवारिक बोर्ड के लिए पहले परिजनों की प्रोफ़ाइल जोड़ें।';
 
   @override
-  String get p17ConsentNeeded => 'इस सदस्य की अपनी सहमति मिलने पर उनकी जानकारी यहाँ दिखेगी।';
+  String get p17ConsentNeeded =>
+      'इस सदस्य की अपनी सहमति मिलने पर उनकी जानकारी यहाँ दिखेगी।';
 
   @override
   String get p17Saturn => 'शनि की स्थिति';
@@ -6753,7 +6922,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17SecondOpinion => 'दूसरी राय';
 
   @override
-  String get p17SecondOpinionHelp => 'किसी और का बताया हुआ दावा लिखें। हर कारक आपकी कुंडली में जाँचा जाएगा।';
+  String get p17SecondOpinionHelp =>
+      'किसी और का बताया हुआ दावा लिखें। हर कारक आपकी कुंडली में जाँचा जाएगा।';
 
   @override
   String get p17Claim => 'क्या बताया गया था?';
@@ -6797,7 +6967,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Diary => 'भविष्यवाणी डायरी';
 
   @override
-  String get p17DiaryHelp => 'यह डायरी केवल आपकी है। भविष्यवाणी की अवधि पूरी होने पर पूछा जाएगा कि क्या हुआ।';
+  String get p17DiaryHelp =>
+      'यह डायरी केवल आपकी है। भविष्यवाणी की अवधि पूरी होने पर पूछा जाएगा कि क्या हुआ।';
 
   @override
   String get p17AddPrediction => 'भविष्यवाणी जोड़ें';
@@ -6848,7 +7019,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Window => 'किस अवधि में होगा?';
 
   @override
-  String get p17AggregateOptIn => 'बिना नाम के सामूहिक आँकड़ों में इस प्रविष्टि का उपयोग होने दें';
+  String get p17AggregateOptIn =>
+      'बिना नाम के सामूहिक आँकड़ों में इस प्रविष्टि का उपयोग होने दें';
 
   @override
   String get p17AppRecord => 'इस ऐप का मार्गदर्शन आपके लिए कैसा रहा';
@@ -6886,7 +7058,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get p17NotePrediction => 'एक भविष्यवाणी की अवधि पूरी हो गई है। क्या हुआ, दर्ज करें।';
+  String get p17NotePrediction =>
+      'एक भविष्यवाणी की अवधि पूरी हो गई है। क्या हुआ, दर्ज करें।';
 
   @override
   String get p17SessionCredit => 'व्यक्ति के साथ लाइव सत्रों के लिए राशि';
@@ -6912,7 +7085,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tooMany => 'इससे अधिक नहीं जोड़ सकते। पहले कोई प्रविष्टि हटाएँ।';
 
   @override
-  String get endedBy_introEnded => 'परिचय सत्र का समय पूरा होने से सत्र समाप्त हुआ।';
+  String get endedBy_introEnded =>
+      'परिचय सत्र का समय पूरा होने से सत्र समाप्त हुआ।';
 
   @override
   String get p17Counsellor => 'परामर्शदाता से बात करें';
@@ -6961,7 +7135,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sessionCredit => 'ज्योतिषी से सीधे बातचीत के लिए क्रेडिट';
 
   @override
-  String get partnerNotAvailable => 'चुने हुए समय पर यह सेवा साथी उपलब्ध नहीं हैं। दूसरा समय या दूसरा साथी चुनें।';
+  String get partnerNotAvailable =>
+      'चुने हुए समय पर यह सेवा साथी उपलब्ध नहीं हैं। दूसरा समय या दूसरा साथी चुनें।';
 
   @override
   String get modeNotOffered => 'यह अनुष्ठान चुने हुए तरीके से नहीं होता।';
@@ -6973,16 +7148,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get proofNeeded => 'अनुष्ठान की फ़ोटो या वीडियो अभी नहीं आई है।';
 
   @override
-  String get proofBadFile => 'यह फ़ाइल नहीं ली जा सकती। JPG, PNG या MP4 फ़ाइल भेजें।';
+  String get proofBadFile =>
+      'यह फ़ाइल नहीं ली जा सकती। JPG, PNG या MP4 फ़ाइल भेजें।';
 
   @override
   String get cancelInBookings => 'यह बुकिंग ‘मेरी बुकिंग’ पेज से रद्द करें।';
 
   @override
-  String get bookingOpen => 'खाता हटाने से पहले चालू बुकिंग पूरी करें या रद्द करें।';
+  String get bookingOpen =>
+      'खाता हटाने से पहले चालू बुकिंग पूरी करें या रद्द करें।';
 
   @override
-  String get partnerMoneyOwed => 'आपको मिलने वाली राशि बाकी है। वह मिलने के बाद खाता हटाया जा सकता है।';
+  String get partnerMoneyOwed =>
+      'आपको मिलने वाली राशि बाकी है। वह मिलने के बाद खाता हटाया जा सकता है।';
 
   @override
   String get introNotOffered => 'यह ज्योतिषी परिचय सत्र नहीं देते।';
@@ -6994,13 +7172,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notPartner => 'आपका सेवा साझेदार पंजीकरण अभी नहीं हुआ है।';
 
   @override
-  String get astrologerApplicationNeeded => 'पहले ज्योतिषी के रूप में आवेदन भरें।';
+  String get astrologerApplicationNeeded =>
+      'पहले ज्योतिषी के रूप में आवेदन भरें।';
 
   @override
   String get badRite => 'यह विधि अभी चुनी नहीं जा सकती।';
 
   @override
-  String get badTemple => 'केवल वही मंदिर चुन सकते हैं जिसका अधिकार-पत्र जाँचा जा चुका है।';
+  String get badTemple =>
+      'केवल वही मंदिर चुन सकते हैं जिसका अधिकार-पत्र जाँचा जा चुका है।';
 
   @override
   String get badArea => 'सूची से ज़िला और राज्य चुनें।';
@@ -7015,7 +7195,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tooManyReferences => 'और संदर्भ नहीं जोड़े जा सकते।';
 
   @override
-  String get officeAddressNeeded => 'आमने-सामने भेंट के लिए अपने कार्यालय का पता लिखें।';
+  String get officeAddressNeeded =>
+      'आमने-सामने भेंट के लिए अपने कार्यालय का पता लिखें।';
 
   @override
   String get partnerStatus => 'आपके सेवा साझेदार आवेदन की स्थिति बदल गई है।';
@@ -7037,25 +7218,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_rolePurohit => 'पुरोहित';
 
   @override
-  String get web_joinWhoAstrologer => 'कुंडली देखकर मार्गदर्शन करने वाले, जो चैट, कॉल या आमने-सामने सलाह देते हैं।';
+  String get web_joinWhoAstrologer =>
+      'कुंडली देखकर मार्गदर्शन करने वाले, जो चैट, कॉल या आमने-सामने सलाह देते हैं।';
 
   @override
-  String get web_joinWhoPurohit => 'घर, मंदिर या ऑनलाइन संकल्प से धार्मिक विधि कराने वाले।';
+  String get web_joinWhoPurohit =>
+      'घर, मंदिर या ऑनलाइन संकल्प से धार्मिक विधि कराने वाले।';
 
   @override
   String get web_joinBenefits => 'आपको क्या मिलेगा';
 
   @override
-  String get web_benefitCustomers => 'आपके क्षेत्र के ग्राहक ऐप के ज़रिए आप तक आते हैं।';
+  String get web_benefitCustomers =>
+      'आपके क्षेत्र के ग्राहक ऐप के ज़रिए आप तक आते हैं।';
 
   @override
   String get web_benefitPayout => 'कमाई हर सप्ताह बैंक खाते में दी जाती है।';
 
   @override
-  String get web_benefitFixedRates => 'दरें पहले से प्रकाशित होती हैं; आप उन्हें तय सीमा के भीतर रखते हैं।';
+  String get web_benefitFixedRates =>
+      'दरें पहले से प्रकाशित होती हैं; आप उन्हें तय सीमा के भीतर रखते हैं।';
 
   @override
-  String get web_benefitNoPressure => 'उपाय, रत्न या पूजा बेचने का कोई दबाव नहीं है।';
+  String get web_benefitNoPressure =>
+      'उपाय, रत्न या पूजा बेचने का कोई दबाव नहीं है।';
 
   @override
   String get web_joinCommission => 'प्लेटफ़ॉर्म कमीशन';
@@ -7076,7 +7262,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_joinSteps => 'चरण';
 
   @override
-  String get web_stepIdentity => 'सभी के लिए एक बार: प्रोफ़ाइल, भाषा, बैंक या UPI, PAN और अनुबंध।';
+  String get web_stepIdentity =>
+      'सभी के लिए एक बार: प्रोफ़ाइल, भाषा, बैंक या UPI, PAN और अनुबंध।';
 
   @override
   String get web_stepTest => 'तीन कुंडलियों पर कौशल परीक्षा।';
@@ -7085,10 +7272,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_stepInterview => 'छोटा साक्षात्कार, उसके बाद स्वीकृति।';
 
   @override
-  String get web_stepRites => 'आप जो विधियाँ कराते हैं, दक्षिणा, क्षेत्र और उपलब्ध समय भरें।';
+  String get web_stepRites =>
+      'आप जो विधियाँ कराते हैं, दक्षिणा, क्षेत्र और उपलब्ध समय भरें।';
 
   @override
-  String get web_stepReferences => 'दो संदर्भ दें; हमारे कर्मचारी उन्हें फ़ोन करते हैं।';
+  String get web_stepReferences =>
+      'दो संदर्भ दें; हमारे कर्मचारी उन्हें फ़ोन करते हैं।';
 
   @override
   String get web_joinChecks => 'हम क्या जाँचते हैं';
@@ -7103,7 +7292,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_checkTest => 'ज्योतिषियों की कौशल परीक्षा और साक्षात्कार।';
 
   @override
-  String get web_checkTemple => 'मंदिर का नाम दिखाने से पहले न्यास का लिखित अधिकार-पत्र।';
+  String get web_checkTemple =>
+      'मंदिर का नाम दिखाने से पहले न्यास का लिखित अधिकार-पत्र।';
 
   @override
   String get web_joinAgreement => 'अनुबंध का सारांश';
@@ -7119,16 +7309,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get web_faqBothQ => 'क्या मैं ज्योतिषी और पुरोहित दोनों हो सकता हूँ?';
 
   @override
-  String get web_faqBothA => 'हाँ। पहचान की जाँच एक बार होती है; हर भूमिका की स्वीकृति अलग मिलती है।';
+  String get web_faqBothA =>
+      'हाँ। पहचान की जाँच एक बार होती है; हर भूमिका की स्वीकृति अलग मिलती है।';
 
   @override
   String get web_faqResumeQ => 'आवेदन अधूरा छोड़ दूँ तो?';
 
   @override
-  String get web_faqResumeA => 'भरी हुई जानकारी सहेजी जाती है; बाद में वहीं से आगे बढ़ सकते हैं।';
+  String get web_faqResumeA =>
+      'भरी हुई जानकारी सहेजी जाती है; बाद में वहीं से आगे बढ़ सकते हैं।';
 
   @override
-  String get web_joinApply => 'आवेदन ऐप में भरें: मेन्यू में “सेवा साझेदार बनें” चुनें।';
+  String get web_joinApply =>
+      'आवेदन ऐप में भरें: मेन्यू में “सेवा साझेदार बनें” चुनें।';
 
   @override
   String web_districtAstrologers(String district) {
@@ -7212,20 +7405,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Month_phalguna => 'फाल्गुन';
 
   @override
-  String get p17Note_two_days => 'यह तिथि दो दिनों के अपराह्ण काल में आती है। अधिक समय वाला दिन चुना गया है।';
+  String get p17Note_two_days =>
+      'यह तिथि दो दिनों के अपराह्ण काल में आती है। अधिक समय वाला दिन चुना गया है।';
 
   @override
   String get p17Note_no_day =>
       'यह तिथि किसी भी दिन के निर्धारित समय पर नहीं आती। दोनों संभावित दिन दिखाए गए हैं; परिवार की परंपरा के अनुसार चुनें।';
 
   @override
-  String get p17Note_adhik_month => 'इस वर्ष अधिक मास है। श्राद्ध निज मास में रखा गया है।';
+  String get p17Note_adhik_month =>
+      'इस वर्ष अधिक मास है। श्राद्ध निज मास में रखा गया है।';
 
   @override
-  String get p17Note_kshaya_month => 'इस वर्ष क्षय मास है। कृपया अपने पंचांग से भी दिन देख लें।';
+  String get p17Note_adhik_kept =>
+      'इस वर्ष अधिक मास है। धर्मसिंधु के अनुसार यह श्राद्ध अधिक मास में ही रखा गया है।';
 
   @override
-  String get p17Note_time_unknown => 'निधन का समय नहीं दिया गया है, इसलिए दोपहर के समय की तिथि ली गई है।';
+  String get p17Note_sarva_pitru_tithi =>
+      'पूर्णिमा या चतुर्दशी तिथि का पितृपक्ष श्राद्ध सर्वपितृ अमावस्या को रखा गया है। आपके परिवार की प्रथा अलग हो तो उसे मानें।';
+
+  @override
+  String get p17Note_kshaya_month =>
+      'इस वर्ष क्षय मास है। कृपया अपने पंचांग से भी दिन देख लें।';
+
+  @override
+  String get p17Note_time_unknown =>
+      'निधन का समय नहीं दिया गया है, इसलिए दोपहर के समय की तिथि ली गई है।';
 
   @override
   String get p17Saturn_sade_sati => 'साढ़ेसाती';
@@ -7251,10 +7456,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Shraddha_sarva_pitru => 'सर्वपितृ अमावस्या';
 
   @override
-  String get p17NamesTimeNeeded => 'नक्षत्र निश्चित करने के लिए जन्म का समय चाहिए।';
+  String get p17NamesTimeNeeded =>
+      'नक्षत्र निश्चित करने के लिए जन्म का समय चाहिए।';
 
   @override
-  String get p17NamesPadaUnknown => 'जन्म का समय अनुमानित होने से इस नक्षत्र के चारों चरणों के अक्षर दिखाए गए हैं।';
+  String get p17NamesPadaUnknown =>
+      'जन्म का समय अनुमानित होने से इस नक्षत्र के चारों चरणों के अक्षर दिखाए गए हैं।';
 
   @override
   String get p17NamesNone =>
@@ -7272,7 +7479,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'ग्राहक कठिन मनःस्थिति में हो सकते हैं। शांति और सावधानी से उत्तर दें, कोई उपाय न बेचें और स्क्रीन पर दिए सहायता कार्ड (14416) की ओर ध्यान दिलाएँ।';
 
   @override
-  String get p17SafetyNote => 'ऐप के बाहर किसी को पैसे न दें। उपाय खरीदने का दबाव हो तो शिकायत दर्ज करें।';
+  String get p17SafetyNote =>
+      'ऐप के बाहर किसी को पैसे न दें। उपाय खरीदने का दबाव हो तो शिकायत दर्ज करें।';
 
   @override
   String get p17So_present_mangal =>
@@ -7283,7 +7491,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'मंगल की स्थिति है पर उसे रद्द करने वाले योग भी हैं, या परिणाम जन्म के समय पर निर्भर है। इसलिए यह मानने की पद्धति पर निर्भर है।';
 
   @override
-  String get p17So_absent_mangal => 'जाँचे गए भावों के अनुसार आपकी कुंडली में मंगल दोष नहीं मिलता।';
+  String get p17So_absent_mangal =>
+      'जाँचे गए भावों के अनुसार आपकी कुंडली में मंगल दोष नहीं मिलता।';
 
   @override
   String get p17So_present_kalsarpa =>
@@ -7302,7 +7511,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get p17So_depends_saturn => 'चंद्र राशि जन्म के समय पर निर्भर होने से यह निश्चित नहीं कहा जा सकता।';
+  String get p17So_depends_saturn =>
+      'चंद्र राशि जन्म के समय पर निर्भर होने से यह निश्चित नहीं कहा जा सकता।';
 
   @override
   String p17So_absent_saturn(String name) {
@@ -7335,7 +7545,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get p17So_depends_dasha => 'जन्म का समय ज्ञात न होने से दशा निश्चित नहीं बताई जा सकती।';
+  String get p17So_depends_dasha =>
+      'जन्म का समय ज्ञात न होने से दशा निश्चित नहीं बताई जा सकती।';
 
   @override
   String p17So_present_house(String name, String house) {
@@ -7368,10 +7579,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह आपकी कुंडली की गणना पर आधारित है। पद्धति के अनुसार मत भिन्न हो सकते हैं, और कोई फल निश्चित नहीं होता।';
 
   @override
-  String get p17So_practice1 => 'रोज़ थोड़ी देर शांत बैठकर दिन का एक छोटा काम तय करके पूरा करें।';
+  String get p17So_practice1 =>
+      'रोज़ थोड़ी देर शांत बैठकर दिन का एक छोटा काम तय करके पूरा करें।';
 
   @override
-  String get p17So_practice2 => 'सप्ताह में एक बार समय या श्रम देकर किसी की सहायता करें।';
+  String get p17So_practice2 =>
+      'सप्ताह में एक बार समय या श्रम देकर किसी की सहायता करें।';
 
   @override
   String get p17Cite_mangal => 'बाद के मुहूर्त ग्रंथों की परंपरा';
@@ -7383,7 +7596,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get p17Cite_saturn => 'गोचर विचार (फलदीपिका अ. २६)';
 
   @override
-  String get p17Cite_dasha => 'बृहत् पाराशर होराशास्त्र, विंशोत्तरी दशा (अ. ४६)';
+  String get p17Cite_dasha =>
+      'बृहत् पाराशर होराशास्त्र, विंशोत्तरी दशा (अ. ४६)';
 
   @override
   String get p17Cite_house => 'बृहत् पाराशर होराशास्त्र, भावविचार (अ. ७)';
@@ -7456,7 +7670,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get incomeErrEnd => 'शुरुआत के बाद का महीना चुनें।';
 
   @override
-  String get progressSafeToLeave => 'यह पेज बंद कर सकते हैं। कुंडली “मेरी कुंडलियाँ” में दिखेगी।';
+  String get progressSafeToLeave =>
+      'यह पेज बंद कर सकते हैं। कुंडली “मेरी कुंडलियाँ” में दिखेगी।';
 
   @override
   String get progressSlow => 'सामान्य से अधिक समय लग रहा है।';
@@ -7612,16 +7827,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tooShort => 'कम से कम 3 अक्षर लिखें।';
 
   @override
-  String get vastuBadYear => '1700 से 2200 के बीच का पूरा वर्ष लिखें, या खाली छोड़ें।';
+  String get vastuBadYear =>
+      '1700 से 2200 के बीच का पूरा वर्ष लिखें, या खाली छोड़ें।';
 
   @override
-  String get vastuBadFloor => 'मंज़िल -5 से 100 के बीच के पूरे अंक में लिखें, या खाली छोड़ें।';
+  String get vastuBadFloor =>
+      'मंज़िल -5 से 100 के बीच के पूरे अंक में लिखें, या खाली छोड़ें।';
 
   @override
   String get vastuMore => 'और विकल्प';
 
   @override
-  String get vastuDrawFirst => 'पहले नक्शा बनाएँ। घर की बाहरी रेखा बनाने पर यहाँ जाँच दिखेगी।';
+  String get vastuDrawFirst =>
+      'पहले नक्शा बनाएँ। घर की बाहरी रेखा बनाने पर यहाँ जाँच दिखेगी।';
 
   @override
   String get vastuGoToPlan => 'नक्शा बनाएँ';
@@ -7636,5 +7854,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuFindExpert => 'ज्योतिषी खोजें';
 
   @override
-  String get signInAgain => 'आपका साइन-इन समाप्त हो गया है। कृपया फिर से साइन इन करें।';
+  String get signInAgain =>
+      'आपका साइन-इन समाप्त हो गया है। कृपया फिर से साइन इन करें।';
 }
